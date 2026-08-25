@@ -8197,3 +8197,16 @@ incremental value.
   verification (the difference between "enabling layer works" and "decision procedure").
   (2) if it holds, this is THE procedure — formalize the pieces. (3) characterize the
   minimal sound+terminating d formally.
+
+## 2026-08-25 — Stage 357: correction — sweet spot gives COVERABILITY, not reachability
+
+- Two hundred thirty-nine autonomous stages (119–357). Caught my own over-hope: the
+  Stage-356 decision test was ill-posed (coverability ≠ reachability-membership;
+  ≈100% "false neg" was the tell). Corrected: the d≤2 sweet spot gives decidable
+  COVERABILITY (WSTS backward algorithm) — genuine but weaker; exact reachability
+  stays at the VAS-reachability frontier (Leroux-hard), exactly as the VAS placement
+  predicts. Tempered 356. Progress is real (coverability route) but not the full
+  decidability. Ranking: (1) pin down the coverability result precisely (is d≤2
+  subsumption a genuine WSTS — verify monotonicity adversarially, not just the gentle
+  grow). (2) accept exact reachability = VAS-hard and consolidate. (3) the honest map
+  update.

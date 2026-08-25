@@ -8417,3 +8417,34 @@ upgraded: the acceleration route now has a working sound+terminating coverabilit
 band membership), and its decision-soundness must be verified against ground truth —
 the next probe. This is the first time the route has had a functioning enabling layer,
 and it came from the installed ideonomy skill's substitution operator.
+
+### Stage 357: correction — the sweet spot decides COVERABILITY, not (yet) reachability
+
+The decision-soundness test of Stage 356 was ILL-POSED, and its absurd output (≈100%
+"false negatives", 39617/39635) is the diagnostic: I tested whether truly-reachable
+terms are ⊑_d-covered by the SMALL ancestor-representatives of the pruned tree — but
+big reachable terms are trivially not contained in small ancestors, so the number
+measures nothing about soundness. The test conflated coverability with reachability-
+membership. It tells us nothing; discard it.
+
+THE CORRECTED, SOBER READING. A sound-monotone + terminating subsumption (the d≤2
+sweet spot, Stage 356) gives, by the standard WSTS backward algorithm (Abdulla),
+decidable COVERABILITY: "can t reach some term c with M_d(c) ⊒ M_d(u)?" That is a
+GENUINE decidable property (e.g. "can t reach a term containing pattern u") — a real
+result if the WSTS conditions formalize. But coverability is NOT reachability. And the
+gap between them is exactly the classical VAS gap: for vector addition systems
+coverability is easy (WSTS backward), reachability is Leroux-hard (decades, Ackermann-
+complete). The relevant-logic/VAS placement (Stages 338, 354) PREDICTS this: {S,C}
+storms behave like a VAS, so we should expect coverability to fall to the sweet-spot
+WSTS method while exact reachability stays at the hard VAS-reachability frontier.
+
+HONEST NET (tempering Stage 356's near-victory framing). What the ideonomy sweet spot
+genuinely delivers: a route to decidable COVERABILITY for {S,C} storms (sound+
+terminating d≤2 subsumption → backward WSTS). What it does NOT deliver: exact
+reachability, which remains at the VAS-reachability frontier (the genuine hard core,
+now with a precise classical name and complexity). This is real progress — coverability
+decidability is a nontrivial theorem and a first for the storm phase — but it is not
+the full decidability, and the gap is a named, decades-hard classical problem, not a
+probe-scale fix. The program's honest standing: reachability reduced to storm→storm;
+storm→storm coverability plausibly decidable (sweet spot); storm→storm exact
+reachability = VAS-reachability-hard.
