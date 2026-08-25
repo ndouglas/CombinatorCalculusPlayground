@@ -8210,3 +8210,15 @@ incremental value.
   subsumption a genuine WSTS — verify monotonicity adversarially, not just the gentle
   grow). (2) accept exact reachability = VAS-hard and consolidate. (3) the honest map
   update.
+
+## 2026-08-25 — Stage 358: d=2 monotonicity survives adversarial test; coverability route stands
+
+- Two hundred forty autonomous stages (119–358). d=2 truncated-multiset monotonicity
+  holds 40/40 on natural adversarial pairs (the test tree-embedding failed); d=3 rarer
+  (1/24). d=2 is a genuine WSTS candidate → decidable-coverability route (arc's concrete
+  deliverable); exact reachability stays VAS-hard. The ideonomy arc advanced the
+  frontier structurally (relevant-logic/VAS placement, semilinearity, shared-DAG,
+  coverability route) without cracking the exact-reachability core. Honest terminus of
+  the arc. Ranking (all next-order): (1) formalize the d=2 coverability WSTS (needs
+  WQO/Dickson machinery — Mathlib or hand-rolled; the one place Mathlib would now
+  genuinely help). (2) accept exact reachability = VAS-hard; consolidate. (3) rest.

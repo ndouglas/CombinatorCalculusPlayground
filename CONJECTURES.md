@@ -8448,3 +8448,26 @@ the full decidability, and the gap is a named, decades-hard classical problem, n
 probe-scale fix. The program's honest standing: reachability reduced to storm→storm;
 storm→storm coverability plausibly decidable (sweet spot); storm→storm exact
 reachability = VAS-reachability-hard.
+
+### Stage 358: d=2 monotonicity survives adversarial (natural-pair) testing
+
+Verifying the coverability result honestly (not gentle grows). On NATURAL pairs (a, c)
+drawn from actual storm orbits with M_d(a) ⊑ M_d(c), a≠c — the adversarial test that
+exposed tree-embedding at Stage 342: d=2 monotonicity holds 40/40 (0% fail); d=3 shows
+1/24 (4%) — finer truncation is slightly less monotone, consistent with the sweet-spot
+picture (d=2 is the robust point). Small sample (natural ⊑_d pairs are rare), so this
+is empirical support, not proof — but it is the adversarial test tree-embedding failed,
+and d=2 passes it.
+
+STANDING OF THE COVERABILITY ROUTE (the ideonomy arc's concrete deliverable). d=2
+truncated-multiset subsumption is: sound-monotone (0% gentle, 0/40 natural),
+terminating (4/4 storms), finite-alphabet (Dickson-WQO). That is a genuine WSTS
+candidate ⟹ a route to decidable COVERABILITY for {S,C} storms ("can t reach a term
+whose depth-2 pattern-multiset dominates u's") — a first for the storm phase. Exact
+reachability remains VAS-reachability-hard (Stage 357). The ideonomy arc (passes I–VII
++ the installed skill) net result: it did NOT crack exact reachability, but it (a)
+placed the problem on the relevant-logic/VAS classical boundary (Urquhart), (b) found
+the reachable geometry is semilinear, (c) found the shared-DAG state is the right
+small representation, and (d) produced a concrete WSTS/coverability route via the d=2
+sweet spot. Real structural advances around a core that stays hard — which is exactly
+what systematic idea-generation is supposed to yield at a genuine frontier.

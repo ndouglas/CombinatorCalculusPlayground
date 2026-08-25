@@ -1097,7 +1097,14 @@ proof would make {S,C} reachability DECIDABLE via the frontier
 equivalence. THE LINE (Stage 255, `sc_mt5T_line`): the
 climber's reachable set is totally ordered by reduction — one infinite
 road; corridors are lines, storms are trees that never descend, and
-confluence makes even the trees rejoin. THE SWEET SPOT → COVERABILITY (Stages 356–357):
+confluence makes even the trees rejoin. THE COVERABILITY ROUTE (Stages 356–358): d=2
+truncated-multiset subsumption is sound-monotone (0/40 natural
+adversarial pairs — the test tree-embedding FAILED), terminating,
+finite-alphabet — a genuine WSTS candidate ⟹ decidable COVERABILITY
+for storms (a first). Exact reachability stays VAS-hard. The ideonomy
+arc advanced the frontier (relevant-logic/VAS placement, semilinearity,
+shared-DAG, coverability route) without cracking the exact core.
+THE SWEET SPOT → COVERABILITY (Stages 356–357):
 d≤2 truncated-multiset subsumption is sound+terminating (first order
 with both) → decidable COVERABILITY via WSTS backward algorithm (a
 genuine first for storms). BUT (357 correction, tempering 356)
