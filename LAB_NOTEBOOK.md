@@ -8222,3 +8222,17 @@ incremental value.
   the arc. Ranking (all next-order): (1) formalize the d=2 coverability WSTS (needs
   WQO/Dickson machinery — Mathlib or hand-rolled; the one place Mathlib would now
   genuinely help). (2) accept exact reachability = VAS-hard; consolidate. (3) rest.
+
+## 2026-08-26 — Stage 359: RETRACTION — d=2 not monotone at scale; Mathlib aborted
+
+- Two hundred forty-one autonomous stages (119–359). Stress-tested the crux before
+  formalizing: d=2 monotonicity FAILS 2.2% at scale (earlier 0% were small-sample).
+  Coverability route (356–358) RETRACTED; no multiset order is both monotone and WQO
+  (sound XOR terminating is fundamental). Mathlib import aborted mid-clone (target
+  theorem false); core reverted, builds pure. Structural findings survive (semilinear,
+  sharing, relevant-logic/VAS placement); no decidability route survives. The
+  crux-first discipline saved a large wasted formalization. Honest terminus: the storm
+  core is hard on every probed axis; the verified result stands. Ranking: (1) accept
+  and consolidate — the verified reduction + characterization is the deliverable. (2)
+  if pushing: the full-multiset order is genuinely sound — is there a NON-truncation
+  route to a WQO refinement of it? (open, hard). (3) rest.

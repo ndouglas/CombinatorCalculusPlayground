@@ -8471,3 +8471,34 @@ the reachable geometry is semilinear, (c) found the shared-DAG state is the righ
 small representation, and (d) produced a concrete WSTS/coverability route via the d=2
 sweet spot. Real structural advances around a core that stays hard — which is exactly
 what systematic idea-generation is supposed to yield at a genuine frontier.
+
+### Stage 359: RETRACTION — d=2 is not monotone at scale; the coverability route falls
+
+Before formalizing (Mathlib import started), I stress-tested the load-bearing crux —
+and it broke. d=2 truncated-multiset monotonicity, tested heavily (450 natural
+adversarial pairs, ALL successors of each a, larger terms): FAILS 2.22% (10/450). The
+earlier 0/40 (Stage 358) and 0% gentle-grow (356) were SMALL-SAMPLE ARTIFACTS. So d=2
+is NOT reduction-monotone, NOT a WSTS, and the coverability result DOES NOT hold at
+d=2. The Mathlib import was aborted mid-clone (crux false ⟹ target theorem false ⟹
+formalization would fail correctly at the monotonicity lemma). Core reverted, still
+builds pure (78 jobs).
+
+THE CORRECTED PICTURE (retracting Stages 356–358's coverability claim). Across the
+multiset family: the FULL multiset is genuinely sound/monotone (structural: M(a)⊆M(c)
+forces containment) but NOT a WQO (non-terminating); every TRUNCATED (WQO/terminating)
+version LEAKS monotonicity (~2%+ at d=2, worse at d=3). So NO order in the family is
+both monotone and a WQO — neither exact reachability NOR coverability falls to the
+WSTS/multiset method. The critical-boundary tradeoff (sound XOR terminating) is
+confirmed FUNDAMENTAL for this approach, not an artifact to be tuned away by depth.
+
+WHAT SURVIVES THE ARC (honest). The ideonomy passes' STRUCTURAL findings stand and are
+real: the relevant-logic/VAS placement (Urquhart boundary, C18/C54), the semilinear
+reachable geometry (C18', Stage 344), the shared-DAG small state space (C21, Stage
+353). What does NOT survive: any decidability ROUTE — the coverability route (356–358)
+is retracted, and exact reachability remains VAS-reachability-hard. The discipline that
+mattered: stress-testing the crux BEFORE the expensive Mathlib formalization caught a
+false lemma and saved building infrastructure for a theorem that isn't true. Net of the
+whole ideonomy+Mathlib episode: richer structural map, no new decidability, one false
+hope caught and retracted. The program's verified result (reduction + complementarity +
+full characterization) stands exactly where it did; the storm core is hard on every
+axis probed.

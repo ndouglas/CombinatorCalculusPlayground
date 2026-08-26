@@ -1097,7 +1097,13 @@ proof would make {S,C} reachability DECIDABLE via the frontier
 equivalence. THE LINE (Stage 255, `sc_mt5T_line`): the
 climber's reachable set is totally ordered by reduction — one infinite
 road; corridors are lines, storms are trees that never descend, and
-confluence makes even the trees rejoin. THE COVERABILITY ROUTE (Stages 356–358): d=2
+confluence makes even the trees rejoin. COVERABILITY ROUTE RETRACTED (Stage 359): d=2
+monotonicity FAILS 2.2% under heavy testing (earlier 0% were
+small-sample); no truncated multiset order is both monotone and a WQO
+(sound XOR terminating is fundamental). Mathlib import aborted (target
+theorem false). Structural findings (semilinear/sharing/relevant-logic
+placement) survive; no decidability route does. Crux-first testing
+saved the formalization. THE COVERABILITY ROUTE (Stages 356–358): d=2
 truncated-multiset subsumption is sound-monotone (0/40 natural
 adversarial pairs — the test tree-embedding FAILED), terminating,
 finite-alphabet — a genuine WSTS candidate ⟹ decidable COVERABILITY
