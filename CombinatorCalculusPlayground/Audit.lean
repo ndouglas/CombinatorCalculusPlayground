@@ -1200,3 +1200,10 @@ import CombinatorCalculusPlayground.Universality.OneRule
 
 /-- info: 'sc_zero_dispatch_nonzero' does not depend on any axioms -/
 #guard_msgs in #print axioms sc_zero_dispatch_nonzero
+
+-- Stage 362: the minting fire — `C C` delivered onto a tower as an inert member.
+/-- info: 'sc_dup_mint' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_dup_mint
+
+/-- info: 'sc_tower_mint' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_tower_mint

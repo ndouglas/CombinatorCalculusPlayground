@@ -10755,3 +10755,28 @@ theorem sc_countdown_dispatch (a b : Nat) :
 
 #guard scSucc (.app (.app .C (scTower 2)) .C) = []
 
+
+-- ## Stage 362: THE MINTING FIRE — an S-fire CAN deliver `C C` onto a tower as an inert member.
+-- Stage 361 asked whether a minted `C C` can reach a tower head in a position the leftmost
+-- schedule will not fire. It can: `D u = S (C C) (C C) u ⟶² C (C C u) u`. The second copy of
+-- `C C` lands on `u` as the S-fire's `g x`, an ARGUMENT, and the head copy fires once as a
+-- permuter to park the result inside an inert `C _ _`. On a tower this is `D N_k ⟶² C N_{k+1} N_k`:
+-- the increment EXISTS as a member — at the price of a copy of the old counter beside it,
+-- in a normal form with no driver left. Minting is not the obstruction; disposing of the
+-- copy and returning control is (the loop detector census, `probes/stage362_loop_detector.lean`).
+
+/-- **The minting fire**: `D u ⟶² C (C C u) u`, for every u. -/
+theorem sc_dup_mint (u : SCTerm) :
+    RS.SC.StepsN 2 (.app scDup u) (.app (.app .C (.app (.app .C .C) u)) u) :=
+  RS.StepsN.tail (SCStep.S_red (.app .C .C) (.app .C .C) u)
+  (RS.StepsN.tail (SCStep.C_red .C u (.app (.app .C .C) u))
+  (RS.StepsN.refl _))
+
+/-- On a tower: `D N_k ⟶² C N_{k+1} N_k` — the incremented counter as an inert member, with a
+copy of the old one beside it. -/
+theorem sc_tower_mint (k : Nat) :
+    RS.SC.StepsN 2 (.app scDup (scTower k)) (.app (.app .C (scTower (k + 1))) (scTower k)) :=
+  sc_dup_mint (scTower k)
+
+-- The result is a normal form: minting without a driver is a dead end.
+#guard scSucc (.app (.app .C (scTower 3)) (scTower 2)) = []
