@@ -8639,3 +8639,50 @@ loops and clean sequential two-counter programs, but no two-counter step that RE
 the first counter with the second incremented** (the transfer step). Refuting C22 now
 means exhibiting one transfer step; proving it means showing a minted `C C` cannot be
 parked on a tower before the leftmost schedule fires it.
+
+### Stage 362: THE LOOP DETECTOR — minting is not the wall; every loop LOSES layers (C23, THE LAYER LAW)
+
+Stage 361 ranked the minting question first: can an S-fire deliver a `C C` onto a tower as an
+inert member, out of the leftmost redex's reach? Answered in one line and PINNED
+(`sc_dup_mint`, `sc_tower_mint`, axiom-free): `D u ⟶² C (C C u) u` for every u, so
+`D N_k ⟶² C N_{k+1} N_k`. The S-fire's `g x` copy lands as an ARGUMENT; the head copy fires
+once as a permuter and parks the incremented counter inside an inert `C _ _`. Minting is
+free — at the price of a COPY of the old counter beside the new one, in a normal form with
+no driver left. So the wall is not minting either. It is what comes next: disposing of the
+copy and returning control, inside a LOOP.
+
+THE LOOP DETECTOR (`probes/stage362_loop_detector.lean`). A counter loop, whatever its
+machinery, is a CONTEXT RECURRENCE with a height change: abstract every leftmost state into
+(context with tower holes, tower heights) and look for the same context twice with
+different heights. Contexts are built from MACRO leaves Σ = {S, C, `C C`, D, INC} plus the
+holes, so 10-leaf machinery like `D D` is reachable at 3 macro leaves. Uniformity over a
+grid of (a,b) is required (a faithful loop is value-independent). Sanity: `A D D` is found
+as the period-7 Δ=−1 loop. Two modes: STRICT (exactly one tower per hole) and JUNK-TOLERANT
+(all towers are holes; Δ is the height VECTOR's change).
+
+RESULTS at ≤5 macro leaves (46,410 one-hole and 36,562 two-hole contexts, 150 fires):
+ · STRICT one-counter: 835 uniform loops, ALL Δ=−1 (peel variants). Increment loops: 0.
+ · STRICT two-counter: 503 uniform loops, 253 with Δ=(−1,0) and 250 with Δ=(0,−1) — one
+   counter peeled, the other riding along. Transfer (−1,+1): 0. B-only increment: 0.
+ · JUNK-TOLERANT: 2,602 one-counter and 5,836 two-counter loops, now including rotating
+   tower spines (`N_x N_y N_z → N_y N_z N_{x−1}`, period 2) and LOCKSTEP loops where both
+   counters peel per period (`D (A B) D`, period 6, Δ=(−1,−1,0 | −1,0,0)) — the Stage-162
+   lockstep law seen by the detector. Positive components DO occur (Δ=(−2,0,+1), 33 loops):
+   a layer MOVES from one tower onto another — but only as part of a rotation that burns two.
+ · THE INVARIANT. Total tower height per period: −1 in all 2,602 one-counter loops; −1
+   (1,242) or −3 (4,594) in all two-counter loops. NEVER ≥ 0. Every exact-context loop
+   found strictly LOSES layers. Crux test at 6 macro leaves (one-hole, 787k contexts):
+   833,910 contexts, 61,965 uniform loops, EVERY one with total Δ = −1 per period; loops with Δ ≥ 0: ZERO.
+
+Registered as **C23 (THE LAYER LAW)**: under the forced schedule, every exact-context loop
+of {S,C} strictly decreases total tower height. Why it should hold (a proof sketch, not a
+proof): a `C C` layer lands on a tower only by an S-fire whose third argument IS that tower
+(`S f (C C) x` or `S (C C) g x`), which necessarily COPIES the tower; exact recurrence
+means the copy must be gone by the period's end; a copy of height h can only be burned
+layer by layer as a head with arguments, costing h layers, or dispatched (its base becomes
+`(C C C) C` junk that changes the context). Net per minted layer: 1 − h ≤ 0, and the base
+disposal pushes it below zero. C-fires only permute layers between towers or burn them.
+C23 ⟹ C22: a Minsky transfer loop needs net 0 and an increment loop needs net +1; neither
+exists, so two counters cannot be independently driven under a forced schedule. C23 is the
+single-clock lemma in its sharpest form to date: a conservation-with-loss law for the one
+kind of data {S,C} counters are made of.

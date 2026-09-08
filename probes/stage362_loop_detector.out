@@ -1,0 +1,38 @@
+some ("A (S (C C) (C C)) (S (C C) (C C))", (-1, 0), 0, 7)
+(2, "C (C C (C C (C C (C (C C S) (C C S))))) (C C (C C (C (C C S) (C C S))))", "C B B")
+ONE-COUNTER contexts (≤5 macro leaves): 46410; uniform loops: 835
+  Δ=(-1, 0): 835  e.g.
+      A D D   loop ctx A (S (C C) (C C)) (S (C C) (C C))  from fire 0, period 7
+      D D A   loop ctx S (C C) (C C) (S (C C) (C C)) A  from fire 0, period 7
+      INC D A D   loop ctx C C (S (C C) (C C)) A (S (C C) (C C))  from fire 2, period 7
+      D D A INC   loop ctx S (C C) (C C) (S (C C) (C C)) A (C (C C) C)  from fire 0, period 7
+      D D A D   loop ctx S (C C) (C C) (S (C C) (C C)) A (S (C C) (C C))  from fire 0, period 7
+      D D A (C C)   loop ctx S (C C) (C C) (S (C C) (C C)) A (C C)  from fire 0, period 7
+TWO-COUNTER contexts (≤5 macro leaves): 36562; uniform loops: 503
+  Δ=(-1, 0): 253  e.g.
+      B (A D) D   loop ctx A (S (C C) (C C)) (S (C C) (C C)) B  from fire 2, period 7
+      D D A B   loop ctx S (C C) (C C) (S (C C) (C C)) A B  from fire 0, period 7
+      A D D B   loop ctx A (S (C C) (C C)) (S (C C) (C C)) B  from fire 0, period 7
+      B (D D) A   loop ctx S (C C) (C C) (S (C C) (C C)) A B  from fire 2, period 7
+      A B (D D)   loop ctx S (C C) (C C) (S (C C) (C C)) A B  from fire 4, period 7
+      B (D D A)   loop ctx C (S (C C) (C C) (S (C C) (C C)) A) B  from fire 1, period 7
+      B (A D D)   loop ctx C (A (S (C C) (C C)) (S (C C) (C C))) B  from fire 1, period 7
+      B (C A D) D   loop ctx C A (S (C C) (C C)) (S (C C) (C C)) B  from fire 2, period 7
+  Δ=(0, -1): 250  e.g.
+      A (B D) D   loop ctx B (S (C C) (C C)) (S (C C) (C C)) A  from fire 2, period 7
+      A (D D) B   loop ctx S (C C) (C C) (S (C C) (C C)) B A  from fire 2, period 7
+      D D B A   loop ctx S (C C) (C C) (S (C C) (C C)) B A  from fire 0, period 7
+      B D D A   loop ctx B (S (C C) (C C)) (S (C C) (C C)) A  from fire 0, period 7
+      B A (D D)   loop ctx S (C C) (C C) (S (C C) (C C)) B A  from fire 4, period 7
+      A (D D B)   loop ctx C (S (C C) (C C) (S (C C) (C C)) B) A  from fire 1, period 7
+      A (B D D)   loop ctx C (B (S (C C) (C C)) (S (C C) (C C))) A  from fire 1, period 7
+      A (C B D) D   loop ctx C B (S (C C) (C C)) (S (C C) (C C)) A  from fire 2, period 7
+...
+JUNK-TOLERANT ONE-COUNTER (≤5 macro leaves): 46410; uniform loops: 2602
+JUNK-TOLERANT TWO-COUNTER (≤5 macro leaves): 36562; uniform loops: 5836
+(full junk-tolerant listings omitted; total Δheight per period: one-counter −1 ×2602; two-counter −1 ×1242, −3 ×4594; none ≥ 0)
+
+== LAYER LAW crux, 6 macro leaves ==
+LAYER LAW ONE-COUNTER (≤6 macro leaves): 833910 contexts
+  total Δheight per period = -1: 61965 loops
+  loops with total Δ ≥ 0: 0

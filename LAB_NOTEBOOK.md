@@ -8303,3 +8303,25 @@ incremental value.
   INERT member (protected from the leftmost redex) rather than as a spine head? A negative
   proof is the single-clock lemma; (2) widen the transfer search to member-held B (`A M (H B)`)
   and to two-driver layouts at ≤9 leaves with a smarter enumerator; (3) STATUS refresh.
+
+## 2026-09-08 — Stage 362: the loop detector; minting is free, every loop loses layers (C23)
+
+- Two hundred forty-four autonomous stages (119–362). The minting question closed in one
+  line: `D u ⟶² C (C C u) u` (`sc_dup_mint`, `sc_tower_mint`, axiom-free, pinned; build
+  clean). The incremented counter lands as an inert member — beside a COPY of the old one,
+  in a normal form. Minting is not the wall; copy disposal + return inside a loop is.
+- THE LOOP DETECTOR: context recurrence with height delta, over macro-leaf contexts
+  Σ={S,C,CC,D,INC}+holes, strict and junk-tolerant modes, uniform over an (a,b) grid.
+  ≤5 macro leaves: strict — 835 one-counter loops all Δ=−1, 503 two-counter loops all
+  single-counter peels; no increment, no transfer. Junk-tolerant — 8,438 loops including
+  rotating spines and LOCKSTEP loops (both counters peel per period, `D (A B) D`); layers
+  move between towers only inside rotations that burn more (Δ=(−2,0,+1)).
+- THE LAYER LAW (C23): total tower height per period is −1 or −3 in every one of the 9,776
+  loops found; never ≥ 0. Crux at 6 macro leaves (787k one-hole contexts): 833,910 contexts, 61,965 uniform loops, EVERY one with total Δ = −1 per period; loops with Δ ≥ 0: ZERO.
+- Sketch of why: a layer lands on a tower only via an S-fire that copies the tower; exact
+  recurrence forces the copy to be burned (cost = its height) or dispatched (junk changes
+  the context). C23 ⟹ C22 (no net-0 transfer loop, no net-+1 increment loop).
+- Ranking: (1) prove C23's kernel — "a `C C` becomes a tower layer only as `g x` of an S-fire
+  with x the tower" is a one-step structural lemma (case analysis on `SCStep`), pinnable now;
+  (2) the disposal cost lemma (burning a copy of height h takes ≥ h layer-fires) — the hard
+  half; (3) relax "exact recurrence" to "recurrence modulo bounded junk" and re-census.

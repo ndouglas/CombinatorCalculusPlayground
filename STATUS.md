@@ -1097,7 +1097,12 @@ proof would make {S,C} reachability DECIDABLE via the frontier
 equivalence. THE LINE (Stage 255, `sc_mt5T_line`): the
 climber's reachable set is totally ordered by reduction — one infinite
 road; corridors are lines, storms are trees that never descend, and
-confluence makes even the trees rejoin. THE FORCED TWO-COUNTER PROBE (Stage 361): Stage 360's clean counter gadgets are
+confluence makes even the trees rejoin. THE LAYER LAW (Stage 362, C23): minting a `C C` onto a tower is free and pinned
+(`sc_dup_mint`: `D N_k ⟶² C N_{k+1} N_k`, a copy of the old counter beside the new),
+but a LOOP DETECTOR census (context recurrence with height delta, 9,776 uniform
+loops at ≤5 macro leaves) finds every exact-context loop strictly LOSES total tower
+height (−1 or −3 per period, never ≥ 0). No increment loop, no transfer loop.
+C23 ⟹ C22. THE FORCED TWO-COUNTER PROBE (Stage 361): Stage 360's clean counter gadgets are
 now theorems uniform in k (`sc_tower_inc`/`_peel`/`_ride`/`_collect`), the residue
 corrected to the zero numeral (`D D` is a RESET); the sequential two-counter program
 `N_a D D N_{b+1} ⟶* C N_b C` is pinned for all a, b. Under the forced schedule
