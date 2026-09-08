@@ -8502,3 +8502,72 @@ whole ideonomy+Mathlib episode: richer structural map, no new decidability, one 
 hope caught and retracted. The program's verified result (reduction + complementarity +
 full characterization) stands exactly where it did; the storm core is hard on every
 axis probed.
+
+### Stage 360: the constructive attack — counters are CLEAN; the wall is two-counter independence
+
+A fresh arc, opposite in method to 319–359: instead of hunting a decision ORDER (WSTS/
+multiset, all of which failed sound-XOR-terminating), try to BUILD the Minsky machine
+and see exactly where it breaks. If two counters with inc/dec/zero-test compose into a
+persistent storm with a fixed halt term, {S,C} reachability is undecidable; if a
+specific gadget provably can't compose, that impossibility is the decidability proof's
+missing lemma. Either way the frontier sharpens. (Method note: all results this stage
+are SIMULATOR-level — a leftmost/BFS reducer validated against the pinned `scLatch_run_C`
+and `scModeC_pulse` theorems — NOT yet Lean-pinned. This is a probe stage.)
+
+THE COUNTER GADGETS ARE ALL CLEAN (bounded-junk), refuting the working assumption that
+non-erasure forces per-step junk accumulation (Stages 322–332) — for COUNTERS. With the
+tower numeral `N_k = (C C)^k · base` and the dup `D = S (C C) (C C)`:
+ · INCREMENT: `C (C C) C · N_k ⟶* N_{k+1}` EXACTLY, no spare, 2 fires, verified k=0..5.
+   This kills the "must-copy-to-prepend" intuition: you do NOT duplicate the counter to
+   add a layer — a pre-made `C C` is PERMUTED into head position and the scratch leaves
+   are dropped by C-fires (unit-drop law). Prepend is a permute+drop, not a copy.
+ · DECREMENT/PEEL: `N_k D D ⟶⁷ N_{k-1} D D` — 7 fires strip one layer, driver survives.
+ · COLLECT (the striking one): `N_k D D ⟶* ` a FIXED 11-leaf normal form `C D D`, the
+   SAME residue for ALL k=0..7 (7k fires). A tower of any height burns to k-INDEPENDENT
+   residue. So counter-junk does NOT leak the trace — the Stage-332 busy-beaver leak was
+   about arbitrary DISCARDED BRANCHES (control), never about the structured tower
+   counters, which self-collect to constant.
+ · ZERO-TEST DISPATCH: base `x = C (C C C) (C C C)` routes nonzero (tower present) and
+   zero (bare base) to DISTINCT head actors with ≤4 leaves of bounded junk (exhaustive
+   dispatcher search: 1698 realizations, min junk 4).
+
+So inc, dec, zero-test, AND garbage-collection are each individually clean. This
+LOCALIZES the open obstruction: it is NOT the counter arithmetic (clean) and NOT
+per-step junk (collectable) — it is the CONTROL LOOP persisting, i.e. C8-final / the
+persistence problem (Stage 175), and specifically TWO-COUNTER INDEPENDENCE.
+
+THE UNIFICATION (the stage's real content). A Minsky machine needs two counters that
+are independently inc/dec/tested under a DETERMINISTIC program. Three separately-recorded
+obstructions are now seen to be ONE:
+ · LOCKSTEP LAW (Stage 162, census n≤9): every spontaneous two-tower machine grows both
+   towers in lockstep — S-fires mint both counters from one operand in one fire.
+ · C19 (Stages 342–343, WSTS): monotonicity needs head/arity PROTECTION (a forced
+   schedule); a WQO needs FREE arity growth (schedule freedom) — incompatible.
+ · The Stage-171 escape (`sc_two_clocks`): independent registers exist ONLY because
+   reachability quantifies over SCHEDULES — member-held configs pumped by choosing which
+   redex fires.
+These are the same tradeoff: INDEPENDENCE REQUIRES SCHEDULE NONDETERMINISM, but a
+deterministic embedded machine must FORCE its schedule, and forcing re-binds lockstep.
+Put the other way: to get two independent counters you must leave the schedule free, but
+then reachability's existential (`∃ path`) lets the encoded machine take runs the real
+Minsky machine never would — breaking faithfulness. Determinism kills independence;
+nondeterminism kills faithfulness. This is C19's sound-XOR-terminating tradeoff and the
+relevant-logic contraction boundary (Stage 354), now visible at the GADGET level as
+determinism-vs-independence.
+
+STATUS. No undecidability proof (two-counter independence not achieved) and no
+decidability proof (the tradeoff is not yet a theorem that INDEPENDENCE-under-forced-
+schedule is impossible). But the frontier is sharper than the 319–332 "if-then-else"
+framing: the open question is precisely **can two counters be made independent under a
+forced (deterministic) schedule?** — equivalently, does any schedule-forcing that
+separates two counters break confluence-faithfulness? Registered as C22 (THE
+INDEPENDENCE OBSTRUCTION): {S,C} admits clean one-counter loops but no two counters that
+are simultaneously (a) independently controllable and (b) faithfully forced — and C22,
+if proved, is the decidability proof's missing lemma (one clock ⟹ VAS-with-one-counter
+= semilinear = decidable, matching the Stage-344 semilinear geometry). Ranked next: (1)
+attempt a forced two-counter step and locate the exact interference (does inc of counter
+A perturb counter B's height, as lockstep predicts, even member-held?); (2) if
+interference is forced, that IS C22 — formalize the single-clock bound; (3) the honest
+map update either way. The counter-cleanliness results (inc/dec/collect/dispatch) are
+worth Lean-pinning regardless — they are true, small, and correct the junk-accumulation
+framing.

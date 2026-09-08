@@ -8236,3 +8236,35 @@ incremental value.
   and consolidate — the verified reduction + characterization is the deliverable. (2)
   if pushing: the full-multiset order is genuinely sound — is there a NON-truncation
   route to a WQO refinement of it? (open, hard). (3) rest.
+
+## 2026-09-07 — Stage 360: the constructive attack; counters are clean, the wall is independence
+
+- Two hundred forty-two autonomous stages (119–360). New method after the 319–359
+  decision-order arc exhausted itself: stop hunting a WSTS/multiset ORDER, BUILD the
+  Minsky machine and find where it breaks. Simulator-level (a leftmost/BFS {S,C} reducer
+  validated against the pinned `scLatch_run_C` / `scModeC_pulse` theorems), not Lean-pinned
+  — a probe stage.
+- FINDING (refutes a working assumption). The counter gadgets are ALL clean/bounded-junk,
+  contra the Stage 322–332 "non-erasure ⟹ junk accumulates" lean — which was really about
+  discarded CONTROL branches, never the structured counters:
+  · increment `C (C C) C · N_k ⟶* N_{k+1}` exactly (no spare; prepend = permute a pre-made
+    `C C` + drop scratch by the unit-drop law, NOT a copy — kills "must-copy-to-increment");
+  · peel `N_k D D ⟶⁷ N_{k-1} D D`; collect `N_k D D ⟶*` a FIXED 11-leaf residue for ALL k
+    (tower of any height → k-independent junk — the trace does NOT leak through counters);
+  · zero-test dispatch (base `C (C C C)(C C C)`) routes zero/nonzero to distinct actors,
+    ≤4 leaves junk (1698 dispatchers found).
+- UNIFICATION (the stage's real content). Inc/dec/test/collect all clean ⟹ the obstruction
+  is localized to the CONTROL LOOP: two-counter independence. The lockstep law (162,
+  census), C19 (WSTS, sound-XOR-terminating), and the Stage-171 two-clocks escape are ONE
+  tradeoff: independence needs schedule NONDETERMINISM, a deterministic embedded machine
+  must FORCE its schedule, forcing re-binds lockstep; leave it free and reachability's ∃-path
+  breaks machine-faithfulness. Determinism kills independence; nondeterminism kills
+  faithfulness. Registered C22 (THE INDEPENDENCE OBSTRUCTION); if proved (one clock forced),
+  it is the decidability proof's missing lemma — one-counter VAS = semilinear = decidable,
+  matching the Stage-344 geometry.
+- No undecidability proof, no decidability proof — but the frontier is sharper than the
+  "if-then-else impossible" framing, and pointed at a single crisp question. Ranking: (1)
+  attempt a forced two-counter step, locate the exact interference; (2) if forced, formalize
+  the single-clock bound (C22); (3) Lean-pin the clean counter gadgets regardless (true,
+  small, correct the junk framing). Discipline held: simulator validated against pinned
+  theorems before trusting it; every claim marked empirical vs pinned.
