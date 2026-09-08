@@ -10780,3 +10780,225 @@ theorem sc_tower_mint (k : Nat) :
 
 -- The result is a normal form: minting without a driver is a dead end.
 #guard scSucc (.app (.app .C (scTower 3)) (scTower 2)) = []
+
+-- ## Stage 363: THE PREFAB LAW — the kernel of the layer law (C23), pinned.
+-- Counters are towers `(C C)^k base`; a LAYER is a `C C` sitting on a tower. Where can a
+-- layer come from? Count the `C C` nodes (`scCCs`) and the layers (`scLayers`) in a term and
+-- track every fire: C-fires never create a `C C` (K1) and create at most one layer, only by
+-- spending a FREE `C C` — a prefab — that was already there (K3); S-fires create `C C`s only
+-- as copies of the duplicated argument, plus at most two assembled from bare `C`s when the
+-- argument is `C` itself (K2). So every layer a machine ever puts on a counter traces back
+-- to a `C C` copied by an S-fire. The loop detector (Stage 362) found no loop that nets a
+-- layer; the missing half of C23 is that the copy an S-fire makes to mint a layer must be
+-- burned again inside any exact-context loop, and burning costs its height.
+
+/-- Occurrences of the node `C C` anywhere in a term. -/
+def scCCs : SCTerm → Nat
+  | .app f x => scCCs f + scCCs x + (if f = .C ∧ x = .C then 1 else 0)
+  | _ => 0
+
+/-- `(C C)^k b`, as a decidable predicate. -/
+def scIsTower (b : SCTerm) : SCTerm → Bool
+  | .app (.app .C .C) w => scIsTower b w
+  | t => decide (t = b)
+
+/-- Layers: nodes `(C C) w` with `w` a tower over `b`. Nested, so a tower of height k
+contributes k. -/
+def scLayers (b : SCTerm) : SCTerm → Nat
+  | .app f x => scLayers b f + scLayers b x + (if f = .app .C .C ∧ scIsTower b x then 1 else 0)
+  | _ => 0
+
+#guard scCCs scDup = 2
+#guard scLayers scTowerBase (scTower 3) = 3
+#guard scLayers scTowerBase (.app (.app .C (scTower 2)) (scTower 1)) = 3
+#guard scCCs (scTower 3) = 5   -- three layers, plus the two `C C` nodes inside the base
+
+/-- Steps produce applications. -/
+theorem scStep_result_app {t u : SCTerm} (h : SCStep t u) : ∃ a b, u = .app a b := by
+  cases h with
+  | S_red f g x => exact ⟨_, _, rfl⟩
+  | C_red x y z => exact ⟨_, _, rfl⟩
+  | appL _ => exact ⟨_, _, rfl⟩
+  | appR _ => exact ⟨_, _, rfl⟩
+
+theorem scStep_result_ne_C {t u : SCTerm} (h : SCStep t u) : u ≠ .C := by
+  obtain ⟨a, b, rfl⟩ := scStep_result_app h
+  exact SCTerm.noConfusion
+
+/-- Steps never produce the bare node `C C`. -/
+theorem scStep_result_ne_CC {t u : SCTerm} (h : SCStep t u) : u ≠ .app .C .C := by
+  cases h with
+  | S_red f g x => intro e; cases e
+  | C_red x y z => intro e; cases e
+  | appL s => intro e; cases e; exact scStep_result_ne_C s rfl
+  | appR s => intro e; cases e; exact scStep_result_ne_C s rfl
+
+theorem scStep_source_ne_C {t u : SCTerm} (h : SCStep t u) : t ≠ .C := by
+  intro e; subst e; cases h
+
+theorem scStep_source_ne_CC {t u : SCTerm} (h : SCStep t u) : t ≠ .app .C .C := by
+  intro e; subst e
+  cases h with
+  | appL s => exact scStep_source_ne_C s rfl
+  | appR s => exact scStep_source_ne_C s rfl
+
+/-- A tower whose head is not `C C` is the base itself. -/
+theorem scIsTower_app_ne {b f w : SCTerm} (hf : f ≠ .app .C .C)
+    (hx : scIsTower b (.app f w) = true) : SCTerm.app f w = b := by
+  match f, hf, hx with
+  | .S, _, hx => exact of_decide_eq_true hx
+  | .C, _, hx => exact of_decide_eq_true hx
+  | .app .S _, _, hx => exact of_decide_eq_true hx
+  | .app .C .S, _, hx => exact of_decide_eq_true hx
+  | .app .C .C, h, _ => exact absurd rfl h
+  | .app .C (.app _ _), _, hx => exact of_decide_eq_true hx
+  | .app (.app _ _) _, _, hx => exact of_decide_eq_true hx
+
+/-- Towers over a normal base are normal: no step leaves one. -/
+theorem scIsTower_no_step (b : SCTerm) (hb : ∀ v, ¬ SCStep b v) :
+    ∀ {x u : SCTerm}, scIsTower b x = true → SCStep x u → False := by
+  intro x
+  induction x with
+  | S => intro u hx hs; cases hs
+  | C => intro u hx hs; cases hs
+  | app f w ihf ihw =>
+      intro u hx hs
+      by_cases hf : f = .app .C .C
+      · subst hf
+        have hw : scIsTower b w = true := hx
+        cases hs with
+        | appL s => exact scStep_source_ne_CC s rfl
+        | appR s => exact ihw hw s
+      · exact hb u ((scIsTower_app_ne hf hx) ▸ hs)
+
+/-- The C-fire embeds into the step relation. -/
+theorem scStepC_toStep {t u : SCTerm} (h : SCStepC t u) : SCStep t u := by
+  induction h with
+  | C_red x y z => exact SCStep.C_red x y z
+  | appL _ ih => exact SCStep.appL ih
+  | appR _ ih => exact SCStep.appR ih
+
+/-- **K1 — C-fires never create a `C C`.** -/
+theorem scStepC_CCs {t u : SCTerm} (h : SCStepC t u) : scCCs u ≤ scCCs t := by
+  induction h with
+  | C_red x y z =>
+      simp only [scCCs]
+      simp
+      repeat' split
+      all_goals (try simp_all)
+      all_goals omega
+  | appL s ih =>
+      have h1 := scStep_source_ne_C (scStepC_toStep s)
+      have h2 := scStep_result_ne_C (scStepC_toStep s)
+      simp only [scCCs]
+      simp
+      repeat' split
+      all_goals (try simp_all)
+      all_goals omega
+  | appR s ih =>
+      have h1 := scStep_source_ne_C (scStepC_toStep s)
+      have h2 := scStep_result_ne_C (scStepC_toStep s)
+      simp only [scCCs]
+      simp
+      repeat' split
+      all_goals (try simp_all)
+      all_goals omega
+
+/-- **K3 — C-fires create layers only by spending free prefabs**: the free count
+`scCCs − scLayers` never rises (stated without subtraction). -/
+theorem scStepC_free (b : SCTerm) (hb : ∀ v, ¬ SCStep b v) {t u : SCTerm} (h : SCStepC t u) :
+    scCCs u + scLayers b t ≤ scCCs t + scLayers b u := by
+  induction h with
+  | C_red x y z =>
+      simp only [scCCs, scLayers]
+      simp
+      repeat' split
+      all_goals (try simp_all)
+      all_goals omega
+  | appL s ih =>
+      have h1 := scStep_source_ne_C (scStepC_toStep s)
+      have h2 := scStep_result_ne_C (scStepC_toStep s)
+      have h3 := scStep_source_ne_CC (scStepC_toStep s)
+      have h4 := scStep_result_ne_CC (scStepC_toStep s)
+      simp only [scCCs, scLayers]
+      simp
+      repeat' split
+      all_goals (try simp_all)
+      all_goals omega
+  | appR s ih =>
+      have h1 := scStep_source_ne_C (scStepC_toStep s)
+      have h2 := scStep_result_ne_C (scStepC_toStep s)
+      have h5 : ¬ scIsTower b _ = true := fun hx => scIsTower_no_step b hb hx (scStepC_toStep s)
+      simp only [scCCs, scLayers]
+      simp
+      repeat' split
+      all_goals (try simp_all)
+      all_goals omega
+
+/-- S-fires at any depth, indexed by the duplicated argument. -/
+inductive SCStepS (x : SCTerm) : SCTerm → SCTerm → Prop
+  | S_red (f g : SCTerm) :
+      SCStepS x (.app (.app (.app .S f) g) x) (.app (.app f x) (.app g x))
+  | appL {t t' u : SCTerm} : SCStepS x t t' → SCStepS x (.app t u) (.app t' u)
+  | appR {t u u' : SCTerm} : SCStepS x u u' → SCStepS x (.app t u) (.app t u')
+
+theorem scStepS_toStep {x t u : SCTerm} (h : SCStepS x t u) : SCStep t u := by
+  induction h with
+  | S_red f g => exact SCStep.S_red f g x
+  | appL _ ih => exact SCStep.appL ih
+  | appR _ ih => exact SCStep.appR ih
+
+/-- Every step is a C-fire or an S-fire on some argument. -/
+theorem scStep_split {t u : SCTerm} (h : SCStep t u) : SCStepC t u ∨ ∃ x, SCStepS x t u := by
+  induction h with
+  | S_red f g x => exact Or.inr ⟨x, SCStepS.S_red f g⟩
+  | C_red x y z => exact Or.inl (SCStepC.C_red x y z)
+  | appL _ ih =>
+      rcases ih with h | ⟨x, h⟩
+      · exact Or.inl (SCStepC.appL h)
+      · exact Or.inr ⟨x, SCStepS.appL h⟩
+  | appR _ ih =>
+      rcases ih with h | ⟨x, h⟩
+      · exact Or.inl (SCStepC.appR h)
+      · exact Or.inr ⟨x, SCStepS.appR h⟩
+
+/-- **K2 — S-fires create `C C`s only by copying the duplicated argument** (plus at most
+two assembled from bare `C`s when that argument is `C` itself). -/
+theorem scStepS_CCs {x t u : SCTerm} (h : SCStepS x t u) :
+    scCCs u ≤ scCCs t + scCCs x + (if x = .C then 2 else 0) := by
+  induction h with
+  | S_red f g =>
+      simp only [scCCs]
+      simp
+      repeat' split
+      all_goals (try simp_all)
+      all_goals omega
+  | appL s ih =>
+      have h1 := scStep_source_ne_C (scStepS_toStep s)
+      have h2 := scStep_result_ne_C (scStepS_toStep s)
+      simp only [scCCs]
+      simp
+      repeat' split
+      all_goals (try simp_all)
+      all_goals omega
+  | appR s ih =>
+      have h1 := scStep_source_ne_C (scStepS_toStep s)
+      have h2 := scStep_result_ne_C (scStepS_toStep s)
+      simp only [scCCs]
+      simp
+      repeat' split
+      all_goals (try simp_all)
+      all_goals omega
+
+/-- **THE PREFAB LAW, assembled**: along any step, a rise in the `C C` count is an S-fire, and
+bounded by the copied argument. -/
+theorem sc_prefab_law {t u : SCTerm} (h : SCStep t u) (hup : scCCs t < scCCs u) :
+    ∃ x, SCStepS x t u ∧ scCCs u ≤ scCCs t + scCCs x + (if x = .C then 2 else 0) := by
+  rcases scStep_split h with hc | ⟨x, hs⟩
+  · exact absurd (scStepC_CCs hc) (Nat.not_le.mpr hup)
+  · exact ⟨x, hs, scStepS_CCs hs⟩
+
+theorem scTowerBase_no_step : ∀ v, ¬ SCStep scTowerBase v := by
+  intro v h
+  have := scSucc_complete h
+  simp [scSucc, scSuccRoot, scTowerBase] at this

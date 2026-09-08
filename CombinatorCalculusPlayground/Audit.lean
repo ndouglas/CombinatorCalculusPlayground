@@ -1207,3 +1207,22 @@ import CombinatorCalculusPlayground.Universality.OneRule
 
 /-- info: 'sc_tower_mint' does not depend on any axioms -/
 #guard_msgs in #print axioms sc_tower_mint
+
+-- Stage 363: THE PREFAB LAW — the kernel of the layer law (C23).
+/-- info: 'scStepC_CCs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms scStepC_CCs
+
+/-- info: 'scStepC_free' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms scStepC_free
+
+/-- info: 'scStepS_CCs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms scStepS_CCs
+
+/-- info: 'sc_prefab_law' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_prefab_law
+
+/-- info: 'scStep_split' does not depend on any axioms -/
+#guard_msgs in #print axioms scStep_split
+
+/-- info: 'scIsTower_no_step' depends on axioms: [propext] -/
+#guard_msgs in #print axioms scIsTower_no_step
