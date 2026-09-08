@@ -8732,3 +8732,42 @@ argument; for the context to recur exactly those extra copies must be consumed, 
 consuming a tower copy of height h burns h layers. Making "consumed" precise — a residual
 or provenance argument across a period, Stage 217's provenance machinery is the likely
 tool — is the open step.
+
+### Stage 364: THE COPY-FREE INCREMENT and THE ENGINE SEARCH — C23 survives its sharpest test yet
+
+Stage 363 ranked the disposal half of C23 first, resting on "minting copies the counter."
+Working the leaf accounting of a would-be transfer engine first showed that premise is
+FALSE, and then tested the law where a counterexample would actually live.
+
+THE ACCOUNTING. In an exact-context loop with s S-fires copying arguments x_i and c C-fires,
+leaves give Σ|x_i| = s + c + 2·ΣΔ, S-leaves give Σ countS(x_i) = s (each period copies exactly
+as many S's as it fires), and C-leaves give Σ countC(x_i) = c + 2·ΣΔ. A transfer engine
+(ΣΔ = 0) with one S-fire per period therefore copies an argument with EXACTLY ONE S and at
+least three C's including a `C C` — D-shaped. Nothing here forbids it.
+
+THE COPY-FREE INCREMENT (pinned, axiom-free): `sc_inc2 : C (C (C C)) u C ⟶³ C C u` for every
+u, so `C (C (C C)) N_k C ⟶³ N_{k+1}` (`sc_tower_inc2`). Three C-fires land a layer on a
+MIDDLE argument, spending one free `C C` (K3) and three bare `C`s, copying nothing. The
+counter need not be duplicated to be incremented; Stage 362's `sc_dup_mint` was one route,
+not the only one. The landed layer is undone by any further argument (`sc_inc2_undone`:
+`C (C (C C)) u C w ⟶⁴ C w u`), so the gadget must sit in argument position — which is
+exactly where a driver would place it. The disposal argument as sketched in Stage 363 is
+therefore incomplete: what a transfer engine must dispose of is not a copy of B but the
+SECOND COPY of whatever S-fire supplied the 5-leaf prefab, and that copy contains no tower.
+
+THE ENGINE SEARCH (`probes/stage364_engine_search.lean`): the Stage-362 loop detector over
+an alphabet built for engines — S, C, `C C`, `C C C`, both increment prefabs (`C (C C) C` and
+`C (C (C C))`), and SEVEN D-shaped drivers `S p q` with p, q ∈ {C, C C, C (C C)} (13 atoms, so
+5 macro leaves reach ~25 real leaves of machinery, well past the earlier censuses),
+junk-tolerant, uniform over a 3-point grid, 150 fires:
+ · one counter, ≤4 macro leaves: 44,980 contexts, 5,808 uniform loops, all total Δ = −1;
+ · two counters, ≤5 macro leaves: 625,458 contexts, 192,424 uniform loops, total Δ = −3
+   (119,434) or −1 (72,990); loops with total Δ ≥ 0: ZERO.
+With the copy-free prefab available and every small D-shaped driver on the menu, no context
+nets a layer. C23 (THE LAYER LAW) now rests on 270,000 loops across four censuses and on
+the pinned kernel (K1–K3). What it still lacks is the proof of the disposal half, whose
+correct form is now clear: **in an exact-context loop, the second copy made by each S-fire
+must be consumed, and consuming it costs at least as many C-fires as it holds `C`s — and
+those C-fires are permutations that disturb the very frame the landed layer needs.** The
+`sc_inc2_undone` shape is the mechanism: the prefab lands a layer only when nothing follows
+it, and a driver that keeps running must put something after it.

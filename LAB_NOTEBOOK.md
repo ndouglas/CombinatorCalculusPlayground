@@ -8350,3 +8350,26 @@ incremental value.
   tower copy of height h costs h layer-burns (Stage 217 provenance tools); (2) a per-fire
   layer/leaf potential that is monotone on exact loops; (3) re-census with junk allowed
   modulo a bounded context change.
+
+## 2026-09-08 — Stage 364: the copy-free increment; the engine search; C23 holds at 625k contexts
+
+- Two hundred forty-six autonomous stages (119–364). Leaf accounting of a transfer engine:
+  Σ|x_i| = s + c + 2ΣΔ, Σ countS(x_i) = s, Σ countC(x_i) = c + 2ΣΔ — a one-S-fire transfer
+  engine copies a D-shaped argument (one S, ≥3 C's, a `C C`). Not forbidden by counting.
+- PINNED (axiom-free): `sc_inc2 : C (C (C C)) u C ⟶³ C C u` — a layer landed by C-fires alone,
+  no copy of the counter; `sc_tower_inc2`; `sc_inc2_undone` (any following argument undoes
+  it). Corrects Stage 363's disposal premise: what must be disposed of is the S-fire's second
+  copy of the PREFAB SUPPLIER, not a copy of B.
+- THE ENGINE SEARCH: loop detector over 13 atoms (S, C, CC, CCC, INC, INC2, D, six more
+  `S p q` drivers), junk-tolerant, 3-point grid. One counter ≤4 macro leaves: 44,980
+  contexts, 5,808 loops, all Δ=−1. Two counters ≤5 macro leaves: 625,458 contexts, 192,424
+  loops, Δ ∈ {−1, −3}, none ≥ 0. Run detached (~35 min).
+- Reading: C23 survives with the copy-free prefab and every small driver available. The
+  disposal half's correct statement: the second copy of the prefab supplier must be consumed
+  by C-fires, and those permutations put arguments after the landed prefab — `sc_inc2_undone`
+  is the mechanism to formalize.
+- Ranking: (1) formalize "argument-position layer landing is final": a layer created in
+  argument position with nothing after it survives while the frame is inert — and a frame
+  that fires must feed it an argument (the `_undone` law generalized); (2) the S-count identity
+  Σ countS(x_i) = s as a pinned theorem about exact recurrences (needs a Lean notion of
+  context recurrence); (3) 6-macro-leaf engine search with a reduced 8-atom alphabet.

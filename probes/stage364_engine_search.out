@@ -1,0 +1,8 @@
+(3, true)
+ENGINE SEARCH ONE-COUNTER (≤4 macro leaves, 13 atoms): 44980 contexts, 5808 uniform loops
+  total Δheight per period = -1: 5808 loops
+  loops with total Δ ≥ 0: 0
+ENGINE SEARCH TWO-COUNTER (≤5 macro leaves, 13 atoms): 625458 contexts, 192424 uniform loops
+  total Δheight per period = -3: 119434 loops
+  total Δheight per period = -1: 72990 loops
+  loops with total Δ ≥ 0: 0
