@@ -11002,3 +11002,33 @@ theorem scTowerBase_no_step : ∀ v, ¬ SCStep scTowerBase v := by
   intro v h
   have := scSucc_complete h
   simp [scSucc, scSuccRoot, scTowerBase] at this
+
+-- ## Stage 364: THE COPY-FREE INCREMENT — a layer landed by C-fires alone, no copy of the counter.
+-- Stage 362's minting fire copies the counter (`sc_dup_mint`). It need not: the prefab
+-- `C (C (C C))` with a spare `C` lands a layer on a MIDDLE argument in three C-fires,
+-- `C (C (C C)) u C ⟶³ C C u`, consuming one free `C C` (K3) and three bare `C`s, copying
+-- nothing. So the disposal half of C23 cannot rest on "minting copies the counter": a
+-- transfer engine only has to deliver this 5-leaf prefab beside B once per period, and
+-- what it must dispose of is the second copy of whatever S-fire supplied the prefab.
+
+/-- The copy-free increment prefab `C (C (C C))`. -/
+def scInc2 : SCTerm := .app .C (.app .C (.app .C .C))
+
+/-- **Copy-free increment**: `C (C (C C)) u C ⟶³ C C u`, for every u. -/
+theorem sc_inc2 (u : SCTerm) :
+    RS.SC.StepsN 3 (.app (.app scInc2 u) .C) (.app (.app .C .C) u) :=
+  RS.StepsN.tail (SCStep.C_red (.app .C (.app .C .C)) u .C)
+  (RS.StepsN.tail (SCStep.C_red (.app .C .C) .C u)
+  (RS.StepsN.tail (SCStep.C_red .C u .C)
+  (RS.StepsN.refl _)))
+
+/-- On a tower: `C (C (C C)) N_k C ⟶³ N_{k+1}`. -/
+theorem sc_tower_inc2 (k : Nat) :
+    RS.SC.StepsN 3 (.app (.app scInc2 (scTower k)) .C) (scTower (k + 1)) :=
+  sc_inc2 (scTower k)
+
+-- With anything after it the landed layer is undone: `C (C (C C)) u C w ⟶⁴ C w u`.
+theorem sc_inc2_undone (u w : SCTerm) :
+    RS.SC.StepsN 4 (.app (.app (.app scInc2 u) .C) w) (.app (.app .C w) u) :=
+  RS.StepsN.trans (scStepsN_appL w (sc_inc2 u))
+    (RS.StepsN.tail (SCStep.C_red .C u w) (RS.StepsN.refl _))

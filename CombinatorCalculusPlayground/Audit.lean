@@ -1226,3 +1226,10 @@ import CombinatorCalculusPlayground.Universality.OneRule
 
 /-- info: 'scIsTower_no_step' depends on axioms: [propext] -/
 #guard_msgs in #print axioms scIsTower_no_step
+
+-- Stage 364: the copy-free increment — a layer landed by C-fires alone.
+/-- info: 'sc_inc2' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_inc2
+
+/-- info: 'sc_inc2_undone' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_inc2_undone
