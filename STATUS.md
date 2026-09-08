@@ -1097,7 +1097,10 @@ proof would make {S,C} reachability DECIDABLE via the frontier
 equivalence. THE LINE (Stage 255, `sc_mt5T_line`): the
 climber's reachable set is totally ordered by reduction — one infinite
 road; corridors are lines, storms are trees that never descend, and
-confluence makes even the trees rejoin. THE LAYER LAW (Stage 362, C23): minting a `C C` onto a tower is free and pinned
+confluence makes even the trees rejoin. THE PREFAB LAW (Stage 363, C23's kernel, pinned): C-fires never create a `C C`
+(`scStepC_CCs`) and never raise the free-prefab count `scCCs − scLayers`
+(`scStepC_free`); S-fires create `C C`s only as copies of their duplicated argument
+(`scStepS_CCs`, `sc_prefab_law`). Layers are copied and moved, never made. THE LAYER LAW (Stage 362, C23): minting a `C C` onto a tower is free and pinned
 (`sc_dup_mint`: `D N_k ⟶² C N_{k+1} N_k`, a copy of the old counter beside the new),
 but a LOOP DETECTOR census (context recurrence with height delta, 9,776 uniform
 loops at ≤5 macro leaves) finds every exact-context loop strictly LOSES total tower

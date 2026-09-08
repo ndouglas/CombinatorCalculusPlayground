@@ -8686,3 +8686,49 @@ C23 ⟹ C22: a Minsky transfer loop needs net 0 and an increment loop needs net 
 exists, so two counters cannot be independently driven under a forced schedule. C23 is the
 single-clock lemma in its sharpest form to date: a conservation-with-loss law for the one
 kind of data {S,C} counters are made of.
+
+### Stage 363: THE PREFAB LAW — the kernel of the layer law, pinned
+
+Stage 362 ranked first: pin the one-step structural claim behind C23. Done, and the claim
+came out cleaner than sketched. Count two things in a term: `scCCs t`, the occurrences of
+the node `C C` anywhere, and `scLayers b t`, the occurrences of `(C C) w` with `w` a tower
+over base `b` — nested, so a tower of height k contributes k, and every layer is in
+particular a `C C`. Then track every fire (Stage 363 section of `SCDecidability.lean`; six
+new `Audit.lean` pins; build clean, zero warnings):
+
+ · **K1 — C-fires never create a `C C`**: `scStepC_CCs : SCStepC t u → scCCs u ≤ scCCs t`.
+   A C-fire permutes or burns; the only `C C` it can assemble (`C C y C → C C y`) is one it
+   just took apart.
+ · **K2 — S-fires create `C C`s only by copying**: `scStepS_CCs : SCStepS x t u →
+   scCCs u ≤ scCCs t + scCCs x + (if x = C then 2 else 0)`, where `SCStepS x` is the S-fire
+   at any depth indexed by its duplicated argument `x` (new). The new `C C`s are the copies
+   inside `x`, plus at most two assembled from bare `C`s in the degenerate case `x = C`.
+ · **K3 — C-fires create layers only by spending FREE prefabs**: `scStepC_free :
+   scCCs u + scLayers b t ≤ scCCs t + scLayers b u` (the free count `scCCs − scLayers` never
+   rises under a C-fire), for any base `b` that is normal. So the inc gadget `C (C C) y N →
+   C C N y` does not make a layer from nothing: it converts a free `C C` into one.
+ · **The prefab law assembled** (`sc_prefab_law`): any step that RAISES the `C C` count is
+   an S-fire, and the rise is bounded by the `C C`s inside its copied argument. Supporting:
+   `scStep_split` (every step is a C-fire or an S-fire on some argument, axiom-free),
+   `scIsTower_no_step` (towers over a normal base are normal), and the little grammar of
+   steps (results are applications, never `C` and never the bare node `C C`).
+
+What the law says about counters: EVERY layer a machine ever puts on a tower traces back to
+a `C C` that an S-fire copied out of its argument. Layers cannot be made; they can only be
+copied and then moved by permutation onto a tower. That is the mechanism behind the
+loop detector's census (Stage 362): to net a layer, a loop must copy `C C`s, and the
+copies come embedded in whatever argument was duplicated — in the natural drivers that
+argument is the driver `D` itself (which is why `D D` regenerates) or the counter (which
+is why minting leaves a copy of the counter behind, `sc_dup_mint`).
+
+A bound that is NOT true, found while pinning: "a C-fire creates at most one layer". A
+single C-fire can land a prefab inside a subterm AND complete that subterm into a tower
+under an enclosing free `C C`, for two at once (the failing congruence case). Dropped;
+K3 is the correct statement — layers are paid for one-to-one by free prefabs, however many.
+
+What remains for C23 (the layer law proper): the DISPOSAL half. In an exact-context loop,
+the S-fire copies that supply the prefabs also copy whatever else sits in the duplicated
+argument; for the context to recur exactly those extra copies must be consumed, and
+consuming a tower copy of height h burns h layers. Making "consumed" precise — a residual
+or provenance argument across a period, Stage 217's provenance machinery is the likely
+tool — is the open step.

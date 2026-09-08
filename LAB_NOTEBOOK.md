@@ -8325,3 +8325,28 @@ incremental value.
   with x the tower" is a one-step structural lemma (case analysis on `SCStep`), pinnable now;
   (2) the disposal cost lemma (burning a copy of height h takes ≥ h layer-fires) — the hard
   half; (3) relax "exact recurrence" to "recurrence modulo bounded junk" and re-census.
+
+## 2026-09-08 — Stage 363: THE PREFAB LAW pinned — layers are copied, never made
+
+- Two hundred forty-five autonomous stages (119–363). Pinned the kernel of C23 as an exact
+  accounting law on two counts, `scCCs` (all `C C` nodes) and `scLayers b` (the `C C`s
+  sitting on towers over `b`, nested): K1 `scStepC_CCs` (C-fires never create a `C C`),
+  K2 `scStepS_CCs` (S-fires create `C C`s only as copies of the duplicated argument, plus
+  ≤2 assembled from bare `C`s when that argument is `C`), K3 `scStepC_free` (C-fires never
+  raise the FREE count `scCCs − scLayers`: a layer is paid for by a prefab), and
+  `sc_prefab_law` (a rise in `C C`s is an S-fire, bounded by its copied argument). New
+  relation `SCStepS x` (S-fire at any depth indexed by the copied argument); `scStep_split`
+  (every step is a C-fire or an S-fire, axiom-free); `scIsTower_no_step`. All by induction on
+  the fire with the congruence cases closed by three facts about step results (they are
+  applications, never `C`, never the bare node `C C`) and one about sources (towers and `C C`
+  do not step). Six new Audit pins; build clean.
+- FALSE, caught by the checker: "a C-fire creates at most one layer" — an inner prefab
+  landing can coincide with completing a tower under an enclosing free `C C`. Dropped.
+- Reading: layers cannot be made, only COPIED (by S) and MOVED (by C). This is why minting
+  leaves a counter copy (`sc_dup_mint`) and why `D D` regenerates (it copies itself). The
+  loop detector's "every loop loses layers" is the shadow of the still-unproved DISPOSAL half:
+  extra copies made while minting must be burned for the context to recur.
+- Ranking: (1) the disposal half — define per-period provenance for copies and show a
+  tower copy of height h costs h layer-burns (Stage 217 provenance tools); (2) a per-fire
+  layer/leaf potential that is monotone on exact loops; (3) re-census with junk allowed
+  modulo a bounded context change.
