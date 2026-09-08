@@ -1,0 +1,53 @@
+[(1, true), (2, true), (3, true), (4, true)]
+(16, true, "C (C C C) (C C C) (C C (C C (C (C C S) (C C S))))")
+[(0, 11, ([], []), "C C (S C)"),
+ (1, 7, ([], [0]), "C (C (C C S) (C C S)) C"),
+ (2, 7, ([], [1]), "C (C C (C (C C S) (C C S))) C"),
+ (3, 7, ([], [2]), "C (C C (C C (C (C C S) (C C S)))) C")]
+(62,
+ [([2], [2]), ([1], [2]), ([0], [2]), ([], [2]), ([0], [2]), ([], [2]), ([0], [2]), ([0], [1]), ([0], [0]), ([0], [])])
+layouts: 49976
+hits: transfer=615  B+=0  B+any=0
+STABLE hits (end state still (a-1,b+1) on the whole grid): 0
+B-KEPT hits (end state reads B = b+1 on the whole grid, any A): 0
+-- unstable transfer hits: final states at (2,2) (first 40):
+  A (S C C (C C)) B C   fires=[4, 4, 4, 4, 4, 4]   final(2,2)=[C (C C (C C (C (C C S) (C C S)))) (C (C C C) (C C C)), ([0], [2]), nf=true]
+  A (S C C (C C)) B S   fires=[4, 4, 4, 4, 4, 4]   final(2,2)=[S (C C (C C (C (C C S) (C C S)))) (C (C C C) (C C C)), ([0], [2]), nf=true]
+  A (S C S (C C)) B C   fires=[4, 4, 4, 4, 4, 4]   final(2,2)=[C (C (C C S) (C C S)) (C (C C S) (C C S)), ([], [0, 0]), nf=true]
+  A (S C S (C C)) B S   fires=[4, 4, 4, 4, 4, 4]   final(2,2)=[S (C C (C (C C S) (C C S))) (S S (C C (C (C C S) (C C S)))), ([], [1, 1]), nf=true]
+  A (C C C (C C)) B C   fires=[4, 4, 4, 4, 4, 4]   final(2,2)=[C (C C (C C (C (C C S) (C C S)))) (C (C C C) (C C C)), ([0], [2]), nf=true]
+  A (C C C (C C)) B S   fires=[4, 4, 4, 4, 4, 4]   final(2,2)=[S (C C (C C (C (C C S) (C C S)))) (C (C C C) (C C C)), ([0], [2]), nf=true]
+  A (C C S (C C)) B C   fires=[4, 4, 4, 4, 4, 4]   final(2,2)=[C (C C (C C (C (C C S) (C C S)))) (C (C C C) (C C C)), ([0], [2]), nf=true]
+  A (C C S (C C)) B S   fires=[4, 4, 4, 4, 4, 4]   final(2,2)=[S (C S (C C (C (C C S) (C C S)))) (C (C C C) (C C C)), ([0], [1]), nf=true]
+  A (C (C C) (C C)) B C   fires=[3, 3, 3, 3, 3, 3]   final(2,2)=[C (C C (C (C C C) (C C C))) (C C (C (C C S) (C C S))), ([1], [1]), nf=true]
+  A (C (C C) (C C)) B S   fires=[3, 3, 3, 3, 3, 3]   final(2,2)=[S (C C (C (C C C) (C C C))) (C C (C (C C S) (C C S))), ([1], [1]), nf=true]
+  A (C (C C) (C S)) B C   fires=[3, 3, 3, 3, 3, 3]   final(2,2)=[C (C C (C (C C C) (C C C))) (C C (C (C C S) (C C S))), ([1], [1]), nf=true]
+  A (C (C C) (C S)) B S   fires=[3, 3, 3, 3, 3, 3]   final(2,2)=[S (C S (C (C C C) (C C C))) (C C (C (C C S) (C C S))), ([0], [1]), nf=true]
+  A (C (C C) (S C)) B C   fires=[3, 3, 3, 3, 3, 3]   final(2,2)=[C (C (C C (C C (C (C C S) (C C S)))) (C (C C C) (C C C))) (C C (C (C C S) (C C S))), ([0], [2, 1]), nf=true]
+  A (C (C C) (S C)) B S   fires=[3, 3, 3, 3, 3, 3]   final(2,2)=[S (C (C C (C C (C (C C S) (C C S)))) (C (C C C) (C C C))) (C C (C (C C S) (C C S))), ([0], [2, 1]), nf=true]
+  A (C (C C) (S S)) B C   fires=[3, 3, 3, 3, 3, 3]   final(2,2)=[C (C (C (C C C) (C C C)) (C C (C (C C S) (C C S)))) (C C (C (C C S) (C C S))), ([0], [1, 1]), nf=true]
+  A (C (C C) (S S)) B S   fires=[3, 3, 3, 3, 3, 3]   final(2,2)=[S (S (C (C C C) (C C C)) (C C (C (C C S) (C C S)))) (C C (C (C C S) (C C S))), ([0], [1, 1]), nf=true]
+  A (S (C C) C C) B C   fires=[5, 5, 5, 5, 5, 5]   final(2,2)=[C (C C (C C (C (C C S) (C C S)))) (C (C C C) (C C C)), ([0], [2]), nf=true]
+  A (S (C C) C C) B S   fires=[5, 5, 5, 5, 5, 5]   final(2,2)=[S (C C (C C (C (C C S) (C C S)))) (C (C C C) (C C C)), ([0], [2]), nf=true]
+  A (S (S C) C C) B C   fires=[5, 5, 5, 5, 5, 5]   final(2,2)=[C (C C (C C (C (C C S) (C C S)))) (C (C C C) (C C C)), ([0], [2]), nf=true]
+  A (S (S C) C C) B S   fires=[5, 5, 5, 5, 5, 5]   final(2,2)=[S (C C (C C (C (C C S) (C C S)))) (C (C C C) (C C C)), ([0], [2]), nf=true]
+  A (S (S C C) S) C B   fires=[8, 8, 8, 8, 8, 8]   final(2,2)=[C (C (C C) (C (C C C) (C C C))) (C C (C C (C (C C S) (C C S)))), ([0], [2]), nf=true]
+  A (S (S C C) C) C B   fires=[8, 8, 8, 8, 8, 8]   final(2,2)=[C (C C (C (C C C) (C C C))) (C C (C C (C (C C S) (C C S)))), ([1], [2]), nf=true]
+  A (C (C (C C))) B (S S)   fires=[4, 4, 4, 4, 4, 4]   final(2,2)=[S (C (C C C) (C C C)) (C (C (C C C) (C C C)) (C C (C (C C S) (C C S)))), ([0, 0], [1]), nf=true]
+  A (C (C (C C))) B (S C)   fires=[4, 4, 4, 4, 4, 4]   final(2,2)=[C (C (C C C) (C C C)) (C (C (C C C) (C C C)) (C C (C (C C S) (C C S)))), ([0, 0], [1]), nf=true]
+  A (C (C (C C))) B (C S)   fires=[4, 4, 4, 4, 4, 4]   final(2,2)=[S (C (C C C) (C C C)) (C C (C C (C (C C S) (C C S)))), ([0], [2]), nf=true]
+  A (C (C (C C))) B (C C)   fires=[4, 4, 4, 4, 4, 4]   final(2,2)=[C (C (C C C) (C C C)) (C C (C C (C (C C S) (C C S)))), ([0], [2]), nf=true]
+  A (C C (C C)) (S C) B   fires=[6, 6, 6, 6, 6, 6]   final(2,2)=[C (C (C C) (C (C C C) (C C C))) (C C (C C (C (C C S) (C C S)))), ([0], [2]), nf=true]
+  A (C C (C C)) (C C) B   fires=[6, 6, 6, 6, 6, 6]   final(2,2)=[C (C C (C (C C C) (C C C))) (C C (C C (C (C C S) (C C S)))), ([1], [2]), nf=true]
+  A (S C C C) (S C) B   fires=[7, 7, 7, 7, 7, 7]   final(2,2)=[C (C (C C) (C (C C C) (C C C))) (C C (C C (C (C C S) (C C S)))), ([0], [2]), nf=true]
+  A (S C C C) (C C) B   fires=[7, 7, 7, 7, 7, 7]   final(2,2)=[C (C C (C (C C C) (C C C))) (C C (C C (C (C C S) (C C S)))), ([1], [2]), nf=true]
+  A (C (C C) S) B (S S)   fires=[3, 3, 3, 3, 3, 3]   final(2,2)=[S (C (C C C) (C C C)) (S (C C (C (C C S) (C C S))) (C (C (C C S) (C C S)) C)), ([0], [1, 0]), nf=true]
+  A (C (C C) S) B (S C)   fires=[3, 3, 3, 3, 3, 3]   final(2,2)=[C (C (C C C) (C C C)) (C (C C (C (C C S) (C C S))) (C (C (C C S) (C C S)) C)), ([0], [1, 0]), nf=true]
+  A (C (C C) S) B (C S)   fires=[3, 3, 3, 3, 3, 3]   final(2,2)=[S (C (C C C) (C C C)) (C (C S) (C C (C (C C S) (C C S)))), ([0], [1]), nf=true]
+  A (C (C C) S) B (C C)   fires=[3, 3, 3, 3, 3, 3]   final(2,2)=[C (C (C C C) (C C C)) (C (C C) (C C (C (C C S) (C C S)))), ([0], [1]), nf=true]
+  A (C (C C) C) B (S S)   fires=[3, 3, 3, 3, 3, 3]   final(2,2)=[S (C (C C C) (C C C)) (C (C (C C C) (C C C)) (C C (C (C C S) (C C S)))), ([0, 0], [1]), nf=true]
+  A (C (C C) C) B (S C)   fires=[3, 3, 3, 3, 3, 3]   final(2,2)=[C (C (C C C) (C C C)) (C (C (C C C) (C C C)) (C C (C (C C S) (C C S)))), ([0, 0], [1]), nf=true]
+  A (C (C C) C) B (C S)   fires=[3, 3, 3, 3, 3, 3]   final(2,2)=[S (C (C C C) (C C C)) (C C (C C (C (C C S) (C C S)))), ([0], [2]), nf=true]
+  A (C (C C) C) B (C C)   fires=[3, 3, 3, 3, 3, 3]   final(2,2)=[C (C (C C C) (C C C)) (C C (C C (C (C C S) (C C S)))), ([0], [2]), nf=true]
+  A (C C) B (S (S S C))   fires=[2, 2, 2, 2, 2, 2]   final(2,2)=[C (C (C (C C C) (C C C)) (C (C (C C C) (C C C)) (C C (C (C C S) (C C S))))) (C (C C S) (C C S)), ([0, 0], [1, 0]), nf=true]
+  A (C C) B (S (S S S))   fires=[2, 2, 2, 2, 2, 2]   final(2,2)=[C (S (C (C C C) (C C C)) (C (C (C C C) (C C C)) (C C (C (C C S) (C C S))))) (C (C C S) (C C S)), ([0, 0], [1, 0]), nf=true]

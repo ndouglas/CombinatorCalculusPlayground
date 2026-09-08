@@ -96,14 +96,25 @@ structure Hit where
   layout : Layout
   kind : String          -- "transfer" (A-1,B+1) | "B+" (B+1, A unchanged) | "B+any" (B+1, A present)
   fires : List Nat
+  stable : Bool          -- the trace END (normal form or fuel) still reads (a-1, b+1) at every grid point
+  bKept : Bool           -- weaker: the END reads B = b+1 at every grid point, whatever became of A
+  finals : List String   -- rendered final term at (2,2), and its heights
 deriving Inhabited
 
 def scanLayout (l : Layout) (fuel cap : Nat) : Option Hit := Id.run do
   let mut best : Option String := none
   let mut fires : List Nat := []
   let mut allGrid := true
+  let mut stable := true
+  let mut bKept := true
+  let mut finals : List String := []
   for (a, b) in grid do
     let tr := scLeftTrace cap (l.build a b) fuel
+    let fin := tr.getLastD .S
+    let (fa, fb) := heights fin
+    if !(fa == [a-1] && fb == [b+1]) then stable := false
+    if !(fb == [b+1]) then bKept := false
+    if (a, b) == (2, 2) then finals := [scRender fin, s!"{(fa, fb)}", s!"nf={scSucc fin == []}"]
     let mut found : Option (String × Nat) := none
     let mut i := 0
     for t in tr do
@@ -129,7 +140,7 @@ def scanLayout (l : Layout) (fuel cap : Nat) : Option Hit := Id.run do
                      else some "B+any"
   if allGrid then
     match best with
-    | some k => return some { layout := l, kind := k, fires := fires }
+    | some k => return some { layout := l, kind := k, fires := fires, stable := stable, bKept := bKept, finals := finals }
     | none => return none
   else return none
 
@@ -153,9 +164,16 @@ def search (maxSingle maxPair fuel cap : Nat) : IO Unit := do
     | none => pure ()
   let count (k : String) := hits.filter (·.kind == k) |>.size
   IO.println s!"hits: transfer={count "transfer"}  B+={count "B+"}  B+any={count "B+any"}"
-  for k in ["transfer", "B+", "B+any"] do
-    IO.println s!"-- {k} (first 40):"
-    for h in (hits.filter (·.kind == k)).toList.take 40 do
-      IO.println s!"  {h.layout.render}   fires={h.fires}"
+  let stableHits := hits.filter (·.stable)
+  IO.println s!"STABLE hits (end state still (a-1,b+1) on the whole grid): {stableHits.size}"
+  for h in stableHits.toList.take 60 do
+    IO.println s!"  {h.layout.render}   fires={h.fires}   final(2,2)={h.finals}"
+  let kept := hits.filter (·.bKept)
+  IO.println s!"B-KEPT hits (end state reads B = b+1 on the whole grid, any A): {kept.size}"
+  for h in kept.toList.take 60 do
+    IO.println s!"  {h.layout.render}   fires={h.fires}   final(2,2)={h.finals}"
+  IO.println "-- unstable transfer hits: final states at (2,2) (first 40):"
+  for h in (hits.filter (fun h => h.kind == "transfer" && !h.stable)).toList.take 40 do
+    IO.println s!"  {h.layout.render}   fires={h.fires}   final(2,2)={h.finals}"
 
-#eval search 8 7 120 800
+#eval search 7 6 120 800

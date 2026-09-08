@@ -8571,3 +8571,71 @@ interference is forced, that IS C22 — formalize the single-clock bound; (3) th
 map update either way. The counter-cleanliness results (inc/dec/collect/dispatch) are
 worth Lean-pinning regardless — they are true, small, and correct the junk-accumulation
 framing.
+
+### Stage 361: the forced two-counter probe — sequential composition is FREE, the loop is the wall; counters PINNED
+
+The experiment Stage 360 ranked first, run three ways under the FORCED (leftmost-outermost)
+schedule, using the repo's own `scSucc` as the reducer (its head is the leftmost redex — no
+separate simulator this time; probe scripts are committed under `probes/`).
+
+FIRST, A CORRECTION TO STAGE 360. The collect residue of `N_k D D` is NOT the 11-leaf
+`C D D`: under leftmost reduction — and by confluence (`SCConfluence.lean`) the normal
+form is unique whatever the schedule — `N_k D D ⟶* N_0` in `16 + 7k` fires. The k-independent
+residue is the ZERO NUMERAL ITSELF, 7 leaves. The `D D` driver is a RESET: it counts the
+head counter down to zero and burns itself out. Stage 360's k-independence claim stands;
+its residue was mis-recorded.
+
+THE CLEAN GADGETS ARE NOW THEOREMS, uniform in k (the tower is an opaque subterm in every
+fire, so one explicit chain proves all k), pinned in `Audit.lean`:
+ · `sc_tower_inc k` : `C (C C) C · N_k ⟶² N_{k+1}` — axiom-free.
+ · `sc_tower_peel k` : `N_{k+1} D D ⟶⁷ N_k D D` — axiom-free.
+ · `sc_tower_ride k w` : `N_{k+1} D D w ⟶⁷ N_k D D w` — axiom-free. The peel is a HEAD
+   operation; anything to the right rides along untouched.
+ · `sc_tower_collect k` : `N_k D D ⟶* N_0` — by induction on k over the peel, base case the
+   16-fire forced burn `base D D ⟶¹⁶ base` (chain-certified). [propext, Quot.sound].
+ · `sc_zero_dispatch w` : `base w ⟶³ w (C C C) C` — the zero counter hands control to its
+   argument. `sc_zero_dispatch_nonzero u` : `base (C C u) ⟶⁷ C u C` — axiom-free.
+ · `sc_countdown_dispatch a b` : `N_a D D N_{b+1} ⟶* C N_b C`, a NORMAL FORM, for all a, b.
+
+THREE PROBES. (1) THE CONTEXT CENSUS: all 22,666 two-hole contexts of ≤6 leaves, holes
+filled with two towers over DISTINCT bases (identity-tracked, so a `C`-swap is not mistaken
+for a lockstep event), leftmost-marched over an 8-point (a,b) grid, every change of the
+(A-height, B-height) state recorded with its residual context. Result: every context whose
+event chain touches BOTH counters with single-counter moves (344 of them) does so by
+CONSUMING the towers as combinators — the head `C C` of a tower with spine arguments fires
+as a permuter — and every such chain ends in lockstep or loss. At this size there is no
+non-degenerate two-counter step. (2) THE SEQUENTIAL FACTS, then pinned as above: a counter
+is operated on only at the HEAD; with `D D` as driver a second counter to the right is a
+passenger (`sc_tower_ride`); when A hits zero the base dispatches on B, which is
+decremented ONCE and parked in a normal form. So under the forced schedule the program
+"while A>0: A-- ; then B-- ; halt" is a theorem. The member-held pair `S (N_a D D) (N_b D D)`
+under leftmost runs A to zero, then B to zero: STARVATION order, not lockstep — the
+Stage-171 two clocks tick sequentially when the schedule is forced. (3) THE TRANSFER SEARCH:
+layouts `A M B`, `A B M`, `A M B M'`, `A M M' B`, `A B M M'` with A at the head, machinery
+M, M' over all {S,C} terms (single member ≤7 leaves, pairs ≤6 leaves total), leftmost-marched
+120 fires over a 6-point grid, asking whether B EVER gains a layer while A is still present.
+Result: 49,976 layouts; 615 reach a TRANSIENT transfer state — B reads b+1 while A reads
+a-1 — uniformly over the grid, and every one of them does it the same way: the machinery
+carries a `C C` PREFAB (`A (C C) B M`, `A (C (C C) C) B M`, `A (S (C C) C C) B M`, …) which
+A's peel permutes onto B's head; the prefab-topped B is then a `C C`-headed term WITH SPINE
+ARGUMENTS, so it fires as a permuter within a few fires and the layer is gone. STABLE
+transfers — end state (normal form or fuel) still reading (a-1, b+1) — ZERO of 615. The
+weaker "B ends at b+1 whatever became of A": 0 of 615. Typical end state: A burned to
+zero, B back at b, everything a normal form. The classes "B+ with A unchanged" and "B+ with A
+merely present" are EMPTY: B never gains a layer except at A's expense of exactly one — the
+only way a `C C` ever reaches B is A's peel permuting a prefab, never a minted one.
+
+THE READING. C22's "independence" splits in two. INDEPENDENCE-AS-SEQUENCING (operate on A,
+then on B, each untouched while the other is worked) is FREE and now pinned. What is missing
+is INDEPENDENCE-AS-RETURN: after operating on B, control must come back to A with B's new
+value preserved — the LOOP. The head-counter architecture forces the operand to be the head
+and the driver to be its arguments; the driver regenerates itself (`D D → C C D (C C D) …`)
+by burning the layer it peels, and a transfer (peel A, prepend to B) needs a `C C` layer
+MINTED per step and routed onto B rather than burned. Under the forced schedule every
+minted `C C` in the census fires as a permuter before it can land on a tower. That is the
+gadget-level shape of the lockstep law: S-fires mint, C-fires burn, and leftmost order
+burns first. C22 is refined to: **{S,C} under a forced schedule admits clean one-counter
+loops and clean sequential two-counter programs, but no two-counter step that RETURNS to
+the first counter with the second incremented** (the transfer step). Refuting C22 now
+means exhibiting one transfer step; proving it means showing a minted `C C` cannot be
+parked on a tower before the leftmost schedule fires it.

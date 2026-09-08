@@ -8268,3 +8268,38 @@ incremental value.
   the single-clock bound (C22); (3) Lean-pin the clean counter gadgets regardless (true,
   small, correct the junk framing). Discipline held: simulator validated against pinned
   theorems before trusting it; every claim marked empirical vs pinned.
+
+## 2026-09-08 — Stage 361: the forced two-counter probe; sequencing free, the loop is the wall
+
+- Two hundred forty-three autonomous stages (119–361). Ran Stage 360's ranked-first
+  experiment three ways under the forced (leftmost) schedule, using the repo's own `scSucc`
+  as the reducer (head = leftmost redex) instead of a separate simulator; probe scripts
+  committed under `probes/` (`lake env lean probes/<file>`), a first — Stage 360's simulator
+  was never committed.
+- CORRECTION to Stage 360: the collect residue of `N_k D D` is the zero numeral `N_0` (7
+  leaves) in `16 + 7k` fires, not the 11-leaf `C D D`; confluence makes the normal form
+  schedule-independent, so the ledger entry was mis-recorded. `D D` is a RESET driver.
+- PINNED (`SCDecidability.lean` Stage 361 section, six new `Audit.lean` pins, build clean, zero
+  warnings): `sc_tower_inc` (⟶²), `sc_tower_peel` (⟶⁷), `sc_tower_ride` (a passenger to the
+  right of the driver is untouched), all axiom-free and UNIFORM in k; `sc_tower_collect`
+  (`N_k D D ⟶* N_0`, induction on k, base case a 16-fire forced chain); `sc_zero_dispatch`
+  (`base w ⟶³ w (C C C) C`), `sc_zero_dispatch_nonzero` (`base (C C u) ⟶⁷ C u C`);
+  `sc_countdown_dispatch a b : N_a D D N_{b+1} ⟶* C N_b C` (normal form) — the program
+  "while A>0: A--; then B--; halt" is a theorem for all a, b.
+- PROBE 1, context census: all 22,666 two-hole contexts ≤6 leaves, distinct bases for the
+  two towers (identity-tracked, so C-swaps are not lockstep), 8-point grid. Every chain
+  touching both counters (344) consumes a tower as a combinator; all end in lock or loss.
+- PROBE 2, member-held pair `S (N_a D D) (N_b D D)` under leftmost: A to zero, then B to
+  zero — STARVATION order. The Stage-171 clocks tick sequentially when the schedule is forced.
+- PROBE 3, THE TRANSFER SEARCH: A at head, machinery ≤7 leaves (pairs ≤6), B on the spine,
+  49,976 layouts, 120 fires, 6-point grid. 615 TRANSIENT transfer states (a-1, b+1), all via a
+  `C C` PREFAB in the machinery permuted onto B by A's peel, then fired away as a permuter.
+  STABLE: 0. B-kept-at-b+1 regardless of A: 0. "B+ with A unchanged": 0.
+- READING. C22's "independence" splits: independence-as-SEQUENCING is free and pinned;
+  independence-as-RETURN (a transfer step that leaves B incremented and control back at A)
+  is the wall. Gadget-level lockstep: S-fires mint `C C`, C-fires burn them, and leftmost
+  order burns a minted `C C` before it can park on a tower. C22 refined accordingly.
+- Ranking: (1) the minting question — can an S-fire deliver a `C C` onto a tower head as an
+  INERT member (protected from the leftmost redex) rather than as a spine head? A negative
+  proof is the single-clock lemma; (2) widen the transfer search to member-held B (`A M (H B)`)
+  and to two-driver layouts at ≤9 leaves with a smarter enumerator; (3) STATUS refresh.

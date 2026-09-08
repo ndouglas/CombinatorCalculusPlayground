@@ -1097,7 +1097,14 @@ proof would make {S,C} reachability DECIDABLE via the frontier
 equivalence. THE LINE (Stage 255, `sc_mt5T_line`): the
 climber's reachable set is totally ordered by reduction — one infinite
 road; corridors are lines, storms are trees that never descend, and
-confluence makes even the trees rejoin. COVERABILITY ROUTE RETRACTED (Stage 359): d=2
+confluence makes even the trees rejoin. THE FORCED TWO-COUNTER PROBE (Stage 361): Stage 360's clean counter gadgets are
+now theorems uniform in k (`sc_tower_inc`/`_peel`/`_ride`/`_collect`), the residue
+corrected to the zero numeral (`D D` is a RESET); the sequential two-counter program
+`N_a D D N_{b+1} ⟶* C N_b C` is pinned for all a, b. Under the forced schedule
+SEQUENCING two counters is free; a TRANSFER step (A--, B++, control back at A) has
+no stable instance among 49,976 head-counter layouts (615 transient ones, all a
+prefab `C C` fired away as a permuter). C22 refined: the wall is the loop's
+RETURN, not the counters. COVERABILITY ROUTE RETRACTED (Stage 359): d=2
 monotonicity FAILS 2.2% under heavy testing (earlier 0% were
 small-sample); no truncated multiset order is both monotone and a WQO
 (sound XOR terminating is fundamental). Mathlib import aborted (target
