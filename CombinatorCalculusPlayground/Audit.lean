@@ -1181,3 +1181,22 @@ import CombinatorCalculusPlayground.Universality.OneRule
 
 /-- info: 'sc_countS_jump_unbounded' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms sc_countS_jump_unbounded
+
+-- Stage 361: the clean counter gadgets, pinned uniformly in k; the second counter rides along.
+/-- info: 'sc_tower_inc' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_tower_inc
+
+/-- info: 'sc_tower_peel' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_tower_peel
+
+/-- info: 'sc_tower_ride' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_tower_ride
+
+/-- info: 'sc_tower_collect' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_tower_collect
+
+/-- info: 'sc_countdown_dispatch' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_countdown_dispatch
+
+/-- info: 'sc_zero_dispatch_nonzero' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_zero_dispatch_nonzero

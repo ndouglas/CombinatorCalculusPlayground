@@ -10651,3 +10651,107 @@ theorem sc_countS_jump_unbounded (B : Nat) :
     ≤ (0 + (scSStack (B + 1)).countS) + (0 + (scSStack (B + 1)).countS)
   rw [scSStack_countS]
   omega
+
+-- ## Stage 361: CLEAN COUNTERS, PINNED — and the second counter rides along.
+-- Stage 360's simulator-level counter gadgets, now theorems, UNIFORM in the counter
+-- value k (the tower is an opaque subterm in every fire): increment in two fires, peel
+-- in seven, collect-to-zero by induction. The composition fact the two-counter probe
+-- turned up is pinned too: the `D D` driver operates on the HEAD counter and any term
+-- to its right RIDES ALONG untouched (`sc_tower_ride`), so counting A down to zero and
+-- then dispatching on B is a pinned sequential program (`sc_countdown_dispatch`) — but
+-- the dispatch is a one-shot: it decrements B once and halts in a normal form. Sequential
+-- composition is free; a LOOP that returns to A is what {S,C} has not given up.
+
+/-- The tower base (Stage 360's zero-test dispatcher): `C (C C C) (C C C)`. -/
+def scTowerBase : SCTerm := .app (.app .C (.app (.app .C .C) .C)) (.app (.app .C .C) .C)
+
+/-- The tower numeral `N_k = (C C)^k base`. -/
+def scTower : Nat → SCTerm
+  | 0 => scTowerBase
+  | k + 1 => .app (.app .C .C) (scTower k)
+
+/-- The increment gadget `C (C C) C`. -/
+def scIncG : SCTerm := .app (.app .C (.app .C .C)) .C
+
+#guard scSucc scTowerBase = []
+#guard (scTower 3).leafCount = 13
+
+/-- **Increment**: `C (C C) C · N_k ⟶² N_{k+1}`, for every k. A pre-made `C C` is
+permuted into head position; nothing is copied. -/
+theorem sc_tower_inc (k : Nat) :
+    RS.SC.StepsN 2 (.app scIncG (scTower k)) (scTower (k + 1)) :=
+  RS.StepsN.tail (SCStep.C_red (.app .C .C) .C (scTower k))
+  (RS.StepsN.tail (SCStep.C_red .C (scTower k) .C)
+  (RS.StepsN.refl _))
+
+/-- **Peel**: `N_{k+1} D D ⟶⁷ N_k D D`, for every k — the `D D` driver strips one layer
+and regenerates itself. -/
+theorem sc_tower_peel (k : Nat) :
+    RS.SC.StepsN 7 (.app (.app (scTower (k + 1)) scDup) scDup)
+      (.app (.app (scTower k) scDup) scDup) :=
+  RS.StepsN.tail (SCStep.appL (SCStep.C_red .C (scTower k) scDup))
+  (RS.StepsN.tail (SCStep.C_red scDup (scTower k) scDup)
+  (RS.StepsN.tail (SCStep.appL (SCStep.S_red (.app .C .C) (.app .C .C) scDup))
+  (RS.StepsN.tail (SCStep.appL (SCStep.C_red .C scDup (.app (.app .C .C) scDup)))
+  (RS.StepsN.tail (SCStep.C_red (.app (.app .C .C) scDup) scDup (scTower k))
+  (RS.StepsN.tail (SCStep.appL (SCStep.C_red .C scDup (scTower k)))
+  (RS.StepsN.tail (SCStep.C_red (scTower k) scDup scDup)
+  (RS.StepsN.refl _)))))))
+
+/-- **Ride-along**: the peel is a head operation; any `w` to the right is untouched. -/
+theorem sc_tower_ride (k : Nat) (w : SCTerm) :
+    RS.SC.StepsN 7 (.app (.app (.app (scTower (k + 1)) scDup) scDup) w)
+      (.app (.app (.app (scTower k) scDup) scDup) w) :=
+  scStepsN_appL w (sc_tower_peel k)
+
+/-- The driver at zero burns itself out: `base D D ⟶¹⁶ base`, forced. -/
+def scZeroBurn : SCTerm := .app (.app scTowerBase scDup) scDup
+#guard (scForcedMarch scZeroBurn 16).length = 16
+#guard (scForcedMarch scZeroBurn 16).getLastD scZeroBurn = scTowerBase
+
+theorem sc_zero_burn : RS.SC.Steps scZeroBurn scTowerBase :=
+  scChained_steps (scForcedMarch scZeroBurn 16) scZeroBurn scTowerBase
+    (scForced_chained _ _ (scForcedMarch_forced 16 scZeroBurn)) (by decide)
+
+/-- **Collect**: `N_k D D ⟶* N_0` for every k — a tower of any height burns down to the
+ZERO numeral itself (k-independent residue; the counter is reset, not leaked). -/
+theorem sc_tower_collect : ∀ k, RS.SC.Steps (.app (.app (scTower k) scDup) scDup) scTowerBase
+  | 0 => sc_zero_burn
+  | k + 1 => RS.Steps.trans (RS.StepsN.toSteps (sc_tower_peel k)) (sc_tower_collect k)
+
+/-- **Countdown with a passenger**: `N_a D D w ⟶* base w` for every a and every w. -/
+theorem sc_countdown (a : Nat) (w : SCTerm) :
+    RS.SC.Steps (.app (.app (.app (scTower a) scDup) scDup) w) (.app scTowerBase w) :=
+  scSteps_congApp (sc_tower_collect a) (@RS.Steps.refl RS.SC w)
+
+/-- **Dispatch**: the zero counter hands control to its argument: `base w ⟶³ w (C C C) C`. -/
+theorem sc_zero_dispatch (w : SCTerm) :
+    RS.SC.StepsN 3 (.app scTowerBase w)
+      (.app (.app w (.app (.app .C .C) .C)) .C) :=
+  RS.StepsN.tail (SCStep.C_red (.app (.app .C .C) .C) (.app (.app .C .C) .C) w)
+  (RS.StepsN.tail (SCStep.appL (SCStep.C_red .C .C w))
+  (RS.StepsN.tail (SCStep.C_red w .C (.app (.app .C .C) .C))
+  (RS.StepsN.refl _)))
+
+/-- **Dispatch on a nonzero counter**: `base (C C u) ⟶⁷ C u C` — the passenger is
+DECREMENTED once and parked as the middle argument of an inert `C _ _`. -/
+theorem sc_zero_dispatch_nonzero (u : SCTerm) :
+    RS.SC.StepsN 7 (.app scTowerBase (.app (.app .C .C) u)) (.app (.app .C u) .C) :=
+  RS.StepsN.trans (sc_zero_dispatch (.app (.app .C .C) u))
+  (RS.StepsN.tail (SCStep.appL (SCStep.C_red .C u (.app (.app .C .C) .C)))
+  (RS.StepsN.tail (SCStep.C_red (.app (.app .C .C) .C) u .C)
+  (RS.StepsN.tail (SCStep.appL (SCStep.C_red .C .C .C))
+  (RS.StepsN.tail (SCStep.C_red .C .C u)
+  (RS.StepsN.refl _)))))
+
+/-- **The pinned two-counter program**: count A down to zero, then decrement B once and
+halt: `N_a D D N_{b+1} ⟶* C N_b C`, a normal form for every a, b. Sequential composition of
+two counters under the forced schedule is FREE; what it lacks is a return to A. -/
+theorem sc_countdown_dispatch (a b : Nat) :
+    RS.SC.Steps (.app (.app (.app (scTower a) scDup) scDup) (scTower (b + 1)))
+      (.app (.app .C (scTower b)) .C) :=
+  RS.Steps.trans (sc_countdown a (scTower (b + 1)))
+    (RS.StepsN.toSteps (sc_zero_dispatch_nonzero (scTower b)))
+
+#guard scSucc (.app (.app .C (scTower 2)) .C) = []
+
