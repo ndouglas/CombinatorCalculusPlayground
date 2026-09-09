@@ -8771,3 +8771,41 @@ must be consumed, and consuming it costs at least as many C-fires as it holds `C
 those C-fires are permutations that disturb the very frame the landed layer needs.** The
 `sc_inc2_undone` shape is the mechanism: the prefab lands a layer only when nothing follows
 it, and a driver that keeps running must put something after it.
+
+### Stage 365: THE GROWTH CENSUS — junk or no junk, nothing grows a counter
+
+The gap in C23's evidence, named at the end of Stage 364: every census demanded that the
+context recur EXACTLY, but a Minsky embedding does not need that — the Stage-176 persistent
+reader sheds one junk block per period and never recurs exactly, and junk could be collected
+at the end the way `D D` collects a tower. So C23 as tested might be true and irrelevant.
+
+Two attempts. (1) RECURRENCE MODULO JUNK by homeomorphic embedding — the earlier abstract
+state embeds in the later one, holes to holes, matched heights compared. Correct, and
+useless in practice: the unmemoized embedding is exponential on some state pairs and the
+4-macro-leaf census burned ten CPU-hours without finishing. Killed; the detector is kept in
+the probe file for single-term use. (2) THE GROWTH CENSUS, which needs no notion of recurrence
+at all: run every context 400 fires and record, per counter, the maximum height any tower
+over that base ever reaches (copies included), and the fire at which the running maximum
+was last raised. A one-shot prefab landing gives +1 (615 such in Stage 361) or, when the
+context carries prefab-rich atoms like `S (C (C C)) (C C)`, +2 to +4 in the first few fires.
+A machine that increments a counter in a loop — with or without junk — keeps raising the
+maximum, so its last raise is LATE.
+
+RESULTS (`probes/stage365_growth_census.lean`, 13-atom engine alphabet, ≤4 macro leaves,
+400 fires, 3-point grid):
+ · one counter: 44,980 contexts; max rise histogram +0: 33,150, +1: 9,546, +2: 2,117,
+   +3: 164, +4: 3. Of the 2,284 contexts reaching +2, the maximum was last raised at fire
+   ≥ 40 in ZERO of them (≥ 100: zero). 14 contexts still running at fuel; none climbing.
+ · two counters: 10,298 contexts; +2 on some counter in 582; last raise at fire ≥ 40: ZERO.
+   3 still running at fuel; none climbing.
+Every rise is a one-shot supply from the context (`E4 A`: the mint fire's two prefabs land,
+then burn; `B (E4 A) E4`: +3 by fire 10, then −2 by the end). The 5-macro-leaf two-counter
+run (625,458 contexts, 300 fires) is launched and will be appended when it lands.
+
+READING. This closes the junk gap at the tested size: the layer law's content is not an
+artefact of demanding exact recurrence. Whatever bounded-junk machines exist at ≤4 macro
+leaves of the engine alphabet, none of them nets layers over time. C23 is therefore
+re-stated in the form that matters for embeddings: **under the forced schedule, no {S,C}
+machine raises the height of a tower counter unboundedly — every rise is bounded by the
+prefab material present in the initial term.** In the K1–K3 vocabulary: prefabs are copied
+by S-fires, but every copy made is burned before the next landing.

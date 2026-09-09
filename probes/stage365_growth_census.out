@@ -1,0 +1,54 @@
+GROWTH CENSUS ONE-COUNTER (≤4 macro leaves, 13 atoms, 400 fires): 44980 contexts
+  histogram of (max A rise, max B rise) over the grid:
+    (0, 0): 33150
+    (1, 0): 9546
+    (2, 0): 2117
+    (3, 0): 164
+    (4, 0): 3
+  contexts reaching a +2 rise on some counter: 2284
+  of these, maximum reached at fire ≥ 40 (still climbing): 0; ≥ 100: 0
+  still running at fuel: 14
+  late climbers (all):
+  sample early one-shots:
+      E4 A   maxA=+2 maxB=+0 first+2@2 max@2 end=(1,0)
+      D A E4   maxA=+2 maxB=+0 first+2@7 max@7 end=(-1,0)
+      E2 A E5   maxA=+2 maxB=+0 first+2@5 max@5 end=(-2,0)
+      E2 A E4   maxA=+3 maxB=+0 first+2@5 max@6 end=(-1,0)
+      E2 A E3   maxA=+2 maxB=+0 first+2@5 max@5 end=(-2,0)
+      E2 A E2   maxA=+2 maxB=+0 first+2@5 max@5 end=(-1,0)
+      E2 A D   maxA=+2 maxB=+0 first+2@5 max@5 end=(-1,0)
+      E2 A INC2   maxA=+2 maxB=+0 first+2@6 max@6 end=(1,0)
+      E2 A INC   maxA=+2 maxB=+0 first+2@5 max@5 end=(1,0)
+      E2 A (C C)   maxA=+2 maxB=+0 first+2@4 max@4 end=(1,0)
+      E4 A (C C C)   maxA=+2 maxB=+0 first+2@2 max@2 end=(0,0)
+      E4 A E7   maxA=+2 maxB=+0 first+2@2 max@2 end=(-1,0)
+GROWTH CENSUS TWO-COUNTER (≤4 macro leaves, 13 atoms, 400 fires): 10298 contexts
+  histogram of (max A rise, max B rise) over the grid:
+    (0, 0): 6749
+    (0, 1): 1374
+    (1, 0): 1376
+    (2, 0): 258
+    (1, 1): 217
+    (0, 2): 258
+    (3, 0): 11
+    (0, 3): 11
+    (2, 1): 21
+    (1, 2): 21
+    (2, 2): 2
+  contexts reaching a +2 rise on some counter: 582
+  of these, maximum reached at fire ≥ 40 (still climbing): 0; ≥ 100: 0
+  still running at fuel: 3
+  late climbers (all):
+  sample early one-shots:
+      E4 A B   maxA=+2 maxB=+0 first+2@2 max@2 end=(-1,-2)
+      A E4 B   maxA=+0 maxB=+2 first+2@4 max@4 end=(-2,-2)
+      E4 B A   maxA=+0 maxB=+2 first+2@2 max@2 end=(-2,-1)
+      B E4 A   maxA=+2 maxB=+0 first+2@4 max@4 end=(-2,-2)
+      A (E4 B)   maxA=+0 maxB=+2 first+2@3 max@3 end=(-1,1)
+      B (E4 A)   maxA=+2 maxB=+0 first+2@3 max@3 end=(1,-1)
+      B (E4 A) (C C C)   maxA=+2 maxB=+0 first+2@4 max@4 end=(-2,-2)
+      B (E4 A) E7   maxA=+2 maxB=+0 first+2@4 max@4 end=(-2,-2)
+      B (E4 A) E6   maxA=+2 maxB=+0 first+2@4 max@4 end=(-2,-2)
+      B (E4 A) E5   maxA=+2 maxB=+0 first+2@4 max@4 end=(-2,-1)
+      B (E4 A) E4   maxA=+3 maxB=+0 first+2@4 max@10 end=(-2,-2)
+      B (E4 A) E3   maxA=+2 maxB=+0 first+2@4 max@4 end=(-2,-1)

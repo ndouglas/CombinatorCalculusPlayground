@@ -8373,3 +8373,20 @@ incremental value.
   that fires must feed it an argument (the `_undone` law generalized); (2) the S-count identity
   Σ countS(x_i) = s as a pinned theorem about exact recurrences (needs a Lean notion of
   context recurrence); (3) 6-macro-leaf engine search with a reduced 8-atom alphabet.
+
+## 2026-09-09 — Stage 365: the growth census — no machine grows a counter, junk or not
+
+- Two hundred forty-seven autonomous stages (119–365). Closed the junk gap named in Stage 364.
+  First attempt, recurrence modulo junk via homeomorphic embedding: correct but exponential
+  without memoization; ten CPU-hours, no output; killed (detector kept for single terms).
+- THE GROWTH CENSUS instead: no recurrence notion; per counter, the max tower height reached
+  along 400 leftmost fires and the fire of the last raise. 13-atom engine alphabet, ≤4 macro
+  leaves. One counter: 44,980 contexts, rises up to +4, 2,284 reach +2, last raise at fire ≥ 40
+  in ZERO. Two counters: 10,298 contexts, 582 reach +2, late raises ZERO. All rises are
+  one-shot prefab supplies (peak by fire ~10, then fall). 5-leaf two-counter run launched.
+- C23 restated for embeddings: under the forced schedule no machine raises a tower counter
+  unboundedly; every rise is bounded by the initial prefab material.
+- Ranking: (1) append the 5-leaf growth result; (2) the disposal proof is now the wall, not
+  the evidence — this is the moment for ideonomy on PROOF STRATEGY (potential functions over
+  prefabs/layers/leaves; provenance across a period; the `sc_inc2_undone` frame argument);
+  (3) memoized embedding if a recurrence-based census is ever needed again.

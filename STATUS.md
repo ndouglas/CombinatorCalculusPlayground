@@ -1097,7 +1097,11 @@ proof would make {S,C} reachability DECIDABLE via the frontier
 equivalence. THE LINE (Stage 255, `sc_mt5T_line`): the
 climber's reachable set is totally ordered by reduction — one infinite
 road; corridors are lines, storms are trees that never descend, and
-confluence makes even the trees rejoin. THE ENGINE SEARCH (Stage 364): the copy-free increment `C (C (C C)) u C ⟶³ C C u`
+confluence makes even the trees rejoin. THE GROWTH CENSUS (Stage 365): dropping the exact-recurrence requirement entirely —
+per-counter maximum height over 400 leftmost fires, 55,278 contexts of the engine
+alphabet — every rise (up to +4) is a one-shot prefab supply peaking within ten
+fires; zero contexts still climbing at fire 40. C23 restated: no {S,C} machine raises
+a tower counter unboundedly under the forced schedule. THE ENGINE SEARCH (Stage 364): the copy-free increment `C (C (C C)) u C ⟶³ C C u`
 is pinned (`sc_inc2`, no copy of the counter), and with it and seven D-shaped drivers
 in the alphabet, 625,458 two-counter contexts yield 192,424 uniform loops, every one
 losing 1 or 3 layers per period; none nets a layer. C23 holds at ~25 leaves of
