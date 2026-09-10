@@ -11032,3 +11032,51 @@ theorem sc_inc2_undone (u w : SCTerm) :
     RS.SC.StepsN 4 (.app (.app (.app scInc2 u) .C) w) (.app (.app .C w) u) :=
   RS.StepsN.trans (scStepsN_appL w (sc_inc2 u))
     (RS.StepsN.tail (SCStep.C_red .C u w) (RS.StepsN.refl _))
+
+-- ## Stage 367: THE EATERS — dead junk launders.
+-- C24 (Stage 366) says no engine's junk block has an eater. The eatable-junk catalog
+-- (`probes/stage367a_eatable_junk.lean`) shows what DOES have one: bare atoms and the bare
+-- `C C` block. An eater `E` with `E J ⟶* E` clears any number of trailing blocks by
+-- congruence (`sc_eater_clears`). So the laundering question is about the SHAPE of the junk:
+-- a seed (the mill's C-parked core) has no small eater; an atom does. An engine designed to
+-- shed atoms would clear its own history.
+
+/-- **Eating a `C`**: `C C x C ⟶ C C x`, for every x. -/
+theorem sc_eat_C (x : SCTerm) : RS.SC.StepsN 1 (.app (.app (.app .C .C) x) .C) (.app (.app .C .C) x) :=
+  RS.StepsN.tail (SCStep.C_red .C x .C) (RS.StepsN.refl _)
+
+/-- The S-eater `C (S (C C)) (C C)`. -/
+def scEatS : SCTerm := .app (.app .C (.app .S (.app .C .C))) (.app .C .C)
+
+/-- **Eating an `S`**: `scEatS S ⟶³ scEatS`. -/
+theorem sc_eat_S : RS.SC.StepsN 3 (.app scEatS .S) scEatS :=
+  RS.StepsN.tail (SCStep.C_red (.app .S (.app .C .C)) (.app .C .C) .S)
+  (RS.StepsN.tail (SCStep.S_red (.app .C .C) .S (.app .C .C))
+  (RS.StepsN.tail (SCStep.C_red .C (.app .C .C) (.app .S (.app .C .C)))
+  (RS.StepsN.refl _)))
+
+/-- The `C C`-eater `C (C C) (C C)`. -/
+def scEatCC : SCTerm := .app (.app .C (.app .C .C)) (.app .C .C)
+
+/-- **Eating a `C C` block**: `scEatCC (C C) ⟶² scEatCC`. -/
+theorem sc_eat_CC : RS.SC.StepsN 2 (.app scEatCC (.app .C .C)) scEatCC :=
+  RS.StepsN.tail (SCStep.C_red (.app .C .C) (.app .C .C) (.app .C .C))
+  (RS.StepsN.tail (SCStep.C_red .C (.app .C .C) (.app .C .C))
+  (RS.StepsN.refl _))
+
+/-- **Eaters clear histories**: if `E J ⟶* E` then `E J^k ⟶* E` for every k. -/
+theorem sc_eater_clears (E J : SCTerm) (h : RS.SC.Steps (.app E J) E) :
+    ∀ k, RS.SC.Steps (scAppList E (List.replicate k J)) E
+  | 0 => @RS.Steps.refl RS.SC E
+  | k + 1 => by
+      have h1 : RS.SC.Steps (scAppList (.app E J) (List.replicate k J))
+          (scAppList E (List.replicate k J)) := scSteps_appList _ h
+      have h2 : scAppList E (List.replicate (k + 1) J) = scAppList (.app E J) (List.replicate k J) := by
+        simp [List.replicate_succ, scAppList]
+      rw [h2]
+      exact RS.Steps.trans h1 (sc_eater_clears E J h k)
+
+/-- A trail of `k` bare `S` atoms is cleared: `scEatS S^k ⟶* scEatS`. -/
+theorem sc_S_trail_clears (k : Nat) : RS.SC.Steps (scAppList scEatS (List.replicate k .S)) scEatS :=
+  sc_eater_clears scEatS .S (RS.StepsN.toSteps sc_eat_S) k
+

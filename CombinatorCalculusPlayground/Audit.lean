@@ -1233,3 +1233,16 @@ import CombinatorCalculusPlayground.Universality.OneRule
 
 /-- info: 'sc_inc2_undone' does not depend on any axioms -/
 #guard_msgs in #print axioms sc_inc2_undone
+
+-- Stage 367: the eaters — dead junk launders.
+/-- info: 'sc_eat_S' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_eat_S
+
+/-- info: 'sc_eat_CC' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_eat_CC
+
+/-- info: 'sc_eater_clears' depends on axioms: [propext] -/
+#guard_msgs in #print axioms sc_eater_clears
+
+/-- info: 'sc_S_trail_clears' depends on axioms: [propext] -/
+#guard_msgs in #print axioms sc_S_trail_clears
