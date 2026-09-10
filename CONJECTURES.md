@@ -8861,8 +8861,7 @@ eats a bare `C` in one fire.) Note that the junk block is inert (`scSucc scMillB
 becomes an ACTOR when given an argument — it is the mill's own core, C-parked — so eating it
 means re-running and then fully consuming a mill core: at least its four S leaves must fire,
 by `sc_countS_erosion` (a fire lowers the S-count by at most one), so no eater is C-only.
-The ≤ 9-leaf search and the same search for the persistent reader's junk block are running
-and will be appended.
+The ≤ 9-leaf search and the persistent reader's junk are appended below.
 
 WHAT THIS STAGE IS. Not a proof and not a construction: a correction of scope that turns five
 stages of `(C C)^k` results into what they are — the CLEAN half of a tradeoff — and points
@@ -8871,3 +8870,15 @@ engine's junk has an eater. The `D D` collector (Stage 361, `sc_tower_collect`) 
 laundering IS possible for `(C C)^k` towers — the clean numeral's junk-free loops and its
 collector are the same fact — so the question is sharp: is there a numeral that both grows
 and launders?
+
+**Appended: the 9-leaf and reader-junk searches.** The mill's block against all 862,118
+terms of ≤ 9 leaves: ZERO exact eaters, ZERO eventual eaters. The persistent reader's junk
+block `scRdrJ` (Stage 176, the other pinned engine that sheds per period) against all
+129,958 terms of ≤ 8 leaves: ZERO and ZERO. Registered as **C24 (THE LAUNDERING
+CONJECTURE)**: no junk block shed by an engine that grows a counter under the forced
+schedule has an eater — no term E with `E J ⟶* E`, nor any R reachable from `E J` with
+`R J ⟶* R`. C24 is the Stage-319 history wall in its precise, testable form: a halting
+configuration cannot clear its own history, so the reachability target of an embedded
+machine depends on the run length. Together with C23 (clean numerals do not grow) it makes
+THE JUNK–GROWTH TRADEOFF a two-part conjecture, each part with a census behind it and a
+pinned mechanism (K1–K3; `sc_countS_erosion` for the S-fire cost of eating) beneath it.

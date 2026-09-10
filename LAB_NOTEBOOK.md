@@ -8414,7 +8414,10 @@ incremental value.
   block), then COPIES m to rebuild a and raises m by one: (a, m) → (m, m+1) + junk. The
   descent tower is a working copy reset every revolution — Stage 159's "one clock", seen
   mechanically. No independent second counter here either.
-- Ranking: (1) eater results; if none, register THE LAUNDERING CONJECTURE (no engine's junk
+- EATER RESULTS: mill junk vs all 862,118 terms ≤ 9 leaves: none; reader junk vs 129,958 terms
+  ≤ 8 leaves: none (exact or eventual). Registered C24 (THE LAUNDERING CONJECTURE): no
+  engine's junk block has an eater — the history wall's precise form.
+- Ranking: (1) done — C24 registered (no engine's junk
   block has an eater) as the history wall's precise form; (2) the mill's two-counter
   independence question (Stage 159/162 lockstep) is where C22 actually lives — rerun the
   transfer/loop detectors with the MILL numeral (`scMillT`, `scMillL`) and the reader's
