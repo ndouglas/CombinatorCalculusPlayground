@@ -8821,3 +8821,53 @@ A counts down to zero, then the base dispatches and the context's prefab atoms (
 land once on B and burn. Delayed one-shots, not growth. A slower rerun of the whole 5-leaf
 census at 900 fires with a wider grid is running; it flags only rises ≥ 5 or last raises
 ≥ 200 and will be appended.
+
+### Stage 366: THE SCOPE CORRECTION — C23 is a law about ONE numeral; the mill's towers grow; the crux is junk
+
+Asked to go for a breakthrough, the first move was to check the one assumption the whole
+360–365 arc rested on: that the `(C C)^k` tower is THE counter. It is not. The repo already
+holds two machines that raise a counter unboundedly under the forced schedule, and neither
+uses `(C C)^k`:
+ · the Stage-158 COUNTER `S (S S S) C (S C C)` grows right-nested `C (C (C …))` chains over
+   the base `S C C` — depth 11 at step 100, 63 at step 4,000 (√step, as recorded then);
+ · THE MILL (Stage 240, `sc_mill_eternal`, PINNED) grows layers `L x = (C C)(C x)` over its
+   nine-leaf core — about 35 layers by step 4,000 — shedding one junk block `scMillB2` per
+   revolution as a trailing spine argument: `scMillG 0 m ⟶* scMillG 0 (m+k) · B2^k`.
+The `(C C)^k`-layer counter used from Stage 360 on sees chains of length 0 and 1 in both.
+Every census of Stages 361–365 measured towers over two fixed bases and one layer shape, and
+the growth census (Stage 365) was blind to exactly the towers that grow.
+
+CONSEQUENCES. C23 (THE LAYER LAW) stands as evidence about the `(C C)^k` numeral system —
+clean numerals that collect to zero, increment in two fires, and do not grow in loops — but
+it is NOT the single-clock lemma and does not bear on C22 as claimed in Stages 362–365: an
+embedding would use mill towers, where increment-forever is a theorem. The Stage-159 "twin
+towers, one clock" and the Stage-162 lockstep law were already the two-counter question in
+the mill encoding. The honest unification is older and sharper than C23:
+
+**THE JUNK–GROWTH TRADEOFF.** Numerals that can be incremented under the forced schedule
+(mill layers, `C^k` chains) shed junk on every increment; numerals that collect cleanly
+(`(C C)^k`, `D D ⟶* N_0`) cannot be incremented in a loop (C23). The prefab law (K1–K3)
+says why the two cannot be combined: a layer is only ever a copy, and the copy's twin must go
+somewhere — into junk (mill) or into the burn that undoes the loop (C23). This is the
+Stage-319 HISTORY WALL (garbage encodes run length) and the C19/C22 tradeoff, now located at
+the level of the numeral itself.
+
+THE CRUX, therefore: can the junk be laundered? If some term E EATS a block and returns to
+itself — `E B2 ⟶*_leftmost E` — then by congruence `E B2^k ⟶* E`, a halting state that
+turns into E clears its history, and the history wall has a hole. THE EATER SEARCH
+(`probes/stage366_eater_search.lean`): all 129,958 terms of ≤ 8 leaves as E, 120 fires,
+exact (`E B2 ⟶* E`) and eventual (`E B2 ⟶* R`, `R B2 ⟶* R`): ZERO of each. (Sanity: `C C x`
+eats a bare `C` in one fire.) Note that the junk block is inert (`scSucc scMillB2 = []`) but
+becomes an ACTOR when given an argument — it is the mill's own core, C-parked — so eating it
+means re-running and then fully consuming a mill core: at least its four S leaves must fire,
+by `sc_countS_erosion` (a fire lowers the S-count by at most one), so no eater is C-only.
+The ≤ 9-leaf search and the same search for the persistent reader's junk block are running
+and will be appended.
+
+WHAT THIS STAGE IS. Not a proof and not a construction: a correction of scope that turns five
+stages of `(C C)^k` results into what they are — the CLEAN half of a tradeoff — and points
+the program at the question that actually decides the undecidability route: whether any
+engine's junk has an eater. The `D D` collector (Stage 361, `sc_tower_collect`) shows that
+laundering IS possible for `(C C)^k` towers — the clean numeral's junk-free loops and its
+collector are the same fact — so the question is sharp: is there a numeral that both grows
+and launders?

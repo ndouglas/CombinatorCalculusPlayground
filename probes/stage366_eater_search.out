@@ -1,0 +1,6 @@
+(true, 16, "C (C (S C) (S (C S (C C)) C)) (S (C S (C C)) C)")
+some 1
+EATER SEARCH for the mill's junk block B2 (E ≤ 8 leaves, 120 fires): 129958 candidates
+  exact eaters (E j ⟶* E): 0
+  eventual eaters (E j ⟶* R, R j ⟶* R): 0
+exit=0

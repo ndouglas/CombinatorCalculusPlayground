@@ -8394,3 +8394,24 @@ incremental value.
   the evidence — this is the moment for ideonomy on PROOF STRATEGY (potential functions over
   prefabs/layers/leaves; provenance across a period; the `sc_inc2_undone` frame argument);
   (3) memoized embedding if a recurrence-based census is ever needed again.
+
+## 2026-09-10 — Stage 366: THE SCOPE CORRECTION — the mill's towers grow; C23 is one numeral's law
+
+- Two hundred forty-eight autonomous stages (119–366). Asked for a breakthrough; checked the
+  arc's premise first and it failed: the Stage-158 counter (`C^k` chains over `S C C`, depth
+  63 at step 4,000) and THE MILL (`(C C)(C x)` layers, `sc_mill_eternal`, pinned) both raise
+  a counter unboundedly under the forced schedule. The `(C C)^k` layer detector sees chains
+  of length ≤ 1 in both; every census of 361–365 was blind to the towers that grow.
+- C23 re-scoped: a law about the `(C C)^k` numeral (clean, collectable, non-growing) — NOT the
+  single-clock lemma. THE JUNK–GROWTH TRADEOFF replaces it as the unifier: growing numerals
+  shed junk per increment (mill, one `scMillB2` block per revolution as a trailing argument);
+  clean numerals cannot grow (C23). K1–K3 explain both: a layer is a copy, and the twin goes
+  to junk or to the burn.
+- THE EATER SEARCH: `E B2 ⟶* E` (exact) or via a fixed point R (eventual), all 129,958 terms
+  ≤ 8 leaves: none. B2 is inert but an ACTOR under an argument (it is the mill core); eating it
+  needs ≥ 4 S-fires (`sc_countS_erosion`). ≤ 9 leaves and the reader's junk: running.
+- Ranking: (1) eater results; if none, register THE LAUNDERING CONJECTURE (no engine's junk
+  block has an eater) as the history wall's precise form; (2) the mill's two-counter
+  independence question (Stage 159/162 lockstep) is where C22 actually lives — rerun the
+  transfer/loop detectors with the MILL numeral (`scMillT`, `scMillL`) and the reader's
+  register; (3) ideonomy on proof strategy for the tradeoff itself, now that it is stated.

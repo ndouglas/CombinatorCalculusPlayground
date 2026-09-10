@@ -1097,7 +1097,12 @@ proof would make {S,C} reachability DECIDABLE via the frontier
 equivalence. THE LINE (Stage 255, `sc_mt5T_line`): the
 climber's reachable set is totally ordered by reduction — one infinite
 road; corridors are lines, storms are trees that never descend, and
-confluence makes even the trees rejoin. THE GROWTH CENSUS (Stage 365): dropping the exact-recurrence requirement entirely —
+confluence makes even the trees rejoin. THE SCOPE CORRECTION (Stage 366): the 360–365 results concern the `(C C)^k` numeral
+only. The mill (Stage 240, pinned) and the Stage-158 counter grow OTHER numerals
+unboundedly under the forced schedule, shedding junk. C23 is the clean half of THE
+JUNK–GROWTH TRADEOFF (growing numerals shed junk; clean numerals cannot grow), not the
+single-clock lemma. The crux is laundering: no term of ≤ 8 leaves eats the mill's junk
+block (`E B2 ⟶* E`), exact or eventual. THE GROWTH CENSUS (Stage 365): dropping the exact-recurrence requirement entirely —
 per-counter maximum height over 300–400 leftmost fires, 680,736 contexts of the
 engine alphabet — every rise (up to +4) is a one-shot prefab supply; the 641 late
 risers at 5 macro leaves are delayed one-shots (A counts down, then the prefabs
