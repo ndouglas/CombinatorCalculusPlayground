@@ -8410,6 +8410,10 @@ incremental value.
 - THE EATER SEARCH: `E B2 ⟶* E` (exact) or via a fixed point R (eventual), all 129,958 terms
   ≤ 8 leaves: none. B2 is inert but an ACTOR under an argument (it is the mill core); eating it
   needs ≥ 4 S-fires (`sc_countS_erosion`). ≤ 9 leaves and the reader's junk: running.
+- THE MILL IS ONE COUNTER: tracing its two towers, state (a, m) burns a down to 0 (one junk
+  block), then COPIES m to rebuild a and raises m by one: (a, m) → (m, m+1) + junk. The
+  descent tower is a working copy reset every revolution — Stage 159's "one clock", seen
+  mechanically. No independent second counter here either.
 - Ranking: (1) eater results; if none, register THE LAUNDERING CONJECTURE (no engine's junk
   block has an eater) as the history wall's precise form; (2) the mill's two-counter
   independence question (Stage 159/162 lockstep) is where C22 actually lives — rerun the
