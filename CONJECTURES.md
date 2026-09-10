@@ -8800,7 +8800,7 @@ RESULTS (`probes/stage365_growth_census.lean`, 13-atom engine alphabet, ≤4 mac
    3 still running at fuel; none climbing.
 Every rise is a one-shot supply from the context (`E4 A`: the mint fire's two prefabs land,
 then burn; `B (E4 A) E4`: +3 by fire 10, then −2 by the end). The 5-macro-leaf two-counter
-run (625,458 contexts, 300 fires) is launched and will be appended when it lands.
+run is appended below.
 
 READING. This closes the junk gap at the tested size: the layer law's content is not an
 artefact of demanding exact recurrence. Whatever bounded-junk machines exist at ≤4 macro
@@ -8809,3 +8809,15 @@ re-stated in the form that matters for embeddings: **under the forced schedule, 
 machine raises the height of a tower counter unboundedly — every rise is bounded by the
 prefab material present in the initial term.** In the K1–K3 vocabulary: prefabs are copied
 by S-fires, but every copy made is burned before the next landing.
+
+**The 5-macro-leaf run, appended (300 fires, 625,458 two-counter contexts).** Rise
+histogram tops out at +4 on one counter (11 contexts each way) and (3,2)/(2,3) jointly;
+39,724 contexts reach +2; the maximum was last raised at fire ≥ 40 in 641 of them and
+≥ 100 in 26. Those "late climbers" were rerun individually at 3,000 fires on a wide grid
+(counters up to 8): the rise NEVER exceeds +3, does not grow with fuel, and the fire of the
+last raise grows LINEARLY with A's initial height — six fires per layer in `B (E2 A E5) E4`
+(48, 60, 72, 84 for a = 2, 4, 6, 8). The mechanism is the Stage-361 sequential program:
+A counts down to zero, then the base dispatches and the context's prefab atoms (E2, E4)
+land once on B and burn. Delayed one-shots, not growth. A slower rerun of the whole 5-leaf
+census at 900 fires with a wider grid is running; it flags only rises ≥ 5 or last raises
+≥ 200 and will be appended.

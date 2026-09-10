@@ -243,7 +243,7 @@ def censusG (maxN fuel cap : Nat) (two : Bool) : IO Unit := do
   let mut total := 0
   let mut hist : List ((Int × Int) × Nat) := []
   let mut hits : List Growth := []
-  let pts : List (Nat × Nat) := if two then [(2,2),(3,2),(2,3)] else [(2,0),(3,0),(4,0)]
+  let pts : List (Nat × Nat) := if two then [(2,2),(3,2),(2,3),(6,3),(3,6)] else [(2,0),(3,0),(4,0),(7,0)]
   for n in [2:maxN+1] do
     for ctx in tbl[n]![1]![if two then 1 else 0]! do
       total := total + 1
@@ -259,8 +259,8 @@ def censusG (maxN fuel cap : Nat) (two : Bool) : IO Unit := do
   IO.println "  histogram of (max A rise, max B rise) over the grid:"
   for (k, c) in hist do IO.println s!"    {k}: {c}"
   IO.println s!"  contexts reaching a +2 rise on some counter: {hits.length}"
-  let late := hits.filter (·.maxFire ≥ 40)
-  IO.println s!"  of these, maximum reached at fire ≥ 40 (still climbing): {late.length}; ≥ 100: {(hits.filter (·.maxFire ≥ 100)).length}"
+  let late := hits.filter (fun g => g.maxFire ≥ 200 || g.maxA + g.maxB ≥ 5)
+  IO.println s!"  of these, maximum reached at fire ≥ 40: {(hits.filter (·.maxFire ≥ 40)).length}; ≥ 100: {(hits.filter (·.maxFire ≥ 100)).length}; ≥ 200 or total rise ≥ 5 (listed): {late.length}"
   IO.println s!"  still running at fuel: {(hits.filter (·.len ≥ fuel)).length}"
   IO.println "  late climbers (all):"
   for g in late.reverse.take 80 do
@@ -280,4 +280,5 @@ def rdr (r : SCTerm) : SCTerm :=
 #eval (findLoopM (.app (.app .A .D) .D) 3 0 100 600 60).map fun l => (l.dA, l.i, l.period, l.junk)
 
 -- #eval censusG 4 400 1500 false   (done: probes/stage365_growth_census.out)
-#eval censusG 5 300 1500 true
+-- #eval censusG 5 300 1500 true   (done: probes/stage365_growth_census_5leaves.out)
+#eval censusG 5 900 3000 true

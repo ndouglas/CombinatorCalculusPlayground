@@ -1,0 +1,116 @@
+GROWTH CENSUS TWO-COUNTER (≤5 macro leaves, 13 atoms, 300 fires): 625458 contexts
+  histogram of (max A rise, max B rise) over the grid:
+    (0, 0): 395510
+    (1, 0): 86899
+    (0, 1): 87334
+    (2, 0): 16566
+    (3, 0): 913
+    (1, 1): 15991
+    (0, 2): 16773
+    (0, 3): 927
+    (2, 1): 2084
+    (1, 2): 2044
+    (2, 2): 267
+    (4, 0): 11
+    (0, 4): 11
+    (3, 1): 63
+    (1, 3): 55
+    (3, 2): 6
+    (2, 3): 4
+  contexts reaching a +2 rise on some counter: 39724
+  of these, maximum reached at fire ≥ 40 (still climbing): 641; ≥ 100: 26
+  still running at fuel: 1637
+  late climbers (all):
+      E6 (A (E2 B)) S   maxA=+0 maxB=+2 first+2@210 max@210 end=(0,0) len=301
+      E7 (A (E2 B)) S   maxA=+0 maxB=+2 first+2@212 max@212 end=(0,0) len=301
+      B (E2 A E5) E4   maxA=+2 maxB=+1 first+2@7 max@48 end=(-2,0) len=53
+      B (E2 A E3) E4   maxA=+2 maxB=+1 first+2@7 max@46 end=(-2,0) len=51
+      B (E2 A S) E4   maxA=+2 maxB=+1 first+2@17 max@55 end=(-2,-2) len=84
+      B (E4 A E5) E4   maxA=+2 maxB=+1 first+2@4 max@50 end=(-2,0) len=55
+      B (E4 A E3) E4   maxA=+2 maxB=+1 first+2@4 max@48 end=(-2,0) len=53
+      B (E4 A S) E4   maxA=+2 maxB=+1 first+2@4 max@57 end=(-2,-2) len=86
+      B (S (E4 A)) E4   maxA=+2 maxB=+1 first+2@5 max@45 end=(-2,-2) len=70
+      A (S (E4 B)) E4   maxA=+1 maxB=+2 first+2@5 max@41 end=(0,-2) len=80
+      B E4 (E4 A) E4   maxA=+3 maxB=+0 first+2@8 max@49 end=(-2,-3) len=121
+      B E4 (E2 A) E5   maxA=+2 maxB=+0 first+2@44 max@44 end=(-1,-3) len=99
+      B E4 (E2 A) E4   maxA=+3 maxB=+0 first+2@44 max@45 end=(-2,-3) len=115
+      B E4 (E2 A) E3   maxA=+2 maxB=+0 first+2@44 max@44 end=(-1,-3) len=97
+      B E4 (E2 A) E2   maxA=+2 maxB=+0 first+2@44 max@44 end=(-2,-3) len=113
+      B E4 (E2 A) D   maxA=+2 maxB=+0 first+2@44 max@44 end=(-1,-3) len=100
+      B E4 (E2 A) INC2   maxA=+2 maxB=+0 first+2@45 max@45 end=(-2,-3) len=94
+      B E4 (E2 A) INC   maxA=+2 maxB=+0 first+2@44 max@44 end=(-2,-3) len=94
+      B E4 (E2 A) (C C)   maxA=+2 maxB=+0 first+2@43 max@43 end=(-2,-3) len=92
+      B E2 (E4 A) E4   maxA=+3 maxB=+0 first+2@6 max@47 end=(-2,-3) len=119
+      B E2 (E2 A) E5   maxA=+2 maxB=+0 first+2@42 max@42 end=(-1,-3) len=97
+      B E2 (E2 A) E4   maxA=+3 maxB=+0 first+2@42 max@43 end=(-2,-3) len=113
+      B E2 (E2 A) E3   maxA=+2 maxB=+0 first+2@42 max@42 end=(-1,-3) len=95
+      B E2 (E2 A) E2   maxA=+2 maxB=+0 first+2@42 max@42 end=(-2,-3) len=111
+      B E2 (E2 A) D   maxA=+2 maxB=+0 first+2@42 max@42 end=(-1,-3) len=98
+      B E2 (E2 A) INC2   maxA=+2 maxB=+0 first+2@43 max@43 end=(-2,-3) len=92
+      B E2 (E2 A) INC   maxA=+2 maxB=+0 first+2@42 max@42 end=(-2,-3) len=92
+      B E2 (E2 A) (C C)   maxA=+2 maxB=+0 first+2@41 max@41 end=(-2,-3) len=90
+      E7 B (E4 A) E4   maxA=+2 maxB=+1 first+2@8 max@69 end=(-2,-2) len=256
+      E6 B (E4 A) E4   maxA=+2 maxB=+1 first+2@6 max@67 end=(-2,-2) len=254
+      A E7 (E4 B) E4   maxA=+0 maxB=+3 first+2@8 max@64 end=(-2,1) len=301
+      A E7 (E2 B) E5   maxA=+0 maxB=+2 first+2@51 max@51 end=(-2,1) len=197
+      A E7 (E2 B) E4   maxA=+0 maxB=+3 first+2@57 max@58 end=(-2,1) len=301
+      A E7 (E2 B) E3   maxA=+0 maxB=+2 first+2@57 max@57 end=(-2,1) len=193
+      A E7 (E2 B) E2   maxA=+0 maxB=+2 first+2@55 max@55 end=(-2,1) len=301
+      A E7 (E2 B) D   maxA=+0 maxB=+2 first+2@60 max@60 end=(-2,0) len=210
+      A E7 (E2 B) INC2   maxA=+0 maxB=+2 first+2@62 max@62 end=(-2,0) len=301
+      A E7 (E2 B) INC   maxA=+0 maxB=+2 first+2@61 max@61 end=(-2,0) len=301
+      A E7 (E2 B) (C C)   maxA=+0 maxB=+2 first+2@58 max@58 end=(-2,0) len=300
+      A E7 (D B) E4   maxA=+0 maxB=+2 first+2@56 max@56 end=(-2,-1) len=257
+      A E6 (E4 B) E4   maxA=+0 maxB=+3 first+2@6 max@62 end=(-2,1) len=301
+      A E6 (E2 B) E5   maxA=+0 maxB=+2 first+2@49 max@49 end=(-2,1) len=195
+      A E6 (E2 B) E4   maxA=+0 maxB=+3 first+2@55 max@56 end=(-2,1) len=301
+      A E6 (E2 B) E3   maxA=+0 maxB=+2 first+2@55 max@55 end=(-2,1) len=191
+      A E6 (E2 B) E2   maxA=+0 maxB=+2 first+2@53 max@53 end=(-2,1) len=301
+      A E6 (E2 B) D   maxA=+0 maxB=+2 first+2@58 max@58 end=(-2,0) len=208
+      A E6 (E2 B) INC2   maxA=+0 maxB=+2 first+2@60 max@60 end=(-2,0) len=301
+      A E6 (E2 B) INC   maxA=+0 maxB=+2 first+2@59 max@59 end=(-2,0) len=301
+      A E6 (E2 B) (C C)   maxA=+0 maxB=+2 first+2@56 max@56 end=(-2,0) len=298
+      A E6 (D B) E4   maxA=+0 maxB=+2 first+2@54 max@54 end=(-2,-1) len=255
+      A E4 (E4 B) E4   maxA=+0 maxB=+3 first+2@8 max@56 end=(-2,0) len=301
+      A E4 (E2 B) E5   maxA=+0 maxB=+2 first+2@57 max@57 end=(-2,1) len=200
+      A E4 (E2 B) E4   maxA=+0 maxB=+3 first+2@51 max@52 end=(-2,0) len=301
+      A E4 (E2 B) E3   maxA=+0 maxB=+2 first+2@51 max@51 end=(-2,0) len=195
+      A E4 (E2 B) E2   maxA=+0 maxB=+2 first+2@51 max@51 end=(-2,0) len=301
+      A E4 (E2 B) D   maxA=+0 maxB=+2 first+2@51 max@51 end=(-2,0) len=209
+      A E4 (E2 B) INC2   maxA=+0 maxB=+2 first+2@52 max@52 end=(-2,1) len=224
+      A E4 (E2 B) INC   maxA=+0 maxB=+2 first+2@51 max@51 end=(-2,1) len=224
+      A E4 (E2 B) (C C)   maxA=+0 maxB=+2 first+2@50 max@50 end=(-2,1) len=218
+      A E2 (E4 B) E4   maxA=+0 maxB=+3 first+2@6 max@54 end=(-2,0) len=301
+      A E2 (E2 B) E5   maxA=+0 maxB=+2 first+2@55 max@55 end=(-2,1) len=198
+      A E2 (E2 B) E4   maxA=+0 maxB=+3 first+2@49 max@50 end=(-2,0) len=301
+      A E2 (E2 B) E3   maxA=+0 maxB=+2 first+2@49 max@49 end=(-2,0) len=193
+      A E2 (E2 B) E2   maxA=+0 maxB=+2 first+2@49 max@49 end=(-2,0) len=301
+      A E2 (E2 B) D   maxA=+0 maxB=+2 first+2@49 max@49 end=(-2,0) len=207
+      A E2 (E2 B) INC2   maxA=+0 maxB=+2 first+2@50 max@50 end=(-2,1) len=222
+      A E2 (E2 B) INC   maxA=+0 maxB=+2 first+2@49 max@49 end=(-2,1) len=222
+      A E2 (E2 B) (C C)   maxA=+0 maxB=+2 first+2@48 max@48 end=(-2,1) len=216
+      S E3 B A E4   maxA=+2 maxB=+0 first+2@45 max@45 end=(-1,-3) len=62
+      S E5 B A E4   maxA=+2 maxB=+0 first+2@47 max@47 end=(-1,-3) len=64
+      S E6 B A E4   maxA=+2 maxB=+0 first+2@44 max@44 end=(-1,-3) len=61
+      S E7 B A E4   maxA=+2 maxB=+0 first+2@46 max@46 end=(-1,-3) len=63
+      E7 (D B) A E4   maxA=+0 maxB=+2 first+2@60 max@60 end=(-2,-1) len=281
+      E7 (E2 B) A E5   maxA=+0 maxB=+2 first+2@55 max@55 end=(-2,1) len=207
+      E7 (E2 B) A E4   maxA=+0 maxB=+3 first+2@61 max@62 end=(-2,1) len=301
+      E7 (E2 B) A E3   maxA=+0 maxB=+2 first+2@61 max@61 end=(-2,1) len=203
+      E7 (E2 B) A E2   maxA=+0 maxB=+2 first+2@59 max@59 end=(-2,1) len=301
+      E7 (E2 B) A D   maxA=+0 maxB=+2 first+2@64 max@64 end=(-2,0) len=220
+      E7 (E2 B) A INC2   maxA=+0 maxB=+2 first+2@66 max@66 end=(-2,0) len=301
+      E7 (E2 B) A INC   maxA=+0 maxB=+2 first+2@65 max@65 end=(-2,0) len=301
+  sample early one-shots:
+      E4 A B   maxA=+2 maxB=+0 first+2@2 max@2 end=(-1,-2)
+      A E4 B   maxA=+0 maxB=+2 first+2@4 max@4 end=(-2,-2)
+      E4 B A   maxA=+0 maxB=+2 first+2@2 max@2 end=(-2,-1)
+      B E4 A   maxA=+2 maxB=+0 first+2@4 max@4 end=(-2,-2)
+      A (E4 B)   maxA=+0 maxB=+2 first+2@3 max@3 end=(-1,1)
+      B (E4 A)   maxA=+2 maxB=+0 first+2@3 max@3 end=(1,-1)
+      B (E4 A) (C C C)   maxA=+2 maxB=+0 first+2@4 max@4 end=(-2,-2)
+      B (E4 A) E7   maxA=+2 maxB=+0 first+2@4 max@4 end=(-2,-2)
+      B (E4 A) E6   maxA=+2 maxB=+0 first+2@4 max@4 end=(-2,-2)
+      B (E4 A) E5   maxA=+2 maxB=+0 first+2@4 max@4 end=(-2,-1)
+      B (E4 A) E4   maxA=+3 maxB=+0 first+2@4 max@10 end=(-2,-2)
+      B (E4 A) E3   maxA=+2 maxB=+0 first+2@4 max@4 end=(-2,-1)

@@ -8383,7 +8383,11 @@ incremental value.
   along 400 leftmost fires and the fire of the last raise. 13-atom engine alphabet, ≤4 macro
   leaves. One counter: 44,980 contexts, rises up to +4, 2,284 reach +2, last raise at fire ≥ 40
   in ZERO. Two counters: 10,298 contexts, 582 reach +2, late raises ZERO. All rises are
-  one-shot prefab supplies (peak by fire ~10, then fall). 5-leaf two-counter run launched.
+  one-shot prefab supplies (peak by fire ~10, then fall).
+- 5-LEAF RESULT (625,458 contexts, 300 fires): 641 "late climbers" (last raise at fire ≥ 40,
+  26 at ≥ 100), rise ≤ +4. Twelve rerun at 3,000 fires with counters up to 8: rise ≤ +3, no
+  fuel dependence, last-raise fire linear in a (6 fires/layer). Delayed one-shots: A counts
+  down, then the context's E2/E4 prefabs land on B once. Rigorous 900-fire rerun launched.
 - C23 restated for embeddings: under the forced schedule no machine raises a tower counter
   unboundedly; every rise is bounded by the initial prefab material.
 - Ranking: (1) append the 5-leaf growth result; (2) the disposal proof is now the wall, not

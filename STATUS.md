@@ -1098,9 +1098,10 @@ equivalence. THE LINE (Stage 255, `sc_mt5T_line`): the
 climber's reachable set is totally ordered by reduction — one infinite
 road; corridors are lines, storms are trees that never descend, and
 confluence makes even the trees rejoin. THE GROWTH CENSUS (Stage 365): dropping the exact-recurrence requirement entirely —
-per-counter maximum height over 400 leftmost fires, 55,278 contexts of the engine
-alphabet — every rise (up to +4) is a one-shot prefab supply peaking within ten
-fires; zero contexts still climbing at fire 40. C23 restated: no {S,C} machine raises
+per-counter maximum height over 300–400 leftmost fires, 680,736 contexts of the
+engine alphabet — every rise (up to +4) is a one-shot prefab supply; the 641 late
+risers at 5 macro leaves are delayed one-shots (A counts down, then the prefabs
+land once), rise ≤ +3 at 3,000 fires with counters up to 8. C23 restated: no {S,C} machine raises
 a tower counter unboundedly under the forced schedule. THE ENGINE SEARCH (Stage 364): the copy-free increment `C (C (C C)) u C ⟶³ C C u`
 is pinned (`sc_inc2`, no copy of the counter), and with it and seven D-shaped drivers
 in the alphabet, 625,458 two-counter contexts yield 192,424 uniform loops, every one
