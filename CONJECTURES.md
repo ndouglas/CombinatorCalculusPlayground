@@ -9025,4 +9025,16 @@ be a mill. THE MACRO EATER SEARCH (`probes/stage368a_macro_eater.lean`: heads ov
 15-atom driver alphabet at ≤ 4 macro leaves against `B2` and the reader's `J`, exact,
 eventual, and a weaker KILLER test — does `E J` normalize with no more S than E) is running;
 appended below.
+
+THE MACRO EATER SEARCH, results. The mill's seed block against 6,990 heads of ≤ 3 macro
+leaves and 260,115 of ≤ 4 (15 driver atoms, so 20–30 real leaves), 200 fires: exact eaters
+0, eventual eaters 0, and — the weakest test — KILLERS 0: no head even normalizes `E B2` to a
+term with no more S than E. The mill's junk is not merely uneaten; nothing small kills it.
+The READER's block is different in kind: exact 0, eventual 0, but 660 killers among 6,990
+heads (`BASE E4 · J ⟶* C C C`, `KILL BASE · J ⟶* C C (C C C)`, …): fed the right head, the
+reader's junk dies into a C-only block, at the price of the head. Its only S-source is the
+register `S S C`, which copies whatever it is fed; the mill's block carries a whole core.
+So junk comes in GRADES — dead (eaten), killable (the reader's), and seed (the mill's) —
+and C24 is sharpest for the seed grade. A search for eaters MODULO dead junk (`E J ⟶* E d₁…d_k`
+with E eating each `d_i`), which is what a two-phase launderer looks like, is running.
 %%PROBES368%%

@@ -107,6 +107,47 @@ def macroEaterSearch (maxN fuel cap : Nat) (j : SCTerm) (name : String) : IO Uni
   IO.println s!"  seed KILLERS (E j normalizes with no more S than E): {killed.length}"
   for (E, R) in killed.reverse.take 20 do IO.println s!"      {E.render}  ⟶*  {scRender R}"
 
-#eval macroEaterSearch 3 200 4000 scMillB2 "the mill's seed block B2"
-#eval macroEaterSearch 4 200 4000 scMillB2 "the mill's seed block B2"
-#eval macroEaterSearch 3 200 4000 scRdrJ "the reader's block J"
+-- (done, probes/stage368a_macro_eater.out) #eval macroEaterSearch 3 200 4000 scMillB2 "the mill's seed block B2"
+-- (done, probes/stage368a_macro_eater.out) #eval macroEaterSearch 4 200 4000 scMillB2 "the mill's seed block B2"
+-- (done, probes/stage368a_macro_eater.out) #eval macroEaterSearch 3 200 4000 scRdrJ "the reader's block J"
+
+-- ## Eater MODULO DEAD JUNK: `E J ⟶* E d₁ … d_k` with each `d_i` eaten by E (`E d ⟶* E`).
+def spineArgs : SCTerm → SCTerm × List SCTerm
+  | .app f x => let (h, as) := spineArgs f; (h, as ++ [x])
+  | t => (t, [])
+
+/-- Does E J normalize to `E d₁…d_k` with E eating every d_i? Returns the d's. -/
+def eaterModDead (E j : SCTerm) (fuel cap : Nat) : Option (List SCTerm) := Id.run do
+  let tr := scLeftTrace cap (.app E j) fuel
+  let R := tr.getLastD E
+  if tr.length ≥ fuel then return none
+  let (h, as) := spineArgs R
+  let (hE, asE) := spineArgs E
+  if h != hE then return none
+  if as.length < asE.length then return none
+  if as.take asE.length != asE then return none
+  let ds := as.drop asE.length
+  if ds.isEmpty then return none
+  for d in ds do
+    match eats E d fuel cap with
+    | some _ => pure ()
+    | none => return none
+  return some ds
+
+def modDeadSearch (maxN fuel cap : Nat) (j : SCTerm) (name : String) : IO Unit := do
+  let tbl := genH maxN
+  let mut total := 0
+  let mut hits : List (H × List SCTerm) := []
+  for n in [1:maxN+1] do
+    for E in tbl[n]! do
+      total := total + 1
+      match eaterModDead E.fill j fuel cap with
+      | some ds => hits := (E, ds) :: hits
+      | none => pure ()
+  IO.println s!"EATER-MODULO-DEAD-JUNK for {name} (E ≤ {maxN} macro leaves): {total} candidates, hits {hits.length}"
+  for (E, ds) in hits.reverse.take 30 do
+    IO.println s!"      {E.render}   leaves dead junk {ds.map scRender}"
+
+#eval modDeadSearch 3 200 4000 scRdrJ "the reader's block J"
+#eval modDeadSearch 3 200 4000 scMillB2 "the mill's seed block B2"
+#eval modDeadSearch 4 200 4000 scRdrJ "the reader's block J"

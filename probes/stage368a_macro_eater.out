@@ -1,0 +1,34 @@
+(true, 16, "C (C (S C) (S (C S (C C)) C)) (S (C S (C C)) C)")
+(3, "C (C C) (C C (C C))", 0)
+MACRO EATER SEARCH for the mill's seed block B2 (E ≤ 3 macro leaves, 15 atoms, 200 fires): 6990 candidates
+  exact eaters: 0
+  eventual eaters: 0
+  seed KILLERS (E j normalizes with no more S than E): 0
+MACRO EATER SEARCH for the mill's seed block B2 (E ≤ 4 macro leaves, 15 atoms, 200 fires): 260115 candidates
+  exact eaters: 0
+  eventual eaters: 0
+  seed KILLERS (E j normalizes with no more S than E): 0
+MACRO EATER SEARCH for the reader's block J (E ≤ 3 macro leaves, 15 atoms, 200 fires): 6990 candidates
+  exact eaters: 0
+  eventual eaters: 0
+  seed KILLERS (E j normalizes with no more S than E): 660
+      KILL BASE  ⟶*  C C (C C C)
+      BASE E4  ⟶*  C C C
+      BASE E2  ⟶*  C C C
+      E7 KILL  ⟶*  C C C
+      E7 BASE  ⟶*  C C (C C C)
+      E7 (C C C)  ⟶*  C C C
+      E6 KILL  ⟶*  C C C
+      E6 BASE  ⟶*  C C (C C C)
+      E6 (C C C)  ⟶*  C C C
+      E4 KILL  ⟶*  C C (C C C)
+      E4 BASE  ⟶*  C C C
+      E4 (C C C)  ⟶*  C C (C C C)
+      E2 KILL  ⟶*  C C (C C C)
+      E2 BASE  ⟶*  C C C
+      E2 (C C C)  ⟶*  C C (C C C)
+      D KILL  ⟶*  C C (C C C)
+      D BASE  ⟶*  C (C (C C C) (C C C)) (C C (C (C C C) (C C C)))
+      D (C C C)  ⟶*  C C (C C C)
+      (C C C) BASE  ⟶*  C C (C C C)
+      C (C C C) BASE  ⟶*  C C (C C C)

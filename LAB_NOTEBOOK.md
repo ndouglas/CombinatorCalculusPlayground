@@ -8471,4 +8471,7 @@ incremental value.
 - JUNK PLACEMENT inside the mill state: the residue is consumed only in slots that kill the
   cycle; in the copy slot it derails; trailing is the only placement that keeps the mill a
   mill. A dead `C C` before the copy is absorbed harmlessly.
+- 368a RESULTS: mill B2 vs 260,115 macro heads ≤4 leaves: 0 exact / 0 eventual / 0 killers.
+  Reader J vs 6,990 heads ≤3: 0 / 0 / 660 KILLERS (one-shot: `BASE E4 J ⟶* C C C`). Junk has
+  GRADES: dead, killable, seed. Eater-modulo-dead-junk search for J running.
 %%PROBES368NB%%
