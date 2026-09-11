@@ -8882,3 +8882,95 @@ configuration cannot clear its own history, so the reachability target of an emb
 machine depends on the run length. Together with C23 (clean numerals do not grow) it makes
 THE JUNK–GROWTH TRADEOFF a two-part conjecture, each part with a census behind it and a
 pinned mechanism (K1–K3; `sc_countS_erosion` for the S-fire cost of eating) beneath it.
+
+### Stage 367: IDEONOMY ON THE TRADEOFF — where the twin goes; THE EATERS; dead junk launders
+
+With the evidence saturated (C23, C24) and the wall a proof or a construction, the ideonomy
+skill was turned on the tradeoff itself (operators drawn: substitution, dimension-
+identification, abstraction-lift; organons: list, state-machine). Its artifact, kept here
+because it reorganized the arc:
+
+THE STATE MACHINE OF ONE INCREMENT. Every increment copies the counter (an S-fire copies its
+whole third argument) and the copy's TWIN must land somewhere. Its possible fates:
+ · BURNED-IN-LOOP — consumed by C-fires, the context returns exactly; the `(C C)^k` loops
+   (C23). Height lost, no net growth.
+ · WORKING-COPY — becomes the next revolution's descent counter; THE MILL: (a, m) → (m, m+1).
+   One clock: a is never independent of m.
+ · TRAILING-JUNK — the burnt driver core appended as a spine argument; mill `B2`, reader `J`.
+   The target then depends on run length.
+ · STORAGE — the junk block IS a register (Stage 179's reader). Still run-length sized.
+ · EATEN — trailing junk consumed by a head that returns to itself. No incoming edge found
+   for engine junk (C24).
+The forbidden transition TRAILING-JUNK → EATEN is the whole conjecture.
+
+DIMENSIONS the increment step varies on, each a substitution to test: numeral MATERIAL
+(`(C C)^k`, mill layer, `C^k` chain, word cell, and the non-structural option the repo has —
+a bit stored in the PHASE of the parking orbit, Stage 180); junk PLACEMENT (trailing, which
+leftmost never revisits while the head runs; nested in a member, which the Stage-178 burn
+phase re-reads); junk ANIMACY (the mill's block is a SEED — give it an argument and it runs
+a mill; dead junk would be bare atoms); SCHEDULE (every eater search used the leftmost path;
+reachability quantifies over all paths); SOURCE (the mill and the counter were found by
+census; nobody has DESIGNED an engine with its junk shape chosen).
+
+THE LIFTED SHAPE: a process that must preserve information, whose every step of progress
+makes a residue, and whose acceptance test demands a residue-free end state — Landauer's
+bound with no heat sink. Reversible computing lived with exactly this and Bennett's answer
+was UNCOMPUTATION: keep the history, copy out the answer, run the history backwards to
+consume it. In {S,C} the history is the trailing junk and the backward run is a consuming
+phase — the eater again, with a design hint: lay the junk down in the shape the consuming
+phase reads.
+
+THE EATERS (first substitution: junk animacy, seed → atom). Eaters EXIST for dead junk, and
+are now PINNED (axiom-free): `sc_eat_C : C C x C ⟶ C C x` (682 eaters of a bare `C` among
+20,134 terms of ≤ 7 leaves); `sc_eat_S : C (S (C C)) (C C) · S ⟶³ C (S (C C)) (C C)` (five
+eaters of a bare `S`); `sc_eat_CC : C (C C) (C C) · (C C) ⟶² C (C C) (C C)` (five eaters of
+the `C C` block). And the general law `sc_eater_clears : E J ⟶* E → ∀ k, E J^k ⟶* E`, so
+`sc_S_trail_clears`: a trail of k bare S atoms is cleared for every k. C24 is therefore
+re-scoped to what the searches actually tested: SEED junk — the C-parked engine cores — has
+no small eater; dead junk does. The design target is now precise: an engine that grows a
+counter and sheds ATOMS.
+
+THE EATABLE-JUNK CATALOG (`probes/stage367a_eatable_junk.lean`, all 20,134 terms of ≤ 7
+leaves as E, leftmost, 60 fires; exact = `E J ⟶* E`, eventual = via a fixed point R):
+
+    junk J          exact  eventual  example
+    --------------  -----  --------  --------------------------------------------
+    C               682    2815      C C x  (1 fire)
+    S                 5       3      C (S (C C)) (C C)  (3 fires)
+    C C               5     148      C (C C) (C C)  (2 fires)
+    C C C             2       6      S C (C C) (S S C)  (15 fires, S-bearing)
+    S S               0       2      via R = C (C (C C) (C (C (C S C) C))) (C (C (C S C) C))
+    S C               0       0      —
+    D = S (C C)(C C)  1       0      C (C C C) (C C C) = the TOWER BASE  (8 fires)
+    mill B2           0       0      (862,118 terms ≤ 9 leaves, Stage 366)
+    reader J          0       0      (129,958 terms ≤ 8 leaves, Stage 366)
+
+The base eats the driver: `sc_eat_D : base D ⟶⁸ base` (pinned; Stage 361's zero-burn
+`base D D ⟶¹⁶ base` was two eats), so `base D^k ⟶* base` for every k (`sc_D_trail_clears`).
+Eatability tracks the S-content and the arity of the block: atoms and C-only blocks are
+eaten by C-only eaters; `S`-bearing blocks (`S S`, `S C`, the engine cores) resist —
+`S C` has no eater at all at this size, and `S S` only an eventual one.
+
+SUBSTITUTION 2 — schedule: leftmost → any path (bounded BFS, `scReachCapped`). The mill's
+block against all 550 terms of ≤ 5 leaves, depth 18, size cap 60: ZERO hits. The atom `S`
+against 3,238 terms of ≤ 6 leaves: exactly the two leftmost eaters, no others. Where the
+forced march finds no eater, no other schedule does either at this size — confluence pulls
+the paths back together, and C24 is not an artefact of the leftmost restriction.
+
+SUBSTITUTION 3 — numeral material: `(C C)^k` → the MILL layer `(C C)(C ·)`, over the mill's
+core and a marked variant, alphabet {S, C, `C C`, D, K, P, `C K`, `C P`}
+(`probes/stage367b_mill_loops.lean`; 200 fires; hours of runtime — mill-shaped terms are
+large): one counter ≤ 4 macro leaves, 10,640 contexts, 3,091 uniform exact loops, ALL Δ = −1;
+two counters ≤ 5 macro leaves, 147,298 contexts, 76,108 uniform loops, Δ ∈ {−1, −2}, none
+≥ 0. So the mill numeral obeys the same law as `(C C)^k` in EXACT loops: it grows only by
+shedding. THE ATOM-SHEDDING DETECTOR (`probes/stage367c_atom_shedding.lean`: recurrence
+modulo trailing bare S/C arguments, same alphabet and sizes) — identical counts, none ≥ 0:
+at this size no mill-numeral engine grows while shedding only atoms.
+
+SUBSTITUTION 4 — the CORE: an atom-cored tower, so that the burned copy ends as eatable
+junk. First attempt with bare `C` as the core is a lesson recorded: `C C C` then IS the
+height-one numeral, every prefab in the alphabet reads as a tower, and the detector reported
+615 zero-delta and 13 plus-one "loops" — the visible ones all single C-fires rotating
+prefabs. Rerun with core `C C` (inert, a pinned eater, not a subterm of any alphabet atom)
+and a rerun of the atom-core search printing only the +1 cases are running; appended below.
+%%PROBES367%%

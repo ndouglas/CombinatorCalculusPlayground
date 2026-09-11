@@ -28,6 +28,7 @@ def ccT : SCTerm := .app .C .C
 def baseA : SCTerm := .C                       -- atom core
 def baseB : SCTerm := .S                       -- atom core
 def LAYER_MILL : Bool := false
+def MIN_PRINT : Int := 1
 def layerOf (u : SCTerm) : SCTerm := if LAYER_MILL then scMillL u else .app ccT u
 def numA : Nat → SCTerm | 0 => baseA | k+1 => layerOf (numA k)
 def numB : Nat → SCTerm | 0 => baseB | k+1 => layerOf (numB k)
@@ -49,7 +50,6 @@ def cC : SCTerm := .app .C ccT                      -- C (C C)
 def inc2T : SCTerm := .app .C cC                    -- C (C (C C)) : `inc2T B C ⟶³ C C B` (no copy)
 def mkS (p q : SCTerm) : SCTerm := .app (.app .S p) q
 
-def cC : SCTerm := .app .C ccT
 def H.fill (a b : SCTerm) : H → SCTerm
   | .S => .S | .C => .C | .CC => ccT | .D => scDup | .INC => scIncG | .INC2 => .app .C cC
   | .E2 => .app (.app .S .C) ccT | .E4 => .app (.app .S cC) ccT | .CCC => .app ccT .C
@@ -164,7 +164,12 @@ def engineSearch (maxN fuel cap : Nat) (two : Bool) : IO Unit := do
   IO.println s!"ATOM-CORED SEARCH ((C C)^k over atom cores) {if two then "TWO" else "ONE"}-COUNTER (≤{maxN} macro leaves, {atoms.length} atoms): {total} contexts, {nloops} uniform loops"
   for (d, c) in hist do IO.println s!"  total Δheight per period = {d}: {c} loops"
   IO.println s!"  loops with total Δ ≥ 0: {bad.length}"
-  for (c, l) in bad.reverse.take 40 do
-    IO.println s!"      {c.render}   loop ctx {l.ctx.render}  Δ=({l.dA},{l.dB}) from fire {l.i}, period {l.period}"
+  for (c, l) in bad.reverse do
+    let sm := l.dA.foldl (· + ·) 0 + l.dB.foldl (· + ·) 0
+    if sm ≥ MIN_PRINT then
+      IO.println s!"      {c.render}   loop ctx {l.ctx.render}  Δ=({l.dA},{l.dB}) from fire {l.i}, period {l.period}  total={sm}"
+      let tr := scLeftTrace cap (c.fill (numA 2) (numB 2)) fuel
+      IO.println s!"          state@{l.i}:  {scRender (tr.getD l.i .S)}"
+      IO.println s!"          state@{l.i + l.period}:  {scRender (tr.getD (l.i + l.period) .S)}"
 
 #eval engineSearch 5 200 1500 false

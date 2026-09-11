@@ -1,0 +1,8 @@
+probes/stage367c_atom_shedding.lean:71:20: error(lean.unknownIdentifier): Unknown identifier `abstract`
+ATOM-SHEDDING DETECTOR (mill numeral) ONE-COUNTER (≤4 macro leaves, 8 atoms): 10640 contexts, 3091 uniform loops
+  total Δheight per period = -1: 3091 loops
+  loops with total Δ ≥ 0: 0
+ATOM-SHEDDING DETECTOR (mill numeral) TWO-COUNTER (≤5 macro leaves, 8 atoms): 147298 contexts, 76108 uniform loops
+  total Δheight per period = -1: 66643 loops
+  total Δheight per period = -2: 9465 loops
+  loops with total Δ ≥ 0: 0

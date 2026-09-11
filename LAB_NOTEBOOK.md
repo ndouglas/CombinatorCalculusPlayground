@@ -8422,3 +8422,30 @@ incremental value.
   independence question (Stage 159/162 lockstep) is where C22 actually lives — rerun the
   transfer/loop detectors with the MILL numeral (`scMillT`, `scMillL`) and the reader's
   register; (3) ideonomy on proof strategy for the tradeoff itself, now that it is stated.
+
+## 2026-09-10 — Stage 367: ideonomy on the tradeoff; the eaters; dead junk launders
+
+- Two hundred forty-nine autonomous stages (119–367). Ideonomy (substitution, dimension-
+  identification, abstraction-lift; list + state-machine) on THE JUNK–GROWTH TRADEOFF. The
+  state machine of a twin's fates (burned / working copy / trailing junk / storage / eaten)
+  locates C24 as one missing edge; the dimensions (material, placement, animacy, schedule,
+  source) each name a substitution; the lift lands on Landauer/Bennett — uncomputation as the
+  laundering strategy.
+- Substitution 1 (animacy: seed → atom) paid immediately: eaters exist for dead junk. PINNED
+  axiom-free: `sc_eat_C`, `sc_eat_S` (`C (S (C C)) (C C)` eats an S in 3 fires), `sc_eat_CC`;
+  `sc_eater_clears` (E J ⟶* E ⟹ E J^k ⟶* E) and `sc_S_trail_clears`. C24 re-scoped to SEED
+  junk. Design target: an engine that grows and sheds atoms.
+- Substitution 2 (schedule: leftmost → any) and the full eatable-junk catalog: running.
+  Substitution 3 (material: `(C C)^k` → mill layer), the mill-numeral loop detector over
+  {S, C, CC, D, K, P, C K, C P} with two marked cores: running.
+- 367a RESULTS: eaters by junk shape (≤7-leaf E): C 682 / S 5 / CC 5 / CCC 2 / SS 0 (2 eventual)
+  / SC 0 / D 1 — the D-eater is the TOWER BASE (`sc_eat_D : base D ⟶⁸ base`, pinned). Any-path
+  (BFS) eater test: mill B2 vs 550 terms ≤5 leaves: 0; atom S: only the 2 leftmost eaters.
+  C24 is not a leftmost artefact.
+- 367b/c RESULTS: mill numeral, exact loops — one counter 10,640 ctx / 3,091 loops all Δ=−1;
+  two counters 147,298 ctx / 76,108 loops, Δ ∈ {−1,−2}, none ≥ 0. Atom-shedding variant:
+  identical. The mill numeral grows only by shedding seed junk at this size.
+- 367d LESSON: a bare-atom core turns the alphabet's prefabs into numerals (`C C C` = N_1 over
+  C): 615 Δ=0 / 13 Δ=+1 "loops" reported, the visible ones all prefab rotations. Rerunning with
+  core `C C` (eatable, `sc_eat_CC`) and printing the +1 cases with their states.
+%%PROBES367NB%%
