@@ -8474,4 +8474,10 @@ incremental value.
 - 368a RESULTS: mill B2 vs 260,115 macro heads ≤4 leaves: 0 exact / 0 eventual / 0 killers.
   Reader J vs 6,990 heads ≤3: 0 / 0 / 660 KILLERS (one-shot: `BASE E4 J ⟶* C C C`). Junk has
   GRADES: dead, killable, seed. Eater-modulo-dead-junk search for J running.
-%%PROBES368NB%%
+- EATER-MODULO-DEAD-JUNK: reader J vs 260,115 heads ≤4: 0; mill B2 ≤3: 0. No two-phase
+  launderer at this size. Stage verdict: copy budget pinned; placement kills the mill; seed
+  junk untouchable; killable junk has no persistent killer. C24 stands, graded.
+- Ranking: (1) the 900-fire census (pending; appended when it lands); (2) a proof attempt at
+  C24 for the seed grade from the two loop budgets (S-shape and leaf economy of an eater);
+  (3) the reader's grade is the softer target for a constructed launderer: a head that kills
+  J and re-arms from the dead residue.

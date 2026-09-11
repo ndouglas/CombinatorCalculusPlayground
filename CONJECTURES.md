@@ -9037,4 +9037,16 @@ register `S S C`, which copies whatever it is fed; the mill's block carries a wh
 So junk comes in GRADES — dead (eaten), killable (the reader's), and seed (the mill's) —
 and C24 is sharpest for the seed grade. A search for eaters MODULO dead junk (`E J ⟶* E d₁…d_k`
 with E eating each `d_i`), which is what a two-phase launderer looks like, is running.
-%%PROBES368%%
+
+EATERS MODULO DEAD JUNK — the two-phase launderer shape, `E J ⟶* E d₁ … d_k` with E eating
+every `d_i`: the reader's block against 6,990 heads of ≤ 3 macro leaves and 260,115 of ≤ 4:
+ZERO; the mill's block at ≤ 3: ZERO. Killable junk can be killed, but the killer does not
+survive to kill again, at any size reached.
+
+STAGE VERDICT. The accounting is now theorems (the copy budget). Placement inside the mill
+kills the mill. Seed junk has no eater, no killer, and no two-phase launderer among a quarter
+million driver-built heads; killable junk has killers but no persistent one. C24 stands with
+its grades named. What the copy budget adds to the proof side: `sc_loop_S_budget` fixes the
+S-shape of any launderer — an eater of a block with σ S's must, per block, fire σ more S's
+than it copies — and `sc_loop_copies_its_fires` fixes its leaf economy exactly. A proof of
+C24 for the seed grade would show these two budgets cannot be met while the head returns.

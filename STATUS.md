@@ -1097,7 +1097,12 @@ proof would make {S,C} reachability DECIDABLE via the frontier
 equivalence. THE LINE (Stage 255, `sc_mt5T_line`): the
 climber's reachable set is totally ordered by reduction — one infinite
 road; corridors are lines, storms are trees that never descend, and
-confluence makes even the trees rejoin. THE EATERS (Stage 367): dead junk launders — pinned eaters for `C`, `S`, `C C`, and the
+confluence makes even the trees rejoin. THE COPY BUDGET (Stage 368, pinned): along any recorded path `|u| + #fires = |t| +
+copied leaves` and `countS u + #S-fires = countS t + copied S's`; a loop copies exactly
+its fires and its S-fires copy exactly as many S's as there are S-fires. Junk has
+GRADES: dead (eaten), killable (the reader's — 660 one-shot killers, no persistent one),
+seed (the mill's — no eater, killer, or two-phase launderer among 260,115 driver-built
+heads). THE EATERS (Stage 367): dead junk launders — pinned eaters for `C`, `S`, `C C`, and the
 driver `D` (eaten by the tower base), and `sc_eater_clears`; seed junk (engine cores)
 has none at any size reached, under any schedule. Mill-numeral and eatable-core loop
 detectors (~800k contexts) find no loop that nets a layer. C23 + C24 stand as THE

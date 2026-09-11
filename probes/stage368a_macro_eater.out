@@ -32,3 +32,6 @@ MACRO EATER SEARCH for the reader's block J (E ≤ 3 macro leaves, 15 atoms, 200
       D (C C C)  ⟶*  C C (C C C)
       (C C C) BASE  ⟶*  C C (C C C)
       C (C C C) BASE  ⟶*  C C (C C C)
+EATER-MODULO-DEAD-JUNK for the reader's block J (E ≤ 3 macro leaves): 6990 candidates, hits 0
+EATER-MODULO-DEAD-JUNK for the mill's seed block B2 (E ≤ 3 macro leaves): 6990 candidates, hits 0
+EATER-MODULO-DEAD-JUNK for the reader's block J (E ≤ 4 macro leaves): 260115 candidates, hits 0
