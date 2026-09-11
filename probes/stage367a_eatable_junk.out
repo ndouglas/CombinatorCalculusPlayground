@@ -1,0 +1,140 @@
+EATER SEARCH for the atom C (E ≤ 7 leaves, 60 fires): 20134 candidates
+  exact eaters (E j ⟶* E): 682
+      C C C   in 1 fires
+      C C S   in 1 fires
+      C C S C   in 1 fires
+      C C C C   in 1 fires
+      C C (S S)   in 1 fires
+      C C (S C)   in 1 fires
+      C C (C S)   in 1 fires
+      C C (C C)   in 1 fires
+      C C (C C) C   in 1 fires
+      C C (C S) C   in 1 fires
+      C C (S C) C   in 1 fires
+      C C (S S) C   in 1 fires
+      C C C C C   in 1 fires
+      C C S C C   in 1 fires
+      C C (S (C C))   in 1 fires
+      C C (S (C S))   in 1 fires
+      C C (S (S C))   in 1 fires
+      C C (S (S S))   in 1 fires
+      C C (C (C C))   in 1 fires
+      C C (C (C S))   in 1 fires
+      C C (C (S C))   in 1 fires
+      C C (C (S S))   in 1 fires
+      C C (C C S)   in 1 fires
+      C C (C C C)   in 1 fires
+      C C (C S S)   in 1 fires
+      C C (C S C)   in 1 fires
+      C C (S C S)   in 1 fires
+      C C (S C C)   in 1 fires
+      C C (S S S)   in 1 fires
+      C C (S S C)   in 1 fires
+  eventual eaters (E j ⟶* R, R j ⟶* R): 2815
+      C C  ⟶*  C C C   (R eats in 1 fires)
+      S C C  ⟶*  C C (C C)   (R eats in 1 fires)
+      S C S  ⟶*  C C (S C)   (R eats in 1 fires)
+      C (C C) C  ⟶*  C C C   (R eats in 1 fires)
+      C (S C) C  ⟶*  C C (C C)   (R eats in 1 fires)
+      C S S C  ⟶*  C C (S C)   (R eats in 1 fires)
+      C S C C  ⟶*  C C (C C)   (R eats in 1 fires)
+      S C S C  ⟶*  C C (S C)   (R eats in 1 fires)
+      S C C C  ⟶*  C C (C C)   (R eats in 1 fires)
+      S S S C  ⟶*  C C (S C C)   (R eats in 1 fires)
+      S S C C  ⟶*  C C (C C C)   (R eats in 1 fires)
+      S C (S S)  ⟶*  C C (S S C)   (R eats in 1 fires)
+      S C (S C)  ⟶*  C C (S C C)   (R eats in 1 fires)
+      S C (C S)  ⟶*  C C (C S C)   (R eats in 1 fires)
+      S C (C C)  ⟶*  C C (C C C)   (R eats in 1 fires)
+      S (C (S C)) C  ⟶*  C C (C C C)   (R eats in 1 fires)
+      S (C (S C)) S  ⟶*  C C (S C C)   (R eats in 1 fires)
+      S (C (C C)) C  ⟶*  C C (C C)   (R eats in 1 fires)
+      S (C (C C)) S  ⟶*  C C (S C)   (R eats in 1 fires)
+      C (S S C) C  ⟶*  C C (C C C)   (R eats in 1 fires)
+      C (S S S) C  ⟶*  C C (S C C)   (R eats in 1 fires)
+      C (S C C) C  ⟶*  C C (C C)   (R eats in 1 fires)
+      C (S C S) C  ⟶*  C C (S C)   (R eats in 1 fires)
+      C (C S C) C  ⟶*  C C (C C)   (R eats in 1 fires)
+      C (C S S) C  ⟶*  C C (S C)   (R eats in 1 fires)
+      C (C C C) C  ⟶*  C C C   (R eats in 1 fires)
+      C (C C S) C  ⟶*  C C S   (R eats in 1 fires)
+      C (C (S C)) C  ⟶*  C C (C C)   (R eats in 1 fires)
+      C (C (S C)) S  ⟶*  C C (S C)   (R eats in 1 fires)
+      C (C (C C)) C  ⟶*  C C C   (R eats in 1 fires)
+EATER SEARCH for the atom S (E ≤ 7 leaves, 60 fires): 20134 candidates
+  exact eaters (E j ⟶* E): 5
+      C (S (C C)) (C C)   in 3 fires
+      S (C C) S (C C)   in 3 fires
+      S (C C) S (C C) S   in 3 fires
+      C (S (C C)) (C C) S   in 3 fires
+      C C (C C) (S (C C))   in 3 fires
+  eventual eaters (E j ⟶* R, R j ⟶* R): 3
+      S C S (C C) (C C)  ⟶*  C (S (C C)) (C C)   (R eats in 3 fires)
+      C S S (C C) (C C)  ⟶*  C (S (C C)) (C C)   (R eats in 3 fires)
+      S C C C (S (C C))  ⟶*  C (S (C C)) (C C)   (R eats in 3 fires)
+EATER SEARCH for the block C C (E ≤ 7 leaves, 60 fires): 20134 candidates
+  exact eaters (E j ⟶* E): 5
+      C (C C) (C C)   in 2 fires
+      C C (C C) (C C)   in 2 fires
+      C (C S (C S)) (C S)   in 4 fires
+      C (C C) (C C) (C C)   in 2 fires
+      S (C C) (C S) (C S)   in 4 fires
+  eventual eaters (E j ⟶* R, R j ⟶* R): 148
+      C (C C)  ⟶*  C (C C) (C C)   (R eats in 2 fires)
+      S C C C  ⟶*  C (C C) (C C)   (R eats in 2 fires)
+      C C (C C)  ⟶*  C (C C) (C C)   (R eats in 2 fires)
+      C C (C C) C  ⟶*  C (C C) (C C)   (R eats in 2 fires)
+      S C C C C  ⟶*  C (C C) (C C)   (R eats in 2 fires)
+      C S C C C  ⟶*  C (C C) (C C)   (R eats in 2 fires)
+      C (S C) C C  ⟶*  C (C C) (C C)   (R eats in 2 fires)
+      C (C (S C C)) C  ⟶*  C (C C) (C C)   (R eats in 2 fires)
+      C C C (S C) C  ⟶*  C (C C) (C C)   (R eats in 2 fires)
+      S (S C) (C S) C  ⟶*  C (C (C (C S C))) (C (C S C))   (R eats in 6 fires)
+      S (S C) (S S) C  ⟶*  C (C (C C) (C (S S C))) (C (S S C))   (R eats in 8 fires)
+      S (C C) S C C  ⟶*  C (C C) (C C)   (R eats in 2 fires)
+      C (C S) C C C  ⟶*  C (C C) (C C)   (R eats in 2 fires)
+      C (S C) C C C  ⟶*  C (C C) (C C)   (R eats in 2 fires)
+      C C C S C C  ⟶*  C (C C) (C C)   (R eats in 2 fires)
+      C S C C C C  ⟶*  C (C C) (C C)   (R eats in 2 fires)
+      S C C C C C  ⟶*  C (C C) (C C)   (R eats in 2 fires)
+      C C (C C) C C  ⟶*  C (C C) (C C)   (R eats in 2 fires)
+      C (C (S C)) C C  ⟶*  C (C C) (C C)   (R eats in 2 fires)
+      C (C S C) C C  ⟶*  C (C C) (C C)   (R eats in 2 fires)
+      C (S C C) C C  ⟶*  C (C C) (C C)   (R eats in 2 fires)
+      S (S (C C)) C C  ⟶*  C (C C) (C C)   (R eats in 2 fires)
+      S (C (C C)) C C  ⟶*  C (C C) (C C)   (R eats in 2 fires)
+      S (S C C) C C  ⟶*  C (C C) (C C)   (R eats in 2 fires)
+      C (C (C C)) (C C)  ⟶*  C (C C) (C C)   (R eats in 2 fires)
+      S C C C (C C)  ⟶*  C (C C) (C C)   (R eats in 2 fires)
+      C (C C) C (C C)  ⟶*  C (C C) (C C)   (R eats in 2 fires)
+      S (C C) C (C C)  ⟶*  C (C C) (C C)   (R eats in 2 fires)
+      S C C (C S C)  ⟶*  C (C (C (C S C))) (C (C S C))   (R eats in 6 fires)
+      S C C (S S C)  ⟶*  C (C (C C) (C (S S C))) (C (S S C))   (R eats in 8 fires)
+EATER SEARCH for the block C C C (E ≤ 7 leaves, 60 fires): 20134 candidates
+  exact eaters (E j ⟶* E): 2
+      S C (C C) (S S C)   in 15 fires
+      S S C C (S S C)   in 15 fires
+  eventual eaters (E j ⟶* R, R j ⟶* R): 6
+      S (S C) (S (S S)) C  ⟶*  C (C (C C) (C (S (S S) C))) (C (S (S S) C))   (R eats in 31 fires)
+      S (S C) (S (C S)) C  ⟶*  C (C (C (S (C S) C))) (C (S (C S) C))   (R eats in 23 fires)
+      S (S S C) (S S) C  ⟶*  C (S S C) (C C (S S C))   (R eats in 15 fires)
+      S (S C) (C S) (C C)  ⟶*  C (C S (C C)) (C C (C S (C C)))   (R eats in 9 fires)
+      S C C (S (S S) C)  ⟶*  C (C (C C) (C (S (S S) C))) (C (S (S S) C))   (R eats in 31 fires)
+      S C C (S (C S) C)  ⟶*  C (C (C (S (C S) C))) (C (S (C S) C))   (R eats in 23 fires)
+EATER SEARCH for the block S S (E ≤ 7 leaves, 60 fires): 20134 candidates
+  exact eaters (E j ⟶* E): 0
+  eventual eaters (E j ⟶* R, R j ⟶* R): 2
+      S S C (C S C) C  ⟶*  C (C (C C) (C (C (C S C) C))) (C (C (C S C) C))   (R eats in 11 fires)
+      S (S S) (C S) C C  ⟶*  C (C (C C) (C (C (C S C) C))) (C (C (C S C) C))   (R eats in 11 fires)
+EATER SEARCH for the block S C (E ≤ 7 leaves, 60 fires): 20134 candidates
+  exact eaters (E j ⟶* E): 0
+  eventual eaters (E j ⟶* R, R j ⟶* R): 0
+EATER SEARCH for the driver D = S (C C) (C C) (E ≤ 7 leaves, 60 fires): 20134 candidates
+  exact eaters (E j ⟶* E): 1
+      C (C C C) (C C C)   in 8 fires
+  eventual eaters (E j ⟶* R, R j ⟶* R): 0
+true
+ANY-PATH EATER SEARCH for the mill's junk block B2 (E ≤ 5 leaves, depth 18, cap 60): 550 candidates, hits 0
+ANY-PATH EATER SEARCH for the atom S (E ≤ 6 leaves, depth 12, cap 40): 3238 candidates, hits 2
+      C (S (C C)) (C C)
+      S (C C) S (C C)

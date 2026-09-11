@@ -11080,3 +11080,15 @@ theorem sc_eater_clears (E J : SCTerm) (h : RS.SC.Steps (.app E J) E) :
 theorem sc_S_trail_clears (k : Nat) : RS.SC.Steps (scAppList scEatS (List.replicate k .S)) scEatS :=
   sc_eater_clears scEatS .S (RS.StepsN.toSteps sc_eat_S) k
 
+
+/-- **The base eats the driver**: `base D ⟶⁸ base`, forced — the zero-burn of Stage 361 is two eats. -/
+def scBaseEatsD : SCTerm := .app scTowerBase scDup
+#guard (scForcedMarch scBaseEatsD 8).length = 8
+#guard (scForcedMarch scBaseEatsD 8).getLastD scBaseEatsD = scTowerBase
+theorem sc_eat_D : RS.SC.Steps (.app scTowerBase scDup) scTowerBase :=
+  scChained_steps (scForcedMarch scBaseEatsD 8) scBaseEatsD scTowerBase
+    (scForced_chained _ _ (scForcedMarch_forced 8 scBaseEatsD)) (by decide)
+
+/-- Hence a trail of k drivers is cleared by the zero counter: `base D^k ⟶* base`. -/
+theorem sc_D_trail_clears (k : Nat) : RS.SC.Steps (scAppList scTowerBase (List.replicate k scDup)) scTowerBase :=
+  sc_eater_clears scTowerBase scDup sc_eat_D k

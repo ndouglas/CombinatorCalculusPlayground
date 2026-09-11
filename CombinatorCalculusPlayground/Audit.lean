@@ -1246,3 +1246,6 @@ import CombinatorCalculusPlayground.Universality.OneRule
 
 /-- info: 'sc_S_trail_clears' depends on axioms: [propext] -/
 #guard_msgs in #print axioms sc_S_trail_clears
+
+/-- info: 'sc_eat_D' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_eat_D
