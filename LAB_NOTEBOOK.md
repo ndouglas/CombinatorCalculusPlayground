@@ -8458,3 +8458,17 @@ incremental value.
   by hand from the mill cycle (the residue `C K P` as a MEMBER of the next state rather than a
   trailing argument) and test whether the burn phase consumes it; (3) pin Σ countS(x_i) = s
   as a theorem about `RS.SC.StepsN` paths from `t` to `t` with fixed hole heights.
+
+## 2026-09-11 — Stage 368: the copy budget pinned; junk placement; the macro eater search
+
+- Two hundred fifty autonomous stages (119–368). PINNED: `SCPath` recorded paths; the leaf
+  identity and the S identity; the loop budgets (a loop copies exactly its fires; its S-fires
+  copy exactly as many S's as there are S-fires); growth costs copies; eating costs S-fires.
+  Six Audit pins; build clean.
+- The seed-kill observation: `P C ⟶⁴ C (C C) (C C (C C))` — the mill's incrementer fed a bare
+  `C` dies into C-only junk. Motivates a bigger, structured eater search (heads from the
+  driver alphabet, ≤4 macro leaves) with a KILLER test alongside exact/eventual: running.
+- JUNK PLACEMENT inside the mill state: the residue is consumed only in slots that kill the
+  cycle; in the copy slot it derails; trailing is the only placement that keeps the mill a
+  mill. A dead `C C` before the copy is absorbed harmlessly.
+%%PROBES368NB%%

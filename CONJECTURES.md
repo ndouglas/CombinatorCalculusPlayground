@@ -8993,3 +8993,36 @@ leaves as the live construction route is the one substitution NOT yet run: junk 
 — an engine that drops its residue where the Stage-178 burn phase re-reads it, Bennett's
 uncomputation in {S,C} — and, on the proof side, the S-budget identity Σ countS(x_i) = s
 for exact loops, which is what makes every self-reproducing driver D-shaped.
+
+### Stage 368: THE COPY BUDGET pinned; junk placement inside the mill tested; the macro eater search
+
+THE COPY BUDGET (Stage 368 section of `SCDecidability.lean`, six `Audit.lean` pins). A path is
+RECORDED fire by fire (`SCPath t u l`: `none` for a C-fire, `some x` for an S-fire that copied
+`x`; every counted path is a recorded path, `scPath_of_stepsN`, by `scStep_split`). Then,
+exactly:
+ · THE LEAF IDENTITY `scPath_leaf`: `|u| + #fires = |t| + Σ|x_i|` — every fire consumes one
+   leaf as its head; only S-fires put leaves back, and only as copies.
+ · THE S IDENTITY `scPath_countS`: `countS u + #S-fires = countS t + Σ countS(x_i)`.
+ · For a LOOP (`SCPath t t l`): `sc_loop_copies_its_fires` — the copied leaves number exactly
+   the fires; `sc_loop_S_budget` — the S-fires copy exactly as many S leaves as there are
+   S-fires. This is why every self-reproducing driver is D-shaped: one S, copied once per
+   period, and why `D D` is S-neutral while the mill (three S-fires, five S's copied per
+   revolution) must export the surplus as junk.
+ · `sc_growth_costs_copies`: a path gaining `2Δ` leaves copies `n + 2Δ` in `n` fires;
+   `sc_eating_costs_S_fires`: a loop `E J ⟶* E` fires at least `countS J` S's.
+These are the accounting laws the whole 360–367 arc reasoned with, now theorems.
+
+JUNK PLACEMENT (`probes/stage368b_junk_placement.lean`): the mill's residue `B2` inserted into
+each slot of the mill state `T_1 (C T_1) T_2`, 700 forced fires. Trailing (the mill's own
+choice): cycles, 14 blocks by fire 700. Inside the copy `(C T_1 B2)`: DERAILS — heights frozen,
+never cycles again. Before the copy `(C B2 T_1)` or between the towers `T_1 B2 (C T_1) T_2`: the
+block IS consumed — and the cycle dies with it (heights frozen at [2,1,0] / [1,0,2], the term
+churning without counting). A dead `C C` block instead: before the copy it is absorbed and
+the mill carries on shedding as usual; between the towers it rides along as a passenger;
+inside the copy it derails into a machine that copies `C C`s (53 by fire 700). Bennett's
+uncomputation does not come for free here: the descent can eat the seed only by ceasing to
+be a mill. THE MACRO EATER SEARCH (`probes/stage368a_macro_eater.lean`: heads over the
+15-atom driver alphabet at ≤ 4 macro leaves against `B2` and the reader's `J`, exact,
+eventual, and a weaker KILLER test — does `E J` normalize with no more S than E) is running;
+appended below.
+%%PROBES368%%
