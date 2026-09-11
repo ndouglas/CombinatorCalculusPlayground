@@ -1,0 +1,48 @@
+probes/stage367d_atom_cored_cc.lean:73:20: error(lean.unknownIdentifier): Unknown identifier `abstract`
+ATOM-CORED SEARCH ((C C)^k over atom cores) ONE-COUNTER (≤5 macro leaves, 9 atoms): 474354 contexts, 64177 uniform loops
+  total Δheight per period = -1: 59774 loops
+  total Δheight per period = -3: 3628 loops
+  total Δheight per period = 0: 615 loops
+  total Δheight per period = 1: 13 loops
+  total Δheight per period = -2: 144 loops
+  total Δheight per period = -4: 3 loops
+  loops with total Δ ≥ 0: 628
+      A (D ((C C C) D)) D   loop ctx A (B (A A) (A A)) (A (B (A A) (A A))) (A (B (A A) (A A))) A  Δ=([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],[0, 0, 0]) from fire 6, period 6  total=1
+          state@6:  C (S (C C) (C C)) (C C C (S (C C) (C C))) (C C C (S (C C) (C C))) (C C C)
+          state@12:  C C C (S (C C) (C C)) (C C C (S (C C) (C C))) (C C C (S (C C) (C C))) (C C C)
+      D (S (C C) (C C C)) A   loop ctx A (B (A A) A) A (B (A A) A)  Δ=([1, 0, 0, 0, 0, 0, 0, 0],[0, 0]) from fire 6, period 4  total=1
+          state@6:  C (S (C C) (C C C)) (C C C) (S (C C) (C C C))
+          state@10:  C C C (S (C C) (C C C)) (C C C) (S (C C) (C C C))
+      D (S INC (C C C)) A   loop ctx A (B (A (A A) A) A) A (B (A (A A) A) A)  Δ=([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],[0, 0]) from fire 6, period 6  total=1
+          state@6:  C (S (C (C C) C) (C C C)) (C C C) (S (C (C C) C) (C C C))
+          state@12:  C C C (S (C (C C) C) (C C C)) (C C C) (S (C (C C) C) (C C C))
+      D (S INC2 (C C C)) A   loop ctx A (B (A (A (A A))) A) A (B (A (A (A A))) A)  Δ=([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],[0, 0]) from fire 6, period 6  total=1
+          state@6:  C (S (C (C (C C))) (C C C)) (C C C) (S (C (C (C C))) (C C C))
+          state@12:  C C C (S (C (C (C C))) (C C C)) (C C C) (S (C (C (C C))) (C C C))
+      D ((C C C) ((C C C) D)) A   loop ctx A (A (B (A A) (A A))) A (A (A (B (A A) (A A)))) A  Δ=([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],[0, 0]) from fire 8, period 9  total=1
+          state@8:  C (C C C (S (C C) (C C))) C (C C C (C C C (S (C C) (C C)))) (C C C)
+          state@17:  C C C (C C C (S (C C) (C C))) C (C C C (C C C (S (C C) (C C)))) (C C C)
+      D ((C C C) D) D A   loop ctx A (B (A A) (A A)) (A (B (A A) (A A))) (A (B (A A) (A A))) A  Δ=([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],[0, 0, 0]) from fire 4, period 6  total=1
+          state@4:  C (S (C C) (C C)) (C C C (S (C C) (C C))) (C C C (S (C C) (C C))) (C C (C C C))
+          state@10:  C C C (S (C C) (C C)) (C C C (S (C C) (C C))) (C C C (S (C C) (C C))) (C C (C C C))
+      S A (C C C) ((C C C) D)   loop ctx A (A (B (A A) (A A))) A (A (A (B (A A) (A A))))  Δ=([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],[0, 0]) from fire 2, period 9  total=1
+          state@2:  C (C C C (S (C C) (C C))) (C C C) (C C C (C C C (S (C C) (C C))))
+          state@11:  C C C (C C C (S (C C) (C C))) (C C C) (C C C (C C C (S (C C) (C C))))
+      D ((C C C) E4) (S A)   loop ctx A (B (A (A A)) (A A)) A (A (B (A (A A)) (A A)) (A (B (A (A A)) (A A)))) A  Δ=([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],[0, 0, 0]) from fire 9, period 26  total=1
+          state@9:  C (S (C (C C)) (C C)) C (C C C (S (C (C C)) (C C)) (C C C (S (C (C C)) (C C)))) (C C C)
+          state@35:  C C C (S (C (C C)) (C C)) C (C C C (S (C (C C)) (C C)) (C C C (S (C (C C)) (C C)))) (C C C)
+      D ((C C C) E2) (S A)   loop ctx A (B A (A A)) A (A (B A (A A)) (A (B A (A A)))) A  Δ=([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],[0, 0, 0]) from fire 9, period 20  total=1
+          state@9:  C (S C (C C)) C (C C C (S C (C C)) (C C C (S C (C C)))) (C C C)
+          state@29:  C C C (S C (C C)) C (C C C (S C (C C)) (C C C (S C (C C)))) (C C C)
+      A D (S INC2 (C C C))   loop ctx A (B (A (A (A A))) A) A (B (A (A (A A))) A)  Δ=([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],[0, 0]) from fire 8, period 6  total=1
+          state@8:  C (S (C (C (C C))) (C C C)) C (S (C (C (C C))) (C C C))
+          state@14:  C C C (S (C (C (C C))) (C C C)) C (S (C (C (C C))) (C C C))
+      A D (S INC (C C C))   loop ctx A (B (A (A A) A) A) A (B (A (A A) A) A)  Δ=([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],[0, 0]) from fire 8, period 6  total=1
+          state@8:  C (S (C (C C) C) (C C C)) C (S (C (C C) C) (C C C))
+          state@14:  C C C (S (C (C C) C) (C C C)) C (S (C (C C) C) (C C C))
+      A D (S (C C) (C C C))   loop ctx A (B (A A) A) A (B (A A) A)  Δ=([1, 0, 0, 0, 0, 0, 0, 0],[0, 0]) from fire 8, period 4  total=1
+          state@8:  C (S (C C) (C C C)) C (S (C C) (C C C))
+          state@12:  C C C (S (C C) (C C C)) C (S (C C) (C C C))
+      A (D ((C C C) D) D)   loop ctx A (A (B (A A) (A A)) (A (B (A A) (A A))) (A (B (A A) (A A)))) A  Δ=([0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],[0, 0, 0]) from fire 5, period 6  total=1
+          state@5:  C (C (S (C C) (C C)) (C C C (S (C C) (C C))) (C C C (S (C C) (C C)))) (C C C)
+          state@11:  C (C C C (S (C C) (C C)) (C C C (S (C C) (C C))) (C C C (S (C C) (C C)))) (C C C)

@@ -8977,4 +8977,19 @@ and a rerun of the atom-core search printing only the +1 cases are running; appe
 Core `C C`, ≤ 4 macro leaves, one counter: 15,084 contexts, 1,203 uniform loops, Δ ∈ {−1, −2,
 −3}, none ≥ 0. The eatable core does not buy growth at this size; the 5-leaf run (474k
 contexts) and the +1 rerun are pending.
-%%PROBES367%%
+
+Core `C C`, ≤ 5 macro leaves, one counter: 474,354 contexts, 45,015 uniform loops, Δ ∈ {−1,
+−2, −3}, none ≥ 0. And the atom-core +1 cases, rerun with their states printed: all thirteen
+are a `C C` prefab from the machinery landing on a bare head `C` that counted as a
+height-zero tower — e.g. `C X (C C C) X → C C C X (C C C) X` with `X = S (C C) (C C C)` —
+and the term normalizes 23 fires later. Artefacts, on the record.
+
+STAGE VERDICT. Four substitutions tested; none produced growth with launderable junk.
+Eaters exist for dead junk and are pinned; seed junk resists at every size reached; the
+mill numeral cannot grow in exact loops any more than `(C C)^k` can; an eatable core does
+not change that. THE JUNK–GROWTH TRADEOFF stands with both halves censused (C23, C24) and
+its mechanism pinned (K1–K3, the eaters, `sc_countS_erosion`). What the ideonomy pass
+leaves as the live construction route is the one substitution NOT yet run: junk PLACEMENT
+— an engine that drops its residue where the Stage-178 burn phase re-reads it, Bennett's
+uncomputation in {S,C} — and, on the proof side, the S-budget identity Σ countS(x_i) = s
+for exact loops, which is what makes every self-reproducing driver D-shaped.

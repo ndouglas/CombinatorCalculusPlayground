@@ -1097,7 +1097,11 @@ proof would make {S,C} reachability DECIDABLE via the frontier
 equivalence. THE LINE (Stage 255, `sc_mt5T_line`): the
 climber's reachable set is totally ordered by reduction — one infinite
 road; corridors are lines, storms are trees that never descend, and
-confluence makes even the trees rejoin. THE SCOPE CORRECTION (Stage 366): the 360–365 results concern the `(C C)^k` numeral
+confluence makes even the trees rejoin. THE EATERS (Stage 367): dead junk launders — pinned eaters for `C`, `S`, `C C`, and the
+driver `D` (eaten by the tower base), and `sc_eater_clears`; seed junk (engine cores)
+has none at any size reached, under any schedule. Mill-numeral and eatable-core loop
+detectors (~800k contexts) find no loop that nets a layer. C23 + C24 stand as THE
+JUNK–GROWTH TRADEOFF. THE SCOPE CORRECTION (Stage 366): the 360–365 results concern the `(C C)^k` numeral
 only. The mill (Stage 240, pinned) and the Stage-158 counter grow OTHER numerals
 unboundedly under the forced schedule, shedding junk. C23 is the clean half of THE
 JUNK–GROWTH TRADEOFF (growing numerals shed junk; clean numerals cannot grow), not the

@@ -8449,4 +8449,12 @@ incremental value.
   C): 615 Δ=0 / 13 Δ=+1 "loops" reported, the visible ones all prefab rotations. Rerunning with
   core `C C` (eatable, `sc_eat_CC`) and printing the +1 cases with their states.
 - 367d core `C C` ≤4: 15,084 ctx / 1,203 loops, all Δ < 0. 5-leaf and +1 reruns pending.
-%%PROBES367NB%%
+- 367d core `C C` ≤5: 474,354 ctx / 45,015 loops, all Δ < 0. The 13 atom-core +1 cases:
+  prefab `C C` landing on a bare head `C`; normalizes in 23 fires. Artefacts, recorded.
+- Stage verdict: four substitutions, no growth with launderable junk. Tradeoff stands (C23 +
+  C24, mechanism pinned). Live routes: junk PLACEMENT (residue where the burn phase re-reads
+  it — Bennett-style uncomputation); proof side: Σ countS(x_i) = s for exact loops.
+- Ranking: (1) the 900-fire growth census result (pending); (2) design one nested-junk engine
+  by hand from the mill cycle (the residue `C K P` as a MEMBER of the next state rather than a
+  trailing argument) and test whether the burn phase consumes it; (3) pin Σ countS(x_i) = s
+  as a theorem about `RS.SC.StepsN` paths from `t` to `t` with fixed hole heights.
