@@ -1249,3 +1249,22 @@ import CombinatorCalculusPlayground.Universality.OneRule
 
 /-- info: 'sc_eat_D' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms sc_eat_D
+
+-- Stage 368: THE COPY BUDGET — recorded paths, the leaf and S identities, the loop budgets.
+/-- info: 'scPath_leaf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms scPath_leaf
+
+/-- info: 'scPath_countS' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms scPath_countS
+
+/-- info: 'scPath_of_stepsN' depends on axioms: [propext] -/
+#guard_msgs in #print axioms scPath_of_stepsN
+
+/-- info: 'sc_loop_copies_its_fires' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_loop_copies_its_fires
+
+/-- info: 'sc_loop_S_budget' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_loop_S_budget
+
+/-- info: 'sc_eating_costs_S_fires' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_eating_costs_S_fires

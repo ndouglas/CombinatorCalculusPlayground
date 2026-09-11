@@ -11092,3 +11092,125 @@ theorem sc_eat_D : RS.SC.Steps (.app scTowerBase scDup) scTowerBase :=
 /-- Hence a trail of k drivers is cleared by the zero counter: `base D^k ⟶* base`. -/
 theorem sc_D_trail_clears (k : Nat) : RS.SC.Steps (scAppList scTowerBase (List.replicate k scDup)) scTowerBase :=
   sc_eater_clears scTowerBase scDup sc_eat_D k
+
+-- ## Stage 368: THE COPY BUDGET — every fire consumes one leaf; only S-fires put leaves back.
+-- A path is recorded fire by fire: `none` for a C-fire, `some x` for an S-fire that copied `x`.
+-- Two identities then hold exactly (`scPath_leaf`, `scPath_countS`), and for a LOOP — a path
+-- from a term back to itself — they say: the fires copy exactly as many leaves as there were
+-- fires, and the S-fires copy exactly as many S leaves as there were S-fires
+-- (`sc_loop_copies_its_fires`, `sc_loop_S_budget`). This is why every self-reproducing driver is
+-- D-shaped (one S, copied once per period), and it is the accounting under the junk–growth
+-- tradeoff: growth by 2Δ leaves in a fixed context needs Σ|x_i| = n + 2Δ.
+
+/-- A recorded path: one entry per fire, `some x` when an S-fire copied `x`. -/
+inductive SCPath : SCTerm → SCTerm → List (Option SCTerm) → Prop
+  | nil (t : SCTerm) : SCPath t t []
+  | consC {t v u : SCTerm} {l : List (Option SCTerm)} :
+      SCStepC t v → SCPath v u l → SCPath t u (none :: l)
+  | consS {t v u x : SCTerm} {l : List (Option SCTerm)} :
+      SCStepS x t v → SCPath v u l → SCPath t u (some x :: l)
+
+/-- Leaves copied along a recorded path. -/
+def scCopied (f : SCTerm → Nat) : List (Option SCTerm) → Nat
+  | [] => 0
+  | none :: l => scCopied f l
+  | some x :: l => f x + scCopied f l
+
+/-- Number of S-fires along a recorded path. -/
+def scSFires : List (Option SCTerm) → Nat
+  | [] => 0
+  | none :: l => scSFires l
+  | some _ :: l => scSFires l + 1
+
+/-- A C-fire consumes exactly one leaf. -/
+theorem scStepC_leaf {t u : SCTerm} (h : SCStepC t u) : u.leafCount + 1 = t.leafCount := by
+  induction h with
+  | C_red x y z => simp only [SCTerm.leafCount]; omega
+  | appL _ ih => simp only [SCTerm.leafCount]; omega
+  | appR _ ih => simp only [SCTerm.leafCount]; omega
+
+/-- An S-fire consumes one leaf and copies its argument. -/
+theorem scStepS_leaf {x t u : SCTerm} (h : SCStepS x t u) : u.leafCount + 1 = t.leafCount + x.leafCount := by
+  induction h with
+  | S_red f g => simp only [SCTerm.leafCount]; omega
+  | appL _ ih => simp only [SCTerm.leafCount]; omega
+  | appR _ ih => simp only [SCTerm.leafCount]; omega
+
+/-- An S-fire consumes one S and copies the S's of its argument. -/
+theorem scStepS_countS {x t u : SCTerm} (h : SCStepS x t u) : u.countS + 1 = t.countS + x.countS := by
+  induction h with
+  | S_red f g => simp only [SCTerm.countS]; omega
+  | appL _ ih => simp only [SCTerm.countS]; omega
+  | appR _ ih => simp only [SCTerm.countS]; omega
+
+/-- **THE LEAF IDENTITY**: `|u| + (#fires) = |t| + (leaves copied)`. -/
+theorem scPath_leaf : ∀ {t u : SCTerm} {l : List (Option SCTerm)}, SCPath t u l →
+    u.leafCount + l.length = t.leafCount + scCopied SCTerm.leafCount l := by
+  intro t u l h
+  induction h with
+  | nil t => simp [scCopied]
+  | consC s _ ih =>
+      have := scStepC_leaf s
+      simp only [List.length_cons, scCopied]
+      omega
+  | consS s _ ih =>
+      have := scStepS_leaf s
+      simp only [List.length_cons, scCopied]
+      omega
+
+/-- **THE S IDENTITY**: `countS u + (#S-fires) = countS t + (S leaves copied)`. -/
+theorem scPath_countS : ∀ {t u : SCTerm} {l : List (Option SCTerm)}, SCPath t u l →
+    u.countS + scSFires l = t.countS + scCopied SCTerm.countS l := by
+  intro t u l h
+  induction h with
+  | nil t => simp [scSFires, scCopied]
+  | consC s _ ih =>
+      have := scStepC_countS s
+      simp only [scSFires, scCopied]
+      omega
+  | consS s _ ih =>
+      have := scStepS_countS s
+      simp only [scSFires, scCopied]
+      omega
+
+/-- Every counted path is a recorded path (`scStep_split` names each fire). -/
+theorem scPath_of_stepsN : ∀ {n : Nat} {t u : SCTerm}, RS.SC.StepsN n t u →
+    ∃ l : List (Option SCTerm), l.length = n ∧ SCPath t u l := by
+  intro n t u h
+  refine h.rec (motive := fun n a b _ => ∃ l : List (Option SCTerm), l.length = n ∧ SCPath a b l) ?_ ?_
+  · intro a; exact ⟨[], rfl, SCPath.nil a⟩
+  · intro m a b c s _ ih
+    obtain ⟨l, hl, hp⟩ := ih
+    rcases scStep_split s with hc | ⟨x, hs⟩
+    · exact ⟨none :: l, by simp [hl], SCPath.consC hc hp⟩
+    · exact ⟨some x :: l, by simp [hl], SCPath.consS hs hp⟩
+
+/-- **A LOOP COPIES EXACTLY ITS FIRES**: on a path from `t` back to `t`, the copied leaves
+number exactly the fires. -/
+theorem sc_loop_copies_its_fires {t : SCTerm} {l : List (Option SCTerm)} (h : SCPath t t l) :
+    scCopied SCTerm.leafCount l = l.length := by
+  have := scPath_leaf h
+  omega
+
+/-- **THE S BUDGET OF A LOOP**: the S-fires copy exactly as many S leaves as there are S-fires. -/
+theorem sc_loop_S_budget {t : SCTerm} {l : List (Option SCTerm)} (h : SCPath t t l) :
+    scCopied SCTerm.countS l = scSFires l := by
+  have := scPath_countS h
+  omega
+
+/-- **GROWTH COSTS COPIES**: a path that gains `2Δ` leaves copies `n + 2Δ` leaves in `n` fires —
+in a fixed context around `(C C)^k` towers, `2Δ` is twice the height gained. -/
+theorem sc_growth_costs_copies {t u : SCTerm} {l : List (Option SCTerm)} (h : SCPath t u l)
+    (d : Nat) (hu : u.leafCount = t.leafCount + 2 * d) :
+    scCopied SCTerm.leafCount l = l.length + 2 * d := by
+  have := scPath_leaf h
+  omega
+
+/-- Eating costs S-fires: a loop `E J ⟶* E` fires at least `countS J` S's (each S-fire lowers
+the S-count by at most one). -/
+theorem sc_eating_costs_S_fires {E J : SCTerm} {l : List (Option SCTerm)}
+    (h : SCPath (.app E J) E l) : J.countS ≤ scSFires l := by
+  have h1 := scPath_countS h
+  have h2 : (SCTerm.app E J).countS = E.countS + J.countS := rfl
+  omega
+
