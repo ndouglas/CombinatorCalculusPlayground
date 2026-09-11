@@ -8448,4 +8448,5 @@ incremental value.
 - 367d LESSON: a bare-atom core turns the alphabet's prefabs into numerals (`C C C` = N_1 over
   C): 615 Δ=0 / 13 Δ=+1 "loops" reported, the visible ones all prefab rotations. Rerunning with
   core `C C` (eatable, `sc_eat_CC`) and printing the +1 cases with their states.
+- 367d core `C C` ≤4: 15,084 ctx / 1,203 loops, all Δ < 0. 5-leaf and +1 reruns pending.
 %%PROBES367NB%%

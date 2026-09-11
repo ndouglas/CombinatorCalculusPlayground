@@ -1,0 +1,7 @@
+probes/stage367d_cc_core4.lean:73:20: error(lean.unknownIdentifier): Unknown identifier `abstract`
+ATOM-CORED SEARCH ((C C)^k over the cores C C / S S) ONE-COUNTER (≤4 macro leaves, 9 atoms): 15084 contexts, 1203 uniform loops
+  total Δheight per period = -1: 1195 loops
+  total Δheight per period = -3: 2 loops
+  total Δheight per period = -2: 6 loops
+  loops with total Δ ≥ 0: 0
+exit=1

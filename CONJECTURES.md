@@ -8973,4 +8973,8 @@ height-one numeral, every prefab in the alphabet reads as a tower, and the detec
 615 zero-delta and 13 plus-one "loops" — the visible ones all single C-fires rotating
 prefabs. Rerun with core `C C` (inert, a pinned eater, not a subterm of any alphabet atom)
 and a rerun of the atom-core search printing only the +1 cases are running; appended below.
+
+Core `C C`, ≤ 4 macro leaves, one counter: 15,084 contexts, 1,203 uniform loops, Δ ∈ {−1, −2,
+−3}, none ≥ 0. The eatable core does not buy growth at this size; the 5-leaf run (474k
+contexts) and the +1 rerun are pending.
 %%PROBES367%%
