@@ -1097,7 +1097,9 @@ proof would make {S,C} reachability DECIDABLE via the frontier
 equivalence. THE LINE (Stage 255, `sc_mt5T_line`): the
 climber's reachable set is totally ordered by reduction — one infinite
 road; corridors are lines, storms are trees that never descend, and
-confluence makes even the trees rejoin. THE COPY BUDGET (Stage 368, pinned): along any recorded path `|u| + #fires = |t| +
+confluence makes even the trees rejoin. THE TRADEOFF MAP (Stage 369) is the standing reference for the constructive arc
+360–368 (CONJECTURES.md): numerals, drivers, junk grades, the pinned laws, C22–C24, and
+the refutation conditions on each side. THE COPY BUDGET (Stage 368, pinned): along any recorded path `|u| + #fires = |t| +
 copied leaves` and `countS u + #S-fires = countS t + copied S's`; a loop copies exactly
 its fires and its S-fires copy exactly as many S's as there are S-fires. Junk has
 GRADES: dead (eaten), killable (the reader's — 660 one-shot killers, no persistent one),

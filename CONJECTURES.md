@@ -9058,3 +9058,72 @@ its grades named. What the copy budget adds to the proof side: `sc_loop_S_budget
 S-shape of any launderer — an eater of a block with σ S's must, per block, fire σ more S's
 than it copies — and `sc_loop_copies_its_fires` fixes its leaf economy exactly. A proof of
 C24 for the seed grade would show these two budgets cannot be met while the head returns.
+
+### Stage 369: THE TRADEOFF MAP — the standing reference for the constructive arc (Stages 360–368)
+
+One problem: is storm→storm reachability in {S,C} decidable? The constructive arc attacked it
+from the undecidability side — build the two-counter machine and see where it breaks — and
+ended with the wall relocated and named. This section is the reference; the stage entries
+above are the record.
+
+THE OBJECTS.
+ · Numerals. `(C C)^k base` (Stage 360; increment `C (C C) C · N ⟶² N⁺`, copy-free increment
+   `C (C C (C C)) N C ⟶³ N⁺`, collector `N D D ⟶* N_0`, all pinned). Mill layers `(C C)(C ·)`
+   over a nine-leaf core (Stage 240). `C^k` chains over `S C C` (Stage 158). Word cells and
+   the phase-stored bit (Stages 172, 180). ALWAYS ASK WHICH NUMERAL: a counter result is a
+   result about one encoding (Stage 366).
+ · Drivers. `D D` (S-neutral, zero residue, peels `(C C)^k`). The mill core K with partner P
+   (three S-fires and five S's copied per revolution; residue `C K P`). Every self-reproducing
+   driver is D-shaped because a loop's S-fires copy exactly one S each on average
+   (`sc_loop_S_budget`).
+ · Junk, in GRADES. Dead (atoms, `C C`, `C C C`, `D`): eaten by pinned eaters, cleared in any
+   quantity (`sc_eater_clears`). Killable (the reader's block): 660 one-shot killers, no
+   persistent one. Seed (the mill's block): no eater, killer, or two-phase launderer among
+   ~1.1 million heads up to ~30 leaves, under any schedule.
+
+THE LAWS (pinned).
+ · The prefab law K1–K3 (Stage 363): C-fires never create a `C C` and never raise the free-
+   prefab count; S-fires create `C C`s only as copies of the duplicated argument. Layers are
+   copied and moved, never made.
+ · The copy budget (Stage 368): `|u| + #fires = |t| + copied leaves`; `countS u + #S-fires =
+   countS t + copied S's`; a loop copies exactly its fires; growth costs copies; eating costs
+   S-fires.
+ · The gadgets: increment, peel, ride-along, collect, dispatch, the sequential two-counter
+   program `N_a D D N_{b+1} ⟶* C N_b C`, the minting fire `D u ⟶² C (C C u) u`, the eaters.
+
+THE CONJECTURES (censused, unproved).
+ · C23 (THE LAYER LAW, Stage 362, re-scoped 366): under the forced schedule no exact-context
+   loop nets a `(C C)^k` layer — ~270,000 loops, none ≥ 0 — and the same for mill layers
+   (Stage 367, 79,199 loops). Growth censuses over ~1.3 million contexts and up to 900 fires:
+   every rise is a one-shot prefab supply.
+ · C24 (THE LAUNDERING CONJECTURE, Stage 366, graded 368): no engine's SEED junk has an
+   eater. Killable junk has no persistent killer either.
+ · C22 (THE INDEPENDENCE OBSTRUCTION, Stage 360) is where these meet: two counters that are
+   both independently driven and faithfully forced. The mill is a one-counter machine whose
+   second tower is a copy reset every revolution (Stage 366); Stage 162's lockstep law is the
+   same fact by census.
+
+THE TRADEOFF. Numerals that collect cleanly cannot grow in a loop; numerals that grow shed
+junk per increment; the junk that growth sheds is seed junk, and seed junk is not laundered.
+The mechanism is one sentence: a layer is a copy, an S-fire makes two, and the twin goes
+either into the burn that undoes the loop or into a residue that nothing eats. Bennett's
+uncomputation — lay the history down so a consuming phase reads it back — is the only known
+shape for evading it, and inside the mill the descent eats the residue only by ceasing to
+count (Stage 368).
+
+WHAT WOULD MOVE THE PROBLEM.
+ · Undecidability side: ONE of — a growing numeral whose residue is dead-grade; a persistent
+   killer for the reader's grade; an eater for the mill's block above 30 leaves; a
+   non-leftmost path that launders (bounded BFS found none, but only to depth 18).
+ · Decidability side: a proof of C24 for the seed grade from the two loop budgets — an eater
+   must fire σ more S's than it copies while returning to itself — or a proof of C23 for the
+   mill numeral, which is the single-clock lemma in the encoding that actually grows.
+ · Either side: the history wall (Stage 319) is now C24. A reachability target cannot be
+   fixed by a machine whose run length is written in seed junk; the reduction needs a
+   numeral system on the other side of the tradeoff, and none has been found.
+
+METHOD NOTES FOR THE NEXT ARC. Probes live in `probes/` and run with `lake env lean`; commit
+them with the stage. Validate a detector on a known machine before trusting a census (the
+peel loop; the mill). Never use a bare atom as a tower core. Homeomorphic embedding is
+correct and exponential — do not census with it unmemoized. Output is buffered until Lean
+finishes; estimate runtime from term size, not context count (mill-shaped terms cost hours).

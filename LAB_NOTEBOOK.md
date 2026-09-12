@@ -8484,3 +8484,13 @@ incremental value.
 - 900-FIRE CENSUS (Stage 365 rerun, appended): 625,458 ctx, grid to (6,3)/(3,6): 671 late
   raisers, 30 past fire 100, all bounded by prefab atoms (max total rise 5 from three E4s);
   854 machines still running at fuel 900 with no further raise. No conclusion changed.
+
+## 2026-09-12 — Stage 369: THE TRADEOFF MAP — standing reference for Stages 360–368
+
+- Two hundred fifty-one autonomous stages (119–369). Consolidation stage: objects (numerals,
+  drivers, junk grades), pinned laws (prefab law, copy budget, gadgets, eaters), conjectures
+  (C22–C24, censused), the tradeoff in one sentence, what would move the problem on each
+  side, and method notes. Written into CONJECTURES.md as the arc's reference.
+- The arc's honest summary: no undecidability construction and no decidability proof, but
+  the wall moved from "if-then-else is impossible" (Stage 332) to a two-part, numeral-graded
+  tradeoff with its accounting pinned and its refutation conditions listed.
