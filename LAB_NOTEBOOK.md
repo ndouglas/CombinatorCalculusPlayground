@@ -8481,3 +8481,6 @@ incremental value.
   C24 for the seed grade from the two loop budgets (S-shape and leaf economy of an eater);
   (3) the reader's grade is the softer target for a constructed launderer: a head that kills
   J and re-arms from the dead residue.
+- 900-FIRE CENSUS (Stage 365 rerun, appended): 625,458 ctx, grid to (6,3)/(3,6): 671 late
+  raisers, 30 past fire 100, all bounded by prefab atoms (max total rise 5 from three E4s);
+  854 machines still running at fuel 900 with no further raise. No conclusion changed.

@@ -8822,6 +8822,14 @@ land once on B and burn. Delayed one-shots, not growth. A slower rerun of the wh
 census at 900 fires with a wider grid is running; it flags only rises ≥ 5 or last raises
 ≥ 200 and will be appended.
 
+**Appended (Stage 368): the 900-fire, 5-point-grid rerun of the 5-leaf census.** 625,458
+contexts, counters up to 6: 39,748 reach +2; last raise at fire ≥ 40 in 671, ≥ 100 in 30,
+≥ 200 in a handful; 854 still running at fuel 900. The fifteen with a late raise or a total
+rise ≥ 5 are all bounded by their prefab atoms — `E4 A E4 (E4 B)` peaks at +3/+2 by fire 35
+from three E4 atoms and ends at (−2, −2); `E2 (A E4) (E4 B)` peaks at fire 203 and then runs
+700 more fires without another raise. Tripling the fuel and widening the grid changed no
+conclusion: every rise is a one-shot supply, delayed at most by A's countdown.
+
 ### Stage 366: THE SCOPE CORRECTION — C23 is a law about ONE numeral; the mill's towers grow; the crux is junk
 
 Asked to go for a breakthrough, the first move was to check the one assumption the whole
