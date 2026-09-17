@@ -8494,3 +8494,16 @@ incremental value.
 - The arc's honest summary: no undecidability construction and no decidability proof, but
   the wall moved from "if-then-else is impossible" (Stage 332) to a two-part, numeral-graded
   tradeoff with its accounting pinned and its refutation conditions listed.
+
+## 2026-09-17 — Stage 370: ideonomy on the Tradeoff Map — the trichotomy
+
+- Two hundred fifty-two autonomous stages (119–370). Three ideonomy tuples over the map. Checked
+  first: the Stage-158 counter is a junk-free grower — five spine members forever, three
+  `C`-chains growing, twins locked. So C23 is false as a universal and the map's law is THE
+  TRICHOTOMY of the twin's fate: burned (C23), kept (C22), excreted (C24).
+- Junk virulence spectrum (inert / digestible / toxic / infectious). Tree: two empty leaves =
+  one untried design — a grower that consumes its own excreted core each cycle (D D principle
+  for growth); budget: two S-fires per cycle, a two-S driver.
+- Ranking: (1) design/search the self-feeding grower (alphabet: mill parts K, P, `C K`, `C P`
+  plus two-S drivers, state carrying one spare core); (2) restate C23 per numeral in STATUS;
+  (3) any-path eater tests at greater depth for the toxic grade.

@@ -9127,3 +9127,41 @@ them with the stage. Validate a detector on a known machine before trusting a ce
 peel loop; the mill). Never use a bare atom as a tower core. Homeomorphic embedding is
 correct and exponential — do not census with it unmemoized. Output is buffered until Lean
 finishes; estimate runtime from term size, not context count (mill-shaped terms cost hours).
+
+### Stage 370: IDEONOMY ON THE TRADEOFF MAP — the trichotomy; the Stage-158 counter is a junk-free grower
+
+Three ideonomy passes over the Stage-369 map (tuples: lift + cross-domain with a chart; substitution
++ cross-domain with a spectrum; dimension-identification + tree-finding with a tree). One fact was
+checked first because a chart cell depended on it: the Stage-158 COUNTER `S (S S S) C (S C C)` has
+EXACTLY FIVE spine members through 6,000 forced fires — three `C`-chains over the three-leaf base
+`S C C` and two fixed members of 10 and 8 leaves (`probes/stage370_counter158_members.lean`).
+All growth is in the chains; two are twins (75 and 77 at step 6,000), the third is the working
+copy being burned. It is a JUNK-FREE GROWER with locked twins.
+
+THE TRICHOTOMY. An S-fire makes two copies; the twin has three fates, and each fate is one of
+the map's conjectures:
+ · BURNED — no growth. Exact loops that burn the twin lose layers (C23; true by census for
+   `(C C)^k` and mill layers, FALSE as a universal — the Stage-158 chains grow).
+ · KEPT — growth in LOCKSTEP. The twin is a second live counter (Stage 158, Stage 159's twin
+   towers), or the next driver (`D D`: the twin of `D` is the next `D`), or inert storage
+   (the reader, Stage 179). This is C22.
+ · EXCRETED — growth with SEED JUNK. The mill: working copy burned, driver's twin excreted as
+   a parked core. This is C24.
+Growth forbids burn; independence forbids keep; a fixed target forbids excrete. The Minsky
+cell — one counter, burned twin, no junk — is the empty one.
+
+JUNK VIRULENCE is a spectrum, not three grades: self-erasing (impossible here) — inert (atoms,
+`C C`, `D`: eaten in 1–8 fires) — digestible (the reader's block: 660 one-shot killers) — toxic
+(the mill's block: derails any machine it is placed in) — infectious (a `C C` in the mill's copy
+slot: 53 copies by fire 700). Every position was measured under the forced schedule only.
+
+THE TREE surfaced two empty leaves that are one idea: a grower whose excreted core is its own
+next driver — junk-neutral excretion, the `D D` principle applied to growth. The mill excretes
+a core because its cycle needs one and the twin tower delivers two. The copy budget fixes the
+design: two S-fires per cycle, a two-S driver copied once, the tower copied once
+(`sc_loop_S_budget`). Not yet tried; it is the construction the arc never ran.
+
+Method corrections to the map: state every conjecture with its numeral and its schedule; the
+Stage-158 counter joins the map as the KEPT cell's witness; the lifted shape is the garbage
+theorem of conservative logic (Fredkin–Toffoli), with the eater standing in for Bennett's
+backward run.
