@@ -1,0 +1,249 @@
+probes/stage371_grower_chains.lean:79:20: error(lean.unknownIdentifier): Unknown identifier `abstract`
+"(some (A A (S A A), ([2, 1, 0, 0], (3, 1))))"
+SELF-FEEDING GROWER SEARCH, grower mode a=0 (C-chains over S C C) ONE-COUNTER (≤4 macro leaves, 14 atoms): 56084 contexts, 10188 uniform loops
+  total Δheight per period = 2: 3112 loops
+  total Δheight per period = -2: 1229 loops
+  total Δheight per period = 3: 4212 loops
+  total Δheight per period = -1: 1633 loops
+  total Δheight per period = 4: 2 loops
+  loops with total Δ ≥ 0: 7326
+      E11 A   loop ctx A (A A)  Δ=([0, 2, 1],[]) from fire 2, period 1
+          @2: C (C (C (C (S C C)))) (C (C (S C C)) (C (C (C (S C C)))))
+          @3: S
+      E9 A   loop ctx C (A A) A  Δ=([1, 1, 0],[]) from fire 2, period 1
+          @2: C (S C C (C (C (S C C)))) (C (C (S C C)))
+          @3: C (C (C (C (S C C))) (C (C (C (S C C))))) (C (C (S C C)))
+      E8 A   loop ctx A A (C C A)  Δ=([1, 1, 0],[]) from fire 1, period 1
+          @1: S C C (C (C (S C C))) (C C (C (C (S C C))))
+          @2: C (C (C (S C C))) (C (C (C (S C C)))) (C C (C (C (S C C))))
+      P A   loop ctx A A (C C A)  Δ=([2, 1, 0],[]) from fire 3, period 1
+          @3: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C)))))
+          @4: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C))))
+      D A (S S S)   loop ctx A A (S A A)  Δ=([1, 1, 0, 0],[]) from fire 7, period 1
+          @7: C (C (S C C)) (C (C (S C C))) (S (C (C (S C C))) (C (C (S C C))))
+          @8: C (S C C) (S (C (C (S C C))) (C (C (S C C)))) (C (C (S C C)))
+      D A E10   loop ctx A A (C C A A)  Δ=([1, 1, 0, 0],[]) from fire 7, period 1
+          @7: C (C (S C C)) (C (C (S C C))) (C C (C (C (S C C))) (C (C (S C C))))
+          @8: C (S C C) (C C (C (C (S C C))) (C (C (S C C)))) (C (C (S C C)))
+      D A E9   loop ctx A A A A  Δ=([1, 1, 0, 0],[]) from fire 8, period 1
+          @8: S C C (C (C (S C C))) (C (C (S C C))) (C (C (S C C)))
+          @9: C (C (C (S C C))) (C (C (C (S C C)))) (C (C (S C C))) (C (C (S C C)))
+      D A E8   loop ctx A A (C C A) A  Δ=([1, 1, 0, 0],[]) from fire 6, period 1
+          @6: S C C (C (C (S C C))) (C C (C (C (S C C)))) (C (C (S C C)))
+          @7: C (C (C (S C C))) (C (C (C (S C C)))) (C C (C (C (S C C)))) (C (C (S C C)))
+      D A (C P)   loop ctx A A (C C A) A  Δ=([2, 1, 0, 0],[]) from fire 9, period 1
+          @9: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (C (C (S C C)))
+          @10: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (C (C (S C C)))
+      D A (C K)   loop ctx A A (C C A) (A (S (C S (C C)) C))  Δ=([2, 1, 0, 0],[]) from fire 12, period 1
+          @12: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (C (C (S C C)) (S (C S (C C)) C))
+          @13: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (C (C (S C C)) (S (C S (C C)) C))
+      D A P   loop ctx A A (C C A) A  Δ=([2, 1, 0, 0],[]) from fire 8, period 1
+          @8: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (C (C (S C C)))
+          @9: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (C (C (S C C)))
+      D A K   loop ctx A A (C C A) (A (S (C S (C C)) C))  Δ=([2, 1, 0, 0],[]) from fire 11, period 1
+          @11: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (C (C (S C C)) (S (C S (C C)) C))
+          @12: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (C (C (S C C)) (S (C S (C C)) C))
+      P A (S S S)   loop ctx A A (C C A) (S S S)  Δ=([2, 1, 0],[]) from fire 3, period 1
+          @3: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (S S S)
+          @4: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (S S S)
+      P A E11   loop ctx A A (C C A) (S (S C) C)  Δ=([2, 1, 0],[]) from fire 3, period 1
+          @3: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (S (S C) C)
+          @4: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (S (S C) C)
+      P A E10   loop ctx A A (C C A) (S S (C C))  Δ=([2, 1, 0],[]) from fire 3, period 1
+          @3: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (S S (C C))
+          @4: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (S S (C C))
+      P A E9   loop ctx A A (C C A) (S (C C) A)  Δ=([2, 1, 0, 0],[]) from fire 3, period 1
+          @3: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (S (C C) (S C C))
+          @4: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (S (C C) (S C C))
+      P A E8   loop ctx A A (C C A) (S A (C C))  Δ=([2, 1, 0, 0],[]) from fire 3, period 1
+          @3: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (S (S C C) (C C))
+          @4: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (S (S C C) (C C))
+      P A B2   loop ctx A A (C C A) (C (C (S C) (S (C S (C C)) C)) (S (C S (C C)) C))  Δ=([2, 1, 0],[]) from fire 3, period 1
+          @3: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (C (C (S C) (S (C S (C C)) C)) (S (C S (C C)) C))
+          @4: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (C (C (S C) (S (C S (C C)) C)) (S (C S (C C)) C))
+      P A (C P)   loop ctx A A (C C A) (C (S (C S (C C)) C))  Δ=([2, 1, 0],[]) from fire 3, period 1
+          @3: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (C (S (C S (C C)) C))
+          @4: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (C (S (C S (C C)) C))
+      P A (C K)   loop ctx A A (C C A) (C (C (S C) (S (C S (C C)) C)))  Δ=([2, 1, 0],[]) from fire 3, period 1
+          @3: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (C (C (S C) (S (C S (C C)) C)))
+          @4: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (C (C (S C) (S (C S (C C)) C)))
+      P A P   loop ctx A A (C C A) (S (C S (C C)) C)  Δ=([2, 1, 0],[]) from fire 3, period 1
+          @3: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (S (C S (C C)) C)
+          @4: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (S (C S (C C)) C)
+      P A K   loop ctx A A (C C A) (C (S C) (S (C S (C C)) C))  Δ=([2, 1, 0],[]) from fire 3, period 1
+          @3: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (C (S C) (S (C S (C C)) C))
+          @4: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (C (S C) (S (C S (C C)) C))
+      P A D   loop ctx A A (C C A) (S (C C) (C C))  Δ=([2, 1, 0],[]) from fire 3, period 1
+          @3: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (S (C C) (C C))
+          @4: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (S (C C) (C C))
+      P A (C C)   loop ctx A A (C C A) (C C)  Δ=([2, 1, 0],[]) from fire 3, period 1
+          @3: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (C C)
+          @4: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (C C)
+      P A C   loop ctx A A (C C A) C  Δ=([2, 1, 0],[]) from fire 3, period 1
+          @3: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) C
+          @4: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) C
+      P A S   loop ctx A A (C C A) S  Δ=([2, 1, 0],[]) from fire 3, period 1
+          @3: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) S
+          @4: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) S
+      (C K) A (S S S)   loop ctx A A (C C A) (S S S (S (C S (C C)) C))  Δ=([2, 1, 0],[]) from fire 7, period 1
+          @7: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (S S S (S (C S (C C)) C))
+          @8: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (S S S (S (C S (C C)) C))
+      (C K) A E11   loop ctx A A (C C A) (S (S C) C (S (C S (C C)) C))  Δ=([2, 1, 0],[]) from fire 7, period 1
+          @7: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (S (S C) C (S (C S (C C)) C))
+          @8: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (S (S C) C (S (C S (C C)) C))
+      (C K) A E10   loop ctx A A (C C A) (S S (C C) (S (C S (C C)) C))  Δ=([2, 1, 0],[]) from fire 7, period 1
+          @7: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (S S (C C) (S (C S (C C)) C))
+          @8: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (S S (C C) (S (C S (C C)) C))
+      (C K) A E9   loop ctx A A (C C A) (S (C C) A (S (C S (C C)) C))  Δ=([2, 1, 0, 0],[]) from fire 7, period 1
+          @7: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (S (C C) (S C C) (S (C S (C C)) C))
+          @8: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (S (C C) (S C C) (S (C S (C C)) C))
+      (C K) A E8   loop ctx A A (C C A) (S A (C C) (S (C S (C C)) C))  Δ=([2, 1, 0, 0],[]) from fire 7, period 1
+          @7: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (S (S C C) (C C) (S (C S (C C)) C))
+          @8: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (S (S C C) (C C) (S (C S (C C)) C))
+      (C K) A B2   loop ctx A A (C C A) (C (C (S C) (S (C S (C C)) C)) (S (C S (C C)) C) (S (C S (C C)) C))  Δ=([2, 1, 0],[]) from fire 7, period 1
+          @7: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (C (C (S C) (S (C S (C C)) C)) (S (C S (C C)) C) (S (C S (C C)) C))
+          @8: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (C (C (S C) (S (C S (C C)) C)) (S (C S (C C)) C) (S (C S (C C)) C))
+      (C K) A (C P)   loop ctx A A (C C A) (C (S (C S (C C)) C) (S (C S (C C)) C))  Δ=([2, 1, 0],[]) from fire 7, period 1
+          @7: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (C (S (C S (C C)) C) (S (C S (C C)) C))
+          @8: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (C (S (C S (C C)) C) (S (C S (C C)) C))
+      (C K) A (C K)   loop ctx A A (C C A) (C (C (S C) (S (C S (C C)) C)) (S (C S (C C)) C))  Δ=([2, 1, 0],[]) from fire 7, period 1
+          @7: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (C (C (S C) (S (C S (C C)) C)) (S (C S (C C)) C))
+          @8: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (C (C (S C) (S (C S (C C)) C)) (S (C S (C C)) C))
+      (C K) A P   loop ctx A A (C C A) (S (C S (C C)) C (S (C S (C C)) C))  Δ=([2, 1, 0],[]) from fire 7, period 1
+          @7: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (S (C S (C C)) C (S (C S (C C)) C))
+          @8: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (S (C S (C C)) C (S (C S (C C)) C))
+      (C K) A K   loop ctx A A (C C A) (C (S C) (S (C S (C C)) C) (S (C S (C C)) C))  Δ=([2, 1, 0],[]) from fire 7, period 1
+          @7: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (C (S C) (S (C S (C C)) C) (S (C S (C C)) C))
+          @8: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (C (S C) (S (C S (C C)) C) (S (C S (C C)) C))
+      (C K) A D   loop ctx A A (C C A) (S (C C) (C C) (S (C S (C C)) C))  Δ=([2, 1, 0],[]) from fire 7, period 1
+          @7: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (S (C C) (C C) (S (C S (C C)) C))
+          @8: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (S (C C) (C C) (S (C S (C C)) C))
+      (C K) A (C C)   loop ctx A A (C C A) (C C (S (C S (C C)) C))  Δ=([2, 1, 0],[]) from fire 7, period 1
+          @7: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (C C (S (C S (C C)) C))
+          @8: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (C C (S (C S (C C)) C))
+      (C K) A C   loop ctx A A (C C A) (C (S (C S (C C)) C))  Δ=([2, 1, 0],[]) from fire 7, period 1
+          @7: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (C (S (C S (C C)) C))
+          @8: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (C (S (C S (C C)) C))
+      (C K) A S   loop ctx A A (C C A) (S (S (C S (C C)) C))  Δ=([2, 1, 0],[]) from fire 7, period 1
+          @7: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (S (S (C S (C C)) C))
+          @8: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (S (S (C S (C C)) C))
+      E8 A (S S S)   loop ctx A A (C C A) (S S S)  Δ=([1, 1, 0],[]) from fire 1, period 1
+          @1: S C C (C (C (S C C))) (C C (C (C (S C C)))) (S S S)
+          @2: C (C (C (S C C))) (C (C (C (S C C)))) (C C (C (C (S C C)))) (S S S)
+      E8 A E11   loop ctx A A (C C A) (S (S C) C)  Δ=([1, 1, 0],[]) from fire 1, period 1
+          @1: S C C (C (C (S C C))) (C C (C (C (S C C)))) (S (S C) C)
+          @2: C (C (C (S C C))) (C (C (C (S C C)))) (C C (C (C (S C C)))) (S (S C) C)
+      E8 A E10   loop ctx A A (C C A) (S S (C C))  Δ=([1, 1, 0],[]) from fire 1, period 1
+          @1: S C C (C (C (S C C))) (C C (C (C (S C C)))) (S S (C C))
+          @2: C (C (C (S C C))) (C (C (C (S C C)))) (C C (C (C (S C C)))) (S S (C C))
+      E8 A E9   loop ctx A A (C C A) (S (C C) A)  Δ=([1, 1, 0, 0],[]) from fire 1, period 1
+          @1: S C C (C (C (S C C))) (C C (C (C (S C C)))) (S (C C) (S C C))
+          @2: C (C (C (S C C))) (C (C (C (S C C)))) (C C (C (C (S C C)))) (S (C C) (S C C))
+      E8 A E8   loop ctx A A (C C A) (S A (C C))  Δ=([1, 1, 0, 0],[]) from fire 1, period 1
+          @1: S C C (C (C (S C C))) (C C (C (C (S C C)))) (S (S C C) (C C))
+          @2: C (C (C (S C C))) (C (C (C (S C C)))) (C C (C (C (S C C)))) (S (S C C) (C C))
+      E8 A B2   loop ctx A A (C C A) (C (C (S C) (S (C S (C C)) C)) (S (C S (C C)) C))  Δ=([1, 1, 0],[]) from fire 1, period 1
+          @1: S C C (C (C (S C C))) (C C (C (C (S C C)))) (C (C (S C) (S (C S (C C)) C)) (S (C S (C C)) C))
+          @2: C (C (C (S C C))) (C (C (C (S C C)))) (C C (C (C (S C C)))) (C (C (S C) (S (C S (C C)) C)) (S (C S (C C)) C))
+      E8 A (C P)   loop ctx A A (C C A) (C (S (C S (C C)) C))  Δ=([1, 1, 0],[]) from fire 1, period 1
+          @1: S C C (C (C (S C C))) (C C (C (C (S C C)))) (C (S (C S (C C)) C))
+          @2: C (C (C (S C C))) (C (C (C (S C C)))) (C C (C (C (S C C)))) (C (S (C S (C C)) C))
+      E8 A (C K)   loop ctx A A (C C A) (C (C (S C) (S (C S (C C)) C)))  Δ=([1, 1, 0],[]) from fire 1, period 1
+          @1: S C C (C (C (S C C))) (C C (C (C (S C C)))) (C (C (S C) (S (C S (C C)) C)))
+          @2: C (C (C (S C C))) (C (C (C (S C C)))) (C C (C (C (S C C)))) (C (C (S C) (S (C S (C C)) C)))
+      E8 A P   loop ctx A A (C C A) (S (C S (C C)) C)  Δ=([1, 1, 0],[]) from fire 1, period 1
+          @1: S C C (C (C (S C C))) (C C (C (C (S C C)))) (S (C S (C C)) C)
+          @2: C (C (C (S C C))) (C (C (C (S C C)))) (C C (C (C (S C C)))) (S (C S (C C)) C)
+      E8 A K   loop ctx A A (C C A) (C (S C) (S (C S (C C)) C))  Δ=([1, 1, 0],[]) from fire 1, period 1
+          @1: S C C (C (C (S C C))) (C C (C (C (S C C)))) (C (S C) (S (C S (C C)) C))
+          @2: C (C (C (S C C))) (C (C (C (S C C)))) (C C (C (C (S C C)))) (C (S C) (S (C S (C C)) C))
+      E8 A D   loop ctx A A (C C A) (S (C C) (C C))  Δ=([1, 1, 0],[]) from fire 1, period 1
+          @1: S C C (C (C (S C C))) (C C (C (C (S C C)))) (S (C C) (C C))
+          @2: C (C (C (S C C))) (C (C (C (S C C)))) (C C (C (C (S C C)))) (S (C C) (C C))
+      E8 A (C C)   loop ctx A A (C C A) (C C)  Δ=([1, 1, 0],[]) from fire 1, period 1
+          @1: S C C (C (C (S C C))) (C C (C (C (S C C)))) (C C)
+          @2: C (C (C (S C C))) (C (C (C (S C C)))) (C C (C (C (S C C)))) (C C)
+      E8 A C   loop ctx A A (C C A) C  Δ=([1, 1, 0],[]) from fire 1, period 1
+          @1: S C C (C (C (S C C))) (C C (C (C (S C C)))) C
+          @2: C (C (C (S C C))) (C (C (C (S C C)))) (C C (C (C (S C C)))) C
+      E8 A S   loop ctx A A (C C A) S  Δ=([1, 1, 0],[]) from fire 1, period 1
+          @1: S C C (C (C (S C C))) (C C (C (C (S C C)))) S
+          @2: C (C (C (S C C))) (C (C (C (S C C)))) (C C (C (C (S C C)))) S
+      E9 A (S S S)   loop ctx A A (S S S) A  Δ=([1, 1, 0],[]) from fire 3, period 1
+          @3: S C C (C (C (S C C))) (S S S) (C (C (S C C)))
+          @4: C (C (C (S C C))) (C (C (C (S C C)))) (S S S) (C (C (S C C)))
+      E9 A E11   loop ctx A A (S (S C) C) A  Δ=([1, 1, 0],[]) from fire 3, period 1
+          @3: S C C (C (C (S C C))) (S (S C) C) (C (C (S C C)))
+          @4: C (C (C (S C C))) (C (C (C (S C C)))) (S (S C) C) (C (C (S C C)))
+      E9 A E10   loop ctx A A (S S (C C)) A  Δ=([1, 1, 0],[]) from fire 3, period 1
+          @3: S C C (C (C (S C C))) (S S (C C)) (C (C (S C C)))
+          @4: C (C (C (S C C))) (C (C (C (S C C)))) (S S (C C)) (C (C (S C C)))
+      E9 A E9   loop ctx A A (S (C C) A) A  Δ=([1, 1, 0, 0],[]) from fire 3, period 1
+          @3: S C C (C (C (S C C))) (S (C C) (S C C)) (C (C (S C C)))
+          @4: C (C (C (S C C))) (C (C (C (S C C)))) (S (C C) (S C C)) (C (C (S C C)))
+      E9 A E8   loop ctx A A (S A (C C)) A  Δ=([1, 1, 0, 0],[]) from fire 3, period 1
+          @3: S C C (C (C (S C C))) (S (S C C) (C C)) (C (C (S C C)))
+          @4: C (C (C (S C C))) (C (C (C (S C C)))) (S (S C C) (C C)) (C (C (S C C)))
+      E9 A B2   loop ctx A A (C (C (S C) (S (C S (C C)) C)) (S (C S (C C)) C)) A  Δ=([1, 1, 0],[]) from fire 3, period 1
+          @3: S C C (C (C (S C C))) (C (C (S C) (S (C S (C C)) C)) (S (C S (C C)) C)) (C (C (S C C)))
+          @4: C (C (C (S C C))) (C (C (C (S C C)))) (C (C (S C) (S (C S (C C)) C)) (S (C S (C C)) C)) (C (C (S C C)))
+      E9 A (C P)   loop ctx A A (C (S (C S (C C)) C)) A  Δ=([1, 1, 0],[]) from fire 3, period 1
+          @3: S C C (C (C (S C C))) (C (S (C S (C C)) C)) (C (C (S C C)))
+          @4: C (C (C (S C C))) (C (C (C (S C C)))) (C (S (C S (C C)) C)) (C (C (S C C)))
+      E9 A (C K)   loop ctx A A (C (C (S C) (S (C S (C C)) C))) A  Δ=([1, 1, 0],[]) from fire 3, period 1
+          @3: S C C (C (C (S C C))) (C (C (S C) (S (C S (C C)) C))) (C (C (S C C)))
+          @4: C (C (C (S C C))) (C (C (C (S C C)))) (C (C (S C) (S (C S (C C)) C))) (C (C (S C C)))
+      E9 A P   loop ctx A A (S (C S (C C)) C) A  Δ=([1, 1, 0],[]) from fire 3, period 1
+          @3: S C C (C (C (S C C))) (S (C S (C C)) C) (C (C (S C C)))
+          @4: C (C (C (S C C))) (C (C (C (S C C)))) (S (C S (C C)) C) (C (C (S C C)))
+      E9 A K   loop ctx A A (C (S C) (S (C S (C C)) C)) A  Δ=([1, 1, 0],[]) from fire 3, period 1
+          @3: S C C (C (C (S C C))) (C (S C) (S (C S (C C)) C)) (C (C (S C C)))
+          @4: C (C (C (S C C))) (C (C (C (S C C)))) (C (S C) (S (C S (C C)) C)) (C (C (S C C)))
+      E9 A D   loop ctx A A (S (C C) (C C)) A  Δ=([1, 1, 0],[]) from fire 3, period 1
+          @3: S C C (C (C (S C C))) (S (C C) (C C)) (C (C (S C C)))
+          @4: C (C (C (S C C))) (C (C (C (S C C)))) (S (C C) (C C)) (C (C (S C C)))
+      E9 A (C C)   loop ctx A A (C C) A  Δ=([1, 1, 0],[]) from fire 3, period 1
+          @3: S C C (C (C (S C C))) (C C) (C (C (S C C)))
+          @4: C (C (C (S C C))) (C (C (C (S C C)))) (C C) (C (C (S C C)))
+      E9 A C   loop ctx A A C A  Δ=([1, 1, 0],[]) from fire 3, period 1
+          @3: S C C (C (C (S C C))) C (C (C (S C C)))
+          @4: C (C (C (S C C))) (C (C (C (S C C)))) C (C (C (S C C)))
+      E9 A S   loop ctx A A S A  Δ=([1, 1, 0],[]) from fire 3, period 1
+          @3: S C C (C (C (S C C))) S (C (C (S C C)))
+          @4: C (C (C (S C C))) (C (C (C (S C C)))) S (C (C (S C C)))
+      E10 A (S S S)   loop ctx A A A (S (A A) A) (S (S (C (S S S)) A) A) (S (C C A (S S S)) (C (S S S)))  Δ=([1, 1, 0, 0, 0, 0, 0, 0, 0],[]) from fire 17, period 1
+          @17: S S S (C (C (S C C)) (C (C (S C C)))) (C (C (S C C))) (S (S (C (S S S)) (C (C (S C C)))) (C (C (S C C)))) (S (C C (C (C (S C C))) (S S S)) (C (S S S)))
+          @18: S (C (C (S C C)) (C (C (S C C)))) (S (C (C (S C C)) (C (C (S C C))))) (C (C (S C C))) (S (S (C (S S S)) (C (C (S C C)))) (C (C (S C C)))) (S (C C (C (C (S C C))
+      E10 A E10   loop ctx A A (C (S S (C C))) (C C (C C (C (S S (C C))) A) A) (C C (C C A (S S (C C))) (C (S S (C C))))  Δ=([1, 1, 0, 0, 0],[]) from fire 15, period 1
+          @15: C C (C (S S (C C))) (C (C (S C C))) (C (C (S C C))) (C C (C C (C (S S (C C))) (C (C (S C C)))) (C (C (S C C)))) (C C (C C (C (C (S C C))) (S S (C C))) (C (S S (
+          @16: C (C (C (S C C))) (C (S S (C C))) (C (C (S C C))) (C C (C C (C (S S (C C))) (C (C (S C C)))) (C (C (S C C)))) (C C (C C (C (C (S C C))) (S S (C C))) (C (S S (C 
+      E10 A E9   loop ctx A A (C (C (C (S (C C) A)))) A (C (C (S (C C) A))) (C (S (C C) A)) (C (C C A (S (C C) A))) (C C A (S (C C) A))  Δ=([1, 1, 0, 0, 0, 0, 0, 0, 0, 0],[]) from fire 27, period 1
+          @27: C C (C (C (S C C))) (S C C (C (C (S C C)))) (C (C (C (S (C C) (S C C))))) (C (C (S (C C) (S C C)))) (C (S (C C) (S C C))) (C (C C (C (C (S C C))) (S (C C) (S C 
+          @28: C (S C C (C (C (S C C)))) (C (C (S C C))) (C (C (C (S (C C) (S C C))))) (C (C (S (C C) (S C C)))) (C (S (C C) (S C C))) (C (C C (C (C (S C C))) (S (C C) (S C C)
+      K S A   loop ctx A A (C C A) (S (S (C S (C C)) C))  Δ=([2, 1, 0],[]) from fire 6, period 1
+          @6: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (S (S (C S (C C)) C))
+          @7: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (S (S (C S (C C)) C))
+      K C A   loop ctx A A (C C A) (C (S (C S (C C)) C))  Δ=([2, 1, 0],[]) from fire 6, period 1
+          @6: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (C (S (C S (C C)) C))
+          @7: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (C (S (C S (C C)) C))
+      K (C C) A   loop ctx A A (C C A) (C C (S (C S (C C)) C))  Δ=([2, 1, 0],[]) from fire 6, period 1
+          @6: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (C C (S (C S (C C)) C))
+          @7: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (C C (S (C S (C C)) C))
+      K D A   loop ctx A A (C C A) (S (C C) (C C) (S (C S (C C)) C))  Δ=([2, 1, 0],[]) from fire 6, period 1
+          @6: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (S (C C) (C C) (S (C S (C C)) C))
+          @7: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (S (C C) (C C) (S (C S (C C)) C))
+      K K A   loop ctx A A (C C A) (C (S C) (S (C S (C C)) C) (S (C S (C C)) C))  Δ=([2, 1, 0],[]) from fire 6, period 1
+          @6: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (C (S C) (S (C S (C C)) C) (S (C S (C C)) C))
+          @7: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (C (S C) (S (C S (C C)) C) (S (C S (C C)) C))
+      K P A   loop ctx A A (C C A) (S (C S (C C)) C (S (C S (C C)) C))  Δ=([2, 1, 0],[]) from fire 6, period 1
+          @6: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (S (C S (C C)) C (S (C S (C C)) C))
+          @7: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (S (C S (C C)) C (S (C S (C C)) C))
+      K (C K) A   loop ctx A A (C C A) (C (C (S C) (S (C S (C C)) C)) (S (C S (C C)) C))  Δ=([2, 1, 0],[]) from fire 6, period 1
+          @6: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (C (C (S C) (S (C S (C C)) C)) (S (C S (C C)) C))
+          @7: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (C (C (S C) (S (C S (C C)) C)) (S (C S (C C)) C))
+      K (C P) A   loop ctx A A (C C A) (C (S (C S (C C)) C) (S (C S (C C)) C))  Δ=([2, 1, 0],[]) from fire 6, period 1
+          @6: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (C (S (C S (C C)) C) (S (C S (C C)) C))
+          @7: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (C (S (C S (C C)) C) (S (C S (C C)) C))
+      K B2 A   loop ctx A A (C C A) (C (C (S C) (S (C S (C C)) C)) (S (C S (C C)) C) (S (C S (C C)) C))  Δ=([2, 1, 0],[]) from fire 6, period 1
+          @6: C (C (S C C)) (C (C (C (S C C)))) (C C (C (C (C (S C C))))) (C (C (S C) (S (C S (C C)) C)) (S (C S (C C)) C) (S (C S (C C)) C))
+          @7: C (S C C) (C C (C (C (C (S C C))))) (C (C (C (S C C)))) (C (C (S C) (S (C S (C C)) C)) (S (C S (C C)) C) (S (C S (C C)) C))

@@ -1,0 +1,6 @@
+probes/stage371_grower_chains.lean:79:20: error(lean.unknownIdentifier): Unknown identifier `abstract`
+"(some (A A (S A A), ([2, 1, 0, 0], (3, 1))))"
+SELF-FEEDING GROWER SEARCH (C-chains over S C C) ONE-COUNTER (≤4 macro leaves, 14 atoms): 56084 contexts, 26500 uniform loops
+  total Δheight per period = -2: 24760 loops
+  total Δheight per period = -1: 1740 loops
+  loops with total Δ ≥ 0: 0

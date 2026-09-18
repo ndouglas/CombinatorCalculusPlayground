@@ -8507,3 +8507,15 @@ incremental value.
 - Ranking: (1) design/search the self-feeding grower (alphabet: mill parts K, P, `C K`, `C P`
   plus two-S drivers, state carrying one spare core); (2) restate C23 per numeral in STATUS;
   (3) any-path eater tests at greater depth for the toxic grade.
+
+## 2026-09-18 — Stage 371: the self-feeding grower search — negative at ≤4 macro leaves
+
+- Two hundred fifty-three autonomous stages (119–371). Alphabet: mill parts + B2 as an atom +
+  four two-S drivers (14 atoms). Counter mode (uniform over three starts) excluded the Stage-158
+  counter itself — a grower need not be uniform; added GROWER mode (one start). Mill numeral:
+  6,759 loops all Δ=−1 in grower mode (15,565 in counter mode). Chain numeral: 7,326 Δ≥0 loops,
+  all period-1 permutation artefacts — `C u` is too promiscuous a layer; chains cannot be
+  censused this way (method note). 5-leaf mill run (9 atoms, 459k contexts) launched.
+- Ranking: (1) append the 5-leaf result; (2) if negative, the self-feeding grower needs a
+  hand design from the mill cycle (make the cycle consume `B2` as its `(C K)`), then a
+  targeted search around that design; (3) restate C23 per numeral in STATUS (done in map).

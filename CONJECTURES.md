@@ -9165,3 +9165,29 @@ Method corrections to the map: state every conjecture with its numeral and its s
 Stage-158 counter joins the map as the KEPT cell's witness; the lifted shape is the garbage
 theorem of conservative logic (Fredkin–Toffoli), with the eater standing in for Bennett's
 backward run.
+
+### Stage 371: THE SELF-FEEDING GROWER SEARCH — negative at four macro leaves; the chain numeral is undetectable
+
+The construction Stage 370 named: a grower whose excreted core is its own next driver. Searched
+as exact-context loops with Δheight ≥ 0 over a 14-atom alphabet carrying the mill's parts (K, P,
+`C K`, `C P`), its excreted block `B2` as an atom (a spare core the context can hold), and four
+two-S drivers (`S (S C C) (C C)`, `S (C C) (S C C)`, `S S (C C)`, `S (S C) C`) so two S-fires per
+cycle can balance the S budget (`probes/stage371_grower_mill.lean`, 56,084 one-counter contexts
+of ≤ 4 macro leaves, 250 fires).
+
+Two modes, because the first run taught something. COUNTER mode demands uniform behaviour from
+three starting heights; that is right for a counter with an input and wrong for a grower — the
+Stage-158 counter itself, present in the chains alphabet as the 4-leaf context `S (S S S) C A`,
+is seen growing (Δ = +3 over its towers from the zero start) and then EXCLUDED because it runs
+only from its own start. GROWER mode: one start, no uniformity, every Δ ≥ 0 loop printed with
+its states.
+ · Mill layers over K — counter mode: 15,565 loops, all Δ = −1; grower mode: 6,759 loops, all
+   Δ = −1. No self-feeding grower at this size.
+ · `C`-chains over `S C C` — counter mode: 26,500 loops, Δ ∈ {−1, −2}; grower mode: 7,326 loops
+   with Δ ≥ 0 (+2: 3,112; +3: 4,212), EVERY ONE a period-1 artefact: in this numeral a layer is
+   a bare `C` applied to anything, so a single C-fire's permuter reads as a layer gained. The
+   chain numeral cannot be censused by the detector; the Stage-158 counter's growth must be
+   measured by member structure (Stage 370), not by this abstraction. Method note added.
+
+The five-macro-leaf mill run with a reduced nine-atom alphabet (459,354 contexts) is launched
+and will be appended.

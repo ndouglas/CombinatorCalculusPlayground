@@ -1,0 +1,5 @@
+probes/stage371_grower_mill.lean:79:20: error(lean.unknownIdentifier): Unknown identifier `abstract`
+"mill numeral"
+SELF-FEEDING GROWER SEARCH (mill layers over K) ONE-COUNTER (≤4 macro leaves, 14 atoms): 56084 contexts, 15565 uniform loops
+  total Δheight per period = -1: 15565 loops
+  loops with total Δ ≥ 0: 0
