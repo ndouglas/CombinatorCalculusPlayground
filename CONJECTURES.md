@@ -9310,3 +9310,27 @@ occurrences at their birth) ≥ copied layers — the step from counts to histor
 Method notes, two: (1) `omega` closing a non-arithmetic goal by contradiction reaches for
 `Classical.choice`; write `exfalso` first. (2) `repeat' split` cannot use facts hidden in
 disjunctive hypotheses; additive lemmas on the counting function replace it.
+
+### Stage 376: THE GROWTH BOUND — a counter grows at most by the `C C`s copied along the way (pinned)
+
+The occurrence-tracking route was assessed before being built, and the assessment changed the
+target. Even with "a dispatched occurrence was peeled to zero first" proved, the identities of
+Stages 363–375 bound growth on an exact loop by the landings on the SURVIVING tower, and those
+by the free prefabs copied — not by zero. A proof of C23 would still need to show that copied
+prefabs cannot be extracted from their twins and landed while the context is restored, which
+no local law addresses. So the theorem pinned this stage is the one the laws actually give,
+and it is the theorem behind every census rise (Stage 376 section, three `Audit.lean` pins,
+footprint [propext, Quot.sound]):
+ · `scPath_CCs` — along any recorded path the `C C` count rises at most by the `C C`s inside
+   the copied arguments, plus two per S-fire that copies a bare `C` (K1 and K2 lifted to paths).
+ · `SCCtx` (contexts with holes), `SCCtx.fill`, `SCCtx.holes`, and `scCCs_fill`: the `C C` count
+   of a filled context is the count with `S` in the holes plus one filler-count per hole, for
+   any filler that is not `C`. `scCCs_tower`: a tower's `C C`s are its height plus the base's.
+ · **`sc_growth_bound`**: a tower of height `a` in a one-hole context that reaches the SAME
+   context at height `b` satisfies  b ≤ a + Σ_S (CCs in x_i) + 2·#{S-fires copying C}.
+   `sc_growth_needs_copies`: the same from a counted path.
+Every rise the growth censuses recorded (Stages 365, 367) was a one-shot supply of copied
+prefabs; this is now the reason, as a theorem for ANY numeral whose layers are `C C` nodes and
+any context. It does not make the bound zero on a loop: that is exactly C23's remaining
+content — the copies' twins — and it is now stated as the gap between a pinned inequality and
+a censused conjecture, rather than as a missing proof technique.

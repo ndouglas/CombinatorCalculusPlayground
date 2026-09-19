@@ -1097,7 +1097,10 @@ proof would make {S,C} reachability DECIDABLE via the frontier
 equivalence. THE LINE (Stage 255, `sc_mt5T_line`): the
 climber's reachable set is totally ordered by reduction — one infinite
 road; corridors are lines, storms are trees that never descend, and
-confluence makes even the trees rejoin. THE DISPATCH LAW (Stage 375, pinned): a C-fire moves the tower-occurrence count by at
+confluence makes even the trees rejoin. THE GROWTH BOUND (Stage 376, pinned): a tower of height a in a one-hole context that
+reaches the same context at height b has b ≤ a + the `C C`s copied on the way (+2 per
+S-fire copying a bare `C`). Every census rise is a one-shot copied supply, as a theorem.
+C23's remaining content is that this bound is zero on loops — the copies' twins. THE DISPATCH LAW (Stage 375, pinned): a C-fire moves the tower-occurrence count by at
 most one either way, gains one only by assembling the base, and loses one only when the
 base itself is the redex head. The local laws are complete: every path's counter change
 is copies + assemblies/landings − peels/dispatches, each a pinned redex shape. THE OCCURRENCE LAW, S-half (Stage 374, pinned): an S-fire adds at least the towers in its

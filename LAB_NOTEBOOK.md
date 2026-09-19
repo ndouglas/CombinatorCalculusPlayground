@@ -8578,3 +8578,16 @@ incremental value.
   across one fire (position-indexed), then "a dispatched occurrence was peeled to zero first";
   (2) with that, attempt C23 for `(C C)^k` on exact loops as a theorem; (3) the constructive
   lever (descent gadget above ten leaves) remains open.
+
+## 2026-09-19 — Stage 376: THE GROWTH BOUND pinned; occurrence tracking re-assessed
+
+- Two hundred fifty-eight autonomous stages (119–376). Assessed the occurrence-tracking route
+  before building it: the disposal clause would bound loop growth by landings on the survivor,
+  not by zero; C23 needs a further, non-local argument about extracting copied prefabs. Pinned
+  instead what the laws give: `scPath_CCs` (K1/K2 on paths), contexts `SCCtx` with `fill`,
+  `holes`, `scCCs_fill`, `scCCs_tower`, and `sc_growth_bound` / `sc_growth_needs_copies`:
+  b ≤ a + copied CCs (+2 per copied bare C). Explains every census rise as a theorem.
+- Ranking for the next arc: (1) a targeted census of the gap — loops whose S-fires copy prefab-
+  rich arguments, measuring landings on the survivor vs. burned twins (the quantity C23 says is
+  zero); (2) the constructive lever (descent gadget above ten leaves); (3) occurrence tracking
+  only if a specific inequality needing it is identified.
