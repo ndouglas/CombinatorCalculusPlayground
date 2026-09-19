@@ -105,5 +105,105 @@ def search (maxN fuel cap maxStates : Nat) : IO Unit := do
 #eval (step scDup (.app .C .C) false 60 800).map fun (a, b, j) => (scRender a, scRender b, j)
 #eval (step scDup (.app .C .C) true 60 800).map fun (a, b, j) => (scRender a, scRender b, j)
 
-#eval search 4 80 800 8
-#eval search 5 80 800 8
+-- (done: ≤4: 0/10,404; ≤5: 0/302,500)
+-- #eval search 4 80 800 8
+-- #eval search 5 80 800 8
+
+-- ## Macro arms: built from the driver alphabet, paired with D and with themselves
+def cc : SCTerm := .app .C .C
+def cC : SCTerm := .app .C cc
+def mkS (p q : SCTerm) : SCTerm := .app (.app .S p) q
+def atoms : List SCTerm := [.S, .C, cc, .app cc .C, scDup, mkS .C cc, mkS cc .C, mkS cC cc, mkS cc cC, mkS .C .C, mkS cC .C, scIncG, .app .C cC, scTowerBase, mkS .S cc, mkS (.app .S .C) .C]
+
+def genMacro (maxN : Nat) : Array (List SCTerm) := Id.run do
+  let mut tbl : Array (List SCTerm) := Array.replicate (maxN + 1) []
+  tbl := tbl.set! 1 atoms
+  for n in [2:maxN+1] do
+    let mut acc : List SCTerm := []
+    for i in [1:n] do
+      for l in tbl[i]! do
+        for r in tbl[n-i]! do
+          acc := .app l r :: acc
+    tbl := tbl.set! n acc
+  return tbl
+
+def searchMacro (maxN fuel cap maxStates : Nat) : IO Unit := do
+  let tbl := genMacro maxN
+  let terms := (List.range (maxN + 1)).flatMap fun n => tbl[n]!
+  let mut total := 0
+  let mut closed : List ((SCTerm × SCTerm) × List (SCTerm × SCTerm) × Nat) := []
+  for b in terms do
+    for (b1, b2) in [(b, scDup), (scDup, b), (b, b), (b, cc), (cc, b)] do
+      total := total + 1
+      match orbit b1 b2 fuel cap maxStates with
+      | some (st, j) => if st.length ≥ 2 then closed := ((b1, b2), st, j) :: closed
+      | none => pure ()
+  IO.println s!"MACRO ARM-PAIR AUTOMATA (arms ≤ {maxN} macro leaves over {atoms.length} atoms, paired with D / self / C C): {total} seeds; closed orbits with ≥ 2 states: {closed.length}"
+  for ((b1, b2), st, j) in closed.reverse.take 25 do
+    IO.println s!"      seed ({scRender b1}, {scRender b2})  states {st.length}  junk-in-orbit {j}"
+    for (p, q) in st.reverse.take 6 do IO.println s!"           ({scRender p}, {scRender q})"
+
+-- (done: 99 closed orbits — now classify them)
+-- #eval searchMacro 3 120 1500 8
+
+/-- Transition table of a closed orbit, and whether it is STRONGLY CONNECTED (every state can
+return to the seed): an orbit with an absorbing state forgets. -/
+def table (b1 b2 : SCTerm) (fuel cap maxStates : Nat) : Option (List ((SCTerm × SCTerm) × Option (SCTerm × SCTerm) × Option (SCTerm × SCTerm)) × Bool) := Id.run do
+  match orbit b1 b2 fuel cap maxStates with
+  | none => return none
+  | some (st, _) =>
+    let tr := st.map fun (p, q) =>
+      ((p, q), (step p q false fuel cap).map (fun (a, b, _) => (a, b)), (step p q true fuel cap).map (fun (a, b, _) => (a, b)))
+    -- strong connectivity: from every state, can we reach the seed?
+    let reachSeed (start : SCTerm × SCTerm) : Bool := Id.run do
+      let mut seen : List (SCTerm × SCTerm) := [start]
+      let mut fr : List (SCTerm × SCTerm) := [start]
+      let mut ok := false
+      while !fr.isEmpty do
+        let x := fr.headD (.S, .S)
+        fr := fr.tail
+        if x == (b1, b2) then ok := true
+        for (src, t0, t1) in tr do
+          if src == x then
+            for nx in [t0, t1] do
+              match nx with
+              | some y => if !(seen.contains y) then seen := y :: seen; fr := y :: fr
+              | none => pure ()
+      return ok
+    let sc := st.all reachSeed
+    return some (tr, sc)
+
+def classifyOrbits (maxN fuel cap maxStates : Nat) : IO Unit := do
+  let tbl := genMacro maxN
+  let terms := (List.range (maxN + 1)).flatMap fun n => tbl[n]!
+  let mut strong : List ((SCTerm × SCTerm) × List ((SCTerm × SCTerm) × Option (SCTerm × SCTerm) × Option (SCTerm × SCTerm))) := []
+  let mut weak := 0
+  for b in terms do
+    for (b1, b2) in [(b, scDup), (scDup, b), (b, b), (b, cc), (cc, b)] do
+      match table b1 b2 fuel cap maxStates with
+      | some (tr, sc) =>
+        if tr.length ≥ 2 then
+          if sc then strong := ((b1, b2), tr) :: strong else weak := weak + 1
+      | none => pure ()
+  IO.println s!"CLASSIFIED: strongly connected multi-state orbits {strong.length}; orbits with a sink (forget) {weak}"
+  for ((b1, b2), tr) in strong.reverse.take 12 do
+    IO.println s!"   seed ({scRender b1}, {scRender b2})"
+    for (src, t0, t1) in tr.reverse do
+      let r (o : Option (SCTerm × SCTerm)) : String := match o with | some (a, b) => s!"({scRender a}, {scRender b})" | none => "-"
+      IO.println s!"        ({scRender src.1}, {scRender src.2})  --σ₁-->  {r t0}   --σ₂-->  {r t1}"
+  -- and show two sink examples for the record
+  IO.println "   sink examples:"
+  let mut shown := 0
+  for b in terms do
+    if shown < 2 then
+      match table b scDup fuel cap maxStates with
+      | some (tr, false) =>
+        if tr.length ≥ 2 then
+          shown := shown + 1
+          IO.println s!"   seed ({scRender b}, D)"
+          for (src, t0, t1) in tr.reverse do
+            let r (o : Option (SCTerm × SCTerm)) : String := match o with | some (a, b) => s!"({scRender a}, {scRender b})" | none => "-"
+            IO.println s!"        ({scRender src.1}, {scRender src.2})  --σ₁-->  {r t0}   --σ₂-->  {r t1}"
+      | _ => pure ()
+
+#eval classifyOrbits 3 120 1500 8

@@ -8639,3 +8639,7 @@ incremental value.
 - Ranking: (1) third architecture — state in a consulted register (fate-machine latch) with
   arms `D D`; the pop must consult the register without consuming it; (2) designed arms above
   seven leaves; (3) if both fail, the fork's wall is named and fork B joins fork A on the map.
+- Macro arms (≤3 macro leaves, 42,320 seeds): 99 closed orbits, ALL with sinks — the first
+  symbol read sends the arms to an absorbing pair ((D,D) on σ₁, (X,X) on σ₂). One-shot read; no
+  strongly connected orbit. Fork B's first gadget empty in three formulations; its wall is C8's
+  re-consultable read = C22 in the queue encoding. Next: state in a consulted register.

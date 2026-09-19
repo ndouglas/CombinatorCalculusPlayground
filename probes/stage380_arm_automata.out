@@ -17,3 +17,22 @@ none
 ARM-PAIR AUTOMATA (arms ≤ 4 leaves, ≤ 8 states): 10404 seeds; closed orbits with ≥ 2 states: 0
 ARM-PAIR AUTOMATA (arms ≤ 5 leaves, ≤ 8 states): 302500 seeds; closed orbits with ≥ 2 states: 0
 exit=0
+== macro arms ==
+MACRO ARM-PAIR AUTOMATA (arms ≤ 3 macro leaves over 16 atoms, paired with D / self / C C): 42320 seeds; closed orbits with ≥ 2 states: 99
+      seed (C (C (C C)) (S (C C) (C C)), C (C (C C)) (S (C C) (C C)))  states 2  junk-in-orbit 0
+      seed (C (C C) C (S (C C) (C C)), C (C C) C (S (C C) (C C)))  states 2  junk-in-orbit 0
+      seed (C C (S (C C) (C C)), C C (S (C C) (C C)))  states 2  junk-in-orbit 0
+      seed (S (C C) (C (C (C C))), S (C C) (C C))  states 3  junk-in-orbit 0
+      seed (S (C C) (C C), S (C C) (C (C (C C))))  states 3  junk-in-orbit 0
+      seed (S (C C) (C (C C) C), S (C C) (C C))  states 3  junk-in-orbit 0
+      seed (S (C C) (C C), S (C C) (C (C C) C))  states 3  junk-in-orbit 0
+== classification ==
+CLASSIFIED: strongly connected multi-state orbits 0; orbits with a sink (forget) 99
+   seed (S (C C) (C (C (C C))), D)
+        (S (C C) (C (C (C C))), S (C C) (C C))  --σ₁-->  (S (C C) (C C), S (C C) (C C))   --σ₂-->  (S (C C) (C (C (C C))), S (C C) (C (C (C C))))
+        (S (C C) (C C), S (C C) (C C))  --σ₁-->  (S (C C) (C C), S (C C) (C C))   --σ₂-->  (S (C C) (C C), S (C C) (C C))
+        (S (C C) (C (C (C C))), S (C C) (C (C (C C))))  --σ₁-->  (S (C C) (C (C (C C))), S (C C) (C (C (C C))))   --σ₂-->  (S (C C) (C (C (C C))), S (C C) (C (C (C C))))
+   seed (S (C C) (C (C C) C), D)
+        (S (C C) (C (C C) C), S (C C) (C C))  --σ₁-->  (S (C C) (C C), S (C C) (C C))   --σ₂-->  (S (C C) (C (C C) C), S (C C) (C (C C) C))
+        (S (C C) (C C), S (C C) (C C))  --σ₁-->  (S (C C) (C C), S (C C) (C C))   --σ₂-->  (S (C C) (C C), S (C C) (C C))
+        (S (C C) (C (C C) C), S (C C) (C (C C) C))  --σ₁-->  (S (C C) (C (C C) C), S (C C) (C (C C) C))   --σ₂-->  (S (C C) (C (C C) C), S (C C) (C (C C) C))

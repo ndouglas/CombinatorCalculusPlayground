@@ -9461,3 +9461,17 @@ word and does not persist. This is C22 in the queue encoding: the control cannot
 bit across a pop and survive the pop, at these sizes. The fork's next step is a designed control
 above seven leaves, or a third architecture in which the state lives in a register the arms
 consult (the fate machine's latch, Stage 182) rather than in the arms themselves.
+
+**Appended: macro arms.** Arms built from the 16-atom driver alphabet at ≤ 3 macro leaves (up to
+~25 leaves), paired with `D`, with themselves, and with `C C` — 42,320 seeds, tail-independent,
+marker forbidden in states: 99 closed multi-state orbits. Classified by strong connectivity:
+ZERO strongly connected; all 99 have a sink. Every one has the same shape, e.g. seed
+`(S (C C) (C (C (C C))), D)`: reading σ₁ sends the pair to `(D, D)` forever; reading σ₂ sends it
+to `(X, X)` forever; both are absorbing. The arms record the FIRST symbol and then forget all
+later ones — the Stage-161 "bit consulted once, at build time", here at run time but still
+once. There is no re-consultable control in the arms at these sizes: what a queue machine
+needs is exactly the strongly connected orbit, and none exists below ~25 leaves of arm.
+FORK B's first gadget is therefore empty in three formulations (self-returning pair, finite
+orbit, macro orbit), and the wall it meets has a name already: C8's re-consultable read, i.e.
+C22 in the queue encoding. The fork keeps its spec; its next move is a designed control that
+stores the state in a consulted register (the fate machine's latch) rather than in the arms.
