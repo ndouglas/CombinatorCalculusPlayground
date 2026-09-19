@@ -1,0 +1,32 @@
+MILL G 0 1, 6 revolutions (6·(1+2+3+4+5+6)=126 fires): 126 fires, 18 S-fires
+   Δlayers = 0   =  copied layers 0 + landings 0 − peels 0   (check: 0)
+   ΔCCs = 30   ≤  copied CCs 60   → twins never landed (copied CCs − ΔCCs) = 30
+   Δtowers: copied 0 + assemblies 0 − dispatches 0
+MILL G 0 1, 12 revolutions: 468 fires, 36 S-fires
+   Δlayers = 0   =  copied layers 0 + landings 0 − peels 0   (check: 0)
+   ΔCCs = 60   ≤  copied CCs 192   → twins never landed (copied CCs − ΔCCs) = 132
+   Δtowers: copied 0 + assemblies 0 − dispatches 0
+COUNTER S (S S S) C (S C C), 2000 fires: 2000 fires, 89 S-fires
+   Δlayers = 0   =  copied layers 0 + landings 0 − peels 0   (check: 0)
+   ΔCCs = 0   ≤  copied CCs 0   → twins never landed (copied CCs − ΔCCs) = 0
+   Δtowers: copied 0 + assemblies 0 − dispatches 0
+D D peel: N_5 D D, 5 peels (35 fires): 35 fires, 5 S-fires
+   Δlayers = -5   =  copied layers 0 + landings 0 − peels 5   (check: -5)
+   ΔCCs = -5   ≤  copied CCs 10   → twins never landed (copied CCs − ΔCCs) = 15
+   Δtowers: copied 0 + assemblies 0 − dispatches 0
+D D collect: N_5 D D to N_0 (51 fires): 51 fires, 7 S-fires
+   Δlayers = -5   =  copied layers 0 + landings 0 − peels 5   (check: -5)
+   ΔCCs = -9   ≤  copied CCs 12   → twins never landed (copied CCs − ΔCCs) = 21
+   Δtowers: copied 0 + assemblies 2 − dispatches 2
+one-shot riser E4 A = S (C (C C)) (C C) N_2, to normal form: 3 fires, 1 S-fires
+   Δlayers = 3   =  copied layers 2 + landings 2 − peels 1   (check: 3)
+   ΔCCs = 3   ≤  copied CCs 4   → twins never landed (copied CCs − ΔCCs) = 1
+   Δtowers: copied 1 + assemblies 0 − dispatches 0
+minting fire D N_2: 2 fires, 1 S-fires
+   Δlayers = 3   =  copied layers 2 + landings 2 − peels 1   (check: 3)
+   ΔCCs = 3   ≤  copied CCs 4   → twins never landed (copied CCs − ΔCCs) = 1
+   Δtowers: copied 1 + assemblies 0 − dispatches 0
+sequential program N_2 D D N_3 (to normal form): 37 fires, 4 S-fires
+   Δlayers = -3   =  copied layers 0 + landings 0 − peels 3   (check: -3)
+   ΔCCs = -9   ≤  copied CCs 6   → twins never landed (copied CCs − ΔCCs) = 15
+   Δtowers: copied 0 + assemblies 2 − dispatches 3

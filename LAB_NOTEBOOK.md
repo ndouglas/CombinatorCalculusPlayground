@@ -8591,3 +8591,16 @@ incremental value.
   rich arguments, measuring landings on the survivor vs. burned twins (the quantity C23 says is
   zero); (2) the constructive lever (descent gadget above ten leaves); (3) occurrence tracking
   only if a specific inequality needing it is identified.
+
+## 2026-09-19 — Stage 377: the gap census — the identity holds on live machines
+
+- Two hundred fifty-nine autonomous stages (119–377). Δlayers = copied + landings − peels checked
+  exactly on the mill, the counter, D D peel/collect, the one-shot riser, the minting fire, and
+  the sequential program. The counter copies zero `C C`s (its numeral is outside the layer
+  theory). Twin waste: mill 132 of 192 copied CCs over 12 revolutions; D D burns everything.
+- C23 restated as: on an exact `(C C)^k` loop every copied `C C` is a twin (copied CCs − ΔCCs =
+  copied CCs). Quantity to watch in any future census: `copied CCs − ΔCCs`.
+- Ranking: (1) extend the census to the loop detector's loops at scale (report the twin quantity
+  per loop — expected: equal to copied CCs in every case); (2) the counter's numeral needs its
+  own local laws (`C u` layers: creation by S-copy or `C`-landing, destruction by acting) if the
+  program wants a numeral-independent obstruction; (3) descent gadget above ten leaves.

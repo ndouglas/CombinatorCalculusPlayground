@@ -9334,3 +9334,32 @@ prefabs; this is now the reason, as a theorem for ANY numeral whose layers are `
 any context. It does not make the bound zero on a loop: that is exactly C23's remaining
 content — the copies' twins — and it is now stated as the gap between a pinned inequality and
 a censused conjecture, rather than as a missing proof technique.
+
+### Stage 377: THE GAP CENSUS — the three-law identity measured on live machines
+
+Every fire classified by the pinned event kinds (S-copy with its copied `C C`s and layers;
+C-landing; C-peel; C-neutral; assembly; dispatch) along real leftmost traces, and the identity
+Δlayers = copied layers + landings − peels checked term by term (`probes/stage377_gap_census.lean`):
+
+    machine                              fires  S   Δlayers  copied+land−peel   ΔCCs  copied CCs  twins never landed
+    -----------------------------------  -----  --  -------  ----------------   ----  ----------  -------------------
+    MILL, 12 revolutions                   468  36   (n/a: mill layers)          +60      192            132
+    COUNTER `S (S S S) C (S C C)`, 2000   2000  89        0   0+0−0                 0        0              0
+    D D peel, N_5 → N_0 (5 peels)           35   5       −5   0+0−5                −5       10             15
+    D D collect to N_0                      51   7       −5   0+0−5                −9       12             21
+    one-shot riser `E4 N_2`                  3   1       +3   2+2−1                +3        4              1
+    minting fire `D N_2`                     2   1       +3   2+2−1                +3        4              1
+    sequential `N_2 D D N_3` to NF          37   4       −3   0+0−3                −9        6             15
+
+The identity holds exactly in every row where the `(C C)^k` numeral applies. Three readings:
+ · THE COUNTER USES NO `C C` AT ALL. Its `C^k` chains copy zero `C C` nodes in 2,000 fires: the
+   prefab law, the peel law, and the growth bound are silent about that numeral — a growing
+   counter that lives entirely outside the `(C C)`-layer theory. Any general claim about
+   {S,C} counters must cover chains separately.
+ · THE TWIN WASTE IS LARGE. The mill copies 16 `C C`s per revolution and keeps 5 (its new layer
+   and its excreted block); `D D` copies 2 per peel and burns all of them plus the layer. In no
+   trace does a copied `C C` land on the surviving tower except in the one-shot riser, where
+   the landing costs a tower copy that then peels.
+ · THE GROWTH BOUND IS FAR FROM TIGHT on real machines, and C23 is the claim that on a loop it
+   collapses to zero. The gap census gives the quantity to watch: `copied CCs − ΔCCs`, the twins
+   that never landed. C23 ⟺ on an exact `(C C)^k` loop, every copied `C C` is a twin.
