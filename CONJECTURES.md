@@ -9247,3 +9247,32 @@ outnumber the landings; that is the one inequality still without a proof.
 Method note, for the record: a bare `simp [h] at hd` that closes a goal can pull in
 `Classical.choice`; the program's footprint standard caught it at `#print axioms`, and explicit
 `simp only` lemma lists with `Decidable.em` case splits restore the clean footprint.
+
+### Stage 374: THE OCCURRENCE LAW, S-half — towers are born by copying; bases can be assembled
+
+The third local law, attempted in full and pinned in the part that is true. `scTowers t`
+counts the maximal tower occurrences over the program's base. The draft claim "a C-fire never
+creates a tower occurrence" is FALSE: a C-fire can ASSEMBLE the height-zero tower — the base
+itself — from its parts, `C C (C C C) (C C C) → C (C C C) (C C C)` (`sc_base_assembled`,
+axiom-free), and so can an S-fire, as `f x` or `g x`. Layers cannot be made (K1–K3); bases can,
+from the eatable blocks `C` and `C C C`. Pinned (Stage 374 section, three `Audit.lean` pins):
+ · `scStepS_towers_ge` — an S-fire adds AT LEAST the towers inside its copied argument;
+ · `scStepS_towers_le` — and at most two more, the excess only assembled bases;
+ · the counting lemmas beneath them: a tower is one occurrence; the count is superadditive
+   on applications and subadditive up to one; S-headed spines and S-fire results are never
+   towers; a term that steps is not a tower.
+The C-half (a C-fire destroys an occurrence only as a DISPATCH, the base at the head) is left
+unpinned this stage: its statement must now allow assembly, `Δ(towers) ∈ {−1, 0, +1}` with +1
+only from parts and −1 only from a dispatch, and the proof is the same case analysis one
+level larger.
+
+THE THREE-LAW ARITHMETIC of any path, as it now stands (each term a pinned event kind or a
+bounded remainder):
+   Δ(layers) = copied layers + landings − peels                (Stages 363, 373)
+   Δ(towers) = copied towers + assemblies − dispatches         (Stage 374, S-half pinned)
+   |u| + #fires = |t| + copied leaves;  countS u + #S-fires = countS t + copied S's   (Stage 368)
+The disposal half of C23 is the inequality  peels ≥ landings + copied layers  on exact loops;
+the occurrence law was meant to supply it through  dispatches = copied towers + assemblies
+and "a dispatched occurrence was peeled to zero first". That last clause is about a single
+occurrence's history, not a count, and is the residual-tracking step the local laws do not
+reach. Named, bounded, and the only thing standing between the pinned laws and C23.

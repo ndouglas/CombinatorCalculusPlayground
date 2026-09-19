@@ -8549,3 +8549,18 @@ incremental value.
   and destroyed only by base dispatch (then the disposal argument is a counting statement
   over three pinned event kinds); (2) directed >10-leaf descent-gadget search; (3) the killable
   grade's persistent killer.
+
+## 2026-09-19 — Stage 374: the occurrence law, S-half; bases can be assembled
+
+- Two hundred fifty-six autonomous stages (119–374). Draft "C-fires never create a tower" was
+  FALSE: `C C (C C C) (C C C) → base` (`sc_base_assembled`). Pinned the S-half as two bounds
+  (`scStepS_towers_ge`, `scStepS_towers_le`) plus counting lemmas (super/subadditivity of the
+  occurrence count; S-spines never towers). The `repeat' split` proof style failed here because
+  the needed facts sit inside disjunctive hypotheses; the additive-lemma style worked.
+- The three-law arithmetic is now stated in the ledger; the disposal inequality reduces to one
+  clause about a single occurrence's history ("a dispatched occurrence was peeled to zero
+  first"), which is the residual-tracking step beyond local laws.
+- Ranking for the next arc: (1) the C-half of the occurrence law (Δ ∈ {−1,0,+1}, −1 only by
+  dispatch) — same method, one level larger; (2) occurrence tracking: a residual relation on
+  tower occurrences across a fire, then the disposal clause; (3) the directed >10-leaf descent
+  gadget search remains the constructive lever.
