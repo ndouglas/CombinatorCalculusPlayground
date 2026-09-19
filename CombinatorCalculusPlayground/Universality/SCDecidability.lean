@@ -11505,3 +11505,190 @@ theorem sc_base_assembled :
 #guard scTowers (.app (.app (.app .C .C) (.app (.app .C .C) .C)) (.app (.app .C .C) .C)) = 0
 #guard scTowers scTowerBase = 1
 
+
+-- ## Stage 375: THE OCCURRENCE LAW, C-half — a tower occurrence dies only by DISPATCH.
+-- A C-fire moves the maximal-tower count by at most one either way (`scStepC_towers_le`,
+-- `scStepC_towers_ge`); it gains one only by assembling the base at the redex (Stage 374), and
+-- it loses one only as a DISPATCH — the base itself is the redex head, `base w → (C C C) w (C C C)`
+-- (`scStepC_dispatch_of_drop`). Peels do not change the count: the peeled tower continues one
+-- layer shorter. With the S-half and the peel law, every path's tower arithmetic is
+--   Δ(towers) = copied towers + assemblies − dispatches,   Δ(layers) = copied layers + landings − peels,
+-- each term a pinned event kind (`sc_tower_lost_is_dispatch` closes the destruction side).
+
+/-- A DISPATCH: the base is the redex head, at any depth. -/
+inductive SCDispatch : SCTerm → SCTerm → Prop
+  | C_red (w : SCTerm) :
+      SCDispatch (.app scTowerBase w)
+        (.app (.app (.app (.app .C .C) .C) w) (.app (.app .C .C) .C))
+  | appL {t t' u : SCTerm} : SCDispatch t t' → SCDispatch (.app t u) (.app t' u)
+  | appR {t u u' : SCTerm} : SCDispatch u u' → SCDispatch (.app t u) (.app t u')
+
+def cccT : SCTerm := .app (.app .C .C) .C
+
+theorem scIsTower_CCC : scIsTower scTowerBase cccT = false := by decide
+
+/-- `C x` is never a tower. -/
+theorem scIsTower_Cx (x : SCTerm) : scIsTower scTowerBase (.app .C x) = false := by
+  cases h : scIsTower scTowerBase (.app .C x) with
+  | false => rfl
+  | true => exfalso; rcases (scIsTower_app _ _).mp h with ⟨h1, _⟩ | ⟨h1, _⟩ <;> cases h1
+
+theorem scTowers_Cx (x : SCTerm) : scTowers (.app .C x) = scTowers x := by
+  rw [scTowers_app_of_not (by simp [scIsTower_Cx])]
+  simp [scTowers, scIsTower_C]
+
+/-- `C x y` is a tower exactly when it is `C C N` over a tower, or the base `C (C C C) (C C C)`. -/
+theorem scIsTower_Cxy (x y : SCTerm) :
+    scIsTower scTowerBase (.app (.app .C x) y) = true ↔
+      (x = .C ∧ scIsTower scTowerBase y = true) ∨ (x = cccT ∧ y = cccT) := by
+  rw [scIsTower_app]
+  constructor
+  · rintro (⟨h1, h2⟩ | ⟨h1, h2⟩)
+    · cases h1; exact Or.inl ⟨rfl, h2⟩
+    · cases h1; exact Or.inr ⟨rfl, h2⟩
+  · rintro (⟨h1, h2⟩ | ⟨h1, h2⟩)
+    · subst h1; exact Or.inl ⟨rfl, h2⟩
+    · subst h1; subst h2; exact Or.inr ⟨rfl, rfl⟩
+
+/-- A C-redex is never a tower. -/
+theorem scIsTower_Cxyz (x y z : SCTerm) :
+    scIsTower scTowerBase (.app (.app (.app .C x) y) z) = false := by
+  cases h : scIsTower scTowerBase (.app (.app (.app .C x) y) z) with
+  | false => rfl
+  | true =>
+    exfalso
+    rcases (scIsTower_app _ _).mp h with ⟨h1, _⟩ | ⟨h1, _⟩
+    · cases h1
+    · cases h1
+
+/-- The dispatch result `(C C C) w (C C C)` counts exactly the towers of `w`. -/
+theorem scTowers_dispatch_result (w : SCTerm) :
+    scTowers (.app (.app cccT w) cccT) = scTowers w := by
+  have h1 : ¬ scIsTower scTowerBase (.app (.app cccT w) cccT) = true := by
+    intro h
+    rcases (scIsTower_app _ _).mp h with ⟨h1, _⟩ | ⟨h1, _⟩ <;> cases h1
+  have h2 : ¬ scIsTower scTowerBase (.app cccT w) = true := by
+    intro h
+    rcases (scIsTower_app _ _).mp h with ⟨h1, _⟩ | ⟨h1, _⟩ <;> cases h1
+  rw [scTowers_app_of_not h1, scTowers_app_of_not h2]
+  have : scTowers cccT = 0 := by decide
+  omega
+
+/-- **The root C-fire moves the count by at most one, and drops it only as a dispatch.** -/
+theorem scTowers_Cred (x y z : SCTerm) :
+    scTowers (.app (.app x z) y) ≤ scTowers (.app (.app (.app .C x) y) z) + 1 ∧
+    scTowers (.app (.app (.app .C x) y) z) ≤ scTowers (.app (.app x z) y) + 1 ∧
+    (scTowers (.app (.app x z) y) + 1 = scTowers (.app (.app (.app .C x) y) z) → x = cccT ∧ y = cccT) := by
+  have ht : scTowers (.app (.app (.app .C x) y) z) = scTowers (.app (.app .C x) y) + scTowers z :=
+    scTowers_app_of_not (by simp [scIsTower_Cxyz])
+  rcases Decidable.em (scIsTower scTowerBase (.app (.app .C x) y) = true) with hxy | hxy
+  · rw [scTowers_of_tower hxy] at ht
+    rcases (scIsTower_Cxy x y).mp hxy with ⟨hx, hy⟩ | ⟨hx, hy⟩
+    · -- x = C, y a tower: u = C z y, count unchanged
+      subst hx
+      have hu : scTowers (.app (.app .C z) y) = scTowers z + 1 := by
+        rcases Decidable.em (scIsTower scTowerBase (.app (.app .C z) y) = true) with hzy | hzy
+        · rw [scTowers_of_tower hzy]
+          rcases (scIsTower_Cxy z y).mp hzy with ⟨hz, _⟩ | ⟨_, hy'⟩
+          · subst hz; decide
+          · subst hy'; exact absurd hy (by decide)
+        · rw [scTowers_app_of_not hzy, scTowers_Cx, scTowers_of_tower hy]
+      refine ⟨by omega, by omega, fun h => ?_⟩
+      omega
+    · -- the base itself is the redex head: dispatch
+      subst hx; subst hy
+      have hu : scTowers (.app (.app cccT z) cccT) = scTowers z := scTowers_dispatch_result z
+      exact ⟨by omega, by omega, fun _ => ⟨rfl, rfl⟩⟩
+  · rw [scTowers_app_of_not hxy, scTowers_Cx] at ht
+    have hge := scTowers_app_ge (.app x z) y
+    have hge2 := scTowers_app_ge x z
+    have hle := scTowers_app_le (.app x z) y
+    have hle2 := scTowers_app_le x z
+    refine ⟨?_, by omega, fun h => ?_⟩
+    · -- an extra unit can arise only as an assembly of the base at the root or at `x z`
+      rcases Decidable.em (scIsTower scTowerBase (.app (.app x z) y) = true) with hu | hu
+      · rw [scTowers_of_tower hu]; omega
+      · rw [scTowers_app_of_not hu]; omega
+    · omega
+
+/-- **A C-fire creates at most one occurrence.** -/
+theorem scStepC_towers_le {t u : SCTerm} (h : SCStepC t u) : scTowers u ≤ scTowers t + 1 := by
+  induction h with
+  | C_red x y z => exact (scTowers_Cred x y z).1
+  | @appL t₁ t₁' u₁ s ih =>
+      rw [scTowers_app_of_step (SCStep.appL (scStepC_toStep s))]
+      rcases Decidable.em (scIsTower scTowerBase (.app t₁' u₁) = true) with hh | hh
+      · rw [scTowers_of_tower hh]; omega
+      · rw [scTowers_app_of_not hh]; omega
+  | @appR t₁ u₁ u₁' s ih =>
+      rw [scTowers_app_of_step (SCStep.appR (scStepC_toStep s))]
+      rcases Decidable.em (scIsTower scTowerBase (.app t₁ u₁') = true) with hh | hh
+      · rw [scTowers_of_tower hh]; omega
+      · rw [scTowers_app_of_not hh]; omega
+
+/-- **A C-fire destroys at most one occurrence.** -/
+theorem scStepC_towers_ge {t u : SCTerm} (h : SCStepC t u) : scTowers t ≤ scTowers u + 1 := by
+  induction h with
+  | C_red x y z => exact (scTowers_Cred x y z).2.1
+  | @appL t₁ t₁' u₁ s ih =>
+      rw [scTowers_app_of_step (SCStep.appL (scStepC_toStep s))]
+      have := scTowers_app_ge t₁' u₁
+      omega
+  | @appR t₁ u₁ u₁' s ih =>
+      rw [scTowers_app_of_step (SCStep.appR (scStepC_toStep s))]
+      have := scTowers_app_ge t₁ u₁'
+      omega
+
+/-- **THE DISPATCH LAW**: a C-fire that loses an occurrence is a dispatch. -/
+theorem scStepC_dispatch_of_drop {t u : SCTerm} (h : SCStepC t u)
+    (hd : scTowers u + 1 = scTowers t) : SCDispatch t u := by
+  induction h with
+  | C_red x y z =>
+      obtain ⟨hx, hy⟩ := (scTowers_Cred x y z).2.2 hd
+      subst hx; subst hy
+      exact SCDispatch.C_red z
+  | @appL t₁ t₁' u₁ s ih =>
+      rw [scTowers_app_of_step (SCStep.appL (scStepC_toStep s))] at hd
+      have hle := scStepC_towers_ge s
+      rcases Decidable.em (scIsTower scTowerBase (.app t₁' u₁) = true) with hh | hh
+      · rw [scTowers_of_tower hh] at hd
+        -- the enclosing node became the base: then t₁' = C (C C C), u₁ = C C C, and t₁ counts ≤ 1;
+        -- a drop would force scTowers t₁ = 2, contradicting `hle`
+        rcases (scIsTower_app _ _).mp hh with ⟨h1, _⟩ | ⟨h1, h2⟩
+        · exact absurd h1 (scStep_result_ne_CC (scStepC_toStep s))
+        · subst h1; subst h2
+          have e1 : scTowers (SCTerm.app .C (.app (.app .C .C) .C)) = 0 := by decide
+          have e2 : scTowers (SCTerm.app (.app .C .C) .C) = 0 := by decide
+          exfalso
+          omega
+      · rw [scTowers_app_of_not hh] at hd
+        exact SCDispatch.appL (ih (by omega))
+  | @appR t₁ u₁ u₁' s ih =>
+      rw [scTowers_app_of_step (SCStep.appR (scStepC_toStep s))] at hd
+      have hle := scStepC_towers_ge s
+      rcases Decidable.em (scIsTower scTowerBase (.app t₁ u₁') = true) with hh | hh
+      · rw [scTowers_of_tower hh] at hd
+        rcases (scIsTower_app _ _).mp hh with ⟨h1, h2⟩ | ⟨h1, h2⟩
+        · -- `C C u₁'` completed a tower: the inner fire dropped the count itself, and is the dispatch
+          subst h1
+          have e1 : scTowers (SCTerm.app .C .C) = 0 := by decide
+          have e2 := scTowers_of_tower h2
+          exact SCDispatch.appR (ih (by omega))
+        · subst h1; subst h2
+          have e1 : scTowers (SCTerm.app .C (.app (.app .C .C) .C)) = 0 := by decide
+          have e2 : scTowers (SCTerm.app (.app .C .C) .C) = 0 := by decide
+          exfalso
+          omega
+      · rw [scTowers_app_of_not hh] at hd
+        exact SCDispatch.appR (ih (by omega))
+
+/-- **Occurrences are lost only in dispatches** (any step). -/
+theorem sc_tower_lost_is_dispatch {t u : SCTerm} (h : SCStep t u)
+    (hd : scTowers u < scTowers t) : SCDispatch t u := by
+  rcases scStep_split h with hc | ⟨x, hs⟩
+  · have := scStepC_towers_ge hc
+    exact scStepC_dispatch_of_drop hc (by omega)
+  · have := scStepS_towers_ge hs
+    exfalso
+    omega
+

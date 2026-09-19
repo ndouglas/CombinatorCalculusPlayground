@@ -1291,3 +1291,16 @@ import CombinatorCalculusPlayground.Universality.OneRule
 
 /-- info: 'sc_base_assembled' does not depend on any axioms -/
 #guard_msgs in #print axioms sc_base_assembled
+
+-- Stage 375: the occurrence law, C-half — a tower occurrence dies only by DISPATCH.
+/-- info: 'scStepC_towers_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms scStepC_towers_le
+
+/-- info: 'scStepC_towers_ge' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms scStepC_towers_ge
+
+/-- info: 'scStepC_dispatch_of_drop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms scStepC_dispatch_of_drop
+
+/-- info: 'sc_tower_lost_is_dispatch' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_tower_lost_is_dispatch
