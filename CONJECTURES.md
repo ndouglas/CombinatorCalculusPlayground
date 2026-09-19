@@ -9363,3 +9363,46 @@ The identity holds exactly in every row where the `(C C)^k` numeral applies. Thr
  · THE GROWTH BOUND IS FAR FROM TIGHT on real machines, and C23 is the claim that on a loop it
    collapses to zero. The gap census gives the quantity to watch: `copied CCs − ΔCCs`, the twins
    that never landed. C23 ⟺ on an exact `(C C)^k` loop, every copied `C C` is a twin.
+
+### Stage 378: IDEONOMY ON THE APPROACH — the normalization fork
+
+Three tuples over the program's basic approach (negation, combination, substitution with a
+timeline and an atlas; abstraction-lift in the secondary draws). The finding is a NEGATION of
+one definitional property — "with a FIXED halting target":
+
+**Exact reachability is blocked by two walls; weak normalization has only one.** A machine that
+halts with a trail of inert junk blocks has NORMALIZED. The mill's block is a normal form, and
+so is every trailing residue five arcs found. So the mill-style counter — whose growth is a
+theorem (`sc_mill_eternal`) and whose junk was the whole obstacle — is admissible in a reduction
+from a halting problem to WEAK NORMALIZATION of {S,C}. C24 (laundering) and the history wall
+apply to a fixed target; they do not apply to "does t reach a normal form". The remaining wall
+on that problem is C22 alone — independence/lockstep in the growing encoding — and for a tag
+system rather than a two-counter machine the control question is one queue plus a dispatch,
+not two independent counters. The program holds the parts: mill towers (240), the four control
+primitives (164–176), the zero-test dispatch (172), the biodegradable FIFO (Stage 140s).
+
+THE TIMELINE OF SIBLINGS: Kripke 1959 (R→ decidable: contraction without weakening tamed by a
+WQO — Curry's lemma bounds the copies a proof needs); Minsky/Landauer 1961; Araki–Kasami 1977
+(reset nets: reachability undecidable, coverability decidable); Mayr 1981 / Kosaraju 1982 (VAS
+reachability DECIDABLE); Urquhart 1984 (R undecidable); Abdulla–Jonsson 1996 (lossy channels);
+Leroux 2011. Every decidable sibling bounds copying by a WQO or an inductive invariant; every
+undecidable one gained a reset or a transfer. {S,C} has doubling and no erasure — the affine-net
+position: coverability decidable (Stage 357), reachability open, no sibling suggesting it is
+decidable. The program has never spent a stage on the normalization fork.
+
+THE ATLAS (rewriting / WSTS / proof theory / conservation / computability / geometry pages)
+agrees on one invariant: copying is the only source of growth, heads are the only sink, and the
+two obstructions are what a FIXED TARGET does to that budget. The proof-theory page names the
+route on the reachability fork that matches a decidable sibling — a CURRY LEMMA FOR REDUCTION:
+if t reaches u then some path copies each subterm boundedly (the copy budget is the one pinned
+fact of that shape). The conservation page names the invariant behind five arcs of "junk":
+consumption is by heads only; a block is disposable exactly when it can be brought to the head
+with enough arguments, repeatedly, without spawning more than it removes.
+
+RECOMMENDATION. Fork B: attempt a reduction from a known undecidable halting problem to weak
+normalization of {S,C}, junk allowed, with mill towers for counters or a queue for a tag
+system, treating C22 in that encoding as the single remaining question. Fork A (exact
+reachability) keeps the Tradeoff Map and its named quantity and waits for either a Curry lemma
+or a construction that fork B may yield as a by-product. Method: the forced march is
+normalizing, so weak normalization is a single deterministic machine's halting — the existing
+loop and growth detectors are normalization oracles on finite prefixes and transfer unchanged.

@@ -8604,3 +8604,15 @@ incremental value.
   per loop — expected: equal to copied CCs in every case); (2) the counter's numeral needs its
   own local laws (`C u` layers: creation by S-copy or `C`-landing, destruction by acting) if the
   program wants a numeral-independent obstruction; (3) descent gadget above ten leaves.
+
+## 2026-09-19 — Stage 378: ideonomy on the approach — the normalization fork
+
+- Two hundred sixty autonomous stages (119–378). Negating "fixed halting target": weak
+  normalization has one wall (C22), not two — junk is a normal form. The mill counter is
+  admissible in a reduction from halting to WN. Timeline of siblings (Kripke, Mayr, Araki–
+  Kasami, Urquhart) places {S,C} with affine nets. Atlas invariant: copying is the only source,
+  heads the only sink; the fixed target is what turns that into two walls.
+- Ranking for the next arc (fork B): (1) specify a junk-tolerant universal machine — 2-tag
+  system with the biodegradable FIFO as queue, or two mill counters — and state exactly what
+  "halts iff normalizes" needs; (2) rerun the forced-march detectors as WN oracles on the
+  candidate; (3) fork A parked with the Curry-lemma-for-reduction as its one matching route.

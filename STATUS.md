@@ -1097,7 +1097,9 @@ proof would make {S,C} reachability DECIDABLE via the frontier
 equivalence. THE LINE (Stage 255, `sc_mt5T_line`): the
 climber's reachable set is totally ordered by reduction — one infinite
 road; corridors are lines, storms are trees that never descend, and
-confluence makes even the trees rejoin. THE GROWTH BOUND (Stage 376, pinned): a tower of height a in a one-hole context that
+confluence makes even the trees rejoin. THE NORMALIZATION FORK (Stage 378): exact reachability has two walls (C22, C24); weak
+normalization has one — junk is a normal form, so the mill counter is admissible in a
+reduction from halting to "reaches a normal form". Recommended next arc. THE GROWTH BOUND (Stage 376, pinned): a tower of height a in a one-hole context that
 reaches the same context at height b has b ≤ a + the `C C`s copied on the way (+2 per
 S-fire copying a bare `C`). Every census rise is a one-shot copied supply, as a theorem.
 C23's remaining content is that this bound is zero on loops — the copies' twins. THE DISPATCH LAW (Stage 375, pinned): a C-fire moves the tower-occurrence count by at
