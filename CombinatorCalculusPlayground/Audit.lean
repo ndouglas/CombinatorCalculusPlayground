@@ -1304,3 +1304,13 @@ import CombinatorCalculusPlayground.Universality.OneRule
 
 /-- info: 'sc_tower_lost_is_dispatch' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms sc_tower_lost_is_dispatch
+
+-- Stage 376: THE GROWTH BOUND — a counter grows at most by the `C C`s copied along the way.
+/-- info: 'scPath_CCs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms scPath_CCs
+
+/-- info: 'sc_growth_bound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_growth_bound
+
+/-- info: 'sc_growth_needs_copies' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_growth_needs_copies

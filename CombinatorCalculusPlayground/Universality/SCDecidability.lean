@@ -11692,3 +11692,118 @@ theorem sc_tower_lost_is_dispatch {t u : SCTerm} (h : SCStep t u)
     exfalso
     omega
 
+
+-- ## Stage 376: THE GROWTH BOUND — a counter grows at most by the `C C`s copied along the way.
+-- The prefab law lifted from one fire to a path. Along any recorded path, the `C C` count rises
+-- by at most the `C C`s inside the copied arguments, plus two per S-fire that copies a bare `C`
+-- (`scPath_CCs`). A tower's layers ARE `C C` nodes, and a context's `C C`s are fixed, so for a
+-- tower of height `a` in a one-hole context `H` reaching the same context with height `b`:
+--   b ≤ a + Σ_S (CCs in x_i) + 2·#{S-fires copying C}          (`sc_growth_bound`).
+-- This is the theorem behind every census rise: a one-shot supply of copied prefabs, bounded by
+-- the material present. What it does NOT say is that the bound is zero on a loop — that would
+-- need the copies' twins to be shown unlandable, which is C23's remaining content.
+
+/-- Contexts with holes. -/
+inductive SCCtx : Type
+  | hole : SCCtx
+  | S : SCCtx
+  | C : SCCtx
+  | app : SCCtx → SCCtx → SCCtx
+deriving DecidableEq
+
+/-- Fill every hole. -/
+def SCCtx.fill : SCCtx → SCTerm → SCTerm
+  | .hole, n => n
+  | .S, _ => .S
+  | .C, _ => .C
+  | .app f x, n => .app (f.fill n) (x.fill n)
+
+/-- Number of holes. -/
+def SCCtx.holes : SCCtx → Nat
+  | .hole => 1
+  | .S => 0
+  | .C => 0
+  | .app f x => f.holes + x.holes
+
+/-- A filled context is `C` only if the context is `C`, whenever the filler is not `C`. -/
+theorem SCCtx.fill_eq_C {H : SCCtx} {n : SCTerm} (hn : n ≠ .C) : H.fill n = .C ↔ H = .C := by
+  cases H with
+  | hole => simp [SCCtx.fill]; exact fun h => absurd h hn
+  | S => simp [SCCtx.fill]
+  | C => simp [SCCtx.fill]
+  | app f x => simp [SCCtx.fill]
+
+/-- The `C C` count of a filled context is the count with holes filled by `S` plus one copy of
+the filler's count per hole, for any filler that is not `C`. -/
+theorem scCCs_fill (H : SCCtx) (n : SCTerm) (hn : n ≠ .C) :
+    scCCs (H.fill n) = scCCs (H.fill .S) + H.holes * scCCs n := by
+  induction H with
+  | hole => simp [SCCtx.fill, SCCtx.holes, scCCs]
+  | S => simp [SCCtx.fill, SCCtx.holes, scCCs]
+  | C => simp [SCCtx.fill, SCCtx.holes, scCCs]
+  | app f x ihf ihx =>
+      simp only [SCCtx.fill, SCCtx.holes, scCCs]
+      rw [ihf, ihx]
+      have e1 := @SCCtx.fill_eq_C f n hn
+      have e2 := @SCCtx.fill_eq_C x n hn
+      have e3 := @SCCtx.fill_eq_C f .S (by simp)
+      have e4 := @SCCtx.fill_eq_C x .S (by simp)
+      have key : (if f.fill n = .C ∧ x.fill n = .C then 1 else 0)
+          = (if f.fill .S = .C ∧ x.fill .S = .C then 1 else 0) := by
+        rcases Decidable.em (f = .C) with hf | hf <;> rcases Decidable.em (x = .C) with hx | hx
+        all_goals simp [SCCtx.fill, e1, e2, e3, e4, hf, hx]
+      rw [key, Nat.add_mul]
+      omega
+
+/-- `C C` nodes in a tower: its height plus those in the base. -/
+theorem scCCs_tower (k : Nat) : scCCs (scTower k) = k + scCCs scTowerBase := by
+  induction k with
+  | zero => simp [scTower]
+  | succ k ih =>
+      simp only [scTower, scCCs]
+      rw [ih]
+      simp
+      omega
+
+theorem scTower_ne_C (k : Nat) : scTower k ≠ .C := by
+  cases k with
+  | zero => simp [scTower, scTowerBase]
+  | succ k => simp [scTower]
+
+/-- **THE `C C` PATH BOUND**: along a recorded path the `C C` count rises at most by the `C C`s
+copied, plus two per S-fire that copies a bare `C`. -/
+theorem scPath_CCs : ∀ {t u : SCTerm} {l : List (Option SCTerm)}, SCPath t u l →
+    scCCs u ≤ scCCs t + scCopied (fun x => scCCs x + if x = .C then 2 else 0) l := by
+  intro t u l h
+  induction h with
+  | nil t => simp [scCopied]
+  | consC s _ ih =>
+      have := scStepC_CCs s
+      simp only [scCopied]
+      omega
+  | @consS t v u x l s _ ih =>
+      have hs := scStepS_CCs s
+      simp only [scCopied]
+      rcases Decidable.em (x = .C) with hx | hx
+      · simp only [hx, if_true] at hs ⊢
+        omega
+      · simp only [hx, if_false] at hs ⊢
+        omega
+
+/-- **THE GROWTH BOUND**: a tower of height `a` in a one-hole context that reaches the same
+context at height `b` gained at most the `C C`s copied on the way. -/
+theorem sc_growth_bound (H : SCCtx) (h1 : H.holes = 1) {a b : Nat} {l : List (Option SCTerm)}
+    (hp : SCPath (H.fill (scTower a)) (H.fill (scTower b)) l) :
+    b ≤ a + scCopied (fun x => scCCs x + if x = .C then 2 else 0) l := by
+  have hb := scPath_CCs hp
+  rw [scCCs_fill H _ (scTower_ne_C a), scCCs_fill H _ (scTower_ne_C b), h1, scCCs_tower, scCCs_tower] at hb
+  omega
+
+/-- The bound from a counted path: growth needs copies. -/
+theorem sc_growth_needs_copies (H : SCCtx) (h1 : H.holes = 1) {a b n : Nat}
+    (hs : RS.SC.StepsN n (H.fill (scTower a)) (H.fill (scTower b))) :
+    ∃ l : List (Option SCTerm), l.length = n ∧
+      b ≤ a + scCopied (fun x => scCCs x + if x = .C then 2 else 0) l := by
+  obtain ⟨l, hl, hp⟩ := scPath_of_stepsN hs
+  exact ⟨l, hl, sc_growth_bound H h1 hp⟩
+
