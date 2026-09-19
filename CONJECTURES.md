@@ -9437,3 +9437,27 @@ first construction of fork B is therefore a designed object, not a censused one:
 persists AND differs needs more than seven leaves in at least one arm, or a different
 architecture — identical arms with the effect carried elsewhere (the spec's step 2: a second
 word as payload, the symbol read off which arm becomes the head).
+
+### Stage 380: ARM-PAIR AUTOMATA — no finite-state control in the arms below six leaves
+
+The dispatching arms need not return to themselves: with arms `(D, X)` a σ₁-cell leaves
+`rest X X` and a σ₂-cell leaves `X D rest`, so the arm pair is a CONTROL STATE and the word is
+an input tape. The right object is a finite closed orbit of arm pairs under both symbols — a
+finite automaton reading the word, junk allowed — which is exactly the control a tag machine
+needs (`probes/stage380_arm_automata.lean`).
+
+A first detector with a fixed probe tail reported 72 closed orbits of 3–8 states among 10,404
+seeds. Every one was an artefact worth recording: the σ₂-cell traversal hands the REST of the
+word to an arm, arms such as `S C C` copy it, and the "states" were arms holding copies of the
+tail — the reader's junk-is-storage (Stage 179) mistaken for control. With two different tails
+required to give the same transition and the end marker forbidden inside the new arms: arms ≤ 4
+leaves, 10,404 seeds, closed multi-state orbits ZERO; arms ≤ 5 leaves, 302,500 seeds, ZERO. The
+only closed orbit is the one-state `(D, D)`, which forgets.
+
+Two formulations of fork B's first gadget — a self-returning differing pair (Stage 379) and a
+finite orbit of pairs (this stage) — have no instance with arms of at most five leaves, nor with
+one arm `D` and the other of at most seven. What persists forgets; what remembers absorbs the
+word and does not persist. This is C22 in the queue encoding: the control cannot both carry a
+bit across a pop and survive the pop, at these sizes. The fork's next step is a designed control
+above seven leaves, or a third architecture in which the state lives in a register the arms
+consult (the fate machine's latch, Stage 182) rather than in the arms themselves.

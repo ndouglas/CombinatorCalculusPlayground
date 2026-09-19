@@ -1,0 +1,19 @@
+some (1, 0)
+some ("C C", "C C", 0)
+none
+ARM-PAIR AUTOMATA (arms ≤ 4 leaves, ≤ 8 states): 10404 seeds; closed orbits with ≥ 2 states: 72
+  8 states: 33 seeds
+  7 states: 22 seeds
+  6 states: 8 seeds
+  3 states: 1 seeds
+  5 states: 5 seeds
+  4 states: 3 seeds
+      seed (S S C, S S C)  states 8  junk-in-orbit 11
+           (S S C, S S C)
+== corrected detector (two tails, no marker in arms) ==
+some (1, 0)
+some ("C C", "C C", 0)
+none
+ARM-PAIR AUTOMATA (arms ≤ 4 leaves, ≤ 8 states): 10404 seeds; closed orbits with ≥ 2 states: 0
+ARM-PAIR AUTOMATA (arms ≤ 5 leaves, ≤ 8 states): 302500 seeds; closed orbits with ≥ 2 states: 0
+exit=0

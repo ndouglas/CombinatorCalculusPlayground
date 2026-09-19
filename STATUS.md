@@ -1097,7 +1097,10 @@ proof would make {S,C} reachability DECIDABLE via the frontier
 equivalence. THE LINE (Stage 255, `sc_mt5T_line`): the
 climber's reachable set is totally ordered by reduction — one infinite
 road; corridors are lines, storms are trees that never descend, and
-confluence makes even the trees rejoin. THE NORMALIZATION FORK (Stage 378): exact reachability has two walls (C22, C24); weak
+confluence makes even the trees rejoin. FORK B, first gadget (Stages 379–380): persistent dispatching arms — no self-returning
+differing pair (302,500 pairs ≤5 leaves; 40,268 with one arm D, other ≤7) and no finite
+multi-state orbit of arm pairs (302,500 seeds). What persists forgets; what remembers absorbs
+the word. C22 in the queue encoding. THE NORMALIZATION FORK (Stage 378): exact reachability has two walls (C22, C24); weak
 normalization has one — junk is a normal form, so the mill counter is admissible in a
 reduction from halting to "reaches a normal form". Recommended next arc. THE GROWTH BOUND (Stage 376, pinned): a tower of height a in a one-hole context that
 reaches the same context at height b has b ≤ a + the `C C`s copied on the way (+2 per

@@ -8628,3 +8628,14 @@ incremental value.
 - Ranking: (1) arms above five leaves by structured search (self-copier + payload shapes);
   (2) the alternative architecture in the spec's step 2: identical arms `D D` plus a SECOND word
   as payload, the effect carried by which arm is head after the pop; (3) the halting arm.
+
+## 2026-09-19 — Stage 380: arm-pair automata — none below six leaves
+
+- Two hundred sixty-two autonomous stages (119–380). Reframed the dispatching arms as a finite
+  automaton over arm pairs. First detector leaked the probe tail into the states (72 false
+  orbits: arms copying the word — recorded as a pitfall: always vary the tail and forbid the
+  marker in states). Corrected: 0 multi-state orbits among 10,404 (≤4) and 302,500 (≤5) seeds.
+- Two formulations of the first gadget are empty at small size. C22 in the queue encoding.
+- Ranking: (1) third architecture — state in a consulted register (fate-machine latch) with
+  arms `D D`; the pop must consult the register without consuming it; (2) designed arms above
+  seven leaves; (3) if both fail, the fork's wall is named and fork B joins fork A on the map.
