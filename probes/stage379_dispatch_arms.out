@@ -12,3 +12,7 @@ PERSISTENT DISPATCHING ARMS (arms ≤ 5 leaves): 302500 pairs, persistent for bo
   writing pairs (junk differs by symbol):
   other persistent pairs (same junk both symbols, non-empty):
 exit=0
+ONE ARM IS D (other arm ≤ 7 leaves): 40268 pairs, persistent for both symbols: 2
+      (S (C C) (C C), S (C C) (C C))   F-junk []   T-junk []   fires 7/8
+      (S (C C) (C C), S (C C) (C C))   F-junk []   T-junk []   fires 7/8
+exit=0

@@ -9429,4 +9429,11 @@ persistent pair leaves symbol-dependent junk. The dispatch itself is pinned and 
 not exist below six leaves per arm is a pair that both remembers which symbol it read and
 survives to read the next. That is the composition gap of Stage 175 (the persistence problem)
 met again from the normalization side, and it is where fork B's first construction must go.
-%%D379%%
+
+**Appended: one arm fixed to `D`.** The other arm over all 20,134 terms of ≤ 7 leaves, in both
+orders (40,268 pairs): the only persistent pair is again `(D, D)`. At this scale, persistence
+across both symbols forces both arms to be the self-copier, and the self-copier forgets. The
+first construction of fork B is therefore a designed object, not a censused one: a pair that
+persists AND differs needs more than seven leaves in at least one arm, or a different
+architecture — identical arms with the effect carried elsewhere (the spec's step 2: a second
+word as payload, the symbol read off which arm becomes the head).

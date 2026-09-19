@@ -8623,7 +8623,8 @@ incremental value.
   queue machine, gadget inventory, composition plan, failure modes). First open gadget censused:
   persistent dispatching arm pairs — ≤4 leaves: 0/10,404; ≤5 leaves: 1/302,500, and it is `D D`
   (forgets the symbol). One-arm-is-D extension (other arm ≤7 leaves) running.
-%%D379NB%%
+- One-arm-is-D result: 40,268 pairs (other arm ≤7 leaves), persistent: only `(D, D)`. The
+  differing persistent pair, if it exists, needs >7 leaves or a different architecture.
 - Ranking: (1) arms above five leaves by structured search (self-copier + payload shapes);
   (2) the alternative architecture in the spec's step 2: identical arms `D D` plus a SECOND word
   as payload, the effect carried by which arm is head after the pop; (3) the halting arm.
