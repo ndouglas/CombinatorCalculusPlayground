@@ -9276,3 +9276,37 @@ the occurrence law was meant to supply it through  dispatches = copied towers + 
 and "a dispatched occurrence was peeled to zero first". That last clause is about a single
 occurrence's history, not a count, and is the residual-tracking step the local laws do not
 reach. Named, bounded, and the only thing standing between the pinned laws and C23.
+
+### Stage 375: THE DISPATCH LAW — a tower occurrence dies only when the base itself acts (pinned)
+
+The C-half of the occurrence law, in the form Stage 374 showed to be true. `scTowers` counts
+maximal tower occurrences over the program's base; a C-fire moves it by at most one in either
+direction (`scStepC_towers_le`, `scStepC_towers_ge`), gains one only by ASSEMBLING the base at
+the redex (Stage 374), and loses one only as a DISPATCH — the base is the redex head,
+`base w → (C C C) w (C C C)` (`SCDispatch`, `scStepC_dispatch_of_drop`). With the S-half:
+`sc_tower_lost_is_dispatch` — for ANY step, if the occurrence count falls, the step is a
+dispatch. Peels do not change the count (the peeled tower continues one layer shorter); an
+eaten `C` does not; a tower moved to the head by a permuter does not. Footprint
+[propext, Quot.sound] throughout, four `Audit.lean` pins.
+
+The root case is one lemma (`scTowers_Cred`) proved by the additive method: the count is
+superadditive on applications and subadditive up to one (Stage 374), so the fire's effect is
+read off the three arguments, with the only drop in the branch `C (C C C) (C C C) z` — the
+base with an argument. The congruence cases have one subtle branch: the inner fire can drop
+the count while the enclosing `C C` completes a tower over its result, and the count still
+drops by one; the dispatch is the inner one, and the proof recurses.
+
+THE LOCAL LAWS ARE NOW COMPLETE, and every path's counter arithmetic is pinned event by event:
+   Δ(layers) = copied layers + landings − peels            (prefab law 363, peel law 373)
+   Δ(towers) = copied towers + assemblies − dispatches     (occurrence law 374–375)
+   |u| + #fires = |t| + copied leaves;  countS u + #S-fires = countS t + copied S's   (368)
+Every increase is a copy or an assembly from parts; every decrease is a peel or a dispatch;
+and each of those four is a named redex shape at some depth. On an exact-context loop all
+three left sides are zero, so peels = copied layers + landings and dispatches = copied towers
++ assemblies, exactly. The disposal half of C23 is then the single clause: **an occurrence that
+is dispatched was peeled to height zero first**, so that peels ≥ Σ (heights of dispatched
+occurrences at their birth) ≥ copied layers — the step from counts to histories.
+
+Method notes, two: (1) `omega` closing a non-arithmetic goal by contradiction reaches for
+`Classical.choice`; write `exfalso` first. (2) `repeat' split` cannot use facts hidden in
+disjunctive hypotheses; additive lemmas on the counting function replace it.

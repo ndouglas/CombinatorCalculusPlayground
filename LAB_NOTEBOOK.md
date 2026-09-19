@@ -8564,3 +8564,17 @@ incremental value.
   dispatch) — same method, one level larger; (2) occurrence tracking: a residual relation on
   tower occurrences across a fire, then the disposal clause; (3) the directed >10-leaf descent
   gadget search remains the constructive lever.
+
+## 2026-09-19 — Stage 375: THE DISPATCH LAW pinned — the local laws are complete
+
+- Two hundred fifty-seven autonomous stages (119–375). PINNED: `scStepC_towers_le/_ge`,
+  `scStepC_dispatch_of_drop`, `sc_tower_lost_is_dispatch`, relation `SCDispatch`, root lemma
+  `scTowers_Cred`. Footprint clean after two `exfalso` insertions (omega-by-contradiction on a
+  non-arithmetic goal pulls in Classical.choice — method note).
+- All four event kinds are now pinned redex shapes: copy (S), landing/assembly (C with parts),
+  peel (tower at head), dispatch (base at head). Exact loops: peels = copied layers + landings;
+  dispatches = copied towers + assemblies.
+- Ranking for the next arc: (1) occurrence tracking — a residual relation on tower occurrences
+  across one fire (position-indexed), then "a dispatched occurrence was peeled to zero first";
+  (2) with that, attempt C23 for `(C C)^k` on exact loops as a theorem; (3) the constructive
+  lever (descent gadget above ten leaves) remains open.
