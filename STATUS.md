@@ -1097,7 +1097,9 @@ proof would make {S,C} reachability DECIDABLE via the frontier
 equivalence. THE LINE (Stage 255, `sc_mt5T_line`): the
 climber's reachable set is totally ordered by reduction — one infinite
 road; corridors are lines, storms are trees that never descend, and
-confluence makes even the trees rejoin. THE TRICHOTOMY (Stage 370): a copy's twin is burned (no growth, C23 — per numeral),
+confluence makes even the trees rejoin. THE PEEL LAW (Stage 373, pinned): S-fires never destroy a layer; a C-fire destroys at
+most one, and only as a PEEL — the tower at the head, `C C N z → C z N`, `z ≠ C`. With
+the prefab law, every path's layer change is copied layers + landings − peels. THE TRICHOTOMY (Stage 370): a copy's twin is burned (no growth, C23 — per numeral),
 kept (growth in lockstep, C22 — the Stage-158 counter grows with NO junk and locked twins),
 or excreted (growth with seed junk, C24). The untried construction: a grower that consumes
 its own excreted core each cycle. THE TRADEOFF MAP (Stage 369) is the standing reference for the constructive arc

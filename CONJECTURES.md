@@ -9217,3 +9217,33 @@ tower acting — `N D D`, the mill's own descent — never eaten from outside at
 mill's second core is therefore not a design accident but the cost of descending with the
 tools that exist: one copy to peel, one to permute with, and the survivor's core is the junk.
 The self-feeding grower would need a descent gadget that does not exist below ten leaves.
+
+### Stage 373: THE PEEL LAW — a layer is lost only when the tower itself acts (pinned)
+
+Stage 372's census finding — towers are peeled only by acting, never eaten as arguments —
+is a one-fire structural fact, and it is now a theorem, the complement of the prefab law.
+K1–K3 (Stage 363) say where layers COME FROM: copies of `C C`, landed by a C-fire that spends a
+free prefab. The peel law says where layers GO (Stage 373 section of `SCDecidability.lean`,
+four `Audit.lean` pins, footprint [propext, Quot.sound] throughout):
+ · `scStepS_layers_mono` — an S-fire never destroys a layer.
+ · `scStepC_layers_drop_le_one` — a C-fire destroys at most one.
+ · `scStepC_peel_of_drop` — a C-fire that loses a layer is a PEEL: its redex is
+   `C C N z → C z N` with `N` a tower over the base and `z ≠ C`; the tower is the HEAD.
+   (`SCPeel b` is the new relation: that redex at any depth.)
+ · `sc_layer_lost_is_peel` — for any step: if the layer count falls, the step is a peel.
+A tower in argument position is never touched by a fire except to be permuted or copied
+whole. It loses a layer only after being made a head and given something other than a `C`
+(a `C` it eats and stays: `sc_eat_C`). This is why no head of ≤ 9 leaves eats layers off an
+argument tower (Stage 372), why the `D D` driver and the mill both work by putting the tower
+at the head, and why the mill needs two copies: the only peeler in the calculus is the tower
+acting on itself, and something must supply its arguments.
+
+Together the two laws bound every path's layer arithmetic: layers rise only by copying `C C`s
+and landing prefabs; they fall only by peels. For an exact-context loop this gives Δheight =
+(copied layers) + (landings) − (peels), each term now a count of a pinned event kind. The
+disposal half of C23 is the statement that the peels forced by disposing of the copies
+outnumber the landings; that is the one inequality still without a proof.
+
+Method note, for the record: a bare `simp [h] at hd` that closes a goal can pull in
+`Classical.choice`; the program's footprint standard caught it at `#print axioms`, and explicit
+`simp only` lemma lists with `Decidable.em` case splits restore the clean footprint.

@@ -8534,3 +8534,18 @@ incremental value.
 - 5-LEAF MILL GROWER (appended): 474,354 contexts, 69,367 loops, all Δ=−1. The self-feeding
   grower has no instance at ≤5 macro leaves. Constructive route paused; the proof side and a
   directed >10-leaf descent-gadget search are what remain.
+
+## 2026-09-19 — Stage 373: THE PEEL LAW pinned
+
+- Two hundred fifty-five autonomous stages (119–373). PINNED: `scStepS_layers_mono`,
+  `scStepC_layers_drop_le_one`, `scStepC_peel_of_drop`, `sc_layer_lost_is_peel`, new relation
+  `SCPeel`. A layer is lost only when the tower is the head of a C-redex with a non-C argument.
+  Complement of K1–K3. Footprint [propext, Quot.sound]; a first draft pulled in
+  Classical.choice via a bare `simp [h] at hd` — caught by `#print axioms`, fixed with
+  `simp only` lists (method note).
+- Layer arithmetic of any path is now Δ = copied layers + landings − peels, each a pinned
+  event kind. The disposal inequality (peels forced by copies ≥ landings) is what remains.
+- Ranking: (1) pin the occurrence law: maximal tower occurrences are created only by S-copies
+  and destroyed only by base dispatch (then the disposal argument is a counting statement
+  over three pinned event kinds); (2) directed >10-leaf descent-gadget search; (3) the killable
+  grade's persistent killer.
