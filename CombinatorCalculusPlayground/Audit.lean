@@ -1281,3 +1281,13 @@ import CombinatorCalculusPlayground.Universality.OneRule
 
 /-- info: 'sc_layer_lost_is_peel' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms sc_layer_lost_is_peel
+
+-- Stage 374: the occurrence law, S-half — towers are born by copying; bases can be assembled.
+/-- info: 'scStepS_towers_ge' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms scStepS_towers_ge
+
+/-- info: 'scStepS_towers_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms scStepS_towers_le
+
+/-- info: 'sc_base_assembled' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_base_assembled

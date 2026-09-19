@@ -11335,3 +11335,173 @@ theorem sc_layer_lost_is_peel (b : SCTerm) (hb : ∀ v, ¬ SCStep b v) {t u : SC
     exact scStepC_peel_of_drop b hb hc (by omega)
   · exact absurd (scStepS_layers_mono b hb hs) (Nat.not_le.mpr hd)
 
+
+-- ## Stage 374: THE OCCURRENCE LAW, S-half — towers are born by copying; and bases can be assembled.
+-- `scTowers t` counts the MAXIMAL tower occurrences over the program's base. An S-fire adds
+-- at least the towers inside its copied argument (`scStepS_towers_ge`) and at most two more
+-- (`scStepS_towers_le`), the excess only from ASSEMBLING the height-zero tower — the base
+-- itself — as `f x` or `g x`. A C-fire can assemble it too: `C C (C C C) (C C C) →
+-- C (C C C) (C C C)` (`sc_base_assembled`), just as it can land a prefab layer (K3). Layers
+-- cannot be made; bases can, from the parts `C` and `C C C`. The three-law arithmetic for a path is
+-- therefore: Δ(layers) = copied layers + landings − peels (Stages 363, 373), and Δ(towers) =
+-- copied towers + assemblies − dispatches, with assemblies bounded by the `C C C` parts present.
+
+/-- Maximal tower occurrences over the program's base. -/
+def scTowers : SCTerm → Nat
+  | .app f x => if scIsTower scTowerBase (.app f x) then 1 else scTowers f + scTowers x
+  | t => if scIsTower scTowerBase t then 1 else 0
+
+#guard scTowers (scTower 3) = 1
+#guard scTowers (.app (.app .C (scTower 2)) (scTower 1)) = 2
+#guard scTowers (.app (.app (scTower 2) scDup) scDup) = 1
+#guard scTowers scDup = 0
+
+theorem scTowerBase_ne_CC : scTowerBase ≠ .app .C .C := by decide
+theorem scIsTower_CC : scIsTower scTowerBase (.app .C .C) = false := by decide
+theorem scIsTower_C : scIsTower scTowerBase .C = false := by decide
+theorem scIsTower_S : scIsTower scTowerBase .S = false := by decide
+
+/-- The tower predicate on an application, unfolded to the base's parts. -/
+theorem scIsTower_app (f x : SCTerm) :
+    scIsTower scTowerBase (.app f x) = true ↔
+      (f = .app .C .C ∧ scIsTower scTowerBase x = true) ∨
+      (f = .app .C (.app (.app .C .C) .C) ∧ x = .app (.app .C .C) .C) := by
+  constructor
+  · intro h
+    rcases Decidable.em (f = .app .C .C) with hf | hf
+    · subst hf; exact Or.inl ⟨rfl, h⟩
+    · have := scIsTower_app_ne hf h
+      simp only [scTowerBase, SCTerm.app.injEq] at this
+      exact Or.inr this
+  · intro h
+    rcases h with ⟨hf, hx⟩ | ⟨hf, hx⟩
+    · subst hf; exact hx
+    · subst hf; subst hx; decide
+
+/-- An S-headed spine is never a tower. -/
+theorem scIsTower_Shead (f g x : SCTerm) :
+    scIsTower scTowerBase (.app (.app (.app .S f) g) x) = false := by
+  cases h : scIsTower scTowerBase (.app (.app (.app .S f) g) x) with
+  | false => rfl
+  | true =>
+    exfalso
+    rcases (scIsTower_app _ _).mp h with ⟨h1, _⟩ | ⟨h1, _⟩
+    · cases h1
+    · cases h1
+
+/-- An S-fire's result `f x (g x)` is never a tower (it would need `x = C C C` and `x = C`). -/
+theorem scIsTower_Sresult (f g x : SCTerm) :
+    scIsTower scTowerBase (.app (.app f x) (.app g x)) = false := by
+  cases h : scIsTower scTowerBase (.app (.app f x) (.app g x)) with
+  | false => rfl
+  | true =>
+    exfalso
+    rcases (scIsTower_app _ _).mp h with ⟨h1, h2⟩ | ⟨h1, h2⟩
+    · -- f x = C C: f = C, x = C; then g C would have to be a tower
+      cases h1
+      rcases (scIsTower_app _ _).mp h2 with ⟨_, h3⟩ | ⟨_, h3⟩
+      · exact absurd h3 (by decide)
+      · cases h3
+    · -- f x = C (C C C) and g x = C C C: x = C C C and x = C
+      cases h1
+      cases h2
+
+/-- A tower is exactly one occurrence. -/
+theorem scTowers_of_tower {x : SCTerm} (hx : scIsTower scTowerBase x = true) : scTowers x = 1 := by
+  cases x with
+  | S => simp [scTowers, hx]
+  | C => simp [scTowers, hx]
+  | app f w => simp [scTowers, hx]
+
+/-- A non-tower application counts its two sides. -/
+theorem scTowers_app_of_not {f x : SCTerm} (h : ¬ scIsTower scTowerBase (.app f x) = true) :
+    scTowers (.app f x) = scTowers f + scTowers x := by
+  simp [scTowers, h]
+
+/-- **Counting is superadditive on applications**: the two sides never exceed the whole. (When
+the whole is a tower it is `C C` over a tower, or the base assembled from `C (C C C)` and
+`C C C`; in both cases the sides count at most one.) -/
+theorem scTowers_app_ge (f x : SCTerm) : scTowers f + scTowers x ≤ scTowers (.app f x) := by
+  rcases Decidable.em (scIsTower scTowerBase (.app f x) = true) with h | h
+  · rw [scTowers_of_tower h]
+    rcases (scIsTower_app f x).mp h with ⟨hf, hx⟩ | ⟨hf, hx⟩
+    · subst hf; rw [scTowers_of_tower hx]; decide
+    · subst hf; subst hx; decide
+  · rw [scTowers_app_of_not h]
+    exact Nat.le_refl _
+
+/-- ...and subadditive up to one. -/
+theorem scTowers_app_le (f x : SCTerm) : scTowers (.app f x) ≤ scTowers f + scTowers x + 1 := by
+  rcases Decidable.em (scIsTower scTowerBase (.app f x) = true) with h | h
+  · rw [scTowers_of_tower h]; omega
+  · rw [scTowers_app_of_not h]; omega
+
+theorem scIsTower_S1 (a : SCTerm) : scIsTower scTowerBase (.app .S a) = false := by
+  cases h : scIsTower scTowerBase (.app .S a) with
+  | false => rfl
+  | true => exfalso; rcases (scIsTower_app _ _).mp h with ⟨h1, _⟩ | ⟨h1, _⟩ <;> cases h1
+theorem scIsTower_S2 (a b : SCTerm) : scIsTower scTowerBase (.app (.app .S a) b) = false := by
+  cases h : scIsTower scTowerBase (.app (.app .S a) b) with
+  | false => rfl
+  | true => exfalso; rcases (scIsTower_app _ _).mp h with ⟨h1, _⟩ | ⟨h1, _⟩ <;> cases h1
+
+/-- The S-redex counts its three arguments. -/
+theorem scTowers_Sredex (f g x : SCTerm) :
+    scTowers (.app (.app (.app .S f) g) x) = scTowers f + scTowers g + scTowers x := by
+  rw [scTowers_app_of_not (by simp [scIsTower_Shead]),
+      scTowers_app_of_not (by simp [scIsTower_S2]),
+      scTowers_app_of_not (by simp [scIsTower_S1])]
+  simp [scTowers, scIsTower_S]
+
+/-- A term that steps is not a tower, so its count splits. -/
+theorem scTowers_app_of_step {f x u : SCTerm} (h : SCStep (.app f x) u) :
+    scTowers (.app f x) = scTowers f + scTowers x :=
+  scTowers_app_of_not (fun hx => scIsTower_no_step scTowerBase scTowerBase_no_step hx h)
+
+/-- **S-fires add at least the towers inside the copied argument.** -/
+theorem scStepS_towers_ge {x t u : SCTerm} (h : SCStepS x t u) :
+    scTowers t + scTowers x ≤ scTowers u := by
+  induction h with
+  | S_red f g =>
+      rw [scTowers_Sredex]
+      have h1 := scTowers_app_ge (.app f x) (.app g x)
+      have h2 := scTowers_app_ge f x
+      have h3 := scTowers_app_ge g x
+      omega
+  | @appL t₁ t₁' u₁ s ih =>
+      rw [scTowers_app_of_step (SCStep.appL (scStepS_toStep s))]
+      have h1 := scTowers_app_ge t₁' u₁
+      omega
+  | @appR t₁ u₁ u₁' s ih =>
+      rw [scTowers_app_of_step (SCStep.appR (scStepS_toStep s))]
+      have h1 := scTowers_app_ge t₁ u₁'
+      omega
+
+/-- **...and at most two more**, which can only be bases assembled as `f x` or `g x`. -/
+theorem scStepS_towers_le {x t u : SCTerm} (h : SCStepS x t u) :
+    scTowers u ≤ scTowers t + scTowers x + 2 := by
+  induction h with
+  | S_red f g =>
+      rw [scTowers_Sredex, scTowers_app_of_not (by simp [scIsTower_Sresult])]
+      have h2 := scTowers_app_le f x
+      have h3 := scTowers_app_le g x
+      omega
+  | appL s ih =>
+      rw [scTowers_app_of_step (SCStep.appL (scStepS_toStep s))]
+      rcases Decidable.em (scIsTower scTowerBase (.app _ _) = true) with hh | hh
+      · rw [scTowers_of_tower hh]; omega
+      · rw [scTowers_app_of_not hh]; omega
+  | appR s ih =>
+      rw [scTowers_app_of_step (SCStep.appR (scStepS_toStep s))]
+      rcases Decidable.em (scIsTower scTowerBase (.app _ _) = true) with hh | hh
+      · rw [scTowers_of_tower hh]; omega
+      · rw [scTowers_app_of_not hh]; omega
+
+/-- **A base can be assembled by a C-fire**: `C C (C C C) (C C C) → base`, so C-fires can create a
+height-zero tower — from the parts `C`, `C C C`, `C C C`, never a layer. -/
+theorem sc_base_assembled :
+    SCStep (.app (.app (.app .C .C) (.app (.app .C .C) .C)) (.app (.app .C .C) .C)) scTowerBase :=
+  SCStep.C_red .C (.app (.app .C .C) .C) (.app (.app .C .C) .C)
+#guard scTowers (.app (.app (.app .C .C) (.app (.app .C .C) .C)) (.app (.app .C .C) .C)) = 0
+#guard scTowers scTowerBase = 1
+
