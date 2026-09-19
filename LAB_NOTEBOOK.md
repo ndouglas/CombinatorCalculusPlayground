@@ -8531,3 +8531,6 @@ incremental value.
   remaining lever is a descent gadget above ten leaves — a directed search with the tower as
   a macro atom and Z built from drivers; (3) proof side: "a tower in argument position loses
   a layer only after being made a head" is a one-step lemma worth pinning (K3's cousin).
+- 5-LEAF MILL GROWER (appended): 474,354 contexts, 69,367 loops, all Δ=−1. The self-feeding
+  grower has no instance at ≤5 macro leaves. Constructive route paused; the proof side and a
+  directed >10-leaf descent-gadget search are what remain.

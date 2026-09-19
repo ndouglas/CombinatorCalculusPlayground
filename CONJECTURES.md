@@ -9192,6 +9192,12 @@ its states.
 The five-macro-leaf mill run with a reduced nine-atom alphabet (459,354 contexts) is launched
 and will be appended.
 
+**Appended: the five-macro-leaf mill run.** Nine atoms (S, C, `C C`, D, K, P, `C K`, `B2`,
+`S (S C C) (C C)`), grower mode, 474,354 one-counter contexts: 69,367 uniform loops, every one
+Δ = −1. No self-feeding grower up to five macro leaves of mill machinery with a spare core
+available. Together with Stage 372 (no single-copy descent, no layer eater), the construction
+the tree pointed at has no instance in the space the tools can reach.
+
 ### Stage 372: NO SINGLE-COPY DESCENT, NO LAYER EATER — the mill's second core is structural
 
 Working the mill's six fires by hand locates the residue exactly: fire 2 (`S C (C K) P →
