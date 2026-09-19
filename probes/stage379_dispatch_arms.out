@@ -1,0 +1,14 @@
+some 7
+some 8
+PERSISTENT DISPATCHING ARMS (arms ≤ 4 leaves): 10404 pairs, persistent for both symbols: 0
+  zero-junk (like D D): 0;  symbol-dependent junk (a WRITE): 0
+  zero-junk pairs:
+  writing pairs (junk differs by symbol):
+  other persistent pairs (same junk both symbols, non-empty):
+PERSISTENT DISPATCHING ARMS (arms ≤ 5 leaves): 302500 pairs, persistent for both symbols: 1
+  zero-junk (like D D): 1;  symbol-dependent junk (a WRITE): 0
+  zero-junk pairs:
+      (S (C C) (C C), S (C C) (C C))   fires F/T = 7/8
+  writing pairs (junk differs by symbol):
+  other persistent pairs (same junk both symbols, non-empty):
+exit=0

@@ -9406,3 +9406,27 @@ reachability) keeps the Tradeoff Map and its named quantity and waits for either
 or a construction that fork B may yield as a by-product. Method: the forced march is
 normalizing, so weak normalization is a single deterministic machine's halting — the existing
 loop and growth detectors are normalization oracles on finite prefixes and transfer unchanged.
+
+### Stage 379: FORK B opens — the specification, and the first gadget gap is sharp
+
+The normalization fork has a design document (`docs/superpowers/specs/2026-09-19-normalization-
+fork-design.md`): target theorem — weak normalization is undecidable for {S,C}, by a reduction
+from 2-tag halting in which `M halts on x ⟺ enc(M, x) reaches a normal form`; machine model — a
+two-stack queue machine over the program's words (`scWord`: σ₁-cell `C C · rest`, σ₂-cell
+`C (C C · rest)`); a gadget inventory naming what is pinned (pop-and-dispatch
+`scWord_step_false/true`; persistent traversal `scRun_step`; push `sc_tower_inc`; write
+`sc_reg_write`; zero test; the mill counter; the fate machine as the one-bit case) and what is
+open (persistent dispatching arms; the reversal loop; production append; the halting arm); a
+six-step composition plan; and three failure modes, of which C22-in-this-encoding is the one
+wall the fork keeps.
+
+THE FIRST OPEN GADGET, censused (`probes/stage379_dispatch_arms.lean`): arm pairs `(β₁, β₂)`
+such that, for BOTH symbols and two test words each, `scWord E (c :: w) β₁ β₂ ⟶*` a state whose
+spine is `scWord E w β₁ β₂ · junk`, junk allowed and recorded. Arms ≤ 4 leaves, 10,404 pairs:
+ZERO. Arms ≤ 5 leaves, 302,500 pairs: exactly ONE — `(D, D)`, zero junk, the pair `scRun_step`
+already pins, which discards the symbol. No pair of DIFFERENT arms persists at this size, and no
+persistent pair leaves symbol-dependent junk. The dispatch itself is pinned and free; what does
+not exist below six leaves per arm is a pair that both remembers which symbol it read and
+survives to read the next. That is the composition gap of Stage 175 (the persistence problem)
+met again from the normalization side, and it is where fork B's first construction must go.
+%%D379%%

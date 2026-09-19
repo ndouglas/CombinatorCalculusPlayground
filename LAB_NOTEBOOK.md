@@ -8616,3 +8616,14 @@ incremental value.
   system with the biodegradable FIFO as queue, or two mill counters — and state exactly what
   "halts iff normalizes" needs; (2) rerun the forced-march detectors as WN oracles on the
   candidate; (3) fork A parked with the Curry-lemma-for-reduction as its one matching route.
+
+## 2026-09-19 — Stage 379: fork B opens — spec written; dispatching arms censused
+
+- Two hundred sixty-one autonomous stages (119–379). Spec committed (target theorem, two-stack
+  queue machine, gadget inventory, composition plan, failure modes). First open gadget censused:
+  persistent dispatching arm pairs — ≤4 leaves: 0/10,404; ≤5 leaves: 1/302,500, and it is `D D`
+  (forgets the symbol). One-arm-is-D extension (other arm ≤7 leaves) running.
+%%D379NB%%
+- Ranking: (1) arms above five leaves by structured search (self-copier + payload shapes);
+  (2) the alternative architecture in the spec's step 2: identical arms `D D` plus a SECOND word
+  as payload, the effect carried by which arm is head after the pop; (3) the halting arm.

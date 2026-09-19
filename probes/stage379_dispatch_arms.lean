@@ -94,5 +94,27 @@ def search (maxN fuel cap : Nat) : IO Unit := do
 #eval (relaunch scDup scDup false [true] 40 500, relaunch scDup scDup true [false] 40 500).1.map (·.1)
 #eval (relaunch scDup scDup false [true] 40 500, relaunch scDup scDup true [false] 40 500).2.map (·.1)
 
-#eval search 4 80 800
-#eval search 5 80 800
+-- (done: ≤4: 0 of 10,404; ≤5: 1 of 302,500 — D D itself)
+-- #eval search 4 80 800
+-- #eval search 5 80 800
+
+/-- One arm fixed to `D`, the other ranging: `(β, D)` and `(D, β)`. -/
+def searchWithD (maxN fuel cap : Nat) : IO Unit := do
+  let tbl := genTerms maxN
+  let terms := (List.range (maxN + 1)).flatMap fun n => tbl[n]!
+  let mut total := 0
+  let mut hits : List Hit := []
+  for b in terms do
+    for (b1, b2) in [(b, scDup), (scDup, b)] do
+      total := total + 1
+      match relaunch b1 b2 false [true] fuel cap, relaunch b1 b2 false [false, true] fuel cap,
+            relaunch b1 b2 true [false] fuel cap, relaunch b1 b2 true [true, false] fuel cap with
+      | some (nF, jF), some (_, jF'), some (nT, jT), some (_, jT') =>
+        if jF == jF' && jT == jT' then
+          hits := { b1 := b1, b2 := b2, junkF := jF, junkT := jT, firesF := nF, firesT := nT } :: hits
+      | _, _, _, _ => pure ()
+  IO.println s!"ONE ARM IS D (other arm ≤ {maxN} leaves): {total} pairs, persistent for both symbols: {hits.length}"
+  for h in hits.reverse.take 30 do
+    IO.println s!"      ({scRender h.b1}, {scRender h.b2})   F-junk {h.junkF.map scRender}   T-junk {h.junkT.map scRender}   fires {h.firesF}/{h.firesT}"
+
+#eval searchWithD 7 100 1000
