@@ -1268,3 +1268,16 @@ import CombinatorCalculusPlayground.Universality.OneRule
 
 /-- info: 'sc_eating_costs_S_fires' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms sc_eating_costs_S_fires
+
+-- Stage 373: THE PEEL LAW — a layer is lost only when the tower itself acts.
+/-- info: 'scStepS_layers_mono' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms scStepS_layers_mono
+
+/-- info: 'scStepC_layers_drop_le_one' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms scStepC_layers_drop_le_one
+
+/-- info: 'scStepC_peel_of_drop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms scStepC_peel_of_drop
+
+/-- info: 'sc_layer_lost_is_peel' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_layer_lost_is_peel

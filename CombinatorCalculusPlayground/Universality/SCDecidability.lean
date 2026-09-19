@@ -11214,3 +11214,124 @@ theorem sc_eating_costs_S_fires {E J : SCTerm} {l : List (Option SCTerm)}
   have h2 : (SCTerm.app E J).countS = E.countS + J.countS := rfl
   omega
 
+
+-- ## Stage 373: THE PEEL LAW — a layer is lost only when the tower itself acts.
+-- The prefab law (Stage 363) said where layers come from: copies of `C C`, landed by a C-fire
+-- spending a free prefab. This is the other half: where layers GO. An S-fire never destroys a
+-- layer (`scStepS_layers_mono`); a C-fire destroys at most one (`scStepC_layers_drop_le_one`);
+-- and when it does, the redex is a PEEL — the tower is the head, `C C N z → C z N`, with `z ≠ C`
+-- (`scStepC_peel_of_drop`). A tower in argument position is never
+-- touched by a fire except to be permuted or copied whole; it loses a layer only after being
+-- made a head and given something other than a `C` (a `C` it simply eats: `sc_eat_C`). This is
+-- why no small head eats layers off an argument tower (Stage 372) and why the mill must carry
+-- two copies: the only peeler in the calculus is the tower acting on itself.
+
+/-- A PEEL: a C-fire whose redex is an acting tower `C C N z`, `N` a tower over `b`, `z ≠ C`. -/
+inductive SCPeel (b : SCTerm) : SCTerm → SCTerm → Prop
+  | C_red (N z : SCTerm) (hN : scIsTower b N = true) (hz : z ≠ .C) :
+      SCPeel b (.app (.app (.app .C .C) N) z) (.app (.app .C z) N)
+  | appL {t t' u : SCTerm} : SCPeel b t t' → SCPeel b (.app t u) (.app t' u)
+  | appR {t u u' : SCTerm} : SCPeel b u u' → SCPeel b (.app t u) (.app t u')
+
+/-- **S-fires never destroy a layer.** -/
+theorem scStepS_layers_mono (b : SCTerm) (hb : ∀ v, ¬ SCStep b v) {x t u : SCTerm}
+    (h : SCStepS x t u) : scLayers b t ≤ scLayers b u := by
+  induction h with
+  | S_red f g =>
+      simp only [scLayers]
+      simp
+      repeat' split
+      all_goals (try simp_all)
+      all_goals omega
+  | appL s ih =>
+      have h3 := scStep_source_ne_CC (scStepS_toStep s)
+      simp only [scLayers]
+      simp
+      repeat' split
+      all_goals (try simp_all)
+      all_goals omega
+  | appR s ih =>
+      have h5 : ¬ scIsTower b _ = true := fun hx => scIsTower_no_step b hb hx (scStepS_toStep s)
+      simp only [scLayers]
+      simp
+      repeat' split
+      all_goals (try simp_all)
+      all_goals omega
+
+/-- **A C-fire destroys at most one layer.** -/
+theorem scStepC_layers_drop_le_one (b : SCTerm) (hb : ∀ v, ¬ SCStep b v) {t u : SCTerm}
+    (h : SCStepC t u) : scLayers b t ≤ scLayers b u + 1 := by
+  induction h with
+  | C_red x y z =>
+      simp only [scLayers]
+      simp
+      repeat' split
+      all_goals (try simp_all)
+      all_goals omega
+  | appL s ih =>
+      have h3 := scStep_source_ne_CC (scStepC_toStep s)
+      simp only [scLayers]
+      simp
+      repeat' split
+      all_goals (try simp_all)
+      all_goals omega
+  | appR s ih =>
+      have h5 : ¬ scIsTower b _ = true := fun hx => scIsTower_no_step b hb hx (scStepC_toStep s)
+      simp only [scLayers]
+      simp
+      repeat' split
+      all_goals (try simp_all)
+      all_goals omega
+
+/-- **THE PEEL LAW**: a C-fire that loses a layer is a peel. -/
+theorem scStepC_peel_of_drop (b : SCTerm) (hb : ∀ v, ¬ SCStep b v) {t u : SCTerm}
+    (h : SCStepC t u) (hd : scLayers b u + 1 = scLayers b t) : SCPeel b t u := by
+  induction h with
+  | C_red x y z =>
+      -- from the arithmetic: x = C, y a tower, z ≠ C
+      simp only [scLayers, SCTerm.app.injEq, reduceCtorEq, false_and, if_false, true_and] at hd
+      rcases Decidable.em (x = .C) with hx | hx
+      · subst hx
+        rcases Decidable.em (scIsTower b y = true) with hy | hy
+        · rcases Decidable.em (z = .C) with hz | hz
+          · exfalso
+            subst hz
+            simp only [hy, if_true, reduceCtorEq, false_and, if_false, and_self] at hd
+            omega
+          · exact SCPeel.C_red y z hy hz
+        · exfalso
+          simp only [hy, and_false, if_false, reduceCtorEq, false_and] at hd
+          omega
+      · exfalso
+        simp only [hx, false_and, if_false] at hd
+        omega
+  | appL s ih =>
+      have h3 := scStep_source_ne_CC (scStepC_toStep s)
+      have h4 := scStep_result_ne_CC (scStepC_toStep s)
+      have hle := scStepC_layers_drop_le_one b hb s
+      apply SCPeel.appL
+      apply ih
+      simp only [scLayers] at hd
+      try simp at hd
+      revert hd
+      repeat' split
+      all_goals (intro hd; first | omega | (simp_all; try omega) | simp_all)
+  | appR s ih =>
+      have h5 : ¬ scIsTower b _ = true := fun hx => scIsTower_no_step b hb hx (scStepC_toStep s)
+      have hle := scStepC_layers_drop_le_one b hb s
+      apply SCPeel.appR
+      apply ih
+      simp only [scLayers] at hd
+      try simp at hd
+      revert hd
+      repeat' split
+      all_goals (intro hd; first | omega | (simp_all; try omega) | simp_all)
+
+/-- **Layers are lost only in peels** (any step). -/
+theorem sc_layer_lost_is_peel (b : SCTerm) (hb : ∀ v, ¬ SCStep b v) {t u : SCTerm}
+    (h : SCStep t u) (hd : scLayers b u < scLayers b t) : SCPeel b t u := by
+  rcases scStep_split h with hc | ⟨x, hs⟩
+  · have := scStepC_layers_drop_le_one b hb hc
+    exact scStepC_peel_of_drop b hb hc (by omega)
+  · exact absurd (scStepS_layers_mono b hb hs) (Nat.not_le.mpr hd)
+
