@@ -9191,3 +9191,23 @@ its states.
 
 The five-macro-leaf mill run with a reduced nine-atom alphabet (459,354 contexts) is launched
 and will be appended.
+
+### Stage 372: NO SINGLE-COPY DESCENT, NO LAYER EATER — the mill's second core is structural
+
+Working the mill's six fires by hand locates the residue exactly: fire 2 (`S C (C K) P →
+C P ((C K) P)`) wraps the SECOND core copy around P's twin. The second core exists because the
+descent (`sc_mill_descent`) needs two tower copies — the second copy's layers are consumed as
+permuters while the first peels. So the self-feeding grower reduces to one of two gadgets:
+ (1) a SINGLE-COPY DESCENT — a fixed Z with `L x Z y ⟶* x Z y`, replacing the second copy;
+ (2) a LAYER EATER — a head Z with `Z (L x) ⟶* Z x`, peeling an ARGUMENT tower and surviving.
+Searched (`probes/stage372_single_copy_descent.lean`), each required to work for two different
+x so no accident of one core counts, sanity-checked against the real two-copy descent (6 fires)
+and the `D D` head-side peel (7 fires):
+ · single-copy descent, mill layers, Z ≤ 8 leaves (129,958): ZERO; `(C C)` layers: ZERO.
+ · layer eater, mill layers, Z ≤ 9 leaves (862,118): ZERO; `(C C)` layers: ZERO.
+A tower in argument position is inert; to lose a layer it must be made the head and given an
+argument, and no small head that does so comes back to itself. Layers are peeled only by the
+tower acting — `N D D`, the mill's own descent — never eaten from outside at this size. The
+mill's second core is therefore not a design accident but the cost of descending with the
+tools that exist: one copy to peel, one to permute with, and the survivor's core is the junk.
+The self-feeding grower would need a descent gadget that does not exist below ten leaves.

@@ -8519,3 +8519,15 @@ incremental value.
 - Ranking: (1) append the 5-leaf result; (2) if negative, the self-feeding grower needs a
   hand design from the mill cycle (make the cycle consume `B2` as its `(C K)`), then a
   targeted search around that design; (3) restate C23 per numeral in STATUS (done in map).
+
+## 2026-09-18 — Stage 372: no single-copy descent, no layer eater
+
+- Two hundred fifty-four autonomous stages (119–372). The residue's birth located at the mill's
+  fire 2 (second core wrapped around P's twin); the second core exists because the descent
+  needs two copies. Searched the two gadgets that would remove the need: single-copy descent
+  (Z ≤ 8, both layer shapes): 0; layer eater (Z ≤ 9, both shapes): 0. Towers are peeled only
+  by acting, never eaten as arguments, at this size. The mill's second core is structural.
+- Ranking: (1) append the 5-leaf mill grower result; (2) if negative, the constructive route's
+  remaining lever is a descent gadget above ten leaves — a directed search with the tower as
+  a macro atom and Z built from drivers; (3) proof side: "a tower in argument position loses
+  a layer only after being made a head" is a one-step lemma worth pinning (K3's cousin).
