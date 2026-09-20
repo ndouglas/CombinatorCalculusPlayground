@@ -8658,4 +8658,8 @@ incremental value.
   suffix `ff` → eternal, else normal): live state three deep, the second-symbol rule breaks at
   `fttff`. `C (S (S S)) C` — 7 classes, 6 undecided. First multi-state readers. Depth profile
   (prefix lengths to 6) running: recurrent or not?
-%%N381NB%%
+- DEPTH/MARKER: class growth 7,12,20,38 at lengths 4–7 with marker `S S` — but with an inert
+  marker (C, base) one class: the future-memory was the ACTIVE marker `S S` (method note). The
+  residue, though, records the word: `word(w) H H ⟶* C A_w B_w` (NF), distinct residues
+  1,2,3,6,15,26,52,94 for lengths 1–8, components partly words over `C C C`. A 5-leaf
+  TRANSCRIBER — the reversal step found. Stage 382: clean-output transcriber search running.

@@ -9516,4 +9516,22 @@ built from identical arms of five or six leaves, and they are what Stage 380's a
 could not see: the state does not live in a persistent arm PAIR but in the evolving whole. The
 depth profile — whether undecided prefixes exist at every length, i.e. whether the reader is
 recurrent — is appended below.
-%%N381%%
+
+**Appended: the depth profile, the marker, and what the reader actually does.** Nerode classes
+for `C (S S S) C` at lengths 4–7 (suffixes ≤ 3): 7, 12, 20, 38 — growing without sign of a bound.
+But with an INERT marker (`C`, or the tower base) every word normalizes and there is one class at
+every length: the "memory in the future" belonged to the marker `S S`, a live combinator once it
+holds two arguments, running a second computation on what the traversal left behind. Method
+note: `S S` is not an inert end marker; use `C` or the base.
+
+What the traversal leaves behind is the finding. With marker `C`, `word(w) H H` for `H = C (S S S) C`
+normalizes to a PARKED PAIR `C A_w B_w` whose components record w[1..] — the first symbol never
+matters (the blind-arm lemma), everything after it does: distinct residues by length 1..8 are
+1, 2, 3, 6, 15, 26, 52, 94, largest 7 to 28 leaves. The components are small pieces including
+genuine words over the base `C C C` in the program's own cell encoding (`word[]`, `word[f]`,
+`word[t]`) and fragments (`S C C`, `C C`, `C (C C (C (C C C)))` — a σ₂-cell over a mill layer).
+A five-leaf arm pair is a TRANSCRIBER: it consumes an input word and writes an unbounded, nearly
+injective record of it into storage, with no persistence machinery at all — the arms' own
+evolution is the machine and it ends in a normal form. This is the reversal step of the
+two-stack queue (spec, step 3) found rather than built, in a mixed encoding. Stage 382 searches
+for a transcriber whose output is a clean word.

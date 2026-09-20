@@ -177,5 +177,37 @@ def depthProfile (E : SCTerm) (place : SCTerm → SCTerm → SCTerm) (hn : Strin
       let undecidedPrefixes := (pres.zip sigs).filter (fun (_, c) => c.any (· == "1") && c.any (· != "1")) |>.map fun (pre, _) => String.join (pre.map fun b => if b = true then "t" else "f")
       IO.println s!"   length {n}: {classes.length} classes, {undecided.length} undecided; undecided prefixes {undecidedPrefixes}"
 
-#eval depthProfile E1 (fun h w => .app (.app w h) h) "word H H, H = C (S S S) C" (.app (.app .C (.app (.app .S .S) .S)) .C) 6
-#eval depthProfile E1 (fun h w => .app (.app w h) h) "word H H, H = C (S (S S)) C" (.app (.app .C (.app .S (.app .S .S))) .C) 5
+-- (done; see probes/stage381_word_memory.out)
+
+def H1 : SCTerm := .app (.app .C (.app (.app .S .S) .C)) .C   -- placeholder, replaced below
+def HSSS : SCTerm := .app (.app .C (.app (.app .S .S) .S)) .C  -- C (S S S) C
+
+/-- Longer suffixes (≤ 3) for the deep profile. -/
+def suffixes3 : List (List Bool) := [[]] ++ wordsOf 1 ++ wordsOf 2 ++ wordsOf 3
+def sig3 (E : SCTerm) (place : SCTerm → SCTerm → SCTerm) (h : SCTerm) (pre : List Bool) : List String :=
+  suffixes3.map fun suf => fateChar (fate 6000 3000 (place h (scWord E (pre ++ suf))))
+
+def depthProfile3 (E : SCTerm) (ename : String) (place : SCTerm → SCTerm → SCTerm) (hn : String) (h : SCTerm) (lens : List Nat) : IO Unit := do
+  IO.println s!"DEEP PROFILE {hn}, E = {ename} (suffixes ≤ 3):"
+  for n in lens do
+    let pres := wordsOf n
+    let sigs := pres.map fun pre => sig3 E place h pre
+    let classes := sigs.eraseDups
+    let undecided := classes.filter fun c => c.any (· == "1") && c.any (· != "1")
+    let nUnd := (sigs.filter fun c => c.any (· == "1") && c.any (· != "1")).length
+    IO.println s!"   length {n}: {classes.length} classes, {undecided.length} undecided classes, {nUnd} undecided prefixes of {pres.length}"
+
+-- (1) does the class count keep growing?  E = S S, lengths 7 and 8
+#eval depthProfile3 E1 "S S" (fun h w => .app (.app w h) h) "word H H, H = C (S S S) C" HSSS [4, 5, 6, 7]
+-- (2) marker independence: inert atom C, and the tower base
+#eval depthProfile3 .C "C (inert atom)" (fun h w => .app (.app w h) h) "word H H, H = C (S S S) C" HSSS [2, 3, 4, 5, 6]
+#eval depthProfile3 scTowerBase "tower base" (fun h w => .app (.app w h) h) "word H H, H = C (S S S) C" HSSS [2, 3, 4, 5, 6]
+
+-- (3) mechanism glimpse: sizes along the trace for three words, E = C
+partial def sizes (cap fuel : Nat) (t : SCTerm) (acc : List Nat) (i : Nat) : List Nat :=
+  if fuel = 0 || t.leafCount > cap then (acc ++ [t.leafCount]) else
+  match scLeft t with
+  | none => acc ++ [t.leafCount]
+  | some u => sizes cap (fuel - 1) u (if i % 25 == 0 then acc ++ [t.leafCount] else acc) (i + 1)
+#eval [[false,true,true], [false,true,true,false,false], [false,true,true,true,true], [true,false]].map fun w =>
+  (w.map fun b => if b = true then "t" else "f", sizes 4000 800 (.app (.app (scWord .C w) HSSS) HSSS) [] 0)

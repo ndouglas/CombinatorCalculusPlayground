@@ -152,3 +152,39 @@ NERODE  E=S S  H (word): prefix classes by continuation fates (suffixes ≤ 2)
         class 1g1ggg1   prefixes [tf, tft]
         class ggggggg   prefixes [tt, tff, ttf, ttt]
 exit=0
+DEPTH PROFILE word H H, H = C (S S S) C:
+   length 1: 1 classes, 1 undecided; undecided prefixes [f, t]
+   length 2: 2 classes, 0 undecided; undecided prefixes []
+   length 3: 3 classes, 1 undecided; undecided prefixes [ftt, ttt]
+   length 4: 5 classes, 2 undecided; undecided prefixes [fttf, tttf, fttt, tttt]
+   length 5: 10 classes, 4 undecided; undecided prefixes [fttff, tttff, ftftf, ttftf, ftttf, ttttf, fttft, tttft, ftttt, ttttt]
+   length 6: 14 classes, 8 undecided; undecided prefixes [fttfff, tttfff, ftftff, ttftff, ftttff, ttttff, ftfftf, ttfftf, fttftf, tttftf, ftfttf, ttfttf, fttttf, tttttf, fttfft, tttfft, ftftft, ttftft, ftttft, ttttft, fttftt, tttftt, fttttt, tttttt]
+DEPTH PROFILE word H H, H = C (S (S S)) C:
+   length 1: 1 classes, 1 undecided; undecided prefixes [f, t]
+   length 2: 2 classes, 2 undecided; undecided prefixes [ff, tf, ft, tt]
+   length 3: 4 classes, 3 undecided; undecided prefixes [fff, tff, fft, tft, ftt, ttt]
+   length 4: 6 classes, 5 undecided; undecided prefixes [ffff, tfff, fftf, tftf, fttf, tttf, ffft, tfft, fftt, tftt, fttt, tttt]
+   length 5: 10 classes, 6 undecided; undecided prefixes [fffff, tffff, fftff, tftff, ffftf, tfftf, ftttf, ttttf, fffft, tffft, fftft, tftft, ffftt, tfftt, ffttt, tfttt, ftttt, ttttt]
+exit=0
+DEEP PROFILE word H H, H = C (S S S) C, E = S S (suffixes ≤ 3):
+   length 4: 7 classes, 3 undecided classes, 6 undecided prefixes of 16
+   length 5: 12 classes, 6 undecided classes, 14 undecided prefixes of 32
+   length 6: 20 classes, 11 undecided classes, 30 undecided prefixes of 64
+   length 7: 38 classes, 22 undecided classes, 60 undecided prefixes of 128
+DEEP PROFILE word H H, H = C (S S S) C, E = C (inert atom) (suffixes ≤ 3):
+   length 2: 1 classes, 0 undecided classes, 0 undecided prefixes of 4
+   length 3: 1 classes, 0 undecided classes, 0 undecided prefixes of 8
+   length 4: 1 classes, 0 undecided classes, 0 undecided prefixes of 16
+   length 5: 1 classes, 0 undecided classes, 0 undecided prefixes of 32
+   length 6: 1 classes, 0 undecided classes, 0 undecided prefixes of 64
+DEEP PROFILE word H H, H = C (S S S) C, E = tower base (suffixes ≤ 3):
+   length 2: 1 classes, 0 undecided classes, 0 undecided prefixes of 4
+   length 3: 1 classes, 0 undecided classes, 0 undecided prefixes of 8
+   length 4: 1 classes, 0 undecided classes, 0 undecided prefixes of 16
+   length 5: 1 classes, 0 undecided classes, 0 undecided prefixes of 32
+   length 6: 1 classes, 0 undecided classes, 0 undecided prefixes of 64
+[(["f", "t", "t"], [19, 18, 7]),
+ (["f", "t", "t", "f", "f"], [23, 30, 10]),
+ (["f", "t", "t", "t", "t"], [25, 36, 13]),
+ (["t", "f"], [16, 10, 5])]
+exit=0
