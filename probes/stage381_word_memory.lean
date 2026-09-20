@@ -160,8 +160,22 @@ def nerode (E : SCTerm) (ename : String) (heads : List (String × SCTerm)) (plac
     let recurrent := classes.filter fun c => c.any (· == "1") && c.any (· != "1")   -- classes whose future still depends on the suffix
     IO.println s!"   {hn}: {classes.length} classes among {prefixes.length} prefixes; {recurrent.length} classes still undecided after the prefix"
     for c in classes do
-      let members := (sigs.filter (·.2 == c)).map fun (pre, _) => String.join (pre.map fun b => if b then "t" else "f")
+      let members := (sigs.filter (·.2 == c)).map fun (pre, _) => String.join (pre.map fun b => if b = true then "t" else "f")
       IO.println s!"        class {String.join c}   prefixes {members}"
 
-#eval nerode E1 "S S" [("C (S S S) C", .app (.app .C (.app (.app .S .S) .S)) .C), ("C (S (S S)) C", .app (.app .C (.app .S (.app .S .S))) .C), ("C (C S S)", .app .C (.app (.app .C .S) .S)), ("C (S C S)", .app .C (.app (.app .S .C) .S))] (fun h w => .app (.app w h) h) "word H H"
-#eval nerode E1 "S S" [("S (S S C) C", .app (.app .S (.app (.app .S .S) .C)) .C), ("S (S C C) S", .app (.app .S (.app (.app .S .C) .C)) .S), ("C (S S S) S", .app (.app .C (.app (.app .S .S) .S)) .S)] (fun h w => .app h w) "H (word)"
+-- (done; see probes/stage381_word_memory.out)
+
+/-- DEPTH: prefixes of length exactly n, classified; how many classes are undecided at each depth? -/
+def depthProfile (E : SCTerm) (place : SCTerm → SCTerm → SCTerm) (hn : String) (h : SCTerm) (maxLen : Nat) : IO Unit := do
+  IO.println s!"DEPTH PROFILE {hn}:"
+  for n in List.range (maxLen + 1) do
+    if n ≥ 1 then
+      let pres := wordsOf n
+      let sigs := pres.map fun pre => sig E place h pre
+      let classes := sigs.eraseDups
+      let undecided := classes.filter fun c => c.any (· == "1") && c.any (· != "1")
+      let undecidedPrefixes := (pres.zip sigs).filter (fun (_, c) => c.any (· == "1") && c.any (· != "1")) |>.map fun (pre, _) => String.join (pre.map fun b => if b = true then "t" else "f")
+      IO.println s!"   length {n}: {classes.length} classes, {undecided.length} undecided; undecided prefixes {undecidedPrefixes}"
+
+#eval depthProfile E1 (fun h w => .app (.app w h) h) "word H H, H = C (S S S) C" (.app (.app .C (.app (.app .S .S) .S)) .C) 6
+#eval depthProfile E1 (fun h w => .app (.app w h) h) "word H H, H = C (S (S S)) C" (.app (.app .C (.app .S (.app .S .S))) .C) 5

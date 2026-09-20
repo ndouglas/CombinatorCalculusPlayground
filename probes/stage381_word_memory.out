@@ -101,3 +101,54 @@ VALIDATE  E=mill core K  word H H  (fuel 5000, cap 6000): fate per word, lengths
 real	18m22.248s
 user	18m8.546s
 sys	0m1.985s
+NERODE  E=S S  word H H: prefix classes by continuation fates (suffixes ≤ 2)
+   C (S S S) C: 4 classes among 14 prefixes; 2 classes still undecided after the prefix
+        class gg1g1g1   prefixes [f, t]
+        class ggggggg   prefixes [ff, tf, fff, tff, fft, tft]
+        class 1111111   prefixes [ft, tt, ftf, ttf]
+        class 111g111   prefixes [ftt, ttt]
+   C (S (S S)) C: 7 classes among 14 prefixes; 6 classes still undecided after the prefix
+        class 111gg11   prefixes [f, t]
+        class 1g1g111   prefixes [ff, tf]
+        class 1g1ggg1   prefixes [ft, tt]
+        class gg1g111   prefixes [fff, tff]
+        class ggggggg   prefixes [ftf, ttf]
+        class 1111g11   prefixes [fft, tft]
+        class 1g11gg1   prefixes [ftt, ttt]
+   C (C S S): 6 classes among 14 prefixes; 4 classes still undecided after the prefix
+        class 11gg1gg   prefixes [f, t]
+        class 1ggg?g?   prefixes [ff, tf]
+        class g1ggg1g   prefixes [ft, tt]
+        class ggggggg   prefixes [fff, tff, ftt, ttt]
+        class 1g1gggg   prefixes [ftf, ttf]
+        class g??gggg   prefixes [fft, tft]
+   C (S C S): 6 classes among 14 prefixes; 5 classes still undecided after the prefix
+        class 11g11gg   prefixes [f, t]
+        class 11ggggg   prefixes [ff, tf]
+        class g1ggg1g   prefixes [ft, tt]
+        class 1gggggg   prefixes [fff, tff]
+        class 1g1gggg   prefixes [ftf, ttf]
+        class ggggggg   prefixes [fft, tft, ftt, ttt]
+NERODE  E=S S  H (word): prefix classes by continuation fates (suffixes ≤ 2)
+   S (S S C) C: 7 classes among 14 prefixes; 6 classes still undecided after the prefix
+        class 111ggg1   prefixes [f]
+        class 1111g11   prefixes [t, tf, tff]
+        class 1ggg1gg   prefixes [ff]
+        class 1g1ggg1   prefixes [ft, tt, tft, ftt]
+        class ggggggg   prefixes [fff, ftf, ttf]
+        class g1ggggg   prefixes [fft]
+        class 1g11gg1   prefixes [ttt]
+   S (S C C) S: 7 classes among 14 prefixes; 5 classes still undecided after the prefix
+        class 1111111   prefixes [f]
+        class 1111g11   prefixes [t, ff, tf, fff, tff]
+        class 111ggg1   prefixes [ft]
+        class 1g1ggg1   prefixes [tt, fft, tft, ftt]
+        class 1ggggg?   prefixes [ftf]
+        class ggggggg   prefixes [ttf]
+        class 1g11gg1   prefixes [ttt]
+   C (S S S) S: 4 classes among 14 prefixes; 2 classes still undecided after the prefix
+        class 1111111   prefixes [f, ff, ft, fff, ftf, fft, ftt]
+        class 11ggg1g   prefixes [t]
+        class 1g1ggg1   prefixes [tf, tft]
+        class ggggggg   prefixes [tt, tff, ttf, ttt]
+exit=0

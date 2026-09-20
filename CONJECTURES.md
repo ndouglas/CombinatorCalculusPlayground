@@ -9503,4 +9503,17 @@ These are the first readers in the program whose FUTURE depends on more than one
 open question, answered by the Nerode analysis appended below, is whether any of them keeps
 reading — a reader with a recurrent, undecided state — or whether each decides at a fixed
 depth and freezes, which would be the one-shot read of Stage 380 delayed by one symbol.
+
+**Appended: the Nerode classes (prefixes ≤ 3, suffixes ≤ 2).** They do not freeze. With
+`C (S S S) C` as both arms: four classes among the fourteen prefixes, two of them UNDECIDED —
+the one-symbol prefixes, as the second-symbol rule requires, and the prefixes `ftt`, `ttt`, whose
+future still depends on what follows (the suffix `ff` sends them eternal, every other short
+suffix normalizes). So the surface rule "normalizes iff the second symbol is σ₂" is broken at
+`fttff`: the reader carries a live state three symbols deep. `C (S (S S)) C`: seven classes,
+SIX undecided — nearly every prefix of length ≤ 3 leaves the future open. `S (S S C) C` in the
+`H (word)` placement: seven classes, six undecided. These are readers with several live states,
+built from identical arms of five or six leaves, and they are what Stage 380's arm-pair census
+could not see: the state does not live in a persistent arm PAIR but in the evolving whole. The
+depth profile — whether undecided prefixes exist at every length, i.e. whether the reader is
+recurrent — is appended below.
 %%N381%%

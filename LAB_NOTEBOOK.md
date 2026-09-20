@@ -8654,4 +8654,8 @@ incremental value.
   (lengths 2–4). Others decide on the third symbol or on two-symbol patterns. First readers whose
   future depends on more than one symbol. Nerode prefix-class analysis running (does any keep
   reading, or do all freeze at a fixed depth?).
+- NERODE (prefixes ≤3, suffixes ≤2): `C (S S S) C` — 4 classes, 2 undecided (`f|t` and `ftt|ttt`:
+  suffix `ff` → eternal, else normal): live state three deep, the second-symbol rule breaks at
+  `fttff`. `C (S (S S)) C` — 7 classes, 6 undecided. First multi-state readers. Depth profile
+  (prefix lengths to 6) running: recurrent or not?
 %%N381NB%%
