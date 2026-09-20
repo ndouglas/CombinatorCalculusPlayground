@@ -11834,3 +11834,103 @@ theorem scWord_blind_future (E : SCTerm) (w : List Bool) (β u : SCTerm)
     RS.SC.Steps (.app (.app (scWord E (true :: w)) β) β) u :=
   RS.Steps.tail (scWord_blind E w β) h
 
+
+-- ## Stage 383: THE ARM CALCULUS — swap, rotate, refill.
+-- A word at the head with two arms pops a symbol; what happens next is decided by the acting arm.
+-- Three laws, all uniform in the word and the arms:
+--  · SWAP (Stage 381, `scWord_true_swap`): a σ₂-cell fires once into the σ₁-cell with arms swapped.
+--  · ROTATE (`sc_arm_rotate`): an arm that is a σ₂-cell over a payload, `C (C C v)`, acting first
+--    brings the word back to the head with arms `(β, v)` — the other arm, and the payload, one
+--    wrapper unwrapped.  `word(σ₁::w) (C (C C v)) β ⟶⁵ word(w) β v`.
+--  · REFILL (`sc_arm_refill`): the self-copier `D` acting first brings the word back with arms
+--    `(β, β)`.  `word(σ₁::w) D β ⟶⁷ word(w) β β`.
+-- Arm nesting depth therefore never increases: reads unwrap, copies preserve. Every reader built
+-- from σ₂-cell arms and `D` ends in `(D, D)` — the sink structure the Stage-380 census found. A
+-- persistent reader needs an arm RE-WRAPPER, and wrapping is a prefab landing (K3): it must be
+-- supplied by copying — the mill's incrementer, with its junk. Fork B's control is a countdown
+-- plus a refuelling incrementer.
+
+/-- **ROTATE**: a σ₂-cell arm acting first unwraps and rotates. -/
+theorem sc_arm_rotate (E : SCTerm) (w : List Bool) (v β : SCTerm) :
+    RS.SC.StepsN 5 (.app (.app (scWord E (false :: w)) (.app .C (.app (.app .C .C) v))) β)
+      (.app (.app (scWord E w) β) v) :=
+  RS.StepsN.tail (SCStep.appL (SCStep.C_red .C (scWord E w) (.app .C (.app (.app .C .C) v))))
+  (RS.StepsN.tail (SCStep.C_red (.app .C (.app (.app .C .C) v)) (scWord E w) β)
+  (RS.StepsN.tail (SCStep.C_red (.app (.app .C .C) v) β (scWord E w))
+  (RS.StepsN.tail (SCStep.appL (SCStep.C_red .C v (scWord E w)))
+  (RS.StepsN.tail (SCStep.C_red (scWord E w) v β)
+  (RS.StepsN.refl _)))))
+
+/-- **REFILL**: the self-copier acting first copies the other arm into both positions. -/
+theorem sc_arm_refill (E : SCTerm) (w : List Bool) (β : SCTerm) :
+    RS.SC.StepsN 7 (.app (.app (scWord E (false :: w)) scDup) β)
+      (.app (.app (scWord E w) β) β) :=
+  RS.StepsN.tail (SCStep.appL (SCStep.C_red .C (scWord E w) scDup))
+  (RS.StepsN.tail (SCStep.C_red scDup (scWord E w) β)
+  (RS.StepsN.tail (SCStep.appL (SCStep.S_red (.app .C .C) (.app .C .C) β))
+  (RS.StepsN.tail (SCStep.appL (SCStep.C_red .C β (.app (.app .C .C) β)))
+  (RS.StepsN.tail (SCStep.C_red (.app (.app .C .C) β) β (scWord E w))
+  (RS.StepsN.tail (SCStep.appL (SCStep.C_red .C β (scWord E w)))
+  (RS.StepsN.tail (SCStep.C_red (scWord E w) β β)
+  (RS.StepsN.refl _)))))))
+
+/-- The σ₂ versions: swap, then the other arm acts. -/
+theorem sc_arm_rotate_true (E : SCTerm) (w : List Bool) (v β : SCTerm) :
+    RS.SC.StepsN 6 (.app (.app (scWord E (true :: w)) β) (.app .C (.app (.app .C .C) v)))
+      (.app (.app (scWord E w) β) v) :=
+  RS.StepsN.tail (scWord_true_swap E w β (.app .C (.app (.app .C .C) v))) (sc_arm_rotate E w v β)
+
+theorem sc_arm_refill_true (E : SCTerm) (w : List Bool) (β : SCTerm) :
+    RS.SC.StepsN 8 (.app (.app (scWord E (true :: w)) β) scDup)
+      (.app (.app (scWord E w) β) β) :=
+  RS.StepsN.tail (scWord_true_swap E w β scDup) (sc_arm_refill E w β)
+
+/-- The countdown family of arms: `A 0 = D`, `A (k+1) = C (C C (A k))` — a σ₂-cell over the previous. -/
+def scCountArm : Nat → SCTerm
+  | 0 => scDup
+  | k + 1 => .app .C (.app (.app .C .C) (scCountArm k))
+
+/-- Reading σ₁ with arms `(A (i+1), A j)` gives `(A j, A i)`; with `(D, A j)` gives `(A j, A j)`. -/
+theorem sc_countdown_step (E : SCTerm) (w : List Bool) (i j : Nat) :
+    RS.SC.StepsN 5 (.app (.app (scWord E (false :: w)) (scCountArm (i + 1))) (scCountArm j))
+      (.app (.app (scWord E w) (scCountArm j)) (scCountArm i)) :=
+  sc_arm_rotate E w (scCountArm i) (scCountArm j)
+
+theorem sc_countdown_refill (E : SCTerm) (w : List Bool) (j : Nat) :
+    RS.SC.StepsN 7 (.app (.app (scWord E (false :: w)) (scCountArm 0)) (scCountArm j))
+      (.app (.app (scWord E w) (scCountArm j)) (scCountArm j)) :=
+  sc_arm_refill E w (scCountArm j)
+
+/-- **THE FIRST PERSISTENT MULTI-STATE READER**: with arms `(A 2, A 2)`, three σ₂ reads pass through
+`(A 2, A 1)` and `(A 2, A 0)` and return to `(A 2, A 2)` — a counter modulo three that survives
+its reads. Twenty fires, uniform in the rest of the word. -/
+theorem sc_reader_cycle (E : SCTerm) (w : List Bool) :
+    RS.SC.StepsN 20 (.app (.app (scWord E (true :: true :: true :: w)) (scCountArm 2)) (scCountArm 2))
+      (.app (.app (scWord E w) (scCountArm 2)) (scCountArm 2)) :=
+  RS.StepsN.trans (sc_arm_rotate_true E (true :: true :: w) (scCountArm 1) (scCountArm 2))
+  (RS.StepsN.trans (sc_arm_rotate_true E (true :: w) (scCountArm 0) (scCountArm 2))
+  (sc_arm_refill_true E w (scCountArm 2)))
+
+/-- Every three σ₂'s: the reader returns, for every k. -/
+theorem sc_reader_cycles (E : SCTerm) : ∀ (k : Nat) (w : List Bool),
+    RS.SC.Steps (.app (.app (scWord E (List.replicate (3 * k) true ++ w)) (scCountArm 2)) (scCountArm 2))
+      (.app (.app (scWord E w) (scCountArm 2)) (scCountArm 2))
+  | 0, w => @RS.Steps.refl RS.SC _
+  | k + 1, w => by
+      have h1 := sc_reader_cycle E (List.replicate (3 * k) true ++ w)
+      have e : List.replicate (3 * (k + 1)) true ++ w
+          = true :: true :: true :: (List.replicate (3 * k) true ++ w) := by
+        rw [Nat.mul_succ]
+        rfl
+      rw [e]
+      exact RS.Steps.trans (RS.StepsN.toSteps h1) (sc_reader_cycles E k w)
+
+/-- And σ₁ reads DRAIN it: four σ₁'s take `(A 2, A 2)` to `(D, D)`, the blind sink. -/
+theorem sc_reader_drains (E : SCTerm) (w : List Bool) :
+    RS.SC.Steps (.app (.app (scWord E (false :: false :: false :: false :: w)) (scCountArm 2)) (scCountArm 2))
+      (.app (.app (scWord E w) scDup) scDup) :=
+  RS.Steps.trans (RS.StepsN.toSteps (sc_countdown_step E _ 1 2))
+  (RS.Steps.trans (RS.StepsN.toSteps (sc_countdown_step E _ 1 1))
+  (RS.Steps.trans (RS.StepsN.toSteps (sc_countdown_step E _ 0 1))
+  (RS.StepsN.toSteps (sc_countdown_step E w 0 0))))
+

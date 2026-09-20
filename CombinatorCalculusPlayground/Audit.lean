@@ -1321,3 +1321,19 @@ import CombinatorCalculusPlayground.Universality.OneRule
 
 /-- info: 'scWord_blind_future' does not depend on any axioms -/
 #guard_msgs in #print axioms scWord_blind_future
+
+-- Stage 383: THE ARM CALCULUS — rotate, refill; the first persistent multi-state reader.
+/-- info: 'sc_arm_rotate' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_arm_rotate
+
+/-- info: 'sc_arm_refill' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_arm_refill
+
+/-- info: 'sc_reader_cycle' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_reader_cycle
+
+/-- info: 'sc_reader_cycles' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_reader_cycles
+
+/-- info: 'sc_reader_drains' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_reader_drains
