@@ -9,16 +9,16 @@ MACRO X ≤ 3 over the Stage 384 alphabet: 12660 seeds; closed orbits 162; multi
     8 states: 15 seeds
     4 states: 18 seeds
     3 states: 28 seeds
-X ≤ 6 leaves: 19428 seeds; closed orbits 48; multi-state with a sink 46; STRONGLY CONNECTED multi-state 0
-    11 states: 14 seeds
-    6 states: 14 seeds
-    3 states: 15 seeds
+X ≤ 6 leaves: 19428 seeds; closed orbits 60; multi-state with a sink 58; STRONGLY CONNECTED multi-state 0
+    11 states: 18 seeds
+    6 states: 18 seeds
+    3 states: 19 seeds
     7 states: 1 seeds
     8 states: 1 seeds
     4 states: 1 seeds
-X = 7 leaves: 101376 seeds; closed orbits 252; multi-state with a sink 252; STRONGLY CONNECTED multi-state 0
-    7 states: 6 seeds
-    11 states: 82 seeds
-    6 states: 82 seeds
-    3 states: 82 seeds
+X = 7 leaves: 101376 seeds; closed orbits 380; multi-state with a sink 380; STRONGLY CONNECTED multi-state 0
+    7 states: 8 seeds
+    11 states: 124 seeds
+    6 states: 124 seeds
+    3 states: 124 seeds
 exit=0

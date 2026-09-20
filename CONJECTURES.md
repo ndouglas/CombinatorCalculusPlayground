@@ -9616,6 +9616,8 @@ Two censuses, both empty:
    detector with the countdown arms `D, A1, A2` as partners): 12,660 macro seeds (162 closed
    orbits), 19,428 seeds with `X ≤ 6` leaves (48 closed), 101,376 seeds with `X = 7` leaves
    (252 closed) — every closed multi-state orbit has a sink; ZERO strongly connected.
+   (Rerun at Stage 385 without the detector's marker-in-arms check, which had rejected arms
+   containing `S S`: 162 / 60 / 380 closed orbits, again all with sinks, zero strongly connected.)
 
 The law behind the zeros is now a theorem. Fork B's control state is the arm pair `(W, Y)`
 behind the word. By the spine dichotomy every step that lands `word(σ₁::w) W Y` has one of nine
