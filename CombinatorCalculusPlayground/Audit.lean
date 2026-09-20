@@ -1314,3 +1314,10 @@ import CombinatorCalculusPlayground.Universality.OneRule
 
 /-- info: 'sc_growth_needs_copies' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms sc_growth_needs_copies
+
+-- Stage 381: THE BLIND-ARM LEMMA — a σ₂-cell only swaps the arms.
+/-- info: 'scWord_true_swap' does not depend on any axioms -/
+#guard_msgs in #print axioms scWord_true_swap
+
+/-- info: 'scWord_blind_future' does not depend on any axioms -/
+#guard_msgs in #print axioms scWord_blind_future

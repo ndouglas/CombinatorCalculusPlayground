@@ -11807,3 +11807,30 @@ theorem sc_growth_needs_copies (H : SCCtx) (h1 : H.holes = 1) {a b n : Nat}
   obtain ⟨l, hl, hp⟩ := scPath_of_stepsN hs
   exact ⟨l, hl, sc_growth_bound H h1 hp⟩
 
+
+-- ## Stage 381: THE BLIND-ARM LEMMA — a σ₂-cell only swaps the arms.
+-- A word `scWord E w` at the head with two arms pops its first symbol. The σ₂-cell
+-- `C (C C · rest)` fires ONCE into the σ₁-cell with the arms swapped (`scWord_true_swap`), so the
+-- two symbols differ only by which arm ends up acting. With EQUAL arms they are the same term
+-- one fire apart (`scWord_blind`): a word read by identical arms leaves no trace of its symbols
+-- anywhere — not in the arms, not in the rest, not in any passenger. The symbol survives a pop
+-- only if the arms differ, and Stages 379–380 found no differing arms that persist. This is the
+-- exact form of the re-consultable-read wall (C8, Stage 161) in the queue encoding.
+
+/-- **A σ₂-cell swaps the arms and becomes a σ₁-cell**, in one fire. -/
+theorem scWord_true_swap (E : SCTerm) (w : List Bool) (β₁ β₂ : SCTerm) :
+    SCStep (.app (.app (scWord E (true :: w)) β₁) β₂) (.app (.app (scWord E (false :: w)) β₂) β₁) :=
+  SCStep.C_red (.app (.app .C .C) (scWord E w)) β₁ β₂
+
+/-- **Blind arms**: with equal arms the two symbols are one fire apart. -/
+theorem scWord_blind (E : SCTerm) (w : List Bool) (β : SCTerm) :
+    SCStep (.app (.app (scWord E (true :: w)) β) β) (.app (.app (scWord E (false :: w)) β) β) :=
+  scWord_true_swap E w β β
+
+/-- Hence anything reachable from the σ₁-reading is reachable from the σ₂-reading: a blind reader's
+future does not depend on the symbol. -/
+theorem scWord_blind_future (E : SCTerm) (w : List Bool) (β u : SCTerm)
+    (h : RS.SC.Steps (.app (.app (scWord E (false :: w)) β) β) u) :
+    RS.SC.Steps (.app (.app (scWord E (true :: w)) β) β) u :=
+  RS.Steps.tail (scWord_blind E w β) h
+
