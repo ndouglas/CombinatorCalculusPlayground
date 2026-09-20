@@ -9535,3 +9535,24 @@ injective record of it into storage, with no persistence machinery at all — th
 evolution is the machine and it ends in a normal form. This is the reversal step of the
 two-stack queue (spec, step 3) found rather than built, in a mixed encoding. Stage 382 searches
 for a transcriber whose output is a clean word.
+
+### Stage 382: CLEAN TRANSCRIBERS — none below seven leaves; the mixed one stands
+
+The Stage-381 transcriber writes its record in a mixed encoding (words over `C C C` beside
+fragments). A queue machine needs the output to be a traversable word again. Search
+(`probes/stage382_transcriber.lean`): arm pairs `(β, β)`, `(β, D)`, `(D, β)` for β ≤ 6 leaves,
+9,714 pairs, inert marker `C`; the residue must decode as `scWord base v` — as a whole, or as a
+component of a parked pair `C A B` — over one base and one position for all fourteen test words
+of length ≤ 3, with at least four distinct outputs. ZERO. (The Stage-381 pair's residues all
+decode individually, 14 of 14, but across different bases and positions — that is what "mixed
+encoding" means.) No recognized law — reverse of the tail, the tail, the reverse, the identity —
+appears at this size.
+
+Where fork B stands after four stages: its control cannot live in a persistent arm pair
+(379–380: the blind-arm lemma, pinned, says why); its memory CAN live in the residue a traversal
+leaves (381: the transcriber, unbounded and nearly injective); and the residue's encoding is not
+yet one the machine can read back (382). The queue machine's cycle is therefore: traverse the
+front word with transcribing arms, leaving a parked record; unpark the record and traverse it
+with arms that transcribe it back into a word. Whether a pair of transcribers exists whose
+composition is a clean word-to-word map is the next question, and it is a search over pairs
+of arm pairs — the composition of two Stage-381 objects — rather than over single arms.

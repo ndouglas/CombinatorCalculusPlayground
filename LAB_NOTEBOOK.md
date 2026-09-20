@@ -8663,3 +8663,15 @@ incremental value.
   residue, though, records the word: `word(w) H H ⟶* C A_w B_w` (NF), distinct residues
   1,2,3,6,15,26,52,94 for lengths 1–8, components partly words over `C C C`. A 5-leaf
   TRANSCRIBER — the reversal step found. Stage 382: clean-output transcriber search running.
+
+## 2026-09-20 — Stage 382: no clean transcriber below seven leaves
+
+- Two hundred sixty-four autonomous stages (119–382). 9,714 arm pairs ≤6 leaves: none whose
+  residue decodes as a word over one base at one position for all 14 test words. The Stage-381
+  transcriber's residues decode individually (14/14) but in mixed encodings.
+- Fork B after four stages: control cannot live in a persistent arm pair (blind-arm lemma);
+  memory can live in the traversal's residue (transcriber); the residue is not yet readable back.
+- Ranking: (1) COMPOSITION search — pairs of transcribers whose composition (traverse, park,
+  unpark, traverse) is a clean word-to-word map; (2) decode the Stage-381 encoding exactly
+  (a finite transducer over cells?) and design the reader for it by hand; (3) pin the
+  transcriber's law once its encoding is understood.
