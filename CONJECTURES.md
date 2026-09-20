@@ -9475,3 +9475,32 @@ FORK B's first gadget is therefore empty in three formulations (self-returning p
 orbit, macro orbit), and the wall it meets has a name already: C8's re-consultable read, i.e.
 C22 in the queue encoding. The fork keeps its spec; its next move is a designed control that
 stores the state in a consulted register (the fate machine's latch) rather than in the arms.
+
+### Stage 381: THE BLIND-ARM LEMMA, and readers that see the second symbol
+
+Why the arms of Stages 379–380 could not both remember and persist is a one-fire theorem
+(`scWord_true_swap`, axiom-free): a σ₂-cell at the head with arms `(β₁, β₂)` fires ONCE into the
+σ₁-cell with the arms swapped. So the two symbols differ only in which arm acts, and with EQUAL
+arms they are the same term one fire apart (`scWord_blind`, `scWord_blind_future`): a word read
+by identical arms leaves no trace anywhere — not in the arms, not in the rest, not in any
+passenger. The symbol survives a pop only if the arms differ.
+
+Yet identical arms CAN read past the first symbol, because their action produces two different
+continuation arms. THE WORD-MEMORY CENSUS (`probes/stage381_word_memory.lean`): every head of ≤ 6
+leaves (3,238) against the fourteen words of length ≤ 3, in three placements (`H (word)`,
+`word H H`, `word H D`) and two end markers, first at 300 fires, then validated at 5,000 fires
+with fates classified (normal form / repeated state / size blow-up / running):
+ · `word H H` with `H = C (S S S) C`, marker `S S`: the word normalizes exactly when its SECOND
+   symbol is σ₂ — at lengths 2, 3, 4 uniformly (`gg11gg11gg11gg11` at length 4); length-1 words
+   grow. The head skips one symbol and decides on the next.
+ · `word H H` with `H = C (S (S S)) C`: at length 3 decides on the third symbol; at length 4 the
+   rule involves symbols two through four (`gggg11gg11gg1111`).
+ · `H (word)` with `H = S (S S C) C`: decides on a pattern of symbols one and two
+   (`g1ggg111` at length 3, `g1gg1gggg1ggg111` at length 4).
+ · with the mill core as marker, several heads run past 5,000 fires without normalizing, growing,
+   or repeating a state — eternal-looking but unclassified.
+These are the first readers in the program whose FUTURE depends on more than one symbol. The
+open question, answered by the Nerode analysis appended below, is whether any of them keeps
+reading — a reader with a recurrent, undecided state — or whether each decides at a fixed
+depth and freezes, which would be the one-shot read of Stage 380 delayed by one symbol.
+%%N381%%

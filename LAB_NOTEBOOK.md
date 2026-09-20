@@ -8643,3 +8643,15 @@ incremental value.
   symbol read sends the arms to an absorbing pair ((D,D) on σ₁, (X,X) on σ₂). One-shot read; no
   strongly connected orbit. Fork B's first gadget empty in three formulations; its wall is C8's
   re-consultable read = C22 in the queue encoding. Next: state in a consulted register.
+
+## 2026-09-20 — Stage 381: the blind-arm lemma; readers that see the second symbol
+
+- Two hundred sixty-three autonomous stages (119–381). PINNED (axiom-free): `scWord_true_swap`
+  (σ₂-cell = one fire, arms swapped, σ₁-cell), `scWord_blind`, `scWord_blind_future`. The exact
+  reason blind arms forget.
+- WORD-MEMORY CENSUS: 3,238 heads × 14 words × 3 placements × 2 markers, validated at 5,000 fires
+  with fate classes. `word (C (S S S) C) (C (S S S) C)` normalizes iff the SECOND symbol is σ₂
+  (lengths 2–4). Others decide on the third symbol or on two-symbol patterns. First readers whose
+  future depends on more than one symbol. Nerode prefix-class analysis running (does any keep
+  reading, or do all freeze at a fixed depth?).
+%%N381NB%%

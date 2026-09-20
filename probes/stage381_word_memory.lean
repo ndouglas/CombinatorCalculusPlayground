@@ -76,5 +76,92 @@ def census (maxN fuel cap : Nat) (E : SCTerm) (ename : String) : IO Unit := do
     for (h, pat) in memory.reverse.take 12 do
       IO.println s!"      {scRender h}   pattern {pat.map fun b => if b then 1 else 0}"
 
-#eval census 6 300 2000 E1 "S S"
-#eval census 6 300 2000 E2 "mill core K"
+-- (done at fuel 300: many candidates; now VALIDATE — slow normalizers vs eternal)
+-- #eval census 6 300 2000 E1 "S S"
+-- #eval census 6 300 2000 E2 "mill core K"
+
+/-- Fate of a term under the forced march: normal form (with fire count), a repeated state
+(cycle), size blow-up (growth), or still running at fuel. -/
+inductive Fate | nf (n : Nat) | cycle (n : Nat) | growth (n : Nat) | running
+deriving Repr, BEq
+
+partial def fate (cap fuel : Nat) (t : SCTerm) : Fate := Id.run do
+  let mut seen : List SCTerm := []
+  let mut cur := t
+  let mut i := 0
+  while i < fuel do
+    if cur.leafCount > cap then return .growth i
+    match scLeft cur with
+    | none => return .nf i
+    | some u =>
+      if seen.contains u then return .cycle i
+      if i % 7 == 0 then seen := u :: seen      -- sparse memory of states
+      cur := u
+      i := i + 1
+  return .running
+
+def fateChar : Fate → String
+  | .nf _ => "1" | .cycle _ => "c" | .growth _ => "g" | .running => "?"
+
+/-- Words of length exactly n. -/
+def wordsOf : Nat → List (List Bool)
+  | 0 => [[]]
+  | n + 1 => (wordsOf n).flatMap fun w => [false :: w, true :: w]
+
+def validate (E : SCTerm) (ename : String) (heads : List (String × SCTerm)) (place : SCTerm → SCTerm → SCTerm) (pname : String) : IO Unit := do
+  IO.println s!"VALIDATE  E={ename}  {pname}  (fuel 5000, cap 6000): fate per word, lengths 1..4; 1 = normal form, c = cycle, g = growth, ? = running"
+  for (hn, h) in heads do
+    let mut line := s!"   {hn}: "
+    for n in [1, 2, 3, 4] do
+      let fs := (wordsOf n).map fun w => fateChar (fate 6000 5000 (place h (scWord E w)))
+      line := line ++ s!" |{n}| " ++ String.join fs
+    IO.println line
+
+def ccT : SCTerm := .app .C .C
+def hd1 : List (String × SCTerm) := [
+  ("S (S S C) C", .app (.app .S (.app (.app .S .S) .C)) .C),
+  ("S (S C C) S", .app (.app .S (.app (.app .S .C) .C)) .S),
+  ("C (S S S) S", .app (.app .C (.app (.app .S .S) .S)) .S),
+  ("S (S (C C) S) C", .app (.app .S (.app (.app .S ccT) .S)) .C) ]
+def hd2 : List (String × SCTerm) := [
+  ("S C S", .app (.app .S .C) .S),
+  ("C (C S S)", .app .C (.app (.app .C .S) .S)),
+  ("C (S C S)", .app .C (.app (.app .S .C) .S)),
+  ("C (S S S) C", .app (.app .C (.app (.app .S .S) .S)) .C),
+  ("C (S (S S)) C", .app (.app .C (.app .S (.app .S .S))) .C) ]
+def hd3 : List (String × SCTerm) := [
+  ("S S C", .app (.app .S .S) .C),
+  ("S C S", .app (.app .S .C) .S),
+  ("C S S", .app (.app .C .S) .S),
+  ("S (C C) C", .app (.app .S ccT) .C) ]
+def hd4 : List (String × SCTerm) := [
+  ("S (C C S)", .app .S (.app (.app .C .C) .S)),
+  ("C (C C (C S))", .app .C (.app ccT (.app .C .S))),
+  ("S (C C (S C))", .app .S (.app ccT (.app .S .C))),
+  ("S (C (S S) S)", .app .S (.app (.app .C (.app .S .S)) .S)) ]
+
+-- (done; see probes/stage381_word_memory.out)
+-- #eval validate ...
+
+/-- NERODE: classify prefixes (length ≤ 3) by the fates of all continuations (suffix length ≤ 2,
+including the empty suffix). Two prefixes are equivalent if every continuation agrees. The number
+of classes among prefixes of length 2–3 is the memory the reader carries after two symbols. -/
+def suffixes : List (List Bool) := [[]] ++ wordsOf 1 ++ wordsOf 2
+def prefixes : List (List Bool) := wordsOf 1 ++ wordsOf 2 ++ wordsOf 3
+
+def sig (E : SCTerm) (place : SCTerm → SCTerm → SCTerm) (h : SCTerm) (pre : List Bool) : List String :=
+  suffixes.map fun suf => fateChar (fate 6000 3000 (place h (scWord E (pre ++ suf))))
+
+def nerode (E : SCTerm) (ename : String) (heads : List (String × SCTerm)) (place : SCTerm → SCTerm → SCTerm) (pname : String) : IO Unit := do
+  IO.println s!"NERODE  E={ename}  {pname}: prefix classes by continuation fates (suffixes ≤ 2)"
+  for (hn, h) in heads do
+    let sigs := prefixes.map fun pre => (pre, sig E place h pre)
+    let classes := (sigs.map (·.2)).eraseDups
+    let recurrent := classes.filter fun c => c.any (· == "1") && c.any (· != "1")   -- classes whose future still depends on the suffix
+    IO.println s!"   {hn}: {classes.length} classes among {prefixes.length} prefixes; {recurrent.length} classes still undecided after the prefix"
+    for c in classes do
+      let members := (sigs.filter (·.2 == c)).map fun (pre, _) => String.join (pre.map fun b => if b then "t" else "f")
+      IO.println s!"        class {String.join c}   prefixes {members}"
+
+#eval nerode E1 "S S" [("C (S S S) C", .app (.app .C (.app (.app .S .S) .S)) .C), ("C (S (S S)) C", .app (.app .C (.app .S (.app .S .S))) .C), ("C (C S S)", .app .C (.app (.app .C .S) .S)), ("C (S C S)", .app .C (.app (.app .S .C) .S))] (fun h w => .app (.app w h) h) "word H H"
+#eval nerode E1 "S S" [("S (S S C) C", .app (.app .S (.app (.app .S .S) .C)) .C), ("S (S C C) S", .app (.app .S (.app (.app .S .C) .C)) .S), ("C (S S S) S", .app (.app .C (.app (.app .S .S) .S)) .S)] (fun h w => .app h w) "H (word)"

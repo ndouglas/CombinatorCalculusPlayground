@@ -1,0 +1,103 @@
+WORD MEMORY  E=S S  placement H (word): 3238 heads; future varies with the word: 121; not explained by first symbol, last symbol, or length alone: 117
+      S (S S C) C   pattern [1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 1]
+      S (S S C) S   pattern [1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]
+      S (S S S) C   pattern [1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]
+      S (S S S) S   pattern [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      S (S C C) S   pattern [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1]
+      S (S C S) C   pattern [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1]
+      S (S C S) S   pattern [1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]
+      S (C S C) S   pattern [1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]
+      C (S S S) S   pattern [1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 0, 0]
+      C (S C S) S   pattern [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1]
+      S (S (C C) C) S   pattern [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1]
+      S (S (C C) S) C   pattern [1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1]
+WORD MEMORY  E=S S  placement word H H: 3238 heads; future varies with the word: 574; not explained by first symbol, last symbol, or length alone: 214
+      S C S   pattern [1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      C S S C   pattern [1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      C (C S S)   pattern [1, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0]
+      C (S C S)   pattern [1, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0]
+      S (C C S)   pattern [1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1]
+      S (C (C C)) S   pattern [1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      C (S S S) C   pattern [0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+      C (C (S C)) S   pattern [1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      C (S (S S)) C   pattern [1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+      S C (C C) S   pattern [1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      S S C C S   pattern [1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      C C S S C   pattern [1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+WORD MEMORY  E=S S  placement word H D: 3238 heads; future varies with the word: 1904; not explained by first symbol, last symbol, or length alone: 1742
+      S S C   pattern [1, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0]
+      S S S   pattern [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      S C S   pattern [1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 0]
+      C S S   pattern [1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 0]
+      S (C C) C   pattern [1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]
+      S (C C) S   pattern [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      S (C S) S   pattern [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      S (S C) C   pattern [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      S (S C) S   pattern [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      S (S S) C   pattern [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      S (S S) S   pattern [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      C C S S   pattern [1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 0]
+WORD MEMORY  E=mill core K  placement H (word): 3238 heads; future varies with the word: 90; not explained by first symbol, last symbol, or length alone: 45
+      S (C C C) C   pattern [0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1]
+      S (C C S) C   pattern [0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1]
+      C (S S C) S   pattern [1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      C (S S S) C   pattern [1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      S (C C S C) C   pattern [0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1]
+      S (C C C C) C   pattern [0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1]
+      S (S C S C) C   pattern [0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1]
+      S (S C C C) C   pattern [0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1]
+      S (C C (S S)) C   pattern [0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1]
+      S (C C (S C)) C   pattern [0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1]
+      S (C C (C S)) C   pattern [0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1]
+      S (C C (C C)) C   pattern [0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1]
+WORD MEMORY  E=mill core K  placement word H H: 3238 heads; future varies with the word: 261; not explained by first symbol, last symbol, or length alone: 93
+      S (C C S)   pattern [0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+      S (C C C)   pattern [0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1]
+      C (C C (C S))   pattern [0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      C (C C (S C))   pattern [0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      C (C C (S S))   pattern [0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      C (S C S C)   pattern [0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      S (C C (S C))   pattern [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0]
+      S (S C S C)   pattern [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0]
+      S (C C C C)   pattern [0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1]
+      S (C C S C)   pattern [0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+      S (C (S S) S)   pattern [0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0]
+      S (C (S S) C)   pattern [0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0]
+WORD MEMORY  E=mill core K  placement word H D: 3238 heads; future varies with the word: 648; not explained by first symbol, last symbol, or length alone: 581
+      C S   pattern [1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      S C   pattern [1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      S S   pattern [1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      C C S   pattern [1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      C (S S)   pattern [1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      S (S S)   pattern [0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+      S (S C)   pattern [0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+      S (C S)   pattern [1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      S (C C)   pattern [1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      C (C C) S   pattern [1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      C (C S) C   pattern [1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      C (C S) S   pattern [1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+exit=0
+VALIDATE  E=S S  H (word)  (fuel 5000, cap 6000): fate per word, lengths 1..4; 1 = normal form, c = cycle, g = growth, ? = running
+   S (S S C) C:  |1| 11 |2| 1111 |3| g1ggg111 |4| g1gg1gggg1ggg111
+   S (S C C) S:  |1| 11 |2| 1111 |3| 111g1111 |4| 11gggggg11gg1111
+   C (S S S) S:  |1| 11 |2| 111g |3| 1g1g111g |4| 1g1g1g1g1g1g111g
+   S (S (C C) S) C:  |1| 11 |2| 1g11 |3| 1g1g1g11 |4| 1gg11g1g1g1g1g11
+VALIDATE  E=S S  word H H  (fuel 5000, cap 6000): fate per word, lengths 1..4; 1 = normal form, c = cycle, g = growth, ? = running
+   S C S:  |1| 11 |2| 11gg |3| gggggggg |4| gggggggggggggggg
+   C (C S S):  |1| 11 |2| 11gg |3| gg11gggg |4| gggggggggg11gggg
+   C (S C S):  |1| 11 |2| 11gg |3| 1111gggg |4| gggggggggg11gggg
+   C (S S S) C:  |1| gg |2| gg11 |3| gg11gg11 |4| gg11gg11gg11gg11
+   C (S (S S)) C:  |1| 11 |2| 1111 |3| gggg1111 |4| gggg11gg11gg1111
+VALIDATE  E=S S  word H D  (fuel 5000, cap 6000): fate per word, lengths 1..4; 1 = normal form, c = cycle, g = growth, ? = running
+   S S C:  |1| 11 |2| 1g1g |3| 1ggg1g1g |4| 1ggggggg1ggg1g1g
+   S C S:  |1| 11 |2| 1111 |3| 11g11g1g |4| 1ggggggg1ggg1g1g
+   C S S:  |1| 11 |2| 1111 |3| 1ggg1g1g |4| 1gggg?g?1ggg1?1?
+   S (C C) C:  |1| 11 |2| 1c1c |3| 1c1c1c1c |4| 1c1c1c1c1c1c1c1c
+VALIDATE  E=mill core K  word H H  (fuel 5000, cap 6000): fate per word, lengths 1..4; 1 = normal form, c = cycle, g = growth, ? = running
+   S (C C S):  |1| ?? |2| ??11 |3| ??11??11 |4| ??11??11??11??11
+   C (C C (C S)):  |1| gg |2| gg11 |3| 11111111 |4| 1111111111111111
+   S (C C (S C)):  |1| ?? |2| ???? |3| 11??11?? |4| 11??11??11??11??
+   S (C (S S) S):  |1| ?? |2| 11?? |3| 11??11?? |4| 11gg11??11gg11??
+real	18m22.248s
+user	18m8.546s
+sys	0m1.985s
