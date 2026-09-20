@@ -9694,3 +9694,37 @@ so that popping a cell runs an instruction that pushes production cells each car
 the program taken from the twin, with the mill's K/P machinery as the template. The reader
 problem (which production) is then decided not by the arms but by which instruction the popped
 cell carries — the word is the program tape, and the alphabet is the set of instructions.
+
+### Stage 386 (design, in progress): THE SELF-CARRYING CELL — verified primitives
+
+Symbolic-marker searches close the small cases of every "instruction pushes a cell" shape:
+no template pusher `Y Z b r V ⟶* r X⃗ (C Z V) …` among 862,118 heads `Y ≤ 9` leaves; no
+continuation `Z r (b r) V ⟶* r X⃗ (C T V) …` after the word-copier skeleton `C (C (S Z))` among
+1,506,568 `Z ≤ 8` leaves over {S, C, T} (`probes/stage385_*_symbolic.py`). The gadget is large
+because it must be a quine: the instruction rebuilds itself from a twin it carries. Design so far
+(`probes/stage386_design_checks.py`, every line checked by simulation with inert markers):
+
+    CELL FORMAT      C (T D X C) · rest        T instruction body, D = C C T its DELIVERER,
+                                               X the junk slot's content absorbed as payload,
+                                               C a spare atom carried as a resource
+    POP              C (T D X C) rest J V … → T D X C rest J V …       (one C-fire)
+    DELIVER          S (C C Φ) (C C) D J ⟶⁷ Φ T D J                    (a bare T out of D; spare D)
+    ASSEMBLE         Φ := S (C (C S) p) (C C);  Φ T ⟶⁴ p (C C T) (T (C C T))
+                                               one S-fire, NO junk: the copied T goes into T D'
+    WRAP (resource)  S f C X → f X (C X)       an external C atom serves as g
+    REFILL           S f C C → f C (C C)       one C atom copied yields a C and a C C
+    RELAUNCH         C S cell rest V A → S rest cell V A → rest V (cell V) A
+                                               the twin V lands in the junk slot (twin-first)
+    STATE FORMAT     word X V junk…            X = last twin, V = back stack; a 1-payload cell
+                                               C (·) over a stack is inert, a 2-payload C X Y V fires
+
+Constraints the design must respect, all consequences of the pinned laws: external arguments
+can only be swapped in the first two positions (C-heads) or copied (S-heads), so junk created in
+front must be consumed by the next head as its first argument or nested as a payload — every
+S-fire's `f x` copy is therefore designed to be the material the continuation needs (the
+assembler uses the copied `T`; the wrap uses the carried `C`); a loose copy `T D' X'` of the
+instruction is a live redex and must normalize on its own once it runs out of arguments.
+Open: the continuation `p` after ASSEMBLE, which must swap `rest` behind the absorbed twin,
+nest the twin and a refilled `C` into `T D' X C'` (two S-fires), wrap with `C` (one S-fire), and
+reach `C S cell rest V`. Estimated 30–40 leaves; to be synthesized phase by phase with the
+symbolic simulator, then pinned as a StepsN theorem uniform in `rest`, `X`, `V`.

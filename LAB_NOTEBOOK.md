@@ -8756,3 +8756,22 @@ incremental value.
   (the mill's `K (C K) M` shape) and the instruction pushes production cells carrying program
   copies taken from the twin — verify with symbolic markers first, then pin one fire sequence;
   (2) the general (junk-list) relaunch law; (3) fold in the Stage 384c rerun.
+
+## 2026-09-20 — Stage 386 (opened): the self-carrying cell — primitives verified
+
+- Symbolic searches (Python, inert markers, `probes/stage385_templpush_symbolic.py`,
+  `stage385_zsearch_symbolic.py`): template pushers ≤ 9 leaves 0/862,118; word-copier
+  continuations ≤ 8 leaves 0/1,506,568. Expected: the instruction must carry and rebuild itself.
+- Hand design with the simulator (`probes/stage386_design_checks.py`): cell format
+  `C (T D X C) ·` (instruction, deliverer `C C T`, absorbed junk, spare `C`); DELIVER
+  `S (C C Φ) (C C) D ⟶⁷ Φ T D`; ASSEMBLER `Φ = S (C (C S) p) (C C)`, `Φ T ⟶⁴ p (C C T) (T (C C T))`
+  with no junk; WRAP with an external `C`; REFILL `S f C C → f C (C C)`; RELAUNCH
+  `C S cell rest V → rest V (cell V)`. Caught by simulation: a 2-payload cell `C X Y` over a
+  stack is a 3-argument C-redex (fires in argument position) — payloads must be packed under
+  one application. Caught by hand: junk created in front cannot be moved behind the stack
+  (externals swap only in positions 1–2), so every S-fire's external copy must be consumed by
+  the continuation; the state format alternates unless the twin is absorbed as the next payload.
+- Remaining: synthesize the continuation `p` (swap rest behind the twin, nest twin and refilled
+  `C`, wrap, relaunch), then pin the whole step as one theorem. Then: a two-symbol alphabet is
+  two instruction bodies `T₁, T₂` sharing the deliverer scheme, and the tag step is "pop two,
+  push the production" — the productions are fixed sequences of pushes.

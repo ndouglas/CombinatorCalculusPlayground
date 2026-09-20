@@ -1097,7 +1097,11 @@ proof would make {S,C} reachability DECIDABLE via the frontier
 equivalence. THE LINE (Stage 255, `sc_mt5T_line`): the
 climber's reachable set is totally ordered by reduction — one infinite
 road; corridors are lines, storms are trees that never descend, and
-confluence makes even the trees rejoin. FORK B, control in the word (Stage 385): THE NEW-ARGUMENT LAW
+confluence makes even the trees rejoin. FORK B, the self-carrying cell (Stage 386, design open): cell
+`C (T D X C) ·` carrying its instruction `T`, deliverer `D = C C T`, absorbed junk and a spare
+`C`; verified fire sequences DELIVER (7), ASSEMBLE (`Φ T ⟶⁴ p (C C T) (T (C C T))`, no junk),
+WRAP, REFILL, RELAUNCH (twin into the junk slot). Symbolic searches empty ≤ 9 leaves (862,118
+heads) — the gadget is a quine, ~30–40 leaves; continuation `p` still to synthesize. FORK B, control in the word (Stage 385): THE NEW-ARGUMENT LAW
 (`sc_new_argument_law`: an argument after a step is old, released from an old one, a reduct of
 one, or `g x` of two old ones — arguments nest only by copying) and THE TWIN-FIRST LAW
 (`sc_twin_first`: a pushed cell `C C V` is `g x` from `S f (C C) V`, the twin `V` right before
