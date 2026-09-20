@@ -1352,3 +1352,9 @@ import CombinatorCalculusPlayground.Universality.OneRule
 
 /-- info: 'sc_relaunch_law_true' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms sc_relaunch_law_true
+
+/-- info: 'sc_new_argument_law' depends on axioms: [propext] -/
+#guard_msgs in #print axioms sc_new_argument_law
+
+/-- info: 'sc_twin_first' depends on axioms: [propext] -/
+#guard_msgs in #print axioms sc_twin_first

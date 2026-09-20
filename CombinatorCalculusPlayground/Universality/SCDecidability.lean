@@ -12195,3 +12195,98 @@ theorem sc_relaunch_law_true (E : SCTerm) (w : List Bool) (W Y t : SCTerm)
           simp at this
           omega
 
+
+
+-- ### Stage 385: THE NEW-ARGUMENT LAW and THE TWIN-FIRST LAW.
+-- A spine argument of `u` after a step `t → u` is an argument of `t`, a spine argument of an
+-- argument of `t` (released when that argument was called), a one-step reduct of an argument of
+-- `t` (a mutation), or `g x` for two arguments `g`, `x` of `t` — the ONLY way a new argument is
+-- built. So an argument enters another argument only by being copied (`g x`), and a pushed cell
+-- `C C V` appears among the arguments only as `g x` with `g = C C`, `x = V`: the S-fire
+-- `S f (C C) V → f V (C C V)`, which places the twin `V` immediately before the new cell.
+
+/-- Membership in a mutated list: the element is old or a reduct of an old one. -/
+theorem scStepAt_mem {l l' : List SCTerm} (h : scStepAt l l') :
+    ∀ a ∈ l', a ∈ l ∨ ∃ b ∈ l, SCStep b a := by
+  induction h with
+  | @head b b' l s =>
+      intro a ha
+      rcases List.mem_cons.mp ha with rfl | ha
+      · exact Or.inr ⟨b, List.mem_cons_self .., s⟩
+      · exact Or.inl (List.mem_cons_of_mem _ ha)
+  | @tail b l l' _ ih =>
+      intro a ha
+      rcases List.mem_cons.mp ha with rfl | ha
+      · exact Or.inl (List.mem_cons_self ..)
+      · rcases ih a ha with h1 | ⟨c, hc, s⟩
+        · exact Or.inl (List.mem_cons_of_mem _ h1)
+        · exact Or.inr ⟨c, List.mem_cons_of_mem _ hc, s⟩
+
+/-- **THE NEW-ARGUMENT LAW.** -/
+theorem sc_new_argument_law {t u : SCTerm} (h : SCStep t u) :
+    ∀ a ∈ scSpineArgs u,
+      a ∈ scSpineArgs t ∨
+      (∃ b ∈ scSpineArgs t, a ∈ scSpineArgs b) ∨
+      (∃ b ∈ scSpineArgs t, SCStep b a) ∨
+      (∃ g ∈ scSpineArgs t, ∃ x ∈ scSpineArgs t, a = .app g x) := by
+  intro a ha
+  rcases sc_spine_dichotomy h with ⟨_, hst⟩ | ⟨f, g, x, rest, _, hcall⟩
+  · rcases scStepAt_mem hst a ha with h1 | h2
+    · exact Or.inl h1
+    · exact Or.inr (Or.inr (Or.inl h2))
+  · rcases hcall with ⟨_, hT, hU⟩ | ⟨_, hT, hU⟩
+    · rw [hU] at ha
+      rw [hT]
+      rcases List.mem_append.mp ha with hf | hx
+      · exact Or.inr (Or.inl ⟨f, by simp, hf⟩)
+      · rcases List.mem_cons.mp hx with rfl | hx
+        · exact Or.inl (by simp)
+        · rcases List.mem_cons.mp hx with rfl | hx
+          · exact Or.inr (Or.inr (Or.inr ⟨g, by simp, x, by simp, rfl⟩))
+          · exact Or.inl (by simp [hx])
+    · rw [hU] at ha
+      rw [hT]
+      rcases List.mem_append.mp ha with hf | hx
+      · exact Or.inr (Or.inl ⟨f, by simp, hf⟩)
+      · rcases List.mem_cons.mp hx with rfl | hx
+        · exact Or.inl (by simp)
+        · rcases List.mem_cons.mp hx with rfl | hx
+          · exact Or.inl (by simp)
+          · exact Or.inl (by simp [hx])
+
+/-- **THE TWIN-FIRST LAW**: a cell `C C V` that is new among the arguments — not an argument
+before, not inside an argument, not a reduct of one — is `g x` with `g = C C`, `x = V`, and the
+step is the S-call `S f (C C) V rest → f V (C C V) rest`: the twin `V` immediately precedes it. -/
+theorem sc_twin_first {t u V : SCTerm} (h : SCStep t u)
+    (hnew : .app (.app .C .C) V ∈ scSpineArgs u)
+    (h1 : .app (.app .C .C) V ∉ scSpineArgs t)
+    (h2 : ∀ b ∈ scSpineArgs t, .app (.app .C .C) V ∉ scSpineArgs b)
+    (h3 : ∀ b ∈ scSpineArgs t, ¬ SCStep b (.app (.app .C .C) V)) :
+    ∃ f rest, scSpineHead t = .S ∧ scSpineArgs t = f :: .app .C .C :: V :: rest ∧
+      scSpineArgs u = scSpineArgs f ++ V :: .app (.app .C .C) V :: rest := by
+  rcases sc_spine_dichotomy h with ⟨_, hst⟩ | ⟨f, g, x, rest, _, hcall⟩
+  · exfalso
+    rcases scStepAt_mem hst _ hnew with hh | ⟨b, hb, s⟩
+    · exact h1 hh
+    · exact h3 b hb s
+  · rcases hcall with ⟨hS, hT, hU⟩ | ⟨_, hT, hU⟩
+    · rw [hU] at hnew
+      rcases List.mem_append.mp hnew with hf | hx
+      · exact absurd hf (h2 f (by rw [hT]; simp))
+      · rcases List.mem_cons.mp hx with hx | hx
+        · exact absurd (by rw [hT, hx]; simp) h1
+        · rcases List.mem_cons.mp hx with hx | hx
+          · simp only [SCTerm.app.injEq] at hx
+            obtain ⟨rfl, rfl⟩ := hx
+            exact ⟨f, rest, hS, hT, hU⟩
+          · exact absurd (by rw [hT]; simp [hx]) h1
+    · exfalso
+      rw [hU] at hnew
+      rcases List.mem_append.mp hnew with hf | hx
+      · exact h2 f (by rw [hT]; simp) hf
+      · rcases List.mem_cons.mp hx with hx | hx
+        · exact h1 (by rw [hT, hx]; simp)
+        · rcases List.mem_cons.mp hx with hx | hx
+          · exact h1 (by rw [hT, hx]; simp)
+          · exact h1 (by rw [hT]; simp [hx])
+
