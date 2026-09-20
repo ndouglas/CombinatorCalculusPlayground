@@ -9556,3 +9556,47 @@ front word with transcribing arms, leaving a parked record; unpark the record an
 with arms that transcribe it back into a word. Whether a pair of transcribers exists whose
 composition is a clean word-to-word map is the next question, and it is a search over pairs
 of arm pairs — the composition of two Stage-381 objects — rather than over single arms.
+
+### Stage 383: THE ARM CALCULUS — and the first persistent multi-state reader (pinned)
+
+Pop-and-park is free: with inert atoms as arms, `word(σ₁::w) S C` normalizes to `S C · word(w)`
+and `word(σ₂::w) S C` to `C S · word(w)` — the symbol recorded as the ORDER of two arms in front
+of the parked tail (6,382 such pairs ≤ 5 leaves; this is the dispatch theorem itself). The only
+question is relaunch, and working it by hand gives the calculus behind every census of this
+fork. Three laws, all axiom-free and uniform in the word and the arms:
+ · SWAP (Stage 381): a σ₂-cell fires once into the σ₁-cell with the arms swapped.
+ · ROTATE (`sc_arm_rotate`): an arm that is a σ₂-cell over a payload, `C (C C v)`, acting first
+   brings the word back to the head with arms `(β, v)` — five fires, one wrapper unwrapped.
+ · REFILL (`sc_arm_refill`): the self-copier `D` acting first brings the word back with `(β, β)` —
+   seven fires.
+Define the countdown family `A 0 = D`, `A (k+1) = C (C C (A k))`. Then the arm pair `(A i, A j)`
+is a finite automaton over the word, with the transition table (verified by simulation,
+`probes/stage383_countdown_reader.lean`, and given by the two laws):
+
+    state     --σ₁-->      --σ₂-->
+    (A0,A0)   (A0,A0)      (A0,A0)      the blind sink
+    (A0,A1)   (A1,A1)      (A0,A0)
+    (A0,A2)   (A2,A2)      (A0,A1)
+    (A1,A0)   (A0,A0)      (A1,A1)
+    (A1,A1)   (A1,A0)      (A1,A0)
+    (A1,A2)   (A2,A0)      (A1,A1)
+    (A2,A0)   (A0,A1)      (A2,A2)
+    (A2,A1)   (A1,A1)      (A2,A0)
+    (A2,A2)   (A2,A1)      (A2,A1)
+
+Nesting depth never increases — reads unwrap, `D` copies — so every reader built this way is
+eventually absorbed; that is the sink structure Stage 380 found (its arms were too small to
+contain `A 1`, seven leaves). But depth is RESTORED by refill, and the σ₂ column has a cycle:
+**`(A2,A2) → (A2,A1) → (A2,A0) → (A2,A2)`** — a counter modulo three that survives its reads.
+PINNED: `sc_reader_cycle` (three σ₂ reads return the pair in twenty fires, for every rest of the
+word), `sc_reader_cycles` (every `3k` σ₂'s, for every `k`), and `sc_reader_drains` (four σ₁'s
+take `(A2,A2)` to `(D, D)`). The first persistent, multi-state, re-consultable reader in the
+program — C8's "bit consulted repeatedly at run time" (Stage 161) exists, for a counter mod 3
+over one symbol.
+
+What it lacks is exactly what the laws forbid: σ₁ reads drain the depth and nothing re-wraps an
+arm. Wrapping is `C (C C ·)` — a prefab landing plus a `C`, i.e. a K3 event — so a robust reader
+needs a re-wrapper supplied by copying: the mill's incrementer `P` (`P x j ⟶⁴ x (C x) (C C (C x)) j`)
+produces `C x` and a mill layer around it, and sheds junk, which the normalization fork permits.
+Fork B's control is therefore a countdown reader plus a refuelling incrementer, and the next
+gadget is the composition: an arm pair whose σ₁-read is answered by a `P`-copy that re-wraps.

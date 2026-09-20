@@ -8686,4 +8686,13 @@ incremental value.
   marker `C` makes `word[]` match every C-headed spine — instrument with a distinctive marker.)
 - Search launched: POP-AND-PARK arms — `word(c::w) β₁ β₂ ⟶* NF` containing word(w) intact once,
   with a residue shape independent of w and dependent on c. The ideal one-step queue gadget.
-%%P383%%
+- POP-AND-PARK is free (the dispatch itself with atomic arms). THE ARM CALCULUS pinned:
+  `sc_arm_rotate` (σ₂-cell arm `C (C C v)` acting → `word(w) β v`, 5 fires), `sc_arm_refill`
+  (`D` acting → `word(w) β β`, 7 fires), plus σ₂ versions. Countdown family `A k`; full 3×3
+  transition table verified. σ₂-cycle `(A2,A2)→(A2,A1)→(A2,A0)→(A2,A2)` pinned as
+  `sc_reader_cycle` / `sc_reader_cycles`; drain by four σ₁'s pinned (`sc_reader_drains`).
+  THE FIRST PERSISTENT MULTI-STATE READER. Missing: a re-wrapper (K3 event → needs P-copies).
+- Ranking: (1) compose the countdown reader with the mill's P so a σ₁ read re-wraps an arm
+  (junk allowed): search arm pairs (A i, X) with X built from P, K, D at ≤3 macro leaves for
+  σ₁-persistence; (2) generalize the cycle theorem to `(A k, A k)` and period k+1; (3) update
+  the fork B spec's gadget table (dispatching arms: partly pinned).

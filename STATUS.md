@@ -1097,7 +1097,11 @@ proof would make {S,C} reachability DECIDABLE via the frontier
 equivalence. THE LINE (Stage 255, `sc_mt5T_line`): the
 climber's reachable set is totally ordered by reduction — one infinite
 road; corridors are lines, storms are trees that never descend, and
-confluence makes even the trees rejoin. FORK B, memory (Stages 381–382): THE BLIND-ARM LEMMA pinned (a σ₂-cell is one fire that
+confluence makes even the trees rejoin. FORK B, control (Stage 383): THE ARM CALCULUS pinned — swap, rotate (`C (C C v)` arm
+unwraps and rotates), refill (`D` copies); the countdown family `A k` is a finite
+automaton over the word with a σ₂-cycle `(A2,A2)→(A2,A1)→(A2,A0)→(A2,A2)` pinned
+(`sc_reader_cycle`, `sc_reader_cycles`): the first persistent multi-state reader. σ₁ reads
+drain it (`sc_reader_drains`); a re-wrapper is a K3 event and needs P-copies. FORK B, memory (Stages 381–382): THE BLIND-ARM LEMMA pinned (a σ₂-cell is one fire that
 swaps the arms; equal arms forget). But a 5-leaf arm pair `C (S S S) C` TRANSCRIBES a
 word into a parked pair recording everything after the first symbol — 94 distinct
 residues at length 8 — in a mixed encoding; no clean word-to-word transcriber ≤6 leaves. FORK B, first gadget (Stages 379–380): persistent dispatching arms — no self-returning

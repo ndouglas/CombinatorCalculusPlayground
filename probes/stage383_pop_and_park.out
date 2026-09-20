@@ -1,0 +1,12 @@
+POP-AND-PARK (arms ≤ 4 leaves): 10404 pairs; park the tail intact with a w-independent residue: 592
+  of which the residue DIFFERS by symbol (a read): 580
+      (S, C)   σ₁ ⇒ S C S   σ₂ ⇒ C S S      (S = the parked tail)
+      (S, C C)   σ₁ ⇒ S (C C) S   σ₂ ⇒ C S S      (S = the parked tail)
+      (S, C S)   σ₁ ⇒ S (C S) S   σ₂ ⇒ S S S      (S = the parked tail)
+      (S, S C C)   σ₁ ⇒ S (S C C) S   σ₂ ⇒ S S (C S)      (S = the parked tail)
+      (S, S C S)   σ₁ ⇒ S (S C S) S   σ₂ ⇒ S S (S S)      (S = the parked tail)
+      (S, C C C)   σ₁ ⇒ S (C C C) S   σ₂ ⇒ S S C      (S = the parked tail)
+      (S, C C S)   σ₁ ⇒ S (C C S) S   σ₂ ⇒ S S S      (S = the parked tail)
+      (S, C (C S))   σ₁ ⇒ S (C (C S)) S   σ₂ ⇒ S S S      (S = the parked tail)
+      (S, C (C C))   σ₁ ⇒ S (C (C C)) S   σ₂ ⇒ C S S      (S = the parked tail)
+      (S, S (C C) C)   σ₁ ⇒ S (S (C C) C) S   σ₂ ⇒ S S S      (S = the parked tail)
