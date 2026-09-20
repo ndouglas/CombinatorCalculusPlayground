@@ -11934,3 +11934,33 @@ theorem sc_reader_drains (E : SCTerm) (w : List Bool) :
   (RS.Steps.trans (RS.StepsN.toSteps (sc_countdown_step E _ 0 1))
   (RS.StepsN.toSteps (sc_countdown_step E w 0 0))))
 
+
+-- ### Stage 384: the countdown reader of every depth — `(A k, A k)` is a counter modulo k+1.
+-- `j` σ₂ reads take `(A k, A j)` down to `(A k, A 0)` by rotations, and one more σ₂ read
+-- refills to `(A k, A k)`: a persistent reader with `k+1` states, for every `k`, uniform in the
+-- rest of the word and the end marker.
+
+theorem scReplicate_succ_append {α : Type} (a : α) : ∀ (k : Nat) (w : List α),
+    List.replicate (k + 1) a ++ w = List.replicate k a ++ (a :: w)
+  | 0, _ => rfl
+  | k + 1, w => congrArg (a :: ·) (scReplicate_succ_append a k w)
+
+/-- `j` σ₂ reads rotate `(A k, A j)` down to `(A k, A 0)`. -/
+theorem sc_reader_down (E : SCTerm) (k : Nat) : ∀ (j : Nat) (w : List Bool),
+    RS.SC.Steps (.app (.app (scWord E (List.replicate j true ++ w)) (scCountArm k)) (scCountArm j))
+      (.app (.app (scWord E w) (scCountArm k)) (scCountArm 0))
+  | 0, _ => @RS.Steps.refl RS.SC _
+  | j + 1, w => by
+      have h := sc_arm_rotate_true E (List.replicate j true ++ w) (scCountArm j) (scCountArm k)
+      have e : List.replicate (j + 1) true ++ w = true :: (List.replicate j true ++ w) := rfl
+      rw [e]
+      exact RS.Steps.trans (RS.StepsN.toSteps h) (sc_reader_down E k j w)
+
+/-- **The reader of depth k**: `k+1` σ₂ reads return `(A k, A k)` to itself — a counter modulo
+`k+1` that survives its reads, for every `k`. -/
+theorem sc_reader_cycle_k (E : SCTerm) (k : Nat) (w : List Bool) :
+    RS.SC.Steps (.app (.app (scWord E (List.replicate (k + 1) true ++ w)) (scCountArm k)) (scCountArm k))
+      (.app (.app (scWord E w) (scCountArm k)) (scCountArm k)) := by
+  rw [scReplicate_succ_append]
+  exact RS.Steps.trans (sc_reader_down E k k (true :: w))
+    (RS.StepsN.toSteps (sc_arm_refill_true E w (scCountArm k)))

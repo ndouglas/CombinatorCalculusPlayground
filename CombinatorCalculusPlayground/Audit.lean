@@ -1337,3 +1337,9 @@ import CombinatorCalculusPlayground.Universality.OneRule
 
 /-- info: 'sc_reader_drains' does not depend on any axioms -/
 #guard_msgs in #print axioms sc_reader_drains
+
+/-- info: 'sc_reader_down' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_reader_down
+
+/-- info: 'sc_reader_cycle_k' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_reader_cycle_k
