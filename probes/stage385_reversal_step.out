@@ -1,0 +1,5 @@
+some ("S (C C) (C C)", "S (C C) (C C)", "S", 0)
+none
+REVERSAL STEP (arms ≤ 4 leaves): 10404 seeds; persistent pushers (orbit closed ≤ 8 states, back stack grows on every transition): 0
+REVERSAL STEP (arms ≤ 5 leaves): 302500 seeds; persistent pushers (orbit closed ≤ 8 states, back stack grows on every transition): 0
+exit=0

@@ -9648,3 +9648,49 @@ control kept in the WORD rather than the arms: a σ₂ PUSH is a wrapper born at
 machine that re-reads what it pushes (the two-stack reversal) stores its state as cells, which
 the pinned pushes and pops move freely. The reader-as-arms formulation is closed; the
 reader-as-stack formulation is open and is what the fork B spec's reversal loop needs anyway.
+
+### Stage 385: THE NEW-ARGUMENT LAW and THE TWIN-FIRST LAW (pinned); control in the word
+
+With arms-as-control closed, fork B's state must live in the words: the reversal step
+`word(c::w) β₁ β₂ V ⟶* word(w) β₁' β₂' (cell_c · V) J⃗` with `V` the back stack in the third slot.
+Two structural laws, both from the spine dichotomy, say what such a step must look like.
+
+THE NEW-ARGUMENT LAW (`sc_new_argument_law`): after any step `t → u`, every spine argument of
+`u` is (i) a spine argument of `t`, (ii) a spine argument of an argument of `t` (released when that
+argument was called), (iii) a one-step reduct of an argument of `t` (a mutation, never the forced
+step while the head has a redex), or (iv) `g x` for two arguments `g, x` of `t`. Case (iv) is the
+ONLY way a new argument is built: **an argument enters another argument only by being copied.**
+Heads never become arguments; arguments never nest except as the `g x` of an S-fire.
+
+THE TWIN-FIRST LAW (`sc_twin_first`): a cell `C C V` that is new among the arguments (not an
+argument before, not released from one, not a reduct of one) is `g x` with `g = C C`, `x = V`, the
+step is `S f (C C) V rest → f V (C C V) rest`, and the twin `V` immediately precedes the new cell
+in the spine. Pushing onto the back stack copies the back stack, and the copy lands in front.
+
+Consequences, worked by hand and checked symbolically (`probes/stage385_pushperm_symbolic.py`,
+`probes/stage385_pushhead_symbolic.py`; inert markers `b` partner, `r` word, `V` back stack):
+ · to relaunch with the pushed cell in the third slot and the twin behind it, the S-fire's first
+   argument must carry the word and both arms already packed: `S (C (C r Y X)) (C C) V ⟶³
+   r X Y (C C V) V` — by the new-argument law the packing `C (C r Y X)` exists only if `r` was
+   COPIED into an argument (a transcription) and then wrapped by three more S-fires, each with
+   its own junk copy: a reversal step costs ≥ 5 S-fires and leaves copies of the word, of both
+   arms and of the back stack as junk;
+ · no arm pair ≤ 5 leaves is a persistent pusher (`probes/stage385_reversal_step.lean`: orbit
+   closed under both symbols, back stack grown at every transition, uniform over two tails):
+   0 among 312,904 seeds; a first run that rejected every arm containing the marker atom `S` was
+   discarded — two differing tails already reject word-copying arms;
+ · no head `H ≤ 8` leaves does it in one go: `H b r V ⟶* r X Y cell(V) …` has zero solutions
+   among 129,958 heads (any `X, Y` free of `r, V`);
+ · with an opaque partner no head rebuilds itself: a head is consumed as it fires and a copy of it
+   as an argument must be `g x` from arguments — so persistent differing arms must each contain
+   the other's material, the pattern the arm-pair censuses (379, 380, 384c) never found small.
+
+The mill shows the way out (Stage 240, `sc_mill_turnover`): its program `K` sits at the CORE of
+the numeral it copies, and the turnover `K (C K) M ⟶⁶ M (C M) (C C (C M)) B2` copies the tower
+`M` — program included — and excretes a program copy `B2 = C K P` as junk. Program-in-the-data:
+what persists is copied whole, and the copy carries the instructions. For fork B this suggests
+cells that carry their own instruction and twin (a σ-cell `C C ·` whose payload is `Y (C Y) ·`),
+so that popping a cell runs an instruction that pushes production cells each carrying copies of
+the program taken from the twin, with the mill's K/P machinery as the template. The reader
+problem (which production) is then decided not by the arms but by which instruction the popped
+cell carries — the word is the program tape, and the alphabet is the set of instructions.

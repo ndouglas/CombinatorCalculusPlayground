@@ -66,7 +66,7 @@ def stepTail (tail : List Bool) (b1 b2 : SCTerm) (c : Bool) (fuel cap : Nat) : O
 def step (b1 b2 : SCTerm) (c : Bool) (fuel cap : Nat) : Option (SCTerm × SCTerm × Nat) :=
   match stepTail tail1 b1 b2 c fuel cap, stepTail tail2 b1 b2 c fuel cap with
   | some (a, b, j), some (a', b', j') =>
-    if a == a' && b == b' && j == j' && !hasSub a E && !hasSub b E then some (a, b, j) else none
+    if a == a' && b == b' && j == j' then some (a, b, j) else none  -- (rerun: marker check dropped; two tails suffice)
   | _, _ => none
 
 /-- Explore the orbit of a seed pair under both symbols; return the state set if it closes

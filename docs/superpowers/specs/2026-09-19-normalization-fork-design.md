@@ -55,7 +55,8 @@ to an inert word held as an argument.
 | TRANSCRIBER: a traversal that records the word's tail into a parked pair, mixed encoding | found (Stage 381), unpinned | `C (S S S) C` as both arms |
 | RE-WRAPPER: a σ₁ read answered by a copy that re-wraps an arm | **negative** (Stage 384): none among 8,880 pairs over {P, K, D, …}; no strongly connected arm automaton among 133,464 seeds. Reason pinned: THE RELAUNCH LAW | `sc_relaunch_law`, `sc_relaunch_law_true`, `SCRelaunchSource(2)` |
 | COUNTER MOD k+1 IN THE ARMS: `(A k, A k)` survives σ₂ reads for every k | pinned | `sc_reader_down`, `sc_reader_cycle_k` (Stage 384) |
-| REVERSAL LOOP: pop each cell of one stack and push it onto the other, persisting across the whole stack | **open** | needs the dispatching arms plus push |
+| REVERSAL STEP: pop from the front, push the cell onto the back stack `V` in the third slot | **constrained** (Stage 385): the new-argument law makes the pushed cell `g x` from `S f (C C) V` with the twin in front (`sc_twin_first`); relaunch with the cell in slot 3 needs `S (C (C word Y X)) (C C) V`, i.e. the word copied into an argument first (≥ 5 S-fires, junk copies). 0 persistent pushers ≤ 5 leaves. | `sc_new_argument_law`, `sc_twin_first` |
+| REVERSAL LOOP: pop each cell of one stack and push it onto the other, persisting across the whole stack | **open** | needs the reversal step plus persistence: program-in-the-data (the mill's pattern) |
 | PRODUCTION APPEND: on symbol σ, push the production word P(σ) onto the back stack | **open** | push gadgets iterated; the productions are fixed finite words, so this is a fixed finite sequence of pushes per symbol |
 | HALT: on the halting symbol or a short word, reach a normal form | partly | the fate machine's halting half; the dispatch arm for the halting symbol must be a normalizing term |
 
@@ -64,6 +65,9 @@ to an inert word held as an argument.
 0. **Arms-as-control is closed (Stage 384).** The relaunch law shows a new arm pair is never
    built by a relaunch: both arms were already arguments, or one copies the other. Control must
    live in the word(s): a pushed cell is a stored bit, and pushes are pinned and free.
+0b. **Program in the data (Stage 385).** Persistent differing arms would have to contain each
+   other's material; the mill instead keeps its program at the core of the numeral it copies.
+   Candidate: self-carrying cells whose payload is an instruction and its twin.
 1. **Dispatching arms (Stage 379).** Find or design arm pairs `(β₁, β₂)` such that for either
    symbol `c`, `scWord E (c :: w) β₁ β₂ ⟶* scWord E w β₁ β₂ · junk` and the junk left depends on
    the symbol. A symbol-dependent residue is already a write into junk-as-storage (Stage 179).

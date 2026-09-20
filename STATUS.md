@@ -1097,7 +1097,14 @@ proof would make {S,C} reachability DECIDABLE via the frontier
 equivalence. THE LINE (Stage 255, `sc_mt5T_line`): the
 climber's reachable set is totally ordered by reduction — one infinite
 road; corridors are lines, storms are trees that never descend, and
-confluence makes even the trees rejoin. FORK B, THE RELAUNCH LAW (Stage 384): every step landing `word W Y` is a relaunch
+confluence makes even the trees rejoin. FORK B, control in the word (Stage 385): THE NEW-ARGUMENT LAW
+(`sc_new_argument_law`: an argument after a step is old, released from an old one, a reduct of
+one, or `g x` of two old ones — arguments nest only by copying) and THE TWIN-FIRST LAW
+(`sc_twin_first`: a pushed cell `C C V` is `g x` from `S f (C C) V`, the twin `V` right before
+it). No persistent pusher among 312,904 arm pairs ≤5 leaves; no one-step pusher head ≤8 leaves
+(symbolic). A reversal step needs the word copied into an argument and ≥5 S-fires; persistent
+differing arms must contain each other — the mill's program-in-the-data pattern. Next: the
+self-carrying cell (instruction + twin as payload). FORK B, THE RELAUNCH LAW (Stage 384): every step landing `word W Y` is a relaunch
 (`C word Y W`, both arms already arguments), a transcription (`S word g W`, second arm a copy of
 the first), a push onto the word, eat-C, or a marker corner — pinned (`sc_relaunch_law`,
 `sc_relaunch_law_true`, via the spine dichotomy); a wrapper is born only as a σ₂ push at the head

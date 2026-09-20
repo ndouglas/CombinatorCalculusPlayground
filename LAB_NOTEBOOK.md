@@ -8728,3 +8728,31 @@ incremental value.
   (D D persists) since the state now lives in V; (2) relaunch by DELIVERY — pop-and-park then
   unpark: `C (word W) J Y → word W Y J`, a longer-spine instance of the law, as a way to keep
   a parked word and re-launch it with fresh arms; (3) the general (junk-list) relaunch law.
+
+## 2026-09-20 — Stage 385: control in the word — the new-argument and twin-first laws
+
+- Two hundred sixty-seven autonomous stages (119–385). Set up the reversal-step census (arms
+  ≤ 5 leaves, back stack `V` in the third slot, orbit must close with `V` growing each step).
+  First run: 0 persistent pushers — but the sanity line for `(D, D)` came back `none`: the
+  detector's "no marker in arms" check used the marker atom `S`, which rejected every arm
+  containing an `S`. PITFALL recorded: with two differing tails the marker check is redundant
+  (word-copying arms differ between tails) and, for an atomic marker, wrong. Rerun: `(D, D)`
+  traverses without pushing (ctx `S`), 0 persistent pushers among 312,904 seeds. Stage 384c's
+  detector inherited the same check with marker `S S` (rejecting arms containing `S S`); rerun
+  launched without it.
+- Worked the push by hand with the spine dichotomy: a new argument is only ever `g x`
+  (`sc_new_argument_law`), so a pushed cell `C C V` is `g x` from `S f (C C) V` and the twin `V`
+  lands right before it (`sc_twin_first`). Both pinned, footprint [propext]. Symbolic checks
+  (Python, inert markers): `S (C (C r Y X)) (C C) V ⟶³ r X Y (C C V) V` is the shape that puts
+  the cell in slot 3 and the twin behind; no head ≤ 8 leaves reaches `r X Y cell(V) …` from
+  `H b r V` (129,958 heads). The packing needs the word copied into an argument first, then
+  wrapped by three more S-fires: ≥ 5 S-fires and junk copies of the word, both arms and `V`.
+- With an opaque partner no head can rebuild itself (a head is consumed; a copy as an argument
+  must be `g x`), so persistent differing arms must contain each other's material. The mill's
+  answer: the program `K` is the core of the numeral it copies (`sc_mill_turnover`), and a
+  program copy `B2` is excreted per cycle. Program-in-the-data.
+- Ranking for Stage 386: (1) design the SELF-CARRYING CELL: a σ₁-cell whose payload is an
+  instruction with its twin, `C C (Y (C Y) ·)`-style, so that popping runs `Y (C Y) β rest β'`
+  (the mill's `K (C K) M` shape) and the instruction pushes production cells carrying program
+  copies taken from the twin — verify with symbolic markers first, then pin one fire sequence;
+  (2) the general (junk-list) relaunch law; (3) fold in the Stage 384c rerun.
