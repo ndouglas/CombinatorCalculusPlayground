@@ -9600,3 +9600,51 @@ needs a re-wrapper supplied by copying: the mill's incrementer `P` (`P x j ⟶�
 produces `C x` and a mill layer around it, and sheds junk, which the normalization fork permits.
 Fork B's control is therefore a countdown reader plus a refuelling incrementer, and the next
 gadget is the composition: an arm pair whose σ₁-read is answered by a `P`-copy that re-wraps.
+
+### Stage 384: THE RELAUNCH LAW — where a new arm pair can come from (pinned); no re-wrapper
+
+The countdown reader generalizes: `(A k, A k)` is a counter modulo `k+1` for every `k` —
+`k` σ₂ reads rotate it down to `(A k, A 0)` and one more refills it (`sc_reader_down`,
+`sc_reader_cycle_k`, axiom-free, uniform in `k`, the rest of the word and the marker). Stage
+383's missing piece was a RE-WRAPPER: an arm whose σ₁ read restores the depth a rotate spends.
+Two censuses, both empty:
+ · re-wrapper search (`probes/stage384b_rewrapper_fast.lean`): pairs `(A i, X)`, `(X, A i)`,
+   `i ∈ {1,2}`, `X ≤ 3` macro leaves over {P, K, D, C, C C, C P, C K, A0, A1, A2} (the mill's
+   incrementer and its parts included), all 30 words of length ≤ 4: 8,880 pairs, 1,200 normalize
+   on every word, ZERO keep the arm depth at or above its start on every word;
+ · strongly connected arm automata (`probes/stage384c_strong_automata.lean`, Stage 380's
+   detector with the countdown arms `D, A1, A2` as partners): 12,660 macro seeds (162 closed
+   orbits), 19,428 seeds with `X ≤ 6` leaves (48 closed), 101,376 seeds with `X = 7` leaves
+   (252 closed) — every closed multi-state orbit has a sink; ZERO strongly connected.
+
+The law behind the zeros is now a theorem. Fork B's control state is the arm pair `(W, Y)`
+behind the word. By the spine dichotomy every step that lands `word(σ₁::w) W Y` has one of nine
+sources (`SCRelaunchSource`, `sc_relaunch_law`) and every step landing `word(σ₂::w) W Y` one of
+seven (`SCRelaunchSource2`, `sc_relaunch_law_true`):
+
+    mutation      an arm (or the word's rest) stepped in place — never the forced step
+    RELAUNCH      C word Y W  → word W Y          the arm calculus: both arms were already arguments
+    TRANSCRIBE    S word g W  → word W (g W)       the second arm is a COPY of the first under g
+    PUSH σ₁       C (C C) W (word w) Y → C C (word w) W Y        the word grew by a cell
+    PUSH σ₂       C C W (C C (word w)) Y → C (C C (word w)) W Y  a wrapper born AT THE HEAD, applied
+    PUSH+COPY     S (C C) g (word w) Y;  S C g (C C (word w)) Y   pushes whose first arm copies the word
+    EAT-C         C C (word w) C W Y → C C (word w) W Y
+    ASSEMBLY      S C g C W Y → C C (g C) W Y   (only when word w = g C — a corner of the marker)
+
+Consequences for the reader problem. A relaunch never builds an arm: the new pair is two terms
+that were already arguments (`RELAUNCH`), or a copy of one of them under a fixed `g`
+(`TRANSCRIBE`), or the word itself grew. A wrapper `C (C C ·)` — the unit of state the countdown
+reader spends per read — is created only as a σ₂ PUSH, at the head and already applied to its
+first arm, where the next fire consumes it as a rotate; a stored wrapper must be copied whole.
+So under σ₁ reads the total wrapper depth of the pair is non-increasing except through copies of
+an arm that already carries it — and copying makes the arms equal (refill), which the blind-arm
+lemma says forgets. This is C22 in the queue encoding, now with the mechanism pinned: what
+persists (copies) forgets; what remembers (wraps) is spent. The census zeros are its instances.
+
+What is NOT excluded, and is the next question: relaunch by DELIVERY — `C (word W) J Y → word W Y J`
+with the word parked as an argument and the arms delivered separately (this is pop-and-park
+followed by unpark; it appears in the law as the `RELAUNCH` case of a longer spine) — and
+control kept in the WORD rather than the arms: a σ₂ PUSH is a wrapper born at the head, so a
+machine that re-reads what it pushes (the two-stack reversal) stores its state as cells, which
+the pinned pushes and pops move freely. The reader-as-arms formulation is closed; the
+reader-as-stack formulation is open and is what the fork B spec's reversal loop needs anyway.

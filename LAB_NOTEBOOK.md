@@ -8696,3 +8696,35 @@ incremental value.
   (junk allowed): search arm pairs (A i, X) with X built from P, K, D at ≤3 macro leaves for
   σ₁-persistence; (2) generalize the cycle theorem to `(A k, A k)` and period k+1; (3) update
   the fork B spec's gadget table (dispatching arms: partly pinned).
+
+## 2026-09-20 — Stage 384: the depth-k reader; no re-wrapper; the relaunch law
+
+- Two hundred sixty-six autonomous stages (119–384). Generalized the countdown reader:
+  `sc_reader_down`, `sc_reader_cycle_k` — `(A k, A k)` is a counter modulo `k+1`, axiom-free
+  (a `List.replicate` shuffle lemma `scReplicate_succ_append` by structural recursion avoids
+  `simp`'s propext).
+- Re-wrapper search: first version used `scSucc` (all successors) on mill-shaped terms — too
+  slow (killed after 20 min with no output); rewritten with a direct leftmost-outermost step
+  `scLm` and early exit on the first non-normalizing word (`stage384b_rewrapper_fast.lean`):
+  8,880 pairs in ~3 min, zero re-wrappers. Then the Stage 380 automaton detector with the
+  countdown arms as partners (`stage384c_strong_automata.lean`, ~45 min for the 7-leaf X's):
+  133,464 seeds, 462 closed orbits, every one with a sink, zero strongly connected.
+- Worked the relaunch by hand and found it is a small inversion on the spine dichotomy
+  (`sc_spine_dichotomy`, Stage 3xx): `scSpine_eta` (a term is its spine head applied to its
+  spine args) plus a case split on the length of the fired head's spine gives the nine sources
+  of `word(σ₁::w) W Y` and the seven of `word(σ₂::w) W Y`. Pinned as `sc_relaunch_law`,
+  `sc_relaunch_law_true` (footprint [propext, Quot.sound]). Proof note: `generalize` the spine
+  list before `match` so the `l ++ x :: g :: rest = [..]` equation splits by list length; the
+  ≥3 case dies by `congrArg List.length` + `omega`.
+- Reading of the law: a relaunch never builds an arm (both new arms were already arguments, or
+  one is a copy of the other under a fixed `g`); a wrapper is born only as a σ₂ push at the
+  head, applied, and is spent by the next fire. Arms-as-control is closed: what persists copies
+  (and forgets), what remembers wraps (and is spent). The census zeros are instances.
+- Spec table updated: dispatching arms row (partly pinned), blind-arm, transcriber, re-wrapper
+  rows added; the re-wrapper row is now negative with the law as its reason.
+- Ranking for Stage 385: (1) control in the WORD — the two-stack reversal step as a pinned
+  gadget: `word(c::w) β₁ β₂ V ⟶* word(w) β₁' β₂' (cell_c · V)` with the pushed cell coming from
+  the σ₂-push law (`C C W (C C v) → C (C C v) W`) and `sc_tower_inc`; the arms may be identical
+  (D D persists) since the state now lives in V; (2) relaunch by DELIVERY — pop-and-park then
+  unpark: `C (word W) J Y → word W Y J`, a longer-spine instance of the law, as a way to keep
+  a parked word and re-launch it with fresh arms; (3) the general (junk-list) relaunch law.

@@ -1097,7 +1097,15 @@ proof would make {S,C} reachability DECIDABLE via the frontier
 equivalence. THE LINE (Stage 255, `sc_mt5T_line`): the
 climber's reachable set is totally ordered by reduction — one infinite
 road; corridors are lines, storms are trees that never descend, and
-confluence makes even the trees rejoin. FORK B, control (Stage 383): THE ARM CALCULUS pinned — swap, rotate (`C (C C v)` arm
+confluence makes even the trees rejoin. FORK B, THE RELAUNCH LAW (Stage 384): every step landing `word W Y` is a relaunch
+(`C word Y W`, both arms already arguments), a transcription (`S word g W`, second arm a copy of
+the first), a push onto the word, eat-C, or a marker corner — pinned (`sc_relaunch_law`,
+`sc_relaunch_law_true`, via the spine dichotomy); a wrapper is born only as a σ₂ push at the head
+and spent by the next fire. Hence no re-wrapper (8,880 pairs over the P/K/D alphabet) and no
+strongly connected arm automaton (133,464 seeds with countdown partners, 462 closed orbits, all
+with sinks): arms-as-control is closed — what persists copies and forgets, what remembers wraps
+and is spent. Positive: `(A k, A k)` is a counter mod k+1 for every k (`sc_reader_cycle_k`).
+Next: control in the WORD (the reversal step, pushes are free). FORK B, control (Stage 383): THE ARM CALCULUS pinned — swap, rotate (`C (C C v)` arm
 unwraps and rotates), refill (`D` copies); the countdown family `A k` is a finite
 automaton over the word with a σ₂-cycle `(A2,A2)→(A2,A1)→(A2,A0)→(A2,A2)` pinned
 (`sc_reader_cycle`, `sc_reader_cycles`): the first persistent multi-state reader. σ₁ reads

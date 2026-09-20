@@ -50,13 +50,20 @@ to an inert word held as an argument.
 | ZERO TEST on a word (empty vs one-cell head shape) | pinned | `sc_ztest_zero`, `sc_ztest_nonzero` (Stage 172) |
 | COUNTER that grows forever with junk | pinned | `sc_mill_eternal` (Stage 240) |
 | BIT DECIDES ETERNITY: one register selects halt or eternal orbit | pinned | `sc_fate` (Stage 182) — the one-bit case of the target theorem |
-| PERSISTENT DISPATCHING ARMS: two different arms that act, re-mint both, relaunch on the rest, junk allowed | **open** — Stage 379 probe | — |
+| PERSISTENT DISPATCHING ARMS: two different arms that act, re-mint both, relaunch on the rest, junk allowed | **partly pinned** (Stage 383): the arm calculus — rotate (`sc_arm_rotate`), refill (`sc_arm_refill`); the countdown family `A k` is a finite automaton; `(A2,A2)` cycles on σ₂ reads (`sc_reader_cycle`); σ₁ reads drain it (`sc_reader_drains`). Missing: a re-wrapper. | `sc_arm_rotate`, `sc_arm_refill`, `sc_reader_cycle`, `sc_reader_cycles`, `sc_reader_drains` |
+| BLIND-ARM LEMMA: a σ₂-cell is one fire that swaps the arms; equal arms forget | pinned | `scWord_true_swap`, `scWord_blind`, `scWord_blind_future` (Stage 381) |
+| TRANSCRIBER: a traversal that records the word's tail into a parked pair, mixed encoding | found (Stage 381), unpinned | `C (S S S) C` as both arms |
+| RE-WRAPPER: a σ₁ read answered by a copy that re-wraps an arm | **negative** (Stage 384): none among 8,880 pairs over {P, K, D, …}; no strongly connected arm automaton among 133,464 seeds. Reason pinned: THE RELAUNCH LAW | `sc_relaunch_law`, `sc_relaunch_law_true`, `SCRelaunchSource(2)` |
+| COUNTER MOD k+1 IN THE ARMS: `(A k, A k)` survives σ₂ reads for every k | pinned | `sc_reader_down`, `sc_reader_cycle_k` (Stage 384) |
 | REVERSAL LOOP: pop each cell of one stack and push it onto the other, persisting across the whole stack | **open** | needs the dispatching arms plus push |
 | PRODUCTION APPEND: on symbol σ, push the production word P(σ) onto the back stack | **open** | push gadgets iterated; the productions are fixed finite words, so this is a fixed finite sequence of pushes per symbol |
 | HALT: on the halting symbol or a short word, reach a normal form | partly | the fate machine's halting half; the dispatch arm for the halting symbol must be a normalizing term |
 
 ## Composition plan
 
+0. **Arms-as-control is closed (Stage 384).** The relaunch law shows a new arm pair is never
+   built by a relaunch: both arms were already arguments, or one copies the other. Control must
+   live in the word(s): a pushed cell is a stored bit, and pushes are pinned and free.
 1. **Dispatching arms (Stage 379).** Find or design arm pairs `(β₁, β₂)` such that for either
    symbol `c`, `scWord E (c :: w) β₁ β₂ ⟶* scWord E w β₁ β₂ · junk` and the junk left depends on
    the symbol. A symbol-dependent residue is already a write into junk-as-storage (Stage 179).
