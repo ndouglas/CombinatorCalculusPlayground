@@ -8675,3 +8675,15 @@ incremental value.
   unpark, traverse) is a clean word-to-word map; (2) decode the Stage-381 encoding exactly
   (a finite transducer over cells?) and design the reader for it by hand; (3) pin the
   transcriber's law once its encoding is understood.
+
+## 2026-09-20 — Stage 383: how the transcriber works; pop-and-park
+
+- Two hundred sixty-five autonomous stages (119–383). Instrumented `word(w) (C (S S S) C)²`: the
+  word's TAIL reappears at the head several times and `C`-wrapped copies of the tail sit among
+  the arguments — the arms copy the unread tail (S-fires with the word as argument) and consume
+  copies. Residues are surviving tail pieces: fttf leaves the word `[f]`, fttt leaves `[t,t]`.
+  Junk-as-storage realized: information survives a read by copying the unread input. (Note the
+  marker `C` makes `word[]` match every C-headed spine — instrument with a distinctive marker.)
+- Search launched: POP-AND-PARK arms — `word(c::w) β₁ β₂ ⟶* NF` containing word(w) intact once,
+  with a residue shape independent of w and dependent on c. The ideal one-step queue gadget.
+%%P383%%
