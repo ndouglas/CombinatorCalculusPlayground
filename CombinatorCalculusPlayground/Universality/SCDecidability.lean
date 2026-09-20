@@ -11964,3 +11964,234 @@ theorem sc_reader_cycle_k (E : SCTerm) (k : Nat) (w : List Bool) :
   rw [scReplicate_succ_append]
   exact RS.Steps.trans (sc_reader_down E k k (true :: w))
     (RS.StepsN.toSteps (sc_arm_refill_true E w (scCountArm k)))
+
+
+-- ### Stage 384: THE RELAUNCH LAW — how a word comes back to the head with two arms.
+-- Fork B's control state is the arm pair `(W, Y)` behind the word: `word W Y`. Every step that
+-- lands `word(σ₁::w) W Y` is one of nine shapes (`SCRelaunchSource`): an argument stepped in
+-- place (mutation — never the forced step, since the word with two arms is itself a redex); or a
+-- call, and the spine dichotomy (`sc_spine_dichotomy`) makes the call one of
+--   STANDARD RELAUNCH   `C word Y W → word W Y`                        (the arm calculus)
+--   TRANSCRIBER         `S word g W → word W (g W)`                    (Y is a copy of W)
+--   σ₁ PUSH             `C (C C) W (word w) Y → C C (word w) W Y`      (the word grew)
+--   σ₁ PUSH WITH COPY   `S (C C) g (word w) Y → C C (word w) (g word) Y`
+--   EAT-C               `C C (word w) C W Y → C C (word w) W Y`
+--   ASSEMBLY            `S C g C W Y → C C (g C) W Y`  (only if `word w = g C`).
+-- So a NEW arm pair is minted only as `(W, Y)` from `C word Y W` — the two arms were already
+-- present as arguments — or as `(W, g W)` by copying `W`, or by pushing onto the word. The
+-- wrapper `C (C C ·)` that the countdown reader spends per read is never rebuilt by a relaunch;
+-- it can only be copied in whole (`g W`) or pushed onto the word — the law behind
+-- "what persists forgets": 133,464 seeds, zero strongly connected arm automata (Stage 384 census).
+
+/-- Every term is its spine head applied to its spine arguments. -/
+theorem scSpine_eta : ∀ (t : SCTerm), scAppList (scSpineHead t) (scSpineArgs t) = t
+  | .S => rfl
+  | .C => rfl
+  | .app f x => by
+      simp only [scSpineHead, scSpineArgs]
+      rw [scAppList_append]
+      simp only [scAppList]
+      rw [scSpine_eta f]
+
+/-- The nine sources of a σ₁-word relaunch `C C (word w) W Y`. -/
+inductive SCRelaunchSource (E : SCTerm) (w : List Bool) (W Y : SCTerm) : SCTerm → Prop
+  | mutW (W' : SCTerm) (s : SCStep W' W) :
+      SCRelaunchSource E w W Y (.app (.app (scWord E (false :: w)) W') Y)
+  | mutY (Y' : SCTerm) (s : SCStep Y' Y) :
+      SCRelaunchSource E w W Y (.app (.app (scWord E (false :: w)) W) Y')
+  | mutWord (r : SCTerm) (s : SCStep r (scWord E w)) :
+      SCRelaunchSource E w W Y (.app (.app (.app (.app .C .C) r) W) Y)
+  | relaunch : SCRelaunchSource E w W Y (.app (.app (.app .C (scWord E (false :: w))) Y) W)
+  | transcribe (g : SCTerm) (hY : Y = .app g W) :
+      SCRelaunchSource E w W Y (.app (.app (.app .S (scWord E (false :: w))) g) W)
+  | push : SCRelaunchSource E w W Y (.app (.app (.app (.app .C (.app .C .C)) W) (scWord E w)) Y)
+  | pushCopy (g : SCTerm) (hW : W = .app g (scWord E w)) :
+      SCRelaunchSource E w W Y (.app (.app (.app (.app .S (.app .C .C)) g) (scWord E w)) Y)
+  | eatC : SCRelaunchSource E w W Y (.app (.app (.app (.app (.app .C .C) (scWord E w)) .C) W) Y)
+  | assemble (g : SCTerm) (hw : scWord E w = .app g .C) :
+      SCRelaunchSource E w W Y (.app (.app (.app (.app (.app .S .C) g) .C) W) Y)
+
+/-- **THE RELAUNCH LAW (σ₁ word)**: every step landing `word(σ₁::w) W Y` has one of the nine
+sources. -/
+theorem sc_relaunch_law (E : SCTerm) (w : List Bool) (W Y t : SCTerm)
+    (h : SCStep t (.app (.app (scWord E (false :: w)) W) Y)) : SCRelaunchSource E w W Y t := by
+  have hu : scSpineHead (.app (.app (scWord E (false :: w)) W) Y) = .C := by
+    simp [scSpineHead, scWord]
+  have hargs : scSpineArgs (.app (.app (scWord E (false :: w)) W) Y) = [.C, scWord E w, W, Y] := by
+    simp [scSpineArgs, scWord]
+  have heta := scSpine_eta t
+  rcases sc_spine_dichotomy h with ⟨hh, hst⟩ | ⟨f, g, x, rest, hf, hcall⟩
+  · -- mutation
+    rw [hu] at hh
+    rw [hargs] at hst
+    rw [← hh] at heta
+    -- which argument stepped?
+    generalize hl : scSpineArgs t = l at hst heta
+    cases hst with
+    | head s => cases s
+    | tail hst =>
+      cases hst with
+      | head s => simp only [scAppList] at heta; subst heta; exact .mutWord _ s
+      | tail hst =>
+        cases hst with
+        | head s => simp only [scAppList] at heta; subst heta; exact .mutW _ s
+        | tail hst =>
+          cases hst with
+          | head s => simp only [scAppList] at heta; subst heta; exact .mutY _ s
+          | tail hst => cases hst
+  · -- call
+    rw [hu] at hf
+    have hfeta := scSpine_eta f
+    rw [← hf] at hfeta
+    rcases hcall with ⟨hS, hargsT, hargsU⟩ | ⟨hC, hargsT, hargsU⟩
+    · -- S-call: spineArgs f ++ x :: g x :: rest = [C, word w, W, Y]
+      rw [hargs] at hargsU
+      rw [hS, hargsT] at heta
+      simp only [scAppList] at heta
+      generalize hl : scSpineArgs f = l at hargsU hfeta
+      match l, hargsU with
+      | [], hargsU =>
+          simp only [List.nil_append, List.cons.injEq] at hargsU
+          obtain ⟨rfl, hgx, rfl, rfl⟩ := hargsU
+          simp only [scAppList] at hfeta
+          subst hfeta; subst heta
+          exact .assemble g hgx
+      | [a], hargsU =>
+          simp only [List.singleton_append, List.cons.injEq] at hargsU
+          obtain ⟨rfl, rfl, hgx, rfl⟩ := hargsU
+          simp only [scAppList] at hfeta
+          subst hfeta; subst heta
+          exact .pushCopy g hgx
+      | [a, b], hargsU =>
+          simp only [List.cons_append, List.nil_append, List.cons.injEq] at hargsU
+          obtain ⟨rfl, rfl, rfl, hgx, rfl⟩ := hargsU
+          simp only [scAppList] at hfeta
+          subst hfeta; subst heta
+          exact .transcribe g hgx
+      | _ :: _ :: _ :: _, hargsU =>
+          exfalso
+          have := congrArg List.length hargsU
+          simp at this
+          omega
+    · -- C-call: spineArgs f ++ x :: g :: rest = [C, word w, W, Y]
+      rw [hargs] at hargsU
+      rw [hC, hargsT] at heta
+      simp only [scAppList] at heta
+      generalize hl : scSpineArgs f = l at hargsU hfeta
+      match l, hargsU with
+      | [], hargsU =>
+          simp only [List.nil_append, List.cons.injEq] at hargsU
+          obtain ⟨rfl, rfl, rfl, rfl⟩ := hargsU
+          simp only [scAppList] at hfeta
+          subst hfeta; subst heta
+          exact .eatC
+      | [a], hargsU =>
+          simp only [List.singleton_append, List.cons.injEq] at hargsU
+          obtain ⟨rfl, rfl, rfl, rfl⟩ := hargsU
+          simp only [scAppList] at hfeta
+          subst hfeta; subst heta
+          exact .push
+      | [a, b], hargsU =>
+          simp only [List.cons_append, List.nil_append, List.cons.injEq] at hargsU
+          obtain ⟨rfl, rfl, rfl, rfl, rfl⟩ := hargsU
+          simp only [scAppList] at hfeta
+          subst hfeta; subst heta
+          exact .relaunch
+      | _ :: _ :: _ :: _, hargsU =>
+          exfalso
+          have := congrArg List.length hargsU
+          simp at this
+          omega
+
+
+/-- The seven sources of a σ₂-word relaunch `C (C C (word w)) W Y`. -/
+inductive SCRelaunchSource2 (E : SCTerm) (w : List Bool) (W Y : SCTerm) : SCTerm → Prop
+  | mutW (W' : SCTerm) (s : SCStep W' W) :
+      SCRelaunchSource2 E w W Y (.app (.app (scWord E (true :: w)) W') Y)
+  | mutY (Y' : SCTerm) (s : SCStep Y' Y) :
+      SCRelaunchSource2 E w W Y (.app (.app (scWord E (true :: w)) W) Y')
+  | mutCell (c : SCTerm) (s : SCStep c (.app (.app .C .C) (scWord E w))) :
+      SCRelaunchSource2 E w W Y (.app (.app (.app .C c) W) Y)
+  | relaunch : SCRelaunchSource2 E w W Y (.app (.app (.app .C (scWord E (true :: w))) Y) W)
+  | transcribe (g : SCTerm) (hY : Y = .app g W) :
+      SCRelaunchSource2 E w W Y (.app (.app (.app .S (scWord E (true :: w))) g) W)
+  | push : SCRelaunchSource2 E w W Y
+      (.app (.app (.app (.app .C .C) W) (.app (.app .C .C) (scWord E w))) Y)
+  | pushCopy (g : SCTerm) (hW : W = .app g (.app (.app .C .C) (scWord E w))) :
+      SCRelaunchSource2 E w W Y
+        (.app (.app (.app (.app .S .C) g) (.app (.app .C .C) (scWord E w))) Y)
+
+/-- **THE RELAUNCH LAW (σ₂ word)**: every step landing `word(σ₂::w) W Y` has one of the seven
+sources; in particular the σ₂-cell — a wrapper `C (C C ·)` — is born at the head only by the
+σ₂ push `C C W (C C v) → C (C C v) W`, already applied to its first arm. -/
+theorem sc_relaunch_law_true (E : SCTerm) (w : List Bool) (W Y t : SCTerm)
+    (h : SCStep t (.app (.app (scWord E (true :: w)) W) Y)) : SCRelaunchSource2 E w W Y t := by
+  have hu : scSpineHead (.app (.app (scWord E (true :: w)) W) Y) = .C := by
+    simp [scSpineHead, scWord]
+  have hargs : scSpineArgs (.app (.app (scWord E (true :: w)) W) Y)
+      = [.app (.app .C .C) (scWord E w), W, Y] := by
+    simp [scSpineArgs, scWord]
+  have heta := scSpine_eta t
+  rcases sc_spine_dichotomy h with ⟨hh, hst⟩ | ⟨f, g, x, rest, hf, hcall⟩
+  · rw [hu] at hh
+    rw [hargs] at hst
+    rw [← hh] at heta
+    generalize hl : scSpineArgs t = l at hst heta
+    cases hst with
+    | head s => simp only [scAppList] at heta; subst heta; exact .mutCell _ s
+    | tail hst =>
+      cases hst with
+      | head s => simp only [scAppList] at heta; subst heta; exact .mutW _ s
+      | tail hst =>
+        cases hst with
+        | head s => simp only [scAppList] at heta; subst heta; exact .mutY _ s
+        | tail hst => cases hst
+  · rw [hu] at hf
+    have hfeta := scSpine_eta f
+    rw [← hf] at hfeta
+    rcases hcall with ⟨hS, hargsT, hargsU⟩ | ⟨hC, hargsT, hargsU⟩
+    · rw [hargs] at hargsU
+      rw [hS, hargsT] at heta
+      simp only [scAppList] at heta
+      generalize hl : scSpineArgs f = l at hargsU hfeta
+      match l, hargsU with
+      | [], hargsU =>
+          simp only [List.nil_append, List.cons.injEq] at hargsU
+          obtain ⟨rfl, hgx, rfl⟩ := hargsU
+          simp only [scAppList] at hfeta
+          subst hfeta; subst heta
+          exact .pushCopy g hgx
+      | [a], hargsU =>
+          simp only [List.singleton_append, List.cons.injEq] at hargsU
+          obtain ⟨rfl, rfl, hgx, rfl⟩ := hargsU
+          simp only [scAppList] at hfeta
+          subst hfeta; subst heta
+          exact .transcribe g hgx
+      | _ :: _ :: _, hargsU =>
+          exfalso
+          have := congrArg List.length hargsU
+          simp at this
+          omega
+    · rw [hargs] at hargsU
+      rw [hC, hargsT] at heta
+      simp only [scAppList] at heta
+      generalize hl : scSpineArgs f = l at hargsU hfeta
+      match l, hargsU with
+      | [], hargsU =>
+          simp only [List.nil_append, List.cons.injEq] at hargsU
+          obtain ⟨rfl, rfl, rfl⟩ := hargsU
+          simp only [scAppList] at hfeta
+          subst hfeta; subst heta
+          exact .push
+      | [a], hargsU =>
+          simp only [List.singleton_append, List.cons.injEq] at hargsU
+          obtain ⟨rfl, rfl, rfl, rfl⟩ := hargsU
+          simp only [scAppList] at hfeta
+          subst hfeta; subst heta
+          exact .relaunch
+      | _ :: _ :: _, hargsU =>
+          exfalso
+          have := congrArg List.length hargsU
+          simp at this
+          omega
+

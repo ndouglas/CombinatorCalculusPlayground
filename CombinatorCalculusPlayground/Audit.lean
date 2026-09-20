@@ -1343,3 +1343,12 @@ import CombinatorCalculusPlayground.Universality.OneRule
 
 /-- info: 'sc_reader_cycle_k' does not depend on any axioms -/
 #guard_msgs in #print axioms sc_reader_cycle_k
+
+/-- info: 'scSpine_eta' depends on axioms: [propext] -/
+#guard_msgs in #print axioms scSpine_eta
+
+/-- info: 'sc_relaunch_law' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_relaunch_law
+
+/-- info: 'sc_relaunch_law_true' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_relaunch_law_true
