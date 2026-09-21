@@ -1097,7 +1097,10 @@ proof would make {S,C} reachability DECIDABLE via the frontier
 equivalence. THE LINE (Stage 255, `sc_mt5T_line`): the
 climber's reachable set is totally ordered by reduction — one infinite
 road; corridors are lines, storms are trees that never descend, and
-confluence makes even the trees rejoin. FORK B, the item stack (Stage 388): the inserting cell `C (C W') A`
+confluence makes even the trees rejoin. FORK B, destructive read (Stage 388b): `C (C C p) q B' X ⟶³ B' q p X`
+(`sc_destructive_read`) reads a pushed word down to its symbols as an item stack, innermost on top;
+the rebuild into an own-rest word is blocked by THE TWIN BETWEEN — every wrapping copy leaves its
+stale copy between the live word and the next item (no rest-last own-rest cell ≤ 9 leaves). FORK B, the item stack (Stage 388): the inserting cell `C (C W') A`
 (pop + insert, 2 fires, no junk, `sc_insert_cell`) and the core handoff `C I₁ I₂ I₃ → I₁ I₃ I₂`
 (`sc_core_handoff`) exhibit the forced march as a stack machine: pop-only program word at the head,
 one external stack; fork B = two live stacks; both routes to a second stack leave a stale copy on

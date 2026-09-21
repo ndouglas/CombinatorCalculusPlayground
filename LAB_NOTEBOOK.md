@@ -8818,3 +8818,9 @@ incremental value.
 - Assessment for the user: the mill road produced the front-word reversal step and a sharp
   statement of the remaining wall (the back word is write-only because its stale copy lands in
   front); the constructive route left is the cell-conversion turnover (≥ 5 S-fires per cell).
+- Stage 388b: destructive read `C (C C p)` found by hand after the item-first search failed (the
+  item lands SECOND, behind the top external — the search demanded first). Pinned
+  `sc_destructive_read`. Rest-last own-rest cells: none ≤ 9 leaves. Rebuild blocked by the
+  stale-copy-between wall; recorded in the ledger as "the twin between". Mill road closed for
+  this session: five gadgets pinned (insert layer, read-and-push, flip, inserting cell + handoff,
+  destructive read), one wall sharpened.

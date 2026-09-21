@@ -9812,3 +9812,17 @@ in the mill format. The remaining constructive route is the turnover that conver
 into an own-rest word — five S-fires per cell with five stale copies to sink — and its cost is
 exactly the cost the copy budget predicts. The decidability side is untouched by all this:
 nothing found contradicts C22, and every wall met is C22 in a new guise.
+
+Addendum (Stage 388b). The turnover route decomposes into two phases and the first is free:
+DESTRUCTIVE READ (`sc_destructive_read`, 3 fires, no copies): a pushed cell with instruction
+`C (C C p)` pops itself and lays its symbol `p` behind the top external, `C (C C p) q B' X ⟶³
+B' q p X`, so a pushed word `C a₁ (C a₂ (… K₀))` reads down to `K₀ X pₙ … p₁` — its symbols as
+an item stack, innermost on top, which is the order in which an own-rest word must be rebuilt.
+The second phase, REBUILD, is where the twin bites: wrapping the word so far costs one S-fire per
+level (four levels for `S (C (C (C W))) (C a)`; no rest-last own-rest cell `Z W' B ⟶* W' (C a B) B`
+exists ≤ 9 leaves, 3,802,525 candidates), and every S-fire leaves the stale copy of the word so
+far in front, between the new word and the next item; stale copies can be swapped one place, never
+past the item. So the pushed word can be read (destructively) and the front word can push, but
+the read symbols cannot be re-nested without the stale copies accumulating between the live word
+and its input. This is the sharpest form of the wall reached: THE TWIN BETWEEN — after every
+copy the stale copy sits between the live word and what it needs next.
