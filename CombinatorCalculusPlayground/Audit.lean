@@ -1373,3 +1373,6 @@ import CombinatorCalculusPlayground.Universality.OneRule
 
 /-- info: 'sc_core_handoff' does not depend on any axioms -/
 #guard_msgs in #print axioms sc_core_handoff
+
+/-- info: 'sc_destructive_read' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_destructive_read

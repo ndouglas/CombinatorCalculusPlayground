@@ -12396,3 +12396,22 @@ theorem sc_core_handoff (I₁ I₂ I₃ : SCTerm) :
     SCStep (.app (.app (.app .C I₁) I₂) I₃) (.app (.app I₁ I₃) I₂) :=
   SCStep.C_red I₁ I₂ I₃
 
+
+
+-- ### Stage 388b: THE DESTRUCTIVE READ — reading a pushed word as a stack of symbols.
+-- A pushed cell `C a B'` whose instruction is `a = C (C C p)` pops itself and lays the item `p`
+-- down BEHIND the top external, in three fires with nothing copied: `C (C C p) q B' X ⟶³ B' q p X`.
+-- Reading a pushed word `C a₁ (C a₂ (… K₀))` this way leaves `K₀ X pₙ … p₁`: the symbols as an
+-- item stack, innermost on top — the order needed to rebuild an own-rest word from the inside
+-- out. Rebuilding is blocked by the twin: each wrapping S-fire leaves a stale copy of the word
+-- so far in front of the next item (ledger, Stage 388).
+
+/-- **DESTRUCTIVE READ**: `C (C C p) q B' X ⟶³ B' q p X`. -/
+theorem sc_destructive_read (p q B' X : SCTerm) :
+    RS.SC.StepsN 3 (.app (.app (.app (.app .C (.app (.app .C .C) p)) q) B') X)
+      (.app (.app (.app B' q) p) X) :=
+  RS.StepsN.tail (SCStep.appL (SCStep.C_red (.app (.app .C .C) p) q B'))
+  (RS.StepsN.tail (SCStep.appL (SCStep.appL (SCStep.C_red .C p B')))
+  (RS.StepsN.tail (SCStep.appL (SCStep.C_red B' p q))
+  (@RS.StepsN.refl RS.SC _)))
+
