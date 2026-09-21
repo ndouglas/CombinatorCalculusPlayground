@@ -12320,3 +12320,47 @@ theorem sc_insert_layer_steps (A x y : SCTerm) :
       (.app (.app (.app (.app x (.app .C x)) A) y) (.app (.app .C (scInsCell A x)) y)) :=
   RS.StepsN.toSteps (sc_insert_layer A x y)
 
+
+
+-- ### Stage 387: THE READ-AND-PUSH CELL, and THE FLIP.
+-- Format F1: `W B J⃗` — the read word at the head, the back word `B` first, dead junk behind.
+-- An OWN-REST cell `scReadPush a W' := S (C (C (C W'))) (C a)` pops itself and pushes the cell
+-- `C a ·` onto `B` in four fires, leaving the stale copy of `B` behind the new back word: F1 is
+-- stable (`sc_read_push`). The pushed cells are EXTERNAL-REST, `C a B'`; reading one in F1 with
+-- the natural pusher `a = C (C S (C p))` relaunches `B' X (C p X)` — the stale copy lands in
+-- front of the new back word (F2), three fires (`sc_pushed_read_flips`). The S-fire that copies
+-- the back word places the copy right after the head's own arguments, and an external rest is
+-- behind the back word before the fire, so it stays behind the copy: an external-rest cell can
+-- never relaunch in F1, and no instruction ≤ 8 leaves reads a cell in F2 at all
+-- (`probes/stage387_pushed_cell_read.py`). Reading what was written is the wall.
+
+/-- The own-rest cell: pops itself, pushes `C a ·` onto the back word. -/
+def scReadPush (a W' : SCTerm) : SCTerm :=
+  .app (.app .S (.app .C (.app .C (.app .C W')))) (.app .C a)
+
+/-- **READ-AND-PUSH (F1 → F1)**: `scReadPush a W' B ⟶⁴ W' (C a B) B`. -/
+theorem sc_read_push (a W' B : SCTerm) :
+    RS.SC.StepsN 4 (.app (scReadPush a W') B)
+      (.app (.app W' (.app (.app .C a) B)) B) :=
+  RS.StepsN.tail (SCStep.S_red (.app .C (.app .C (.app .C W'))) (.app .C a) B)
+  (RS.StepsN.tail (SCStep.C_red (.app .C (.app .C W')) B (.app (.app .C a) B))
+  (RS.StepsN.tail (SCStep.C_red (.app .C W') (.app (.app .C a) B) B)
+  (RS.StepsN.tail (SCStep.C_red W' B (.app (.app .C a) B))
+  (@RS.StepsN.refl RS.SC _))))
+
+/-- Under trailing junk the same four fires happen (F1 with junk behind). -/
+theorem sc_read_push_junk (a W' B : SCTerm) (J : List SCTerm) :
+    RS.SC.Steps (scAppList (.app (scReadPush a W') B) J)
+      (scAppList (.app (.app W' (.app (.app .C a) B)) B) J) :=
+  scSteps_appList J (RS.StepsN.toSteps (sc_read_push a W' B))
+
+/-- **THE FLIP**: reading a pushed (external-rest) cell `C a B'` in F1 with `a = C (C S (C p))`
+relaunches `B'` with the stale back word in front of the new one. -/
+theorem sc_pushed_read_flips (p B' X : SCTerm) :
+    RS.SC.StepsN 3 (.app (.app (.app .C (.app (.app .C .S) (.app .C p))) X) B')
+      (.app (.app B' X) (.app (.app .C p) X)) :=
+  RS.StepsN.tail (SCStep.C_red (.app (.app .C .S) (.app .C p)) X B')
+  (RS.StepsN.tail (SCStep.appL (SCStep.C_red .S (.app .C p) B'))
+  (RS.StepsN.tail (SCStep.S_red B' (.app .C p) X)
+  (@RS.StepsN.refl RS.SC _)))
+

@@ -1361,3 +1361,9 @@ import CombinatorCalculusPlayground.Universality.OneRule
 
 /-- info: 'sc_insert_layer' does not depend on any axioms -/
 #guard_msgs in #print axioms sc_insert_layer
+
+/-- info: 'sc_read_push' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_read_push
+
+/-- info: 'sc_pushed_read_flips' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_pushed_read_flips
