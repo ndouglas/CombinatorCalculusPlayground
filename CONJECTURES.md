@@ -9775,3 +9775,40 @@ another guise — the two words cannot both be live — and it is now a sharp, c
 does any instruction read a cell in F2, i.e. relaunch `a J B' X ⟶* B' … (C p X) …` with only
 bare copies elsewhere? None ≤ 8 leaves; the ordering argument says none at all unless the junk
 slot is consumed as a head, which is a copy of the back word running.
+
+### Stage 388: THE ITEM STACK — the forced march as a stack machine; the two-run search (negative)
+
+INSERTING CELL (`scInsertCell A W' = C (C W') A`, `sc_insert_cell`, 2 fires, axiom-free, no junk):
+`C (C W') A I⃗ ⟶² W' A I⃗`. A word of inserting cells is a program that pushes constants onto the
+external list; at its end the core `C` hands control to the top item, `C I₁ I₂ I₃ → I₁ I₃ I₂`
+(`sc_core_handoff`). Every term involved is a normal form and nothing is copied.
+
+Read together with the spine dichotomy (`sc_spine_dichotomy`), the new-argument law and the
+twin-first law, this is a clean description of the forced march as a machine:
+ · the HEAD is the program word: pop-only (a cell fires and exposes its rest);
+ · the EXTERNALS are one stack: push by insertion (own material laid down in front, free),
+   pop by running the top item as the new head (the core's handoff);
+ · S is "copy the third item, apply the second to it, run the first"; C is "swap items 2 and 3,
+   run the first"; items are arbitrary terms, so the stack alphabet is infinite, but every new
+   item is `g x` of two present items.
+Fork B's question — is weak normalization undecidable — is exactly whether this machine can
+hold two live stacks. The head word is pop-only; pushing onto it means nesting it, which copies
+it (twin-first) and leaves the stale copy in front, and the stale copy blocks the next read
+(THE FLIP, Stage 387). Pushing onto an external word has the same twin. So both routes to a
+second live stack pass through a stale copy in the top position, and no small instruction reads
+past it.
+
+TWO-RUN SEARCH (`probes/stage388_twin_run.py`): if the pushed word is launched mill-style with its
+own shadow, `B (C B) Y`, a pushed cell fires as `a sh B' Y` with `sh = C (C a B')` — its twin — so
+the twin can be run deliberately, once by the head and once from the shadow. Instructions
+`a ≤ 8` leaves (637,763) relaunching `B'` with `C p Y` and only bare copies elsewhere, in the
+F-formats or in the mill format `B' (C B') (C p Y)`: ZERO.
+
+Where the program stands after the mill road. Pinned and clean: read-and-push for the front word
+(`sc_read_push`), insertion (`sc_insert_cell`, `sc_insert_layer`), handoff (`sc_core_handoff`),
+the countdown readers, the arm calculus. Closed by law and census: control in the arms
+(relaunch law), a second live word by pushing (twin-first + the flip), small instruction layers
+in the mill format. The remaining constructive route is the turnover that converts a pushed word
+into an own-rest word — five S-fires per cell with five stale copies to sink — and its cost is
+exactly the cost the copy budget predicts. The decidability side is untouched by all this:
+nothing found contradicts C22, and every wall met is C22 in a new guise.

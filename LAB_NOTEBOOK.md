@@ -8804,3 +8804,17 @@ incremental value.
   C (C B), C a, and the cell must each be swapped behind); (3) give up two live words and look
   for a one-word universal model (the word as a program tape with an item stack: LIFO, not a
   queue — a PDA unless items can be re-nested).
+
+## 2026-09-21 — Stage 388: the item stack and the two-run search
+
+- Two hundred seventy autonomous stages (119–388). Pinned the 2-fire inserting cell `C (C W') A`
+  (own-rest, no junk) and the core handoff `C I₁ I₂ I₃ → I₁ I₃ I₂`. Wrote the stack-machine
+  reading of the forced march into the ledger: head = pop-only program word, externals = one
+  stack, S/C = copy/swap instructions; fork B = "two live stacks".
+- Two-run search (pushed cell read with its twin present): 0 of 637,763 instructions ≤ 8 leaves,
+  in the F-formats and the mill format. Output in `probes/stage388_twin_run.out`.
+- The ≤ 9-leaf push-onto search (`stage387_push_onto.py 9`) was killed after 40 min; the ≤ 8
+  result stands (0 of 2,245,415).
+- Assessment for the user: the mill road produced the front-word reversal step and a sharp
+  statement of the remaining wall (the back word is write-only because its stale copy lands in
+  front); the constructive route left is the cell-conversion turnover (≥ 5 S-fires per cell).
