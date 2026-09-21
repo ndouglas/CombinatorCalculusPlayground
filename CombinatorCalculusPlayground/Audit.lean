@@ -1367,3 +1367,9 @@ import CombinatorCalculusPlayground.Universality.OneRule
 
 /-- info: 'sc_pushed_read_flips' does not depend on any axioms -/
 #guard_msgs in #print axioms sc_pushed_read_flips
+
+/-- info: 'sc_insert_cell' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_insert_cell
+
+/-- info: 'sc_core_handoff' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_core_handoff

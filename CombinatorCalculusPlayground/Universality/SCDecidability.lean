@@ -12364,3 +12364,35 @@ theorem sc_pushed_read_flips (p B' X : SCTerm) :
   (RS.StepsN.tail (SCStep.S_red B' (.app .C p) X)
   (@RS.StepsN.refl RS.SC _)))
 
+
+
+-- ### Stage 388: THE INSERTING CELL — the item stack.
+-- An own-rest cell `C (C W') A` pops itself and inserts the item `A` in front of the externals in
+-- two fires with no junk at all: `C (C W') A I⃗ ⟶² W' A I⃗`. A word of such cells is a program
+-- that pushes constants onto the external list; the core `C` hands control to the top item
+-- (`C I₁ I₂ I₃ → I₁ I₃ I₂`). Together with the spine dichotomy this exhibits the forced march
+-- as a stack machine: head = program word (pop only), externals = one stack (push by insertion,
+-- pop by running the top item as head). Pushing onto the program word costs a copy (twin-first),
+-- and reading a pushed word flips the format (Stage 387): the second stack is the wall.
+
+/-- The inserting cell. -/
+def scInsertCell (A W' : SCTerm) : SCTerm := .app (.app .C (.app .C W')) A
+
+/-- **INSERT**: `C (C W') A B ⟶² W' A B`, no junk. -/
+theorem sc_insert_cell (A W' B : SCTerm) :
+    RS.SC.StepsN 2 (.app (scInsertCell A W') B) (.app (.app W' A) B) :=
+  RS.StepsN.tail (SCStep.C_red (.app .C W') A B)
+  (RS.StepsN.tail (SCStep.C_red W' B A)
+  (@RS.StepsN.refl RS.SC _))
+
+/-- Under any list of further items. -/
+theorem sc_insert_cell_items (A W' B : SCTerm) (I : List SCTerm) :
+    RS.SC.Steps (scAppList (.app (scInsertCell A W') B) I)
+      (scAppList (.app (.app W' A) B) I) :=
+  scSteps_appList I (RS.StepsN.toSteps (sc_insert_cell A W' B))
+
+/-- The core `C` hands control to the top item. -/
+theorem sc_core_handoff (I₁ I₂ I₃ : SCTerm) :
+    SCStep (.app (.app (.app .C I₁) I₂) I₃) (.app (.app I₁ I₃) I₂) :=
+  SCStep.C_red I₁ I₂ I₃
+
