@@ -1097,7 +1097,14 @@ proof would make {S,C} reachability DECIDABLE via the frontier
 equivalence. THE LINE (Stage 255, `sc_mt5T_line`): the
 climber's reachable set is totally ordered by reduction — one infinite
 road; corridors are lines, storms are trees that never descend, and
-confluence makes even the trees rejoin. FORK B, the self-carrying cell (Stage 386, design open): cell
+confluence makes even the trees rejoin. FORK B, the mill road (Stage 387): three pinned gadgets — the
+INSERTING LAYER `S (S (C C A) C x)` (a mill layer that inserts an item in front of the third word,
+`sc_insert_layer`), the READ-AND-PUSH CELL `S (C (C (C W')) (C a)` (pop + push `C a ·` onto the back
+word in 4 fires, stale copy behind, format stable, `sc_read_push`), and THE FLIP
+(`sc_pushed_read_flips`: reading a pushed cell puts the stale copy in front). Censuses: no layer
+pushes onto the third word ≤ 8 leaves; no instruction reads a cell in the flipped format ≤ 8
+leaves (637,763). The back word can be written but not read back — C22 as "reading what you
+wrote". Stage 385's "no junk behind the live slots" corrected (`g x` lands behind `x`). FORK B, the self-carrying cell (Stage 386, design open): cell
 `C (T D X C) ·` carrying its instruction `T`, deliverer `D = C C T`, absorbed junk and a spare
 `C`; verified fire sequences DELIVER (7), ASSEMBLE (`Φ T ⟶⁴ p (C C T) (T (C C T))`, no junk),
 WRAP, REFILL, RELAUNCH (twin into the junk slot). Symbolic searches empty ≤ 9 leaves (862,118

@@ -8777,3 +8777,30 @@ incremental value.
   `C`, wrap, relaunch), then pin the whole step as one theorem. Then: a two-symbol alphabet is
   two instruction bodies `T₁, T₂` sharing the deliverer scheme, and the tag step is "pop two,
   push the production" — the productions are fixed sequences of pushes.
+
+## 2026-09-21 — Stage 387: the mill road — inserting layer, read-and-push, the flip
+
+- Two hundred sixty-nine autonomous stages (119–387). Asked whether a mill layer can carry a
+  push: cells `Q[x]` read as `Q (C Q) y` (one-hole contexts, the first search with `Q x` missed
+  the mill layer itself — a cell must be a context, not an application). 0 layers push onto `y`
+  but 37 (≤ 8) / 292 (≤ 9) INSERT an item in front of `y`: `S (S (C C A) C x)`. Pinned as
+  `sc_insert_layer`. Caught by two-cell simulation: the parked register `C Q y` contains the
+  cell, which is not a normal form, so the junk reduces to a running copy of the machine.
+- Corrected Stage 385: junk CAN land behind the live slots (`g x` lands behind `x`).
+- Hand analysis of pushing onto the back word with the twin-first law: the relaunch beats the
+  twin only if the rest is INSIDE the S-fire's first argument (own-rest cell). Derived
+  `S (C (C (C W'))) (C a)`: F1 → F1 in 4 fires, all normal forms, stale copy behind. Pinned as
+  `sc_read_push` (+ `sc_read_push_junk` under a junk list).
+- Pushed cells are `C a B'` (external rest). Census over readers `a ≤ 8` leaves in four input
+  formats: F1 → F2 only (18; 45 for `C (C a) B'`), F2 → nothing. Pinned the 3-fire flip
+  `sc_pushed_read_flips`. Ordering argument recorded in the ledger.
+- The mill's exact format (shadow eaten in lockstep) admits no pushing instruction layer ≤ 8
+  leaves (`X sh m y ⟶* m (C a y) m`: 0 of 637,763).
+- Where this leaves fork B: front-word reversal step pinned; the back word is write-only. Next
+  candidates: (1) an F2 reader that uses the junk slot as a HEAD deliberately — the stale copy
+  is a copy of the back word; running it is re-reading the back word, which is what the turnover
+  must do anyway — search for a core that makes the stale copy the new read word; (2) convert
+  pushed cells to own-rest cells at turnover (5 S-fires per cell; the stale copies of B, C B,
+  C (C B), C a, and the cell must each be swapped behind); (3) give up two live words and look
+  for a one-word universal model (the word as a program tape with an item stack: LIFO, not a
+  queue — a PDA unless items can be re-nested).

@@ -9730,3 +9730,48 @@ Open: the continuation `p` after ASSEMBLE, which must swap `rest` behind the abs
 nest the twin and a refilled `C` into `T D' X C'` (two S-fires), wrap with `C` (one S-fire), and
 reach `C S cell rest V`. Estimated 30–40 leaves; to be synthesized phase by phase with the
 symbolic simulator, then pinned as a StepsN theorem uniform in `rest`, `X`, `V`.
+
+### Stage 387: THE MILL ROAD — the inserting layer, the read-and-push cell, and THE FLIP (pinned)
+
+Trying the mill's own format (a read word with an exact copy of itself as baggage, eaten in
+lockstep) as the carrier for pushes gave three pinned gadgets and one wall.
+
+INSERTING LAYER (`scInsCell A x = S (S (C C A) C x)`, `sc_insert_layer`, 4 fires, axiom-free):
+`Q (C Q) y ⟶⁴ x (C x) A y (C Q y)`. Read with its shadow, the layer relaunches the rest with a
+shadow REBUILT from a copy of `x`, an item `A` inserted in front of the third word, and the old
+shadow parked behind `y` as a register. Found by census: 292 such layers ≤ 9 leaves
+(`probes/stage387_mill_layer_push.py`), the plain mill layer `C C (C x)` among 361 no-ops. It
+refutes Stage 385's claim that no new junk can ever land behind the live slots: the copy `g x`
+of an S-fire lands directly behind `x`. Its junk, however, is a copy of the whole remaining word
+inside a register, and since the cell is not a normal form the register reduces to a running
+copy of the machine — junk that computes. Layers that push ONTO the third word (`C a y` nested)
+do not exist ≤ 8 leaves (2,245,415 cells, `stage387_push_onto.py`), nor do instruction layers in
+the exact mill format (`X sh m y ⟶* m (C a y) m`, 637,763 heads ≤ 8, `stage387_mill_instruction_layer.py`).
+
+READ-AND-PUSH CELL (`scReadPush a W' = S (C (C (C W'))) (C a)`, `sc_read_push`, 4 fires, axiom-free):
+in format F1 = `W B J⃗` (read word at the head, back word first, dead junk behind),
+`scReadPush a W' B ⟶⁴ W' (C a B) B`. A cell of the read word pops itself and pushes the cell
+`C a ·` onto the back word; the stale copy of `B` lands behind the new back word as dead junk;
+F1 is stable, the word has linear size, and every term involved is a normal form. This is the
+spec's reversal step for the front word, with junk exactly where the normalization fork allows it.
+The mechanism: the rest `W'` sits INSIDE the S-fire's first argument, and the head's own
+arguments are laid down before the copied back word — that is how the copy is beaten to the front.
+
+THE FLIP (`sc_pushed_read_flips`, 3 fires): the pushed cells are necessarily external-rest,
+`C a B'` (a new argument is `g x`, so a pushed cell is `(C a) B` and nothing deeper). Reading one
+in F1 with its natural pusher `a = C (C S (C p))` gives `B' X (C p X)`: the stale back word in
+FRONT of the new one — format F2. Census (`stage387_pushed_cell_read.py`, 637,763 instructions
+≤ 8 leaves): F1 → F1 zero, F1 → F2 eighteen (45 for two-level cells), F2 → anything ZERO. The
+argument behind the zeros: an S-fire places the copy of the back word right after the head's own
+arguments, and an external rest is behind the back word before the fire, so it is behind the copy
+after; a junk slot in front of the back word can only be swapped one place or copied, never past
+the back word. So the back word can be written but not read: after one pushed cell is consumed
+the machine is in F2 and stops. THE WALL OF FORK B IN THIS ENCODING: READING WHAT YOU WROTE.
+
+Status of the mill road. Positive: the front-word reversal step is pinned and clean. Negative:
+the pushed word cannot be read back by cells of the same kind, and converting a pushed cell into
+an own-rest cell needs five S-fires per cell with five stale copies to sink. This is C22 in yet
+another guise — the two words cannot both be live — and it is now a sharp, checkable statement:
+does any instruction read a cell in F2, i.e. relaunch `a J B' X ⟶* B' … (C p X) …` with only
+bare copies elsewhere? None ≤ 8 leaves; the ordering argument says none at all unless the junk
+slot is consumed as a head, which is a copy of the back word running.
