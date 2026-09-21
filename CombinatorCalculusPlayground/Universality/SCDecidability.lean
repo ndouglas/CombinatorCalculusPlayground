@@ -12290,3 +12290,33 @@ theorem sc_twin_first {t u V : SCTerm} (h : SCStep t u)
           · exact h1 (by rw [hT, hx]; simp)
           · exact h1 (by rw [hT]; simp [hx])
 
+
+
+-- ### Stage 387: THE INSERTING LAYER — a mill layer that pushes an item.
+-- The mill reads a word with an exact copy of it as baggage, `L x (C (L x)) y ⟶⁶ x (C x) y`
+-- (`sc_mill_descent`). Replace the plain layer by `scInsCell A x := S (S (C C A) C x)`: read
+-- with its shadow it relaunches the rest with its shadow rebuilt from a copy of `x`, an item
+-- `A` INSERTED in front of `y`, and the old shadow parked behind `y` as the register
+-- `C (scInsCell A x) y`. Four fires, uniform in `x`, `y`, `A`. This is the first push gadget whose
+-- junk lands BEHIND the live arguments: the copy `g y` of an S-fire lands right after `y`.
+
+/-- A layer carrying an item `A` over the rest `x`. -/
+def scInsCell (A x : SCTerm) : SCTerm := .app .S (.app (.app (.app .S (.app (.app .C .C) A)) .C) x)
+
+/-- **THE INSERTING LAYER**: `Q (C Q) y ⟶⁴ x (C x) A y (C Q y)` with `Q = scInsCell A x`. -/
+theorem sc_insert_layer (A x y : SCTerm) :
+    RS.SC.StepsN 4 (.app (.app (scInsCell A x) (.app .C (scInsCell A x))) y)
+      (.app (.app (.app (.app x (.app .C x)) A) y) (.app (.app .C (scInsCell A x)) y)) :=
+  RS.StepsN.tail (SCStep.S_red (.app (.app (.app .S (.app (.app .C .C) A)) .C) x) (.app .C (scInsCell A x)) y)
+  (RS.StepsN.tail (SCStep.appL (SCStep.appL (SCStep.S_red (.app (.app .C .C) A) .C x)))
+  (RS.StepsN.tail (SCStep.appL (SCStep.appL (SCStep.appL (SCStep.C_red .C A x))))
+  (RS.StepsN.tail (SCStep.appL (SCStep.appL (SCStep.C_red x A (.app .C x))))
+  (@RS.StepsN.refl RS.SC _))))
+
+/-- The plain mill layer is the item-free case: `L x (C (L x)) y ⟶⁶ x (C x) y` (`sc_mill_descent`);
+the inserting layer costs two fewer fires and leaves the item and a dead register. -/
+theorem sc_insert_layer_steps (A x y : SCTerm) :
+    RS.SC.Steps (.app (.app (scInsCell A x) (.app .C (scInsCell A x))) y)
+      (.app (.app (.app (.app x (.app .C x)) A) y) (.app (.app .C (scInsCell A x)) y)) :=
+  RS.StepsN.toSteps (sc_insert_layer A x y)
+

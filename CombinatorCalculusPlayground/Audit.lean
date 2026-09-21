@@ -1358,3 +1358,6 @@ import CombinatorCalculusPlayground.Universality.OneRule
 
 /-- info: 'sc_twin_first' depends on axioms: [propext] -/
 #guard_msgs in #print axioms sc_twin_first
+
+/-- info: 'sc_insert_layer' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_insert_layer
