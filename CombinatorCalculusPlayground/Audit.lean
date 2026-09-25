@@ -1394,3 +1394,9 @@ import CombinatorCalculusPlayground.Universality.OneRule
 
 /-- info: 'scv_stale_first' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms scv_stale_first
+
+/-- info: 'scv_stale_first_steps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms scv_stale_first_steps
+
+/-- info: 'scv_relaunch_first_arg' depends on axioms: [propext] -/
+#guard_msgs in #print axioms scv_relaunch_first_arg

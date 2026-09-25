@@ -12882,3 +12882,70 @@ theorem scv_stale_first {r b : Nat} {t u : SCV} (hI : StaleInv r b t) (h : SCVSt
           · exact Or.inl (stale_preserved hU hheadu hfreeu hfb hxb hgb hrest hb honce_rest
               (Or.inr (Or.inr ⟨m, hmk, hr⟩)))
 
+
+
+-- ### Stage 393: THE STALE-FIRST LAW, iterated — and NO GROWTH AT RELAUNCH.
+-- Along any reduction from a stale-first state the invariant holds up to the FIRST event, which
+-- is one of the five (`scv_stale_first_steps`). And a relaunch — a step whose new head is the
+-- rest word — from a stale-first state hands the rest a first argument that is the back word
+-- itself or a term free of it (`scv_relaunch_first_arg`): the back word is never handed back
+-- grown. With the copy event (`f = r`: the stale copy first; `g = r`: the rest frozen with the
+-- back word as it was) this is the halving law's kernel: growth of the back word inside a read
+-- can only be seen by a rest word that was overtaken or frozen, which (advance law) is buried
+-- behind the copies it would have to run to come back.
+
+/-- Multi-step stale-first: the invariant holds until the first event. -/
+theorem scv_stale_first_steps {r b : Nat} : ∀ {t u : SCV}, StaleInv r b t → RS.SCV.Steps t u →
+    StaleInv r b u ∨
+    ∃ w w', RS.SCV.Steps t w ∧ StaleInv r b w ∧ SCVStep w w' ∧ StaleEvent r b w w' ∧ RS.SCV.Steps w' u := by
+  intro t u hI h
+  refine RS.Steps.rec (A := RS.SCV)
+    (motive := fun t u _ => StaleInv r b t → StaleInv r b u ∨
+      ∃ w w', RS.SCV.Steps t w ∧ StaleInv r b w ∧ SCVStep w w' ∧ StaleEvent r b w w' ∧ RS.SCV.Steps w' u)
+    ?_ ?_ h hI
+  · intro a hI; exact Or.inl hI
+  · intro a w u s rest ih hI
+    rcases scv_stale_first hI s with hw | hev
+    · rcases ih hw with hu | ⟨w₁, w₁', h1, h2, h3, h4, h5⟩
+      · exact Or.inl hu
+      · exact Or.inr ⟨w₁, w₁', RS.Steps.tail s h1, h2, h3, h4, h5⟩
+    · exact Or.inr ⟨a, w, RS.Steps.refl a, hI, s, hev, rest⟩
+
+/-- **NO GROWTH AT RELAUNCH**: a step from a stale-first state whose new head is the rest word
+gives the rest a first argument that is `var b` or free of `b`. -/
+theorem scv_relaunch_first_arg {r b : Nat} {t u : SCV} (hI : StaleInv r b t) (h : SCVStep t u)
+    (hr : SCV.sHead u = SCV.var r) :
+    ∃ x rest, SCV.sArgs u = x :: rest ∧ (x = SCV.var b ∨ SCV.hasV b x = false) := by
+  obtain ⟨hhead, i, j, hij, hri, hbj, hbare, honce, hfree⟩ := hI
+  rcases scv_spine_dichotomy h with ⟨hh, _⟩ | ⟨f, g, x, rest, hf, hcall⟩
+  · exfalso
+    rw [hh] at hr
+    rcases hhead with h1 | h1 <;> rw [h1] at hr <;> exact SCV.noConfusion hr
+  · have hTS : SCV.sArgs t = f :: g :: x :: rest := by
+      rcases hcall with ⟨_, hT, _⟩ | ⟨_, hT, _⟩ <;> exact hT
+    have hfmem : f ∈ SCV.sArgs t := by rw [hTS]; simp
+    have hxmem : x ∈ SCV.sArgs t := by rw [hTS]; simp
+    -- the new argument list is sArgs f ++ x :: _ :: rest
+    have hU : ∃ y, SCV.sArgs u = SCV.sArgs f ++ x :: y :: rest := by
+      rcases hcall with ⟨_, _, hU⟩ | ⟨_, _, hU⟩
+      · exact ⟨_, hU⟩
+      · exact ⟨_, hU⟩
+    obtain ⟨y, hUy⟩ := hU
+    cases hA : SCV.sArgs f with
+    | nil =>
+        refine ⟨x, y :: rest, by rw [hUy, hA]; rfl, ?_⟩
+        cases hxb : SCV.hasV b x
+        · exact Or.inr rfl
+        · exact Or.inl (hbare x hxmem hxb)
+    | cons z zs =>
+        refine ⟨z, zs ++ x :: y :: rest, by rw [hUy, hA]; rfl, ?_⟩
+        cases hzb : SCV.hasV b z
+        · exact Or.inr rfl
+        · exfalso
+          have hzmem : z ∈ SCV.sArgs f := by rw [hA]; simp
+          have := hbare f hfmem (scv_hasVar_spineArgs hzmem hzb)
+          rw [this] at hA
+          have hnil : SCV.sArgs (SCV.var b) = [] := rfl
+          rw [hnil] at hA
+          cases hA
+
