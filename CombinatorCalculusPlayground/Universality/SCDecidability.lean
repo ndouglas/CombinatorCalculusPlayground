@@ -13685,3 +13685,143 @@ theorem scv_c25_of_latent {r b : Nat} (L : LatentLemma r b) {t₀ t u f g x : SC
   · exact absurd hr (scv_buried_no_relaunch hBt hc)
   · exact absurd hr (scv_dead_no_relaunch hDt hc)
 
+
+
+-- ### Stage 397: THE LATENT PUSH — the residual of C25 is one spine pattern.
+-- A call from a clean state whose callee is a program CONTAINING the rest word keeps the phase
+-- space, unless it is a LATENT PUSH: an S-call whose second argument is a program free of the
+-- rest and whose third argument is a data item free of the rest (`scv_latent_call`). So the
+-- latent lemma reduces to the unreachability of the pattern `[f ∋ r program, g program, x data]`
+-- at the front of the spine (`NoLatentPush`), and C25's kernel follows from it
+-- (`scv_c25_of_no_latent_push`). The pattern's impossibility is the own-origin order.
+
+/-- The latent push pattern at the front of a state's spine. -/
+def LatentPush (r b : Nat) (t : SCV) : Prop :=
+  ∃ f g x rest, SCV.sArgs t = f :: g :: x :: rest ∧ Program b f ∧ SCV.hasV r f = true ∧
+    Program b g ∧ SCV.hasV r g = false ∧ SCV.hasV b x = true ∧ SCV.hasV r x = false
+
+/-- **THE LATENT CALL**: from a clean state, a call with a program callee containing the rest
+word keeps the phase space, unless it is a latent push. -/
+theorem scv_latent_call {r b : Nat} {t u f g x : SCV} {rest : List SCV} (hC : Clean r b t)
+    (hc : IsCall t u f g x rest) (hP : Program b f) (hfr : SCV.hasV r f = true)
+    (hnot : ¬ LatentPush r b t) :
+    Clean r b u := by
+  obtain ⟨hhead, hng, hfrz⟩ := hC
+  obtain ⟨hT, hUor, hf⟩ := hc
+  obtain ⟨hfb, hfa⟩ := hP
+  have hAfree : ∀ e ∈ SCV.sArgs f, SCV.hasV b e = false := by
+    intro e he
+    cases hh : SCV.hasV b e
+    · rfl
+    · have := scv_hasVar_spineArgs he hh; rw [hfb] at this; exact Bool.noConfusion this
+  have hheadu : SCV.sHead u = .S ∨ SCV.sHead u = .C := by rw [hf]; exact hfa
+  have hgmem : g ∈ SCV.sArgs t := by rw [hT]; simp
+  have hxmem : x ∈ SCV.sArgs t := by rw [hT]; simp
+  -- arguments of the program f are ungrown, and their r-headed members have b-free first args
+  have hAng : ∀ e ∈ SCV.sArgs f, ¬ SCV.grown r b e := by
+    intro e he hg; have h1 := hg.1; rw [hAfree e he] at h1; exact Bool.noConfusion h1
+  have hAfrz : ∀ e ∈ SCV.sArgs f, SCV.sHead e = SCV.var r → ∀ y ys, SCV.sArgs e = y :: ys → ¬ SCV.grown r b y := by
+    intro e he _ y ys hys hg
+    have hymem : y ∈ SCV.sArgs e := by rw [hys]; exact List.mem_cons_self ..
+    have h1 := scv_hasVar_spineArgs hymem hg.1
+    rw [hAfree e he] at h1; exact Bool.noConfusion h1
+  rcases hUor with hU | hU
+  · -- S-call: the new item is g x
+    have hgx : ¬ SCV.grown r b (.app g x) := by
+      intro hg
+      obtain ⟨hbgx, hrgx, hhgx⟩ := hg
+      simp only [SCV.hasV, Bool.or_eq_true] at hbgx
+      have hrg : SCV.hasV r g = false := by
+        cases hh : SCV.hasV r g
+        · rfl
+        · simp [SCV.hasV, hh] at hrgx
+      have hrx : SCV.hasV r x = false := by
+        cases hh : SCV.hasV r x
+        · rfl
+        · simp [SCV.hasV, hh] at hrgx
+      rw [scv_sHead_app] at hhgx
+      -- g is program-headed and r-free; it is ungrown at t, so it is b-free; hence x carries b
+      have hgb : SCV.hasV b g = false := by
+        cases hh : SCV.hasV b g
+        · rfl
+        · exact absurd ⟨hh, hrg, hhgx⟩ (hng g hgmem)
+      have hbx : SCV.hasV b x = true := by
+        rcases hbgx with h1 | h1
+        · rw [hgb] at h1; exact Bool.noConfusion h1
+        · exact h1
+      -- this is exactly a latent push
+      exact hnot ⟨f, g, x, rest, hT, ⟨hfb, hfa⟩, hfr, ⟨hgb, hhgx⟩, hrg, hbx, hrx⟩
+    refine ⟨hheadu, ?_, ?_⟩
+    · intro e he
+      rw [hU] at he
+      rcases scv_call_mem he with hA | rfl | rfl | hR
+      · exact hAng e hA
+      · exact hng e hxmem
+      · exact hgx
+      · exact hng e (by rw [hT]; simp [hR])
+    · intro e he hre y ys hys
+      rw [hU] at he
+      rcases scv_call_mem he with hA | rfl | rfl | hR
+      · exact hAfrz e hA hre y ys hys
+      · exact hfrz e hxmem hre y ys hys
+      · rw [scv_sHead_app] at hre
+        simp only [SCV.sArgs] at hys
+        cases hA : SCV.sArgs g with
+        | nil =>
+            rw [hA] at hys; simp only [List.nil_append, List.cons.injEq] at hys
+            obtain ⟨hyx, _⟩ := hys; subst hyx
+            exact hng _ hxmem
+        | cons z zs =>
+            rw [hA] at hys; simp only [List.cons_append, List.cons.injEq] at hys
+            obtain ⟨hyz, _⟩ := hys; subst hyz
+            exact hfrz g hgmem hre _ zs hA
+      · exact hfrz e (by rw [hT]; simp [hR]) hre y ys hys
+  · -- C-call: nothing new
+    refine ⟨hheadu, ?_, ?_⟩
+    · intro e he
+      rw [hU] at he
+      rcases scv_call_mem he with hA | rfl | rfl | hR
+      · exact hAng e hA
+      · exact hng e hxmem
+      · exact hng e hgmem
+      · exact hng e (by rw [hT]; simp [hR])
+    · intro e he hre y ys hys
+      rw [hU] at he
+      rcases scv_call_mem he with hA | rfl | rfl | hR
+      · exact hAfrz e hA hre y ys hys
+      · exact hfrz e hxmem hre y ys hys
+      · exact hfrz e hgmem hre y ys hys
+      · exact hfrz e (by rw [hT]; simp [hR]) hre y ys hys
+
+/-- No latent push along a run. -/
+def NoLatentPush (r b : Nat) (t₀ : SCV) : Prop := ∀ t, ProgRun b t₀ t → ¬ LatentPush r b t
+
+/-- The phase space is preserved along program runs free of latent pushes. -/
+theorem scv_phase_run' {r b : Nat} {t₀ : SCV} (N : NoLatentPush r b t₀) : ∀ {u : SCV},
+    Phase r b t₀ → ProgRun b t₀ u → Phase r b u := by
+  intro u hP h
+  induction h with
+  | refl => exact hP
+  | @step w u f g x rest hrun hc hprog ih =>
+      rcases ih with hC | hB | hD
+      · cases hfr : SCV.hasV r f with
+        | true => exact Or.inl (scv_latent_call hC hc hprog hfr (N w hrun))
+        | false =>
+            rcases scv_clean_call hC f g x rest hc.1 hc.2.1 hc.2.2 hprog.1 hfr hprog.2 with h1 | h1 | h1
+            · exact Or.inl h1
+            · exact Or.inr (Or.inl h1)
+            · exact Or.inr (Or.inr ⟨by rw [hc.2.2]; exact hprog.2, h1⟩)
+      · exact Or.inr (Or.inl (scv_buried_call hB hc hprog))
+      · exact Or.inr (Or.inr (scv_dead_call hD hc hprog))
+
+/-- **C25 MODULO NO LATENT PUSH**: along a program run from a clean state in which the latent push
+pattern never appears, every relaunch hands the rest an ungrown first argument. -/
+theorem scv_c25_of_no_latent_push {r b : Nat} {t₀ t u f g x : SCV} {rest : List SCV}
+    (N : NoLatentPush r b t₀) (hC : Clean r b t₀) (hrun : ProgRun b t₀ t) (hc : IsCall t u f g x rest)
+    (hr : SCV.sHead u = SCV.var r) :
+    ∀ y ys, SCV.sArgs u = y :: ys → ¬ SCV.grown r b y := by
+  rcases scv_phase_run' N (Or.inl hC) hrun with hCt | hBt | hDt
+  · exact scv_clean_relaunch' hCt hc hr
+  · exact absurd hr (scv_buried_no_relaunch hBt hc)
+  · exact absurd hr (scv_dead_no_relaunch hDt hc)
+

@@ -1424,3 +1424,12 @@ import CombinatorCalculusPlayground.Universality.OneRule
 
 /-- info: 'scv_phase_run' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms scv_phase_run
+
+/-- info: 'scv_latent_call' depends on axioms: [propext] -/
+#guard_msgs in #print axioms scv_latent_call
+
+/-- info: 'scv_phase_run'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms scv_phase_run'
+
+/-- info: 'scv_c25_of_no_latent_push' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms scv_c25_of_no_latent_push
