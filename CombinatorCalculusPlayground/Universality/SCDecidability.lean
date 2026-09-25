@@ -12415,3 +12415,56 @@ theorem sc_destructive_read (p q B' X : SCTerm) :
   (RS.StepsN.tail (SCStep.appL (SCStep.C_red B' p q))
   (@RS.StepsN.refl RS.SC _)))
 
+
+
+-- ### Stage 389: THE P/K CYCLE — pushed words that can be read back, at half speed.
+-- Two-level cells `C (C a) ·`. Two formats: F1 = `W B J⃗` (back word first), F2 = `W X B J⃗`
+-- (a scratch item, then the back word). Two instructions:
+--   PUSH g = C S g    in F1: `C (C (C S g)) W' B ⟶⁴ W' B (g B)`     push `g` onto `B`; the stale
+--                                                                  copy of `B` becomes the scratch (F2)
+--   KILL = C (C S)    in F2: `C (C (C (C S))) W' X B ⟶⁵ W' B (X B)` the back word copied to the front,
+--                                                                  the scratch killed as `X B` (F1)
+-- `X B` is dead when `X` is a two-level word: one frozen fire, then `C a B rest`, stuck. So
+-- (PUSH, KILL) is one push with only dead junk (`sc_pk_cycle`, 9 fires), and pushed words — which
+-- consist of PUSH- and KILL-cells — can be read back. But a PUSH-cell read in F2 pushes onto the
+-- scratch, so every push must be followed by a KILL: a pushed word pushes at most one cell per
+-- two cells read. THE HALVING LAW (C25 in the ledger).
+
+/-- Two-level cell. -/
+def scCell2 (a rest : SCTerm) : SCTerm := .app (.app .C (.app .C a)) rest
+/-- The push instruction. -/
+def scPush (g : SCTerm) : SCTerm := .app (.app .C .S) g
+/-- The kill instruction. -/
+def scKill : SCTerm := .app .C (.app .C .S)
+
+/-- **PUSH (F1 → F2)**: `C (C (C S g)) W' B ⟶⁴ W' B (g B)`. -/
+theorem sc_push_cell (g W' B : SCTerm) :
+    RS.SC.StepsN 4 (.app (scCell2 (scPush g) W') B) (.app (.app W' B) (.app g B)) :=
+  RS.StepsN.tail (SCStep.C_red (.app .C (scPush g)) W' B)
+  (RS.StepsN.tail (SCStep.C_red (scPush g) B W')
+  (RS.StepsN.tail (SCStep.appL (SCStep.C_red .S g W'))
+  (RS.StepsN.tail (SCStep.S_red W' g B)
+  (@RS.StepsN.refl RS.SC _))))
+
+/-- **KILL (F2 → F1)**: `C (C (C (C S))) W' X B ⟶⁵ W' B (X B)`. -/
+theorem sc_kill_cell (W' X B : SCTerm) :
+    RS.SC.StepsN 5 (.app (.app (scCell2 scKill W') X) B) (.app (.app W' B) (.app X B)) :=
+  RS.StepsN.tail (SCStep.appL (SCStep.C_red (.app .C scKill) W' X))
+  (RS.StepsN.tail (SCStep.appL (SCStep.C_red scKill X W'))
+  (RS.StepsN.tail (SCStep.appL (SCStep.C_red (.app .C .S) W' X))
+  (RS.StepsN.tail (SCStep.appL (SCStep.C_red .S X W'))
+  (RS.StepsN.tail (SCStep.S_red W' X B)
+  (@RS.StepsN.refl RS.SC _)))))
+
+/-- **THE CYCLE**: a PUSH-cell over a KILL-cell pushes `g` and leaves the stale copy dead:
+`C (C (C S g)) (C (C (C (C S))) W'') B ⟶⁹ W'' (g B) (B (g B))`. -/
+theorem sc_pk_cycle (g W'' B : SCTerm) :
+    RS.SC.StepsN 9 (.app (scCell2 (scPush g) (scCell2 scKill W'')) B)
+      (.app (.app W'' (.app g B)) (.app B (.app g B))) :=
+  RS.StepsN.trans (sc_push_cell g (scCell2 scKill W'') B) (sc_kill_cell W'' B (.app g B))
+
+/-- The killed scratch is dead: a two-level word applied to one argument fires once and stops. -/
+theorem sc_killed_is_dead (a rest B : SCTerm) :
+    SCStep (.app (scCell2 a rest) B) (.app (.app (.app .C a) B) rest) :=
+  SCStep.C_red (.app .C a) rest B
+

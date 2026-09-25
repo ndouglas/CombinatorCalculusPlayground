@@ -1,0 +1,53 @@
+== P then K, front word of two cells over core x, back word B0 ==
+    C (C (C S (C (C p1)))) (C (C (C (C S))) x) B0 J
+    C (C S (C (C p1))) B0 (C (C (C (C S))) x) J
+    C S (C (C p1)) (C (C (C (C S))) x) B0 J
+    S (C (C (C (C S))) x) (C (C p1)) B0 J
+    C (C (C (C S))) x B0 (C (C p1) B0) J
+    C (C (C S)) B0 x (C (C p1) B0) J
+    C (C S) x B0 (C (C p1) B0) J
+    C S B0 x (C (C p1) B0) J
+    S x B0 (C (C p1) B0) J
+    x (C (C p1) B0) (B0 (C (C p1) B0)) J
+== INSERT(h), K, K ==
+    C (C (C (C (C (C S))) (C (C (C (C S))) x))) (C (C p2)) B0 J
+    C (C (C (C (C S))) (C (C (C (C S))) x)) B0 (C (C p2)) J
+    C (C (C (C S))) (C (C (C (C S))) x) (C (C p2)) B0 J
+    C (C (C S)) (C (C p2)) (C (C (C (C S))) x) B0 J
+    C (C S) (C (C (C (C S))) x) (C (C p2)) B0 J
+    C S (C (C p2)) (C (C (C (C S))) x) B0 J
+    S (C (C (C (C S))) x) (C (C p2)) B0 J
+    C (C (C (C S))) x B0 (C (C p2) B0) J
+    C (C (C S)) B0 x (C (C p2) B0) J
+    C (C S) x B0 (C (C p2) B0) J
+    C S B0 x (C (C p2) B0) J
+    S x B0 (C (C p2) B0) J
+    x (C (C p2) B0) (B0 (C (C p2) B0)) J
+== reading a PUSHED word: cells P(g1), K, P(g2), K over core C, back word y (F1) ==
+    C (C (C S (C (C p1)))) (C (C (C (C S))) (C (C (C S (C (C p2)))) (C (C (C (C S))) C))) y J
+    C (C S (C (C p1))) y (C (C (C (C S))) (C (C (C S (C (C p2)))) (C (C (C (C S))) C))) J
+    C S (C (C p1)) (C (C (C (C S))) (C (C (C S (C (C p2)))) (C (C (C (C S))) C))) y J
+    S (C (C (C (C S))) (C (C (C S (C (C p2)))) (C (C (C (C S))) C))) (C (C p1)) y J
+    C (C (C (C S))) (C (C (C S (C (C p2)))) (C (C (C (C S))) C)) y (C (C p1) y) J
+    C (C (C S)) y (C (C (C S (C (C p2)))) (C (C (C (C S))) C)) (C (C p1) y) J
+    C (C S) (C (C (C S (C (C p2)))) (C (C (C (C S))) C)) y (C (C p1) y) J
+    C S y (C (C (C S (C (C p2)))) (C (C (C (C S))) C)) (C (C p1) y) J
+    S (C (C (C S (C (C p2)))) (C (C (C (C S))) C)) y (C (C p1) y) J
+    C (C (C S (C (C p2)))) (C (C (C (C S))) C) (C (C p1) y) (y (C (C p1) y)) J
+    C (C S (C (C p2))) (C (C p1) y) (C (C (C (C S))) C) (y (C (C p1) y)) J
+    C S (C (C p2)) (C (C (C (C S))) C) (C (C p1) y) (y (C (C p1) y)) J
+    S (C (C (C (C S))) C) (C (C p2)) (C (C p1) y) (y (C (C p1) y)) J
+    C (C (C (C S))) C (C (C p1) y) (C (C p2) (C (C p1) y)) (y (C (C p1) y)) J
+    C (C (C S)) (C (C p1) y) C (C (C p2) (C (C p1) y)) (y (C (C p1) y)) J
+    C (C S) C (C (C p1) y) (C (C p2) (C (C p1) y)) (y (C (C p1) y)) J
+    C S (C (C p1) y) C (C (C p2) (C (C p1) y)) (y (C (C p1) y)) J
+    S C (C (C p1) y) (C (C p2) (C (C p1) y)) (y (C (C p1) y)) J
+    C (C (C p2) (C (C p1) y)) (C (C p1) y (C (C p2) (C (C p1) y))) (y (C (C p1) y)) J
+    C (C p2) (C (C p1) y) (y (C (C p1) y)) (C (C p1) y (C (C p2) (C (C p1) y))) J
+    C p2 (y (C (C p1) y)) (C (C p1) y) (C (C p1) y (C (C p2) (C (C p1) y))) J
+== a P cell read in F2 pushes onto the scratch (why K is forced) ==
+    C (C (C S (C (C p1)))) x X B J
+    C (C S (C (C p1))) X x B J
+    C S (C (C p1)) x X B J
+    S x (C (C p1)) X B J
+    x X (C (C p1) X) B J

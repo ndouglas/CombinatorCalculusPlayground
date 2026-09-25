@@ -1376,3 +1376,12 @@ import CombinatorCalculusPlayground.Universality.OneRule
 
 /-- info: 'sc_destructive_read' does not depend on any axioms -/
 #guard_msgs in #print axioms sc_destructive_read
+
+/-- info: 'sc_push_cell' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_push_cell
+
+/-- info: 'sc_kill_cell' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_kill_cell
+
+/-- info: 'sc_pk_cycle' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_pk_cycle
