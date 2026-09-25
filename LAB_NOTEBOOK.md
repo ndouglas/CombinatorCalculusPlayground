@@ -8888,3 +8888,13 @@ incremental value.
   the rest is behind data; the clearing move `S c D r → c r (D r)` handles one data item but
   not two. Next formal target: the second invariant "at least two data items ahead of the rest
   after any push in that phase".
+
+## 2026-09-25 — Stage 394: the buried law
+
+- Two hundred seventy-six autonomous stages (119–394). Formalized the data count ahead of the
+  rest (`SCV.dcount`, `Bool.toNat`-based to avoid `if`), non-erasure of variables through steps,
+  the containment-preserving mutation lemma, and the one-step and iterated buried laws.
+  Footprint [propext, Quot.sound]; `simp` was kept out of the arithmetic (Classical leaks).
+- C25 now has two of its three clauses formal: the stale-first phase (392–393) and the buried
+  phase (394). The remaining bridge — exactly one data item ahead of a bare rest — is a third
+  one-step lemma of the same kind; recorded as the next target.

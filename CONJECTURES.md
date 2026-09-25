@@ -9944,3 +9944,27 @@ callee is data (re-executing output) or by the one clearing move `S c D r → c 
 nests one data item over a copy of the rest. A full proof of C25 is a second invariant for that
 phase — the count of data items ahead of the rest never drops from two — and it is the next
 formal target; no counterexample was found by hand.
+
+### Stage 394: THE BURIED LAW (pinned) — the residual of C25 closed for the overtaken phase
+
+`Buried r b t`: the head is an atom; among the spine arguments, the first one containing the rest
+word `r` sits at index `p`, and at least two of the arguments before it contain the back word `b`
+(`SCV.dcount`). A PROGRAM STEP is one whose callee, if it is a call, is free of `b` and has an
+atomic head. `scv_buried_step`: a program step preserves `Buried`; `scv_buried_steps`: so does any
+run of program steps; `scv_buried_not_relaunched`: a buried state's head is never `var r`.
+Footprint [propext, Quot.sound]. The proof is the advance law in disguise: a call consumes the
+first three arguments; the callee is a program so it carries no `b` and no `r`; the second and
+third arguments are laid down again ahead of the rest, so the data count ahead of `r` never
+drops; and non-erasure (`scv_step_hasV_iff`) keeps every containment fact through mutations.
+
+C25's proof structure is now: (i) stale-first phase — while the rest is ahead of the back word
+the invariant holds until the first event, a relaunch hands the rest no grown word, and the
+first copy of the back word has the rest as `f` (stale-first) or `g` (freeze)
+[`scv_stale_first`, `scv_stale_first_steps`, `scv_relaunch_first_arg`]; (ii) buried phase — once
+two data items are ahead of the rest, no program run relaunches it [`scv_buried_steps`]. What
+connects them is the bridge: after an overtake (`h b r`, one data item ahead) a push puts a
+second data item ahead (buried), and the only other moves keep one item ahead or clear it by
+nesting it over a copy of the rest, `S c D r → c r (D r)`, after which no bare back word exists
+and no cell can be pushed onto it. The bridge is one more one-step lemma over the same
+invariants (a state with exactly one data item ahead of a bare rest either stays so, becomes
+buried, or clears with the back word consumed); it is the last unformalized clause of C25.
