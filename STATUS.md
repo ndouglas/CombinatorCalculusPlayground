@@ -1097,7 +1097,10 @@ proof would make {S,C} reachability DECIDABLE via the frontier
 equivalence. THE LINE (Stage 255, `sc_mt5T_line`): the
 climber's reachable set is totally ordered by reduction — one infinite
 road; corridors are lines, storms are trees that never descend, and
-confluence makes even the trees rejoin. FORK B, destructive read (Stage 388b): `C (C C p) q B' X ⟶³ B' q p X`
+confluence makes even the trees rejoin. FORK B, THE P/K CYCLE (Stage 389): two-level cells with PUSH = `C S g`
+(F1 → F2) and KILL = `C (C S)` (F2 → F1) push one cell with dead junk and pushed words CAN be read
+back (`sc_push_cell`, `sc_kill_cell`, `sc_pk_cycle`). Price: C25 THE HALVING LAW — every push needs
+a kill, a pushed word pushes at most half its length, the two-word machine halts. FORK B, destructive read (Stage 388b): `C (C C p) q B' X ⟶³ B' q p X`
 (`sc_destructive_read`) reads a pushed word down to its symbols as an item stack, innermost on top;
 the rebuild into an own-rest word is blocked by THE TWIN BETWEEN — every wrapping copy leaves its
 stale copy between the live word and the next item (no rest-last own-rest cell ≤ 9 leaves). FORK B, the item stack (Stage 388): the inserting cell `C (C W') A`

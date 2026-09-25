@@ -9826,3 +9826,38 @@ past the item. So the pushed word can be read (destructively) and the front word
 the read symbols cannot be re-nested without the stale copies accumulating between the live word
 and its input. This is the sharpest form of the wall reached: THE TWIN BETWEEN — after every
 copy the stale copy sits between the live word and what it needs next.
+
+### Stage 389: THE P/K CYCLE (pinned) and C25, THE HALVING LAW — pushed words read back at half speed
+
+The twin between has a partial answer: kill the stale copy with the NEXT read. Two-level cells
+`C (C a) ·`, two formats — F1 `W B J⃗` (back word first) and F2 `W X B J⃗` (a scratch item, then
+the back word) — and two instructions:
+
+    PUSH g = C S g      F1 → F2   C (C (C S g)) W' B     ⟶⁴  W' B (g B)        (`sc_push_cell`)
+    KILL   = C (C S)    F2 → F1   C (C (C (C S))) W' X B ⟶⁵  W' B (X B)        (`sc_kill_cell`)
+
+PUSH lays `g B` down behind the copied back word; the stale copy is the scratch. KILL copies the
+back word to the front and pushes the scratch onto it as `X B`, which is dead when `X` is a
+two-level word (`sc_killed_is_dead`: one frozen fire, then stuck). So (PUSH, KILL) is one push
+with nothing but dead junk (`sc_pk_cycle`, 9 fires), all cells are normal forms, and — the point —
+pushed words consist of PUSH- and KILL-cells, which are external-rest, and CAN BE READ BACK
+(`probes/stage389_pk_cycle.py` reads a pushed word of four cells and hands off through the core).
+Own-rest front words may also use INSERT h (`sc_insert_cell`) followed by two KILLs.
+
+C25, THE HALVING LAW. A PUSH-cell read in F2 pushes onto the scratch (verified), and no
+instruction ≤ 8 leaves reads a cell in F2 and pushes onto the back word (Stage 387 census; the
+ordering argument: the scratch can be swapped one place or made S's `g`, never passed). So every
+push must be followed by a KILL, which pushes nothing: a word of external-rest cells pushes at
+most one cell per two cells read. A front word of `2m` cells yields a back word of `m` cells, which
+yields `m/2`: every run of the two-word machine halts after logarithmically many rounds. This is
+the constructive content of C22 in the queue encoding: the copy that every push makes must be
+paid for with a read, and reads are the only budget.
+
+What would refute C25: a two-level instruction that, read in F2, relaunches the rest with the
+back word grown and the scratch dead behind it; or a pushed structure whose single read yields
+two pushes (a frozen pair `C (C a) (C (C a')) B` yields one). Both are searchable and both are
+empty at ≤ 8 leaves.
+
+Also noted: the core handoff needs a fresh back word. `C C h` as core gives `B_new J h` (F2 with a
+dead scratch and `h` as the new back word), but `h` must contain the next core: fresh cores
+cannot be created, only nested in advance or copied.

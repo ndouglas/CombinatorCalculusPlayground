@@ -8824,3 +8824,23 @@ incremental value.
   stale-copy-between wall; recorded in the ledger as "the twin between". Mill road closed for
   this session: five gadgets pinned (insert layer, read-and-push, flip, inserting cell + handoff,
   destructive read), one wall sharpened.
+
+## 2026-09-25 — Stage 389: the P/K cycle; the halving law
+
+- Two hundred seventy-one autonomous stages (119–389). New idea after the twin-between wall:
+  let the next read kill the stale copy. Derived PUSH = `C S g` (F1 → F2) and KILL = `C (C S)`
+  (F2 → F1) for two-level cells; verified by simulation (`probes/stage389_pk_cycle.py`): P,K and
+  INSERT,K,K each push one cell with dead junk; a pushed word of P/K cells reads back and hands
+  off through its core. Pinned `sc_push_cell`, `sc_kill_cell`, `sc_pk_cycle`, `sc_killed_is_dead`.
+- The price is C25, the halving law: a P-cell read in F2 pushes onto the scratch, so every push
+  needs a K, and a pushed word pushes ≤ half its length — the two-word machine halts. Frozen
+  pairs `C (C a) (C (C a')) B` (one S-fire pushes two cells) were checked by hand: reading the
+  pair yields one push, then a K is needed again.
+- Handoff: the core `C C h` yields F2 with `h` as the new back word, but cores cannot be
+  created fresh. Recorded.
+- Ranking for Stage 390: (1) formalize C25's kernel — "an F2 read cannot push onto the back
+  word" — as a theorem about two-level cells with the spine dichotomy (the scratch is external
+  #1 and `S f g x` needs `x` = the back word as external #1 after the head's own args; only a
+  `C S` trick can consume the scratch, and it makes the scratch `g`); (2) a census of frozen
+  multi-cell pushes (`C (C a) P B` with `P` a payload) for two pushes per read; (3) the mill's
+  turnover as the source of fresh cores (it copies `M` thrice — the copies could be cores).
