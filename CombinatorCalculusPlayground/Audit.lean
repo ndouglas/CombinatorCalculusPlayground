@@ -1400,3 +1400,12 @@ import CombinatorCalculusPlayground.Universality.OneRule
 
 /-- info: 'scv_relaunch_first_arg' depends on axioms: [propext] -/
 #guard_msgs in #print axioms scv_relaunch_first_arg
+
+/-- info: 'scv_buried_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms scv_buried_step
+
+/-- info: 'scv_buried_steps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms scv_buried_steps
+
+/-- info: 'scv_buried_not_relaunched' depends on axioms: [propext] -/
+#guard_msgs in #print axioms scv_buried_not_relaunched

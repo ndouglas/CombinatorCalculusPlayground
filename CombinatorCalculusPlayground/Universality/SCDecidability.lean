@@ -12949,3 +12949,243 @@ theorem scv_relaunch_first_arg {r b : Nat} {t u : SCV} (hI : StaleInv r b t) (h 
           rw [hnil] at hA
           cases hA
 
+
+
+-- ### Stage 394: THE BURIED LAW — two data items ahead of the rest are never cleared.
+-- A DATA item is a spine argument containing the back word `b`. Let `p` be the index of the first
+-- spine argument containing the rest word `r`. `Buried r b t`: the head is an atom and at least
+-- two data items sit at indices below `p`. A step whose callee (the call's first argument) is a
+-- program — free of `b`, with an atomic head — preserves `Buried`, and a buried state never has
+-- `var r` as its head: the rest cannot be relaunched without running data. Together with the
+-- stale-first law (Stages 392–393) this is the halving law's mechanism: a push while the rest is
+-- ahead relaunches stale-first or freezes the rest; a push after the back word overtook the rest
+-- buries it.
+
+/-- Non-erasure: a step preserves every variable occurrence. -/
+theorem scv_step_hasV_iff {i : Nat} {t u : SCV} (h : SCVStep t u) : SCV.hasV i u = SCV.hasV i t := by
+  induction h with
+  | S_red f g x =>
+      simp only [SCV.hasV]
+      cases SCV.hasV i f <;> cases SCV.hasV i g <;> cases SCV.hasV i x <;> rfl
+  | C_red x y z =>
+      simp only [SCV.hasV]
+      cases SCV.hasV i x <;> cases SCV.hasV i y <;> cases SCV.hasV i z <;> rfl
+  | appL _ ih => simp only [SCV.hasV]; rw [ih]
+  | appR _ ih => simp only [SCV.hasV]; rw [ih]
+
+/-- A mutation keeps every variable-containment fact in place. -/
+theorem scvStepAt_hasV {l l' : List SCV} (h : scvStepAt l l') :
+    l'.length = l.length ∧ ∀ (n i : Nat) (e' : SCV), l'[n]? = some e' →
+      ∃ e, l[n]? = some e ∧ SCV.hasV i e' = SCV.hasV i e := by
+  induction h with
+  | @head a a' l s =>
+      refine ⟨rfl, ?_⟩
+      intro n i e' hn
+      cases n with
+      | zero =>
+          simp only [List.getElem?_cons_zero, Option.some.injEq] at hn
+          exact ⟨a, rfl, hn ▸ scv_step_hasV_iff s⟩
+      | succ n => exact ⟨e', by rw [List.getElem?_cons_succ]; rw [List.getElem?_cons_succ] at hn; exact hn, rfl⟩
+  | @tail a l l' _ ih =>
+      refine ⟨by simp only [List.length_cons, ih.1], ?_⟩
+      intro n i e' hn
+      cases n with
+      | zero => exact ⟨e', by rw [List.getElem?_cons_zero] at hn ⊢; exact hn, rfl⟩
+      | succ n =>
+          rw [List.getElem?_cons_succ] at hn
+          obtain ⟨e, he, hh⟩ := ih.2 n i e' hn
+          exact ⟨e, by rw [List.getElem?_cons_succ]; exact he, hh⟩
+
+/-- Count of data items among the first `n` arguments. -/
+def SCV.dcount (b : Nat) : List SCV → Nat → Nat
+  | _, 0 => 0
+  | [], _ + 1 => 0
+  | e :: l, n + 1 => (SCV.hasV b e).toNat + SCV.dcount b l n
+
+/-- **Buried**: an atomic head; the first `p` arguments are free of `r`, the `p`-th contains `r`,
+and at least two of the first `p` contain `b`. -/
+def Buried (r b : Nat) (t : SCV) : Prop :=
+  (SCV.sHead t = .S ∨ SCV.sHead t = .C) ∧
+  ∃ p : Nat, (∀ n < p, ∀ e, (SCV.sArgs t)[n]? = some e → SCV.hasV r e = false) ∧
+    (∃ e, (SCV.sArgs t)[p]? = some e ∧ SCV.hasV r e = true) ∧
+    2 ≤ SCV.dcount b (SCV.sArgs t) p
+
+theorem scv_dcount_zero_of_free (b : Nat) : ∀ (A : List SCV), (∀ e ∈ A, SCV.hasV b e = false) → SCV.dcount b A A.length = 0
+  | [], _ => rfl
+  | e :: A, h => by
+      simp only [List.length_cons, SCV.dcount]
+      rw [h e (List.mem_cons_self ..), scv_dcount_zero_of_free b A (fun e' he' => h e' (List.mem_cons_of_mem _ he'))]
+      rfl
+
+theorem scv_dcount_append_cons2 (b : Nat) : ∀ (A : List SCV) (x y : SCV) (rest : List SCV) (k : Nat),
+    SCV.dcount b (A ++ x :: y :: rest) (A.length + (k + 2)) =
+      SCV.dcount b A A.length + ((SCV.hasV b x).toNat + ((SCV.hasV b y).toNat + SCV.dcount b rest k))
+  | [], x, y, rest, k => by simp only [List.nil_append, List.length_nil, Nat.zero_add, SCV.dcount]
+  | e :: A, x, y, rest, k => by
+      simp only [List.cons_append, List.length_cons]
+      rw [show A.length + 1 + (k + 2) = (A.length + (k + 2)) + 1 from by omega]
+      simp only [SCV.dcount]
+      rw [scv_dcount_append_cons2 b A x y rest k]; omega
+
+theorem scv_dcount_cons3 (b : Nat) (f g x : SCV) (rest : List SCV) (k : Nat) :
+    SCV.dcount b (f :: g :: x :: rest) (k + 3) =
+      (SCV.hasV b f).toNat + ((SCV.hasV b g).toNat + ((SCV.hasV b x).toNat + SCV.dcount b rest k)) := by
+  simp only [SCV.dcount]
+
+/-- dcount only depends on containment, position by position. -/
+theorem scv_dcount_congr (b : Nat) : ∀ (l l' : List SCV) (n : Nat),
+    l'.length = l.length →
+    (∀ (m : Nat) (e' : SCV), l'[m]? = some e' → ∃ e, l[m]? = some e ∧ SCV.hasV b e' = SCV.hasV b e) →
+    SCV.dcount b l' n = SCV.dcount b l n
+  | [], [], _, _, _ => rfl
+  | [], _ :: _, _, h, _ => by simp only [List.length_cons, List.length_nil] at h; exact absurd h (Nat.succ_ne_zero _)
+  | _ :: _, [], _, h, _ => by simp only [List.length_cons, List.length_nil] at h; exact absurd h.symm (Nat.succ_ne_zero _)
+  | e :: l, e' :: l', 0, _, _ => rfl
+  | e :: l, e' :: l', n + 1, hlen, hc => by
+      simp only [SCV.dcount]
+      obtain ⟨e₀, he₀, hh⟩ := hc 0 e' rfl
+      simp only [List.getElem?_cons_zero, Option.some.injEq] at he₀
+      subst he₀
+      simp only [List.length_cons] at hlen
+      rw [hh, scv_dcount_congr b l l' n (Nat.succ.inj hlen)
+        (fun m e'' hm => by
+          obtain ⟨e₁, he₁, hh₁⟩ := hc (m + 1) e'' (by rw [List.getElem?_cons_succ]; exact hm)
+          rw [List.getElem?_cons_succ] at he₁
+          exact ⟨e₁, he₁, hh₁⟩)]
+
+/-- Where an index falls in `A ++ x :: y :: rest`. -/
+theorem getElem?_app2_index (A : List SCV) (x y : SCV) (rest : List SCV) (n : Nat) (e : SCV)
+    (h : (A ++ x :: y :: rest)[n]? = some e) :
+    (n < A.length ∧ e ∈ A) ∨ (n = A.length ∧ e = x) ∨ (n = A.length + 1 ∧ e = y) ∨
+      ∃ m, n = A.length + 2 + m ∧ rest[m]? = some e := by
+  rcases Nat.lt_or_ge n A.length with hlt | hge
+  · rw [List.getElem?_append_left hlt] at h
+    exact Or.inl ⟨hlt, List.mem_of_getElem? h⟩
+  · rw [List.getElem?_append_right hge] at h
+    generalize hm : n - A.length = m at h
+    rcases m with _ | _ | d
+    · simp only [List.getElem?_cons_zero, Option.some.injEq] at h
+      exact Or.inr (Or.inl ⟨by omega, h.symm⟩)
+    · simp only [List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at h
+      exact Or.inr (Or.inr (Or.inl ⟨by omega, h.symm⟩))
+    · simp only [List.getElem?_cons_succ] at h
+      exact Or.inr (Or.inr (Or.inr ⟨d, by omega, h⟩))
+
+theorem bool_toNat_or_ge (a c : Bool) : a.toNat ≤ (a || c).toNat := by
+  cases a <;> cases c <;> decide
+
+/-- **THE BURIED LAW (one step)**: a step whose callee is a program preserves `Buried`. -/
+theorem scv_buried_step {r b : Nat} {t u : SCV} (hB : Buried r b t) (h : SCVStep t u)
+    (hcallee : ∀ f g x rest, SCV.sArgs t = f :: g :: x :: rest →
+        (SCV.sArgs u = SCV.sArgs f ++ x :: .app g x :: rest ∨ SCV.sArgs u = SCV.sArgs f ++ x :: g :: rest) →
+        SCV.hasV b f = false ∧ (SCV.sHead f = .S ∨ SCV.sHead f = .C)) :
+    Buried r b u := by
+  obtain ⟨hhead, p, hfree, ⟨er, her, hrr⟩, hcnt⟩ := hB
+  rcases scv_spine_dichotomy h with ⟨hh, hst⟩ | ⟨f, g, x, rest, hf, hcall⟩
+  · obtain ⟨hlen, hpos⟩ := scvStepAt_hasV hst
+    refine ⟨by rw [hh]; exact hhead, p, ?_, ?_, ?_⟩
+    · intro n hn e he
+      obtain ⟨e₀, he₀, hh₀⟩ := hpos n r e he
+      rw [hh₀]; exact hfree n hn e₀ he₀
+    · have hlt : p < (SCV.sArgs u).length := by
+        rw [hlen]; exact (List.getElem?_eq_some_iff.mp her).1
+      have he' : (SCV.sArgs u)[p]? = some ((SCV.sArgs u)[p]) := List.getElem?_eq_getElem hlt
+      obtain ⟨e₀, he₀, hh₀⟩ := hpos p r _ he'
+      rw [her] at he₀
+      simp only [Option.some.injEq] at he₀
+      subst he₀
+      exact ⟨_, he', by rw [hh₀]; exact hrr⟩
+    · rw [scv_dcount_congr b (SCV.sArgs t) (SCV.sArgs u) p hlen (fun m e' hm => hpos m b e' hm)]
+      exact hcnt
+  · have hTS : SCV.sArgs t = f :: g :: x :: rest := by
+      rcases hcall with ⟨_, hT, _⟩ | ⟨_, hT, _⟩ <;> exact hT
+    have hUor : SCV.sArgs u = SCV.sArgs f ++ x :: .app g x :: rest ∨ SCV.sArgs u = SCV.sArgs f ++ x :: g :: rest := by
+      rcases hcall with ⟨_, _, hU⟩ | ⟨_, _, hU⟩
+      · exact Or.inl hU
+      · exact Or.inr hU
+    obtain ⟨hfb, hfhead⟩ := hcallee f g x rest hTS hUor
+    rw [hTS] at hfree her hcnt
+    -- p ≥ 3: otherwise f or g must carry b twice among two slots, contradicting hfb
+    have hp3 : 3 ≤ p := by
+      rcases p with _ | _ | _ | k
+      · simp only [SCV.dcount] at hcnt; omega
+      · simp only [SCV.dcount] at hcnt
+        rw [hfb] at hcnt
+        simp only [Bool.toNat_false, Nat.zero_add] at hcnt
+        omega
+      · simp only [SCV.dcount, Nat.add_zero] at hcnt
+        rw [hfb] at hcnt
+        have := Bool.toNat_le (SCV.hasV b g)
+        simp only [Bool.toNat_false, Nat.zero_add] at hcnt
+        omega
+      · omega
+    obtain ⟨k, rfl⟩ : ∃ k, p = k + 3 := ⟨p - 3, by omega⟩
+    have hfr : SCV.hasV r f = false := hfree 0 (by omega) f rfl
+    have hgr : SCV.hasV r g = false := hfree 1 (by omega) g rfl
+    have hxr : SCV.hasV r x = false := hfree 2 (by omega) x rfl
+    have hrestr : ∀ m < k, ∀ e, rest[m]? = some e → SCV.hasV r e = false :=
+      fun m hm e he => hfree (m + 3) (by omega) e (by simpa using he)
+    simp only [List.getElem?_cons_succ] at her
+    rw [scv_dcount_cons3, hfb] at hcnt
+    simp only [Bool.toNat_false, Nat.zero_add] at hcnt
+    -- the new state
+    have hheadu : SCV.sHead u = .S ∨ SCV.sHead u = .C := by rw [hf]; exact hfhead
+    have hAfree : ∀ e ∈ SCV.sArgs f, SCV.hasV b e = false := by
+      intro e he
+      cases hh : SCV.hasV b e
+      · rfl
+      · have := scv_hasVar_spineArgs he hh; rw [hfb] at this; exact Bool.noConfusion this
+    have hArfree : ∀ e ∈ SCV.sArgs f, SCV.hasV r e = false := by
+      intro e he
+      cases hh : SCV.hasV r e
+      · rfl
+      · have := scv_hasVar_spineArgs he hh; rw [hfr] at this; exact Bool.noConfusion this
+    have hA0 : SCV.dcount b (SCV.sArgs f) (SCV.sArgs f).length = 0 := scv_dcount_zero_of_free b _ hAfree
+    -- generic finish for y ∈ {g x, g}
+    have finish : ∀ y, SCV.sArgs u = SCV.sArgs f ++ x :: y :: rest → SCV.hasV r y = false →
+        (SCV.hasV b g).toNat ≤ (SCV.hasV b y).toNat → Buried r b u := by
+      intro y hU hyr hyb
+      refine ⟨hheadu, (SCV.sArgs f).length + (k + 2), ?_, ?_, ?_⟩
+      · intro n hn e he
+        rw [hU] at he
+        rcases getElem?_app2_index _ _ _ _ _ _ he with ⟨_, hm⟩ | ⟨_, rfl⟩ | ⟨_, rfl⟩ | ⟨m, hnm, hme⟩
+        · exact hArfree e hm
+        · exact hxr
+        · exact hyr
+        · exact hrestr m (by omega) e hme
+      · refine ⟨er, ?_, hrr⟩
+        rw [hU, show (SCV.sArgs f).length + (k + 2) = (SCV.sArgs f).length + 2 + k from by omega,
+          getElem?_app2_rest]
+        exact her
+      · rw [hU, scv_dcount_append_cons2, hA0]
+        omega
+    rcases hUor with hU | hU
+    · exact finish _ hU (by simp only [SCV.hasV, hgr, hxr, Bool.or_self]) (by simp only [SCV.hasV]; exact bool_toNat_or_ge _ _)
+    · exact finish _ hU hgr (Nat.le_refl _)
+
+/-- A buried state's head is never the rest word. -/
+theorem scv_buried_not_relaunched {r b : Nat} {t : SCV} (hB : Buried r b t) : SCV.sHead t ≠ SCV.var r := by
+  rcases hB.1 with h | h <;> rw [h] <;> exact fun h' => SCV.noConfusion h'
+
+/-- A step is a PROGRAM CALL if, whenever it is a call, its callee is free of `b` with an atomic
+head. -/
+def ProgramStep (b : Nat) (t u : SCV) : Prop :=
+  ∀ f g x rest, SCV.sArgs t = f :: g :: x :: rest →
+    (SCV.sArgs u = SCV.sArgs f ++ x :: .app g x :: rest ∨ SCV.sArgs u = SCV.sArgs f ++ x :: g :: rest) →
+    SCV.hasV b f = false ∧ (SCV.sHead f = .S ∨ SCV.sHead f = .C)
+
+/-- **THE BURIED LAW (iterated)**: along a run of program steps, a buried rest stays buried, so it
+is never relaunched. -/
+theorem scv_buried_steps {r b : Nat} : ∀ {t u : SCV}, Buried r b t → RS.SCV.Steps t u →
+    (∀ w w', RS.SCV.Steps t w → SCVStep w w' → RS.SCV.Steps w' u → ProgramStep b w w') →
+    Buried r b u := by
+  intro t u hB h
+  refine RS.Steps.rec (A := RS.SCV)
+    (motive := fun t u _ => Buried r b t →
+      (∀ w w', RS.SCV.Steps t w → SCVStep w w' → RS.SCV.Steps w' u → ProgramStep b w w') → Buried r b u)
+    ?_ ?_ h hB
+  · intro a hB _; exact hB
+  · intro a w u s rest ih hB hP
+    have hw : Buried r b w := scv_buried_step hB s (hP a w (RS.Steps.refl a) s rest)
+    exact ih hw (fun w₁ w₁' h1 h2 h3 => hP w₁ w₁' (RS.Steps.tail s h1) h2 h3)
+
