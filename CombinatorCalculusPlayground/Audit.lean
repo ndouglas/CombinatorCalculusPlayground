@@ -1388,3 +1388,9 @@ import CombinatorCalculusPlayground.Universality.OneRule
 
 /-- info: 'sc_advance_law' depends on axioms: [propext] -/
 #guard_msgs in #print axioms sc_advance_law
+
+/-- info: 'scv_spine_dichotomy' depends on axioms: [propext] -/
+#guard_msgs in #print axioms scv_spine_dichotomy
+
+/-- info: 'scv_stale_first' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms scv_stale_first

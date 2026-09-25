@@ -12499,3 +12499,386 @@ theorem sc_advance_law {t u : SCTerm} (h : SCStep t u) (f g x : SCTerm) (rest : 
       obtain ⟨rfl, rfl, rfl, rfl⟩ := hT'
       exact Or.inr hU
 
+
+
+-- ### Stage 392: THE STALE-FIRST LAW over variable terms (the kernel of C25, one step).
+-- Over `SCV` (variables never fire) the spine dichotomy ports verbatim. Invariant `StaleInv r b t`:
+-- the spine head is an atom, the spine arguments split as `E₁ ++ var b :: E₂` with `var r ∈ E₁`
+-- (the rest word ahead of the back word), and `b` occurs nowhere else. One step from such a term
+-- either preserves the invariant or is one of five EVENTS: the head becomes a variable
+-- (a relaunch if it is `r`, the back word running if it is `b`); the back word is nested as the
+-- `g` of an S-call; the rest is frozen as the `g` of an S-call; the back word is COPIED — and then
+-- the rest is the call's `f` or `g`, so the relaunch is stale-first or the rest is frozen; or the
+-- back word overtakes the rest by a C-call `C f r b → f b r`.
+
+namespace SCV
+def sHead : SCV → SCV
+  | .app f _ => sHead f
+  | t => t
+def sArgs : SCV → List SCV
+  | .app f x => sArgs f ++ [x]
+  | _ => []
+def hasV (i : Nat) : SCV → Bool
+  | .var j => i == j
+  | .app f x => hasV i f || hasV i x
+  | _ => false
+end SCV
+
+inductive scvStepAt : List SCV → List SCV → Prop
+  | head {a a' : SCV} {l : List SCV} : SCVStep a a' → scvStepAt (a :: l) (a' :: l)
+  | tail {a : SCV} {l l' : List SCV} : scvStepAt l l' → scvStepAt (a :: l) (a :: l')
+
+theorem scvStepAt_append {l l' m : List SCV} (h : scvStepAt l l') :
+    scvStepAt (l ++ m) (l' ++ m) := by
+  induction h with
+  | head s => exact scvStepAt.head s
+  | tail _ ih => exact scvStepAt.tail ih
+
+theorem scvStepAt_last {y y' : SCV} (l : List SCV) (h : SCVStep y y') :
+    scvStepAt (l ++ [y]) (l ++ [y']) := by
+  induction l with
+  | nil => exact scvStepAt.head h
+  | cons a l ih => exact scvStepAt.tail ih
+
+theorem scv_spine_dichotomy {t u : SCV} (h : SCVStep t u) :
+    (SCV.sHead u = SCV.sHead t ∧ scvStepAt (SCV.sArgs t) (SCV.sArgs u)) ∨
+    (∃ f g x rest,
+      SCV.sHead u = SCV.sHead f ∧
+      ((SCV.sHead t = .S ∧ SCV.sArgs t = f :: g :: x :: rest ∧
+        SCV.sArgs u = SCV.sArgs f ++ x :: .app g x :: rest) ∨
+       (SCV.sHead t = .C ∧ SCV.sArgs t = f :: g :: x :: rest ∧
+        SCV.sArgs u = SCV.sArgs f ++ x :: g :: rest))) := by
+  induction h with
+  | S_red f g x =>
+      refine .inr ⟨f, g, x, [], rfl, .inl ⟨rfl, ?_, ?_⟩⟩
+      · show SCV.sArgs (.app (.app (.app .S f) g) x) = [f, g, x]
+        simp [SCV.sArgs]
+      · show SCV.sArgs (.app (.app f x) (.app g x)) = SCV.sArgs f ++ [x, .app g x]
+        simp [SCV.sArgs]
+  | C_red f g x =>
+      refine .inr ⟨f, g, x, [], rfl, .inr ⟨rfl, ?_, ?_⟩⟩
+      · show SCV.sArgs (.app (.app (.app .C f) g) x) = [f, g, x]
+        simp [SCV.sArgs]
+      · show SCV.sArgs (.app (.app f x) g) = SCV.sArgs f ++ [x, g]
+        simp [SCV.sArgs]
+  | @appL t₀ t₀' y h' ih =>
+      rcases ih with ⟨hh, hargs⟩ | ⟨f, g, x, rest, hf, hcase⟩
+      · exact .inl ⟨hh, scvStepAt_append hargs⟩
+      · refine .inr ⟨f, g, x, rest ++ [y], hf, ?_⟩
+        rcases hcase with ⟨hS, hargs, hargs'⟩ | ⟨hC, hargs, hargs'⟩
+        · refine .inl ⟨hS, ?_, ?_⟩
+          · show SCV.sArgs t₀ ++ [y] = f :: g :: x :: (rest ++ [y])
+            rw [hargs]; rfl
+          · show SCV.sArgs t₀' ++ [y] = SCV.sArgs f ++ x :: .app g x :: (rest ++ [y])
+            rw [hargs']; simp
+        · refine .inr ⟨hC, ?_, ?_⟩
+          · show SCV.sArgs t₀ ++ [y] = f :: g :: x :: (rest ++ [y])
+            rw [hargs]; rfl
+          · show SCV.sArgs t₀' ++ [y] = SCV.sArgs f ++ x :: g :: (rest ++ [y])
+            rw [hargs']; simp
+  | appR h' =>
+      exact .inl ⟨rfl, scvStepAt_last _ h'⟩
+
+/-- Variables never step. -/
+theorem scv_var_no_step {i : Nat} {u : SCV} (h : SCVStep (.var i) u) : False := by cases h
+
+/-- Steps create no variables. -/
+theorem scv_step_hasVar {i : Nat} {t u : SCV} (h : SCVStep t u) (hu : SCV.hasV i u = true) :
+    SCV.hasV i t = true := by
+  induction h with
+  | S_red f g x =>
+      simp only [SCV.hasV, Bool.or_eq_true] at hu ⊢
+      rcases hu with (hf | hx) | (hg | hx) <;> simp_all
+  | C_red x y z =>
+      simp only [SCV.hasV, Bool.or_eq_true] at hu ⊢
+      rcases hu with (hx | hz) | hy <;> simp_all
+  | appL _ ih =>
+      simp only [SCV.hasV, Bool.or_eq_true] at hu ⊢
+      rcases hu with h1 | h2
+      · exact Or.inl (ih h1)
+      · exact Or.inr h2
+  | appR _ ih =>
+      simp only [SCV.hasV, Bool.or_eq_true] at hu ⊢
+      rcases hu with h1 | h2
+      · exact Or.inl h1
+      · exact Or.inr (ih h2)
+
+theorem scvStepAt_mem {l l' : List SCV} (h : scvStepAt l l') :
+    ∀ a ∈ l', a ∈ l ∨ ∃ b ∈ l, SCVStep b a := by
+  induction h with
+  | @head b b' l s =>
+      intro a ha
+      rcases List.mem_cons.mp ha with rfl | ha
+      · exact Or.inr ⟨b, List.mem_cons_self .., s⟩
+      · exact Or.inl (List.mem_cons_of_mem _ ha)
+  | @tail b l l' _ ih =>
+      intro a ha
+      rcases List.mem_cons.mp ha with rfl | ha
+      · exact Or.inl (List.mem_cons_self ..)
+      · rcases ih a ha with h1 | ⟨c, hc, s⟩
+        · exact Or.inl (List.mem_cons_of_mem _ h1)
+        · exact Or.inr ⟨c, List.mem_cons_of_mem _ hc, s⟩
+
+/-- A mutation keeps length and every variable element in place. -/
+theorem scvStepAt_var_fixed {l l' : List SCV} (h : scvStepAt l l') :
+    ∀ (i v : Nat), l[i]? = some (SCV.var v) → l'[i]? = some (SCV.var v) := by
+  induction h with
+  | @head a a' l s =>
+      intro i v hi
+      cases i with
+      | zero =>
+          simp only [List.getElem?_cons_zero, Option.some.injEq] at hi
+          subst hi
+          exact absurd s scv_var_no_step
+      | succ i => simpa using hi
+  | @tail a l l' _ ih =>
+      intro i v hi
+      cases i with
+      | zero => simpa using hi
+      | succ i =>
+          have := ih i v (by simpa using hi)
+          simpa using this
+
+/-- A mutation never turns a non-variable into a variable. -/
+theorem scvStepAt_var_back {l l' : List SCV} (h : scvStepAt l l') :
+    ∀ (i v : Nat), l'[i]? = some (SCV.var v) → l[i]? = some (SCV.var v) := by
+  induction h with
+  | @head a a' l s =>
+      intro i v hi
+      cases i with
+      | zero =>
+          simp only [List.getElem?_cons_zero, Option.some.injEq] at hi
+          obtain ⟨p, q, hpq⟩ := scvStep_result_isApp s
+          rw [hpq] at hi
+          exact SCV.noConfusion hi
+      | succ i => simpa using hi
+  | @tail a l l' _ ih =>
+      intro i v hi
+      cases i with
+      | zero => simpa using hi
+      | succ i =>
+          have := ih i v (by simpa using hi)
+          simpa using this
+
+theorem scv_hasVar_spineHead {b : Nat} : ∀ {f : SCV}, SCV.hasV b (SCV.sHead f) = true → SCV.hasV b f = true
+  | .S, h => h
+  | .C, h => h
+  | .var _, h => h
+  | .app f x, h => by
+      simp only [SCV.sHead] at h
+      simp only [SCV.hasV, Bool.or_eq_true]
+      exact Or.inl (scv_hasVar_spineHead h)
+
+theorem scv_hasVar_spineArgs {b : Nat} : ∀ {f e : SCV}, e ∈ SCV.sArgs f → SCV.hasV b e = true → SCV.hasV b f = true
+  | .S, _, h, _ => by simp [SCV.sArgs] at h
+  | .C, _, h, _ => by simp [SCV.sArgs] at h
+  | .var _, _, h, _ => by simp [SCV.sArgs] at h
+  | .app f x, e, h, he => by
+      simp only [SCV.sArgs, List.mem_append, List.mem_singleton] at h
+      simp only [SCV.hasV, Bool.or_eq_true]
+      rcases h with h | rfl
+      · exact Or.inl (scv_hasVar_spineArgs h he)
+      · exact Or.inr he
+
+theorem scv_spineHead_atom : ∀ (t : SCV), SCV.sHead t = .S ∨ SCV.sHead t = .C ∨ ∃ v, SCV.sHead t = SCV.var v
+  | .S => Or.inl rfl
+  | .C => Or.inr (Or.inl rfl)
+  | .var v => Or.inr (Or.inr ⟨v, rfl⟩)
+  | .app f _ => scv_spineHead_atom f
+
+/-- **The stale-first invariant**: an atomic head; the rest word `var r` ahead of the back word
+`var b` among the spine arguments; `b` occurs nowhere but as that one argument. -/
+def StaleInv (r b : Nat) (t : SCV) : Prop :=
+  (SCV.sHead t = .S ∨ SCV.sHead t = .C) ∧
+  ∃ i j : Nat, i < j ∧
+    (SCV.sArgs t)[i]? = some (SCV.var r) ∧
+    (SCV.sArgs t)[j]? = some (SCV.var b) ∧
+    (∀ e ∈ SCV.sArgs t, SCV.hasV b e = true → e = SCV.var b) ∧
+    (∀ j' : Nat, (SCV.sArgs t)[j']? = some (SCV.var b) → j' = j) ∧
+    SCV.hasV b (SCV.sHead t) = false
+
+/-- The five events a step from a stale-first state can be. -/
+inductive StaleEvent (r b : Nat) (t u : SCV) : Prop
+  | headVar (v : Nat) (h : SCV.sHead u = SCV.var v)
+  | nestB (f x : SCV) (rest : List SCV) (hS : SCV.sHead t = .S)
+      (hT : SCV.sArgs t = f :: SCV.var b :: x :: rest)
+  | freeze (f x : SCV) (rest : List SCV) (hS : SCV.sHead t = .S)
+      (hT : SCV.sArgs t = f :: SCV.var r :: x :: rest)
+  | copy (f g : SCV) (rest : List SCV) (hS : SCV.sHead t = .S)
+      (hT : SCV.sArgs t = f :: g :: SCV.var b :: rest) (hr : f = SCV.var r ∨ g = SCV.var r)
+  | overtake (f : SCV) (rest : List SCV) (hC : SCV.sHead t = .C)
+      (hT : SCV.sArgs t = f :: SCV.var r :: SCV.var b :: rest)
+
+theorem getElem?_app2_x (A : List SCV) (x y : SCV) (rest : List SCV) :
+    (A ++ x :: y :: rest)[A.length]? = some x := by
+  rw [List.getElem?_append_right (Nat.le_refl _)]; simp
+theorem getElem?_app2_y (A : List SCV) (x y : SCV) (rest : List SCV) :
+    (A ++ x :: y :: rest)[A.length + 1]? = some y := by
+  rw [List.getElem?_append_right (by omega)]; simp
+theorem getElem?_app2_rest (A : List SCV) (x y : SCV) (rest : List SCV) (k : Nat) :
+    (A ++ x :: y :: rest)[A.length + 2 + k]? = rest[k]? := by
+  rw [List.getElem?_append_right (by omega)]
+  rw [show A.length + 2 + k - A.length = k + 2 from by omega]
+  simp
+
+/-- Where a variable can sit in `A ++ x :: y :: rest`. -/
+theorem getElem?_app2_cases (A : List SCV) (x y : SCV) (rest : List SCV) (j' : Nat) (v : SCV)
+    (h : (A ++ x :: y :: rest)[j']? = some v) :
+    v ∈ A ∨ v = x ∨ v = y ∨ ∃ k, j' = A.length + 2 + k ∧ rest[k]? = some v := by
+  rcases Nat.lt_or_ge j' A.length with hlt | hge
+  · rw [List.getElem?_append_left hlt] at h
+    exact Or.inl (List.mem_of_getElem? h)
+  · rw [List.getElem?_append_right hge] at h
+    generalize hm : j' - A.length = m at h
+    rcases m with _ | _ | d
+    · simp only [List.getElem?_cons_zero, Option.some.injEq] at h; exact Or.inr (Or.inl h.symm)
+    · simp only [List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at h
+      exact Or.inr (Or.inr (Or.inl h.symm))
+    · simp only [List.getElem?_cons_succ] at h
+      exact Or.inr (Or.inr (Or.inr ⟨d, by omega, h⟩))
+
+theorem nat_beq_self (n : Nat) : (n == n) = true := decide_eq_true rfl
+
+theorem scv_hasVar_var (b : Nat) : SCV.hasV b (SCV.var b) = true := nat_beq_self b
+
+/-- Preservation of the invariant across a call whose copied/third argument is not `b`. -/
+theorem stale_preserved {r b : Nat} {u f x y : SCV} {rest : List SCV} {k : Nat}
+    (hU : SCV.sArgs u = SCV.sArgs f ++ x :: y :: rest)
+    (hhead : SCV.sHead u = .S ∨ SCV.sHead u = .C)
+    (hfree : SCV.hasV b (SCV.sHead u) = false)
+    (hfb : SCV.hasV b f = false) (hxb : SCV.hasV b x = false) (hyb : SCV.hasV b y = false)
+    (hrest : ∀ e ∈ rest, SCV.hasV b e = true → e = SCV.var b)
+    (hbk : rest[k]? = some (SCV.var b))
+    (honce : ∀ k', rest[k']? = some (SCV.var b) → k' = k)
+    (pos : x = SCV.var r ∨ y = SCV.var r ∨ ∃ m, m < k ∧ rest[m]? = some (SCV.var r)) :
+    StaleInv r b u := by
+  refine ⟨hhead, ?_⟩
+  have hbare : ∀ e ∈ SCV.sArgs u, SCV.hasV b e = true → e = SCV.var b := by
+    intro e he hbe
+    rw [hU] at he
+    simp only [List.mem_append, List.mem_cons] at he
+    rcases he with he | rfl | rfl | he
+    · have := scv_hasVar_spineArgs he hbe; rw [hfb] at this; exact Bool.noConfusion this
+    · rw [hxb] at hbe; exact Bool.noConfusion hbe
+    · rw [hyb] at hbe; exact Bool.noConfusion hbe
+    · exact hrest e he hbe
+  have honce' : ∀ j', (SCV.sArgs u)[j']? = some (SCV.var b) → j' = (SCV.sArgs f).length + 2 + k := by
+    intro j' hj'
+    rw [hU] at hj'
+    rcases getElem?_app2_cases _ _ _ _ _ _ hj' with hm | hvx | hvy | ⟨d, hd, hdk⟩
+    · have := scv_hasVar_spineArgs hm (scv_hasVar_var b); rw [hfb] at this; exact Bool.noConfusion this
+    · rw [← hvx, scv_hasVar_var] at hxb; exact Bool.noConfusion hxb
+    · rw [← hvy, scv_hasVar_var] at hyb; exact Bool.noConfusion hyb
+    · rw [honce d hdk] at hd; exact hd
+  have hbpos : (SCV.sArgs u)[(SCV.sArgs f).length + 2 + k]? = some (SCV.var b) := by
+    rw [hU, getElem?_app2_rest]; exact hbk
+  rcases pos with rfl | rfl | ⟨m, hm, hmr⟩
+  · exact ⟨(SCV.sArgs f).length, (SCV.sArgs f).length + 2 + k, by omega,
+      by rw [hU, getElem?_app2_x], hbpos, hbare, honce', hfree⟩
+  · exact ⟨(SCV.sArgs f).length + 1, (SCV.sArgs f).length + 2 + k, by omega,
+      by rw [hU, getElem?_app2_y], hbpos, hbare, honce', hfree⟩
+  · exact ⟨(SCV.sArgs f).length + 2 + m, (SCV.sArgs f).length + 2 + k, by omega,
+      by rw [hU, getElem?_app2_rest]; exact hmr, hbpos, hbare, honce', hfree⟩
+
+/-- **THE STALE-FIRST LAW (one step)**: from a stale-first state, a step preserves the invariant
+or is one of the five events; in the COPY event the rest word is the call's `f` or `g`. -/
+theorem scv_stale_first {r b : Nat} {t u : SCV} (hI : StaleInv r b t) (h : SCVStep t u) :
+    StaleInv r b u ∨ StaleEvent r b t u := by
+  obtain ⟨hhead, i, j, hij, hr, hb, hbare, honce, hfree⟩ := hI
+  rcases scv_spine_dichotomy h with ⟨hh, hst⟩ | ⟨f, g, x, rest, hf, hcall⟩
+  · -- mutation
+    left
+    refine ⟨by rw [hh]; exact hhead, i, j, hij, scvStepAt_var_fixed hst i r hr,
+      scvStepAt_var_fixed hst j b hb, ?_, ?_, by rw [hh]; exact hfree⟩
+    · intro e he hbe
+      rcases scvStepAt_mem hst e he with h1 | ⟨e₀, he₀, s⟩
+      · exact hbare e h1 hbe
+      · have := hbare e₀ he₀ (scv_step_hasVar s hbe)
+        subst this
+        exact absurd s scv_var_no_step
+    · intro j' hj'
+      exact honce j' (scvStepAt_var_back hst j' b hj')
+  · -- call
+    have hTS : SCV.sArgs t = f :: g :: x :: rest := by
+      rcases hcall with ⟨_, hT, _⟩ | ⟨_, hT, _⟩ <;> exact hT
+    rw [hTS] at hr hb hbare honce
+    rcases scv_spineHead_atom f with hfS | hfC | ⟨v, hv⟩
+    rotate_left 2
+    · exact Or.inr (StaleEvent.headVar v (by rw [hf, hv]))
+    all_goals
+      have hheadu : SCV.sHead u = .S ∨ SCV.sHead u = .C := by
+        rw [hf]; first | exact Or.inl hfS | exact Or.inr hfC
+      rcases j with _ | _ | _ | k
+      · -- j = 0: f = var b, its head is var b
+        simp only [List.getElem?_cons_zero, Option.some.injEq] at hb
+        exact Or.inr (StaleEvent.headVar b (by rw [hf, hb]; rfl))
+      · -- j = 1: g = var b, i = 0
+        simp only [List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at hb
+        have hi0 : i = 0 := by omega
+        subst hi0
+        simp only [List.getElem?_cons_zero, Option.some.injEq] at hr
+        rcases hcall with ⟨hS, _, _⟩ | ⟨hC, _, _⟩
+        · exact Or.inr (StaleEvent.nestB f x rest hS (by rw [hTS, hb]))
+        · exact Or.inr (StaleEvent.headVar r (by rw [hf, hr]; rfl))
+      · -- j = 2: x = var b
+        simp only [List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at hb
+        have hi01 : i = 0 ∨ i = 1 := by omega
+        rcases hcall with ⟨hS, _, _⟩ | ⟨hC, _, _⟩
+        · refine Or.inr (StaleEvent.copy f g rest hS (by rw [hTS, hb]) ?_)
+          rcases hi01 with rfl | rfl
+          · simp only [List.getElem?_cons_zero, Option.some.injEq] at hr; exact Or.inl hr
+          · simp only [List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at hr; exact Or.inr hr
+        · rcases hi01 with rfl | rfl
+          · simp only [List.getElem?_cons_zero, Option.some.injEq] at hr
+            exact Or.inr (StaleEvent.headVar r (by rw [hf, hr]; rfl))
+          · simp only [List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at hr
+            exact Or.inr (StaleEvent.overtake f rest hC (by rw [hTS, hr, hb]))
+      · -- j = k + 3: b in rest
+        simp only [List.getElem?_cons_succ] at hb
+        have hfb : SCV.hasV b f = false := by
+          cases hh : SCV.hasV b f
+          · rfl
+          · have := hbare f (by simp) hh; subst this
+            have := honce 0 (by simp); omega
+        have hgb : SCV.hasV b g = false := by
+          cases hh : SCV.hasV b g
+          · rfl
+          · have := hbare g (by simp) hh; subst this
+            have := honce 1 (by simp); omega
+        have hxb : SCV.hasV b x = false := by
+          cases hh : SCV.hasV b x
+          · rfl
+          · have := hbare x (by simp) hh; subst this
+            have := honce 2 (by simp); omega
+        have hrest : ∀ e ∈ rest, SCV.hasV b e = true → e = SCV.var b :=
+          fun e he hbe => hbare e (by simp [he]) hbe
+        have honce_rest : ∀ k', rest[k']? = some (SCV.var b) → k' = k := by
+          intro k' hk'
+          have := honce (k' + 3) (by simpa using hk')
+          omega
+        have hfreeu : SCV.hasV b (SCV.sHead u) = false := by
+          rw [hf]
+          cases hh : SCV.hasV b (SCV.sHead f)
+          · rfl
+          · have := scv_hasVar_spineHead hh; rw [hfb] at this; exact Bool.noConfusion this
+        rcases i with _ | _ | _ | m
+        · simp only [List.getElem?_cons_zero, Option.some.injEq] at hr
+          exact Or.inr (StaleEvent.headVar r (by rw [hf, hr]; rfl))
+        · simp only [List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at hr
+          rcases hcall with ⟨hS, _, _⟩ | ⟨hC, _, hU⟩
+          · exact Or.inr (StaleEvent.freeze f x rest hS (by rw [hTS, hr]))
+          · exact Or.inl (stale_preserved hU hheadu hfreeu hfb hxb hgb hrest hb honce_rest
+              (Or.inr (Or.inl hr)))
+        · simp only [List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at hr
+          rcases hcall with ⟨_, _, hU⟩ | ⟨_, _, hU⟩
+          · exact Or.inl (stale_preserved hU hheadu hfreeu hfb hxb
+              (by simp only [SCV.hasV, hgb, hxb, Bool.or_self]) hrest hb honce_rest (Or.inl hr))
+          · exact Or.inl (stale_preserved hU hheadu hfreeu hfb hxb hgb hrest hb honce_rest (Or.inl hr))
+        · simp only [List.getElem?_cons_succ] at hr
+          have hmk : m < k := by omega
+          rcases hcall with ⟨_, _, hU⟩ | ⟨_, _, hU⟩
+          · exact Or.inl (stale_preserved hU hheadu hfreeu hfb hxb
+              (by simp only [SCV.hasV, hgb, hxb, Bool.or_self]) hrest hb honce_rest (Or.inr (Or.inr ⟨m, hmk, hr⟩)))
+          · exact Or.inl (stale_preserved hU hheadu hfreeu hfb hxb hgb hrest hb honce_rest
+              (Or.inr (Or.inr ⟨m, hmk, hr⟩)))
+
