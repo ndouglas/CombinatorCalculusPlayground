@@ -9898,3 +9898,30 @@ What a full formalization needs: a model in which some arguments are "program" (
 that may run) and some are "data" (the words, which must not run mid-read); the advance law and
 the new-argument law then give the invariant "the rest word is ahead of the back word or buried".
 The `SCV` variable terms (Stage 3xx) are the right carrier — variables never fire.
+
+### Stage 392: THE STALE-FIRST LAW, formalized (pinned over variable terms)
+
+The kernel of C25 is now a theorem. Over `SCV` — {S,C} terms with opaque variables, which never
+fire — the spine dichotomy ports verbatim (`scv_spine_dichotomy`), and the STALE-FIRST INVARIANT
+`StaleInv r b t` says: the spine head is an atom; among the spine arguments the rest word `var r`
+sits ahead of the back word `var b`; and `b` occurs nowhere but as that one argument.
+
+`scv_stale_first`: from a stale-first state, ONE STEP either preserves the invariant or is one of
+five EVENTS —
+    headVar    the head becomes a variable (a relaunch if it is `r`; the back word running if `b`)
+    nestB      the back word is the `g` of an S-call (nested, applied — it runs later)
+    freeze     the rest is the `g` of an S-call: `f b (r x)`, the rest frozen with its argument
+    copy       the back word is COPIED, `S f g b`, and then `f = var r ∨ g = var r`
+    overtake   a C-call `C f r b → f b r` puts the back word ahead of the rest.
+Footprint [propext, Quot.sound]; the mutation case uses that variables never step and steps
+create no variables (`scvStepAt_var_fixed`, `scvStepAt_var_back`, `scv_step_hasVar`).
+
+Reading. In any read (the head is the cell's instruction, the rest first, the back word behind)
+the first time the back word is copied, the rest is the copy's `f` — the relaunch, and the copy
+lands FIRST (`r b (g b)`: the stale-first format) — or its `g` — the frozen relaunch, whose first
+argument is the back word as it was. The only other way out is a C-call that swaps the back word
+ahead of the rest, after which own material may push, but the rest then sits behind every copy
+and, by the advance law, returns to the head only if those copies run. This is the mechanism
+behind the flip (Stage 387), the halving law (Stage 389), and the two empty refuter censuses.
+What remains informal is the one clause about the overtake branch — that copies running is
+re-executing output — which needs a program/data distinction the calculus itself does not make.

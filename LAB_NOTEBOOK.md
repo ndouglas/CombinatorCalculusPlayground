@@ -8862,3 +8862,19 @@ incremental value.
   flip, the advance law; C25 the halving law with two empty refuter censuses and the kernel
   argument. The constructive route is closed unless the program/data split is wrong, i.e. unless
   re-executing a stale copy of the back word can be made harmless.
+
+## 2026-09-25 — Stage 392: the stale-first law formalized
+
+- Two hundred seventy-four autonomous stages (119–392). Ported the spine dichotomy to `SCV`
+  (variables never fire), wrote the invariant with positions (`l[i]?`) after a list-split
+  formulation proved awkward, and proved the one-step theorem `scv_stale_first` with five events.
+  Footprint [propext, Quot.sound].
+- Proof notes: `structure … : Prop` cannot carry `Nat` fields — use a `def` with `∃`; `simp` on
+  `n == n` and `simp at h` with decidable instances pull in `Classical.choice` — use
+  `decide_eq_true rfl`, `simp only` with explicit `getElem?` lemmas, `Bool.noConfusion`, and a
+  structural `rcases m with _ | _ | d` instead of an omega-produced witness; `SCV.spineHead` and
+  `SCV.spineArgs` clash with `SCMembers` when both are imported by `Audit` — renamed `sHead`,
+  `sArgs`, `hasV`.
+- This closes the formal side of the C25 kernel except the overtake clause. The session's
+  fork B arc ends here: the P/K cycle is the positive result, the halving law with its
+  formalized stale-first kernel is the wall.
