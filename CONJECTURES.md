@@ -9968,3 +9968,19 @@ nesting it over a copy of the rest, `S c D r → c r (D r)`, after which no bare
 and no cell can be pushed onto it. The bridge is one more one-step lemma over the same
 invariants (a state with exactly one data item ahead of a bare rest either stays so, becomes
 buried, or clears with the back word consumed); it is the last unformalized clause of C25.
+
+Addendum (Stage 394b): the exact residual of C25, after working the post-event phase by hand.
+A relaunch is a call whose callee is r-HEADED: the bare rest, a frozen carrier `r Y⃗` (first
+argument fixed at freeze time: the back word or a `b`-free term), or a LATENT carrier such as
+`C r Y` made by copying the rest (`S f C r → f r (C r)`), which relaunches as `C r Y Z → r Z Y`.
+The only way a grown word (a program head over `b`) reaches the rest's first argument is a
+fire `S (C r) G b → C r b (G b) → r (G b) b` with a latent carrier first, `G` second, the bare
+back word third. That spine is impossible: own material is always laid AHEAD of every existing
+external (a call lays the head's own arguments before the externals), while `C r` is created
+right BEHIND the rest, so no own-origin `G` can sit between `C r` and `b`; the only terms that
+can sit there are earlier copies of the rest, `r X`, which are r-headed and hence ungrown. So
+the missing lemma is THE OWN-ORIGIN ORDER: along a run, every argument that was laid down from
+the head's own material precedes every argument that existed before it. With it, the bridge
+closes and C25 is a theorem: in a read, the rest is relaunched with a first argument that is
+the back word itself, a `b`-free term, or an r-headed term — never a pushed word. Recorded as
+the next formal target; every piece below it is pinned.

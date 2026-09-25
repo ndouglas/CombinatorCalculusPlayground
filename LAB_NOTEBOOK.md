@@ -8898,3 +8898,7 @@ incremental value.
 - C25 now has two of its three clauses formal: the stale-first phase (392–393) and the buried
   phase (394). The remaining bridge — exactly one data item ahead of a bare rest — is a third
   one-step lemma of the same kind; recorded as the next target.
+- Stage 394b: residual refined by hand — latent carriers (`C r` from copies of the rest) are
+  the one route to a grown first argument, and it needs an own-origin term between the carrier
+  and the bare back word, which the laying order forbids. Missing lemma named: the own-origin
+  order. Session closed here.
