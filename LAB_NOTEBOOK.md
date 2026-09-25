@@ -8848,3 +8848,17 @@ incremental value.
   push then F2. C25 stands. Session closed with the P/K cycle as the positive result and the
   halving law as the wall; the notebook ranking for the next session is unchanged: formalize the
   F2 kernel, or find fresh cores in the mill's turnover.
+
+## 2026-09-25 — Stage 391: the advance law; the kernel of C25 by hand
+
+- Two hundred seventy-three autonomous stages (119–391). Pinned `sc_advance_law` (from the
+  spine dichotomy): a call consumes exactly three arguments; only the third advances; the tail is
+  a preserved block. Wrote the stale-first argument in the ledger: with the rest word first after
+  a pop, any S-fire on the back word has the rest as its `f` (stale-first relaunch) or `g` (frozen
+  relaunch); pushing with own `f` is possible only after the back word overtakes the rest, and
+  then the rest is buried (`probes/stage391_roles.py`: two pushes, rest at position 4).
+- A full formalization needs a program/data split over `SCV`; recorded as the next formal target.
+- The session's fork B ledger: pinned P/K cycle, insert, destructive read, read-and-push, the
+  flip, the advance law; C25 the halving law with two empty refuter censuses and the kernel
+  argument. The constructive route is closed unless the program/data split is wrong, i.e. unless
+  re-executing a stale copy of the back word can be made harmless.

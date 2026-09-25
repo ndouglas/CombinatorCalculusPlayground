@@ -9868,3 +9868,33 @@ leaves, payload `P ≤ 6` leaves over {S, C, p, q}) and none yields two cells ov
 one read; the frozen pair `C (C (C S)) (C (C q)) B Y ⟶⁴ B Y (C (C q) Y)` yields exactly one push
 and the F2 state that needs a KILL. C25 stands at every size searched. The halving law is now the
 program's sharpest statement of C22 on fork B: pushes cost copies, copies cost reads.
+
+### Stage 391: THE ADVANCE LAW (pinned) and the kernel of C25 — the stale-first argument
+
+`sc_advance_law`: a call that is not a mutation, with spine arguments `f g x rest`, produces
+`args(f) ++ x :: (g x | g) :: rest`. So in one fire the first argument becomes the head, the second
+stays second or is nested, ONLY THE THIRD ADVANCES, and everything behind the third is preserved
+as a block behind at least two arguments. Two consequences carry every ordering argument of
+Stages 385–390:
+ · an argument moves toward the head only by being third, one place at a time, and every fire
+   that moves it consumes as head whatever was first;
+ · the copy made by `S f g x` lands immediately after `x`.
+
+THE STALE-FIRST ARGUMENT (the kernel of C25, informal but now mechanical). After a pop the rest
+word `r` is the first external. Any S-fire whose copied argument is the back word `b` has the
+spine `S f g b …`, so `f` and `g` are exactly the externals ahead of `b`. As long as `r` is ahead
+of `b` — which holds until a C-fire `C h r b → h b r` with own `h` swaps them — `r ∈ {f, g}`: either
+`f = r`, the relaunch `r b (g b)` with the stale copy FIRST, or `g = r`, the frozen relaunch
+`f b (r b)` in which `r`'s first argument is fixed as the current `b` forever. If instead `b` has
+been swapped ahead of `r`, own material can push repeatedly (`f b (g b) r`, swap, push, …:
+verified, `probes/stage391_roles.py`) but the rest word is buried behind the stale copies and the
+live word, at a position ≥ 4 from which, by the advance law, it returns to the head only if the
+arguments ahead of it are consumed as heads — and those are stale copies and the pushed word,
+whose running is the machine re-executing its own output. So: a read pushes at most one cell
+before the rest is relaunched stale-first or frozen, and in the stale-first format the only
+S-fire on the back word is the KILL. C25 follows for every cell family whose rest is external.
+
+What a full formalization needs: a model in which some arguments are "program" (closed material
+that may run) and some are "data" (the words, which must not run mid-read); the advance law and
+the new-argument law then give the invariant "the rest word is ahead of the back word or buried".
+The `SCV` variable terms (Stage 3xx) are the right carrier — variables never fire.

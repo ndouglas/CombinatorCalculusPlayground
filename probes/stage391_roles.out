@@ -1,0 +1,5 @@
+    C (S (C (S p q)) g) r E1 J
+    S (C (S p q)) g E1 r J
+    C (S p q) E1 (g E1) r J
+    S p q (g E1) E1 r J
+    p (g E1) (q (g E1)) E1 r J
