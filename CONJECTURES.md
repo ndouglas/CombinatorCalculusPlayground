@@ -10007,3 +10007,28 @@ absorbing; a relaunch from clean is ungrown. What remains is to show that the la
 either relaunches at once with an ungrown argument (it does: `C (C r Y) g x → C r Y x g → r x Y`,
 first argument `x`, the old data item) or lands in a buried state — which is the own-origin order
 argument, now confined to one lemma about one callee shape.
+
+### Stage 396: C25 MODULO THE LATENT LEMMA (pinned) — the closing theorem of the halving law
+
+The machine is abstracted to CALLS on spine argument lists: `IsCall t u f g x rest` is exactly
+the call case of the spine dichotomy (`scv_isCall_of_step`), a PROGRAM callee is free of the
+back word with an atomic head, and the phase space is `Clean ∨ Buried ∨ Dead`.
+ · `scv_clean_relaunch'`, `scv_buried_call`, `scv_dead_call`: relaunches from clean states are
+   ungrown; buried and dead states are preserved by program calls;
+ · `scv_buried_no_relaunch`, `scv_dead_no_relaunch`: buried and dead states cannot relaunch;
+ · `scv_phase_run`: the phase space is preserved along program runs, given THE LATENT LEMMA;
+ · `scv_c25_of_latent`: along any program run from a clean state, a relaunch hands the rest an
+   ungrown first argument.
+Footprint [propext, Quot.sound].
+
+THE LATENT LEMMA (`LatentLemma r b`, the single remaining hypothesis): a program call from a
+clean state whose callee CONTAINS the rest word keeps the state in the phase space. Its C-call
+half is immediate (no term is created, and the callee's arguments are free of `b`); its S-call
+half is the own-origin order: a latent carrier at the front, with an own program second and a
+bare data item third, cannot be assembled, because own material is laid ahead of every existing
+argument while latent carriers are born behind the rest. Everything else in C25 is a theorem.
+
+For the record, the whole of fork B's constructive route now rests on this: the two-word
+machines push at most one cell per two reads because every push either relaunches the rest
+stale-first, freezes it, or buries it, and the only unproved step is that a copy of the rest
+cannot be turned into a relauncher that receives a pushed word.

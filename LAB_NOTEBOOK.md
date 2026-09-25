@@ -8913,3 +8913,14 @@ incremental value.
   for a `def`-Prop needs an explicit instance (`unfold; infer_instance`); after `obtain ⟨rfl, _⟩`
   the substituted name is gone — use `_`.
 - The residual is now a single lemma about latent-carrier callees. Recorded.
+
+## 2026-09-25 — Stage 396: C25 modulo the latent lemma
+
+- Two hundred seventy-eight autonomous stages (119–396). Abstracted the machine to `IsCall` on
+  argument lists (no step relation needed), added the dead phase, ported the buried and clean
+  lemmas to call form, and proved the closing theorem `scv_c25_of_latent` with `LatentLemma` as
+  its one hypothesis. `scv_clean_call` lost its unused step parameter. Zero warnings.
+- Proof notes: in `induction h` on `ProgRun b t u`, `t` is a parameter, so the step alternative
+  binds `w u f g x rest` plus three hypotheses; the IH already carries the phase (do not apply it).
+- Where it ends: C25 is a theorem modulo one lemma about one callee shape; that lemma's content
+  is the own-origin order, which needs birth-order tracking of arguments to formalize.
