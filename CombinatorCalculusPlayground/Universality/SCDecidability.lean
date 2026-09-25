@@ -13329,7 +13329,7 @@ theorem scv_step_not_grown {r b : Nat} {e e' : SCV} (s : SCVStep e e') (hne : ¬
 
 /-- **CLEAN CALL**: a call from a clean state whose callee is a program free of `r` lands in a
 clean state or a buried one. -/
-theorem scv_clean_call {r b : Nat} {t u : SCV} (hC : Clean r b t) (h : SCVStep t u)
+theorem scv_clean_call {r b : Nat} {t u : SCV} (hC : Clean r b t) (_ : SCVStep t u)
     (f g x : SCV) (rest : List SCV) (hT : SCV.sArgs t = f :: g :: x :: rest)
     (hU : SCV.sArgs u = SCV.sArgs f ++ x :: .app g x :: rest ∨ SCV.sArgs u = SCV.sArgs f ++ x :: g :: rest)
     (hfh : SCV.sHead u = SCV.sHead f)
