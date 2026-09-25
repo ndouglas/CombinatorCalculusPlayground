@@ -10032,3 +10032,21 @@ For the record, the whole of fork B's constructive route now rests on this: the 
 machines push at most one cell per two reads because every push either relaunches the rest
 stale-first, freezes it, or buries it, and the only unproved step is that a copy of the rest
 cannot be turned into a relauncher that receives a pushed word.
+
+### Stage 397: THE LATENT PUSH (pinned) — C25's residual is the unreachability of one spine pattern
+
+`scv_latent_call`: from a clean state, a call whose callee is a program CONTAINING the rest word
+keeps the state clean — unless it is a LATENT PUSH: an S-call whose second argument is a program
+free of the rest and whose third argument is a data item free of the rest (`LatentPush`). The
+C-call half creates nothing; in the S-call half the only way the new item `g x` is grown is
+exactly that pattern. `scv_c25_of_no_latent_push`: along any program run from a clean state in
+which the pattern never appears at the front of the spine, every relaunch hands the rest an
+ungrown first argument. Footprint [propext, Quot.sound].
+
+So the halving law's kernel is now a theorem conditional on a single unreachability claim:
+    [f, g, x, …] with f a program holding r, g a program free of r, x a data item free of r
+never heads the spine of a state reachable by program calls from a clean state. Its proof is
+the own-origin order — own material is laid ahead of every existing argument, latent carriers
+are born behind the rest, so between a latent carrier at the front and the bare data item there
+can only be earlier copies of the rest, never an own program. That lemma needs birth-order
+tracking of arguments and is the one item left in fork B's formal ledger.

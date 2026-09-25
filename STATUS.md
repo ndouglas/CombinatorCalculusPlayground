@@ -1097,7 +1097,10 @@ proof would make {S,C} reachability DECIDABLE via the frontier
 equivalence. THE LINE (Stage 255, `sc_mt5T_line`): the
 climber's reachable set is totally ordered by reduction — one infinite
 road; corridors are lines, storms are trees that never descend, and
-confluence makes even the trees rejoin. FORK B, C25 MODULO THE LATENT LEMMA (Stage 396,
+confluence makes even the trees rejoin. FORK B, THE LATENT PUSH (Stage 397, `scv_latent_call`,
+`scv_c25_of_no_latent_push`): C25's kernel is a theorem conditional on the unreachability of one
+spine pattern — a rest-holding program callee, an own program second, a data item third — whose
+impossibility is the own-origin order. FORK B, C25 MODULO THE LATENT LEMMA (Stage 396,
 `scv_c25_of_latent`): over abstract calls with program callees the phase space Clean ∨ Buried ∨
 Dead is preserved and every relaunch is ungrown; the single hypothesis is the latent lemma (a
 program callee containing the rest keeps the phase), whose content is the own-origin order. FORK B, CLEAN STATES (Stage 395): grown items, clean states,

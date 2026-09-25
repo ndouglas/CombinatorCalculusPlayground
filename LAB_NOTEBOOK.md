@@ -8924,3 +8924,12 @@ incremental value.
   binds `w u f g x rest` plus three hypotheses; the IH already carries the phase (do not apply it).
 - Where it ends: C25 is a theorem modulo one lemma about one callee shape; that lemma's content
   is the own-origin order, which needs birth-order tracking of arguments to formalize.
+
+## 2026-09-25 — Stage 397: the latent push
+
+- Two hundred seventy-nine autonomous stages (119–397). Reduced the latent lemma to the
+  unreachability of one spine pattern (`LatentPush`), proved the latent-call lemma, and restated
+  the closing theorem with `NoLatentPush` as its hypothesis. Zero warnings, clean footprint.
+  PITFALL: a primed theorem name (`scv_phase_run'`) breaks a naive `'name'` regex when
+  generating audit pins — check the generated `#guard_msgs` line.
+- Fork B formal ledger: everything pinned except the own-origin order. Session closed.
