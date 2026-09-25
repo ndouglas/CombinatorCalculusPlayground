@@ -12468,3 +12468,34 @@ theorem sc_killed_is_dead (a rest B : SCTerm) :
     SCStep (.app (scCell2 a rest) B) (.app (.app (.app .C a) B) rest) :=
   SCStep.C_red (.app .C a) rest B
 
+
+
+-- ### Stage 391: THE ADVANCE LAW — how far an argument can move in one fire.
+-- By the spine dichotomy a call consumes the first three spine arguments `f g x` and lays down
+-- `args(f) ++ [x, g x]` (S) or `args(f) ++ [x, g]` (C) in front of the rest. So the tail behind
+-- the third argument is untouched and sits behind at least two arguments; the third argument is
+-- the only one that advances (to the first position after `f`'s own arguments); the second stays
+-- second or is nested; the first becomes the head. Consequences used throughout Stages 385–389:
+-- an argument at position ≥ 4 never becomes head in one fire; the first external after a pop
+-- (the rest word) is consumed by the first S-fire that reaches anything behind it, as its `f`
+-- (relaunch) or its `g` (frozen relaunch); and a copy made by `S f g x` lands right after `x`.
+
+/-- **THE ADVANCE LAW**: a call that is not a mutation consumes exactly the first three
+arguments and keeps the rest as a block behind `x` and the second argument. -/
+theorem sc_advance_law {t u : SCTerm} (h : SCStep t u) (f g x : SCTerm) (rest : List SCTerm)
+    (hT : scSpineArgs t = f :: g :: x :: rest)
+    (hnm : ¬ scStepAt (scSpineArgs t) (scSpineArgs u)) :
+    scSpineArgs u = scSpineArgs f ++ x :: .app g x :: rest ∨
+    scSpineArgs u = scSpineArgs f ++ x :: g :: rest := by
+  rcases sc_spine_dichotomy h with ⟨_, hst⟩ | ⟨f', g', x', rest', _, hc⟩
+  · exact absurd hst hnm
+  · rcases hc with ⟨_, hT', hU⟩ | ⟨_, hT', hU⟩
+    · rw [hT] at hT'
+      simp only [List.cons.injEq] at hT'
+      obtain ⟨rfl, rfl, rfl, rfl⟩ := hT'
+      exact Or.inl hU
+    · rw [hT] at hT'
+      simp only [List.cons.injEq] at hT'
+      obtain ⟨rfl, rfl, rfl, rfl⟩ := hT'
+      exact Or.inr hU
+

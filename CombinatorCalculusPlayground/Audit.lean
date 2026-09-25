@@ -1385,3 +1385,6 @@ import CombinatorCalculusPlayground.Universality.OneRule
 
 /-- info: 'sc_pk_cycle' does not depend on any axioms -/
 #guard_msgs in #print axioms sc_pk_cycle
+
+/-- info: 'sc_advance_law' depends on axioms: [propext] -/
+#guard_msgs in #print axioms sc_advance_law
