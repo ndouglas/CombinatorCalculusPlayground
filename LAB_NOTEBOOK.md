@@ -8902,3 +8902,14 @@ incremental value.
   the one route to a grown first argument, and it needs an own-origin term between the carrier
   and the bare back word, which the laying order forbids. Missing lemma named: the own-origin
   order. Session closed here.
+
+## 2026-09-25 — Stage 395: grown items and clean states
+
+- Two hundred seventy-seven autonomous stages (119–395). Introduced `SCV.grown` and `Clean` with
+  the frozen-carrier clause; proved the relaunch, call, and non-creation lemmas. The call lemma's
+  buried branch needed a first-occurrence lemma (`scv_first_r`) and produced a third outcome,
+  DEAD (no argument holds the rest), which is trivially absorbing.
+- Proof notes: `∃ k e, l[k]? …` needs `(k : Nat)` or `GetElem?` resolution sticks; `Decidable`
+  for a `def`-Prop needs an explicit instance (`unfold; infer_instance`); after `obtain ⟨rfl, _⟩`
+  the substituted name is gone — use `_`.
+- The residual is now a single lemma about latent-carrier callees. Recorded.

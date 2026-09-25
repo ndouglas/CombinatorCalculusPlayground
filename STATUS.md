@@ -1097,7 +1097,9 @@ proof would make {S,C} reachability DECIDABLE via the frontier
 equivalence. THE LINE (Stage 255, `sc_mt5T_line`): the
 climber's reachable set is totally ordered by reduction — one infinite
 road; corridors are lines, storms are trees that never descend, and
-confluence makes even the trees rejoin. FORK B, THE BURIED LAW (Stage 394, `scv_buried_steps`): two data
+confluence makes even the trees rejoin. FORK B, CLEAN STATES (Stage 395): grown items, clean states,
+`scv_clean_relaunch` (ungrown first argument), `scv_clean_call` (clean, buried or dead after an
+r-free program call), `scv_step_not_grown`; C25 residual = one callee shape (latent carriers). FORK B, THE BURIED LAW (Stage 394, `scv_buried_steps`): two data
 items ahead of the rest are never cleared by program steps, so the rest is never relaunched; C25
 is formal in its stale-first and buried phases, with one bridge lemma (one data item ahead) left. FORK B, Stage 393: the stale-first law iterated (`scv_stale_first_steps`)
 and NO GROWTH AT RELAUNCH (`scv_relaunch_first_arg`); C25's residual is the post-event phase

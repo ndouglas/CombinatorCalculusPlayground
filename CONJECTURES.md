@@ -9984,3 +9984,26 @@ the head's own material precedes every argument that existed before it. With it,
 closes and C25 is a theorem: in a read, the rest is relaunched with a first argument that is
 the back word itself, a `b`-free term, or an r-headed term — never a pushed word. Recorded as
 the next formal target; every piece below it is pinned.
+
+### Stage 395: GROWN items and CLEAN states (pinned) — C25's residual is one callee shape
+
+A GROWN argument is a program head over the back word (`SCV.grown`: carries `b`, not `r`, atomic
+head). A state is CLEAN when its head is an atom, no argument is grown, and every frozen carrier
+`r Y⃗` has an ungrown first argument. Pinned, footprint [propext]:
+ · `scv_clean_relaunch`: a step from a clean state whose new head is the rest word gives the rest an
+   ungrown first argument — the bare rest takes the call's third argument (an old, ungrown item), a
+   frozen carrier takes its own fixed first argument;
+ · `scv_clean_call`: a call from a clean state whose callee is a program FREE OF `r` lands in a clean
+   state, or in a buried one (the grown item is born as `g x` behind the copied data item `x`, both
+   ahead of every argument holding `r`), or in a dead one (no argument holds `r` at all);
+ · `scv_step_not_grown`: no step ever turns an ungrown term grown (non-erasure plus the fact that a
+   variable-headed term steps only internally).
+
+C25's proof is therefore complete except for ONE callee shape: a call whose callee is a program
+that CONTAINS the rest word — a latent carrier such as `C r` or `C G r`, made by copying the rest —
+and that copies a data item. The initial state is clean (the rest and back word are bare, nothing
+grown); clean is preserved by every r-free program call and by mutations; buried and dead are
+absorbing; a relaunch from clean is ungrown. What remains is to show that the latent-carrier call
+either relaunches at once with an ungrown argument (it does: `C (C r Y) g x → C r Y x g → r x Y`,
+first argument `x`, the old data item) or lands in a buried state — which is the own-origin order
+argument, now confined to one lemma about one callee shape.
