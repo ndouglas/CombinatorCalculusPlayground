@@ -1418,3 +1418,9 @@ import CombinatorCalculusPlayground.Universality.OneRule
 
 /-- info: 'scv_clean_call' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms scv_clean_call
+
+/-- info: 'scv_c25_of_latent' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms scv_c25_of_latent
+
+/-- info: 'scv_phase_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms scv_phase_run

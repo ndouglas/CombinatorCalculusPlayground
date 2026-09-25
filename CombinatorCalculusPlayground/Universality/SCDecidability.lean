@@ -13329,7 +13329,7 @@ theorem scv_step_not_grown {r b : Nat} {e e' : SCV} (s : SCVStep e e') (hne : ¬
 
 /-- **CLEAN CALL**: a call from a clean state whose callee is a program free of `r` lands in a
 clean state or a buried one. -/
-theorem scv_clean_call {r b : Nat} {t u : SCV} (hC : Clean r b t) (_ : SCVStep t u)
+theorem scv_clean_call {r b : Nat} {t u : SCV} (hC : Clean r b t)
     (f g x : SCV) (rest : List SCV) (hT : SCV.sArgs t = f :: g :: x :: rest)
     (hU : SCV.sArgs u = SCV.sArgs f ++ x :: .app g x :: rest ∨ SCV.sArgs u = SCV.sArgs f ++ x :: g :: rest)
     (hfh : SCV.sHead u = SCV.sHead f)
@@ -13452,4 +13452,236 @@ theorem scv_clean_call {r b : Nat} {t u : SCV} (hC : Clean r b t) (_ : SCVStep t
       · exact hfrz e hxmem hre y ys hys
       · exact hfrz e hgmem hre y ys hys
       · exact hfrz e (by rw [hT]; simp [hR]) hre y ys hys
+
+
+
+-- ### Stage 396: C25 MODULO THE LATENT LEMMA — the closing theorem of the halving law.
+-- The machine is abstracted to CALLS on spine argument lists: `IsCall t u f g x rest` says the
+-- head consumed `f g x` and laid down `args f ++ x :: (g x | g) :: rest` with head `sHead f`
+-- (exactly the call case of the spine dichotomy). A callee is a PROGRAM if it is free of the
+-- back word and atomically headed. The state space is `Clean ∨ Buried ∨ Dead`. Every program
+-- call whose callee is free of the rest word stays in the space (`scv_clean_call`,
+-- `scv_buried_call`, `scv_dead_call`), a buried or dead state cannot relaunch, and a relaunch
+-- from a clean state is ungrown (`scv_clean_relaunch'`). THE LATENT LEMMA — a program callee
+-- CONTAINING the rest word stays in the space — is the one hypothesis; with it, C25's kernel:
+-- along any program run from a clean state, a relaunch hands the rest an ungrown first argument
+-- (`scv_c25_of_latent`).
+
+def IsCall (t u f g x : SCV) (rest : List SCV) : Prop :=
+  SCV.sArgs t = f :: g :: x :: rest ∧
+  (SCV.sArgs u = SCV.sArgs f ++ x :: .app g x :: rest ∨ SCV.sArgs u = SCV.sArgs f ++ x :: g :: rest) ∧
+  SCV.sHead u = SCV.sHead f
+
+def Program (b : Nat) (f : SCV) : Prop :=
+  SCV.hasV b f = false ∧ (SCV.sHead f = .S ∨ SCV.sHead f = .C)
+
+def Dead (r : Nat) (t : SCV) : Prop :=
+  (SCV.sHead t = .S ∨ SCV.sHead t = .C) ∧ ∀ e ∈ SCV.sArgs t, SCV.hasV r e = false
+
+/-- Every actual step that is a call is an `IsCall`. -/
+theorem scv_isCall_of_step {t u : SCV} (h : SCVStep t u) :
+    (SCV.sHead u = SCV.sHead t ∧ scvStepAt (SCV.sArgs t) (SCV.sArgs u)) ∨
+    ∃ f g x rest, IsCall t u f g x rest := by
+  rcases scv_spine_dichotomy h with hm | ⟨f, g, x, rest, hf, hc⟩
+  · exact Or.inl hm
+  · right
+    refine ⟨f, g, x, rest, ?_, ?_, hf⟩
+    · rcases hc with ⟨_, hT, _⟩ | ⟨_, hT, _⟩ <;> exact hT
+    · rcases hc with ⟨_, _, hU⟩ | ⟨_, _, hU⟩
+      · exact Or.inl hU
+      · exact Or.inr hU
+
+/-- A relaunch from a clean state is ungrown (call form). -/
+theorem scv_clean_relaunch' {r b : Nat} {t u f g x : SCV} {rest : List SCV} (hC : Clean r b t)
+    (hc : IsCall t u f g x rest) (hr : SCV.sHead u = SCV.var r) :
+    ∀ y ys, SCV.sArgs u = y :: ys → ¬ SCV.grown r b y := by
+  intro y ys hU hy
+  obtain ⟨_, hng, hfr⟩ := hC
+  obtain ⟨hTS, hUor, hf⟩ := hc
+  have hfmem : f ∈ SCV.sArgs t := by rw [hTS]; exact List.mem_cons_self ..
+  have hfhead : SCV.sHead f = SCV.var r := by rw [← hf]; exact hr
+  have hU' : ∃ z, SCV.sArgs u = SCV.sArgs f ++ x :: z :: rest := by
+    rcases hUor with h1 | h1
+    · exact ⟨_, h1⟩
+    · exact ⟨_, h1⟩
+  obtain ⟨z, hUz⟩ := hU'
+  cases hA : SCV.sArgs f with
+  | nil =>
+      rw [hUz, hA] at hU
+      simp only [List.nil_append, List.cons.injEq] at hU
+      obtain ⟨hyx, _⟩ := hU
+      subst hyx
+      exact hng _ (by rw [hTS]; simp) hy
+  | cons w ws =>
+      rw [hUz, hA] at hU
+      simp only [List.cons_append, List.cons.injEq] at hU
+      obtain ⟨hyw, _⟩ := hU
+      subst hyw
+      exact hfr f hfmem hfhead _ ws hA hy
+
+/-- A buried state cannot relaunch: the callee is free of the rest word. -/
+theorem scv_buried_callee_free {r b : Nat} {t u f g x : SCV} {rest : List SCV} (hB : Buried r b t)
+    (hc : IsCall t u f g x rest) : SCV.hasV r f = false := by
+  obtain ⟨_, p, hfree, _, hcnt⟩ := hB
+  obtain ⟨hTS, _, _⟩ := hc
+  rw [hTS] at hfree hcnt
+  have hp : 1 ≤ p := by
+    rcases p with _ | p
+    · simp only [SCV.dcount] at hcnt; omega
+    · omega
+  exact hfree 0 (by omega) f rfl
+
+theorem scv_buried_no_relaunch {r b : Nat} {t u f g x : SCV} {rest : List SCV} (hB : Buried r b t)
+    (hc : IsCall t u f g x rest) : SCV.sHead u ≠ SCV.var r := by
+  intro hr
+  have hfr := scv_buried_callee_free hB hc
+  have := scv_hasVar_spineHead (f := f) (by rw [← hc.2.2, hr]; exact scv_hasVar_var r)
+  rw [hfr] at this; exact Bool.noConfusion this
+
+theorem scv_dead_no_relaunch {r : Nat} {t u f g x : SCV} {rest : List SCV} (hD : Dead r t)
+    (hc : IsCall t u f g x rest) : SCV.sHead u ≠ SCV.var r := by
+  intro hr
+  have hfr := hD.2 f (by rw [hc.1]; exact List.mem_cons_self ..)
+  have := scv_hasVar_spineHead (f := f) (by rw [← hc.2.2, hr]; exact scv_hasVar_var r)
+  rw [hfr] at this; exact Bool.noConfusion this
+
+/-- Buried is preserved by program calls (call form of `scv_buried_step`). -/
+theorem scv_buried_call {r b : Nat} {t u f g x : SCV} {rest : List SCV} (hB : Buried r b t)
+    (hc : IsCall t u f g x rest) (hP : Program b f) : Buried r b u := by
+  obtain ⟨hhead, p, hfree, ⟨er, her, hrr⟩, hcnt⟩ := hB
+  obtain ⟨hTS, hUor, hf⟩ := hc
+  obtain ⟨hfb, hfhead⟩ := hP
+  rw [hTS] at hfree her hcnt
+  have hp3 : 3 ≤ p := by
+    rcases p with _ | _ | _ | k
+    · simp only [SCV.dcount] at hcnt; omega
+    · simp only [SCV.dcount] at hcnt
+      rw [hfb] at hcnt
+      simp only [Bool.toNat_false, Nat.zero_add] at hcnt
+      omega
+    · simp only [SCV.dcount, Nat.add_zero] at hcnt
+      rw [hfb] at hcnt
+      have := Bool.toNat_le (SCV.hasV b g)
+      simp only [Bool.toNat_false, Nat.zero_add] at hcnt
+      omega
+    · omega
+  obtain ⟨k, rfl⟩ : ∃ k, p = k + 3 := ⟨p - 3, by omega⟩
+  have hfr : SCV.hasV r f = false := hfree 0 (by omega) f rfl
+  have hgr : SCV.hasV r g = false := hfree 1 (by omega) g rfl
+  have hxr : SCV.hasV r x = false := hfree 2 (by omega) x rfl
+  have hrestr : ∀ m < k, ∀ e, rest[m]? = some e → SCV.hasV r e = false :=
+    fun m hm e he => hfree (m + 3) (by omega) e (by simpa using he)
+  simp only [List.getElem?_cons_succ] at her
+  rw [scv_dcount_cons3, hfb] at hcnt
+  simp only [Bool.toNat_false, Nat.zero_add] at hcnt
+  have hheadu : SCV.sHead u = .S ∨ SCV.sHead u = .C := by rw [hf]; exact hfhead
+  have hAfree : ∀ e ∈ SCV.sArgs f, SCV.hasV b e = false := by
+    intro e he
+    cases hh : SCV.hasV b e
+    · rfl
+    · have := scv_hasVar_spineArgs he hh; rw [hfb] at this; exact Bool.noConfusion this
+  have hArfree : ∀ e ∈ SCV.sArgs f, SCV.hasV r e = false := by
+    intro e he
+    cases hh : SCV.hasV r e
+    · rfl
+    · have := scv_hasVar_spineArgs he hh; rw [hfr] at this; exact Bool.noConfusion this
+  have hA0 : SCV.dcount b (SCV.sArgs f) (SCV.sArgs f).length = 0 := scv_dcount_zero_of_free b _ hAfree
+  have hfreeu : SCV.hasV b (SCV.sHead u) = false := by
+    rw [hf]
+    cases hh : SCV.hasV b (SCV.sHead f)
+    · rfl
+    · have := scv_hasVar_spineHead hh; rw [hfb] at this; exact Bool.noConfusion this
+  have finish : ∀ y, SCV.sArgs u = SCV.sArgs f ++ x :: y :: rest → SCV.hasV r y = false →
+      (SCV.hasV b g).toNat ≤ (SCV.hasV b y).toNat → Buried r b u := by
+    intro y hU hyr hyb
+    refine ⟨hheadu, (SCV.sArgs f).length + (k + 2), ?_, ?_, ?_⟩
+    · intro n hn e he
+      rw [hU] at he
+      rcases getElem?_app2_index _ _ _ _ _ _ he with ⟨_, hm⟩ | ⟨_, rfl⟩ | ⟨_, rfl⟩ | ⟨m, hnm, hme⟩
+      · exact hArfree e hm
+      · exact hxr
+      · exact hyr
+      · exact hrestr m (by omega) e hme
+    · refine ⟨er, ?_, hrr⟩
+      rw [hU, show (SCV.sArgs f).length + (k + 2) = (SCV.sArgs f).length + 2 + k from by omega,
+        getElem?_app2_rest]
+      exact her
+    · rw [hU, scv_dcount_append_cons2, hA0]
+      omega
+  rcases hUor with hU | hU
+  · exact finish _ hU (by simp only [SCV.hasV, hgr, hxr, Bool.or_self]) (by simp only [SCV.hasV]; exact bool_toNat_or_ge _ _)
+  · exact finish _ hU hgr (Nat.le_refl _)
+
+/-- Dead is preserved by program calls. -/
+theorem scv_dead_call {r b : Nat} {t u f g x : SCV} {rest : List SCV} (hD : Dead r t)
+    (hc : IsCall t u f g x rest) (hP : Program b f) : Dead r u := by
+  obtain ⟨_, hfree⟩ := hD
+  obtain ⟨hTS, hUor, hf⟩ := hc
+  refine ⟨by rw [hf]; exact hP.2, ?_⟩
+  have hfr : SCV.hasV r f = false := hfree f (by rw [hTS]; exact List.mem_cons_self ..)
+  have hgr : SCV.hasV r g = false := hfree g (by rw [hTS]; simp)
+  have hxr : SCV.hasV r x = false := hfree x (by rw [hTS]; simp)
+  intro e he
+  have hcases : e ∈ SCV.sArgs f ∨ e = x ∨ e = .app g x ∨ e = g ∨ e ∈ rest := by
+    rcases hUor with hU | hU <;> rw [hU] at he <;> rcases scv_call_mem he with h | h | h | h
+    · exact Or.inl h
+    · exact Or.inr (Or.inl h)
+    · exact Or.inr (Or.inr (Or.inl h))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr h)))
+    · exact Or.inl h
+    · exact Or.inr (Or.inl h)
+    · exact Or.inr (Or.inr (Or.inr (Or.inl h)))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr h)))
+  rcases hcases with h | rfl | rfl | rfl | h
+  · cases hh : SCV.hasV r e
+    · rfl
+    · have := scv_hasVar_spineArgs h hh; rw [hfr] at this; exact Bool.noConfusion this
+  · exact hxr
+  · simp only [SCV.hasV, hgr, hxr]; rfl
+  · exact hgr
+  · exact hfree e (by rw [hTS]; simp [h])
+
+/-- The state space. -/
+def Phase (r b : Nat) (t : SCV) : Prop := Clean r b t ∨ Buried r b t ∨ Dead r t
+
+/-- **THE LATENT LEMMA** (hypothesis): a program call whose callee contains the rest word keeps
+the state in the phase space. -/
+def LatentLemma (r b : Nat) : Prop :=
+  ∀ t u f g x rest, Clean r b t → IsCall t u f g x rest → Program b f → SCV.hasV r f = true →
+    Phase r b u
+
+/-- Program runs: sequences of calls with program callees. -/
+inductive ProgRun (b : Nat) : SCV → SCV → Prop
+  | refl (t : SCV) : ProgRun b t t
+  | step {t w u f g x : SCV} {rest : List SCV} :
+      ProgRun b t w → IsCall w u f g x rest → Program b f → ProgRun b t u
+
+/-- The phase space is preserved by program runs, given the latent lemma. -/
+theorem scv_phase_run {r b : Nat} (L : LatentLemma r b) : ∀ {t u : SCV},
+    Phase r b t → ProgRun b t u → Phase r b u := by
+  intro t u hP h
+  induction h with
+  | refl => exact hP
+  | @step w u f g x rest _ hc hprog ih =>
+      rcases ih with hC | hB | hD
+      · cases hfr : SCV.hasV r f with
+        | true => exact L w u f g x rest hC hc hprog hfr
+        | false =>
+            rcases scv_clean_call hC f g x rest hc.1 hc.2.1 hc.2.2 hprog.1 hfr hprog.2 with h1 | h1 | h1
+            · exact Or.inl h1
+            · exact Or.inr (Or.inl h1)
+            · exact Or.inr (Or.inr ⟨by rw [hc.2.2]; exact hprog.2, h1⟩)
+      · exact Or.inr (Or.inl (scv_buried_call hB hc hprog))
+      · exact Or.inr (Or.inr (scv_dead_call hD hc hprog))
+
+/-- **C25 MODULO THE LATENT LEMMA**: along a program run from a clean state, a relaunch hands the
+rest an ungrown first argument. -/
+theorem scv_c25_of_latent {r b : Nat} (L : LatentLemma r b) {t₀ t u f g x : SCV} {rest : List SCV}
+    (hC : Clean r b t₀) (hrun : ProgRun b t₀ t) (hc : IsCall t u f g x rest)
+    (hr : SCV.sHead u = SCV.var r) :
+    ∀ y ys, SCV.sArgs u = y :: ys → ¬ SCV.grown r b y := by
+  rcases scv_phase_run L (Or.inl hC) hrun with hCt | hBt | hDt
+  · exact scv_clean_relaunch' hCt hc hr
+  · exact absurd hr (scv_buried_no_relaunch hBt hc)
+  · exact absurd hr (scv_dead_no_relaunch hDt hc)
 
