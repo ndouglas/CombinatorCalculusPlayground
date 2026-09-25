@@ -1409,3 +1409,12 @@ import CombinatorCalculusPlayground.Universality.OneRule
 
 /-- info: 'scv_buried_not_relaunched' depends on axioms: [propext] -/
 #guard_msgs in #print axioms scv_buried_not_relaunched
+
+/-- info: 'scv_clean_relaunch' depends on axioms: [propext] -/
+#guard_msgs in #print axioms scv_clean_relaunch
+
+/-- info: 'scv_step_not_grown' depends on axioms: [propext] -/
+#guard_msgs in #print axioms scv_step_not_grown
+
+/-- info: 'scv_clean_call' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms scv_clean_call

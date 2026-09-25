@@ -13189,3 +13189,267 @@ theorem scv_buried_steps {r b : Nat} : ∀ {t u : SCV}, Buried r b t → RS.SCV.
     have hw : Buried r b w := scv_buried_step hB s (hP a w (RS.Steps.refl a) s rest)
     exact ih hw (fun w₁ w₁' h1 h2 h3 => hP w₁ w₁' (RS.Steps.tail s h1) h2 h3)
 
+
+
+-- ### Stage 395: GROWN items and CLEAN states — the residual of C25 isolated to latent carriers.
+-- A GROWN argument is a program head over the back word: it contains `b`, not `r`, and its spine
+-- head is an atom. A state is CLEAN when its head is an atom, no argument is grown, and every
+-- r-headed argument (a frozen carrier `r Y⃗`) has an ungrown first argument. Then:
+--   `scv_clean_relaunch`  a relaunch from a clean state hands the rest an ungrown first argument;
+--   `scv_clean_call`      a call from a clean state whose callee is a program free of `r` lands in a
+--                         clean state or in a buried one (a grown item is born only as `g x` behind
+--                         the copied data item `x`, and both sit ahead of every argument holding `r`);
+--   `scv_buried_steps`    buried is absorbing (Stage 394).
+-- The single uncovered case is a call whose callee is a program CONTAINING the rest — a latent
+-- carrier such as `C r` — copying a data item. Its impossibility is the own-origin order.
+
+/-- Grown: a program head over the back word. -/
+def SCV.grown (r b : Nat) (e : SCV) : Prop :=
+  SCV.hasV b e = true ∧ SCV.hasV r e = false ∧ (SCV.sHead e = .S ∨ SCV.sHead e = .C)
+
+instance (r b : Nat) (e : SCV) : Decidable (SCV.grown r b e) := by
+  unfold SCV.grown; infer_instance
+
+/-- First occurrence of the rest word in a list, if any. -/
+theorem scv_first_r (r : Nat) : ∀ (l : List SCV),
+    (∀ e ∈ l, SCV.hasV r e = false) ∨
+    ∃ (k : Nat) (e : SCV), l[k]? = some e ∧ SCV.hasV r e = true ∧ ∀ m < k, ∀ e', l[m]? = some e' → SCV.hasV r e' = false
+  | [] => Or.inl (fun e he => by simp at he)
+  | a :: l => by
+      cases ha : SCV.hasV r a with
+      | true => exact Or.inr ⟨0, a, rfl, ha, fun m hm => by omega⟩
+      | false =>
+          rcases scv_first_r r l with hl | ⟨k, e, hk, he, hm⟩
+          · left
+            intro e he'
+            rcases List.mem_cons.mp he' with rfl | he'
+            · exact ha
+            · exact hl e he'
+          · right
+            refine ⟨k + 1, e, by rw [List.getElem?_cons_succ]; exact hk, he, ?_⟩
+            intro m hmk e' hm'
+            cases m with
+            | zero => simp only [List.getElem?_cons_zero, Option.some.injEq] at hm'; subst hm'; exact ha
+            | succ m => rw [List.getElem?_cons_succ] at hm'; exact hm m (by omega) e' hm'
+
+/-- Clean. -/
+def Clean (r b : Nat) (t : SCV) : Prop :=
+  (SCV.sHead t = .S ∨ SCV.sHead t = .C) ∧
+  (∀ e ∈ SCV.sArgs t, ¬ SCV.grown r b e) ∧
+  (∀ e ∈ SCV.sArgs t, SCV.sHead e = SCV.var r → ∀ y ys, SCV.sArgs e = y :: ys → ¬ SCV.grown r b y)
+
+theorem scv_call_mem {f x y : SCV} {rest : List SCV} {e : SCV}
+    (he : e ∈ SCV.sArgs f ++ x :: y :: rest) :
+    e ∈ SCV.sArgs f ∨ e = x ∨ e = y ∨ e ∈ rest := by
+  simp only [List.mem_append, List.mem_cons] at he
+  rcases he with h | h | h | h
+  · exact Or.inl h
+  · exact Or.inr (Or.inl h)
+  · exact Or.inr (Or.inr (Or.inl h))
+  · exact Or.inr (Or.inr (Or.inr h))
+
+/-- A term whose spine head is a variable and which is not that bare variable has a first argument. -/
+theorem scv_sArgs_of_varhead : ∀ (e : SCV) (v : Nat), SCV.sHead e = SCV.var v → e ≠ SCV.var v →
+    ∃ y ys, SCV.sArgs e = y :: ys
+  | .S, v, h, _ => SCV.noConfusion h
+  | .C, v, h, _ => SCV.noConfusion h
+  | .var w, v, h, hne => absurd h hne
+  | .app f x, v, h, _ => by
+      simp only [SCV.sHead] at h
+      simp only [SCV.sArgs]
+      rcases (show f = SCV.var v ∨ f ≠ SCV.var v from Decidable.em _) with hf | hf
+      · subst hf; exact ⟨x, [], rfl⟩
+      · obtain ⟨y, ys, hys⟩ := scv_sArgs_of_varhead f v h hf
+        exact ⟨y, ys ++ [x], by rw [hys]; rfl⟩
+
+/-- The spine head of a subterm's argument: `sHead (app f x) = sHead f`. -/
+theorem scv_sHead_app (f x : SCV) : SCV.sHead (.app f x) = SCV.sHead f := rfl
+
+/-- **UNGROWN RELAUNCH**: a step from a clean state whose new head is the rest word gives the
+rest a first argument that is not grown. -/
+theorem scv_clean_relaunch {r b : Nat} {t u : SCV} (hC : Clean r b t) (h : SCVStep t u)
+    (hr : SCV.sHead u = SCV.var r) :
+    ∀ x rest, SCV.sArgs u = x :: rest → ¬ SCV.grown r b x := by
+  intro x rest hU hx
+  obtain ⟨hhead, hng, hfr⟩ := hC
+  rcases scv_spine_dichotomy h with ⟨hh, _⟩ | ⟨f, g, x', rest', hf, hcall⟩
+  · rw [hh] at hr
+    rcases hhead with h1 | h1 <;> rw [h1] at hr <;> exact SCV.noConfusion hr
+  · have hTS : SCV.sArgs t = f :: g :: x' :: rest' := by
+      rcases hcall with ⟨_, hT, _⟩ | ⟨_, hT, _⟩ <;> exact hT
+    have hfmem : f ∈ SCV.sArgs t := by rw [hTS]; exact List.mem_cons_self ..
+    have hfhead : SCV.sHead f = SCV.var r := by rw [← hf]; exact hr
+    have hU' : ∃ y, SCV.sArgs u = SCV.sArgs f ++ x' :: y :: rest' := by
+      rcases hcall with ⟨_, _, hU⟩ | ⟨_, _, hU⟩
+      · exact ⟨_, hU⟩
+      · exact ⟨_, hU⟩
+    obtain ⟨y, hUy⟩ := hU'
+    cases hA : SCV.sArgs f with
+    | nil =>
+        -- f is the bare rest; the first argument is x'
+        rw [hUy, hA] at hU
+        simp only [List.nil_append, List.cons.injEq] at hU
+        obtain ⟨hxx, _⟩ := hU
+        subst hxx
+        exact hng _ (by rw [hTS]; simp) hx
+    | cons z zs =>
+        -- f is a frozen carrier; the first argument is its own first argument z
+        rw [hUy, hA] at hU
+        simp only [List.cons_append, List.cons.injEq] at hU
+        obtain ⟨hxz, _⟩ := hU
+        subst hxz
+        exact hfr f hfmem hfhead _ zs hA hx
+
+/-- A step never makes a term grown. -/
+theorem scv_step_not_grown {r b : Nat} {e e' : SCV} (s : SCVStep e e') (hne : ¬ SCV.grown r b e) :
+    ¬ SCV.grown r b e' := by
+  intro hg
+  obtain ⟨hb, hr, hh⟩ := hg
+  rw [scv_step_hasV_iff s] at hb hr
+  apply hne
+  refine ⟨hb, hr, ?_⟩
+  -- the head of e is an atom: a variable-headed term has no root step, so its head survives;
+  -- an atom-headed term's head may change to another atom or a variable under a root S/C step
+  -- only through its callee f — but then hasV of f... we use: if sHead e were a variable v, then
+  -- e has no root redex and every step is internal, keeping the head.
+  rcases scv_spineHead_atom e with h1 | h1 | ⟨v, hv⟩
+  · exact Or.inl h1
+  · exact Or.inr h1
+  · exfalso
+    -- a var-headed term steps only internally, so sHead e' = var v, contradicting hh
+    have : SCV.sHead e' = SCV.var v := by
+      clear hne hb hr hh
+      induction s with
+      | S_red f g x => simp [SCV.sHead] at hv
+      | C_red x y z => simp [SCV.sHead] at hv
+      | @appL t t' u s ih => exact ih (by simpa [SCV.sHead] using hv)
+      | appR _ => simpa [SCV.sHead] using hv
+    rw [this] at hh
+    rcases hh with h2 | h2 <;> exact SCV.noConfusion h2
+
+/-- **CLEAN CALL**: a call from a clean state whose callee is a program free of `r` lands in a
+clean state or a buried one. -/
+theorem scv_clean_call {r b : Nat} {t u : SCV} (hC : Clean r b t) (h : SCVStep t u)
+    (f g x : SCV) (rest : List SCV) (hT : SCV.sArgs t = f :: g :: x :: rest)
+    (hU : SCV.sArgs u = SCV.sArgs f ++ x :: .app g x :: rest ∨ SCV.sArgs u = SCV.sArgs f ++ x :: g :: rest)
+    (hfh : SCV.sHead u = SCV.sHead f)
+    (hfb : SCV.hasV b f = false) (hfr : SCV.hasV r f = false)
+    (hfa : SCV.sHead f = .S ∨ SCV.sHead f = .C) :
+    Clean r b u ∨ Buried r b u ∨ (∀ e ∈ SCV.sArgs u, SCV.hasV r e = false) := by
+  obtain ⟨hhead, hng, hfrz⟩ := hC
+  have hAfree : ∀ e ∈ SCV.sArgs f, SCV.hasV b e = false ∧ SCV.hasV r e = false := by
+    intro e he
+    constructor
+    · cases hh : SCV.hasV b e
+      · rfl
+      · have := scv_hasVar_spineArgs he hh; rw [hfb] at this; exact Bool.noConfusion this
+    · cases hh : SCV.hasV r e
+      · rfl
+      · have := scv_hasVar_spineArgs he hh; rw [hfr] at this; exact Bool.noConfusion this
+  have hheadu : SCV.sHead u = .S ∨ SCV.sHead u = .C := by rw [hfh]; exact hfa
+  have hgmem : g ∈ SCV.sArgs t := by rw [hT]; simp
+  have hxmem : x ∈ SCV.sArgs t := by rw [hT]; simp
+  -- the C-call and the S-call with an ungrown g x are clean; the S-call with a grown g x is buried
+  rcases hU with hU | hU
+  · -- S-call
+    rcases (show SCV.grown r b (.app g x) ∨ ¬ SCV.grown r b (.app g x) from Decidable.em _) with hgx | hgx
+    · -- grown g x: x carries b and neither g nor x carries r; every r-holder is in rest
+      obtain ⟨hbgx, hrgx, hhgx⟩ := hgx
+      simp only [SCV.hasV, Bool.or_eq_true] at hbgx
+      have hrg : SCV.hasV r g = false := by
+        cases hh : SCV.hasV r g
+        · rfl
+        · simp [SCV.hasV, hh] at hrgx
+      have hrx : SCV.hasV r x = false := by
+        cases hh : SCV.hasV r x
+        · rfl
+        · simp [SCV.hasV, hh] at hrgx
+      have hbx : SCV.hasV b x = true := by
+        rcases hbgx with hbg | hbx
+        · -- g carries b but is ungrown at t: it is var-headed or carries r; with hrg it is var-headed,
+          -- and then g x is var-headed, not grown
+          exfalso
+          have hgng := hng g hgmem
+          rcases scv_spineHead_atom g with h1 | h1 | ⟨v, hv⟩
+          · exact hgng ⟨hbg, hrg, Or.inl h1⟩
+          · exact hgng ⟨hbg, hrg, Or.inr h1⟩
+          · rw [scv_sHead_app, hv] at hhgx
+            rcases hhgx with h2 | h2 <;> exact SCV.noConfusion h2
+        · exact hbx
+      -- Buried with p = the first r-holder in rest, or Dead if there is none
+      rcases scv_first_r r rest with hdead | ⟨k, er, hk, her, hkm⟩
+      · right; right
+        intro e he
+        rw [hU] at he
+        rcases scv_call_mem he with hA | rfl | rfl | hR
+        · exact (hAfree e hA).2
+        · exact hrx
+        · simp only [SCV.hasV, hrg, hrx]; rfl
+        · exact hdead e hR
+      · right; left
+        refine ⟨hheadu, (SCV.sArgs f).length + 2 + k, ?_, ⟨er, ?_, her⟩, ?_⟩
+        · intro n hn e he
+          rw [hU] at he
+          rcases getElem?_app2_index _ _ _ _ _ _ he with ⟨_, hm⟩ | ⟨_, rfl⟩ | ⟨_, rfl⟩ | ⟨m, hnm, hme⟩
+          · exact (hAfree e hm).2
+          · exact hrx
+          · simp only [SCV.hasV, hrg, hrx]; rfl
+          · exact hkm m (by omega) e hme
+        · rw [hU, getElem?_app2_rest]; exact hk
+        · rw [hU, show (SCV.sArgs f).length + 2 + k = (SCV.sArgs f).length + (k + 2) from by omega,
+            scv_dcount_append_cons2, scv_dcount_zero_of_free b _ (fun e he => (hAfree e he).1)]
+          have hbgx' : SCV.hasV b (.app g x) = true := by simp only [SCV.hasV, hbx, Bool.or_true]
+          rw [hbx, hbgx']
+          simp only [Bool.toNat_true]
+          omega
+    · left
+      refine ⟨hheadu, ?_, ?_⟩
+      · intro e he
+        rw [hU] at he
+        rcases scv_call_mem he with hA | rfl | rfl | hR
+        · intro hg; have h1 := hg.1; rw [(hAfree e hA).1] at h1; exact Bool.noConfusion h1
+        · exact hng e hxmem
+        · exact hgx
+        · exact hng e (by rw [hT]; simp [hR])
+      · intro e he hre y ys hys
+        rw [hU] at he
+        rcases scv_call_mem he with hA | rfl | rfl | hR
+        · exfalso
+          have := scv_hasVar_spineHead (f := e) (by rw [hre]; exact scv_hasVar_var r)
+          rw [(hAfree e hA).2] at this; exact Bool.noConfusion this
+        · exact hfrz e hxmem hre y ys hys
+        · -- e = g x with head r: g is r-headed; g x's first argument is g's first argument or x
+          rw [scv_sHead_app] at hre
+          simp only [SCV.sArgs] at hys
+          cases hA : SCV.sArgs g with
+          | nil =>
+              rw [hA] at hys; simp only [List.nil_append, List.cons.injEq] at hys
+              obtain ⟨hyx, _⟩ := hys
+              subst hyx
+              exact hng _ hxmem
+          | cons z zs =>
+              rw [hA] at hys; simp only [List.cons_append, List.cons.injEq] at hys
+              obtain ⟨hyz, _⟩ := hys
+              subst hyz
+              exact hfrz g hgmem hre _ zs hA
+        · exact hfrz e (by rw [hT]; simp [hR]) hre y ys hys
+  · -- C-call: no new term; every argument is old or an argument of the program f
+    left
+    refine ⟨hheadu, ?_, ?_⟩
+    · intro e he
+      rw [hU] at he
+      rcases scv_call_mem he with hA | rfl | rfl | hR
+      · intro hg; have h1 := hg.1; rw [(hAfree e hA).1] at h1; exact Bool.noConfusion h1
+      · exact hng e hxmem
+      · exact hng e hgmem
+      · exact hng e (by rw [hT]; simp [hR])
+    · intro e he hre y ys hys
+      rw [hU] at he
+      rcases scv_call_mem he with hA | rfl | rfl | hR
+      · exfalso
+        have := scv_hasVar_spineHead (f := e) (by rw [hre]; exact scv_hasVar_var r)
+        rw [(hAfree e hA).2] at this; exact Bool.noConfusion this
+      · exact hfrz e hxmem hre y ys hys
+      · exact hfrz e hgmem hre y ys hys
+      · exact hfrz e (by rw [hT]; simp [hR]) hre y ys hys
+
