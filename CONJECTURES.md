@@ -9925,3 +9925,22 @@ and, by the advance law, returns to the head only if those copies run. This is t
 behind the flip (Stage 387), the halving law (Stage 389), and the two empty refuter censuses.
 What remains informal is the one clause about the overtake branch — that copies running is
 re-executing output — which needs a program/data distinction the calculus itself does not make.
+
+### Stage 393: the stale-first law iterated; NO GROWTH AT RELAUNCH (pinned)
+
+`scv_stale_first_steps`: along any reduction from a stale-first state, either the invariant holds
+at the end or there is a first event — a state where the invariant still holds, one step that is
+one of the five events, and the remainder of the reduction. `scv_relaunch_first_arg`: a step from
+a stale-first state whose new head is the rest word gives the rest a first argument that is the
+back word itself or a term free of it. Footprint [propext, Quot.sound].
+
+Together with the one-step law this is the formal content of C25's kernel: in a read, until the
+first event, the rest is ahead of the back word; the first copy of the back word has the rest as
+its `f` (relaunch, stale copy first) or its `g` (freeze); and any relaunch made while the
+invariant holds hands the rest no grown back word. What is NOT covered — the residual of C25 —
+is the continuation after a freeze, a nesting or an overtake, where the rest sits behind data
+items and, by the advance law, can come forward only as the third argument of calls whose
+callee is data (re-executing output) or by the one clearing move `S c D r → c r (D r)`, which
+nests one data item over a copy of the rest. A full proof of C25 is a second invariant for that
+phase — the count of data items ahead of the rest never drops from two — and it is the next
+formal target; no counterexample was found by hand.

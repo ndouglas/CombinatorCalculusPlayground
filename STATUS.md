@@ -1097,7 +1097,9 @@ proof would make {S,C} reachability DECIDABLE via the frontier
 equivalence. THE LINE (Stage 255, `sc_mt5T_line`): the
 climber's reachable set is totally ordered by reduction — one infinite
 road; corridors are lines, storms are trees that never descend, and
-confluence makes even the trees rejoin. FORK B, THE STALE-FIRST LAW formalized (Stage 392, `scv_stale_first`
+confluence makes even the trees rejoin. FORK B, Stage 393: the stale-first law iterated (`scv_stale_first_steps`)
+and NO GROWTH AT RELAUNCH (`scv_relaunch_first_arg`); C25's residual is the post-event phase
+(second invariant: two data items ahead of the rest never clear). FORK B, THE STALE-FIRST LAW formalized (Stage 392, `scv_stale_first`
 over variable terms): from a state with the rest ahead of the back word, a step preserves it or is
 one of five events, and a copy of the back word has the rest as its `f` (stale-first relaunch) or
 `g` (frozen relaunch); the C25 kernel is a theorem except the overtake clause. FORK B, THE ADVANCE LAW (Stage 391, `sc_advance_law`): a call

@@ -8878,3 +8878,13 @@ incremental value.
 - This closes the formal side of the C25 kernel except the overtake clause. The session's
   fork B arc ends here: the P/K cycle is the positive result, the halving law with its
   formalized stale-first kernel is the wall.
+
+## 2026-09-25 — Stage 393: the stale-first law iterated; no growth at relaunch
+
+- Two hundred seventy-five autonomous stages (119–393). Multi-step form via the explicit
+  `RS.Steps.rec` (the `induction` tactic chokes on the `RS.SCV` carrier); corollary on the
+  relaunch's first argument from the dichotomy plus the bare-occurrence clause. Both pinned.
+- Residual of C25 identified precisely: the post-event phase (freeze / nest / overtake), where
+  the rest is behind data; the clearing move `S c D r → c r (D r)` handles one data item but
+  not two. Next formal target: the second invariant "at least two data items ahead of the rest
+  after any push in that phase".
