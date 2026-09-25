@@ -8844,3 +8844,7 @@ incremental value.
   `C S` trick can consume the scratch, and it makes the scratch `g`); (2) a census of frozen
   multi-cell pushes (`C (C a) P B` with `P` a payload) for two pushes per read; (3) the mill's
   turnover as the source of fresh cores (it copies `M` thrice — the copies could be cores).
+- Stage 390: double-push census negative (2,311,932 frozen structures, 0). Frozen pairs give one
+  push then F2. C25 stands. Session closed with the P/K cycle as the positive result and the
+  halving law as the wall; the notebook ranking for the next session is unchanged: formalize the
+  F2 kernel, or find fresh cores in the mill's turnover.

@@ -9861,3 +9861,10 @@ empty at ≤ 8 leaves.
 Also noted: the core handoff needs a fresh back word. `C C h` as core gives `B_new J h` (F2 with a
 dead scratch and `h` as the new back word), but `h` must contain the next core: fresh cores
 cannot be created, only nested in advance or copied.
+
+Addendum (Stage 390): the second refuter of C25 is empty. Frozen pushed structures `C (C a) P`
+over the rest, read in F1 (`probes/stage390_double_push.py`): 2,311,932 structures (`a ≤ 4`
+leaves, payload `P ≤ 6` leaves over {S, C, p, q}) and none yields two cells over the back word in
+one read; the frozen pair `C (C (C S)) (C (C q)) B Y ⟶⁴ B Y (C (C q) Y)` yields exactly one push
+and the F2 state that needs a KILL. C25 stands at every size searched. The halving law is now the
+program's sharpest statement of C22 on fork B: pushes cost copies, copies cost reads.
