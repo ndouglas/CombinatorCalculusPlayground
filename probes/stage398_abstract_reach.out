@@ -1,0 +1,19 @@
+== own callees ≤ 3 leaves, list ≤ 6, item ≤ 10 (stopped at memory limit)
+depth 1: 23 states
+depth 2: 498 states
+depth 3: 7525 states
+depth 4: 66897 states
+depth 5: 406559 states
+depth 6: 1907603 states
+depth 7: 7922669 states
+== own callees ≤ 2 leaves, list ≤ 7, item ≤ 14 (stopped at memory limit)
+depth 1: 7 states
+depth 2: 42 states
+depth 3: 245 states
+depth 4: 1413 states
+depth 5: 8114 states
+depth 6: 42368 states
+depth 7: 188076 states
+depth 8: 760991 states
+depth 9: 2988370 states
+depth 10: 11408317 states

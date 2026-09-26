@@ -8933,3 +8933,14 @@ incremental value.
   PITFALL: a primed theorem name (`scv_phase_run'`) breaks a naive `'name'` regex when
   generating audit pins — check the generated `#guard_msgs` line.
 - Fork B formal ledger: everything pinned except the own-origin order. Session closed.
+
+## 2026-09-25 — Stage 398: census of the latent push
+
+- Two hundred eighty autonomous stages (119–398). Wrote the symbolic forced-march census with
+  opaque `r`, `b`: 5.84 M instructions ≤ 10 leaves, 0 latent pushes, 0 grown relaunches. Wrote
+  the over-approximate reachability search (adversarial callee choice): no pattern within 7
+  calls (own callees ≤ 3 leaves) or 10 calls (≤ 2 leaves); both killed at ~60 MB free memory —
+  PITFALL: breadth-first over term lists explodes past ~10 M states; use depth-first with
+  canonical hashing or bound the item multiset if rerun.
+- The formal ledger is unchanged: C25 is a theorem modulo `NoLatentPush`; evidence for the
+  hypothesis is now both a large census and a bounded over-approximation.

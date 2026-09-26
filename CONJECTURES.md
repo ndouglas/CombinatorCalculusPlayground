@@ -10050,3 +10050,20 @@ the own-origin order — own material is laid ahead of every existing argument, 
 are born behind the rest, so between a latent carrier at the front and the bare data item there
 can only be earlier copies of the rest, never an own program. That lemma needs birth-order
 tracking of arguments and is the one item left in fork B's formal ledger.
+
+### Stage 398: THE LATENT PUSH IS NOT FOUND — census and over-approximate reachability
+
+Two direct tests of the one open hypothesis of C25 (`NoLatentPush`) and of C25's conclusion.
+ · `probes/stage398_latent_push_census.py`: every closed instruction `a` up to 10 leaves run on
+   `a r b` with `r`, `b` opaque (and up to 8 leaves with two extra opaque junk arguments), under
+   the forced march until the callee is data (forbidden), the head is stuck, or the rest is
+   relaunched. 5,840,806 + 129,958 runs: latent pushes 0; GROWN RELAUNCHES 0; ok relaunches
+   3,706,520 + 82,908; the remainder data callees, stuck, or beyond the fuel.
+ · `probes/stage398_abstract_reach.py`: an over-approximation in which the adversary may choose,
+   at every call, the head atom and either any own program up to K leaves as callee or the
+   front item; sound for unreachability. Own callees ≤ 3 leaves: no latent push within 7 calls
+   (7.9 M states); ≤ 2 leaves: none within 10 calls (11.4 M states); both stopped at the memory
+   limit.
+C25's kernel holds on every run examined, and the pattern that would refute its last lemma is
+unreachable in every bounded over-approximation tried. The own-origin argument stands as the
+explanation; its formalization remains the open item.

@@ -1,0 +1,12 @@
+instructions a ≤ 10 leaves, 0 junk vars: 5840806 runs
+  blowup: 129043
+  data_callee: 1717380
+  ok_relaunch: 3706520
+  stuck: 199353
+  timeout: 88510
+exit=0
+instructions a ≤ 8 leaves, 2 junk vars: 129958 runs
+  blowup: 419
+  data_callee: 46366
+  ok_relaunch: 82908
+  timeout: 265
