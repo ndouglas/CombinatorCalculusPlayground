@@ -1097,7 +1097,11 @@ proof would make {S,C} reachability DECIDABLE via the frontier
 equivalence. THE LINE (Stage 255, `sc_mt5T_line`): the
 climber's reachable set is totally ordered by reduction — one infinite
 road; corridors are lines, storms are trees that never descend, and
-confluence makes even the trees rejoin. FORK B, Stage 398: the latent push is not found — 5.84 M symbolic
+confluence makes even the trees rejoin. STAGE 399: C26 (the Conway route, one register) is infeasible in the
+P/K format — ÷2 iterates for fixed n, but ×k and mod p die on the buried invariant; the Stage-389
+"dead" scratch re-runs when PUSH-topped (corrected). THE σ₁ DANCE: `w_k (S (C S C)) S` halts on an
+irregular set of k (a subtractive register machine on σ₁ numerals, found by the fate-spectrum census);
+C27: not eventually periodic, which would make {S,C} WN non-regular. FORK B, Stage 398: the latent push is not found — 5.84 M symbolic
 instruction runs ≤ 10 leaves (0 latent pushes, 0 grown relaunches, 3.7 M ok relaunches) and
 over-approximate adversarial reachability (none within 7–10 calls). FORK B, THE LATENT PUSH (Stage 397, `scv_latent_call`,
 `scv_c25_of_no_latent_push`): C25's kernel is a theorem conditional on the unreachability of one

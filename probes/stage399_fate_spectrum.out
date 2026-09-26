@@ -1,0 +1,576 @@
+== Stage 399a fate spectrum: hole contexts ≤ 7 leaves, k = 0..40, families ['tower', 'cchain', 'mill', 'sig2', 'sig1', 'prefab']; fuel 4000/cap 4000, U re-run at 40000/40000
+   … 50000 contexts, 762s
+   … 100000 contexts, 2331s
+contexts 102301 × families 6 × k-values 41 = 25166046 runs; first-pass U re-run with 10× fuel: 2456362; time 2384s
+
+-- surviving U (after 10× re-run) per family, and #vectors containing a certified N:
+   tower   U runs    25775   vectors with N      85   distinct (fates,steps) behaviours 6623
+   cchain  U runs    16630   vectors with N      42   distinct (fates,steps) behaviours 422
+   mill    U runs   244437   vectors with N    1044   distinct (fates,steps) behaviours 2024
+   sig2    U runs    87796   vectors with N     510   distinct (fates,steps) behaviours 3071
+   sig1    U runs   119057   vectors with N      59   distinct (fates,steps) behaviours 2889
+   prefab  U runs  1925091   vectors with N    5141   distinct (fates,steps) behaviours 5584
+
+-- classes of the HALT/NOT-HALT projection (family, class, worst symbol: H all halt / N some certified, no U / U some unknown): count
+   cchain  const      H   101728
+   cchain  const      N        2
+   cchain  const      U      286
+   cchain  ev-per     N       36
+   cchain  ev-per     U      249
+   mill    const      H    77694
+   mill    const      N       27
+   mill    const      U     4768
+   mill    ev-const   N      801
+   mill    ev-const   U    19011
+   prefab  const      H    49821
+   prefab  const      U      303
+   prefab  ev-const   N     1328
+   prefab  ev-const   U    50257
+   prefab  ev-per     N       39
+   prefab  ev-per     U      477
+   prefab  irregular  U       76
+   sig1    const      H    98933
+   sig1    const      U      280
+   sig1    ev-const   N       12
+   sig1    ev-const   U     2558
+   sig1    irregular  U      518
+   sig2    const      H    99159
+   sig2    const      U      282
+   sig2    ev-const   N      320
+   sig2    ev-const   U     1945
+   sig2    irregular  U      595
+   tower   const      H   100379
+   tower   const      U       61
+   tower   ev-const   N       71
+   tower   ev-const   U     1787
+   tower   irregular  U        3
+
+-- by placement (family, placement, class): count
+   cchain  E[N]  const         61833
+   cchain  E[N]  ev-per          199
+   cchain  E·N   const         20048
+   cchain  E·N   ev-per           86
+   cchain  N     const             1
+   cchain  N·E   const         20134
+   mill    E[N]  const         48893
+   mill    E[N]  ev-const      13139
+   mill    E·N   const         18183
+   mill    E·N   ev-const       1951
+   mill    N     const             1
+   mill    N·E   const         15412
+   mill    N·E   ev-const       4722
+   prefab  E[N]  const         34218
+   prefab  E[N]  ev-const      27632
+   prefab  E[N]  ev-per          144
+   prefab  E[N]  irregular        38
+   prefab  E·N   const         14323
+   prefab  E·N   ev-const       5770
+   prefab  E·N   ev-per           22
+   prefab  E·N   irregular        19
+   prefab  N     const             1
+   prefab  N·E   const          1582
+   prefab  N·E   ev-const      18183
+   prefab  N·E   ev-per          350
+   prefab  N·E   irregular        19
+   sig1    E[N]  const         60690
+   sig1    E[N]  ev-const       1154
+   sig1    E[N]  irregular       188
+   sig1    E·N   const         18388
+   sig1    E·N   ev-const       1416
+   sig1    E·N   irregular       330
+   sig1    N     const             1
+   sig1    N·E   const         20134
+   sig2    E[N]  const         60671
+   sig2    E[N]  ev-const       1087
+   sig2    E[N]  irregular       274
+   sig2    E·N   const         18635
+   sig2    E·N   ev-const       1178
+   sig2    E·N   irregular       321
+   sig2    N     const             1
+   sig2    N·E   const         20134
+   tower   E[N]  const         61076
+   tower   E[N]  ev-const        954
+   tower   E[N]  irregular         2
+   tower   E·N   const         19746
+   tower   E·N   ev-const        387
+   tower   E·N   irregular         1
+   tower   N     const             1
+   tower   N·E   const         19617
+   tower   N·E   ev-const        517
+
+-- step-count classes of all-halting vectors (family, class): count
+   cchain  poly0         68215
+   cchain  poly1         26010
+   cchain  quasi          7503
+   mill    poly0         77586
+   mill    poly1           108
+   prefab  irregular       762
+   prefab  poly0         31416
+   prefab  poly2           829
+   prefab  quasi         16814
+   sig1    poly0         97452
+   sig1    poly1          1480
+   sig1    quasi             1
+   sig2    irregular         4
+   sig2    poly0         95475
+   sig2    poly1          2013
+   sig2    poly2          1619
+   sig2    quasi            48
+   tower   irregular       142
+   tower   poly0         96286
+   tower   poly1          3945
+   tower   poly2             1
+   tower   quasi             5
+
+-- INTERESTING classes: 41 (fate ev-per/irregular, or non-polynomial steps)
+
+ [cchain] halt-projection ('const', 'H')  steps ('quasi', 2)  worst H — 7503 contexts; smallest witnesses:
+    E = H (C C) C C   (5 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [2, 2, 4, 4, 6, 6, 8, 8, 10, 10, 12, 12, 14, 14, 16, 16, 18, 18, 20, 20, 22, 22, 24, 24, 26, 26, 28, 28, 30, 30, 32, 32, 34, 34, 36, 36, 38, 38, 40, 40, 42]
+    E = H (C C) C S   (5 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [2, 2, 4, 4, 6, 6, 8, 8, 10, 10, 12, 12, 14, 14, 16, 16, 18, 18, 20, 20, 22, 22, 24, 24, 26, 26, 28, 28, 30, 30, 32, 32, 34, 34, 36, 36, 38, 38, 40, 40, 42]
+    E = H (C C) S C   (5 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [2, 2, 4, 4, 6, 6, 8, 8, 10, 10, 12, 12, 14, 14, 16, 16, 18, 18, 20, 20, 22, 22, 24, 24, 26, 26, 28, 28, 30, 30, 32, 32, 34, 34, 36, 36, 38, 38, 40, 40, 42]
+
+ [cchain] halt-projection ('ev-per', 2, 0, '-H')  steps ('-',)  worst U — 21 contexts; smallest witnesses:
+    E = H (S S) S S S C   (7 leaves)
+      fates k=0..40: UHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHU
+      steps: [-1, 6, -1, 8, -1, 10, -1, 12, -1, 14, -1, 16, -1, 18, -1, 20, -1, 22, -1, 24, -1, 26, -1, 28, -1, 30, -1, 32, -1, 34, -1, 36, -1, 38, -1, 40, -1, 42, -1, 44, -1]
+    E = H (S S) S S S S   (7 leaves)
+      fates k=0..40: UHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHU
+      steps: [-1, 6, -1, 8, -1, 10, -1, 12, -1, 14, -1, 16, -1, 18, -1, 20, -1, 22, -1, 24, -1, 26, -1, 28, -1, 30, -1, 32, -1, 34, -1, 36, -1, 38, -1, 40, -1, 42, -1, 44, -1]
+    E = S S H (S S) S C   (7 leaves)
+      fates k=0..40: UHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHU
+      steps: [-1, 11, -1, 19, -1, 27, -1, 35, -1, 43, -1, 51, -1, 59, -1, 67, -1, 75, -1, 83, -1, 91, -1, 99, -1, 107, -1, 115, -1, 123, -1, 131, -1, 139, -1, 147, -1, 155, -1, 163, -1]
+
+ [cchain] halt-projection ('ev-per', 2, 0, 'H-')  steps ('-',)  worst U — 228 contexts; smallest witnesses:
+    E = H S (S S) S S C   (7 leaves)
+      fates k=0..40: HUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUH
+      steps: [5, -1, 7, -1, 9, -1, 11, -1, 13, -1, 15, -1, 17, -1, 19, -1, 21, -1, 23, -1, 25, -1, 27, -1, 29, -1, 31, -1, 33, -1, 35, -1, 37, -1, 39, -1, 41, -1, 43, -1, 45]
+    E = H S (S S) S S S   (7 leaves)
+      fates k=0..40: HUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUH
+      steps: [5, -1, 7, -1, 9, -1, 11, -1, 13, -1, 15, -1, 17, -1, 19, -1, 21, -1, 23, -1, 25, -1, 27, -1, 29, -1, 31, -1, 33, -1, 35, -1, 37, -1, 39, -1, 41, -1, 43, -1, 45]
+    E = S (C C) S (H C) S   (7 leaves)
+      fates k=0..40: HUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUH
+      steps: [5, -1, 9, -1, 13, -1, 17, -1, 21, -1, 25, -1, 29, -1, 33, -1, 37, -1, 41, -1, 45, -1, 49, -1, 53, -1, 57, -1, 61, -1, 65, -1, 69, -1, 73, -1, 77, -1, 81, -1, 85]
+
+ [cchain] halt-projection ('ev-per', 2, 0, 'H-')  steps ('-',)  worst N — 36 contexts; smallest witnesses:
+    E = S (C C) S (H C) C   (7 leaves)
+      fates k=0..40: HNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNH
+      steps: [5, -1, 9, -1, 13, -1, 17, -1, 21, -1, 25, -1, 29, -1, 33, -1, 37, -1, 41, -1, 45, -1, 49, -1, 53, -1, 57, -1, 61, -1, 65, -1, 69, -1, 73, -1, 77, -1, 81, -1, 85]
+    E = S (C C) S (H S) C   (7 leaves)
+      fates k=0..40: HNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNH
+      steps: [5, -1, 9, -1, 13, -1, 17, -1, 21, -1, 25, -1, 29, -1, 33, -1, 37, -1, 41, -1, 45, -1, 49, -1, 53, -1, 57, -1, 61, -1, 65, -1, 69, -1, 73, -1, 77, -1, 81, -1, 85]
+    E = S (C S C) C (H C)   (7 leaves)
+      fates k=0..40: HNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNH
+      steps: [4, -1, 6, -1, 8, -1, 10, -1, 12, -1, 14, -1, 16, -1, 18, -1, 20, -1, 22, -1, 24, -1, 26, -1, 28, -1, 30, -1, 32, -1, 34, -1, 36, -1, 38, -1, 40, -1, 42, -1, 44]
+
+ [prefab] halt-projection ('const', 'H')  steps ('irregular',)  worst H — 762 contexts; smallest witnesses:
+    E = H (C (S C) C)   (5 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [0, 2, 12, 24, 42, 50, 72, 86, 100, 116, 134, 152, 176, 194, 216, 242, 262, 288, 314, 340, 372, 398, 428, 462, 490, 524, 558, 592, 632, 666, 704, 746, 782, 824, 866, 908, 956, 998, 1044, 1094, 1138]
+    E = C (H (C (S C) C))   (6 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [0, 2, 12, 24, 42, 50, 72, 86, 100, 116, 134, 152, 176, 194, 216, 242, 262, 288, 314, 340, 372, 398, 428, 462, 490, 524, 558, 592, 632, 666, 704, 746, 782, 824, 866, 908, 956, 998, 1044, 1094, 1138]
+    E = H (C (C (S C) C))   (6 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [0, 2, 16, 32, 38, 59, 74, 92, 108, 121, 140, 164, 186, 208, 230, 250, 280, 306, 328, 360, 390, 420, 450, 478, 516, 550, 580, 620, 658, 696, 734, 770, 816, 858, 896, 944, 990, 1036, 1082, 1126, 1180]
+
+ [prefab] halt-projection ('const', 'H')  steps ('quasi', 2)  worst H — 1040 contexts; smallest witnesses:
+    E = H C (C C) C   (5 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [1, 7, 10, 18, 27, 35, 44, 56, 69, 81, 96, 110, 127, 143, 162, 180, 201, 221, 244, 266, 291, 315, 342, 368, 397, 425, 456, 486, 519, 551, 586, 620, 657, 693, 732, 770, 811, 851, 894, 936, 981]
+    E = H C (C C) S   (5 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [1, 7, 10, 18, 27, 35, 44, 56, 69, 81, 96, 110, 127, 143, 162, 180, 201, 221, 244, 266, 291, 315, 342, 368, 397, 425, 456, 486, 519, 551, 586, 620, 657, 693, 732, 770, 811, 851, 894, 936, 981]
+    E = H C (C S) C   (5 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [1, 7, 10, 18, 27, 35, 44, 56, 69, 81, 96, 110, 127, 143, 162, 180, 201, 221, 244, 266, 291, 315, 342, 368, 397, 425, 456, 486, 519, 551, 586, 620, 657, 693, 732, 770, 811, 851, 894, 936, 981]
+
+ [prefab] halt-projection ('const', 'H')  steps ('quasi', 3)  worst H — 22 contexts; smallest witnesses:
+    E = H (C (C C C) (C C))   (7 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [0, 2, 16, 30, 48, 62, 76, 93, 110, 127, 147, 167, 187, 210, 233, 256, 282, 308, 334, 363, 392, 421, 453, 485, 517, 552, 587, 622, 660, 698, 736, 777, 818, 859, 903, 947, 991, 1038, 1085, 1132, 1182]
+    E = H (C (C S C) (C C))   (7 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [0, 2, 20, 36, 58, 74, 90, 109, 128, 147, 169, 191, 213, 238, 263, 288, 316, 344, 372, 403, 434, 465, 499, 533, 567, 604, 641, 678, 718, 758, 798, 841, 884, 927, 973, 1019, 1065, 1114, 1163, 1212, 1264]
+    E = H (C (S C) (C C C))   (7 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [0, 2, 41, 48, 66, 89, 99, 120, 146, 159, 183, 212, 228, 255, 287, 306, 336, 371, 393, 426, 464, 489, 525, 566, 594, 633, 677, 708, 750, 797, 831, 876, 926, 963, 1011, 1064, 1104, 1155, 1211, 1254, 1308]
+
+ [prefab] halt-projection ('const', 'H')  steps ('quasi', 4)  worst H — 15388 contexts; smallest witnesses:
+    E = H C   (2 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [0, 2, 7, 15, 18, 30, 41, 53, 62, 76, 91, 107, 122, 138, 157, 177, 196, 216, 239, 263, 286, 310, 337, 365, 392, 420, 451, 483, 514, 546, 581, 617, 652, 688, 727, 767, 806, 846, 889, 933, 976]
+    E = C (H C)   (3 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [0, 2, 7, 15, 18, 30, 41, 53, 62, 76, 91, 107, 122, 138, 157, 177, 196, 216, 239, 263, 286, 310, 337, 365, 392, 420, 451, 483, 514, 546, 581, 617, 652, 688, 727, 767, 806, 846, 889, 933, 976]
+    E = H (C C)   (3 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [0, 2, 8, 14, 26, 34, 48, 58, 72, 87, 102, 118, 134, 153, 172, 192, 212, 235, 258, 282, 306, 333, 360, 388, 416, 447, 478, 510, 542, 577, 612, 648, 684, 723, 762, 802, 842, 885, 928, 972, 1016]
+
+ [prefab] halt-projection ('const', 'H')  steps ('quasi', 6)  worst H — 364 contexts; smallest witnesses:
+    E = H (C C (C C))   (5 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [0, 2, 17, 27, 38, 52, 65, 74, 89, 108, 125, 145, 164, 179, 200, 225, 248, 274, 299, 320, 347, 378, 407, 439, 470, 497, 530, 567, 602, 640, 677, 710, 749, 792, 833, 877, 920, 959, 1004, 1053, 1100]
+    E = H (S C C C)   (5 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [1, 4, 21, 32, 44, 59, 73, 83, 99, 119, 137, 158, 178, 194, 216, 242, 266, 293, 319, 341, 369, 401, 431, 464, 496, 524, 558, 596, 632, 671, 709, 743, 783, 827, 869, 914, 958, 998, 1044, 1094, 1142]
+    E = C (H (C C (C C)))   (6 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [0, 2, 17, 27, 38, 52, 65, 74, 89, 108, 125, 145, 164, 179, 200, 225, 248, 274, 299, 320, 347, 378, 407, 439, 470, 497, 530, 567, 602, 640, 677, 710, 749, 792, 833, 877, 920, 959, 1004, 1053, 1100]
+
+ [prefab] halt-projection ('ev-const', 'H')  steps ('quasi', 4)  worst U — 101 contexts; smallest witnesses:
+    E = S S S H C C   (6 leaves)
+      fates k=0..40: HUHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [4, -1, 22, 38, 56, 37, 90, 114, 140, 83, 194, 222, 256, 145, 326, 362, 404, 223, 490, 534, 584, 317, 686, 738, 796, 427, 914, 974, 1040, 553, 1174, 1242, 1316, 695, 1466, 1542, 1624, 853, 1790, 1874, 1964]
+    E = C (S S S H C C)   (7 leaves)
+      fates k=0..40: HUHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [4, -1, 22, 38, 56, 37, 90, 114, 140, 83, 194, 222, 256, 145, 326, 362, 404, 223, 490, 534, 584, 317, 686, 738, 796, 427, 914, 974, 1040, 553, 1174, 1242, 1316, 695, 1466, 1542, 1624, 853, 1790, 1874, 1964]
+    E = C (S S S H) C C   (7 leaves)
+      fates k=0..40: HUHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [5, -1, 23, 39, 57, 38, 91, 115, 141, 84, 195, 223, 257, 146, 327, 363, 405, 224, 491, 535, 585, 318, 687, 739, 797, 428, 915, 975, 1041, 554, 1175, 1243, 1317, 696, 1467, 1543, 1625, 854, 1791, 1875, 1965]
+
+ [prefab] halt-projection ('ev-const', 'H')  steps ('quasi', 4)  worst N — 33 contexts; smallest witnesses:
+    E = H C (S (C C) C) C   (7 leaves)
+      fates k=0..40: HNHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [3, -1, 13, 21, 28, 35, 47, 59, 72, 81, 99, 113, 130, 143, 165, 183, 204, 221, 247, 269, 294, 315, 345, 371, 400, 425, 459, 489, 522, 551, 589, 623, 660, 693, 735, 773, 814, 851, 897, 939, 984]
+    E = H C (S (C C) C) S   (7 leaves)
+      fates k=0..40: HNHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [3, -1, 13, 21, 28, 35, 47, 59, 72, 81, 99, 113, 130, 143, 165, 183, 204, 221, 247, 269, 294, 315, 345, 371, 400, 425, 459, 489, 522, 551, 589, 623, 660, 693, 735, 773, 814, 851, 897, 939, 984]
+    E = S (C C) C (H C) C   (7 leaves)
+      fates k=0..40: HNHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [5, -1, 22, 38, 54, 69, 90, 114, 140, 161, 194, 222, 256, 285, 326, 362, 404, 441, 490, 534, 584, 629, 686, 738, 796, 849, 914, 974, 1040, 1101, 1174, 1242, 1316, 1385, 1466, 1542, 1624, 1701, 1790, 1874, 1964]
+
+ [prefab] halt-projection ('ev-per', 2, 0, 'H-')  steps ('-',)  worst U — 2 contexts; smallest witnesses:
+    E = S H C (S (C C C))   (7 leaves)
+      fates k=0..40: HUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUH
+      steps: [1, -1, 49, -1, 91, -1, 124, -1, 168, -1, 224, -1, 271, -1, 329, -1, 399, -1, 460, -1, 532, -1, 616, -1, 691, -1, 777, -1, 875, -1, 964, -1, 1064, -1, 1176, -1, 1279, -1, 1393, -1, 1519]
+    E = S H S (S (C C C))   (7 leaves)
+      fates k=0..40: HUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUH
+      steps: [1, -1, 49, -1, 91, -1, 124, -1, 168, -1, 224, -1, 271, -1, 329, -1, 399, -1, 460, -1, 532, -1, 616, -1, 691, -1, 777, -1, 875, -1, 964, -1, 1064, -1, 1176, -1, 1279, -1, 1393, -1, 1519]
+
+ [prefab] halt-projection ('ev-per', 2, 1, 'H-')  steps ('-',)  worst U — 121 contexts; smallest witnesses:
+    E = H (C (S (C C C)))   (6 leaves)
+      fates k=0..40: HHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHU
+      steps: [0, 2, -1, 68, -1, 116, -1, 153, -1, 201, -1, 263, -1, 314, -1, 376, -1, 452, -1, 517, -1, 593, -1, 683, -1, 762, -1, 852, -1, 956, -1, 1049, -1, 1153, -1, 1271, -1, 1378, -1, 1496, -1]
+    E = H (C (S (S S)) C)   (6 leaves)
+      fates k=0..40: HHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHU
+      steps: [0, 2, -1, 682, -1, 917, -1, 1095, -1, 1311, -1, 1541, -1, 1785, -1, 2043, -1, 2315, -1, 2601, -1, 2901, -1, 3215, -1, 3543, -1, 3885, -1, 4241, -1, 4611, -1, 4995, -1, 5393, -1, 5805, -1, 6231, -1]
+    E = C (H (C (S (C C C))))   (7 leaves)
+      fates k=0..40: HHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHU
+      steps: [0, 2, -1, 68, -1, 116, -1, 153, -1, 201, -1, 263, -1, 314, -1, 376, -1, 452, -1, 517, -1, 593, -1, 683, -1, 762, -1, 852, -1, 956, -1, 1049, -1, 1153, -1, 1271, -1, 1378, -1, 1496, -1]
+
+ [prefab] halt-projection ('ev-per', 2, 1, 'H-')  steps ('-',)  worst N — 22 contexts; smallest witnesses:
+    E = H (C (S (C S)) C)   (6 leaves)
+      fates k=0..40: HHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHN
+      steps: [0, 2, -1, 54, -1, 87, -1, 125, -1, 168, -1, 216, -1, 269, -1, 327, -1, 390, -1, 458, -1, 531, -1, 609, -1, 692, -1, 780, -1, 873, -1, 971, -1, 1074, -1, 1182, -1, 1295, -1, 1413, -1]
+    E = C (H (C (S (C S)) C))   (7 leaves)
+      fates k=0..40: HHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHN
+      steps: [0, 2, -1, 54, -1, 87, -1, 125, -1, 168, -1, 216, -1, 269, -1, 327, -1, 390, -1, 458, -1, 531, -1, 609, -1, 692, -1, 780, -1, 873, -1, 971, -1, 1074, -1, 1182, -1, 1295, -1, 1413, -1]
+    E = H (C (S (C S)) (C C))   (7 leaves)
+      fates k=0..40: HHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHN
+      steps: [0, 2, -1, 76, -1, 113, -1, 160, -1, 205, -1, 260, -1, 313, -1, 376, -1, 437, -1, 508, -1, 577, -1, 656, -1, 733, -1, 820, -1, 905, -1, 1000, -1, 1093, -1, 1196, -1, 1297, -1, 1408, -1]
+
+ [prefab] halt-projection ('ev-per', 2, 11, 'H-')  steps ('-',)  worst U — 1 contexts; smallest witnesses:
+    E = H (S S (C (S S C) C))   (8 leaves)
+      fates k=0..40: HHHHHHHHHHHHUHUHUHUHUHUHUHUHUHUHUHUHUHUHU
+      steps: [0, 2, 24197, 689, 27238, 922, 30265, 1045, 33380, 1936, 36385, 2325, -1, 2682, -1, 2929, -1, 3944, -1, 4457, -1, 4938, -1, 5309, -1, 6448, -1, 7085, -1, 7690, -1, 8185, -1, 9448, -1, 10209, -1, 10938, -1, 11557, -1]
+
+ [prefab] halt-projection ('ev-per', 2, 13, 'H-')  steps ('-',)  worst U — 2 contexts; smallest witnesses:
+    E = H (S (S (C C (C C)) C))   (8 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHUHUHUHUHUHUHUHUHUHUHUHUHUHU
+      steps: [0, 2, 1024, 194, 1266, 310, 1509, 417, 1816, 567, 2071, 671, 2372, 795, -1, 1103, -1, 1305, -1, 1509, -1, 1664, -1, 1835, -1, 2030, -1, 2272, -1, 2468, -1, 2684, -1, 3084, -1, 3378, -1, 3674, -1, 3921, -1]
+    E = H (S (S (S C C C) C))   (8 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHUHUHUHUHUHUHUHUHUHUHUHUHUHU
+      steps: [1, 4, 1124, 213, 1368, 335, 1617, 446, 1928, 602, 2187, 710, 2494, 838, -1, 1160, -1, 1366, -1, 1574, -1, 1733, -1, 1906, -1, 2105, -1, 2353, -1, 2553, -1, 2773, -1, 3187, -1, 3485, -1, 3785, -1, 4036, -1]
+
+ [prefab] halt-projection ('ev-per', 2, 2, '-H')  steps ('-',)  worst U — 1 contexts; smallest witnesses:
+    E = S C C (S (C C C)) H   (8 leaves)
+      fates k=0..40: HUUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHU
+      steps: [20, -1, -1, 227, -1, 246, -1, 332, -1, 626, -1, 540, -1, 654, -1, 1151, -1, 918, -1, 1060, -1, 1802, -1, 1380, -1, 1550, -1, 2579, -1, 1926, -1, 2124, -1, 3482, -1, 2556, -1, 2782, -1, 4511, -1]
+
+ [prefab] halt-projection ('ev-per', 2, 2, 'H-')  steps ('-',)  worst U — 167 contexts; smallest witnesses:
+    E = H (S (C C C))   (5 leaves)
+      fates k=0..40: HHHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUH
+      steps: [0, 2, 47, -1, 78, -1, 119, -1, 166, -1, 211, -1, 266, -1, 327, -1, 386, -1, 455, -1, 530, -1, 603, -1, 686, -1, 775, -1, 862, -1, 959, -1, 1062, -1, 1163, -1, 1274, -1, 1391, -1, 1506]
+    E = C (H (S (C C C)))   (6 leaves)
+      fates k=0..40: HHHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUH
+      steps: [0, 2, 47, -1, 78, -1, 119, -1, 166, -1, 211, -1, 266, -1, 327, -1, 386, -1, 455, -1, 530, -1, 603, -1, 686, -1, 775, -1, 862, -1, 959, -1, 1062, -1, 1163, -1, 1274, -1, 1391, -1, 1506]
+    E = H (S (C C C C))   (6 leaves)
+      fates k=0..40: HHHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUH
+      steps: [1, 4, 56, -1, 90, -1, 133, -1, 182, -1, 230, -1, 287, -1, 350, -1, 412, -1, 483, -1, 560, -1, 636, -1, 721, -1, 812, -1, 902, -1, 1001, -1, 1106, -1, 1210, -1, 1323, -1, 1442, -1, 1560]
+
+ [prefab] halt-projection ('ev-per', 2, 2, 'H-')  steps ('-',)  worst N — 13 contexts; smallest witnesses:
+    E = H (C (C (S (C S)) C))   (7 leaves)
+      fates k=0..40: HHHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNH
+      steps: [0, 2, 51, -1, 84, -1, 122, -1, 165, -1, 213, -1, 266, -1, 324, -1, 387, -1, 455, -1, 528, -1, 606, -1, 689, -1, 777, -1, 870, -1, 968, -1, 1071, -1, 1179, -1, 1292, -1, 1410, -1, 1533]
+    E = H (S (C (C (S S) C)))   (7 leaves)
+      fates k=0..40: HHHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNH
+      steps: [0, 2, 77, -1, 848, -1, 1021, -1, 1324, -1, 1845, -1, 2836, -1, 3187, -1, 3532, -1, 4077, -1, 4454, -1, 4961, -1, 5686, -1, 6881, -1, 7436, -1, 7985, -1, 8734, -1, 9315, -1, 10026, -1, 10955, -1, 12354]
+    E = H (S (C C C) (C C))   (7 leaves)
+      fates k=0..40: HHHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNH
+      steps: [0, 2, 27, -1, 107, -1, 174, -1, 264, -1, 353, -1, 465, -1, 576, -1, 710, -1, 843, -1, 999, -1, 1154, -1, 1332, -1, 1509, -1, 1709, -1, 1908, -1, 2130, -1, 2351, -1, 2595, -1, 2838, -1, 3104]
+
+ [prefab] halt-projection ('ev-per', 2, 3, 'H-')  steps ('-',)  worst U — 104 contexts; smallest witnesses:
+    E = H (C (S S) C)   (5 leaves)
+      fates k=0..40: HHHHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHU
+      steps: [0, 2, 13, 36, -1, 154, -1, 198, -1, 266, -1, 344, -1, 445, -1, 515, -1, 787, -1, 936, -1, 1042, -1, 1398, -1, 1595, -1, 1737, -1, 2177, -1, 2422, -1, 2600, -1, 3124, -1, 3417, -1, 3631, -1]
+    E = C (H (C (S S) C))   (6 leaves)
+      fates k=0..40: HHHHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHU
+      steps: [0, 2, 13, 36, -1, 154, -1, 198, -1, 266, -1, 344, -1, 445, -1, 515, -1, 787, -1, 936, -1, 1042, -1, 1398, -1, 1595, -1, 1737, -1, 2177, -1, 2422, -1, 2600, -1, 3124, -1, 3417, -1, 3631, -1]
+    E = H (C (S S S) C)   (6 leaves)
+      fates k=0..40: HHHHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHU
+      steps: [0, 2, 369, 206, -1, 290, -1, 463, -1, 660, -1, 881, -1, 1126, -1, 1395, -1, 1688, -1, 2005, -1, 2346, -1, 2711, -1, 3100, -1, 3513, -1, 3950, -1, 4411, -1, 4896, -1, 5405, -1, 5938, -1, 6495, -1]
+
+ [prefab] halt-projection ('ev-per', 2, 4, 'H-')  steps ('-',)  worst U — 16 contexts; smallest witnesses:
+    E = H (C (C (S S) C))   (6 leaves)
+      fates k=0..40: HHHHHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUH
+      steps: [0, 2, 21, 120, 99, -1, 189, -1, 253, -1, 326, -1, 435, -1, 506, -1, 680, -1, 926, -1, 1033, -1, 1267, -1, 1585, -1, 1728, -1, 2022, -1, 2412, -1, 2591, -1, 2945, -1, 3407, -1, 3622, -1, 4036]
+    E = C (H (C (C (S S) C)))   (7 leaves)
+      fates k=0..40: HHHHHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUH
+      steps: [0, 2, 21, 120, 99, -1, 189, -1, 253, -1, 326, -1, 435, -1, 506, -1, 680, -1, 926, -1, 1033, -1, 1267, -1, 1585, -1, 1728, -1, 2022, -1, 2412, -1, 2591, -1, 2945, -1, 3407, -1, 3622, -1, 4036]
+    E = H (C (C (S S) C)) C   (7 leaves)
+      fates k=0..40: HHHHHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUH
+      steps: [0, 8, 34, 123, 137, -1, 196, -1, 261, -1, 329, -1, 438, -1, 513, -1, 734, -1, 929, -1, 1040, -1, 1333, -1, 1588, -1, 1735, -1, 2100, -1, 2415, -1, 2598, -1, 3035, -1, 3410, -1, 3629, -1, 4138]
+
+ [prefab] halt-projection ('ev-per', 2, 5, 'H-')  steps ('-',)  worst U — 2 contexts; smallest witnesses:
+    E = S (H C) C (S S S)   (7 leaves)
+      fates k=0..40: HUHHHHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHU
+      steps: [3, -1, 81, 32, 29, 36, -1, 70, -1, 82, -1, 124, -1, 144, -1, 194, -1, 222, -1, 280, -1, 316, -1, 382, -1, 426, -1, 500, -1, 552, -1, 634, -1, 694, -1, 784, -1, 852, -1, 950, -1]
+    E = S C S (S (H C)) C   (7 leaves)
+      fates k=0..40: HUHHHHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHU
+      steps: [4, -1, 105, 128, 82, 98, -1, 318, -1, 236, -1, 588, -1, 422, -1, 938, -1, 656, -1, 1368, -1, 938, -1, 1878, -1, 1268, -1, 2468, -1, 1646, -1, 3138, -1, 2072, -1, 3888, -1, 2546, -1, 4718, -1]
+
+ [prefab] halt-projection ('ev-per', 2, 6, 'H-')  steps ('-',)  worst U — 1 contexts; smallest witnesses:
+    E = H (C (C (C S (S C)) C))   (8 leaves)
+      fates k=0..40: HHHHHHHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUH
+      steps: [0, 2, 30, 120, 95, 164, 137, -1, 209, -1, 265, -1, 351, -1, 421, -1, 521, -1, 605, -1, 719, -1, 817, -1, 945, -1, 1057, -1, 1199, -1, 1325, -1, 1481, -1, 1621, -1, 1791, -1, 1945, -1, 2129]
+
+ [prefab] halt-projection ('ev-per', 2, 6, 'H-')  steps ('-',)  worst N — 1 contexts; smallest witnesses:
+    E = H (C (C (C C (C S)) C))   (8 leaves)
+      fates k=0..40: HHHHHHHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNH
+      steps: [0, 2, 28, 39, 72, 173, 124, -1, 184, -1, 252, -1, 328, -1, 412, -1, 504, -1, 604, -1, 712, -1, 828, -1, 952, -1, 1084, -1, 1224, -1, 1372, -1, 1528, -1, 1692, -1, 1864, -1, 2044, -1, 2232]
+
+ [prefab] halt-projection ('ev-per', 2, 7, 'H-')  steps ('-',)  worst U — 8 contexts; smallest witnesses:
+    E = H (C (C S (S C)) C)   (7 leaves)
+      fates k=0..40: HHHHHHHHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHU
+      steps: [0, 2, 91, 62, 125, 100, 168, 141, -1, 214, -1, 269, -1, 356, -1, 425, -1, 526, -1, 609, -1, 724, -1, 821, -1, 950, -1, 1061, -1, 1204, -1, 1329, -1, 1486, -1, 1625, -1, 1796, -1, 1949, -1]
+    E = H (C (C C (S C C)) C)   (8 leaves)
+      fates k=0..40: HHHHHHHHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHU
+      steps: [0, 2, 91, 62, 125, 100, 168, 141, -1, 214, -1, 269, -1, 356, -1, 425, -1, 526, -1, 609, -1, 724, -1, 821, -1, 950, -1, 1061, -1, 1204, -1, 1329, -1, 1486, -1, 1625, -1, 1796, -1, 1949, -1]
+    E = H (C (C C (S C) S) C)   (8 leaves)
+      fates k=0..40: HHHHHHHHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHU
+      steps: [1, 4, 101, 69, 137, 110, 182, 153, -1, 231, -1, 288, -1, 380, -1, 451, -1, 557, -1, 642, -1, 762, -1, 861, -1, 995, -1, 1108, -1, 1256, -1, 1383, -1, 1545, -1, 1686, -1, 1862, -1, 2017, -1]
+
+ [prefab] halt-projection ('ev-per', 2, 7, 'H-')  steps ('-',)  worst N — 3 contexts; smallest witnesses:
+    E = H (C (C C (C S)) C)   (7 leaves)
+      fates k=0..40: HHHHHHHHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHN
+      steps: [0, 2, 16, 38, 74, 82, 192, 134, -1, 194, -1, 262, -1, 338, -1, 422, -1, 514, -1, 614, -1, 722, -1, 838, -1, 962, -1, 1094, -1, 1234, -1, 1382, -1, 1538, -1, 1702, -1, 1874, -1, 2054, -1]
+    E = H (C (C C (C S) C) C)   (8 leaves)
+      fates k=0..40: HHHHHHHHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHN
+      steps: [1, 4, 20, 44, 85, 92, 214, 148, -1, 212, -1, 284, -1, 364, -1, 452, -1, 548, -1, 652, -1, 764, -1, 884, -1, 1012, -1, 1148, -1, 1292, -1, 1444, -1, 1604, -1, 1772, -1, 1948, -1, 2132, -1]
+    E = H (C C C (C C (C S)))   (8 leaves)
+      fates k=0..40: HHHHHHHHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHN
+      steps: [1, 4, 20, 44, 85, 92, 214, 148, -1, 212, -1, 284, -1, 364, -1, 452, -1, 548, -1, 652, -1, 764, -1, 884, -1, 1012, -1, 1148, -1, 1292, -1, 1444, -1, 1604, -1, 1772, -1, 1948, -1, 2132, -1]
+
+ [prefab] halt-projection ('ev-per', 4, 2, '-H--')  steps ('-',)  worst U — 3 contexts; smallest witnesses:
+    E = S (S C) S S C C H   (8 leaves)
+      fates k=0..40: HHUHUUUHUUUHUUUHUUUHUUUHUUUHUUUHUUUHUUUHU
+      steps: [77, 455, -1, 169, -1, -1, -1, 397, -1, -1, -1, 721, -1, -1, -1, 1141, -1, -1, -1, 1657, -1, -1, -1, 2269, -1, -1, -1, 2977, -1, -1, -1, 3781, -1, -1, -1, 4681, -1, -1, -1, 5677, -1]
+    E = S C S (S S) C C H   (8 leaves)
+      fates k=0..40: HHUHUUUHUUUHUUUHUUUHUUUHUUUHUUUHUUUHUUUHU
+      steps: [76, 454, -1, 168, -1, -1, -1, 396, -1, -1, -1, 720, -1, -1, -1, 1140, -1, -1, -1, 1656, -1, -1, -1, 2268, -1, -1, -1, 2976, -1, -1, -1, 3780, -1, -1, -1, 4680, -1, -1, -1, 5676, -1]
+    E = S S C (S (S S)) C H   (8 leaves)
+      fates k=0..40: HHUHUUUHUUUHUUUHUUUHUUUHUUUHUUUHUUUHUUUHU
+      steps: [74, 452, -1, 166, -1, -1, -1, 394, -1, -1, -1, 718, -1, -1, -1, 1138, -1, -1, -1, 1654, -1, -1, -1, 2266, -1, -1, -1, 2974, -1, -1, -1, 3778, -1, -1, -1, 4678, -1, -1, -1, 5674, -1]
+
+ [prefab] halt-projection ('ev-per', 4, 5, 'H---')  steps ('-',)  worst U — 47 contexts; smallest witnesses:
+    E = S S C H C S   (6 leaves)
+      fates k=0..40: HHHUHHUUUHUUUHUUUHUUUHUUUHUUUHUUUHUUUHUUU
+      steps: [4, 35, 23, -1, 53, 37, -1, -1, -1, 83, -1, -1, -1, 145, -1, -1, -1, 223, -1, -1, -1, 317, -1, -1, -1, 427, -1, -1, -1, 553, -1, -1, -1, 695, -1, -1, -1, 853, -1, -1, -1]
+    E = S S S H C S   (6 leaves)
+      fates k=0..40: HUHUHHUUUHUUUHUUUHUUUHUUUHUUUHUUUHUUUHUUU
+      steps: [4, -1, 25, -1, 56, 37, -1, -1, -1, 83, -1, -1, -1, 145, -1, -1, -1, 223, -1, -1, -1, 317, -1, -1, -1, 427, -1, -1, -1, 553, -1, -1, -1, 695, -1, -1, -1, 853, -1, -1, -1]
+    E = C (S S C H C S)   (7 leaves)
+      fates k=0..40: HHHUHHUUUHUUUHUUUHUUUHUUUHUUUHUUUHUUUHUUU
+      steps: [4, 35, 23, -1, 53, 37, -1, -1, -1, 83, -1, -1, -1, 145, -1, -1, -1, 223, -1, -1, -1, 317, -1, -1, -1, 427, -1, -1, -1, 553, -1, -1, -1, 695, -1, -1, -1, 853, -1, -1, -1]
+
+ [prefab] halt-projection ('ev-per', 4, 6, '-HHH')  steps ('-',)  worst U — 2 contexts; smallest witnesses:
+    E = S S C H (C C) S   (7 leaves)
+      fates k=0..40: HHHHHUUHHHUHHHUHHHUHHHUHHHUHHHUHHHUHHHUHH
+      steps: [5, 17, 30, 23, 34, -1, -1, 67, 80, 94, -1, 125, 142, 160, -1, 199, 220, 242, -1, 289, 314, 340, -1, 395, 424, 454, -1, 517, 550, 584, -1, 655, 692, 730, -1, 809, 850, 892, -1, 979, 1024]
+    E = S S S H (C C) S   (7 leaves)
+      fates k=0..40: HUHHHUUHHHUHHHUHHHUHHHUHHHUHHHUHHHUHHHUHH
+      steps: [5, -1, 34, 23, 34, -1, -1, 67, 80, 94, -1, 125, 142, 160, -1, 199, 220, 242, -1, 289, 314, 340, -1, 395, 424, 454, -1, 517, 550, 584, -1, 655, 692, 730, -1, 809, 850, 892, -1, 979, 1024]
+
+ [prefab] halt-projection ('irregular',)  steps ('-',)  worst U — 76 contexts; smallest witnesses:
+    E = S (C S) C H C   (6 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHU
+      steps: [4, 25, 58, 108, 181, 277, 404, 561, 751, 969, 1238, 1542, 1893, 2285, 2740, 3240, 3803, 4417, 5106, 5853, 6673, 7557, 8528, 9570, 10695, 11897, 13198, 14580, 16061, 17629, 19308, 21081, 22963, 24945, 27050, 29262, 31593, 34037, 36616, 39312, -1]
+    E = S (C S) S H C   (6 leaves)
+      fates k=0..40: HNHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHUU
+      steps: [4, -1, 65, 123, 208, 307, 450, 618, 820, 1045, 1334, 1649, 2020, 2423, 2902, 3417, 4004, 4633, 5350, 6120, 6964, 7867, 8870, 9935, 11092, 12317, 13654, 15063, 16580, 18175, 19894, 21702, 23620, 25633, 27782, 30029, 32404, 34883, 37510, -1, -1]
+    E = S S C (C H) C   (6 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHU
+      steps: [3, 30, 65, 100, 192, 258, 419, 578, 770, 912, 1261, 1567, 1920, 2174, 2771, 3094, 3838, 4236, 5145, 5894, 6716, 7290, 8575, 9619, 10746, 11528, 13253, 14152, 16120, 17142, 19371, 21146, 23030, 24324, 27121, 29335, 31668, 33266, 36695, 38458, -1]
+
+ [sig1] halt-projection ('const', 'H')  steps ('quasi', 2)  worst H — 1 contexts; smallest witnesses:
+    E = S C C (C S (C C)) H   (8 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [4, 9, 15, 20, 26, 31, 37, 42, 48, 53, 59, 64, 70, 75, 81, 86, 92, 97, 103, 108, 114, 119, 125, 130, 136, 141, 147, 152, 158, 163, 169, 174, 180, 185, 191, 196, 202, 207, 213, 218, 224]
+
+ [sig1] halt-projection ('irregular',)  steps ('-',)  worst U — 518 contexts; smallest witnesses:
+    E = H (S (C S C)) S   (6 leaves)
+      fates k=0..40: HHHHHHHHHHUHHUHHUUUUHHUUUHUHHUHUHUUHUHUUU
+      steps: [0, 5, 10, 26, 43, 57, 90, 102, 132, 163, -1, 221, 254, -1, 335, 1060, -1, -1, -1, -1, 677, 724, -1, -1, -1, 954, -1, 1100, 1173, -1, 1354, -1, 1512, -1, -1, 1779, -1, 2008, -1, -1, -1]
+    E = H (S (S C S)) S   (6 leaves)
+      fates k=0..40: HHHHHHHHHHUHHUHHUUUUHHUUUHUHHUHUHUUHUHUUU
+      steps: [0, 5, 10, 25, 42, 56, 89, 101, 131, 162, -1, 220, 253, -1, 334, 1059, -1, -1, -1, -1, 676, 723, -1, -1, -1, 953, -1, 1099, 1172, -1, 1353, -1, 1511, -1, -1, 1778, -1, 2007, -1, -1, -1]
+    E = H (S (S S S)) C   (6 leaves)
+      fates k=0..40: HHHHHHHHHHUHHUHHUUUUHHUUUHUHHUHUHUUHUHUUU
+      steps: [0, 5, 10, 28, 45, 59, 92, 104, 134, 165, -1, 223, 256, -1, 337, 1062, -1, -1, -1, -1, 679, 726, -1, -1, -1, 956, -1, 1102, 1175, -1, 1356, -1, 1514, -1, -1, 1781, -1, 2010, -1, -1, -1]
+
+ [sig2] halt-projection ('const', 'H')  steps ('irregular',)  worst H — 4 contexts; smallest witnesses:
+    E = H S S (S S) C C   (7 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [8, 11, 19, 54, 83, 112, 176, 260, 321, 393, 526, 630, 761, 919, 1077, 1277, 1488, 1722, 1984, 2265, 2570, 2899, 3252, 3629, 4030, 4455, 4904, 5377, 5874, 6395, 6940, 7509, 8102, 8719, 9360, 10025, 10714, 11427, 12164, 12925, 13710]
+    E = S (H S) S S C C   (7 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [9, 12, 20, 55, 84, 113, 177, 261, 322, 394, 527, 631, 762, 920, 1078, 1278, 1489, 1723, 1985, 2266, 2571, 2900, 3253, 3630, 4031, 4456, 4905, 5378, 5875, 6396, 6941, 7510, 8103, 8720, 9361, 10026, 10715, 11428, 12165, 12926, 13711]
+    E = S H C (S S) C C   (7 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [7, 13, 21, 56, 85, 114, 178, 262, 323, 395, 528, 632, 763, 921, 1079, 1279, 1490, 1724, 1986, 2267, 2572, 2901, 3254, 3631, 4032, 4457, 4906, 5379, 5876, 6397, 6942, 7511, 8104, 8721, 9362, 10027, 10716, 11429, 12166, 12927, 13712]
+
+ [sig2] halt-projection ('const', 'H')  steps ('quasi', 2)  worst H — 44 contexts; smallest witnesses:
+    E = H (S C C) (S S C)   (7 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [0, 7, 23, 28, 51, 74, 109, 144, 191, 238, 297, 356, 427, 498, 581, 664, 759, 854, 961, 1068, 1187, 1306, 1437, 1568, 1711, 1854, 2009, 2164, 2331, 2498, 2677, 2856, 3047, 3238, 3441, 3644, 3859, 4074, 4301, 4528, 4767]
+    E = H (S S) (S S) S C   (7 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [5, 8, 17, 33, 47, 70, 105, 140, 187, 234, 293, 352, 423, 494, 577, 660, 755, 850, 957, 1064, 1183, 1302, 1433, 1564, 1707, 1850, 2005, 2160, 2327, 2494, 2673, 2852, 3043, 3234, 3437, 3640, 3855, 4070, 4297, 4524, 4763]
+    E = H C (S (S S) (S C))   (7 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [0, 8, 24, 29, 52, 75, 110, 145, 192, 239, 298, 357, 428, 499, 582, 665, 760, 855, 962, 1069, 1188, 1307, 1438, 1569, 1712, 1855, 2010, 2165, 2332, 2499, 2678, 2857, 3048, 3239, 3442, 3645, 3860, 4075, 4302, 4529, 4768]
+
+ [sig2] halt-projection ('const', 'H')  steps ('quasi', 4)  worst H — 4 contexts; smallest witnesses:
+    E = S S C (S H S) C   (7 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [4, 8, 32, 49, 71, 100, 136, 177, 223, 276, 336, 401, 471, 548, 632, 721, 815, 916, 1024, 1137, 1255, 1380, 1512, 1649, 1791, 1940, 2096, 2257, 2423, 2596, 2776, 2961, 3151, 3348, 3552, 3761, 3975, 4196, 4424, 4657, 4895]
+    E = S (S C (C C)) (C S) H   (8 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [3, 10, 30, 53, 79, 114, 158, 205, 255, 314, 382, 453, 527, 610, 702, 797, 895, 1002, 1118, 1237, 1359, 1490, 1630, 1773, 1919, 2074, 2238, 2405, 2575, 2754, 2942, 3133, 3327, 3530, 3742, 3957, 4175, 4402, 4638, 4877, 5119]
+    E = S (S S C C) (C S) H   (8 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [4, 11, 31, 54, 80, 115, 159, 206, 256, 315, 383, 454, 528, 611, 703, 798, 896, 1003, 1119, 1238, 1360, 1491, 1631, 1774, 1920, 2075, 2239, 2406, 2576, 2755, 2943, 3134, 3328, 3531, 3743, 3958, 4176, 4403, 4639, 4878, 5120]
+
+ [sig2] halt-projection ('irregular',)  steps ('-',)  worst U — 595 contexts; smallest witnesses:
+    E = H C (S S) (S S)   (6 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHUUUUUUU
+      steps: [1, 5, 15, 43, 94, 174, 289, 445, 648, 904, 1219, 1599, 2050, 2578, 3189, 3889, 4684, 5580, 6583, 7699, 8934, 10294, 11785, 13413, 15184, 17104, 19179, 21415, 23818, 26394, 29149, 32089, 35220, 38548, -1, -1, -1, -1, -1, -1, -1]
+    E = H S (S (C S C))   (6 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHUUUUUUUU
+      steps: [0, 6, 36, 48, 83, 134, 307, 446, 713, 958, 1343, 1718, 2245, 2774, 3467, 4174, 5057, 5966, 7063, 8198, 9533, 10918, 12515, 14174, 16057, 18014, 20207, 22486, 25013, 27638, 30523, 33518, 36785, -1, -1, -1, -1, -1, -1, -1, -1]
+    E = H S (S (S S C))   (6 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHUUUUUUUU
+      steps: [0, 6, 25, 70, 144, 253, 403, 600, 850, 1159, 1533, 1978, 2500, 3105, 3799, 4588, 5478, 6475, 7585, 8814, 10168, 11653, 13275, 15040, 16954, 19023, 21253, 23650, 26220, 28969, 31903, 35028, 38350, -1, -1, -1, -1, -1, -1, -1, -1]
+
+ [tower] halt-projection ('const', 'H')  steps ('irregular',)  worst H — 142 contexts; smallest witnesses:
+    E = H (S (S C) (C S)) S   (7 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [20, 35, 56, 360, 472, 554, 634, 712, 834, 880, 1006, 1088, 1216, 1310, 1422, 1502, 1618, 1706, 1806, 1888, 1984, 2076, 2174, 2272, 2374, 2476, 2584, 2678, 2780, 2870, 2966, 3062, 3158, 3254, 3350, 3446, 3542, 3638, 3734, 3830, 3926]
+    E = H (S (S C) (S S)) C   (7 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [19, 31, 33, 103, 144, 183, 240, 291, 364, 427, 504, 591, 680, 773, 872, 991, 1096, 1203, 1336, 1481, 1618, 1749, 1912, 2059, 2214, 2385, 2560, 2739, 2924, 3105, 3310, 3507, 3728, 3937, 4148, 4371, 4598, 4855, 5092, 5349, 5610]
+    E = H (S (S C) S) S S   (7 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [26, 74, 150, 303, 413, 493, 559, 629, 701, 767, 837, 911, 983, 1055, 1127, 1199, 1271, 1343, 1415, 1487, 1559, 1631, 1703, 1775, 1847, 1919, 1991, 2063, 2135, 2207, 2279, 2351, 2423, 2495, 2567, 2639, 2711, 2783, 2855, 2927, 2999]
+
+ [tower] halt-projection ('const', 'H')  steps ('quasi', 2)  worst H — 2 contexts; smallest witnesses:
+    E = S C C (C S (C C)) H   (8 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [17, 20, 28, 31, 39, 42, 50, 53, 61, 64, 72, 75, 83, 86, 94, 97, 105, 108, 116, 119, 127, 130, 138, 141, 149, 152, 160, 163, 171, 174, 182, 185, 193, 196, 204, 207, 215, 218, 226, 229, 237]
+    E = S C S (C (S C C)) H   (8 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [91, 105, 137, 198, 236, 296, 305, 412, 492, 576, 585, 677, 771, 875, 981, 1097, 1215, 1343, 1473, 1613, 1755, 1907, 2061, 2225, 2391, 2567, 2745, 2933, 3123, 3323, 3525, 3737, 3951, 4175, 4401, 4637, 4875, 5123, 5373, 5633, 5895]
+
+ [tower] halt-projection ('const', 'H')  steps ('quasi', 3)  worst H — 3 contexts; smallest witnesses:
+    E = S (S H) (S S) (C C)   (7 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [15, 25, 63, 90, 101, 116, 145, 172, 187, 228, 261, 276, 329, 368, 383, 448, 493, 508, 585, 636, 651, 740, 797, 812, 913, 976, 991, 1104, 1173, 1188, 1313, 1388, 1403, 1540, 1621, 1636, 1785, 1872, 1887, 2048, 2141]
+    E = S (S C) (S (C S)) C H   (8 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [28, 43, 66, 80, 102, 128, 142, 176, 208, 222, 268, 306, 320, 378, 422, 436, 506, 556, 570, 652, 708, 722, 816, 878, 892, 998, 1066, 1080, 1198, 1272, 1286, 1416, 1496, 1510, 1652, 1738, 1752, 1906, 1998, 2012, 2178]
+    E = S C C (S (C S) C) H   (8 leaves)
+      fates k=0..40: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [27, 42, 65, 79, 101, 127, 141, 175, 207, 221, 267, 305, 319, 377, 421, 435, 505, 555, 569, 651, 707, 721, 815, 877, 891, 997, 1065, 1079, 1197, 1271, 1285, 1415, 1495, 1509, 1651, 1737, 1751, 1905, 1997, 2011, 2177]
+
+ [tower] halt-projection ('ev-const', 'H')  steps ('irregular',)  worst U — 30 contexts; smallest witnesses:
+    E = H S (S (S C)) S C   (7 leaves)
+      fates k=0..40: HHHUUHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [23, 89, 699, -1, -1, 527, 737, 1437, 759, 831, 1105, 965, 2227, 1401, 2555, 1553, 2879, 1733, 1811, 1877, 1963, 2043, 2133, 2223, 2313, 2403, 2493, 2583, 2673, 2763, 2853, 2943, 3033, 3123, 3213, 3303, 3393, 3483, 3573, 3663, 3753]
+    E = S (H S) S (S (S S))   (7 leaves)
+      fates k=0..40: UNHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [-1, -1, 1164, 1773, 2109, 2507, 2857, 3223, 3609, 3983, 4341, 4723, 5101, 5459, 5825, 6191, 6557, 6923, 7289, 7655, 8021, 8387, 8753, 9119, 9485, 9851, 10217, 10583, 10949, 11315, 11681, 12047, 12413, 12779, 13145, 13511, 13877, 14243, 14609, 14975, 15341]
+    E = S (H S) S (S C S)   (7 leaves)
+      fates k=0..40: UUHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+      steps: [-1, -1, 468, 4292, 5966, 7082, 5307, 1917, 2073, 11794, 2571, 2845, 3033, 16878, 3517, 19358, 4015, 4290, 4548, 4797, 5053, 5315, 5571, 5833, 6077, 6335, 6595, 6841, 7093, 7345, 7597, 7849, 8101, 8353, 8605, 8857, 9109, 9361, 9613, 9865, 10117]
+
+ [tower] halt-projection ('irregular',)  steps ('-',)  worst U — 3 contexts; smallest witnesses:
+    E = S (H S) S (S S C)   (7 leaves)
+      fates k=0..40: UHHHHHHHHHHHHHHHHHHHHHHHHHHHHHUUUUUUUUUUU
+      steps: [-1, 445, 1926, 6595, 7821, 3340, 4361, 4803, 7028, 8279, 15515, 9751, 18039, 11215, 11947, 12689, 13419, 24355, 14895, 26887, 28153, 29419, 30685, 31951, 33217, 34483, 35749, 37015, 38281, 39547, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+    E = S H S (S (S S)) S   (7 leaves)
+      fates k=0..40: UHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHUUUU
+      steps: [-1, 531, 4220, 5234, 6294, 7350, 8394, 9440, 10482, 11524, 12554, 13604, 14646, 15692, 16740, 17792, 18814, 19880, 20906, 21960, 22980, 24050, 25098, 26106, 27188, 28226, 29276, 30332, 31376, 32428, 33466, 34510, 35554, 36598, 37642, 38686, 39730, -1, -1, -1, -1]
+    E = S C S (S S C) C H   (8 leaves)
+      fates k=0..40: UUHHHHHHHHHUHUHHHUHHHHHHHHHHHHUUUUUUUUUUU
+      steps: [-1, -1, 2171, 6658, 7890, 3743, 4451, 4938, 9269, 8408, 15632, -1, 18168, -1, 12087, 12910, 13632, -1, 15059, 27126, 28402, 29678, 30954, 32232, 33510, 34788, 36066, 37344, 38622, 39900, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+
+-- RE-VERIFICATION of each interesting class's smallest witness at fuel 200000, cap 200000 (50× the first pass; 'SAME' = identical fate vector and step counts):
+   [cchain] E = H (C C) C C: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH  SAME  class ('const', 'H') steps ('quasi', 2, 1, 0)
+   [cchain] E = H (S S) S S S C: UHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHU  SAME  class ('ev-per', 2, 0, '-H') steps ('none',)
+   [cchain] E = H S (S S) S S C: HUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUH  SAME  class ('ev-per', 2, 0, 'H-') steps ('short',)
+   [cchain] E = S (C C) S (H C) C: HNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNH  SAME  class ('ev-per', 2, 0, 'H-') steps ('short',)
+   [prefab] E = H (C (S C) C): HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH  SAME  class ('const', 'H') steps ('irregular',)
+   [prefab] E = H C (C C) C: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH  SAME  class ('const', 'H') steps ('quasi', 2, 2, 7)
+   [prefab] E = H (C (C C C) (C C)): HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH  SAME  class ('const', 'H') steps ('quasi', 3, 2, 4)
+   [prefab] E = H C: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH  SAME  class ('const', 'H') steps ('quasi', 4, 2, 9)
+   [prefab] E = H (C C (C C)): HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH  SAME  class ('const', 'H') steps ('quasi', 6, 2, 3)
+   [prefab] E = S S S H C C: HUHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH  SAME  class ('ev-const', 2, 'H') steps ('quasi', 4, 2, 7)
+   [prefab] E = H C (S (C C) C) C: HNHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH  SAME  class ('ev-const', 2, 'H') steps ('quasi', 4, 2, 7)
+   [prefab] E = S H C (S (C C C)): HUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUH  SAME  class ('ev-per', 2, 0, 'H-') steps ('short',)
+   [prefab] E = H (C (S (C C C))): HHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHU  SAME  class ('ev-per', 2, 1, 'H-') steps ('none',)
+   [prefab] E = H (C (S (C S)) C): HHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHN  SAME  class ('ev-per', 2, 1, 'H-') steps ('none',)
+   [prefab] E = H (S S (C (S S C) C)): HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH  CHANGED  class ('const', 'H') steps ('irregular',)
+   [prefab] E = H (S (S (C C (C C)) C)): HHHHHHHHHHHHHHUHUHUHUHUHUHUHUHUHUHUHUHUHU  SAME  class ('ev-per', 2, 13, 'H-') steps ('none',)
+   [prefab] E = S C C (S (C C C)) H: HUUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHU  SAME  class ('ev-per', 2, 2, '-H') steps ('none',)
+   [prefab] E = H (S (C C C)): HHHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUH  SAME  class ('ev-per', 2, 2, 'H-') steps ('short',)
+   [prefab] E = H (C (C (S (C S)) C)): HHHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNH  SAME  class ('ev-per', 2, 2, 'H-') steps ('short',)
+   [prefab] E = H (C (S S) C): HHHHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHU  SAME  class ('ev-per', 2, 3, 'H-') steps ('none',)
+   [prefab] E = H (C (C (S S) C)): HHHHHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUH  SAME  class ('ev-per', 2, 4, 'H-') steps ('short',)
+   [prefab] E = S (H C) C (S S S): HUHHHHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHU  SAME  class ('ev-per', 2, 5, 'H-') steps ('none',)
+   [prefab] E = H (C (C (C S (S C)) C)): HHHHHHHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUH  SAME  class ('ev-per', 2, 6, 'H-') steps ('short',)
+   [prefab] E = H (C (C (C C (C S)) C)): HHHHHHHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNH  SAME  class ('ev-per', 2, 6, 'H-') steps ('short',)
+   [prefab] E = H (C (C S (S C)) C): HHHHHHHHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHUHU  SAME  class ('ev-per', 2, 7, 'H-') steps ('none',)
+   [prefab] E = H (C (C C (C S)) C): HHHHHHHHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHNHN  SAME  class ('ev-per', 2, 7, 'H-') steps ('none',)
+   [prefab] E = S (S C) S S C C H: HHUHUUUHUUUHUUUHUUUHUUUHUUUHUUUHUUUHUUUHU  SAME  class ('ev-per', 4, 2, '-H--') steps ('none',)
+   [prefab] E = S S C H C S: HHHUHHUUUHUUUHUUUHUUUHUUUHUUUHUUUHUUUHUUU  SAME  class ('ev-per', 4, 5, 'H---') steps ('none',)
+   [prefab] E = S S C H (C C) S: HHHHHUUHHHUHHHUHHHUHHHUHHHUHHHUHHHUHHHUHH  SAME  class ('ev-per', 4, 6, '-HHH') steps ('short',)
+   [prefab] E = S (C S) C H C: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH  CHANGED  class ('const', 'H') steps ('irregular',)
+   [sig1] E = S C C (C S (C C)) H: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH  SAME  class ('const', 'H') steps ('quasi', 2, 1, 0)
+   [sig1] E = H (S (C S C)) S: HHHHHHHHHHUHHUHHUUUUHHUUUHUHHUHUHUUHUHUUU  SAME  class ('irregular',) steps ('none',)
+   [sig2] E = H S S (S S) C C: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH  SAME  class ('const', 'H') steps ('irregular',)
+   [sig2] E = H (S C C) (S S C): HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH  SAME  class ('const', 'H') steps ('quasi', 2, 2, 3)
+   [sig2] E = S S C (S H S) C: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH  SAME  class ('const', 'H') steps ('quasi', 4, 2, 2)
+   [sig2] E = H C (S S) (S S): HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH  CHANGED  class ('const', 'H') steps ('poly', 3, 2)
+   [tower] E = H (S (S C) (C S)) S: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH  SAME  class ('const', 'H') steps ('irregular',)
+   [tower] E = S C C (C S (C C)) H: HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH  SAME  class ('const', 'H') steps ('quasi', 2, 1, 0)
+   [tower] E = S (S H) (S S) (C C): HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH  SAME  class ('const', 'H') steps ('quasi', 3, 2, 4)
+   [tower] E = H S (S (S C)) S C: HHHUUHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH  SAME  class ('ev-const', 5, 'H') steps ('irregular',)
+   [tower] E = S (H S) S (S S C): UHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH  CHANGED  class ('ev-const', 1, 'H') steps ('irregular',)
+
+total time 2388s

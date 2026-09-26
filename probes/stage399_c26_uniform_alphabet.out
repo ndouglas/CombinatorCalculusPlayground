@@ -1,0 +1,14 @@
+== default run: L=8, t<=3 ==
+copies c=1, P-types t=1: max readable generations 0 (cap 16) from start words <= 8 pairs; example None; sustained cycle: None
+copies c=1, P-types t=2: max readable generations 1 (cap 16) from start words <= 8 pairs; example ((1, 0), (0, 'K')); sustained cycle: None
+copies c=1, P-types t=3: max readable generations 2 (cap 16) from start words <= 8 pairs; example ((2, 0, 2, 1), (0, 2, 'K')); sustained cycle: None
+copies c=2, P-types t=1: max readable generations 0 (cap 16) from start words <= 8 pairs; example None; sustained cycle: None
+copies c=2, P-types t=2: max readable generations 1 (cap 16) from start words <= 8 pairs; example ((1, 0), (0, 'K')); sustained cycle: None
+copies c=2, P-types t=3: max readable generations 2 (cap 16) from start words <= 8 pairs; example ((2, 0, 2, 1), (0, 2, 'K')); sustained cycle: None
+copies c=3, P-types t=1: max readable generations 0 (cap 16) from start words <= 8 pairs; example None; sustained cycle: None
+copies c=3, P-types t=2: max readable generations 1 (cap 16) from start words <= 8 pairs; example ((1, 0), (0, 'K')); sustained cycle: None
+copies c=3, P-types t=3: max readable generations 2 (cap 16) from start words <= 8 pairs; example ((2, 0, 2, 1), (0, 2, 'K')); sustained cycle: None
+== python3 probes/stage399_c26_uniform_alphabet.py 8 4  (t<=4) ==
+copies c=1, P-types t=4: max readable generations 3 (cap 16) from start words <= 8 pairs; example ((3, 1, 3, 2, 3, 0, 3, 2), (0, 2, 3, 'K')); sustained cycle: None
+copies c=2, P-types t=4: max readable generations 3 (cap 16) from start words <= 8 pairs; example ((3, 1, 3, 2, 3, 0, 3, 2), (0, 2, 3, 'K')); sustained cycle: None
+copies c=3, P-types t=4: max readable generations 3 (cap 16) from start words <= 8 pairs; example ((3, 1, 3, 2, 3, 0, 3, 2), (0, 2, 3, 'K')); sustained cycle: None

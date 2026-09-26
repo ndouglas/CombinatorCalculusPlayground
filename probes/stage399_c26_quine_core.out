@@ -1,0 +1,12 @@
+leaves=1: 2 T; quine hits 0; wrapped near misses so far 0
+leaves=2: 4 T; quine hits 0; wrapped near misses so far 0
+leaves=3: 16 T; quine hits 0; wrapped near misses so far 0
+leaves=4: 80 T; quine hits 0; wrapped near misses so far 0
+leaves=5: 448 T; quine hits 0; wrapped near misses so far 0
+leaves=6: 2688 T; quine hits 0; wrapped near misses so far 0
+leaves=7: 16896 T; quine hits 0; wrapped near misses so far 0
+leaves=8: 109824 T; quine hits 0; wrapped near misses so far 0
+leaves=9: 732160 T; quine hits 0; wrapped near misses so far 0
+leaves=10: 4978688 T; quine hits 0; wrapped near misses so far 0
+quine hits: []
+wrapped: []

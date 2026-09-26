@@ -1,0 +1,13 @@
+stale-scratch deadness (full leftmost-outermost, opaque g r B):
+   C (C (C S g)) r B  ->  r B (g B)   (RUNS the stale rest r)
+   C (C (C (C S))) r B  ->  S r B   (stuck)
+leaves=1: 2 instructions; accumulating kills so far 0
+leaves=2: 4 instructions; accumulating kills so far 0
+leaves=3: 16 instructions; accumulating kills so far 0
+leaves=4: 80 instructions; accumulating kills so far 0
+leaves=5: 448 instructions; accumulating kills so far 0
+leaves=6: 2688 instructions; accumulating kills so far 0
+leaves=7: 16896 instructions; accumulating kills so far 0
+leaves=8: 109824 instructions; accumulating kills so far 0
+leaves=9: 732160 instructions; accumulating kills so far 0
+smallest accumulating kills K* (instruction, junk slot T):

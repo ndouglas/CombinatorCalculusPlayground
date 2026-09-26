@@ -8944,3 +8944,22 @@ incremental value.
   canonical hashing or bound the item multiset if rerun.
 - The formal ledger is unchanged: C25 is a theorem modulo `NoLatentPush`; evidence for the
   hypothesis is now both a large census and a bounded over-approximation.
+
+## 2026-09-26 — Stage 399: ideonomy over the program; the Conway route; the fate spectrum; the σ₁ dance
+
+- Two hundred eighty-one autonomous stages (119–399). A whole-program review found the stuck verdict
+  local: fork A's core is open math, fork B's C25 closes one encoding family, not weak normalization.
+  Ideonomy (substitution × notation ⟨registers | ops | test⟩ × the research cycle) named two untried
+  moves: a one-register target (Conway maps; ÷2 = the halving law read as a gadget) and discovery by
+  census. Both ran in parallel as subagent probes.
+- C26 (Conway route) infeasible in the P/K format: ÷2 iterates for fixed n (8 → 4 → 2 → 1, normal form),
+  but no fresh or quine cores (0 ≤ 10 leaves), ×k and mod p both die on the buried invariant (Stage 394)
+  — not a new wall. Found on the way: the Stage-389 "dead" scratch re-runs its stale word when
+  PUSH-topped (`sc_killed_is_dead` proves one step only); ledger and Lean commentary corrected.
+- Fate spectrum: 25.2 M runs; certified mod-2 fates are all C-chain parity; no period ≥ 3.
+- THE σ₁ DANCE: `w_k (S (C S C)) S` halts on an irregular set of k (0–9, 11, 12, 14, 15, 20, 21, 25, …),
+  reproduced by an independent normalizer; the trace is a subtractive register machine on σ₁ numerals.
+  If the set is not eventually periodic, {S,C} WN is not regular (contrast Waldmann for S): C27.
+- Ranking for Stage 400: (1) extract the dance's map on numeral tuples and predict the halting set;
+  (2) certify divergence for the exploding k (subterm recurrence / recurrence set); (3) prove the map
+  and the halting criterion in Lean — a pinned arithmetic machine found, not designed.

@@ -1,0 +1,17 @@
+A leaves=1: 1 instructions; push-through-arms hits so far 0
+A leaves=2: 5 instructions; push-through-arms hits so far 0
+A leaves=3: 38 instructions; push-through-arms hits so far 0
+A leaves=4: 325 instructions; push-through-arms hits so far 0
+A leaves=5: 2954 instructions; push-through-arms hits so far 0
+A leaves=6: 27930 instructions; push-through-arms hits so far 0
+A leaves=7: 271788 instructions; push-through-arms hits so far 0
+A leaves=8: 2704845 instructions; push-through-arms hits so far 0
+A hits: []
+B leaves=1: 3 arms; arm-pushes-onto-B hits so far 0
+B leaves=2: 9 arms; arm-pushes-onto-B hits so far 0
+B leaves=3: 54 arms; arm-pushes-onto-B hits so far 0
+B leaves=4: 405 arms; arm-pushes-onto-B hits so far 0
+B leaves=5: 3402 arms; arm-pushes-onto-B hits so far 0
+B leaves=6: 30618 arms; arm-pushes-onto-B hits so far 0
+B leaves=7: 288684 arms; arm-pushes-onto-B hits so far 0
+B hits (smallest 12): []

@@ -1,0 +1,38 @@
+=== levels=1: word lengths [2, 1] (cells), size 31 leaves
+  step 12: pass 2 begins, word of 1 cells at head, 4 spine args behind it
+  forced march stops after 14 head steps; head = q, spine args 5
+  final head state: q (C (C C S) (C (C C S) END)) (C (C C S) END) S (C (C C S) (C (C C S) END) (C (C q) (C (C C S) (C (C C S) END)))) J
+  junk check at the stop: spine args NOT normal: [3] of 5
+    arg 3: C (C C S) (C (C C S) END) (C (C q) (C (C C S) (C (C C S) END)))
+      normalizes: nf in; nf contains the final instruction q: True; nf = q (C (C C S) (C (C C S) END)) (C (C C S) END) S
+  full normalization: nf, nf size 33 leaves
+  nf head q, first args: ['C (C C S) (C (C C S) END)', 'C (C C S) END', 'S', 'q (C (C C S) (C (C C S) END)) (C (C C S) END) S']
+=== levels=2: word lengths [4, 2, 1] (cells), size 53 leaves
+  step 21: pass 2 begins, word of 2 cells at head, 5 spine args behind it
+  step 33: pass 3 begins, word of 1 cells at head, 7 spine args behind it
+  forced march stops after 35 head steps; head = q, spine args 8
+  final head state: q (C (C C S) (C (C C S) END)) (C (C C S) END) S (C (C C S) (C (C C S) END) (C (C q) (C (C C S) (C (C C S) END)))) S (C (C (C (C S))) (C (C C S) (C (C C S) END)) (C (C (C S (C (C q)))) (C (C (C (C S))) (C (C C S) (C (C C S) END))))) (C (C C S) (C (C C S) END) (C (C (C (C S))) (C (C C S) (C (C C S) EN...
+  junk check at the stop: spine args NOT normal: [3, 5, 6] of 8
+    arg 3: C (C C S) (C (C C S) END) (C (C q) (C (C C S) (C (C C S) END)))
+      normalizes: nf in; nf contains the final instruction q: True; nf = q (C (C C S) (C (C C S) END)) (C (C C S) END) S
+    arg 5: C (C (C (C S))) (C (C C S) (C (C C S) END)) (C (C (C S (C (C q)))) (C (C (C (C S))) (C (C C S) (C (C C S) END))))
+      normalizes: nf in; nf contains the final instruction q: True; nf = S (C (C C S) (C (C C S) END)) (C (C (C S (C (C q)))) (C (C (C (C S))) (C (C C S) (C (C C S) END))))
+    arg 6: C (C C S) (C (C C S) END) (C (C (C (C S))) (C (C C S) (C (C C S) END)))
+      normalizes: nf in; nf contains the final instruction q: False; nf = END END (S END) S (S (S END S))
+  full normalization: nf, nf size 74 leaves
+  nf head q, first args: ['C (C C S) (C (C C S) END)', 'C (C C S) END', 'S', 'q (C (C C S) (C (C C S) END)) (C (C C S) END) S']
+=== levels=3: word lengths [8, 4, 2, 1] (cells), size 93 leaves
+  step 39: pass 2 begins, word of 4 cells at head, 7 spine args behind it
+  step 60: pass 3 begins, word of 2 cells at head, 10 spine args behind it
+  step 72: pass 4 begins, word of 1 cells at head, 12 spine args behind it
+  forced march stops after 74 head steps; head = q, spine args 13
+  final head state: q (C (C C S) (C (C C S) END)) (C (C C S) END) S (C (C C S) (C (C C S) END) (C (C q) (C (C C S) (C (C C S) END)))) S (C (C (C (C S))) (C (C C S) (C (C C S) END)) (C (C (C S (C (C q)))) (C (C (C (C S))) (C (C C S) (C (C C S) END))))) (C (C C S) (C (C C S) END) (C (C (C (C S))) (C (C C S) (C (C C S) EN...
+  junk check at the stop: spine args NOT normal: [3, 5, 6, 8, 9, 10, 11] of 13
+    arg 3: C (C C S) (C (C C S) END) (C (C q) (C (C C S) (C (C C S) END)))
+      normalizes: nf in; nf contains the final instruction q: True; nf = q (C (C C S) (C (C C S) END)) (C (C C S) END) S
+    arg 5: C (C (C (C S))) (C (C C S) (C (C C S) END)) (C (C (C S (C (C q)))) (C (C (C (C S))) (C (C C S) (C (C C S) END))))
+      normalizes: nf in; nf contains the final instruction q: True; nf = S (C (C C S) (C (C C S) END)) (C (C (C S (C (C q)))) (C (C (C (C S))) (C (C C S) (C (C C S) END))))
+    arg 6: C (C C S) (C (C C S) END) (C (C (C (C S))) (C (C C S) (C (C C S) END)))
+      normalizes: nf in; nf contains the final instruction q: False; nf = END END (S END) S (S (S END S))
+  full normalization: nf, nf size 359 leaves
+  nf head q, first args: ['C (C C S) (C (C C S) END)', 'C (C C S) END', 'S', 'q (C (C C S) (C (C C S) END)) (C (C C S) END) S']

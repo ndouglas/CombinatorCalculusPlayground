@@ -12424,8 +12424,10 @@ theorem sc_destructive_read (p q B' X : SCTerm) :
 --                                                                  copy of `B` becomes the scratch (F2)
 --   KILL = C (C S)    in F2: `C (C (C (C S))) W' X B ⟶⁵ W' B (X B)` the back word copied to the front,
 --                                                                  the scratch killed as `X B` (F1)
--- `X B` is dead when `X` is a two-level word: one frozen fire, then `C a B rest`, stuck. So
--- (PUSH, KILL) is one push with only dead junk (`sc_pk_cycle`, 9 fires), and pushed words — which
+-- `X B` fires once to `C a B rest` (`sc_killed_is_dead`). CORRECTION (Stage 399): that is a C-redex,
+-- not stuck — a KILL-topped scratch sticks (as `S r B`), but a PUSH-topped one re-runs its stale
+-- word (`… → rest B (g B)`). So (PUSH, KILL) is one push (`sc_pk_cycle`, 9 fires) whose junk may
+-- re-execute, and pushed words — which
 -- consist of PUSH- and KILL-cells — can be read back. But a PUSH-cell read in F2 pushes onto the
 -- scratch, so every push must be followed by a KILL: a pushed word pushes at most one cell per
 -- two cells read. THE HALVING LAW (C25 in the ledger).
@@ -12463,7 +12465,8 @@ theorem sc_pk_cycle (g W'' B : SCTerm) :
       (.app (.app W'' (.app g B)) (.app B (.app g B))) :=
   RS.StepsN.trans (sc_push_cell g (scCell2 scKill W'') B) (sc_kill_cell W'' B (.app g B))
 
-/-- The killed scratch is dead: a two-level word applied to one argument fires once and stops. -/
+/-- The killed scratch's first fire: a two-level word applied to one argument steps to `C a B rest`.
+(Not dead in general — Stage 399: for a PUSH-topped `a` this re-runs the stale word.) -/
 theorem sc_killed_is_dead (a rest B : SCTerm) :
     SCStep (.app (scCell2 a rest) B) (.app (.app (.app .C a) B) rest) :=
   SCStep.C_red (.app .C a) rest B

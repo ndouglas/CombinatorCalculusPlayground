@@ -10067,3 +10067,73 @@ Two direct tests of the one open hypothesis of C25 (`NoLatentPush`) and of C25's
 C25's kernel holds on every run examined, and the pattern that would refute its last lemma is
 unreachable in every bounded over-approximation tried. The own-origin argument stands as the
 explanation; its formalization remains the open item.
+
+### Stage 399: IDEONOMY → C26 (THE CONWAY ROUTE) infeasible in the P/K format; the fate spectrum; THE σ₁ DANCE; a Stage-389 correction
+
+Ideonomy over the whole program (substitution × notation × cycle) named two untried moves: a
+ONE-register target (Conway's generalized Collatz maps, undecidable with a single integer register,
+which would sidestep C22), and DISCOVERY of computation by census instead of design. Both run.
+
+**C26 (THE CONWAY ROUTE), registered and found INFEASIBLE in the P/K format (Stage 399b).** Claim: one
+numeral format supports ×k (S-copy, then sequenced reads onto one shared back word), ÷2 (a P/K read
+pass — the halving law as a gadget) and mod p (the arm counter). Probes `probes/stage399_c26_*.py`:
+ · ÷2 ITERATES FOR FIXED n (`stage399_c26_halving`): front words `[P(C (C a_m)), K, …]` push the next
+   word; the F1 core `H(h) = C (C C S) h` (`H(h) N j J → N h S j J`) hands off, back words nested in
+   advance `y_k = H(y_{k+2})`; words 8 → 4 → 2 → 1 run four passes in 74 head steps and the full
+   leftmost-outermost march reaches a normal form. UNIFORM iteration fails: no self-reproducing core
+   `D D N j J₁ J₂ →* N (D D) …` among 861,122 D ≤ 9 leaves, no quine core `T N j … →* N T …` among
+   5,840,806 T ≤ 10 leaves; readable generations with t P-types ≤ t − 1 (`stage399_c26_uniform_alphabet`),
+   so a uniform halver needs a payload alphabet growing like log n.
+ · ×k FAILS (`stage399_c26_copy_read`): copiers exist (1,635 M ≤ 7 leaves, smallest `S C S`), but after a
+   read pass the copy sits at depth m + 2; 636 post-read states × 3,238 cores ≤ 6 leaves: 0 successes.
+   A folding kill `K* W' X B J R → W' B T R`: 0 among 861,122 instructions ≤ 9 leaves (`stage399_c26_kstar`).
+ · mod p FAILS TO COMPOSE (`stage399_c26_arm_compose`): arms behind the back word are buried per push;
+   arms ahead (`W b1 b2 B J`): 0 pushers among 3,007,888 instructions ≤ 8 leaves; arm-as-pusher: 0 among
+   323,175 ≤ 7 leaves.
+ · ONE MECHANISM, NOT NEW: every push lays one data item in front of everything behind the back word, and
+   program calls never lower the count — the Stage-394 buried invariant (`scv_buried_step`). Only the
+   head and the new back word are unburied, so a one-register machine still has nowhere to keep control.
+   C26 escapes C22 on paper only.
+
+**CORRECTION to Stage 389 (verified twice).** The killed scratch is NOT dead in general.
+`sc_killed_is_dead` proves one step, `C (C a) rest B → C a B rest`, but `C a B rest` is a C-redex:
+`C (C (C S g)) rest B → C (C S g) B rest → C S g rest B → S rest g B → rest B (g B)` — a PUSH-topped
+scratch RE-RUNS the stale word. Only a KILL-topped scratch sticks (as `S r B`). "(PUSH, KILL) leaves only
+dead junk" is false; for fork B's WN reduction, junk that re-executes must itself be shown to normalize
+(in the 8 → 4 → 2 → 1 halving run it does, with stale copies re-running the machine to its end). The
+pinned theorems are unaffected; their commentary is corrected in the Lean source.
+
+**THE FATE SPECTRUM (Stage 399a, `probes/stage399_fate_spectrum.py`).** 102,301 contexts (every one-hole
+context ≤ 7 leaves, plus E·N and N·E for E of 7 leaves) × 6 numeral families (tower `N_k`, `C^k S`, mill
+`scMillT k`, all-σ₂ word, all-σ₁ word `(C C)^k S`, `scChain k S`) × k = 0..40: 25,166,046 leftmost-outermost
+runs, fuel 4000 (unknowns re-run at 40000; 2.4 M survive, mostly scChain); divergence certified by
+snapshot-embedding recurrence (sound: orthogonal and non-erasing, so WN = SN).
+ · CERTIFIED mod-2 fates exist, and every one is C-chain parity: `S (C C) S (H C) C` on `C^k S` (even k
+   halts in 2k+5 steps, odd k an exact cycle of period k+4); `H (C (S (C S)) C)` on `scChain k` (odd k halts
+   with quadratic step counts, even k ≥ 2 an exact cycle of period 2k+10). The Stage-158 parity register,
+   read out naturally.
+ · No certified period ≥ 3. Residue-periodic STEP COUNTS are common (7,503 C-chain classes; periods 2, 3,
+   4, 6 in scChain); several apparent period-2 fates were fuel artifacts at 200,000 fuel.
+
+**THE σ₁ DANCE (Stage 399c, `probes/stage399_sig1_dance.py`) — the one irregular lead.** The 6-leaf context
+`H (S (C S C)) S` on σ₁ words: `w_k (S (C S C)) S`, `w_0 = S`, `w_{k+1} = C C w_k`. Independent normalizer,
+fuel 200,000: HALTS exactly for k ∈ {0–9, 11, 12, 14, 15, 20, 21, 25, 27, 28, 30, 32, 35, 37} within k ≤ 40
+(and, per the census, 41, 46, 50, 51, 62, 64, 65, 72, 75, 82–84, 86, 89, 94, 95, 97 up to 100) — halting
+runs are short (≤ 2,100 steps, normal forms ≤ 200 leaves); every other k explodes in size (`S S S …`)
+between 736 and ~335,000 steps. NO period is visible. The trace is ARITHMETIC: the spine is a tuple of σ₁
+numerals `N_j = (C C)^j S` (a numeral with arguments is a rotator, `C C u v w → v w u`), and the run is a
+subtractive register machine — pairs `N_a N_{a−1}` count down in lockstep, remainders are handed on
+(k = 9: `S N8 N7 N7 N6 → S N0 N0 N6 N6 → S N6 N6 N5 N5 → S N0 N0 N4 N5 → … → normal form`); the fate is
+decided when that arithmetic ends, in a normal form or in the explosion.
+Divergence of the non-halting k is NOT certified (the snapshot-embedding certificate, and a subterm search
+≤ 40 leaves over the first 551 steps of k = 10, found none).
+
+MATERIALITY. The family `{w_k (S (C S C)) S}` is a regular tree language. If the normalizing {S,C} terms
+formed a regular tree language (as Waldmann proved for pure S), the halting set in k would be eventually
+periodic. So **C27 (THE σ₁ DANCE CONJECTURE), registered: the set {k : w_k (S (C S C)) S has a normal
+form} is not eventually periodic** — which would make {S,C} weak normalization NON-REGULAR, a clean
+separation from Waldmann's theorem for S, and the first natural (undesigned) evidence of arithmetic in
+{S,C} beyond parity. Two things are needed: a divergence certificate for the exploding k (recurrence in a
+subterm of the explosion, or a regular recurrence set in the C1(a) style), and the dance's recurrence —
+the map on numeral tuples — extracted and proved. Prior art: none found in a first search linking
+Conway/Collatz maps or non-regularity of normalization to K-free fragments.
