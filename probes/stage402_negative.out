@@ -1,0 +1,4 @@
+== (b) k = 10, start 0 1 1 0 4: 1500 head steps; non-normal subterms ≤ 60 nodes tested: 68; loops s ⟶⁺ C[s] within 1000 LO steps: 0 []
+   spine arguments that are normal forms: 4194/528590 (summed over the 1500 states)
+== (b) k = 34, start 0 20 11 0 23: 1500 head steps; non-normal subterms ≤ 60 nodes tested: 20; loops s ⟶⁺ C[s] within 1000 LO steps: 0 []
+   spine arguments that are normal forms: 10724/11772 (summed over the 1500 states)

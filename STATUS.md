@@ -1106,7 +1106,9 @@ numerals are decrementing rotators (`N_{j+1} a b ⟶² a b N_j`); phase 1 is a c
 F on (a, b, c, d) (a subtract-the-minimum countdown), and k halts ⇔ its orbit ends with a·b = 0 (k ≤ 400,
 three exceptions). C27 is arithmetic modulo phase-2 divergence. STAGE 401: pinned in `SigmaDance.lean` (rotator, triple
 countdown, entry, the four cases of F, `sc_dance_run`); the predicted halting set has ≍ √K members below K
-(density zero), so C27 ⇐ infinitely many halts + density-one divergence. FORK B, Stage 398: the latent push is not found — 5.84 M symbolic
+(density zero), so C27 ⇐ infinitely many halts + density-one divergence. STAGE 402: phase 2 certified
+by regular recurrence sets for every ending with k ≤ 6000 (5,633 certificates), so the halting set is
+known EXACTLY to 6000: {a·b = 0 endings} ∪ {4, 6, 15}. FORK B, Stage 398: the latent push is not found — 5.84 M symbolic
 instruction runs ≤ 10 leaves (0 latent pushes, 0 grown relaunches, 3.7 M ok relaunches) and
 over-approximate adversarial reachability (none within 7–10 calls). FORK B, THE LATENT PUSH (Stage 397, `scv_latent_call`,
 `scv_c25_of_no_latent_push`): C25's kernel is a theorem conditional on the unreachability of one

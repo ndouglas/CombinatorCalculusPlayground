@@ -1,0 +1,13 @@
+== 5633 certificates, 91 distinct (marker, stride) labels; labels used once: 41
+   labels first seen by k ≤ x: [(50, 11), (100, 19), (250, 30), (500, 41), (1000, 52), (2000, 64), (3000, 74), (4000, 81), (5000, 88), (6000, 91)]
+   the 10 largest families (count, smallest k):
+      1157  from k =    10   marker 0 (1 (1 1) 0) 0 …  stride 1
+       463  from k =    13   marker 0 0 2 …  stride 1
+       384  from k =    18   marker 0 4 3 …  stride 1
+       381  from k =    22   marker 0 0 1 …  stride 1
+       337  from k =   100   marker 0 (0 (0 (0 (3 (2 3) 2)))) (0 (0 (0 (0 (0 (3 (2 3) 2)))))) …  stride 1
+       273  from k =    80   marker 0 2 4 …  stride 1
+       259  from k =    33   marker 0 14 13 …  stride 1
+       248  from k =    54   marker 0 0 6 …  stride 1
+       209  from k =    53   marker 0 (0 (0 (0 (1 (1 (0 1) 1))))) (0 (0 (0 (0 (0 (1 (1 (0 1) 1))))))) …  stride 1
+       181  from k =    43   marker 0 7 6 …  stride 1

@@ -10186,3 +10186,34 @@ fine structure of F: an eventually periodic set with infinitely many members has
 bounded gaps), so **C27 ⇐ (infinitely many k halt) ∧ (the halting set has density zero)**. The first
 needs an infinite provable family of a·b = 0 endings plus "a·b = 0 ⇒ halts"; the second needs phase-2
 divergence on a density-one set of endings.
+
+### Stage 402: PHASE 2 CERTIFIED to k = 6000 — the σ₁ halting set is known exactly there
+
+Probes `probes/stage402_*.py` (shared library `stage402_lib.py`; `stage402_ez_sat.py` alone needs python-sat).
+ · PHASE 2 decoded (`stage402_phase2_decode`): from `0 a b 0 d` the head keeps relaunching F-orbits over a
+   growing tail of compound items while the numerals shrink, then settles into a periodic macro-cycle whose
+   items grow by a fixed context per cycle. One family proved by hand, uniformly: THE J-CHAIN — with
+   `J = 0 G 0`, `G = 1 (1 1) 0`, `X2 = 0 (0 0) (0 J 0)`, `X3 = 0 X2`, `B = 0 X2 (0 X3)`,
+   `X_{i+1} = 0 X_i (B (0 X_i))`: `0 J 0 X_i R ⟶^{i+11} 0 J 0 X_{i+1} Q R` for all i ≥ 5 (checked i ≤ 80);
+   it absorbs 373 of the 1,809 phase-2 endings with k ≤ 2000.
+ · NO FINITE ZOO: 91 distinct attractor labels for k ≤ 6000 (41 used once), still appearing (19 by k = 100,
+   64 by 2000, 91 by 6000) — a uniform proof via finitely many families is not available.
+ · REGULAR RECURRENCE SETS (`stage402_certify`), Endrullis–Zantema in grammar form: a closure of symbolic
+   spine configurations (exact head steps incl. the F/T hand lemmas, exact case splits, enlarging folds and
+   truncations) that never needs the arbitrary tail — every member has a head step inside the set, so an
+   infinite leftmost-outermost reduction, so no normal form. CERTIFIED: 1,806 of 1,809 endings with
+   k ≤ 2000 (the other three are k = 4, 6, 15, which halt) and 3,827 of 3,827 with 2001 ≤ k ≤ 6000; sets
+   of 491–5,075 configurations; replayed independently; 630 sampled members ran 20,000 steps unstuck.
+   Re-run here for k ≤ 300: reproduced.
+ · THE OTHER DIRECTION (`stage402_ab0_halts`): all 362 endings with a·b = 0 and k ≤ 6000 normalize, in ≤ 4
+   NC steps each.
+ · Failed routes, recorded: subterm loops `s ⟶⁺ C[s]` (none, k = 10, 34 — the divergence is in the head);
+   Endrullis–Zantema automata by SAT: UNSAT ≤ 7 states for k = 10 (positive control SAT at 5).
+ · Phase-2 starts in general (`stage402_phase2_grid`, a, b, d ≤ 40): 6,958 halt, 58,447 certified divergent,
+   195 unresolved; infinite halting families `0 a b 0 0` and `0 (d+1) 1 0 d`; orbit endings avoid the
+   halting starts except k = 4, 6, 15 — observed, not explained.
+RESULT. For 3 ≤ k ≤ 6000 the halting set of `w_k (S (C S C)) S` is EXACTLY
+    {k : the F-orbit of (k−1, k−2, k−2, k−3) ends with a·b = 0} ∪ {4, 6, 15}      (365 values),
+by Lean (`sc_dance_entry`, `sc_dance_run` under the `#guard`ed `scOrbitOk`) plus the 5,633 machine-checked
+recurrence sets and 362 normalizations. C27 remains open: it needs the statement for all k — infinitely many
+a·b = 0 endings, and density-one divergence (no uniform phase-2 argument yet).

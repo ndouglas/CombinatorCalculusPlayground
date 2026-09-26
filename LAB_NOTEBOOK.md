@@ -8982,3 +8982,16 @@ incremental value.
 - The integer map in C: the predicted halting set has ~√K members below K. Density zero turns C27 into
   two cleaner obligations (infinitely many halts; density-one divergence) — no need to understand F's
   fine structure to refute periodicity.
+
+## 2026-09-26 — Stage 402: phase 2 certified to k = 6000
+
+- Two hundred eighty-four autonomous stages (119–402). A subagent decoded phase 2 (relaunched F-orbits over
+  a growing tail, then growing macro-cycles), proved one uniform attractor family by hand (the J-chain), and
+  found the attractor zoo unbounded (91 labels by k = 6000). The certificate that worked: regular recurrence
+  sets in grammar form, machine-checked closure — 5,633 of 5,633 phase-2 endings (k ≤ 6000) certified
+  divergent, k = 4, 6, 15 halting. With the a·b = 0 endings normalizing in ≤ 4 steps, the halting set is
+  known exactly to 6000.
+- Method note: the subterm-loop certificate is the wrong shape here (divergence lives in the head spine);
+  grammar-form recurrence sets with folds beat SAT-searched automata (UNSAT ≤ 7 states).
+- Next: a uniform phase-2 argument (why endings with a, b ≥ 1 diverge), or an infinite provable family of
+  a·b = 0 endings — the two halves of C27 via density zero.
