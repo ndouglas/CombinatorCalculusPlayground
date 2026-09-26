@@ -8973,3 +8973,12 @@ incremental value.
   ends with a·b = 0 (k ≤ 400, three small exceptions). C27 reduced to arithmetic plus phase-2 divergence.
 - Method note: the decisive move was abbreviating numerals in the trace (`N_j`), then printing only head-S
   states — the arithmetic was invisible in raw terms and obvious in the abbreviated trace.
+
+## 2026-09-26 — Stage 401: the dance pinned; density zero
+
+- Two hundred eighty-three autonomous stages (119–401). A subagent pinned the rotator law, the triple
+  countdown, the 13-step entry and F's four cases (exact counts) in a new module `SigmaDance.lean`; the
+  orbit theorem is conditional on `scOrbitOk` (guarded to k ≤ 1000). Zero warnings, 16 pins.
+- The integer map in C: the predicted halting set has ~√K members below K. Density zero turns C27 into
+  two cleaner obligations (infinitely many halts; density-one divergence) — no need to understand F's
+  fine structure to refute periodicity.

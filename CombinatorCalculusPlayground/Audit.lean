@@ -11,6 +11,7 @@ import CombinatorCalculusPlayground.Universality.SCConfluence
 import CombinatorCalculusPlayground.Universality.SCDecidability
 import CombinatorCalculusPlayground.Universality.SCMembers
 import CombinatorCalculusPlayground.Universality.DecEngine
+import CombinatorCalculusPlayground.Universality.SigmaDance
 import CombinatorCalculusPlayground.Conservation
 import CombinatorCalculusPlayground.Recurrence
 import CombinatorCalculusPlayground.Universality.OneRule
@@ -1433,3 +1434,51 @@ import CombinatorCalculusPlayground.Universality.OneRule
 
 /-- info: 'scv_c25_of_no_latent_push' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms scv_c25_of_no_latent_push
+
+/-- info: 'sc_num_rotator' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_num_rotator
+
+/-- info: 'sc_num_rotate' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_num_rotate
+
+/-- info: 'sc_triple_countdown' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_triple_countdown
+
+/-- info: 'sc_triple_first' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_triple_first
+
+/-- info: 'sc_triple_second' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_triple_second
+
+/-- info: 'sc_triple_third' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_triple_third
+
+/-- info: 'sc_triple_T' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_triple_T
+
+/-- info: 'sc_dance_entry' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_dance_entry
+
+/-- info: 'sc_dance_AA' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_dance_AA
+
+/-- info: 'sc_dance_AZ' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_dance_AZ
+
+/-- info: 'sc_dance_ZZ' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_dance_ZZ
+
+/-- info: 'sc_dance_ZA' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_dance_ZA
+
+/-- info: 'sc_dance_F_stepN' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_dance_F_stepN
+
+/-- info: 'sc_dance_orbit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_dance_orbit
+
+/-- info: 'sc_dance_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_dance_run
+
+/-- info: 'sc_dance_run_20' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_dance_run_20

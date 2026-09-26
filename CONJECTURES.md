@@ -10165,3 +10165,24 @@ So **C27 is now arithmetic**: modulo (i) divergence of the a, b ≥ 1 endings (t
 process from `0 a b 0 d`, not yet decoded) and the three small exceptions, the halting set is
 {k : the F-orbit of (k−1, k−2, k−2, k−3) ends with a·b = 0}, and C27 says that set is not eventually
 periodic. Next: certify phase-2 divergence; pin the rotator law, the 13-step entry and F's four cases in Lean.
+
+### Stage 401: THE σ₁ DANCE PINNED (Lean) — and the halting set has density zero
+
+`Universality/SigmaDance.lean` (new module; 16 audit pins, footprints ∅ or [propext, Quot.sound]):
+ · `sc_num_rotator` / `sc_num_rotate`: `N_{j+1} a b ⟶² a b N_j` (axiom-free), `scNum_eq_scWord`.
+ · THE TRIPLE COUNTDOWN `sc_triple_countdown`: `N_{p+m} N_{q+m} N_{s+m} R ⟶^{6m} N_p N_q N_s R`; stopping
+   forms `sc_triple_first/second/third` (6m, 6m+2, 6m+4 steps) and `sc_triple_T` (the map T, exact count).
+ · THE ENTRY `sc_dance_entry`: `N_{k+3} (S (C S C)) S ⟶^13 S N_{k+2} N_{k+1} N_{k+1} N_k` (axiom-free).
+ · THE FOUR CASES OF F with exact step counts: `sc_dance_AA` (9 + T), `sc_dance_AZ` (5), `sc_dance_ZZ` (6),
+   `sc_dance_ZA` (12 + T); `sc_dance_F_stepN`, `sc_dance_orbit`, and `sc_dance_run`: under `scOrbitOk`
+   (the orbit avoids a = 0, d = 0) the term reduces to the F-orbit's end state with c = 0.
+   `sc_dance_run_20` kernel-checks k = 20 (`⟶* S S S S N_11`); `#guard`s: the Lean predicate reproduces the
+   probe's predicted halting set for k ≤ 200, and `scOrbitOk` holds for every k ≤ 1000.
+ · Open in Lean: `scOrbitOk` for all k; phase 2 (a·b = 0 ⇒ normal form; a, b ≥ 1 ⇒ divergence).
+
+DENSITY (`probes/stage401_dance_density.c`): 1,549 predicted halting k ≤ 10⁵; per 10⁴: 477, 190, 138, 142,
+130, 104, 108, 102, 89, 69 — H(K) ≍ √K, density → 0. This gives C27 a proof shape that needs no
+fine structure of F: an eventually periodic set with infinitely many members has positive density (and
+bounded gaps), so **C27 ⇐ (infinitely many k halt) ∧ (the halting set has density zero)**. The first
+needs an infinite provable family of a·b = 0 endings plus "a·b = 0 ⇒ halts"; the second needs phase-2
+divergence on a density-one set of endings.

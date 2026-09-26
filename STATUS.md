@@ -1104,7 +1104,9 @@ irregular set of k (a subtractive register machine on σ₁ numerals, found by t
 C27: not eventually periodic, which would make {S,C} WN non-regular. STAGE 400: the dance DECODED —
 numerals are decrementing rotators (`N_{j+1} a b ⟶² a b N_j`); phase 1 is a clocked piecewise-affine map
 F on (a, b, c, d) (a subtract-the-minimum countdown), and k halts ⇔ its orbit ends with a·b = 0 (k ≤ 400,
-three exceptions). C27 is arithmetic modulo phase-2 divergence. FORK B, Stage 398: the latent push is not found — 5.84 M symbolic
+three exceptions). C27 is arithmetic modulo phase-2 divergence. STAGE 401: pinned in `SigmaDance.lean` (rotator, triple
+countdown, entry, the four cases of F, `sc_dance_run`); the predicted halting set has ≍ √K members below K
+(density zero), so C27 ⇐ infinitely many halts + density-one divergence. FORK B, Stage 398: the latent push is not found — 5.84 M symbolic
 instruction runs ≤ 10 leaves (0 latent pushes, 0 grown relaunches, 3.7 M ok relaunches) and
 over-approximate adversarial reachability (none within 7–10 calls). FORK B, THE LATENT PUSH (Stage 397, `scv_latent_call`,
 `scv_c25_of_no_latent_push`): C25's kernel is a theorem conditional on the unreachability of one
