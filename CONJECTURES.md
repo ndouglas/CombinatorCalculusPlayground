@@ -10137,3 +10137,31 @@ separation from Waldmann's theorem for S, and the first natural (undesigned) evi
 subterm of the explosion, or a regular recurrence set in the C1(a) style), and the dance's recurrence —
 the map on numeral tuples — extracted and proved. Prior art: none found in a first search linking
 Conway/Collatz maps or non-regularity of normalization to K-free fragments.
+
+### Stage 400: THE σ₁ DANCE DECODED — a clocked piecewise-affine map; C27 becomes arithmetic
+
+`probes/stage400_sigma1_decoded.py`. The run of `w_k (S (C S C)) S` is an explicit integer map.
+ · THE NUMERAL CALCULUS. With `N_j = (C C)^j S`, a numeral with two arguments is a DECREMENTING ROTATOR:
+   `N_{j+1} a b ⟶² a b N_j` (`C C N_j a b → C a N_j b → a b N_j`), and `N_0 = S`. After 13 steps the run
+   stays inside the numeral-generated fragment, where it is the two-rule calculus
+       (n+1) a b → a b n          0 a b c → a c (b c)
+   from `0 (k−1) (k−2) (k−2) (k−3)`. NC fates = {S,C} fates for k ≤ 40 (exact agreement).
+ · PHASE 1 = A CLOCKED MAP. States `0 a b c d` (head S, four numeral arguments) recur; the macro-step F lowers
+   c by exactly one (a clock: the orbit has k − 2 steps) and is piecewise affine:
+       T(p,q,s) = (q−p, s−p) if p ≤ q, s;  (s−q, p−q−1) if q < p, q ≤ s;  (p−s−1, q−s−1) otherwise
+       F(a,b,c,d) = (T(a−1,b−1,c−1), c−1, d)     a, b ≥ 1
+                    (T(b−1,c−1,d−1), c−1, d−1)   a = 0, b ≥ 1
+                    (c, d, c−1, d−1)             a = b = 0
+                    (c, a−1, c−1, d)             a ≥ 1, b = 0
+   T is THE TRIPLE COUNTDOWN — the front triple rotates with its head decremented, so each three rotations
+   lower all three by one until a head reaches 0: subtract the minimum, drop it (a fully subtractive step).
+   F agrees with the NC run at all 35,490 grid points (a, b, d < 14, 1 ≤ c < 14) where the run returns to
+   the four-numeral shape; the other 182 (a = 0, d = 0) are never met on orbits (0 hits for k ≤ 6000).
+ · THE HALTING CRITERION. k halts ⇔ the orbit ends (c = 0) at (a, b, 0, d) with a·b = 0 — exact for
+   3 ≤ k ≤ 400 against the NC fates except k ∈ {4, 6, 15} (endings (1,1,0,0), (1,2,0,1), (7,4,0,7), which
+   halt through the second phase), and no false positives. Predicted halting k ≤ 6000: 362 (per thousand:
+   131, 58, 42, 51, 46, 34). Every ending with a, b ≥ 1 beyond k = 15 exploded within the caps.
+So **C27 is now arithmetic**: modulo (i) divergence of the a, b ≥ 1 endings (the second phase: a recursive
+process from `0 a b 0 d`, not yet decoded) and the three small exceptions, the halting set is
+{k : the F-orbit of (k−1, k−2, k−2, k−3) ends with a·b = 0}, and C27 says that set is not eventually
+periodic. Next: certify phase-2 divergence; pin the rotator law, the 13-step entry and F's four cases in Lean.

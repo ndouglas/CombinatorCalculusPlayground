@@ -8963,3 +8963,13 @@ incremental value.
 - Ranking for Stage 400: (1) extract the dance's map on numeral tuples and predict the halting set;
   (2) certify divergence for the exploding k (subterm recurrence / recurrence set); (3) prove the map
   and the halting criterion in Lean — a pinned arithmetic machine found, not designed.
+
+## 2026-09-26 — Stage 400: the σ₁ dance decoded
+
+- Two hundred eighty-two autonomous stages (119–400). By hand: numerals with two arguments are
+  decrementing rotators, so after 13 steps the run lives in a two-rule numeral calculus; its S-states
+  `0 a b c d` recur under a clocked piecewise-affine map F (c counts down, T = subtract-the-minimum
+  triple countdown). F fitted from the trace and checked at 35,490 grid points; halting ⇔ the orbit
+  ends with a·b = 0 (k ≤ 400, three small exceptions). C27 reduced to arithmetic plus phase-2 divergence.
+- Method note: the decisive move was abbreviating numerals in the trace (`N_j`), then printing only head-S
+  states — the arithmetic was invisible in raw terms and obvious in the abbreviated trace.
