@@ -572,3 +572,172 @@ theorem sc_wn_not_regular_of_diagonal
 theorem sc_wn_not_regular_of_C27Diagonal (h : C27Diagonal) :
     ¬ ∃ A : SCAutomaton, A.RecognizesWN :=
   sc_wn_not_regular_of_diagonal h
+
+-- ### Stage 406: THE EQUALITY TESTER AND NON-REGULARITY
+-- With `P = S C C (C S C)` and `Q = C N_1`, the equality tester `E(a, d) = N_d N_a N_d P Q`:
+--  · ON THE DIAGONAL (`sc_eq_tester_halts`): `E(d, d) ⟶^{6d} S S S P Q ⟶^{21}` a normal form
+--    (19 head fires, then `P ⟶ C (C S C) (C (C S C))` inside both copies of `P`).
+--  · ABOVE IT (`sc_eq_tester_diverges`): `E(d+x+1, d) ⟶^{6d} S N_{x+1} S P Q ⟶³ P (S P) N_x Q`, and
+--    `P (S P) R ⟶^{13} L R` for EVERY argument list `R` (`sc_pq_entry`), where the loop state
+--    `L R = C U (C (C U)) (C (C (C U))) (C U (C (C U))) R` (`U = C S C`) is a genuine 5-CYCLE,
+--    `L R ⟶⁵ L R` (`sc_pq_cycle`; the tail `R` is never touched). A cycle refutes strong
+--    normalization (`sc_cycle_not_sn`), and conservation (every reduct of a WN term is SN) turns
+--    that into `¬ SCWN`.
+--  · NON-REGULARITY, UNCONDITIONALLY (`sc_wn_not_regular`): two numerals `N_{d₁}`, `N_{d₂}`
+--    (`d₁ < d₂`) share an automaton state, so `E(d₂, d₁)` and `E(d₁, d₁)` do too — but the first
+--    diverges and the second normalizes.
+
+/-- `U = C S C`. -/
+def scEqU : SCTerm := .app (.app .C .S) .C
+
+/-- The tester's first constant `P = S C C (C S C)`. -/
+def scEqP : SCTerm := .app (.app (.app .S .C) .C) scEqU
+
+/-- The tester's second constant `Q = C N_1 = C (C C S)`. -/
+def scEqQ : SCTerm := .app .C (.app (.app .C .C) .S)
+
+/-- **THE EQUALITY TESTER** `E(a, d) = N_d N_a N_d P Q`. -/
+def scEq (a d : Nat) : SCTerm := scAppList (scNum d) [scNum a, scNum d, scEqP, scEqQ]
+
+/-- The loop state `L R = C U (C (C U)) (C (C (C U))) (C U (C (C U))) R`. -/
+def scPQLoop (R : List SCTerm) : SCTerm :=
+  scAppList .C (scEqU :: .app .C (.app .C scEqU) :: .app .C (.app .C (.app .C scEqU)) ::
+    .app (.app .C scEqU) (.app .C (.app .C scEqU)) :: R)
+
+/-- **THE ENTRY**: `P (S P) R ⟶^{13} L R`, for every argument list `R`. -/
+theorem sc_pq_entry (R : List SCTerm) :
+    RS.SC.StepsN 13 (scAppList scEqP (.app .S scEqP :: R)) (scPQLoop R) := by
+  unfold scPQLoop scEqP scEqU
+  have e1 := sc_S_fire .C .C (.app (.app .C .S) .C) ((.app .S (.app (.app (.app .S .C) .C) (.app (.app .C .S) .C))) :: R)
+  have e2 := sc_C_fire (.app (.app .C .S) .C) (.app .C (.app (.app .C .S) .C)) (.app .S (.app (.app (.app .S .C) .C) (.app (.app .C .S) .C))) (R)
+  have e3 := sc_C_fire .S .C (.app .S (.app (.app (.app .S .C) .C) (.app (.app .C .S) .C))) ((.app .C (.app (.app .C .S) .C)) :: R)
+  have e4 := sc_S_fire (.app .S (.app (.app (.app .S .C) .C) (.app (.app .C .S) .C))) .C (.app .C (.app (.app .C .S) .C)) (R)
+  have e5 := sc_S_fire (.app (.app (.app .S .C) .C) (.app (.app .C .S) .C)) (.app .C (.app (.app .C .S) .C)) (.app .C (.app .C (.app (.app .C .S) .C))) (R)
+  have e6 := sc_S_fire .C .C (.app (.app .C .S) .C) ((.app .C (.app .C (.app (.app .C .S) .C))) :: (.app (.app .C (.app (.app .C .S) .C)) (.app .C (.app .C (.app (.app .C .S) .C)))) :: R)
+  have e7 := sc_C_fire (.app (.app .C .S) .C) (.app .C (.app (.app .C .S) .C)) (.app .C (.app .C (.app (.app .C .S) .C))) ((.app (.app .C (.app (.app .C .S) .C)) (.app .C (.app .C (.app (.app .C .S) .C)))) :: R)
+  have e8 := sc_C_fire .S .C (.app .C (.app .C (.app (.app .C .S) .C))) ((.app .C (.app (.app .C .S) .C)) :: (.app (.app .C (.app (.app .C .S) .C)) (.app .C (.app .C (.app (.app .C .S) .C)))) :: R)
+  have e9 := sc_S_fire (.app .C (.app .C (.app (.app .C .S) .C))) .C (.app .C (.app (.app .C .S) .C)) ((.app (.app .C (.app (.app .C .S) .C)) (.app .C (.app .C (.app (.app .C .S) .C)))) :: R)
+  have e10 := sc_C_fire (.app .C (.app (.app .C .S) .C)) (.app .C (.app (.app .C .S) .C)) (.app .C (.app .C (.app (.app .C .S) .C))) ((.app (.app .C (.app (.app .C .S) .C)) (.app .C (.app .C (.app (.app .C .S) .C)))) :: R)
+  have e11 := sc_C_fire (.app (.app .C .S) .C) (.app .C (.app .C (.app (.app .C .S) .C))) (.app .C (.app (.app .C .S) .C)) ((.app (.app .C (.app (.app .C .S) .C)) (.app .C (.app .C (.app (.app .C .S) .C)))) :: R)
+  have e12 := sc_C_fire .S .C (.app .C (.app (.app .C .S) .C)) ((.app .C (.app .C (.app (.app .C .S) .C))) :: (.app (.app .C (.app (.app .C .S) .C)) (.app .C (.app .C (.app (.app .C .S) .C)))) :: R)
+  have e13 := sc_S_fire (.app .C (.app (.app .C .S) .C)) .C (.app .C (.app .C (.app (.app .C .S) .C))) ((.app (.app .C (.app (.app .C .S) .C)) (.app .C (.app .C (.app (.app .C .S) .C)))) :: R)
+  exact e1.trans (e2.trans (e3.trans (e4.trans (e5.trans (e6.trans (e7.trans (e8.trans (e9.trans (e10.trans (e11.trans (e12.trans (e13))))))))))))
+
+/-- **THE 5-CYCLE**: `L R ⟶⁵ L R`, for every argument list `R`. -/
+theorem sc_pq_cycle (R : List SCTerm) : RS.SC.StepsN 5 (scPQLoop R) (scPQLoop R) := by
+  unfold scPQLoop scEqU
+  have c1 := sc_C_fire (.app (.app .C .S) .C) (.app .C (.app .C (.app (.app .C .S) .C))) (.app .C (.app .C (.app .C (.app (.app .C .S) .C)))) ((.app (.app .C (.app (.app .C .S) .C)) (.app .C (.app .C (.app (.app .C .S) .C)))) :: R)
+  have c2 := sc_C_fire .S .C (.app .C (.app .C (.app .C (.app (.app .C .S) .C)))) ((.app .C (.app .C (.app (.app .C .S) .C))) :: (.app (.app .C (.app (.app .C .S) .C)) (.app .C (.app .C (.app (.app .C .S) .C)))) :: R)
+  have c3 := sc_S_fire (.app .C (.app .C (.app .C (.app (.app .C .S) .C)))) .C (.app .C (.app .C (.app (.app .C .S) .C))) ((.app (.app .C (.app (.app .C .S) .C)) (.app .C (.app .C (.app (.app .C .S) .C)))) :: R)
+  have c4 := sc_C_fire (.app .C (.app .C (.app (.app .C .S) .C))) (.app .C (.app .C (.app (.app .C .S) .C))) (.app .C (.app .C (.app .C (.app (.app .C .S) .C)))) ((.app (.app .C (.app (.app .C .S) .C)) (.app .C (.app .C (.app (.app .C .S) .C)))) :: R)
+  have c5 := sc_C_fire (.app .C (.app (.app .C .S) .C)) (.app .C (.app .C (.app .C (.app (.app .C .S) .C)))) (.app .C (.app .C (.app (.app .C .S) .C))) ((.app (.app .C (.app (.app .C .S) .C)) (.app .C (.app .C (.app (.app .C .S) .C)))) :: R)
+  exact c1.trans (c2.trans (c3.trans (c4.trans (c5))))
+
+/-- Peel the first step off a nonempty path. -/
+theorem sc_stepsN_succ_inv : ∀ {k : Nat} {a c : SCTerm}, RS.SC.StepsN (k + 1) a c →
+    ∃ b, SCStep a b ∧ RS.SC.StepsN k b c
+  | _, _, _, RS.StepsN.tail s r => ⟨_, s, r⟩
+
+/-- A term on a cycle is not strongly normalizing. -/
+theorem sc_cycle_not_sn {t : SCTerm} {n : Nat} (h : RS.SC.StepsN (n + 1) t t) : ¬ SCSN t := by
+  have key : ∀ u, SCSN u → ∀ m, RS.SC.StepsN m u t → False := by
+    intro u hu
+    induction hu with
+    | intro x _ ih =>
+        intro m hm
+        obtain ⟨b, s, rest⟩ := sc_stepsN_succ_inv (k := m + n) (hm.trans h)
+        exact ih b s (m + n) rest
+  exact fun hs => key t hs 0 (@RS.StepsN.refl RS.SC t)
+
+/-- A term reaching a cycle is not weakly normalizing (by conservation). -/
+theorem sc_not_wn_of_cycle {t u : SCTerm} {n : Nat} (h : RS.SC.Steps t u)
+    (hc : RS.SC.StepsN (n + 1) u u) : ¬ SCWN t :=
+  fun hwn => sc_cycle_not_sn hc (scSN_of_wn_reduct h hwn)
+
+/-- **ABOVE THE DIAGONAL**: `E(d+x+1, d) ⟶^{6d+16} L [N_x, Q]`, which lies on a 5-cycle. -/
+theorem sc_eq_tester_run (d x : Nat) :
+    RS.SC.StepsN (6 * d + 16) (scEq (d + x + 1) d) (scPQLoop [scNum x, scEqQ]) := by
+  have h1 := sc_triple_first d (x + 1) 0 [scEqP, scEqQ]
+  rw [Nat.add_zero] at h1
+  have h2 := sc_S_fire (scNum (x + 1)) .S scEqP [scEqQ]
+  have h3 := sc_num_rotate x scEqP (.app .S scEqP) [scEqQ]
+  have h4 := sc_pq_entry [scNum x, scEqQ]
+  exact h1.trans (h2.trans (h3.trans h4))
+
+/-- **THE TESTER DIVERGES ABOVE THE DIAGONAL**: `E(d+x+1, d)` has no normal form. -/
+theorem sc_eq_tester_diverges (d x : Nat) : ¬ SCWN (scEq (d + x + 1) d) :=
+  sc_not_wn_of_cycle (n := 4) (sc_eq_tester_run d x).toSteps (sc_pq_cycle _)
+
+/-- The diagonal's normal form `S (S (S P' Q)) (S P' Q)`, `P' = C U (C U)`. -/
+def scEqNf : SCTerm :=
+  scAppList .S [.app .S (scAppList .S [.app (.app .C scEqU) (.app .C scEqU), scEqQ]),
+    scAppList .S [.app (.app .C scEqU) (.app .C scEqU), scEqQ]]
+
+theorem scEqNf_normal : scSucc scEqNf = [] := rfl
+
+/-- `P ⟶ P' = C U (C U)`. -/
+theorem sc_eqP_step : SCStep (.app (.app (.app .S .C) .C) (.app (.app .C .S) .C))
+    (.app (.app .C (.app (.app .C .S) .C)) (.app .C (.app (.app .C .S) .C))) :=
+  SCStep.S_red .C .C (.app (.app .C .S) .C)
+
+/-- The fixed tail: `S S S P Q ⟶^{21} S (S (S P' Q)) (S P' Q)`. -/
+theorem sc_eq_tester_tail :
+    RS.SC.StepsN 21 (scAppList .S [.S, .S, scEqP, scEqQ]) scEqNf := by
+  unfold scEqNf scEqP scEqQ scEqU
+  have s1 := sc_S_fire .S .S (.app (.app (.app .S .C) .C) (.app (.app .C .S) .C)) ([(.app .C (.app (.app .C .C) .S))])
+  have s2 := sc_S_fire (.app (.app (.app .S .C) .C) (.app (.app .C .S) .C)) (.app .S (.app (.app (.app .S .C) .C) (.app (.app .C .S) .C))) (.app .C (.app (.app .C .C) .S)) ([])
+  have s3 := sc_S_fire .C .C (.app (.app .C .S) .C) ([(.app .C (.app (.app .C .C) .S)), (.app (.app .S (.app (.app (.app .S .C) .C) (.app (.app .C .S) .C))) (.app .C (.app (.app .C .C) .S)))])
+  have s4 := sc_C_fire (.app (.app .C .S) .C) (.app .C (.app (.app .C .S) .C)) (.app .C (.app (.app .C .C) .S)) ([(.app (.app .S (.app (.app (.app .S .C) .C) (.app (.app .C .S) .C))) (.app .C (.app (.app .C .C) .S)))])
+  have s5 := sc_C_fire .S .C (.app .C (.app (.app .C .C) .S)) ([(.app .C (.app (.app .C .S) .C)), (.app (.app .S (.app (.app (.app .S .C) .C) (.app (.app .C .S) .C))) (.app .C (.app (.app .C .C) .S)))])
+  have s6 := sc_S_fire (.app .C (.app (.app .C .C) .S)) .C (.app .C (.app (.app .C .S) .C)) ([(.app (.app .S (.app (.app (.app .S .C) .C) (.app (.app .C .S) .C))) (.app .C (.app (.app .C .C) .S)))])
+  have s7 := sc_C_fire (.app (.app .C .C) .S) (.app .C (.app (.app .C .S) .C)) (.app .C (.app .C (.app (.app .C .S) .C))) ([(.app (.app .S (.app (.app (.app .S .C) .C) (.app (.app .C .S) .C))) (.app .C (.app (.app .C .C) .S)))])
+  have s8 := sc_C_fire .C .S (.app .C (.app .C (.app (.app .C .S) .C))) ([(.app .C (.app (.app .C .S) .C)), (.app (.app .S (.app (.app (.app .S .C) .C) (.app (.app .C .S) .C))) (.app .C (.app (.app .C .C) .S)))])
+  have s9 := sc_C_fire (.app .C (.app .C (.app (.app .C .S) .C))) .S (.app .C (.app (.app .C .S) .C)) ([(.app (.app .S (.app (.app (.app .S .C) .C) (.app (.app .C .S) .C))) (.app .C (.app (.app .C .C) .S)))])
+  have s10 := sc_C_fire (.app .C (.app (.app .C .S) .C)) (.app .C (.app (.app .C .S) .C)) .S ([(.app (.app .S (.app (.app (.app .S .C) .C) (.app (.app .C .S) .C))) (.app .C (.app (.app .C .C) .S)))])
+  have s11 := sc_C_fire (.app (.app .C .S) .C) .S (.app .C (.app (.app .C .S) .C)) ([(.app (.app .S (.app (.app (.app .S .C) .C) (.app (.app .C .S) .C))) (.app .C (.app (.app .C .C) .S)))])
+  have s12 := sc_C_fire .S .C (.app .C (.app (.app .C .S) .C)) ([.S, (.app (.app .S (.app (.app (.app .S .C) .C) (.app (.app .C .S) .C))) (.app .C (.app (.app .C .C) .S)))])
+  have s13 := sc_S_fire (.app .C (.app (.app .C .S) .C)) .C .S ([(.app (.app .S (.app (.app (.app .S .C) .C) (.app (.app .C .S) .C))) (.app .C (.app (.app .C .C) .S)))])
+  have s14 := sc_C_fire (.app (.app .C .S) .C) .S (.app .C .S) ([(.app (.app .S (.app (.app (.app .S .C) .C) (.app (.app .C .S) .C))) (.app .C (.app (.app .C .C) .S)))])
+  have s15 := sc_C_fire .S .C (.app .C .S) ([.S, (.app (.app .S (.app (.app (.app .S .C) .C) (.app (.app .C .S) .C))) (.app .C (.app (.app .C .C) .S)))])
+  have s16 := sc_S_fire (.app .C .S) .C .S ([(.app (.app .S (.app (.app (.app .S .C) .C) (.app (.app .C .S) .C))) (.app .C (.app (.app .C .C) .S)))])
+  have s17 := sc_C_fire .S .S (.app .C .S) ([(.app (.app .S (.app (.app (.app .S .C) .C) (.app (.app .C .S) .C))) (.app .C (.app (.app .C .C) .S)))])
+  have s18 := sc_S_fire (.app .C .S) .S (.app (.app .S (.app (.app (.app .S .C) .C) (.app (.app .C .S) .C))) (.app .C (.app (.app .C .C) .S))) ([])
+  have s19 := sc_C_fire .S (.app (.app .S (.app (.app (.app .S .C) .C) (.app (.app .C .S) .C))) (.app .C (.app (.app .C .C) .S))) (.app .S (.app (.app .S (.app (.app (.app .S .C) .C) (.app (.app .C .S) .C))) (.app .C (.app (.app .C .C) .S)))) ([])
+  have s20 : SCStep (.app (.app .S (.app .S (.app (.app .S (.app (.app (.app .S .C) .C) (.app (.app .C .S) .C))) (.app .C (.app (.app .C .C) .S))))) (.app (.app .S (.app (.app (.app .S .C) .C) (.app (.app .C .S) .C))) (.app .C (.app (.app .C .C) .S))))
+      (.app (.app .S (.app .S (.app (.app .S (.app (.app .C (.app (.app .C .S) .C)) (.app .C (.app (.app .C .S) .C)))) (.app .C (.app (.app .C .C) .S))))) (.app (.app .S (.app (.app (.app .S .C) .C) (.app (.app .C .S) .C))) (.app .C (.app (.app .C .C) .S)))) :=
+    SCStep.appL (SCStep.appR (SCStep.appR (SCStep.appL (SCStep.appR sc_eqP_step))))
+  have s21 : SCStep (.app (.app .S (.app .S (.app (.app .S (.app (.app .C (.app (.app .C .S) .C)) (.app .C (.app (.app .C .S) .C)))) (.app .C (.app (.app .C .C) .S))))) (.app (.app .S (.app (.app (.app .S .C) .C) (.app (.app .C .S) .C))) (.app .C (.app (.app .C .C) .S))))
+      (.app (.app .S (.app .S (.app (.app .S (.app (.app .C (.app (.app .C .S) .C)) (.app .C (.app (.app .C .S) .C)))) (.app .C (.app (.app .C .C) .S))))) (.app (.app .S (.app (.app .C (.app (.app .C .S) .C)) (.app .C (.app (.app .C .S) .C)))) (.app .C (.app (.app .C .C) .S)))) :=
+    SCStep.appR (SCStep.appL (SCStep.appR sc_eqP_step))
+  exact s1.trans (s2.trans (s3.trans (s4.trans (s5.trans (s6.trans (s7.trans (s8.trans (s9.trans (s10.trans (s11.trans (s12.trans (s13.trans (s14.trans (s15.trans (s16.trans (s17.trans (s18.trans (s19.trans (RS.StepsN.tail s20 (RS.StepsN.tail s21 (@RS.StepsN.refl RS.SC _)))))))))))))))))))))
+
+/-- **THE TESTER HALTS ON THE DIAGONAL**: `E(d, d) ⟶^{6d+21}` a normal form. -/
+theorem sc_eq_tester_halts (d : Nat) : SCWN (scEq d d) := by
+  have h1 := sc_triple_first d 0 0 [scEqP, scEqQ]
+  rw [Nat.add_zero] at h1
+  exact ⟨scEqNf, (h1.trans sc_eq_tester_tail).toSteps, scEqNf_normal⟩
+
+/-- **THE EQUALITY TESTER** (Stage 406): for `d ≤ a`, `E(a, d)` normalizes exactly when `a = d`. -/
+theorem sc_eq_tester (a d : Nat) (h : d ≤ a) : SCWN (scEq a d) ↔ a = d := by
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le h
+  match k with
+  | 0 => exact ⟨fun _ => Nat.add_zero d, fun _ => sc_eq_tester_halts d⟩
+  | x + 1 =>
+      refine ⟨fun hwn => absurd hwn (sc_eq_tester_diverges d x), fun he => absurd he ?_⟩
+      omega
+
+/-- **NON-REGULARITY** (Stage 406): no deterministic finite bottom-up tree automaton recognizes
+weak normalization in `{S,C}` — unconditionally. -/
+theorem sc_wn_not_regular : ¬ ∃ A : SCAutomaton, A.RecognizesWN := by
+  intro ⟨A, hA⟩
+  obtain ⟨d₁, d₂, _, hlt, hq, _⟩ := sc_numeral_collision A
+  obtain ⟨x, rfl⟩ := Nat.exists_eq_add_of_lt hlt
+  have hrun : A.run (scEq (d₁ + x + 1) d₁) = A.run (scEq d₁ d₁) := by
+    show A.step (A.step (A.step (A.step (A.run (scNum d₁)) (A.run (scNum (d₁ + x + 1))))
+        (A.run (scNum d₁))) (A.run scEqP)) (A.run scEqQ) =
+      A.step (A.step (A.step (A.step (A.run (scNum d₁)) (A.run (scNum d₁)))
+        (A.run (scNum d₁))) (A.run scEqP)) (A.run scEqQ)
+    rw [hq]
+  have hacc : A.accept (A.run (scEq d₁ d₁)) = true := (hA _).mpr (sc_eq_tester_halts d₁)
+  rw [← hrun] at hacc
+  exact sc_eq_tester_diverges d₁ x ((hA _).mp hacc)

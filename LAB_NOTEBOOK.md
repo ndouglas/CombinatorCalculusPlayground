@@ -9020,3 +9020,14 @@ incremental value.
   `S N_{a−d} S P Q`; a 4-minute search found P = S C C (C S C) (contains the 3-cycle's h = C S C),
   Q = C N_1 — an exact equality tester, halting iff a = d. Found-then-designed: the found dance supplied the
   countdown, the design supplied the clean dispatch.
+
+## 2026-09-28 — Stage 406: non-regularity proved
+
+- Two hundred eighty-eight autonomous stages (119–406). The subagent turned the designed equality tester into
+  `sc_wn_not_regular`: the head loop is an exact 5-cycle independent of the tail (entered in 13 steps), cycles
+  are not SN, conservation gives ¬ WN, and one pigeonhole collision on numeral states finishes it. Zero
+  warnings, [propext, Quot.sound]. The arc 398 → 406: "stuck" at C25 → ideonomy (discovery over design) →
+  fate census → the σ₁ dance → decoded to an integer map → the triple countdown recognized as an equality
+  test → a designed tester → an unconditional separation from Waldmann's theorem for pure S.
+- Method notes: (1) when a found family is chaotic, keep its MECHANISM and redesign the family; (2) choose the
+  witness family so the bad side never reads the parameter — then divergence is one fixed fact.

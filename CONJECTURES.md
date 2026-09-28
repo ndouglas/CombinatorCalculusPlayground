@@ -10294,3 +10294,24 @@ certificate. The pigeonhole needs a single state collision q(N_{d₁}) = q(N_{d�
 facts (one normal form; one head loop with an opaque argument) plus the pinned countdown — so the
 non-regularity of {S,C} WN should be provable UNCONDITIONALLY (conservation `sc_wn_sn` turns the infinite head
 reduction into ¬ SCWN).
+
+### Stage 406: {S,C} WEAK NORMALIZATION IS NOT REGULAR — PROVED (unconditional)
+
+`Universality/SigmaDance.lean`, Stage 406 section; 12 audit pins; headline footprint [propext, Quot.sound].
+With U = C S C, P = S C C U, Q = C (C C S) and the equality tester `scEq a d = N_d N_a N_d P Q`:
+ · THE LOOP: `sc_pq_entry`: `P (S P) R ⟶^{13} L R` and `sc_pq_cycle`: `L R ⟶⁵ L R` for EVERY argument list R,
+   where `L R = C U (C (C U)) (C (C (C U))) (C U (C (C U))) R` — an exact head 5-cycle that never touches R.
+ · `sc_cycle_not_sn` (a term on a cycle is not SN, by Acc induction) and `sc_not_wn_of_cycle` (via the
+   conservation theorem `scSN_of_wn_reduct`: a term reaching a cycle has no normal form).
+ · `sc_eq_tester_run`: `scEq (d+x+1) d ⟶^{6d+16} L [N_x, Q]`; `sc_eq_tester_tail` + `scEqNf_normal`:
+   `scEq d d ⟶^{6d+21}` a normal form. **`sc_eq_tester`: for d ≤ a, `SCWN (scEq a d) ↔ a = d`** (all d, incl. 0).
+ · **`sc_wn_not_regular : ¬ ∃ A : SCAutomaton, A.RecognizesWN`** — no finite deterministic bottom-up tree
+   automaton accepts exactly the weakly normalizing {S,C} terms. Proof: two numerals N_{d₁}, N_{d₂} (d₁ < d₂)
+   share a state, so `scEq d₂ d₁` and `scEq d₁ d₁` share a state; one loops, one halts.
+CONTRAST: Waldmann (2000) — the normalizing pure-S terms ARE a regular tree language. Adding C destroys
+regularity: C lets the triple countdown compare two numerals, and equality of unary numerals is the
+textbook non-regular relation. (Prior art: none found in a first search; to be checked before any claim.)
+STATUS OF C27. As originally stated — the σ₁ dance's halting set is not eventually periodic — C27 remains
+OPEN (the slice is pseudo-random, H ≈ 4.9 √K; certified exactly to k = 6000). Its purpose, non-regularity of
+{S,C} WN, is now a theorem by a different family. C27' (the S N_a N_1 S N_d diagonal) remains open outside
+the certified strip; it is no longer needed.

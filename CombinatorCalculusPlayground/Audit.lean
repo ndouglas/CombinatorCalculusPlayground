@@ -1506,3 +1506,41 @@ import CombinatorCalculusPlayground.Universality.OneRule
 
 /-- info: 'sc_wn_not_regular_of_C27Diagonal' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms sc_wn_not_regular_of_C27Diagonal
+
+-- Stage 406: the equality tester and unconditional non-regularity.
+
+/-- info: 'sc_pq_entry' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_pq_entry
+
+/-- info: 'sc_pq_cycle' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_pq_cycle
+
+/-- info: 'sc_stepsN_succ_inv' depends on axioms: [propext] -/
+#guard_msgs in #print axioms sc_stepsN_succ_inv
+
+/-- info: 'sc_cycle_not_sn' depends on axioms: [propext] -/
+#guard_msgs in #print axioms sc_cycle_not_sn
+
+/-- info: 'sc_not_wn_of_cycle' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_not_wn_of_cycle
+
+/-- info: 'sc_eq_tester_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_eq_tester_run
+
+/-- info: 'sc_eq_tester_diverges' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_eq_tester_diverges
+
+/-- info: 'scEqNf_normal' depends on axioms: [propext] -/
+#guard_msgs in #print axioms scEqNf_normal
+
+/-- info: 'sc_eq_tester_tail' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_eq_tester_tail
+
+/-- info: 'sc_eq_tester_halts' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_eq_tester_halts
+
+/-- info: 'sc_eq_tester' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_eq_tester
+
+/-- info: 'sc_wn_not_regular' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_wn_not_regular
