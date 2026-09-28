@@ -9011,3 +9011,12 @@ incremental value.
   step count 12f + 35 to a checked normal form), finite tree automata over SC terms, a constructive
   pigeonhole, and `sc_wn_not_regular_of_C27Diagonal`. Zero warnings; no Mathlib. The whole non-regularity
   theorem now rests on C27' (divergence above the diagonal), which is census-certified in the box.
+
+## 2026-09-28 — Stages 404b–405: the strip, then the designed equality tester
+
+- Two hundred eighty-seven autonomous stages (119–405). 404b (subagent): C27' on a strip of width 10,000 for all
+  d, residue C27'' chaotic again. Then the key design move, suggested by the subagent's diagnosis: stop
+  analysing a found slice and BUILD one whose off-diagonal side never reads the offset. The countdown gives
+  `S N_{a−d} S P Q`; a 4-minute search found P = S C C (C S C) (contains the 3-cycle's h = C S C),
+  Q = C N_1 — an exact equality tester, halting iff a = d. Found-then-designed: the found dance supplied the
+  countdown, the design supplied the clean dispatch.

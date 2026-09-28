@@ -10265,3 +10265,32 @@ The one open piece is C27', uniform in (m, e): the descent is uniform; the growt
 So **{S,C} weak normalization is not recognized by any finite tree automaton, modulo C27' alone** — the
 program's cleanest conditional theorem, and Waldmann's contrast for pure S made precise. C27' is certified
 for every (a, d) with d ≤ 40, a ≤ 70 (Stage 403); the uniform proof is Stage 404b.
+
+### Stage 404b: C27' ON A STRIP OF WIDTH 10,000; the residue C27'' is chaotic again
+
+`probes/stage404_*.py`. THE DESCENT LAW (hand, checked at 9,322 points): with e = d − 1, m = a − d − 1 ≥ 1,
+`0 a 1 0 d ⟶^{(3e²+17e+22)/2} U_m (m−1)^e e`, `U_m = S N_m S (N_m S)`; one descent stage is 3y + 4 steps,
+independent of m. The head never reads the tail beyond B(m) items: B(1) = B(2) = 2, B(3) = 1, B(m) = 0 for
+m ≥ 4 (so the hoped-for induction on m through the tail copies does not exist). CERTIFIED (grammar-form
+recurrence sets, replayed): U_m diverges for every 4 ≤ m ≤ 10,000, plus the m ≤ 3 cases with their tails —
+so **C27' holds for every d ≥ 2 on the strip d + 2 ≤ a ≤ d + 10,001**, and (hand, via the eventual
+periodicity of q(N_d)) every tree automaton recognizing {S,C} WN has more than 10,001 states. Direct census
+d ≤ 80, a ≤ 160: all 9,322 points above the diagonal certified, the diagonal halts. What remains is
+C27'': U_m diverges for all m ≥ 4 — a one-parameter family that re-enters the chaotic F-orbit and phase-2 zoo
+(203 attractor families by m = 10,000). Parked in favour of Stage 405.
+
+### Stage 405: THE EQUALITY TESTER — a designed family where halting is exactly a = d
+
+The lesson of 404b: choose the test family so that the off-diagonal side hides the offset in an argument the
+head never reads. The triple countdown's first-min case gives `N_d N_a N_d R ⟶^{6d} S N_{a−d} S R` for a ≥ d.
+With R = P Q: at a = d, `S S S P Q → S P (S P) Q → P Q (S P Q)`, one fixed closed term; above, with
+x = a − d ≥ 1, `N_x P (S P) Q → P (S P) N_{x−1} Q`, where N_{x−1} can ride unread. Search
+(`probes/stage405_pq_search.py`, 475 pairs at |P| ≤ 6, |Q| ≤ 5): smallest **P = S C C (C S C), Q = C (C C S)**:
+`P Q (S P Q)` normalizes and `P (S P) z Q` repeats its head spine as a prefix after 18 steps for an opaque z
+(a head loop, valid for any tail). End to end (`probes/stage405_equality_tester.py`), 1 ≤ d ≤ 30, 0 ≤ a ≤ 60:
+**`N_d N_a N_d P Q` halts exactly when a = d** — every other point, below the diagonal too, carries a head-loop
+certificate. The pigeonhole needs a single state collision q(N_{d₁}) = q(N_{d₂}) (d₁ < d₂): the terms at
+(a, d) = (d₂, d₁) and (d₁, d₁) get the same state, one diverges and one halts. Both obligations are now FIXED
+facts (one normal form; one head loop with an opaque argument) plus the pinned countdown — so the
+non-regularity of {S,C} WN should be provable UNCONDITIONALLY (conservation `sc_wn_sn` turns the infinite head
+reduction into ¬ SCWN).

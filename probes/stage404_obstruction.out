@@ -1,0 +1,4 @@
+part 1: c in [1000, 3000), moduli q ≤ 60: longest run of affine endings within a residue class = 1 
+part 2: endings with a·b = 0: 100 of 2000
+part 3: orbit length == c for all tested c: True
+   sample endings (a, b, d): 1000:814,695,982  1001:920,879,983  1002:756,506,984  1003:959,840,984  1004:985,983,985  1005:527,496,989  1006:985,890,988  1007:872,793,989  1008:987,466,990  1009:929,290,992  1010:721,302,994  1011:980,954,992

@@ -1,0 +1,9 @@
+part 1: entry + descent law checked at 9322 points (2 ≤ d ≤ 80, d+2 ≤ a ≤ 160); mismatches 0; longest road 10044 NC steps
+part 2: U_m ⟶^(3m+6) 0 0 0 (m−2) (m−2) W' with empty tail, 2 ≤ m ≤ 2000: mismatches 0
+part 3: tail items of G(m, 100) consumed within 300000 raw NC steps (B(m), empirical):
+   B(1)=2@13, B(2)=2@25, B(3)=1@27, B(4)=0, B(5)=0, B(6)=0, B(7)=0, B(8)=0, B(9)=0, B(10)=0, B(11)=0, B(12)=0, B(13)=0, B(14)=0, B(15)=0, B(16)=0, B(17)=0, B(18)=0, B(19)=0, B(20)=0, B(21)=0, B(22)=0, B(23)=0, B(24)=0, B(25)=0, B(26)=0, B(27)=0, B(28)=0, B(29)=0, B(30)=0
+   (value@step = the raw NC step at which the deepest tail item was first consumed)
+
+real	0m23.790s
+user	0m22.374s
+sys	0m0.304s

@@ -1,0 +1,78 @@
+== B(m) for m ≤ 3 (raw head reduction of U_m with k explicit tail items):
+   U_1 (no tail): head reduction stuck after 8 NC steps
+   U_1 0: head reduction stuck after 12 NC steps
+   U_2 (no tail): head reduction stuck after 15 NC steps
+   U_2 1: head reduction stuck after 24 NC steps
+   U_3 (no tail): head reduction stuck after 26 NC steps
+S1 m=    1 tail=0 0  CERT  marker 0 0 0 …  stride 2 D=4 K=4 nt 1 configs 149 (marker at macro step 4201, 0.05s)
+S1 m=    1 tail=0 1  CERT  marker 0 0 0 …  stride 2 D=4 K=4 nt 1 configs 149 (marker at macro step 4201, 0.02s)
+S2 m=    2 tail=1 1  CERT  marker 0 (0 (0 (1 0 (0 (1 0 (0 (0 (1 0) (1 0…………………… 0 …  stride 1 D=3 K=3 nt 1 configs 95 (marker at macro step 4112, 0.81s)
+S3 m=    3 tail=2    CERT  marker 0 (0 (0 (0 (0 (1 0) (1 (0 (0 0) 1) 0))))) (0 (0 (0 (0 (0 (0 (1 0) (1 (0 (0 0) 1…………………… …  stride 1 D=3 K=3 nt 1 configs 611 (marker at macro step 4602, 0.22s)
+U m=    4 tail=-    CERT  marker 0 (0 (0 (0 (0 0 1 (1 (3 (3 (3 3))) 2))))) (0 (0 (0 (0 (0 (0 0 1 (1 (3 (3 (3 3………………………… …  stride 1 D=3 K=7 nt 1 configs 1177 (marker at macro step 5012, 0.46s)
+U m=    5 tail=-    CERT  marker 0 (0 (0 (0 0))) 0 …  stride 1 D=4 K=4 nt 2 configs 595 (marker at macro step 4446, 0.14s)
+U m=    6 tail=-    CERT  marker 0 (0 (0 (1 0 (0 (1 0 (0 (0 (1 0) (1 0…………………… 0 …  stride 1 D=3 K=3 nt 1 configs 95 (marker at macro step 4133, 0.91s)
+U m=    7 tail=-    CERT  marker 0 3 2 …  stride 1 D=4 K=4 nt 1 configs 469 (marker at macro step 4243, 0.07s)
+U m=    8 tail=-    CERT  marker 0 (1 (1 1) 0) 0 …  stride 1 D=3 K=5 nt 1 configs 102 (marker at macro step 4133, 0.37s)
+U m=    9 tail=-    CERT  marker 0 (1 (1 1) 0) 0 …  stride 1 D=3 K=5 nt 1 configs 102 (marker at macro step 4122, 0.33s)
+U m=   10 tail=-    CERT  marker 0 0 0 …  stride 1 D=4 K=4 nt 1 configs 472 (marker at macro step 4316, 0.06s)
+U m=   11 tail=-    CERT  marker 0 0 0 …  stride 2 D=4 K=5 nt 1 configs 467 (marker at macro step 4307, 0.04s)
+U m=   12 tail=-    CERT  marker 0 0 2 …  stride 1 D=4 K=4 nt 1 configs 98 (marker at macro step 4097, 0.02s)
+U m=   13 tail=-    CERT  marker 0 0 0 …  stride 2 D=4 K=4 nt 1 configs 147 (marker at macro step 4226, 0.03s)
+U m=   14 tail=-    CERT  marker 0 (1 (1 1) 0) 0 …  stride 1 D=3 K=5 nt 1 configs 94 (marker at macro step 4145, 0.39s)
+U m=   15 tail=-    CERT  marker 0 0 (0 (0 0)) …  stride 1 D=5 K=5 nt 1 configs 367 (marker at macro step 4214, 0.07s)
+U m=   16 tail=-    CERT  marker 0 (1 (1 1) 0) 0 …  stride 1 D=3 K=5 nt 1 configs 102 (marker at macro step 4139, 0.39s)
+U m=   17 tail=-    CERT  marker 0 4 3 …  stride 1 D=5 K=5 nt 1 configs 199 (marker at macro step 4272, 0.08s)
+U m=   18 tail=-    CERT  marker 0 0 2 …  stride 1 D=4 K=4 nt 1 configs 98 (marker at macro step 4108, 0.02s)
+U m=   19 tail=-    CERT  marker 0 (0 (0 0) 0) 0 …  stride 2 D=3 K=4 nt 1 configs 141 (marker at macro step 4183, 0.21s)
+U m=   20 tail=-    CERT  marker 0 (0 0) 0 …  stride 1 D=4 K=6 nt 2 configs 314 (marker at macro step 4175, 0.07s)
+U m=   21 tail=-    CERT  marker 0 0 1 …  stride 1 D=4 K=5 nt 1 configs 108 (marker at macro step 4126, 0.01s)
+U m=   22 tail=-    CERT  marker 0 0 0 …  stride 2 D=6 K=6 nt 1 configs 665 (marker at macro step 4336, 0.02s)
+U m=   23 tail=-    CERT  marker 0 4 3 …  stride 1 D=5 K=5 nt 1 configs 199 (marker at macro step 4283, 0.07s)
+U m=   24 tail=-    CERT  marker 0 2 5 …  stride 1 D=4 K=4 nt 1 configs 97 (marker at macro step 4120, 0.03s)
+U m=   25 tail=-    CERT  marker 0 (1 (1 1) 0) 0 …  stride 1 D=3 K=5 nt 1 configs 101 (marker at macro step 4107, 0.33s)
+U m=   26 tail=-    CERT  marker 0 0 1 …  stride 1 D=4 K=4 nt 1 configs 467 (marker at macro step 4304, 0.05s)
+U m=   27 tail=-    CERT  marker 0 (0 (0 (0 (3 (2 3) 2)))) (0 (0 (0 (0 (0 (3 (2 3) 2)))))) …  stride 1 D=3 K=4 nt 1 configs 995 (marker at macro step 4621, 0.33s)
+U m=   28 tail=-    CERT  marker 0 (1 (1 1) 0) 0 …  stride 1 D=3 K=5 nt 1 configs 101 (marker at macro step 4118, 0.34s)
+U m=   29 tail=-    CERT  marker 0 (0 (0 (0 (3 (2 (6 2) 5))))) (0 (0 (0 (0 (0 (3 (2 (6 2) 5))))))) …  stride 1 D=3 K=4 nt 1 configs 1023 (marker at macro step 4870, 0.35s)
+U m=   30 tail=-    CERT  marker 0 0 (0 (0 0)) …  stride 1 D=5 K=5 nt 1 configs 367 (marker at macro step 4289, 0.08s)
+U m=   31 tail=-    CERT  marker 0 0 1 …  stride 1 D=4 K=5 nt 1 configs 108 (marker at macro step 4132, 0.02s)
+U m=   32 tail=-    CERT  marker 0 14 13 …  stride 1 D=4 K=4 nt 1 configs 469 (marker at macro step 4233, 0.06s)
+U m=   33 tail=-    CERT  marker 0 0 0 …  stride 3 D=8 K=8 nt 1 configs 188 (marker at macro step 4208, 0.02s)
+U m=   34 tail=-    CERT  marker 0 (1 (1 1) 0) 0 …  stride 1 D=3 K=5 nt 1 configs 101 (marker at macro step 4089, 0.4s)
+U m=   35 tail=-    CERT  marker 0 (1 (1 1) 0) 0 …  stride 1 D=3 K=5 nt 1 configs 101 (marker at macro step 4140, 0.38s)
+U m=   36 tail=-    CERT  marker 0 (1 (1 1) 0) 0 …  stride 1 D=3 K=5 nt 1 configs 100 (marker at macro step 4166, 0.3s)
+U m=   37 tail=-    CERT  marker 0 (1 (1 1) 0) 0 …  stride 1 D=3 K=5 nt 1 configs 101 (marker at macro step 4116, 0.33s)
+U m=   38 tail=-    CERT  marker 0 (1 (1 1) 0) 0 …  stride 1 D=3 K=5 nt 1 configs 100 (marker at macro step 4091, 0.32s)
+U m=   39 tail=-    CERT  marker 0 0 1 …  stride 1 D=4 K=5 nt 1 configs 108 (marker at macro step 4123, 0.01s)
+U m=   40 tail=-    CERT  marker 0 0 0 …  stride 3 D=8 K=8 nt 1 configs 188 (marker at macro step 4235, 0.01s)
+U m=  500 tail=-    CERT  marker 0 4 3 …  stride 1 D=5 K=5 nt 1 configs 175 (marker at macro step 4229, 0.08s)
+U m= 1000 tail=-    CERT  marker 0 0 0 …  stride 1 D=4 K=4 nt 1 configs 360 (marker at macro step 4243, 0.05s)
+U m= 1500 tail=-    CERT  marker 0 0 0 …  stride 1 D=5 K=5 nt 1 configs 139 (marker at macro step 4190, 0.12s)
+U m= 2000 tail=-    CERT  marker 0 14 13 …  stride 1 D=4 K=4 nt 1 configs 379 (marker at macro step 4210, 0.07s)
+U m= 2500 tail=-    CERT  marker 0 2 4 …  stride 1 D=4 K=4 nt 1 configs 380 (marker at macro step 4267, 0.07s)
+U m= 3000 tail=-    CERT  marker 0 (1 (1 1) 0) 0 …  stride 1 D=3 K=5 nt 1 configs 286 (marker at macro step 40293, 12.6s)
+U m= 3500 tail=-    CERT  marker 0 0 0 …  stride 1 D=4 K=4 nt 1 configs 219 (marker at macro step 4092, 0.19s)
+U m= 4000 tail=-    CERT  marker 0 0 0 …  stride 1 D=5 K=5 nt 1 configs 151 (marker at macro step 4226, 0.08s)
+U m= 4500 tail=-    CERT  marker 0 (1 (1 1) 0) 0 …  stride 1 D=3 K=5 nt 1 configs 281 (marker at macro step 40282, 3.75s)
+U m= 5000 tail=-    CERT  marker 0 (0 0) 0 …  stride 1 D=4 K=6 nt 2 configs 214 (marker at macro step 4093, 1.11s)
+U m= 5500 tail=-    CERT  marker 0 (1 (1 1) 0) 0 …  stride 1 D=3 K=5 nt 1 configs 277 (marker at macro step 40304, 4.05s)
+U m= 6000 tail=-    CERT  marker 0 (1 (1 1) 0) 0 …  stride 1 D=3 K=5 nt 1 configs 278 (marker at macro step 40506, 4.15s)
+U m= 6500 tail=-    CERT  marker 0 (1 (1 1) 0) 0 …  stride 1 D=3 K=5 nt 1 configs 73 (marker at macro step 4105, 0.81s)
+U m= 7000 tail=-    CERT  marker 0 4 3 …  stride 1 D=5 K=5 nt 1 configs 547 (marker at macro step 40935, 3.46s)
+U m= 7500 tail=-    CERT  marker 0 (1 (1 1) 0) 0 …  stride 1 D=3 K=5 nt 1 configs 279 (marker at macro step 40316, 4.09s)
+U m= 8000 tail=-    CERT  marker 0 0 1 …  stride 1 D=4 K=5 nt 1 configs 83 (marker at macro step 4105, 0.38s)
+U m= 8500 tail=-    CERT  marker 0 (1 (1 1) 0) 0 …  stride 1 D=3 K=5 nt 1 configs 282 (marker at macro step 40299, 11.27s)
+U m= 9000 tail=-    CERT  marker 0 (1 (1 1) 0) 0 …  stride 1 D=3 K=5 nt 1 configs 279 (marker at macro step 40503, 3.93s)
+U m= 9500 tail=-    CERT  marker 0 2 4 …  stride 1 D=4 K=4 nt 1 configs 1260 (marker at macro step 40562, 4.98s)
+U m=10000 tail=-    CERT  marker 0 2 16 …  stride 1 D=4 K=4 nt 1 configs 276 (marker at macro step 40333, 2.78s)
+== census: 10001 instances (4 small + U_4 … U_10000): {'CERT': 10001}   wall 2998s
+   not certified: [] 0
+   U_m certified for every 4 ≤ m ≤ 10000
+   configs per recurrence set: min 23, max 2915, total 5907988
+   distinct (marker, stride) attractor families among U_4 … U_m: m≤50: 22, m≤100: 29, m≤300: 40, m≤1000: 69, m≤3000: 120, m≤10000: 203
+== the F-orbit of (0, 0, c, c) launched by U_{c+2} (stage404_descent (U)): ending (a, b, 0, d), c = 2 … 41
+   2:0,0,1  3:1,2,1  4:0,1,2  5:0,2,2  6:2,0,3  7:1,1,4  8:0,0,5  9:0,0,6  10:1,7,6  11:0,6,7  12:7,4,7  13:5,1,8  14:8,2,8  15:1,2,10  16:9,7,9  17:0,0,11  18:0,6,12  19:5,1,12  20:13,10,13  21:1,16,15  22:0,15,16  23:1,14,17  24:12,0,18  25:0,9,19  26:19,5,19  27:17,0,20  28:17,14,20  29:0,16,22  30:15,10,22  31:20,11,23  32:12,0,25  33:25,8,25  34:0,14,26  35:22,14,25  36:1,28,27  37:27,25,27  38:0,28,29  39:26,22,29  40:23,18,30  41:28,24,31
+
+real	49m58.634s
+user	381m9.708s
+sys	1m16.062s
