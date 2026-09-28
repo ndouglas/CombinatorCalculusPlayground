@@ -9004,3 +9004,10 @@ incremental value.
   so use a two-parameter family and the pigeonhole on automaton states. `S N_a N_1 S N_d` halts on the
   diagonal a = d + 1 (the triple countdown is an equality test) and is certified divergent at every point
   above it (d ≤ 40, a ≤ 70). C27 reduces to C27' — uniform divergence above the diagonal.
+
+## 2026-09-28 — Stage 404a: the diagonal halts; non-regularity modulo one lemma
+
+- Two hundred eighty-six autonomous stages (119–404). A subagent pinned `sc_diagonal_halts` (all d ≥ 2, exact
+  step count 12f + 35 to a checked normal form), finite tree automata over SC terms, a constructive
+  pigeonhole, and `sc_wn_not_regular_of_C27Diagonal`. Zero warnings; no Mathlib. The whole non-regularity
+  theorem now rests on C27' (divergence above the diagonal), which is census-certified in the box.

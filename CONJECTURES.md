@@ -10246,3 +10246,22 @@ has no normal form** would, with the diagonal halting (hand-proved above, from p
 {S,C} weak normalization is NOT a regular tree language — in contrast to Waldmann's theorem for pure S.
 The one open piece is C27', uniform in (m, e): the descent is uniform; the growth phase after it
 (`0 m 0 (m 0) (m−1)^e e`) carries copies of m − 1 and is the natural target for an induction on m.
+
+### Stage 404a: THE DIAGONAL HALTS (pinned) and NON-REGULARITY MODULO C27' (pinned)
+
+`Universality/SigmaDance.lean`, Stage 404 section; 8 audit pins, footprints [propext, Quot.sound] or less.
+ · `sc_diag_run`: `S N_{e+2} N_1 S N_{e+1} ⟶^{12e+21} S Y (S Y)`, `Y = S (N_e N_e) N_e` — the two triple
+   countdowns are ties (`sc_triple_third e 0 0`, `sc_triple_first e 0 0`); `sc_diag_nf`: ⟶^{12f+35} the normal
+   form `scDiagNf f` (`scDiagNf_normal`: no successors). **`sc_diagonal_halts`: for all d ≥ 2,
+   `SCWN (S N_{d+1} N_1 S N_d)`** (the repo's `SCWN`: reaches a term with no one-step successors).
+ · `SCAutomaton` (finite deterministic bottom-up tree automaton over {S,C} terms: `n` states, leaf states for
+   S and C, a binary transition, an accepting predicate) with compositional `run`; `RecognizesWN`:
+   `accept (run t) ↔ SCWN t` for every t.
+ · A constructive pigeonhole (`sc_pigeonhole`, `sc_numeral_collision`: d₁ < d₂, both ≥ 2, with equal state
+   pairs on (N_d, N_{d+1})), and the closing theorems
+       `sc_wn_not_regular_of_diagonal (hdiv : ∀ d a, 2 ≤ d → d + 2 ≤ a → ¬ SCWN (S N_a N_1 S N_d)) :
+          ¬ ∃ A : SCAutomaton, A.RecognizesWN`
+       `sc_wn_not_regular_of_C27Diagonal : C27Diagonal → ¬ ∃ A : SCAutomaton, A.RecognizesWN`.
+So **{S,C} weak normalization is not recognized by any finite tree automaton, modulo C27' alone** — the
+program's cleanest conditional theorem, and Waldmann's contrast for pure S made precise. C27' is certified
+for every (a, d) with d ≤ 40, a ≤ 70 (Stage 403); the uniform proof is Stage 404b.

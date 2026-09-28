@@ -1482,3 +1482,27 @@ import CombinatorCalculusPlayground.Universality.OneRule
 
 /-- info: 'sc_dance_run_20' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms sc_dance_run_20
+
+/-- info: 'sc_diag_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_diag_run
+
+/-- info: 'sc_diag_nf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_diag_nf
+
+/-- info: 'scDiagNf_normal' depends on axioms: [propext] -/
+#guard_msgs in #print axioms scDiagNf_normal
+
+/-- info: 'sc_diagonal_halts' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_diagonal_halts
+
+/-- info: 'sc_pigeonhole' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_pigeonhole
+
+/-- info: 'sc_numeral_collision' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_numeral_collision
+
+/-- info: 'sc_wn_not_regular_of_diagonal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_wn_not_regular_of_diagonal
+
+/-- info: 'sc_wn_not_regular_of_C27Diagonal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_wn_not_regular_of_C27Diagonal

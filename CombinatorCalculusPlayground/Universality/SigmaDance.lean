@@ -324,3 +324,251 @@ theorem sc_dance_run_20 :
   rw [e] at h
   exact h
 
+
+-- ### Stage 404: THE DIAGONAL AND CONDITIONAL NON-REGULARITY
+-- (A) THE DIAGONAL HALTS, uniformly: for d = f + 2 (e = f + 1),
+--   `S N_{d+1} N_1 S N_d ⟶^{12d+9} S Y (S Y)`, `Y = S (N_e N_e) N_e` — eight fires and rotations, the
+--   triple countdown `N_d N_d N_e ⟶ S S S` (a tie: T = (0, 0)), two fires, the countdown
+--   `N_e N_e N_e ⟶ S S S`, one fire — then `N_{f+1} N_{f+1} ⟶ C N_{f+1} N_f` inside both copies of Y
+--   (2 steps), landing on the normal form `S Y' (S Y')`, `Y' = S (C N_e N_f) N_e` (12d + 11 steps in all;
+--   leftmost-outermost simulation agrees for d = 2..11). No small-d exceptions for d ≥ 2.
+-- (B) CONDITIONAL NON-REGULARITY: no deterministic finite bottom-up tree automaton over SCTerm
+--   recognizes weak normalization, provided C27' (`C27Diagonal`) — pigeonhole on the state pairs
+--   `(q N_d, q N_{d+1})`, proved constructively below.
+
+/-- The two-parameter test term `S N_a N_1 S N_d` (NC `0 a 1 0 d`). -/
+def scDiag (a d : Nat) : SCTerm := scAppList .S [scNum a, scNum 1, .S, scNum d]
+
+/-- **THE DIAGONAL RUN**: `S N_{e+2} N_1 S N_{e+1} ⟶^{12e+21} S Y (S Y)`, `Y = S (N_e N_e) N_e`. -/
+theorem sc_diag_run (e : Nat) :
+    RS.SC.StepsN (12 * e + 21) (scDiag (e + 2) (e + 1))
+      (scAppList .S [scAppList .S [.app (scNum e) (scNum e), scNum e],
+        .app .S (scAppList .S [.app (scNum e) (scNum e), scNum e])]) := by
+  have e1 := sc_S_fire (scNum (e + 2)) (scNum 1) .S [scNum (e + 1)]
+  have e2 := sc_num_rotate (e + 1) .S (.app (scNum 1) .S) [scNum (e + 1)]
+  have e3 := sc_S_fire (.app (scNum 1) .S) (scNum (e + 1)) (scNum (e + 1)) []
+  have e4 := sc_num_rotate 0 .S (scNum (e + 1)) [.app (scNum (e + 1)) (scNum (e + 1))]
+  have e5 := sc_S_fire (scNum (e + 1)) .S (.app (scNum (e + 1)) (scNum (e + 1))) []
+  have e6 := sc_num_rotate e (.app (scNum (e + 1)) (scNum (e + 1)))
+    (.app .S (.app (scNum (e + 1)) (scNum (e + 1)))) []
+  have e7 := sc_num_rotate e (scNum (e + 1)) (.app .S (.app (scNum (e + 1)) (scNum (e + 1))))
+    [scNum e]
+  have e8 := sc_num_rotate e (.app .S (.app (scNum (e + 1)) (scNum (e + 1)))) (scNum e) [scNum e]
+  have e9 := sc_S_fire (.app (scNum (e + 1)) (scNum (e + 1))) (scNum e) (scNum e) [scNum e]
+  have e10 := sc_triple_third e 0 0 [.app (scNum e) (scNum e), scNum e]
+  rw [Nat.add_zero] at e10
+  have e11 := sc_S_fire (scNum 0) (scNum 0) (.app (scNum e) (scNum e)) [scNum e]
+  have e12 := sc_S_fire (.app (scNum e) (scNum e)) (.app .S (.app (scNum e) (scNum e)))
+    (scNum e) []
+  have e13 := sc_triple_first e 0 0 [scAppList .S [.app (scNum e) (scNum e), scNum e]]
+  rw [Nat.add_zero] at e13
+  have e14 := sc_S_fire (scNum 0) (scNum 0) (scAppList .S [.app (scNum e) (scNum e), scNum e]) []
+  have h := e1.trans (e2.trans (e3.trans (e4.trans (e5.trans (e6.trans (e7.trans (e8.trans
+    (e9.trans (e10.trans (e11.trans (e12.trans (e13.trans e14))))))))))))
+  rw [show 1 + (2 + (1 + (2 + (1 + (2 + (2 + (2 + (1 + ((6 * e + 4) + (1 + (1 + (6 * e + 1))))))))))))
+    = 12 * e + 21 from by omega] at h
+  exact h
+
+/-- A numeral applied to its own copy: `N_{f+1} N_{f+1} ⟶ C N_{f+1} N_f`. -/
+theorem sc_num_self (f : Nat) :
+    SCStep (.app (scNum (f + 1)) (scNum (f + 1))) (.app (.app .C (scNum (f + 1))) (scNum f)) :=
+  SCStep.C_red .C (scNum f) (scNum (f + 1))
+
+/-- The diagonal's normal form: `S Y' (S Y')`, `Y' = S (C N_{f+1} N_f) N_{f+1}`. -/
+def scDiagNf (f : Nat) : SCTerm :=
+  scAppList .S [scAppList .S [scAppList .C [scNum (f + 1), scNum f], scNum (f + 1)],
+    .app .S (scAppList .S [scAppList .C [scNum (f + 1), scNum f], scNum (f + 1)])]
+
+/-- One-spines over a normal argument are normal. -/
+theorem scSucc_1spine_nil {A f : SCTerm} (hA : A = .S ∨ A = .C) (hf : scSucc f = []) :
+    scSucc (.app A f) = [] := by
+  show scSuccRoot (.app A f) ++ (scSucc A).map _ ++ (scSucc f).map _ = []
+  rcases hA with rfl | rfl <;> (rw [hf]; rfl)
+
+/-- Numerals are normal. -/
+theorem scNum_normal : ∀ j, scSucc (scNum j) = []
+  | 0 => rfl
+  | j + 1 => scSucc_2spine_nil (.inr rfl) rfl (scNum_normal j)
+
+/-- The diagonal's end term is normal. -/
+theorem scDiagNf_normal (f : Nat) : scSucc (scDiagNf f) = [] := by
+  have hY : scSucc (scAppList .S [scAppList .C [scNum (f + 1), scNum f], scNum (f + 1)]) = [] :=
+    scSucc_2spine_nil (.inl rfl)
+      (scSucc_2spine_nil (.inr rfl) (scNum_normal (f + 1)) (scNum_normal f))
+      (scNum_normal (f + 1))
+  exact scSucc_2spine_nil (.inl rfl) hY (scSucc_1spine_nil (.inl rfl) hY)
+
+/-- **THE DIAGONAL, EXACTLY**: `S N_{f+3} N_1 S N_{f+2} ⟶^{12f+35} S Y' (S Y')`, a normal form. -/
+theorem sc_diag_nf (f : Nat) :
+    RS.SC.StepsN (12 * f + 35) (scDiag (f + 3) (f + 2)) (scDiagNf f) := by
+  have h := sc_diag_run (f + 1)
+  have hY : SCStep (scAppList .S [.app (scNum (f + 1)) (scNum (f + 1)), scNum (f + 1)])
+      (scAppList .S [scAppList .C [scNum (f + 1), scNum f], scNum (f + 1)]) :=
+    SCStep.appL (SCStep.appR (sc_num_self f))
+  have s1 := SCStep.appL (u := .app .S
+      (scAppList .S [.app (scNum (f + 1)) (scNum (f + 1)), scNum (f + 1)]))
+    (SCStep.appR (t := .S) hY)
+  have s2 := SCStep.appR (t := .app .S
+      (scAppList .S [scAppList .C [scNum (f + 1), scNum f], scNum (f + 1)]))
+    (SCStep.appR (t := .S) hY)
+  have h2 := h.trans (RS.StepsN.tail s1 (RS.StepsN.tail s2 (@RS.StepsN.refl RS.SC _)))
+  rw [show 12 * (f + 1) + 21 + (0 + 1 + 1) = 12 * f + 35 from by omega] at h2
+  exact h2
+
+/-- **THE DIAGONAL HALTS** (Stage 404a): for every `d ≥ 2`, `S N_{d+1} N_1 S N_d` is weakly
+normalizing. -/
+theorem sc_diagonal_halts (d : Nat) (hd : 2 ≤ d) : SCWN (scDiag (d + 1) d) := by
+  obtain ⟨f, rfl⟩ : ∃ f, d = f + 2 := ⟨d - 2, by omega⟩
+  exact ⟨scDiagNf f, (sc_diag_nf f).toSteps, scDiagNf_normal f⟩
+
+-- (B) Tree automata and the pigeonhole.
+
+/-- A deterministic finite bottom-up tree automaton over `SCTerm`. -/
+structure SCAutomaton where
+  n : Nat
+  leafS : Fin n
+  leafC : Fin n
+  step : Fin n → Fin n → Fin n
+  accept : Fin n → Bool
+
+/-- The automaton's run: the state it assigns to a term, bottom-up. -/
+def SCAutomaton.run (A : SCAutomaton) : SCTerm → Fin A.n
+  | .S => A.leafS
+  | .C => A.leafC
+  | .app t u => A.step (A.run t) (A.run u)
+
+/-- The automaton accepts exactly the weakly normalizing terms. -/
+def SCAutomaton.RecognizesWN (A : SCAutomaton) : Prop :=
+  ∀ t, A.accept (A.run t) = true ↔ SCWN t
+
+/-- **C27' (THE DIAGONAL LEMMA)**, as a proposition: above the diagonal nothing normalizes. -/
+def C27Diagonal : Prop :=
+  ∀ d a, 2 ≤ d → d + 2 ≤ a → ¬ SCWN (scDiag a d)
+
+/-- Bounded search: either some `i ≤ m` has `g i = v`, or none does. -/
+theorem sc_find_le (g : Nat → Nat) (v : Nat) : ∀ m : Nat,
+    (∃ i, i ≤ m ∧ g i = v) ∨ (∀ i, i ≤ m → g i ≠ v)
+  | 0 =>
+      match Nat.decEq (g 0) v with
+      | isTrue h => .inl ⟨0, Nat.le_refl 0, h⟩
+      | isFalse h => .inr (fun i hi => by
+          have h0 : i = 0 := Nat.le_zero.mp hi
+          rw [h0]
+          exact h)
+  | m + 1 =>
+      match sc_find_le g v m with
+      | .inl ⟨i, hi, h⟩ => .inl ⟨i, Nat.le_succ_of_le hi, h⟩
+      | .inr hno =>
+          match Nat.decEq (g (m + 1)) v with
+          | isTrue h => .inl ⟨m + 1, Nat.le_refl _, h⟩
+          | isFalse h => .inr (fun i hi => by
+              cases Nat.lt_or_ge i (m + 1) with
+              | inl hlt => exact hno i (Nat.le_of_lt_succ hlt)
+              | inr hge =>
+                  have he : i = m + 1 := Nat.le_antisymm hi hge
+                  rw [he]
+                  exact h)
+
+/-- Redirect the value `m` of `g` to `v`. -/
+def scRedirect (g : Nat → Nat) (m v : Nat) (i : Nat) : Nat := if g i = m then v else g i
+
+/-- **THE PIGEONHOLE**: `m + 1` values below `m` collide. -/
+theorem sc_pigeonhole : ∀ (m : Nat) (g : Nat → Nat), (∀ i, i ≤ m → g i < m) →
+    ∃ i j, i < j ∧ j ≤ m ∧ g i = g j
+  | 0, g, hg => absurd (hg 0 (Nat.le_refl 0)) (Nat.not_lt_zero _)
+  | m + 1, g, hg =>
+      match sc_find_le g (g (m + 1)) m with
+      | .inl ⟨i, hi, h⟩ => ⟨i, m + 1, Nat.lt_succ_of_le hi, Nat.le_refl _, h⟩
+      | .inr hno =>
+          match Nat.decEq (g (m + 1)) m with
+          | isTrue htop => by
+              -- the top value is `m`, so nothing below reaches `m`
+              obtain ⟨i, j, hij, hj, h⟩ := sc_pigeonhole m g (fun i hi => by
+                have h1 := hg i (Nat.le_succ_of_le hi)
+                have h2 := hno i hi
+                rw [htop] at h2
+                omega)
+              exact ⟨i, j, hij, Nat.le_succ_of_le hj, h⟩
+          | isFalse htop => by
+              have hlt : g (m + 1) < m := by
+                have h1 := hg (m + 1) (Nat.le_refl _)
+                omega
+              have hb : ∀ i, i ≤ m → scRedirect g m (g (m + 1)) i < m := by
+                intro i hi
+                unfold scRedirect
+                match Nat.decEq (g i) m with
+                | isTrue h => rw [if_pos h]; exact hlt
+                | isFalse h =>
+                    rw [if_neg h]
+                    have h1 := hg i (Nat.le_succ_of_le hi)
+                    omega
+              obtain ⟨i, j, hij, hj, h⟩ := sc_pigeonhole m (scRedirect g m (g (m + 1))) hb
+              have hi : i ≤ m := Nat.le_of_lt (Nat.lt_of_lt_of_le hij hj)
+              refine ⟨i, j, hij, Nat.le_succ_of_le hj, ?_⟩
+              unfold scRedirect at h
+              match Nat.decEq (g i) m, Nat.decEq (g j) m with
+              | isTrue h1, isTrue h2 => rw [h1, h2]
+              | isTrue h1, isFalse h2 =>
+                  rw [if_pos h1, if_neg h2] at h
+                  exact absurd h.symm (hno j hj)
+              | isFalse h1, isTrue h2 =>
+                  rw [if_neg h1, if_pos h2] at h
+                  exact absurd h (hno i hi)
+              | isFalse h1, isFalse h2 =>
+                  rw [if_neg h1, if_neg h2] at h
+                  exact h
+
+/-- Pairs of states, coded below `n * n`. -/
+def scPairCode {n : Nat} (p q : Fin n) : Nat := q.val + p.val * n
+
+theorem scPairCode_lt {n : Nat} (p q : Fin n) : scPairCode p q < n * n := by
+  unfold scPairCode
+  have h1 : q.val + p.val * n < n + p.val * n := Nat.add_lt_add_right q.isLt _
+  have h2 : n + p.val * n = (p.val + 1) * n := by rw [Nat.succ_mul, Nat.add_comm]
+  have h3 : (p.val + 1) * n ≤ n * n := Nat.mul_le_mul_right n p.isLt
+  omega
+
+theorem scPairCode_inj {n : Nat} {p q p' q' : Fin n} (h : scPairCode p q = scPairCode p' q') :
+    p = p' ∧ q = q' := by
+  unfold scPairCode at h
+  have hn : 0 < n := Nat.lt_of_le_of_lt (Nat.zero_le _) q.isLt
+  have hd : (q.val + p.val * n) / n = (q'.val + p'.val * n) / n := by rw [h]
+  have hm : (q.val + p.val * n) % n = (q'.val + p'.val * n) % n := by rw [h]
+  rw [Nat.add_mul_div_right _ _ hn, Nat.add_mul_div_right _ _ hn,
+    Nat.div_eq_of_lt q.isLt, Nat.div_eq_of_lt q'.isLt, Nat.zero_add, Nat.zero_add] at hd
+  rw [Nat.add_mul_mod_self_right, Nat.add_mul_mod_self_right,
+    Nat.mod_eq_of_lt q.isLt, Nat.mod_eq_of_lt q'.isLt] at hm
+  exact ⟨Fin.ext hd, Fin.ext hm⟩
+
+/-- Two numerals `d₁ < d₂` (both ≥ 2) with the same state pair `(q N_d, q N_{d+1})`. -/
+theorem sc_numeral_collision (A : SCAutomaton) :
+    ∃ d₁ d₂, 2 ≤ d₁ ∧ d₁ < d₂ ∧ A.run (scNum d₁) = A.run (scNum d₂) ∧
+      A.run (scNum (d₁ + 1)) = A.run (scNum (d₂ + 1)) := by
+  obtain ⟨i, j, hij, _, h⟩ := sc_pigeonhole (A.n * A.n)
+    (fun i => scPairCode (A.run (scNum (i + 2))) (A.run (scNum (i + 3))))
+    (fun i _ => scPairCode_lt _ _)
+  obtain ⟨h1, h2⟩ := scPairCode_inj h
+  exact ⟨i + 2, j + 2, Nat.le_add_left 2 i, Nat.add_lt_add_right hij 2, h1, h2⟩
+
+/-- **CONDITIONAL NON-REGULARITY** (Stage 404b): if above the diagonal nothing normalizes (C27'),
+no finite tree automaton recognizes weak normalization in `{S,C}`. -/
+theorem sc_wn_not_regular_of_diagonal
+    (hdiv : ∀ d a, 2 ≤ d → d + 2 ≤ a → ¬ SCWN (scDiag a d)) :
+    ¬ ∃ A : SCAutomaton, A.RecognizesWN := by
+  intro ⟨A, hA⟩
+  obtain ⟨d₁, d₂, h2, hlt, hq, hq1⟩ := sc_numeral_collision A
+  have hrun : A.run (scDiag (d₂ + 1) d₁) = A.run (scDiag (d₁ + 1) d₁) := by
+    show A.step (A.step (A.step (A.step A.leafS (A.run (scNum (d₂ + 1)))) (A.run (scNum 1)))
+        A.leafS) (A.run (scNum d₁)) =
+      A.step (A.step (A.step (A.step A.leafS (A.run (scNum (d₁ + 1)))) (A.run (scNum 1)))
+        A.leafS) (A.run (scNum d₁))
+    rw [hq1]
+  have hacc : A.accept (A.run (scDiag (d₁ + 1) d₁)) = true :=
+    (hA _).mpr (sc_diagonal_halts d₁ h2)
+  rw [← hrun] at hacc
+  exact hdiv d₁ (d₂ + 1) h2 (Nat.succ_le_succ hlt) ((hA _).mp hacc)
+
+/-- The corollary, through the named hypothesis. -/
+theorem sc_wn_not_regular_of_C27Diagonal (h : C27Diagonal) :
+    ¬ ∃ A : SCAutomaton, A.RecognizesWN :=
+  sc_wn_not_regular_of_diagonal h
