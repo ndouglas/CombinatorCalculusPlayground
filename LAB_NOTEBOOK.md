@@ -8995,3 +8995,12 @@ incremental value.
   grammar-form recurrence sets with folds beat SAT-searched automata (UNSAT ≤ 7 states).
 - Next: a uniform phase-2 argument (why endings with a, b ≥ 1 diverge), or an infinite provable family of
   a·b = 0 endings — the two halves of C27 via density zero.
+
+## 2026-09-28 — Stage 403: the diagonal
+
+- Two hundred eighty-five autonomous stages (119–403). The one-parameter halting set is pseudo-random
+  (H ≈ 4.9 √K to 3·10⁵, no polynomial or geometric families): proving infinitely many halts there looks
+  Collatz-hard. Pivot (substitution on the slice, not the question): regularity quantifies over all terms,
+  so use a two-parameter family and the pigeonhole on automaton states. `S N_a N_1 S N_d` halts on the
+  diagonal a = d + 1 (the triple countdown is an equality test) and is certified divergent at every point
+  above it (d ≤ 40, a ≤ 70). C27 reduces to C27' — uniform divergence above the diagonal.

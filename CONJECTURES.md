@@ -10217,3 +10217,32 @@ RESULT. For 3 ≤ k ≤ 6000 the halting set of `w_k (S (C S C)) S` is EXACTLY
 by Lean (`sc_dance_entry`, `sc_dance_run` under the `#guard`ed `scOrbitOk`) plus the 5,633 machine-checked
 recurrence sets and 362 normalizations. C27 remains open: it needs the statement for all k — infinitely many
 a·b = 0 endings, and density-one divergence (no uniform phase-2 argument yet).
+
+### Stage 403: THE DIAGONAL — a two-parameter route to C27 that avoids the chaotic slice
+
+THE ONE-PARAMETER SLICE IS HARD. The C map (`probes/stage401_dance_density.c`) to k = 3·10⁵: 2,696 predicted
+halting k, H(K) ≈ 4.9 √K steadily (1,549 at 10⁵). No quadratic family `A t² + B t + C` (A ≤ 12, |B| ≤ 30,
+|C| ≤ 40) hits more than 8% of its terms; no geometric family either. Endings (a, b) are typically ≈ k/2
+(median min(a, b) ≈ 0.55 k), not √k-sized; F is not injective. The √K law has an end-game reading — once the
+clock c is below a and b, F subtracts c + 1 from both (`T`'s third case), a triangular-number descent that
+lands exactly on 0 with probability ≍ 1/√k — but an infinite provable family of halting k would need control
+of a chaotic subtractive orbit. Parked.
+
+THE TWO-PARAMETER SLICE (`probes/stage403_diagonal_slice.py`). Regularity is a statement about all terms, so
+any regular family of test terms will do. Take `S N_a N_1 S N_d` (NC `0 a 1 0 d`), 2 ≤ d ≤ 40, 0 ≤ a ≤ 70:
+    HALT exactly at a = 0 and on THE DIAGONAL a = d + 1 (plus a = 1, 3 at d = 2 and a = 1 at d = 6);
+    EVERY point with a > d + 1 CERTIFIED DIVERGENT (0 exceptions); two unresolved points below the diagonal.
+ · The diagonal, by hand (uniform in d, e = d − 1): `0 (d+1) 1 0 d ⟶⁸ 0 (d d) e e e ⟶ d d e (e e) e`, the
+   triple countdown to `0 0 0 (e e) e`, then `e e e Y` (Y = `0 (e e) e`) counts down to `0 0 0 Y ⟶ 0 Y (0 Y)`:
+   head-stuck with normal arguments. The triple countdown is an EQUALITY TEST — T returns (0, 0) exactly on a
+   tie — and the diagonal is the tie `a − 2 = d − 1`.
+ · Above the diagonal (m = a − d − 1 ≥ 1): the test fails into `0 m 0 ((e+m) e) e`, then THE DESCENT
+   `0 m 0 ((y+m) y) (m−1)^j e ⟶* 0 m 0 ((y−1+m) (y−1)) (m−1)^{j+1} e` down to y = 0, then a growth phase.
+THE PROOF SHAPE. If a deterministic finite bottom-up tree automaton recognized WN, give each numeral its state
+q(N_d); by pigeonhole there are d₁ < d₂ with q(N_{d₁}) = q(N_{d₂}) and q(N_{d₁+1}) = q(N_{d₂+1}); then
+`S N_{d₂+1} N_1 S N_{d₁}` (above the diagonal: diverges) and `S N_{d₁+1} N_1 S N_{d₁}` (on it: halts) get the
+same state — contradiction. So **C27' (THE DIAGONAL LEMMA): for all d ≥ 2 and a ≥ d + 2, `S N_a N_1 S N_d`
+has no normal form** would, with the diagonal halting (hand-proved above, from pinned lemmas), prove that
+{S,C} weak normalization is NOT a regular tree language — in contrast to Waldmann's theorem for pure S.
+The one open piece is C27', uniform in (m, e): the descent is uniform; the growth phase after it
+(`0 m 0 (m 0) (m−1)^e e`) carries copies of m − 1 and is the natural target for an induction on m.

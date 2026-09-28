@@ -1108,7 +1108,10 @@ three exceptions). C27 is arithmetic modulo phase-2 divergence. STAGE 401: pinne
 countdown, entry, the four cases of F, `sc_dance_run`); the predicted halting set has ≍ √K members below K
 (density zero), so C27 ⇐ infinitely many halts + density-one divergence. STAGE 402: phase 2 certified
 by regular recurrence sets for every ending with k ≤ 6000 (5,633 certificates), so the halting set is
-known EXACTLY to 6000: {a·b = 0 endings} ∪ {4, 6, 15}. FORK B, Stage 398: the latent push is not found — 5.84 M symbolic
+known EXACTLY to 6000: {a·b = 0 endings} ∪ {4, 6, 15}. STAGE 403: THE DIAGONAL — `S N_a N_1 S N_d` halts
+on a = d + 1 (an equality test) and is certified divergent at every point above it (d ≤ 40, a ≤ 70); by
+pigeonhole on automaton states, C27' (uniform divergence above the diagonal) would prove {S,C} WN is NOT a
+regular tree language. FORK B, Stage 398: the latent push is not found — 5.84 M symbolic
 instruction runs ≤ 10 leaves (0 latent pushes, 0 grown relaunches, 3.7 M ok relaunches) and
 over-approximate adversarial reachability (none within 7–10 calls). FORK B, THE LATENT PUSH (Stage 397, `scv_latent_call`,
 `scv_c25_of_no_latent_push`): C25's kernel is a theorem conditional on the unreachability of one
