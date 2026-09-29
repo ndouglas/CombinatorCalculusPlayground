@@ -1,0 +1,29 @@
+(filter: head z or n, first two arguments z or n)
+closed normal forms X ≤ 9 leaves: 206134
+
+[nnz + exact-tail]  1 routers; smallest:
+   X = C (S (C C C) (C S C)) C   (9 leaves)   X (S X) z n r1 r2 r3 ⟶^37  n n z  [r1] [r2] [r3]
+
+[nzz + exact-tail]  2 routers; smallest:
+   X = C (C (S (C C)) (C C)) S   (8 leaves)   X (S X) z n r1 r2 r3 ⟶^26  n z z  [r1] [r2] [r3]
+   X = C (C (C C S) (C C)) (C C)   (9 leaves)   X (S X) z n r1 r2 r3 ⟶^24  n z z  [r1] [r2] [r3]
+
+[znn + other-tail]  1 routers; smallest:
+   X = C (C C C) (S (C S S))   (8 leaves)   X (S X) z n r1 r2 r3 ⟶^31  z n n  [z] [n] [r1] [r2] [r3]
+
+[zzn + exact-tail]  5 routers; smallest:
+   X = C (C C C) (S (C (S (C S))))   (9 leaves)   X (S X) z n r1 r2 r3 ⟶^25  z z n  [r1] [r2] [r3]
+   X = C (C (S S C) C) (S (C S))   (9 leaves)   X (S X) z n r1 r2 r3 ⟶^105  z z n  [r1] [r2] [r3]
+   X = C (S (C (S (C (S S))))) (C C)   (9 leaves)   X (S X) z n r1 r2 r3 ⟶^37  z z n  [r1] [r2] [r3]
+   X = C (C (S C) (C (C C C))) S   (9 leaves)   X (S X) z n r1 r2 r3 ⟶^30  z z n  [r1] [r2] [r3]
+   X = C (C (C C (C S)) (C C)) C   (9 leaves)   X (S X) z n r1 r2 r3 ⟶^27  z z n  [r1] [r2] [r3]
+
+[zzz + other-tail]  53 routers; smallest:
+   X = C (C C (S (C C))) C   (7 leaves)   X (S X) z n r1 r2 r3 ⟶^25  z z z  [z] [n] [r1] [r2] [r3]
+   X = S (S (S (C C) (C C)) C)   (8 leaves)   X (S X) z n r1 r2 r3 ⟶^8  z z z  [S (S (S (S (C C) (C C)) C)) z] [n] [r1] [r2] [r3]
+   X = C (S (S (C C) (C C)) C)   (8 leaves)   X (S X) z n r1 r2 r3 ⟶^8  z z z  [S (C (S (S (C C) (C C)) C))] [n] [r1] [r2] [r3]
+   X = S (S (C (S (S S) C)) (C S))   (9 leaves)   X (S X) z n r1 r2 r3 ⟶^14  z z z  [z z] [z] [z z] [S (S (S (C (S (S S) C)) (C S))) z] [n] [r1] [r2] [r3]
+   X = S (S (C (S (S S) C)) (C C))   (9 leaves)   X (S X) z n r1 r2 r3 ⟶^14  z z z  [z] [z] [S (S (S (C (S (S S) C)) (C C))) z] [n] [r1] [r2] [r3]
+   X = S (S (C (S (S C) C)) (C S))   (9 leaves)   X (S X) z n r1 r2 r3 ⟶^14  z z z  [z z] [z z] [S (S (S (C (S (S C) C)) (C S))) z] [n] [r1] [r2] [r3]
+   X = S (S (C (S (S C) C)) (C C))   (9 leaves)   X (S X) z n r1 r2 r3 ⟶^14  z z z  [z] [S (S (S (C (S (S C) C)) (C C))) z] [n] [r1] [r2] [r3]
+   X = S (S (C (S (C S) C)) (C C))   (9 leaves)   X (S X) z n r1 r2 r3 ⟶^11  z z z  [z] [S (S (S (C (S (C S) C)) (C C))) z] [n] [r1] [r2] [r3]

@@ -9037,3 +9037,13 @@ incremental value.
 - Subagent literature check: no known (un)decidability result for {S,C}; the closest work is Endrullis–
   de Vrijer–Waldmann 2010 Example 7.4 (verified from the PDF), a generic TRS with the same two-counter tie.
   Result framed as a minimal combinatory separation; "Dance of the Starlings" still to be read.
+
+## 2026-09-29 — Stage 407b: the relation spectrum
+
+- Two hundred eighty-nine autonomous stages (119–407). Subagent census (heavy runs moved to the remote server
+  lefford after the laptop ran out of memory; on lefford a leaking Plex was restarted and given a daily 03:00
+  restart timer). Results: natural 7-leaf comparators (a ≥ d); designed slope-2 and sum testers (sequential
+  countdowns); and the census-found TRIANGULAR DESCENT Q0, where S copies the counter each round so two
+  numerals fall at different rates — halting set with a quadratic boundary (C28 ⇒ non-semilinear). Main
+  session reproduced the quadratic check (3,250 points) and the slope-2 grid.
+- Next: pin Q0 in Lean (entry, round, induction, endgames) — the first non-semilinear WN relation in {S,C}.

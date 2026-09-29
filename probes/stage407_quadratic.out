@@ -1,0 +1,7 @@
+(1) ENTRY  N_d N_a N_d N_a R ⟶^(6a+2) S N_(d−a) N_(d−a−1) N_a R : 1640 cases (a < d ≤ 40, two tails), failures 0
+(2) ROUND  S N_P N_(P−1) N_(Q+1) R ⟶^(6Q+13) S N_(P−Q−2) N_(P−Q−3) N_Q R : 2100 cases (Q < 25, P ≥ Q+3), failures 0
+(3) ENDGAME Q0: fate of S N_r N_(r−1) S R for r = 1..60: NHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+(3) ENDGAME Q1: fate of S N_r N_(r−1) S R for r = 1..60: HNHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+    [1s]
+(4) Q0 = D A D A (C C C) (S (C C)): 6585 points (parabola band c ∈ [−40, 8] for 2 ≤ a ≤ 40; all d ≤ 400 for a ≤ 12): {'H': 6386, 'N': 199, 'U': 0};  on 4 ≤ a < d, violations of 'N ⇔ d − T(a) − 2a ∈ [-6, -4, -3, -1, 1]': 0 []  [23s]
+(4) Q1 = D A D A (C (C C C)) (C S C): 6585 points (parabola band c ∈ [−40, 8] for 2 ≤ a ≤ 40; all d ≤ 400 for a ≤ 12): {'H': 6507, 'N': 78, 'U': 0};  on 4 ≤ a < d, violations of 'N ⇔ d − T(a) − 2a ∈ [-17, 2]': 0 []  [43s]

@@ -10332,3 +10332,38 @@ the certified strip; it is no longer needed.
    Bimbó (2011) beyond the TOC; Curry–Feys. Consider asking Waldmann or Endrullis whether it is folklore.
  · Honest framing: a minimal separation (S regular, S + C not), not undecidability. Venues: WST extended
    abstract; FSCD (with the Lean development); LMCS / IPL note; arXiv cs.LO first.
+
+### Stage 407b: THE RELATION SPECTRUM — comparators, slope 2, sums, and a QUADRATIC halting set
+
+`probes/stage407_*.py` (heavy runs on the remote server lefford). Census: all two-numeral trees ≤ 6 leaves
+(29,762 families) and ≤ 7 leaves (397,154), each numeral in 1–3 holes, grid a, d ≤ 24; divergence only by
+certificate (subterm-snapshot recurrence / head-prefix repetition), never by fuel. Most survivors are
+dominated by uncertifiable explosions; 97 have ≤ 10 unknown points.
+ · COMPARATORS (natural, 7 leaves, zero unknowns to d ≤ 24, a ≤ 60): `N_a N_d N_d (S (C C) C)` halts iff
+   a ≥ d (the a < d side a head-prefix repetition `H0 ⟶⁶ H0 N_Y`); siblings give a ≥ d − 1, a ≤ d + 1, a ≤ d + 2.
+   A smaller witness than Stage 406's tester for the same non-regularity pigeonhole.
+ · SLOPE 2 (designed): two new router chains (checked symbolically with opaque arguments) run a SECOND
+   triple countdown behind the first, comparing N_{a−d−1} with a third copy of N_d: `W_le` halts on
+   d + 1 ≤ a ≤ 2d + 1, `W_ge` on a ≥ 2d + 1, and `W_eq = S W_le W_ge` (45 leaves) halts exactly on
+   **a = 2d + 1** for a ≥ d + 1 (d ≤ 40, a ≤ 90; re-run here d ≤ 16, a ≤ 40: 0 violations). Divergence always
+   ends in the tail-independent 5-cycle of Stage 406. The sum tester `V_eq` halts exactly on a = d + e + 1
+   (d, e ≤ 12, a ≤ 30). CAVEAT: this is SEQUENTIAL reuse of copies of N_d — every countdown is still
+   lockstep; it is not two numerals at different rates. (Lean shape needs WN(S u v) ⇔ WN u ∧ WN v.)
+ · THE TRIANGULAR DESCENT (census-found, 10 leaves): `Q0 = N_d N_a N_d N_a (C C C) (S (C C))`.
+   ENTRY `N_d N_a N_d N_a R ⟶^{6a+2} S N_{d−a} N_{d−a−1} N_a R`; ROUND `S N_P N_{P−1} N_{Q+1} R ⟶^{6Q+13}
+   S N_{P−Q−2} N_{P−Q−3} N_Q R` (P ≥ Q + 3) — S COPIES THE COUNTER, one copy is spent in a triple countdown
+   against P, the other survives decremented: **P falls by Q + 2 while Q falls by 1** — a loop in which two
+   numerals fall at DIFFERENT RATES. After a rounds: r = d − T(a) − 2a (T(a) = a(a+1)/2), and the endgames are
+   fixed facts in r. Verified (zero unknowns): d ≤ 300, a ≤ 30 and the parabola bands for a ≤ 40 (re-run
+   here: 3,250 points, 0 violations): Q0 diverges exactly when d − T(a) − 2a ∈ {−6, −4, −3, −1, 1}
+   (4 ≤ a < d); Q1 (`… (C (C C C)) (C S C)`) exactly when it is ∈ {2, −17}.
+ · **C28 (THE TRIANGULAR TESTER), registered**: the Q0 rule holds for all a. Then the largest divergent d in
+   column a is T(a) + 2a + 1 — quadratic — so Q0's halting relation is NOT SEMILINEAR (a Presburger set's
+   column extrema grow at most linearly). Lean route: entry + round induction + fixed endgames (feasible);
+   the Presburger step is a paper argument.
+ · FOR C22 / C23: the descent is consistent with both (nothing is incremented; both counters only lose
+   layers), but it refutes any naive "numerals always fall in lockstep" reading: duplication lets one counter
+   meter another's descent. It also means fork A's one-clock-⇒-semilinear intuition cannot be a statement
+   about halting sets of numeral families.
+ · Not found: divisibility, 2^d, a = d² beyond the triangular family; a single-term exact slope-2 line (no
+   router of shape `n z m` among 206,134 ≤ 9 leaves).

@@ -1,0 +1,23 @@
+OK  R1: C (C (S (C C)) (C C)) S (S (C (C (S (C C)) (C C)) S)) z n r1 r2 ⟶^26 n z z r1 r2
+OK  R2: C (C C C) (C S C) (S (C (C C C) (C S C))) z n m r1 r2 ⟶^18 z m n r1 r2
+OK  R3: C (C C C) C (S (C (C C C) C)) z n m r1 r2 ⟶^12 n m z r1 r2
+OK  E0: S S S P Q ⟶* S (S (S (C (C S C) (C (C S C))) (C (C C S)))) (S (C (C S C) (C (C S C))) (C (C C S)))  (normal form, 28 symbols)
+OK  E1: S N[Y+1] N[Y+1] P Q ⟶^20 M R with R = [C (C (C S C)), N[Y], C (C C S)]
+OK  M-cycle: M r ⟶^5 M r  (r opaque: an exact head cycle, tail untouched)
+OK  E2[Y+1]: S S N[Y+1] P Q ⟶* S (S (S (S N[Y]) N[Y])) (S (S N[Y]) N[Y])
+OK  E2[Y+2]: S S N[Y+2] P Q ⟶* S (S (S (S N[Y+1]) N[Y+1])) (S (S N[Y+1]) N[Y+1])
+OK  E2[Y+3]: S S N[Y+3] P Q ⟶* S (S (S (S N[Y+2]) N[Y+2])) (S (S N[Y+2]) N[Y+2])
+OK  E3: S N[Y+1] S X T ⟶^3 X (S X) N[Y] T
+OK  K1a: S N[Y+1] N[Y+1] Z ⟶^1 N[Y+1] (S (C C) C) (N[Y+1] (S (C C) C))
+OK  K1b: H0 r ⟶^6 H0 N[Y] r  (r opaque)
+OK  K2[w=0]: S S S Z ⟶* S (S (C C) C) (S (S (C C) C))
+OK  K2[w=Y+1]: S S N[Y+1] Z ⟶* S (S (C C) C) (C (S (C C) C) N[Y])
+OK  G0[r=Y+3]: S N[Y+3] N[Y+2] S (C C C) (S (C C)) ⟶^24 N[Y] N[Y] N[Y] C C (S (C C))
+OK  G1[r=Y+3]: S N[Y+3] N[Y+2] S (C (C C C)) (C S C) ⟶^28 N[Y] N[Y] N[Y] C (C S C)
+OK  G0[S S S C C Y0]: S S S C C (S (C C)) ⟶* normal form C (S (C C)) (S C C)
+OK  G1[S S S C Y1]: S S S C (C S C) ⟶* normal form C (C S C) (S C (C S C))
+OK  G0[r=2]: S (C C (C C S)) (C C S) S (C C C) (S (C C)) ⟶* normal form C (C (C C)) (S (C C))
+OK  G1[r=1]: S (C C S) S S (C (C C C)) (C S C) ⟶* normal form C C (C (C C) C)
+OK  G0[r=1]: S (C C S) S S (C C C) (S (C C)): head state after 22 steps extends the one after 9 (head-prefix repetition)
+OK  G1[r=2]: S (C C (C C S)) (C C S) S (C (C C C)) (C S C): head state after 55 steps extends the one after 48 (head-prefix repetition)
+ALL OK

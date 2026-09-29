@@ -1,0 +1,23 @@
+== Stage 407b relation census: source tmpl 4, full grid [0,24]²
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/multiprocessing/pool.py", line 856, in next
+    item = self._items.popleft()
+           ^^^^^^^^^^^^^^^^^^^^^
+IndexError: pop from an empty deque
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/nathan/ccp/probes/stage407_census.py", line 137, in <module>
+    main()
+  File "/home/nathan/ccp/probes/stage407_census.py", line 110, in main
+    for res in pool.imap_unordered(work, src(), chunksize=64):
+  File "/usr/lib/python3.11/multiprocessing/pool.py", line 451, in <genexpr>
+    return (item for chunk in result for item in chunk)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/multiprocessing/pool.py", line 861, in next
+    self._cond.wait(timeout)
+  File "/usr/lib/python3.11/threading.py", line 320, in wait
+    waiter.acquire()
+KeyboardInterrupt
+# [interrupted by SIGINT after ~85 min, during template 10 of 20 (≈ 74k of 148k families); survivors up to that point are in stage407_census_tmpl4.jsonl and are summarized in stage407_census_summary.out]

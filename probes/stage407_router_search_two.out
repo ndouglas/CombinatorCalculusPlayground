@@ -1,0 +1,42 @@
+mode two; (filter: head and first two arguments among the variables; mode two: exactly z, n, m)
+closed normal forms X ≤ 9 leaves: 206134
+
+[nmz + exact-tail]  169 routers; smallest:
+   X = C (C C C) C   (5 leaves)   X (S X) z n m r1 r2 r3 ⟶^12  n m z  [r1] [r2] [r3]
+   X = C (C (C (C C C) C))   (7 leaves)   X (S X) z n m r1 r2 r3 ⟶^16  n m z  [r1] [r2] [r3]
+   X = C (C C S) (C C C)   (7 leaves)   X (S X) z n m r1 r2 r3 ⟶^26  n m z  [r1] [r2] [r3]
+   X = C (C C C) (S (S C))   (7 leaves)   X (S X) z n m r1 r2 r3 ⟶^28  n m z  [r1] [r2] [r3]
+   X = C (C C C) (S (C C))   (7 leaves)   X (S X) z n m r1 r2 r3 ⟶^18  n m z  [r1] [r2] [r3]
+   X = C (C C C) (C (C C))   (7 leaves)   X (S X) z n m r1 r2 r3 ⟶^16  n m z  [r1] [r2] [r3]
+   X = C (C (C (C C C))) C   (7 leaves)   X (S X) z n m r1 r2 r3 ⟶^16  n m z  [r1] [r2] [r3]
+   X = C (C C (C (C C))) C   (7 leaves)   X (S X) z n m r1 r2 r3 ⟶^18  n m z  [r1] [r2] [r3]
+
+[nzm + other-tail]  10 routers; smallest:
+   X = C (S (C C C) S) C   (7 leaves)   X (S X) z n m r1 r2 r3 ⟶^31  n z m  [z] [r1] [r2] [r3]
+   X = C (C (C (S (C C C) S) C))   (9 leaves)   X (S X) z n m r1 r2 r3 ⟶^37  n z m  [z] [r1] [r2] [r3]
+   X = C (S (C C C) S) (C (C C))   (9 leaves)   X (S X) z n m r1 r2 r3 ⟶^43  n z m  [z] [r1] [r2] [r3]
+   X = C (C (C (S (C C C) S))) C   (9 leaves)   X (S X) z n m r1 r2 r3 ⟶^37  n z m  [z] [r1] [r2] [r3]
+   X = C (S S (S (C C C) S)) C   (9 leaves)   X (S X) z n m r1 r2 r3 ⟶^189  n z m  [z] [r1] [r2] [r3]
+   X = C (S (C C C) (C (C S))) C   (9 leaves)   X (S X) z n m r1 r2 r3 ⟶^37  n z m  [z] [r1] [r2] [r3]
+   X = C (S (C (C (C C C))) S) C   (9 leaves)   X (S X) z n m r1 r2 r3 ⟶^37  n z m  [z] [r1] [r2] [r3]
+   X = C (S (C C (C (C C))) S) C   (9 leaves)   X (S X) z n m r1 r2 r3 ⟶^47  n z m  [z] [r1] [r2] [r3]
+
+[zmn + exact-tail]  149 routers; smallest:
+   X = C (S C C) (C C C)   (7 leaves)   X (S X) z n m r1 r2 r3 ⟶^81  z m n  [r1] [r2] [r3]
+   X = C (C C C) (S C C)   (7 leaves)   X (S X) z n m r1 r2 r3 ⟶^22  z m n  [r1] [r2] [r3]
+   X = C (C C C) (C S C)   (7 leaves)   X (S X) z n m r1 r2 r3 ⟶^18  z m n  [r1] [r2] [r3]
+   X = C (C (S S) C) (C C)   (7 leaves)   X (S X) z n m r1 r2 r3 ⟶^23  z m n  [r1] [r2] [r3]
+   X = C (S (C (C S C))) C   (7 leaves)   X (S X) z n m r1 r2 r3 ⟶^20  z m n  [r1] [r2] [r3]
+   X = C (C S (S C C)) C   (7 leaves)   X (S X) z n m r1 r2 r3 ⟶^24  z m n  [r1] [r2] [r3]
+   X = C (C (S (C S)) C) C   (7 leaves)   X (S X) z n m r1 r2 r3 ⟶^20  z m n  [r1] [r2] [r3]
+   X = C (C C C) (C C (C C))   (8 leaves)   X (S X) z n m r1 r2 r3 ⟶^18  z m n  [r1] [r2] [r3]
+
+[znm + other-tail]  61 routers; smallest:
+   X = S   (1 leaves)   X (S X) z n m r1 r2 r3 ⟶^3  z n m  [n (z n) m] [r1] [r2] [r3]
+   X = C (C S)   (3 leaves)   X (S X) z n m r1 r2 r3 ⟶^7  z n m  [n (z n) m] [r1] [r2] [r3]
+   X = C (C (C (C S)))   (5 leaves)   X (S X) z n m r1 r2 r3 ⟶^11  z n m  [n (z n) m] [r1] [r2] [r3]
+   X = C (C (C C) S)   (5 leaves)   X (S X) z n m r1 r2 r3 ⟶^11  z n m  [n (z n) m] [r1] [r2] [r3]
+   X = C (C C) (C S)   (5 leaves)   X (S X) z n m r1 r2 r3 ⟶^11  z n m  [n (z n) m] [r1] [r2] [r3]
+   X = C (C (C (C (C (C S)))))   (7 leaves)   X (S X) z n m r1 r2 r3 ⟶^15  z n m  [n (z n) m] [r1] [r2] [r3]
+   X = C (C (C (C (C C) S)))   (7 leaves)   X (S X) z n m r1 r2 r3 ⟶^15  z n m  [n (z n) m] [r1] [r2] [r3]
+   X = C (C (C (C C) (C S)))   (7 leaves)   X (S X) z n m r1 r2 r3 ⟶^15  z n m  [n (z n) m] [r1] [r2] [r3]

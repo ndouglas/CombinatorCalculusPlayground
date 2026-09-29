@@ -1116,7 +1116,10 @@ no finite tree automaton recognizes {S,C} WN, modulo C27' alone. STAGES 404b–4
 TESTER `N_d N_a N_d P Q` (P = S C C (C S C), Q = C N_1) halts exactly when a = d — both obligations fixed facts,
 so non-regularity should be provable unconditionally. STAGE 406 — PROVED: `sc_wn_not_regular` — no finite tree
 automaton recognizes {S,C} weak normalization (contrast Waldmann: regular for pure S); `sc_eq_tester`:
-`N_d N_a N_d P Q` normalizes iff a = d (d ≤ a). FORK B, Stage 398: the latent push is not found — 5.84 M symbolic
+`N_d N_a N_d P Q` normalizes iff a = d (d ≤ a). STAGE 407: prior art — adjacent (Endrullis–de Vrijer–
+Waldmann 2010, Ex. 7.4), the {S,C} instance appears new; THE RELATION SPECTRUM — natural comparators, designed
+slope-2 and sum testers, and the census-found triangular descent Q0 (two numerals falling at different
+rates; quadratic halting boundary, C28 ⇒ non-semilinear). FORK B, Stage 398: the latent push is not found — 5.84 M symbolic
 instruction runs ≤ 10 leaves (0 latent pushes, 0 grown relaunches, 3.7 M ok relaunches) and
 over-approximate adversarial reachability (none within 7–10 calls). FORK B, THE LATENT PUSH (Stage 397, `scv_latent_call`,
 `scv_c25_of_no_latent_push`): C25's kernel is a theorem conditional on the unreachability of one

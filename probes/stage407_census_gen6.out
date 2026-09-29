@@ -1,0 +1,47 @@
+== Stage 407b relation census: source gen 6, full grid [0,24]²
+families 29762; survivors of both screens 79; time 221s
+-- classes of survivors (label: count):
+   fn(1a-2d)      1
+   fn(2a--1d)     2
+   fn(a+d)        3
+   fn(a-d)        4
+   irregular      69
+-- distinct halting sets: 61; per class, each with its smallest witness and #families:
+
+ [fn(1a-2d) ([-46, -44, -43, -42, -40, -39, -38, -37, -36, -35, -34, -32], 41, 42)] 1 distinct sets, 1 families
+   A D S (S A) C   (6 leaves; 1 families; U 523; cls ('fn(1a-2d)', ([-46, -44, -43, -42, -40, -39, -38, -37, -36, -35, -34, -32], 41, 42), 523))
+
+ [fn(2a--1d) ([6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18], 65, 66)] 2 distinct sets, 2 families
+   A D A A (C D)   (6 leaves; 1 families; U 146; cls ('fn(2a--1d)', ([6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18], 65, 66), 146))
+   S (A D A) C A   (6 leaves; 1 families; U 159; cls ('fn(2a--1d)', ([6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18], 65, 66), 159))
+
+ [fn(a+d) ([5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], 30, 31)] 1 distinct sets, 1 families
+   A D S S (C D)   (6 leaves; 1 families; U 439; cls ('fn(a+d)', ([5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], 30, 31), 439))
+
+ [fn(a+d) ([5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], 42, 43)] 1 distinct sets, 1 families
+   A (S D) S (C A)   (6 leaves; 1 families; U 154; cls ('fn(a+d)', ([5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], 42, 43), 154))
+
+ [fn(a+d) ([5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], 43, 44)] 1 distinct sets, 1 families
+   A (S D) S (C D)   (6 leaves; 1 families; U 160; cls ('fn(a+d)', ([5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], 43, 44), 160))
+
+ [fn(a-d) ([-13, -12, -11, -10, -9, -8, -7, -6, -5, -4, -3, 0], 34, 35)] 1 distinct sets, 1 families
+   A D D S (C A)   (6 leaves; 1 families; U 210; cls ('fn(a-d)', ([-13, -12, -11, -10, -9, -8, -7, -6, -5, -4, -3, 0], 34, 35), 210))
+
+ [fn(a-d) ([-16, -13, -11, -10, -9, -8, -7, -5, -4, -3, 0, 1], 33, 34)] 1 distinct sets, 1 families
+   A D D S (C D)   (6 leaves; 1 families; U 248; cls ('fn(a-d)', ([-16, -13, -11, -10, -9, -8, -7, -5, -4, -3, 0, 1], 33, 34), 248))
+
+ [fn(a-d) ([-22, -21, -20, -19, -18, -17, -16, -15, -14, -13, -12, -11], 32, 33)] 1 distinct sets, 1 families
+   A A D S (C A)   (6 leaves; 1 families; U 227; cls ('fn(a-d)', ([-22, -21, -20, -19, -18, -17, -16, -15, -14, -13, -12, -11], 32, 33), 227))
+
+ [fn(a-d) ([-22, -21, -20, -19, -18, -17, -16, -15, -14, -13, -12, -11], 35, 36)] 1 distinct sets, 1 families
+   A A D S (C D)   (6 leaves; 1 families; U 192; cls ('fn(a-d)', ([-22, -21, -20, -19, -18, -17, -16, -15, -14, -13, -12, -11], 35, 36), 192))
+
+ [irregular ] 51 distinct sets, 69 families
+   A (A D) A (C D)   (6 leaves; 1 families; U 153; cls ('irregular', 392, 153))
+   A (A D) D (C A)   (6 leaves; 1 families; U 239; cls ('irregular', 331, 239))
+   A (A D) D (C D)   (6 leaves; 2 families; U 271; cls ('irregular', 305, 271))
+   A (A D) S (C A)   (6 leaves; 2 families; U 112; cls ('irregular', 426, 112))
+   A (A D) S (C D)   (6 leaves; 1 families; U 146; cls ('irregular', 398, 146))
+   A (D A) D (C A)   (6 leaves; 1 families; U 186; cls ('irregular', 357, 186))
+
+total time 221s
