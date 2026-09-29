@@ -9031,3 +9031,9 @@ incremental value.
   test → a designed tester → an unconditional separation from Waldmann's theorem for pure S.
 - Method notes: (1) when a found family is chaotic, keep its MECHANISM and redesign the family; (2) choose the
   witness family so the bad side never reads the parameter — then divergence is one fixed fact.
+
+## 2026-09-29 — Stage 407a: prior art
+
+- Subagent literature check: no known (un)decidability result for {S,C}; the closest work is Endrullis–
+  de Vrijer–Waldmann 2010 Example 7.4 (verified from the PDF), a generic TRS with the same two-counter tie.
+  Result framed as a minimal combinatory separation; "Dance of the Starlings" still to be read.

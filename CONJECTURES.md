@@ -10315,3 +10315,20 @@ STATUS OF C27. As originally stated — the σ₁ dance's halting set is not eve
 OPEN (the slice is pseudo-random, H ≈ 4.9 √K; certified exactly to k = 6000). Its purpose, non-regularity of
 {S,C} WN, is now a theorem by a different family. C27' (the S N_a N_1 S N_d diagonal) remains open outside
 the certified strip; it is no longer needed.
+
+### Stage 407a: PRIOR ART for `sc_wn_not_regular` — adjacent work, result appears new
+
+`docs/prior-art-sc-nonregularity.md` (subagent report; sources listed, read-vs-abstract marked). Verdict (b):
+ · No decidability or undecidability result for WN/SN of {S,C} (or any K-free, I-free basis) was found, so
+   non-regularity does not follow trivially. It IS trivial for {S,B,C,I} (λI-complete, Waldmann's thesis §3.10;
+   Church: λI normalization undecidable).
+ · Closest: Endrullis, de Vrijer, Waldmann, "Local Termination: Theory and Practice", LMCS 6(3:20), 2010, §7 —
+   the normalizing set is regular iff the Nerode relation has finitely many classes; **Example 7.4** (verified
+   verbatim here: rules `a(b(x)) → x`, `c(c(d)) → c(c(d))`) is an orthogonal non-erasing first-order TRS whose
+   normalizing set is non-regular by a tie between two unary counters — the generic analogue of the equality
+   tester. So the TECHNIQUE is folklore; the {S,C} INSTANCE — the minimal extension of Waldmann's S by the
+   permutator C, with an explicit small witness and a machine-checked proof — appears new.
+ · Not yet read: "Dance of the Starlings" (Barendregt, Endrullis, Klop, Waldmann 2017) — read before any claim;
+   Bimbó (2011) beyond the TOC; Curry–Feys. Consider asking Waldmann or Endrullis whether it is folklore.
+ · Honest framing: a minimal separation (S regular, S + C not), not undecidability. Venues: WST extended
+   abstract; FSCD (with the Lean development); LMCS / IPL note; arXiv cs.LO first.
