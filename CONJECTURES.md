@@ -10392,3 +10392,11 @@ maximum of the complement, where finite, is eventually bounded by a linear funct
 so **the relation {(a, d) : a < d, scQ0 a d normalizes} is not semilinear**. With Stage 406 this gives two
 rungs: WN in {S,C} is not regular (unconditional, formal), and it decides a non-Presburger relation on
 numerals (formal up to the standard semilinear-set lemma).
+
+### Stage 409: "Dance of the Starlings" read — the prior-art gap closed
+
+Barendregt–Endrullis–Klop–Waldmann (2017), read in full: a survey of CL(S); no discussion of {S,C} or any
+one-combinator extension of S (only CLI = {I,S,B,C}, for λ-translations). Nearest remark: Question 34 —
+experiments suggest the terminating S-terms are NOT regular in λ-calculus, in contrast to CL(S). Verdict for
+`sc_wn_not_regular` unchanged: adjacent work, the {S,C} instance appears new. The paper draft (a Claude doc)
+cites it in §8. `docs/prior-art-sc-nonregularity.md` updated.

@@ -260,7 +260,7 @@ another option if the automata angle is emphasized.
 - M. Iwami, K. Nakano, "Disproving Termination of O and S-like Combinators by Tree Automata", J. Inf. Process. 34:39–44, 2026. <https://www.jstage.jst.go.jp/article/ipsjjip/34/0/34_39/_article> [abstract]
 - M. Ikebuchi, K. Nakano, "On properties of B-terms", LMCS 16(2:8), 2020. arXiv:1901.11010 [skimmed]
 - D. Probst, T. Studer, "How to normalize the Jay", TCS 254:677–681, 2001. doi:10.1016/S0304-3975(00)00379-0 [secondary]
-- H. Barendregt, J. Endrullis, J. W. Klop, J. Waldmann, "Dance of the Starlings", in *Raymond Smullyan on Self Reference*, Springer, 2017, 67–111. doi:10.1007/978-3-319-68732-2_5 [NOT read]
+- H. Barendregt, J. Endrullis, J. W. Klop, J. Waldmann, "Dance of the Starlings", in *Raymond Smullyan on Self Reference*, Springer, 2017, 67–111. doi:10.1007/978-3-319-68732-2_5 [READ in full, 2026-09-30, from a copy supplied by the user — see addendum]
 - J. W. Klop, "New fixed point combinators from old", in *Reflections on Type Theory, λ-Calculus, and the Mind*, 2007, 197–210 [secondary]
 - R. Statman, "On the Word Problem for Combinators", RTA 2000, LNCS 1833:203–213. doi:10.1007/10721975_14 [secondary]
 - R. Statman, "The word problem for Smullyan's lark combinator is decidable", J. Symb. Comput. 7:103–112, 1989 [abstract]
@@ -275,3 +275,18 @@ another option if the automata angle is emphasized.
 - R. Gilleron, S. Tison, "Regular tree languages and rewrite systems", *Fundamenta Informaticae* 24:157–175, 1995 [abstract]
 - T. Genet, "Decidable approximations of sets of descendants and sets of normal forms", RTA 1998, LNCS 1379:151–165 [title]
 - H. Comon et al., *Tree Automata Techniques and Applications* (TATA) [secondary]
+
+
+## Addendum (2026-09-30): "Dance of the Starlings" read
+
+Barendregt, Endrullis, Klop, Waldmann (2017), read in full from a copy supplied by the user. It is a survey of
+CL(S) with open questions (termination, word problem, λ-translation, infinitary behaviour, automata methods).
+ - No discussion of {S,C} or of any basis extending S by one combinator. The only other basis mentioned is
+   CLI = {I, S, B, C}, in connection with λ-translations and convertibility.
+ - §3 restates Waldmann's Theorem 9 (normalizing closed S-terms form a regular tree language, via the Nerode
+   congruence) and the automatic construction of [Endrullis et al.]; Question 10 conjectures a regular
+   automaton for head-normalizing S-terms.
+ - Closest remark — Question 34 and the sentence after it: "Experiments suggest that the set of terminating
+   S-terms in λ-calculus is not regular. Note that by contrast, this set is regular in Combinatory Logic." A
+   conjecture about the λ-translation of S, not a combinatory basis.
+Verdict unchanged: (b) adjacent work, the {S,C} result appears new. Cite Question 34 as the nearest remark.
