@@ -10367,3 +10367,28 @@ dominated by uncertifiable explosions; 97 have ≤ 10 unknown points.
    about halting sets of numeral families.
  · Not found: divisibility, 2^d, a = d² beyond the triangular family; a single-term exact slope-2 line (no
    router of shape `n z m` among 206,134 ≤ 9 leaves).
+
+### Stage 408: THE TRIANGULAR DESCENT PINNED — C28 PROVED (the Lean half), for all a
+
+`Universality/SigmaDance.lean`, Stage 408 section (≈ 650 lines, 20 audit pins, footprints [propext, Quot.sound]
+or less). `scQ0 a d = N_d N_a N_d N_a (C C C) (S (C C))`, `scTri` = T(a) = a(a+1)/2.
+ · `sc_tri_entry` (6a + 2 steps), `sc_tri_round` (6Q + 13), `sc_tri_rounds` / `sc_tri_descent`:
+   `scQ0 a (T a + 2a + x + 1) ⟶^{6a+2+Σ} S N_{x+1} N_x S (C C C) (S (C C))` for EVERY a — S copies the counter
+   each round and the two numerals fall at different rates (P by Q + 2, Q by 1), now a theorem.
+ · Endgames: `sc_tri_end_big` (r = y + 3 → normal form in 6y + 27), `sc_tri_end_two`, `sc_tri_end_one`
+   (r = 1: `H ⟶^{13} H V C`, a head state recurring with extra arguments — new general lemmas
+   `sc_rep_not_sn` / `sc_not_wn_of_rep`, generalizing Stage 406's cycle lemma).
+ · **`sc_tri_tester a r : SCWN (scQ0 a (T a + 2a + r + 1)) ↔ r ≠ 0`** and
+   **`sc_tri_column a : ¬ SCWN (scQ0 a (T a + 2a + 1)) ∧ ∀ d > T a + 2a + 1, SCWN (scQ0 a d)`**.
+ · **`sc_tri_full a d (a < d) : SCWN (scQ0 a d) ↔ d − T(a) − 2a ∉ {1, −1, −3, −4, −6}`** (stated additively) —
+   the complete halting rule for EVERY a < d, with no small-a exceptions (the probe's "4 ≤ a" was
+   conservative). Proof: an invariant `scTriDiv` preserved by legal rounds (induction on the counter), the
+   exits at counter ≥ 4 into five halting chains `S S N_B N_C X Y`, and nine fixed exits at counters 1–3
+   decided by a verified leftmost-outermost runner (`scLORun`, `scLORun_sound`). Independently re-checked
+   here by simulation on 344 points (a ≤ 7): 0 disagreements.
+CONSEQUENCE (paper argument, not formalized). In column a the largest non-normalizing d is T(a) + 2a + 1
+(`sc_tri_column`), quadratic in a. For a semilinear (Presburger-definable) set of pairs the column-wise
+maximum of the complement, where finite, is eventually bounded by a linear function on each residue class —
+so **the relation {(a, d) : a < d, scQ0 a d normalizes} is not semilinear**. With Stage 406 this gives two
+rungs: WN in {S,C} is not regular (unconditional, formal), and it decides a non-Presburger relation on
+numerals (formal up to the standard semilinear-set lemma).

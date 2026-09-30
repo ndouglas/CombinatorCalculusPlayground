@@ -1544,3 +1544,65 @@ import CombinatorCalculusPlayground.Universality.OneRule
 
 /-- info: 'sc_wn_not_regular' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms sc_wn_not_regular
+
+-- Stage 408: the triangular descent and its full halting rule.
+
+/-- info: 'sc_tri_entry' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_tri_entry
+
+/-- info: 'sc_tri_round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_tri_round
+
+/-- info: 'sc_tri_rounds' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_tri_rounds
+
+/-- info: 'sc_tri_descent' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_tri_descent
+
+/-- info: 'sc_tri_end_big' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_tri_end_big
+
+/-- info: 'sc_tri_end_two' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_tri_end_two
+
+/-- info: 'sc_tri_one_rep' does not depend on any axioms -/
+#guard_msgs in #print axioms sc_tri_one_rep
+
+/-- info: 'sc_rep_not_sn' depends on axioms: [propext] -/
+#guard_msgs in #print axioms sc_rep_not_sn
+
+/-- info: 'sc_not_wn_of_rep' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_not_wn_of_rep
+
+/-- info: 'sc_tri_end_one' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_tri_end_one
+
+/-- info: 'sc_tri_tester' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_tri_tester
+
+/-- info: 'sc_tri_column' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_tri_column
+
+/-- info: 'sc_wn_reduct' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_wn_reduct
+
+/-- info: 'scLORun_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms scLORun_sound
+
+/-- info: 'sc_wn_of_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_wn_of_run
+
+/-- info: 'sc_not_wn_of_run_rep' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_not_wn_of_run_rep
+
+/-- info: 'sc_tri_z_halts' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_tri_z_halts
+
+/-- info: 'sc_tri_exit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_tri_exit
+
+/-- info: 'sc_tri_fate' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_tri_fate
+
+/-- info: 'sc_tri_full' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sc_tri_full

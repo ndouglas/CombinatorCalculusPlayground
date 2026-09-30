@@ -9047,3 +9047,11 @@ incremental value.
   numerals fall at different rates — halting set with a quadratic boundary (C28 ⇒ non-semilinear). Main
   session reproduced the quadratic check (3,250 points) and the slope-2 grid.
 - Next: pin Q0 in Lean (entry, round, induction, endgames) — the first non-semilinear WN relation in {S,C}.
+
+## 2026-09-30 — Stage 408: the triangular descent pinned
+
+- Two hundred ninety autonomous stages (119–408). Subagent pinned Q0 completely: entry, round, the descent for
+  all a, endgames, the column-maximum theorem, and the full halting rule for every a < d (stronger than the
+  probe). New tools: `sc_rep_not_sn` (recurrence with extra arguments ⇒ not SN) and a verified
+  leftmost-outermost runner `scLORun` for deciding fixed small terms by `rfl`. Main session re-checked the
+  rule independently (344 points). Remaining for a paper: the semilinear-set lemma; "Dance of the Starlings".

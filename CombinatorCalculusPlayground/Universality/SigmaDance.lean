@@ -741,3 +741,654 @@ theorem sc_wn_not_regular : ¬ ∃ A : SCAutomaton, A.RecognizesWN := by
   have hacc : A.accept (A.run (scEq d₁ d₁)) = true := (hA _).mpr (sc_eq_tester_halts d₁)
   rw [← hrun] at hacc
   exact sc_eq_tester_diverges d₁ x ((hA _).mp hacc)
+
+-- ### Stage 408: THE TRIANGULAR DESCENT
+-- The census-found 10-leaf family `Q0(a, d) = N_d N_a N_d N_a (C C C) (S (C C))` (Stage 407b), pinned for
+-- all parameters on and above its parabola. With `T(a) = a(a+1)/2` (`scTri`):
+--  · THE ENTRY `N_{a+x+1} N_a N_{a+x+1} N_a R ⟶^{6a+2} S N_{x+1} N_x N_a R` (`sc_tri_entry`);
+--  · THE ROUND `S N_{Q+x+3} N_{Q+x+2} N_{Q+1} R ⟶^{6Q+13} S N_{x+1} N_x N_Q R` (`sc_tri_round`): S copies
+--    the counter `N_{Q+1}`, one copy is spent in a triple countdown, the other survives decremented —
+--    the first numeral falls by `Q + 2` while the counter falls by 1;
+--  · THE DESCENT (`sc_tri_descent`): `Q0(a, T(a) + 2a + x + 1) ⟶* S N_{x+1} N_x S (C C C) (S (C C))`,
+--    i.e. with `r = d − T(a) − 2a ≥ 1` the run reaches `S N_r N_{r−1} S R₀`;
+--  · THE ENDGAMES: `r = y + 3` halts (`sc_tri_end_big`: 24 head steps to `N_y N_y N_y C C (S (C C))`, the tie
+--    countdown, 3 steps to the normal form `C (S (C C)) (S C C)`); `r = 2` halts (`sc_tri_end_two`, 23 steps
+--    to `C (C (C C)) (S (C C))`); `r = 1` diverges (`sc_tri_end_one`): 9 steps to `H = W V C`
+--    (`W = C C C (S (C C C)) (S (C C))`, `V = S (C C) W`) and `H ⟶^{13} H V C` — a HEAD-PREFIX REPETITION,
+--    which refutes SN (`sc_rep_not_sn`) and, by conservation, WN;
+--  · THE TRIANGULAR TESTER (`sc_tri_tester`): `SCWN (Q0(a, T(a) + 2a + r + 1)) ↔ r ≠ 0`, and the column
+--    maximum (`sc_tri_column`): in every column a, `d = T(a) + 2a + 1` diverges and every larger d halts.
+
+/-- `X₀ = C C C`. -/
+def scTriX : SCTerm := .app (.app .C .C) .C
+
+/-- `Y₀ = S (C C)`. -/
+def scTriY : SCTerm := .app .S (.app .C .C)
+
+/-- **THE TRIANGULAR FAMILY** `Q0(a, d) = N_d N_a N_d N_a (C C C) (S (C C))`. -/
+def scQ0 (a d : Nat) : SCTerm := scAppList (scNum d) [scNum a, scNum d, scNum a, scTriX, scTriY]
+
+/-- Triangular numbers `T(a) = a(a+1)/2`, by recursion. -/
+def scTri : Nat → Nat
+  | 0 => 0
+  | k + 1 => scTri k + (k + 1)
+
+/-- The descent's length: `k` rounds, the `j`-th costing `6j + 13` (j = k − 1, …, 0). -/
+def scTriSteps : Nat → Nat
+  | 0 => 0
+  | k + 1 => 6 * k + 13 + scTriSteps k
+
+/-- **THE ENTRY**: `N_{a+x+1} N_a N_{a+x+1} N_a R ⟶^{6a+2} S N_{x+1} N_x N_a R`. -/
+theorem sc_tri_entry (a x : Nat) (R : List SCTerm) :
+    RS.SC.StepsN (6 * a + 2)
+      (scAppList (scNum (a + x + 1)) (scNum a :: scNum (a + x + 1) :: scNum a :: R))
+      (scAppList .S (scNum (x + 1) :: scNum x :: scNum a :: R)) :=
+  sc_triple_second a x (x + 1) (scNum a :: R)
+
+/-- **THE ROUND**: `S N_{Q+x+3} N_{Q+x+2} N_{Q+1} R ⟶^{6Q+13} S N_{x+1} N_x N_Q R`. -/
+theorem sc_tri_round (Q x : Nat) (R : List SCTerm) :
+    RS.SC.StepsN (6 * Q + 13)
+      (scAppList .S (scNum (Q + x + 3) :: scNum (Q + x + 2) :: scNum (Q + 1) :: R))
+      (scAppList .S (scNum (x + 1) :: scNum x :: scNum Q :: R)) := by
+  have e1 := sc_S_fire (scNum (Q + x + 3)) (scNum (Q + x + 2)) (scNum (Q + 1)) R
+  have e2 := sc_num_rotate (Q + x + 2) (scNum (Q + 1)) (.app (scNum (Q + x + 2)) (scNum (Q + 1))) R
+  have e3 := sc_num_rotate Q (.app (scNum (Q + x + 2)) (scNum (Q + 1))) (scNum (Q + x + 2)) R
+  have e4 := sc_triple_second (Q + 1) x (x + 1) (scNum Q :: R)
+  rw [show Q + 1 + x + 1 = Q + x + 2 from by omega, show Q + 1 + (x + 1) = Q + x + 2 from by omega]
+    at e4
+  have h := e1.trans (e2.trans (e3.trans e4))
+  rw [show 1 + (2 + (2 + (6 * (Q + 1) + 2))) = 6 * Q + 13 from by omega] at h
+  exact h
+
+/-- **THE ITERATED DESCENT**: `k` rounds, `S N_{x+1+T(k)+k} N_{x+T(k)+k} N_k R ⟶* S N_{x+1} N_x S R`. -/
+theorem sc_tri_rounds (x : Nat) (R : List SCTerm) : ∀ k : Nat,
+    RS.SC.StepsN (scTriSteps k)
+      (scAppList .S (scNum (x + 1 + (scTri k + k)) :: scNum (x + (scTri k + k)) :: scNum k :: R))
+      (scAppList .S (scNum (x + 1) :: scNum x :: .S :: R))
+  | 0 => @RS.StepsN.refl RS.SC _
+  | k + 1 => by
+      have e1 := sc_tri_round k (x + (scTri k + k)) R
+      have e2 := sc_tri_rounds x R k
+      rw [show x + (scTri k + k) + 1 = x + 1 + (scTri k + k) from by omega] at e1
+      have h := e1.trans e2
+      show RS.SC.StepsN (6 * k + 13 + scTriSteps k)
+        (scAppList .S (scNum (x + 1 + (scTri k + (k + 1) + (k + 1))) ::
+          scNum (x + (scTri k + (k + 1) + (k + 1))) :: scNum (k + 1) :: R)) _
+      rw [show x + 1 + (scTri k + (k + 1) + (k + 1)) = k + (x + (scTri k + k)) + 3 from by omega,
+        show x + (scTri k + (k + 1) + (k + 1)) = k + (x + (scTri k + k)) + 2 from by omega]
+      exact h
+
+/-- **THE TRIANGULAR DESCENT**: `Q0(a, T(a) + 2a + x + 1) ⟶^{6a+2+Σ} S N_{x+1} N_x S (C C C) (S (C C))` —
+the run computes `r = d − T(a) − 2a = x + 1`. -/
+theorem sc_tri_descent (a x : Nat) :
+    RS.SC.StepsN (6 * a + 2 + scTriSteps a) (scQ0 a (scTri a + 2 * a + x + 1))
+      (scAppList .S [scNum (x + 1), scNum x, .S, scTriX, scTriY]) := by
+  have e1 := sc_tri_entry a (x + (scTri a + a)) [scTriX, scTriY]
+  have e2 := sc_tri_rounds x [scTriX, scTriY] a
+  rw [show x + (scTri a + a) + 1 = x + 1 + (scTri a + a) from by omega] at e1
+  have h := e1.trans e2
+  unfold scQ0
+  rw [show scTri a + 2 * a + x + 1 = a + (x + (scTri a + a)) + 1 from by omega]
+  exact h
+
+/-- The big endgame's normal form `C (S (C C)) (S C C)`. -/
+def scTriNfBig : SCTerm := .app (.app .C (.app .S (.app .C .C))) (.app (.app .S .C) .C)
+
+theorem scTriNfBig_normal : scSucc scTriNfBig = [] := rfl
+
+/-- The `r = 2` normal form `C (C (C C)) (S (C C))`. -/
+def scTriNfTwo : SCTerm := .app (.app .C (.app .C (.app .C .C))) (.app .S (.app .C .C))
+
+theorem scTriNfTwo_normal : scSucc scTriNfTwo = [] := rfl
+
+/-- The big endgame's head: `S N_{y+3} N_{y+2} S X₀ Y₀ ⟶^{24} N_y N_y N_y C C Y₀`. -/
+theorem sc_tri_end_head (y : Nat) :
+    RS.SC.StepsN 24 (scAppList .S [scNum (y + 3), scNum (y + 2), .S, scTriX, scTriY])
+      (scAppList (scNum y) [scNum y, scNum y, .C, .C, scTriY]) := by
+  unfold scTriX scTriY
+  have e1 := sc_S_fire (scNum (y + 3)) (scNum (y + 2)) .S [(.app (.app .C .C) .C), (.app .S (.app .C .C))]
+  have e2 := sc_num_rotate (y + 2) .S (.app (scNum (y + 2)) .S) [(.app (.app .C .C) .C), (.app .S (.app .C .C))]
+  have e3 := sc_S_fire (.app (scNum (y + 2)) .S) (scNum (y + 2)) (.app (.app .C .C) .C) [(.app .S (.app .C .C))]
+  have e4 := sc_num_rotate (y + 1) .S (.app (.app .C .C) .C) [(.app (scNum (y + 2)) (.app (.app .C .C) .C)), (.app .S (.app .C .C))]
+  have e5 := sc_S_fire (.app (.app .C .C) .C) (scNum (y + 1)) (.app (scNum (y + 2)) (.app (.app .C .C) .C)) [(.app .S (.app .C .C))]
+  have e6 := sc_C_fire .C .C (.app (scNum (y + 2)) (.app (.app .C .C) .C)) [(.app (scNum (y + 1)) (.app (scNum (y + 2)) (.app (.app .C .C) .C))), (.app .S (.app .C .C))]
+  have e7 := sc_C_fire (.app (scNum (y + 2)) (.app (.app .C .C) .C)) .C (.app (scNum (y + 1)) (.app (scNum (y + 2)) (.app (.app .C .C) .C))) [(.app .S (.app .C .C))]
+  have e8 := sc_num_rotate (y + 1) (.app (.app .C .C) .C) (.app (scNum (y + 1)) (.app (scNum (y + 2)) (.app (.app .C .C) .C))) [.C, (.app .S (.app .C .C))]
+  have e9 := sc_C_fire .C .C (.app (scNum (y + 1)) (.app (scNum (y + 2)) (.app (.app .C .C) .C))) [(scNum (y + 1)), .C, (.app .S (.app .C .C))]
+  have e10 := sc_C_fire (.app (scNum (y + 1)) (.app (scNum (y + 2)) (.app (.app .C .C) .C))) .C (scNum (y + 1)) [.C, (.app .S (.app .C .C))]
+  have e11 := sc_num_rotate y (.app (scNum (y + 2)) (.app (.app .C .C) .C)) (scNum (y + 1)) [.C, .C, (.app .S (.app .C .C))]
+  have e12 := sc_num_rotate (y + 1) (.app (.app .C .C) .C) (scNum (y + 1)) [(scNum y), .C, .C, (.app .S (.app .C .C))]
+  have e13 := sc_C_fire .C .C (scNum (y + 1)) [(scNum (y + 1)), (scNum y), .C, .C, (.app .S (.app .C .C))]
+  have e14 := sc_C_fire (scNum (y + 1)) .C (scNum (y + 1)) [(scNum y), .C, .C, (.app .S (.app .C .C))]
+  have e15 := sc_num_rotate y (scNum (y + 1)) .C [(scNum y), .C, .C, (.app .S (.app .C .C))]
+  have e16 := sc_num_rotate y .C (scNum y) [(scNum y), .C, .C, (.app .S (.app .C .C))]
+  have e17 := sc_C_fire (scNum y) (scNum y) (scNum y) [.C, .C, (.app .S (.app .C .C))]
+  exact e1.trans (e2.trans (e3.trans (e4.trans (e5.trans (e6.trans (e7.trans (e8.trans (e9.trans (e10.trans (e11.trans (e12.trans (e13.trans (e14.trans (e15.trans (e16.trans (e17))))))))))))))))
+
+/-- The big endgame's tail: `S S S C C Y₀ ⟶³ C Y₀ (S C C)`. -/
+theorem sc_tri_end_tail :
+    RS.SC.StepsN 3 (scAppList .S [.S, .S, .C, .C, scTriY]) scTriNfBig := by
+  unfold scTriNfBig scTriY
+  have t1 := sc_S_fire .S .S .C [.C, (.app .S (.app .C .C))]
+  have t2 := sc_S_fire .C (.app .S .C) .C [(.app .S (.app .C .C))]
+  have t3 := sc_C_fire .C (.app (.app .S .C) .C) (.app .S (.app .C .C)) []
+  exact t1.trans (t2.trans (t3))
+
+/-- **THE BIG ENDGAME** (`r = y + 3`): `S N_{y+3} N_{y+2} S X₀ Y₀ ⟶^{6y+27}` a normal form. -/
+theorem sc_tri_end_big (y : Nat) :
+    RS.SC.StepsN (6 * y + 27) (scAppList .S [scNum (y + 3), scNum (y + 2), .S, scTriX, scTriY])
+      scTriNfBig := by
+  have e2 := sc_triple_first y 0 0 [.C, .C, scTriY]
+  rw [Nat.add_zero] at e2
+  have h := (sc_tri_end_head y).trans (e2.trans sc_tri_end_tail)
+  rw [show 24 + (6 * y + 3) = 6 * y + 27 from by omega] at h
+  exact h
+
+/-- **THE `r = 2` ENDGAME**: `S N_2 N_1 S X₀ Y₀ ⟶^{23} C (C (C C)) (S (C C))`, a normal form. -/
+theorem sc_tri_end_two :
+    RS.SC.StepsN 23 (scAppList .S [scNum 2, scNum 1, .S, scTriX, scTriY]) scTriNfTwo := by
+  unfold scTriNfTwo scTriX scTriY
+  have s1 := sc_S_fire (scNum 2) (scNum 1) .S [(.app (.app .C .C) .C), (.app .S (.app .C .C))]
+  have s2 := sc_num_rotate 1 .S (.app (scNum 1) .S) [(.app (.app .C .C) .C), (.app .S (.app .C .C))]
+  have s3 := sc_S_fire (.app (scNum 1) .S) (scNum 1) (.app (.app .C .C) .C) [(.app .S (.app .C .C))]
+  have s4 := sc_num_rotate 0 .S (.app (.app .C .C) .C) [(.app (scNum 1) (.app (.app .C .C) .C)), (.app .S (.app .C .C))]
+  have s5 := sc_S_fire (.app (.app .C .C) .C) .S (.app (scNum 1) (.app (.app .C .C) .C)) [(.app .S (.app .C .C))]
+  have s6 := sc_C_fire .C .C (.app (scNum 1) (.app (.app .C .C) .C)) [(.app .S (.app (scNum 1) (.app (.app .C .C) .C))), (.app .S (.app .C .C))]
+  have s7 := sc_C_fire (.app (scNum 1) (.app (.app .C .C) .C)) .C (.app .S (.app (scNum 1) (.app (.app .C .C) .C))) [(.app .S (.app .C .C))]
+  have s8 := sc_num_rotate 0 (.app (.app .C .C) .C) (.app .S (.app (scNum 1) (.app (.app .C .C) .C))) [.C, (.app .S (.app .C .C))]
+  have s9 := sc_C_fire .C .C (.app .S (.app (scNum 1) (.app (.app .C .C) .C))) [.S, .C, (.app .S (.app .C .C))]
+  have s10 := sc_C_fire (.app .S (.app (scNum 1) (.app (.app .C .C) .C))) .C .S [.C, (.app .S (.app .C .C))]
+  have s11 := sc_S_fire (.app (scNum 1) (.app (.app .C .C) .C)) .S .C [.C, (.app .S (.app .C .C))]
+  have s12 := sc_num_rotate 0 (.app (.app .C .C) .C) .C [(.app .S .C), .C, (.app .S (.app .C .C))]
+  have s13 := sc_C_fire .C .C .C [.S, (.app .S .C), .C, (.app .S (.app .C .C))]
+  have s14 := sc_C_fire .C .C .S [(.app .S .C), .C, (.app .S (.app .C .C))]
+  have s15 := sc_C_fire .S .C (.app .S .C) [.C, (.app .S (.app .C .C))]
+  have s16 := sc_S_fire (.app .S .C) .C .C [(.app .S (.app .C .C))]
+  have s17 := sc_S_fire .C .C (.app .C .C) [(.app .S (.app .C .C))]
+  have s18 := sc_C_fire (.app .C .C) (.app .C (.app .C .C)) (.app .S (.app .C .C)) []
+  have s19 := sc_C_fire .C (.app .S (.app .C .C)) (.app .C (.app .C .C)) []
+  exact s1.trans (s2.trans (s3.trans (s4.trans (s5.trans (s6.trans (s7.trans (s8.trans (s9.trans (s10.trans (s11.trans (s12.trans (s13.trans (s14.trans (s15.trans (s16.trans (s17.trans (s18.trans (s19))))))))))))))))))
+
+/-- `W = C C C (S (C C C)) (S (C C))`. -/
+def scTriW : SCTerm := scAppList scTriX [.app .S scTriX, scTriY]
+
+/-- `V = S (C C) W`. -/
+def scTriV : SCTerm := .app (.app .S (.app .C .C)) scTriW
+
+/-- The `r = 1` loop head `H = W V C`. -/
+def scTriH : SCTerm := scAppList scTriW [scTriV, .C]
+
+/-- `S N_1 S S X₀ Y₀ ⟶⁹ H`. -/
+theorem sc_tri_one_entry :
+    RS.SC.StepsN 9 (scAppList .S [scNum 1, .S, .S, scTriX, scTriY]) scTriH := by
+  unfold scTriH scTriV scTriW scTriX scTriY
+  have p1 := sc_S_fire (scNum 1) .S .S [(.app (.app .C .C) .C), (.app .S (.app .C .C))]
+  have p2 := sc_num_rotate 0 .S (.app .S .S) [(.app (.app .C .C) .C), (.app .S (.app .C .C))]
+  have p3 := sc_S_fire (.app .S .S) .S (.app (.app .C .C) .C) [(.app .S (.app .C .C))]
+  have p4 := sc_S_fire .S (.app (.app .C .C) .C) (.app .S (.app (.app .C .C) .C)) [(.app .S (.app .C .C))]
+  have p5 := sc_S_fire (.app .S (.app (.app .C .C) .C)) (.app (.app (.app .C .C) .C) (.app .S (.app (.app .C .C) .C))) (.app .S (.app .C .C)) []
+  have p6 := sc_S_fire (.app (.app .C .C) .C) (.app .S (.app .C .C)) (.app (.app (.app (.app .C .C) .C) (.app .S (.app (.app .C .C) .C))) (.app .S (.app .C .C))) []
+  have p7 := sc_C_fire .C .C (.app (.app (.app (.app .C .C) .C) (.app .S (.app (.app .C .C) .C))) (.app .S (.app .C .C))) [(.app (.app .S (.app .C .C)) (.app (.app (.app (.app .C .C) .C) (.app .S (.app (.app .C .C) .C))) (.app .S (.app .C .C))))]
+  have p8 := sc_C_fire (.app (.app (.app (.app .C .C) .C) (.app .S (.app (.app .C .C) .C))) (.app .S (.app .C .C))) .C (.app (.app .S (.app .C .C)) (.app (.app (.app (.app .C .C) .C) (.app .S (.app (.app .C .C) .C))) (.app .S (.app .C .C)))) []
+  exact p1.trans (p2.trans (p3.trans (p4.trans (p5.trans (p6.trans (p7.trans (p8)))))))
+
+/-- **THE HEAD-PREFIX REPETITION**: `H ⟶^{13} H V C`. -/
+theorem sc_tri_one_rep : RS.SC.StepsN 13 scTriH (scAppList scTriH [scTriV, .C]) := by
+  unfold scTriH scTriV scTriW scTriX scTriY
+  have c1 := sc_C_fire .C .C (.app .S (.app (.app .C .C) .C)) [(.app .S (.app .C .C)), (.app (.app .S (.app .C .C)) (.app (.app (.app (.app .C .C) .C) (.app .S (.app (.app .C .C) .C))) (.app .S (.app .C .C)))), .C]
+  have c2 := sc_C_fire (.app .S (.app (.app .C .C) .C)) .C (.app .S (.app .C .C)) [(.app (.app .S (.app .C .C)) (.app (.app (.app (.app .C .C) .C) (.app .S (.app (.app .C .C) .C))) (.app .S (.app .C .C)))), .C]
+  have c3 := sc_S_fire (.app (.app .C .C) .C) (.app .S (.app .C .C)) .C [(.app (.app .S (.app .C .C)) (.app (.app (.app (.app .C .C) .C) (.app .S (.app (.app .C .C) .C))) (.app .S (.app .C .C)))), .C]
+  have c4 := sc_C_fire .C .C .C [(.app (.app .S (.app .C .C)) .C), (.app (.app .S (.app .C .C)) (.app (.app (.app (.app .C .C) .C) (.app .S (.app (.app .C .C) .C))) (.app .S (.app .C .C)))), .C]
+  have c5 := sc_C_fire .C .C (.app (.app .S (.app .C .C)) .C) [(.app (.app .S (.app .C .C)) (.app (.app (.app (.app .C .C) .C) (.app .S (.app (.app .C .C) .C))) (.app .S (.app .C .C)))), .C]
+  have c6 := sc_C_fire (.app (.app .S (.app .C .C)) .C) .C (.app (.app .S (.app .C .C)) (.app (.app (.app (.app .C .C) .C) (.app .S (.app (.app .C .C) .C))) (.app .S (.app .C .C)))) [.C]
+  have c7 := sc_S_fire (.app .C .C) .C (.app (.app .S (.app .C .C)) (.app (.app (.app (.app .C .C) .C) (.app .S (.app (.app .C .C) .C))) (.app .S (.app .C .C)))) [.C, .C]
+  have c8 := sc_C_fire .C (.app (.app .S (.app .C .C)) (.app (.app (.app (.app .C .C) .C) (.app .S (.app (.app .C .C) .C))) (.app .S (.app .C .C)))) (.app .C (.app (.app .S (.app .C .C)) (.app (.app (.app (.app .C .C) .C) (.app .S (.app (.app .C .C) .C))) (.app .S (.app .C .C))))) [.C, .C]
+  have c9 := sc_C_fire (.app .C (.app (.app .S (.app .C .C)) (.app (.app (.app (.app .C .C) .C) (.app .S (.app (.app .C .C) .C))) (.app .S (.app .C .C))))) (.app (.app .S (.app .C .C)) (.app (.app (.app (.app .C .C) .C) (.app .S (.app (.app .C .C) .C))) (.app .S (.app .C .C)))) .C [.C]
+  have c10 := sc_C_fire (.app (.app .S (.app .C .C)) (.app (.app (.app (.app .C .C) .C) (.app .S (.app (.app .C .C) .C))) (.app .S (.app .C .C)))) .C (.app (.app .S (.app .C .C)) (.app (.app (.app (.app .C .C) .C) (.app .S (.app (.app .C .C) .C))) (.app .S (.app .C .C)))) [.C]
+  have c11 := sc_S_fire (.app .C .C) (.app (.app (.app (.app .C .C) .C) (.app .S (.app (.app .C .C) .C))) (.app .S (.app .C .C))) (.app (.app .S (.app .C .C)) (.app (.app (.app (.app .C .C) .C) (.app .S (.app (.app .C .C) .C))) (.app .S (.app .C .C)))) [.C, .C]
+  have c12 := sc_C_fire .C (.app (.app .S (.app .C .C)) (.app (.app (.app (.app .C .C) .C) (.app .S (.app (.app .C .C) .C))) (.app .S (.app .C .C)))) (.app (.app (.app (.app (.app .C .C) .C) (.app .S (.app (.app .C .C) .C))) (.app .S (.app .C .C))) (.app (.app .S (.app .C .C)) (.app (.app (.app (.app .C .C) .C) (.app .S (.app (.app .C .C) .C))) (.app .S (.app .C .C))))) [.C, .C]
+  have c13 := sc_C_fire (.app (.app (.app (.app (.app .C .C) .C) (.app .S (.app (.app .C .C) .C))) (.app .S (.app .C .C))) (.app (.app .S (.app .C .C)) (.app (.app (.app (.app .C .C) .C) (.app .S (.app (.app .C .C) .C))) (.app .S (.app .C .C))))) (.app (.app .S (.app .C .C)) (.app (.app (.app (.app .C .C) .C) (.app .S (.app (.app .C .C) .C))) (.app .S (.app .C .C)))) .C [.C]
+  exact c1.trans (c2.trans (c3.trans (c4.trans (c5.trans (c6.trans (c7.trans (c8.trans (c9.trans (c10.trans (c11.trans (c12.trans (c13))))))))))))
+
+/-- A head state that recurs with extra trailing arguments, `t ⟶⁺ t L`, is not strongly normalizing:
+`t M ⟶⁺ t (L ++ M)` for every tail `M`, an infinite reduction. -/
+theorem sc_rep_not_sn {t : SCTerm} {L : List SCTerm} {n : Nat}
+    (h : RS.SC.StepsN (n + 1) t (scAppList t L)) : ¬ SCSN t := by
+  have key : ∀ u, SCSN u → ∀ (m : Nat) (M : List SCTerm), RS.SC.StepsN m u (scAppList t M) → False := by
+    intro u hu
+    induction hu with
+    | intro x _ ih =>
+        intro m M hm
+        have h' := scStepsN_appList M h
+        rw [← scAppList_append] at h'
+        obtain ⟨b, s, rest⟩ := sc_stepsN_succ_inv (k := m + n) (hm.trans h')
+        exact ih b s (m + n) (L ++ M) rest
+  exact fun hs => key t hs 0 [] (@RS.StepsN.refl RS.SC t)
+
+/-- A term reaching a head-prefix repetition is not weakly normalizing (by conservation). -/
+theorem sc_not_wn_of_rep {t u : SCTerm} {L : List SCTerm} {n : Nat} (h : RS.SC.Steps t u)
+    (hr : RS.SC.StepsN (n + 1) u (scAppList u L)) : ¬ SCWN t :=
+  fun hwn => sc_rep_not_sn hr (scSN_of_wn_reduct h hwn)
+
+/-- **THE `r = 1` ENDGAME DIVERGES**: `S N_1 S S X₀ Y₀` has no normal form. -/
+theorem sc_tri_end_one : ¬ SCWN (scAppList .S [scNum 1, .S, .S, scTriX, scTriY]) :=
+  sc_not_wn_of_rep (n := 12) sc_tri_one_entry.toSteps sc_tri_one_rep
+
+/-- **THE TRIANGULAR TESTER** (Stage 408): on and above the parabola, `Q0(a, T(a) + 2a + r + 1)`
+normalizes exactly when `r ≠ 0` — for every `a`. -/
+theorem sc_tri_tester (a r : Nat) : SCWN (scQ0 a (scTri a + 2 * a + r + 1)) ↔ r ≠ 0 := by
+  match r with
+  | 0 =>
+      refine ⟨fun hwn => absurd hwn ?_, fun h => absurd rfl h⟩
+      exact sc_not_wn_of_rep (n := 12) ((sc_tri_descent a 0).trans sc_tri_one_entry).toSteps
+        sc_tri_one_rep
+  | 1 =>
+      refine ⟨fun _ => Nat.one_ne_zero, fun _ => ?_⟩
+      exact ⟨scTriNfTwo, ((sc_tri_descent a 1).trans sc_tri_end_two).toSteps, scTriNfTwo_normal⟩
+  | y + 2 =>
+      refine ⟨fun _ => Nat.succ_ne_zero _, fun _ => ?_⟩
+      exact ⟨scTriNfBig, ((sc_tri_descent a (y + 2)).trans (sc_tri_end_big y)).toSteps,
+        scTriNfBig_normal⟩
+
+/-- **THE COLUMN MAXIMUM**: in every column `a`, `Q0(a, T(a) + 2a + 1)` diverges and `Q0(a, d)` halts for
+every larger `d` — the largest divergent `d` grows quadratically in `a`. -/
+theorem sc_tri_column (a : Nat) :
+    ¬ SCWN (scQ0 a (scTri a + 2 * a + 1)) ∧
+      ∀ d, scTri a + 2 * a + 1 < d → SCWN (scQ0 a d) := by
+  refine ⟨fun hwn => ?_, fun d hd => ?_⟩
+  · have h := (sc_tri_tester a 0).mp
+    rw [Nat.add_zero] at h
+    exact h hwn rfl
+  · obtain ⟨r, rfl⟩ : ∃ r, d = scTri a + 2 * a + (r + 1) + 1 := ⟨d - (scTri a + 2 * a + 2), by omega⟩
+    exact (sc_tri_tester a (r + 1)).mpr (Nat.succ_ne_zero r)
+
+-- #### Stage 408, part 2: BELOW THE PARABOLA — the full characterization.
+-- Write `D(x, k) = S N_{x+1} N_x N_k R₀` (`scTriD`; the descent state, `R₀ = [C C C, S (C C)]`) and
+-- `Z(B, C) = S S N_B N_C R₀` (`scTriZ`). A legal round is `D(k + 2 + z, k + 1) ⟶ D(z, k)`. When the round is
+-- illegal (`x ≤ k`, counter `k`):
+--  · for `k ≥ 4` the run leaves the descent through ≤ 4 generic macro steps
+--    `S N_{A+1} N_B N_{C+1} R ⟶⁵ N_B N_{C+1} N_A N_C R` (`sc_tri_pre`) plus a triple countdown each, and lands
+--    on some `Z(B, C)` with `B ≤ C` (`sc_tri_exit`), and every such `Z` HALTS (`sc_tri_z_halts`: five uniform
+--    chains and three small cases);
+--  · for `k ≤ 3` the nine exits are fixed terms, decided by a verified leftmost-outermost runner (`scLORun`,
+--    `scLORun_sound`): four head-prefix repetitions (`k = 1, x = 0`; `k = 2, x ∈ {0, 1}`; `k = 3, x = 2`) and
+--    five normal forms.
+-- By induction on the counter (`sc_tri_fate`): `SCWN (D(x, k)) ↔ ¬ scTriDiv x k`, where `scTriDiv x k` says
+-- `x + 1 − T(k) − k ∈ {1, −1, −3, −4, −6}`. Hence (`sc_tri_full`) for EVERY `a < d`:
+-- `Q0(a, d)` diverges exactly when `d − T(a) − 2a ∈ {1, −1, −3, −4, −6}` (the probe's rule, with no small-a
+-- exceptions on `a < d`).
+
+/-- WN pushes forward along reachability (conservation: a reduct of a WN term is SN, hence WN). -/
+theorem sc_wn_reduct {t u : SCTerm} (h : RS.SC.Steps t u) (ht : SCWN t) : SCWN u := by
+  obtain ⟨n, hn, hnf⟩ := scSN_wn (scSN_of_wn_reduct h ht)
+  exact ⟨n, hn, scSucc_nil_of_normal hnf⟩
+
+/-- Reachability preserves weak normalization in both directions. -/
+theorem sc_wn_iff_of_steps {t u : SCTerm} (h : RS.SC.Steps t u) : SCWN t ↔ SCWN u :=
+  ⟨sc_wn_reduct h, scWN_of_steps h⟩
+
+/-- A leftmost-outermost runner with fuel: the number of steps taken and the term reached. -/
+def scLORun : Nat → SCTerm → Nat × SCTerm
+  | 0, t => (0, t)
+  | n + 1, t =>
+      match scSucc t with
+      | [] => (0, t)
+      | u :: _ => ((scLORun n u).1 + 1, (scLORun n u).2)
+
+/-- The runner is a reduction. -/
+theorem scLORun_sound : ∀ (n : Nat) (t : SCTerm), RS.SC.StepsN (scLORun n t).1 t (scLORun n t).2
+  | 0, t => @RS.StepsN.refl RS.SC t
+  | n + 1, t => by
+      unfold scLORun
+      split
+      · exact @RS.StepsN.refl RS.SC t
+      · next u l h =>
+          have hu : u ∈ scSucc t := by rw [h]; exact List.Mem.head l
+          exact RS.StepsN.tail (scSucc_sound hu) (scLORun_sound n u)
+
+/-- A run ending on a normal form certifies weak normalization. -/
+theorem sc_wn_of_run {t : SCTerm} (n : Nat) (h : scSucc (scLORun n t).2 = []) : SCWN t :=
+  ⟨_, (scLORun_sound n t).toSteps, h⟩
+
+/-- A run reaching a head-prefix repetition certifies non-normalization. -/
+theorem sc_not_wn_of_run_rep {t : SCTerm} (i m : Nat) (L : List SCTerm)
+    (h : scLORun (m + 1) (scLORun i t).2 = (m + 1, scAppList (scLORun i t).2 L)) : ¬ SCWN t := by
+  have hs := scLORun_sound (m + 1) (scLORun i t).2
+  rw [h] at hs
+  exact sc_not_wn_of_rep (scLORun_sound i t).toSteps hs
+
+/-- The descent state `D(x, k) = S N_{x+1} N_x N_k (C C C) (S (C C))`. -/
+def scTriD (x k : Nat) : SCTerm := scAppList .S [scNum (x + 1), scNum x, scNum k, scTriX, scTriY]
+
+/-- The exit state `Z(B, C) = S S N_B N_C (C C C) (S (C C))`. -/
+def scTriZ (B C : Nat) : SCTerm := scAppList .S [.S, scNum B, scNum C, scTriX, scTriY]
+
+/-- The divergence rule for `D(x, k)`: `x + 1 − T(k) − k ∈ {1, −1, −3, −4, −6}`. -/
+def scTriDiv (x k : Nat) : Prop :=
+  x = scTri k + k ∨ x + 2 = scTri k + k ∨ x + 4 = scTri k + k ∨ x + 5 = scTri k + k ∨
+    x + 7 = scTri k + k
+
+/-- The generic macro prefix `S N_{A+1} N_B N_{C+1} R ⟶⁵ N_B N_{C+1} N_A N_C R`. -/
+theorem sc_tri_pre (A B C : Nat) (R : List SCTerm) :
+    RS.SC.StepsN 5 (scAppList .S (scNum (A + 1) :: scNum B :: scNum (C + 1) :: R))
+      (scAppList (scNum B) (scNum (C + 1) :: scNum A :: scNum C :: R)) :=
+  (sc_S_fire (scNum (A + 1)) (scNum B) (scNum (C + 1)) R).trans
+    ((sc_num_rotate A (scNum (C + 1)) (.app (scNum B) (scNum (C + 1))) R).trans
+      (sc_num_rotate C (.app (scNum B) (scNum (C + 1))) (scNum A) R))
+
+/-- The tail `S S S C Y₀ ⟶² C Y₀ (S C Y₀)`, a normal form. -/
+def scTriNfS : SCTerm := .app (.app .C scTriY) (.app (.app .S .C) scTriY)
+
+theorem scTriNfS_normal : scSucc scTriNfS = [] := rfl
+
+theorem sc_tri_sssc : RS.SC.StepsN 2 (scAppList .S [.S, .S, .C, scTriY]) scTriNfS := by
+  unfold scTriNfS scTriY
+  have e1 := sc_S_fire .S .S .C [(.app .S (.app .C .C))]
+  have e2 := sc_S_fire .C (.app .S .C) (.app .S (.app .C .C)) []
+  exact e1.trans (e2)
+
+/-- `Z(0, c+2) ⟶^{18} N_c N_c N_c C Y₀`. -/
+theorem sc_tri_z0_head (c : Nat) :
+    RS.SC.StepsN 18 (scTriZ 0 (c + 2)) (scAppList (scNum c) [scNum c, scNum c, .C, scTriY]) := by
+  unfold scTriZ scTriX scTriY
+  have e1 := sc_S_fire .S .S (scNum (c + 2)) [(.app (.app .C .C) .C), (.app .S (.app .C .C))]
+  have e2 := sc_S_fire (scNum (c + 2)) (.app .S (scNum (c + 2))) (.app (.app .C .C) .C) [(.app .S (.app .C .C))]
+  have e3 := sc_num_rotate (c + 1) (.app (.app .C .C) .C) (.app (.app .S (scNum (c + 2))) (.app (.app .C .C) .C)) [(.app .S (.app .C .C))]
+  have e4 := sc_C_fire .C .C (.app (.app .S (scNum (c + 2))) (.app (.app .C .C) .C)) [(scNum (c + 1)), (.app .S (.app .C .C))]
+  have e5 := sc_C_fire (.app (.app .S (scNum (c + 2))) (.app (.app .C .C) .C)) .C (scNum (c + 1)) [(.app .S (.app .C .C))]
+  have e6 := sc_S_fire (scNum (c + 2)) (.app (.app .C .C) .C) (scNum (c + 1)) [.C, (.app .S (.app .C .C))]
+  have e7 := sc_num_rotate (c + 1) (scNum (c + 1)) (.app (.app (.app .C .C) .C) (scNum (c + 1))) [.C, (.app .S (.app .C .C))]
+  have e8 := sc_num_rotate c (.app (.app (.app .C .C) .C) (scNum (c + 1))) (scNum (c + 1)) [.C, (.app .S (.app .C .C))]
+  have e9 := sc_C_fire .C .C (scNum (c + 1)) [(scNum (c + 1)), (scNum c), .C, (.app .S (.app .C .C))]
+  have e10 := sc_C_fire (scNum (c + 1)) .C (scNum (c + 1)) [(scNum c), .C, (.app .S (.app .C .C))]
+  have e11 := sc_num_rotate c (scNum (c + 1)) .C [(scNum c), .C, (.app .S (.app .C .C))]
+  have e12 := sc_num_rotate c .C (scNum c) [(scNum c), .C, (.app .S (.app .C .C))]
+  have e13 := sc_C_fire (scNum c) (scNum c) (scNum c) [.C, (.app .S (.app .C .C))]
+  exact e1.trans (e2.trans (e3.trans (e4.trans (e5.trans (e6.trans (e7.trans (e8.trans (e9.trans (e10.trans (e11.trans (e12.trans (e13))))))))))))
+
+/-- `Z(1, c+2) ⟶^{20} N_c N_c N_c C Y₀`. -/
+theorem sc_tri_z1_head (c : Nat) :
+    RS.SC.StepsN 20 (scTriZ 1 (c + 2)) (scAppList (scNum c) [scNum c, scNum c, .C, scTriY]) := by
+  unfold scTriZ scTriX scTriY
+  have e1 := sc_S_fire .S (scNum 1) (scNum (c + 2)) [(.app (.app .C .C) .C), (.app .S (.app .C .C))]
+  have e2 := sc_S_fire (scNum (c + 2)) (.app (scNum 1) (scNum (c + 2))) (.app (.app .C .C) .C) [(.app .S (.app .C .C))]
+  have e3 := sc_num_rotate (c + 1) (.app (.app .C .C) .C) (.app (.app (scNum 1) (scNum (c + 2))) (.app (.app .C .C) .C)) [(.app .S (.app .C .C))]
+  have e4 := sc_C_fire .C .C (.app (.app (scNum 1) (scNum (c + 2))) (.app (.app .C .C) .C)) [(scNum (c + 1)), (.app .S (.app .C .C))]
+  have e5 := sc_C_fire (.app (.app (scNum 1) (scNum (c + 2))) (.app (.app .C .C) .C)) .C (scNum (c + 1)) [(.app .S (.app .C .C))]
+  have e6 := sc_num_rotate 0 (scNum (c + 2)) (.app (.app .C .C) .C) [(scNum (c + 1)), .C, (.app .S (.app .C .C))]
+  have e7 := sc_num_rotate (c + 1) (.app (.app .C .C) .C) .S [(scNum (c + 1)), .C, (.app .S (.app .C .C))]
+  have e8 := sc_C_fire .C .C .S [(scNum (c + 1)), (scNum (c + 1)), .C, (.app .S (.app .C .C))]
+  have e9 := sc_C_fire .S .C (scNum (c + 1)) [(scNum (c + 1)), .C, (.app .S (.app .C .C))]
+  have e10 := sc_S_fire (scNum (c + 1)) .C (scNum (c + 1)) [.C, (.app .S (.app .C .C))]
+  have e11 := sc_num_rotate c (scNum (c + 1)) (.app .C (scNum (c + 1))) [.C, (.app .S (.app .C .C))]
+  have e12 := sc_num_rotate c (.app .C (scNum (c + 1))) (scNum c) [.C, (.app .S (.app .C .C))]
+  have e13 := sc_C_fire (scNum (c + 1)) (scNum c) (scNum c) [.C, (.app .S (.app .C .C))]
+  have e14 := sc_num_rotate c (scNum c) (scNum c) [.C, (.app .S (.app .C .C))]
+  exact e1.trans (e2.trans (e3.trans (e4.trans (e5.trans (e6.trans (e7.trans (e8.trans (e9.trans (e10.trans (e11.trans (e12.trans (e13.trans (e14)))))))))))))
+
+/-- The tie tail: `N_c N_c N_c C Y₀ ⟶^{6c+2}` a normal form. -/
+theorem sc_tri_tie_tail (c : Nat) :
+    RS.SC.StepsN (6 * c + 2) (scAppList (scNum c) [scNum c, scNum c, .C, scTriY]) scTriNfS :=
+  (sc_triple_first c 0 0 [.C, scTriY]).trans sc_tri_sssc
+
+/-- `Z(b+2, b+u+3) ⟶^{17} N_b N_{b+u+2} N_{b+u+1} C Y₀`. -/
+theorem sc_tri_zgen_head (b u : Nat) :
+    RS.SC.StepsN 17 (scTriZ (b + 2) (b + u + 3))
+      (scAppList (scNum b) [scNum (b + u + 2), scNum (b + u + 1), .C, scTriY]) := by
+  unfold scTriZ scTriX scTriY
+  have e1 := sc_S_fire .S (scNum (b + 2)) (scNum (b + u + 3)) [(.app (.app .C .C) .C), (.app .S (.app .C .C))]
+  have e2 := sc_S_fire (scNum (b + u + 3)) (.app (scNum (b + 2)) (scNum (b + u + 3))) (.app (.app .C .C) .C) [(.app .S (.app .C .C))]
+  have e3 := sc_num_rotate (b + u + 2) (.app (.app .C .C) .C) (.app (.app (scNum (b + 2)) (scNum (b + u + 3))) (.app (.app .C .C) .C)) [(.app .S (.app .C .C))]
+  have e4 := sc_C_fire .C .C (.app (.app (scNum (b + 2)) (scNum (b + u + 3))) (.app (.app .C .C) .C)) [(scNum (b + u + 2)), (.app .S (.app .C .C))]
+  have e5 := sc_C_fire (.app (.app (scNum (b + 2)) (scNum (b + u + 3))) (.app (.app .C .C) .C)) .C (scNum (b + u + 2)) [(.app .S (.app .C .C))]
+  have e6 := sc_num_rotate (b + 1) (scNum (b + u + 3)) (.app (.app .C .C) .C) [(scNum (b + u + 2)), .C, (.app .S (.app .C .C))]
+  have e7 := sc_num_rotate (b + u + 2) (.app (.app .C .C) .C) (scNum (b + 1)) [(scNum (b + u + 2)), .C, (.app .S (.app .C .C))]
+  have e8 := sc_C_fire .C .C (scNum (b + 1)) [(scNum (b + u + 2)), (scNum (b + u + 2)), .C, (.app .S (.app .C .C))]
+  have e9 := sc_C_fire (scNum (b + 1)) .C (scNum (b + u + 2)) [(scNum (b + u + 2)), .C, (.app .S (.app .C .C))]
+  have e10 := sc_num_rotate b (scNum (b + u + 2)) .C [(scNum (b + u + 2)), .C, (.app .S (.app .C .C))]
+  have e11 := sc_num_rotate (b + u + 1) .C (scNum b) [(scNum (b + u + 2)), .C, (.app .S (.app .C .C))]
+  have e12 := sc_C_fire (scNum b) (scNum (b + u + 1)) (scNum (b + u + 2)) [.C, (.app .S (.app .C .C))]
+  exact e1.trans (e2.trans (e3.trans (e4.trans (e5.trans (e6.trans (e7.trans (e8.trans (e9.trans (e10.trans (e11.trans (e12)))))))))))
+
+/-- The generic tail's normal form `C (C N_u N_u) N_u`. -/
+def scTriNfG (u : Nat) : SCTerm := scAppList .C [scAppList .C [scNum u, scNum u], scNum u]
+
+theorem scTriNfG_normal (u : Nat) : scSucc (scTriNfG u) = [] :=
+  scSucc_2spine_nil (.inr rfl) (scSucc_2spine_nil (.inr rfl) (scNum_normal u) (scNum_normal u))
+    (scNum_normal u)
+
+/-- `S N_{u+2} N_{u+1} C Y₀ ⟶^{10} C (C N_u N_u) N_u`. -/
+theorem sc_tri_zgen_tail (u : Nat) :
+    RS.SC.StepsN 10 (scAppList .S [scNum (u + 2), scNum (u + 1), .C, scTriY]) (scTriNfG u) := by
+  have h : RS.SC.StepsN 9 (scAppList .S [scNum (u + 2), scNum (u + 1), .C, scTriY])
+      (scAppList .C [.app (scNum (u + 1)) (scNum u), scNum u]) := by
+    unfold scTriY
+    have e1 := sc_S_fire (scNum (u + 2)) (scNum (u + 1)) .C [(.app .S (.app .C .C))]
+    have e2 := sc_num_rotate (u + 1) .C (.app (scNum (u + 1)) .C) [(.app .S (.app .C .C))]
+    have e3 := sc_C_fire (.app (scNum (u + 1)) .C) (scNum (u + 1)) (.app .S (.app .C .C)) []
+    have e4 := sc_num_rotate u .C (.app .S (.app .C .C)) [(scNum (u + 1))]
+    have e5 := sc_C_fire (.app .S (.app .C .C)) (scNum u) (scNum (u + 1)) []
+    have e6 := sc_S_fire (.app .C .C) (scNum (u + 1)) (scNum u) []
+    have e7 := sc_C_fire .C (scNum u) (.app (scNum (u + 1)) (scNum u)) []
+    exact e1.trans (e2.trans (e3.trans (e4.trans (e5.trans (e6.trans (e7))))))
+  have s : SCStep (scAppList .C [.app (scNum (u + 1)) (scNum u), scNum u]) (scTriNfG u) :=
+    SCStep.appL (SCStep.appR (SCStep.C_red .C (scNum u) (scNum u)))
+  exact h.trans (RS.StepsN.tail s (@RS.StepsN.refl RS.SC _))
+
+/-- `Z(b+2, b+2) ⟶^{17} N_b N_{b+1} N_b C Y₀`. -/
+theorem sc_tri_zeq_head (b : Nat) :
+    RS.SC.StepsN 17 (scTriZ (b + 2) (b + 2))
+      (scAppList (scNum b) [scNum (b + 1), scNum b, .C, scTriY]) := by
+  unfold scTriZ scTriX scTriY
+  have e1 := sc_S_fire .S (scNum (b + 2)) (scNum (b + 2)) [(.app (.app .C .C) .C), (.app .S (.app .C .C))]
+  have e2 := sc_S_fire (scNum (b + 2)) (.app (scNum (b + 2)) (scNum (b + 2))) (.app (.app .C .C) .C) [(.app .S (.app .C .C))]
+  have e3 := sc_num_rotate (b + 1) (.app (.app .C .C) .C) (.app (.app (scNum (b + 2)) (scNum (b + 2))) (.app (.app .C .C) .C)) [(.app .S (.app .C .C))]
+  have e4 := sc_C_fire .C .C (.app (.app (scNum (b + 2)) (scNum (b + 2))) (.app (.app .C .C) .C)) [(scNum (b + 1)), (.app .S (.app .C .C))]
+  have e5 := sc_C_fire (.app (.app (scNum (b + 2)) (scNum (b + 2))) (.app (.app .C .C) .C)) .C (scNum (b + 1)) [(.app .S (.app .C .C))]
+  have e6 := sc_num_rotate (b + 1) (scNum (b + 2)) (.app (.app .C .C) .C) [(scNum (b + 1)), .C, (.app .S (.app .C .C))]
+  have e7 := sc_num_rotate (b + 1) (.app (.app .C .C) .C) (scNum (b + 1)) [(scNum (b + 1)), .C, (.app .S (.app .C .C))]
+  have e8 := sc_C_fire .C .C (scNum (b + 1)) [(scNum (b + 1)), (scNum (b + 1)), .C, (.app .S (.app .C .C))]
+  have e9 := sc_C_fire (scNum (b + 1)) .C (scNum (b + 1)) [(scNum (b + 1)), .C, (.app .S (.app .C .C))]
+  have e10 := sc_num_rotate b (scNum (b + 1)) .C [(scNum (b + 1)), .C, (.app .S (.app .C .C))]
+  have e11 := sc_num_rotate b .C (scNum b) [(scNum (b + 1)), .C, (.app .S (.app .C .C))]
+  have e12 := sc_C_fire (scNum b) (scNum b) (scNum (b + 1)) [.C, (.app .S (.app .C .C))]
+  exact e1.trans (e2.trans (e3.trans (e4.trans (e5.trans (e6.trans (e7.trans (e8.trans (e9.trans (e10.trans (e11.trans (e12)))))))))))
+
+/-- The equal tail's normal form `C S (S (C C) S)`. -/
+def scTriNfE : SCTerm := .app (.app .C .S) (.app scTriY .S)
+
+theorem scTriNfE_normal : scSucc scTriNfE = [] := rfl
+
+/-- `S N_1 S C Y₀ ⟶⁵ C S (Y₀ S)`. -/
+theorem sc_tri_zeq_tail : RS.SC.StepsN 5 (scAppList .S [scNum 1, .S, .C, scTriY]) scTriNfE := by
+  unfold scTriNfE scTriY
+  have e1 := sc_S_fire (scNum 1) .S .C [(.app .S (.app .C .C))]
+  have e2 := sc_num_rotate 0 .C (.app .S .C) [(.app .S (.app .C .C))]
+  have e3 := sc_C_fire (.app .S .C) .S (.app .S (.app .C .C)) []
+  have e4 := sc_S_fire .C (.app .S (.app .C .C)) .S []
+  exact e1.trans (e2.trans (e3.trans (e4)))
+
+/-- **EVERY EXIT STATE HALTS**: `Z(B, C)` is weakly normalizing whenever `B ≤ C`. -/
+theorem sc_tri_z_halts (B C : Nat) (h : B ≤ C) : SCWN (scTriZ B C) := by
+  match B, C, h with
+  | 0, 0, _ => exact sc_wn_of_run 40 rfl
+  | 0, 1, _ => exact sc_wn_of_run 40 rfl
+  | 0, c + 2, _ => exact ⟨_, ((sc_tri_z0_head c).trans (sc_tri_tie_tail c)).toSteps, scTriNfS_normal⟩
+  | 1, 1, _ => exact sc_wn_of_run 40 rfl
+  | 1, c + 2, _ => exact ⟨_, ((sc_tri_z1_head c).trans (sc_tri_tie_tail c)).toSteps, scTriNfS_normal⟩
+  | b + 2, C, h =>
+      rcases Nat.lt_or_ge (b + 2) C with hlt | hge
+      · obtain ⟨u, rfl⟩ : ∃ u, C = b + u + 3 := ⟨C - b - 3, by omega⟩
+        have e2 := sc_triple_first b (u + 2) (u + 1) [.C, scTriY]
+        rw [show b + (u + 2) = b + u + 2 from by omega, show b + (u + 1) = b + u + 1 from by omega]
+          at e2
+        exact ⟨_, ((sc_tri_zgen_head b u).trans (e2.trans (sc_tri_zgen_tail u))).toSteps,
+          scTriNfG_normal u⟩
+      · obtain rfl : C = b + 2 := by omega
+        have e2 := sc_triple_first b 1 0 [.C, scTriY]
+        exact ⟨_, ((sc_tri_zeq_head b).trans (e2.trans sc_tri_zeq_tail)).toSteps, scTriNfE_normal⟩
+  | 1, 0, h => exact absurd h (by omega)
+
+/-- **THE EXITS** (counter `K + 4`, illegal round `x ≤ K + 4`): `D(x, K+4)` reaches some `Z(B, C)`, `B ≤ C`. -/
+theorem sc_tri_exit (K x : Nat) (hx : x ≤ K + 4) :
+    ∃ B C, B ≤ C ∧ RS.SC.Steps (scTriD x (K + 4)) (scTriZ B C) := by
+  unfold scTriD scTriZ
+  rcases Nat.lt_or_ge x 2 with h2 | h2
+  · match x, h2 with
+    | 0, _ =>
+        have e1 := sc_tri_pre 0 0 (K + 3) [scTriX, scTriY]
+        have e2 := sc_tri_pre (K + 3) 0 (K + 2) [scTriX, scTriY]
+        have e3 := sc_tri_pre (K + 2) (K + 3) (K + 1) [scTriX, scTriY]
+        have e4 := sc_triple_second (K + 2) 0 0 (scNum (K + 1) :: [scTriX, scTriY])
+        exact ⟨0, K + 1, Nat.zero_le _, (e1.trans (e2.trans (e3.trans e4))).toSteps⟩
+    | 1, _ =>
+        have e1 := sc_tri_pre 1 1 (K + 3) [scTriX, scTriY]
+        have e2 := sc_triple_first 1 (K + 3) 0 (scNum (K + 3) :: [scTriX, scTriY])
+        rw [show 1 + (K + 3) = K + 4 from by omega] at e2
+        have e3 := sc_tri_pre (K + 2) 0 (K + 2) [scTriX, scTriY]
+        have e4 := sc_tri_pre (K + 2) (K + 2) (K + 1) [scTriX, scTriY]
+        have e5 := sc_triple_first (K + 2) 0 0 (scNum (K + 1) :: [scTriX, scTriY])
+        exact ⟨0, K + 1, Nat.zero_le _,
+          (e1.trans (e2.trans (e3.trans (e4.trans e5)))).toSteps⟩
+  · rcases Nat.lt_or_ge x (K + 3) with h3 | h3
+    · obtain ⟨q, w, rfl, rfl⟩ : ∃ q w, x = q + 2 ∧ K = q + w := ⟨x - 2, K + 2 - x, by omega, by omega⟩
+      have e1 := sc_tri_pre (q + 2) (q + 2) (q + w + 3) [scTriX, scTriY]
+      have e2 := sc_triple_first (q + 2) (w + 2) 0 (scNum (q + w + 3) :: [scTriX, scTriY])
+      rw [show q + 2 + (w + 2) = q + w + 4 from by omega] at e2
+      have e3 := sc_tri_pre (w + 1) 0 (q + w + 2) [scTriX, scTriY]
+      have e4 := sc_tri_pre (q + w + 2) (w + 1) (q + w + 1) [scTriX, scTriY]
+      have e5 := sc_triple_first (w + 1) (q + 1) (q + 1) (scNum (q + w + 1) :: [scTriX, scTriY])
+      rw [show w + 1 + (q + 1) = q + w + 2 from by omega] at e5
+      have e6 := sc_tri_pre q (q + 1) (q + w) [scTriX, scTriY]
+      have e7 := sc_triple_third q 0 w (scNum (q + w) :: [scTriX, scTriY])
+      exact ⟨w, q + w, Nat.le_add_left w q,
+        (e1.trans (e2.trans (e3.trans (e4.trans (e5.trans (e6.trans e7)))))).toSteps⟩
+    · rcases Nat.lt_or_ge x (K + 4) with h4 | h4
+      · obtain rfl : x = K + 3 := by omega
+        have e1 := sc_tri_pre (K + 3) (K + 3) (K + 3) [scTriX, scTriY]
+        have e2 := sc_triple_first (K + 3) 1 0 (scNum (K + 3) :: [scTriX, scTriY])
+        have e3 := sc_tri_pre 0 0 (K + 2) [scTriX, scTriY]
+        have e4 := sc_tri_pre (K + 2) 0 (K + 1) [scTriX, scTriY]
+        have e5 := sc_tri_pre (K + 1) (K + 2) K [scTriX, scTriY]
+        have e6 := sc_triple_second (K + 1) 0 0 (scNum K :: [scTriX, scTriY])
+        exact ⟨0, K, Nat.zero_le _,
+          (e1.trans (e2.trans (e3.trans (e4.trans (e5.trans e6))))).toSteps⟩
+      · obtain rfl : x = K + 4 := by omega
+        have e1 := sc_tri_pre (K + 4) (K + 4) (K + 3) [scTriX, scTriY]
+        have e2 := sc_triple_first (K + 4) 0 0 (scNum (K + 3) :: [scTriX, scTriY])
+        exact ⟨0, K + 3, Nat.zero_le _, (e1.trans e2).toSteps⟩
+
+theorem scTri_zero : scTri 0 = 0 := rfl
+theorem scTri_one : scTri 1 = 1 := rfl
+theorem scTri_two : scTri 2 = 3 := rfl
+theorem scTri_three : scTri 3 = 6 := rfl
+
+/-- Unfolding `T` four times: `T(j+4) = T(j) + 4j + 10`. -/
+theorem scTri_add_four (j : Nat) : scTri (j + 4) = scTri j + (j + 1) + (j + 2) + (j + 3) + (j + 4) :=
+  rfl
+
+/-- A legal round preserves the divergence rule: `T(k+1) + (k+1) = T(k) + k + (k + 2)`. -/
+theorem scTriDiv_round (k z : Nat) : scTriDiv (k + 2 + z) (k + 1) ↔ scTriDiv z k := by
+  unfold scTriDiv
+  rw [show scTri (k + 1) = scTri k + (k + 1) from rfl]
+  constructor
+  · intro h
+    rcases h with h | h | h | h | h
+    · exact Or.inl (by omega)
+    · exact Or.inr (Or.inl (by omega))
+    · exact Or.inr (Or.inr (Or.inl (by omega)))
+    · exact Or.inr (Or.inr (Or.inr (Or.inl (by omega))))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (by omega))))
+  · intro h
+    rcases h with h | h | h | h | h
+    · exact Or.inl (by omega)
+    · exact Or.inr (Or.inl (by omega))
+    · exact Or.inr (Or.inr (Or.inl (by omega)))
+    · exact Or.inr (Or.inr (Or.inr (Or.inl (by omega))))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (by omega))))
+
+/-- The rule in the coordinates of `Q0`: `d = a + x + 1`, offsets of `d − T(a) − 2a`. -/
+theorem scTriDiv_entry (a x : Nat) : scTriDiv x a ↔
+    (a + x + 1 = scTri a + 2 * a + 1 ∨ a + x + 1 + 1 = scTri a + 2 * a ∨
+      a + x + 1 + 3 = scTri a + 2 * a ∨ a + x + 1 + 4 = scTri a + 2 * a ∨
+      a + x + 1 + 6 = scTri a + 2 * a) := by
+  unfold scTriDiv
+  constructor
+  · intro h
+    rcases h with h | h | h | h | h
+    · exact Or.inl (by omega)
+    · exact Or.inr (Or.inl (by omega))
+    · exact Or.inr (Or.inr (Or.inl (by omega)))
+    · exact Or.inr (Or.inr (Or.inr (Or.inl (by omega))))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (by omega))))
+  · intro h
+    rcases h with h | h | h | h | h
+    · exact Or.inl (by omega)
+    · exact Or.inr (Or.inl (by omega))
+    · exact Or.inr (Or.inr (Or.inl (by omega)))
+    · exact Or.inr (Or.inr (Or.inr (Or.inl (by omega))))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (by omega))))
+
+/-- **THE FATE OF A DESCENT STATE**: `D(x, k)` normalizes exactly when `¬ scTriDiv x k` — by induction on
+the counter `k`. -/
+theorem sc_tri_fate : ∀ (k x : Nat), SCWN (scTriD x k) ↔ ¬ scTriDiv x k
+  | 0, x => by
+      unfold scTriDiv
+      match x with
+      | 0 =>
+          refine ⟨fun hwn => absurd hwn ?_, fun h => absurd (Or.inl rfl) h⟩
+          exact sc_not_wn_of_rep (n := 12) sc_tri_one_entry.toSteps sc_tri_one_rep
+      | 1 =>
+          refine ⟨fun _ => by rw [scTri_zero]; omega, fun _ => ?_⟩
+          exact ⟨scTriNfTwo, sc_tri_end_two.toSteps, scTriNfTwo_normal⟩
+      | y + 2 =>
+          refine ⟨fun _ => by rw [scTri_zero]; omega, fun _ => ?_⟩
+          exact ⟨scTriNfBig, (sc_tri_end_big y).toSteps, scTriNfBig_normal⟩
+  | k + 1, x => by
+      rcases Nat.lt_or_ge x (k + 2) with hx | hx
+      · -- the round at counter `k + 1` is illegal: an exit
+        match k, x, hx with
+        | 0, 0, _ => exact ⟨fun hwn => absurd hwn (sc_not_wn_of_run_rep 14 12 [(.app (.app .S (.app .C .C)) (.app (.app (.app (.app .C .C) .C) (.app .S (.app (.app .C .C) .C))) (.app .S (.app .C .C)))), .C] rfl),
+            fun h => absurd (Or.inr (Or.inl rfl)) h⟩
+        | 0, 1, _ => exact ⟨fun _ => by unfold scTriDiv; rw [scTri_one]; omega,
+            fun _ => sc_wn_of_run 40 rfl⟩
+        | 1, 0, _ => exact ⟨fun hwn => absurd hwn (sc_not_wn_of_run_rep 40 6 [(.app (.app .S (.app .C .C)) (.app .C (.app .S (.app .C .C))))] rfl),
+            fun h => absurd (Or.inr (Or.inr (Or.inr (Or.inl rfl)))) h⟩
+        | 1, 1, _ => exact ⟨fun hwn => absurd hwn (sc_not_wn_of_run_rep 25 12 [(.app (.app .S (.app .C .C)) (.app (.app (.app (.app .C .C) .C) (.app .S (.app (.app .C .C) .C))) (.app .S (.app .C .C)))), .C] rfl),
+            fun h => absurd (Or.inr (Or.inr (Or.inl rfl))) h⟩
+        | 1, 2, _ => exact ⟨fun _ => by unfold scTriDiv; rw [scTri_two]; omega,
+            fun _ => sc_wn_of_run 40 rfl⟩
+        | 2, 0, _ => exact ⟨fun _ => by unfold scTriDiv; rw [scTri_three]; omega,
+            fun _ => sc_wn_of_run 50 rfl⟩
+        | 2, 1, _ => exact ⟨fun _ => by unfold scTriDiv; rw [scTri_three]; omega,
+            fun _ => sc_wn_of_run 50 rfl⟩
+        | 2, 2, _ => exact ⟨fun hwn => absurd hwn (sc_not_wn_of_run_rep 57 6 [(.app (.app .S (.app .C .C)) (.app .C (.app .S (.app .C .C))))] rfl),
+            fun h => absurd (Or.inr (Or.inr (Or.inr (Or.inr rfl)))) h⟩
+        | 2, 3, _ => exact ⟨fun _ => by unfold scTriDiv; rw [scTri_three]; omega,
+            fun _ => sc_wn_of_run 50 rfl⟩
+        | 0, x + 2, hx => exact absurd hx (by omega)
+        | 1, x + 3, hx => exact absurd hx (by omega)
+        | 2, x + 4, hx => exact absurd hx (by omega)
+        | j + 3, x, hx =>
+            obtain ⟨B, C, hBC, hs⟩ := sc_tri_exit j x (by omega)
+            refine ⟨fun _ => ?_, fun _ => scWN_of_steps hs (sc_tri_z_halts B C hBC)⟩
+            unfold scTriDiv
+            rw [scTri_add_four j]
+            omega
+      · -- a legal round: `D(k + 2 + z, k + 1) ⟶ D(z, k)`
+        obtain ⟨z, rfl⟩ : ∃ z, x = k + 2 + z := ⟨x - (k + 2), by omega⟩
+        have hr := sc_tri_round k z [scTriX, scTriY]
+        have hs : RS.SC.Steps (scTriD (k + 2 + z) (k + 1)) (scTriD z k) := by
+          unfold scTriD
+          rw [show k + 2 + z + 1 = k + z + 3 from by omega, show k + 2 + z = k + z + 2 from by omega]
+          exact hr.toSteps
+        rw [sc_wn_iff_of_steps hs, sc_tri_fate k z, scTriDiv_round]
+
+/-- **THE FULL TRIANGULAR RULE** (Stage 408): for every `a < d`, `Q0(a, d)` normalizes exactly when
+`d − T(a) − 2a ∉ {1, −1, −3, −4, −6}`. -/
+theorem sc_tri_full (a d : Nat) (h : a < d) :
+    SCWN (scQ0 a d) ↔ ¬ (d = scTri a + 2 * a + 1 ∨ d + 1 = scTri a + 2 * a ∨
+      d + 3 = scTri a + 2 * a ∨ d + 4 = scTri a + 2 * a ∨ d + 6 = scTri a + 2 * a) := by
+  obtain ⟨x, rfl⟩ : ∃ x, d = a + x + 1 := ⟨d - a - 1, by omega⟩
+  have hs : RS.SC.Steps (scQ0 a (a + x + 1)) (scTriD x a) := (sc_tri_entry a x [scTriX, scTriY]).toSteps
+  rw [sc_wn_iff_of_steps hs, sc_tri_fate a x, scTriDiv_entry]
