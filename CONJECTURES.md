@@ -10400,3 +10400,45 @@ one-combinator extension of S (only CLI = {I,S,B,C}, for λ-translations). Neare
 experiments suggest the terminating S-terms are NOT regular in λ-calculus, in contrast to CL(S). Verdict for
 `sc_wn_not_regular` unchanged: adjacent work, the {S,C} instance appears new. The paper draft (a Claude doc)
 cites it in §8. `docs/prior-art-sc-nonregularity.md` updated.
+
+### Stage 410: THE REFILL QUESTION — can a stash be spent against a counter without being consumed?
+
+The next rung above Stage 408 (quadratic, self-metered) is a PRODUCT: a loop σ(P, Q, M) ⟶* σ(P − f(M) − c, Q − 1, M)
+with the stash M intact and f depending on M, iterated from numerals it would decide d ≈ a·m — one rung above
+semilinear in two independent variables, and the first genuine "inner loop re-run from a stash". Three independent
+probes, all negative in the searched space; one structural law emerges.
+ · THE SYMBOLIC AFFINE-LOOP CENSUS (`probes/stage410_lib.py`, `probes/stage410_affine_loops.py`; outputs
+   `probes/stage410_affine_loops_*.out`, `probes/stage410_maps_*.jsonl`, run on lefford). A symbolic reducer over
+   numerals whose index is a linear form in opaque P, Q, M (signs decided under a dominance order, all 6 orders run),
+   with the triple countdown as a macro step (checked against `sc_triple_T` on 2,688 symbolic triples) and loop
+   detection by SHAPE RECURRENCE, the round's self-map read off in generic coordinates (one per numeral occurrence).
+   Sanity: Q0's round re-found as (P, Q) ↦ (P − Q − 2, Q − 1) in 6Q + 13 steps; 602 symbolic events and 513 generic
+   rounds verified at concrete values. Census: 3-hole trees ≤ 7 leaves (477,430 families × 6 orders, 4.9M events),
+   2-hole trees ≤ 7 (462,453), S-templates `S X₁…X₅` ≤ 9 leaves (1,231,497). Distinct iterable off-diagonal maps:
+   192, of exactly three kinds — COPY PUMPS (135: a numeral stored inside a gadget is re-emitted each round by
+   `C x N z → x z N`, `u_k ↦ u_f + c`, constant round cost, growing tail — nothing accumulates); SELF-METERED
+   JORDAN-2 MAPS (7, Q0's kind: `u₁ ↦ u₁ − u₂ − 1, u₂ ↦ u₂ − 1`, smallest witness the FOUR-LEAF `N_P (N_Q N_M) S`
+   under Q ≫ M ≫ P, where Q and M fall by P + 1 while P falls by 1); ROTATIONS (2, linear part of order 3, cube a
+   translation). REFILL-DECREMENT (a fixed coordinate feeding another's decrement) = 0 on A, A², A³, and the
+   coordinate-free invariant-functional test fires 0 times. The largest Jordan block at eigenvalue 1 is 2 everywhere.
+ · THE NUMERIC THREE-HOLE CENSUS (`probes/stage410_census3.py`, lefford): see the addendum below.
+ · FUELED MACHINES WITH PASSENGERS (scratch screen, this session): spines of one closed 5-leaf normal form (the
+   Stage 137 "machine" position) with fuel N_q, stash N_m, target N_d and at most one extra leaf — 76,032 families,
+   2,028 whose halting set depends on all three numerals; every boundary that is not linear is a bounded parity
+   pattern (values ≤ 8) or the sparse scatter of isolated divergence points of the chaotic zoo. No boundary grows
+   like q·m.
+ · THE GLIDER CARRIES A STASH (hand experiment): `p p p N_m C` with the Stage 135 glider `p = S (C (S S))` recurs
+   every 8 steps with N_m INTACT at the head and emits one junk argument per generation containing a spent,
+   decremented copy. So a self-reproducing head preserves a stash where the S-loop cannot — but the glider never
+   halts and its junk contains gliders, so it is a stash carrier, not a halting chassis.
+ · **C29 (THE SELF-METERING LAW), registered**: in every exact loop on numeral states of {S,C}, a numeral whose
+   value is subtracted from another's is itself strictly decremented every round (or overwritten by one that is);
+   a fixed numeral influences others only by copying. Mechanically: a value is read only by the triple countdown,
+   which destroys the minimum; S copies a counter intact, but returning the surviving copy to spine position 3 for
+   the next S-fire makes it rotate once as head (`N_{j+1} a b → a b N_j`); gadget-stored copies re-emit without
+   decrement but only into tail positions, never as a countdown's subtrahend. CONSEQUENCE if C29 holds: the unipotent
+   part of every loop map has Jordan blocks ≤ 2, so halting boundaries of numeral families are at most QUADRATIC —
+   the numeral-state regime cannot multiply, hence cannot host a Minsky machine. Stage 408's quadratic would be the
+   ceiling of this regime, and the undecidability question (if it has a positive answer) lives outside spines of
+   numerals: in self-reproducing heads (the glider, the G-machines of C13) that halt on fuel — which is C22 again,
+   seen from the stash side.

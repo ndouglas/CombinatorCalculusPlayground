@@ -9055,3 +9055,20 @@ incremental value.
   probe). New tools: `sc_rep_not_sn` (recurrence with extra arguments ⇒ not SN) and a verified
   leftmost-outermost runner `scLORun` for deciding fixed small terms by `rfl`. Main session re-checked the
   rule independently (344 points). Remaining for a paper: the semilinear-set lemma; "Dance of the Starlings".
+
+## 2026-10-09 — Stage 410: the refill question
+
+- Direction chosen with the user (visual companion, four options): the rung above quadratic — a refill loop (stash
+  copied each round, one copy spent against a counter) giving a product halting boundary. Two subagents (symbolic
+  affine-loop census; numeric three-hole census on lefford) plus two hand experiments (glider passenger; fueled
+  machines with passengers, local 8 workers, 44 min).
+- Result: no refill loop in ≤ 7-leaf three-hole families, ≤ 9-leaf S-templates, or 5-leaf fueled machines. The
+  symbolic census (the subagent's design change — shape recurrence with generic coordinates instead of substitution
+  of P, Q, M — was necessary and caught a spurious "refill" from tie-dependent rounds) classifies every iterable
+  off-diagonal loop map as copy pump / self-metered Jordan-2 / rotation. Registered C29 (the self-metering law):
+  numeral-state loops cannot multiply; quadratic is the ceiling of the regime.
+- The glider carries a numeral passenger intact (hand experiment): the stash objection is not absolute, it is about
+  the chassis. Halting self-reproducing heads are the next place to look, and that is the C22 wall again.
+- Method notes: (1) a symbolic census with a dominance order gives uniform, Lean-shaped derivations and is far cheaper
+  than numeric grids; (2) loop detection must be in the state's own coordinates — substitution of the family's
+  parameters misses real loops; (3) a 4-leaf self-metered family `N_P (N_Q N_M) S` exists (smaller than Q0's 10).
