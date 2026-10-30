@@ -44,9 +44,12 @@ failure of C3, by size, is between two terms without hnf.
 
 ## 2. The conditional decision procedure (claimed)
 
-Assume C3 and that "does `t` have an hnf?" is decidable (Waldmann, WST 1999, *Deciding head normalization and
-proving top termination for CL(S)* — title and listing confirmed on the author's page; the text was not
-obtained). Then `t ~ u` is decidable: run in parallel (a) the joinability search, which terminates iff `t ~ u`;
+Assume C3 and that "does `t` have an hnf?" is decidable. The latter is Waldmann's WST 1999 result, now read from
+his slides (`scratchpad/dl/wst99.txt`, downloaded from the author's talk page): starting from the head normal forms
+`H₀ = S ∪ S· ∪ S··` and closing under "inference of predecessors" with regular tree expressions, the procedure
+"produces 81 expressions, then stops. **Thm. The set H of head normalizing S terms is regular.**" The same slides
+prove top termination (1,878 expressions, "each T_k is local") and end with: "word problem will remain open (need
+effective description of limits)" — i.e. exactly the gap this note calls C3. Then `t ~ u` is decidable: run in parallel (a) the joinability search, which terminates iff `t ~ u`;
 (b) the comparison of `INF` approximants at increasing depth — an item at depth `i` of the stack is permanent iff
 the stack above it, read as a term, has no hnf, so approximants are computable, and `INF(t) ≠ INF(u)` is
 witnessed at a finite depth. By the theorem and C3 exactly one of the two halts. Equivalently: C3 + decidable
