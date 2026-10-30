@@ -10551,3 +10551,20 @@ and §7.6 "infinite normal forms" (downloaded from the author's page; `scratchpa
  · NO FIXED-POINT COMBINATOR (paper-level): no S-term Y has Y f ⟶* f (…) for a variable f — f, entering as the last
    argument, never reaches the head of the whole term (heads come from first arguments, which are subterms of Y). The
    Y/Θ mechanism is therefore unavailable verbatim; whether its engine-level analogue exists is exactly C30.
+
+#### Stage 413 addendum: the permanent-items bug, the corrected census, and the merging observation
+
+`permanent_items` returned the TOP of the stack (engine items) instead of the bottom; caught by a pair `X S` vs `X (S S)`
+that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 entry above is withdrawn; corrected
+(three-stage triage: lazy BFS INF comparison stopping at the first difference, head-first search, bounded BFS):
+ · ≤ 9 leaves: 169 INF_4 classes, 266 INF-equal pairs, all join. ≤ 10: 916 classes, 1,781 pairs, all join (1,764 head-
+   first, 17 by BFS — the head-first search is incomplete: head-normalising first duplicates a one-step internal
+   difference into every level of an infinite hnf tree). ≤ 11 (lefford): 4,243 classes, 10,614 INF_4-equal pairs; 318
+   proved non-convertible by the search and 18 separated by the lazy comparison — all 336 are depth-4 collisions whose
+   INFs differ deeper; **the remaining 10,278 ALL JOIN** (10,190 head-first, 4 at fuel 48, 84 by BFS). Zero open pairs.
+ · CONSISTENCY CHECK of the necessity theorem (`stage413_refuted_check.py`): every one of the 318 refuted pairs has a
+   different INF under the lazy comparison. 318/318.
+ · MERGING (`stage413_sync.py`, ≤ 10 leaves): all 689 INF-equal pairs of head-divergent terms synchronise within k, l ≤ 5
+   head steps; whenever both sides step, the stacks are LITERALLY equal (349 pairs); the 134 non-literal matches differ
+   in one convertible proper subterm. Head sequences of INF-equal engines merge — the statement whose proof would be C30.
+ · 12-leaf exact run launched on lefford (58,786 terms, 29,330 divergent).

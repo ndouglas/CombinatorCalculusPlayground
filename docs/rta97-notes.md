@@ -80,7 +80,14 @@ Corrected 11-leaf row (lefford, 28 workers, 16 min): 4,243 INF_4 classes; 10,614
 proved non-convertible by the search (depth-4 collisions — see the consistency check below), 18 are separated by the
 lazy INF comparison, and the remaining 10,278 ALL JOIN: 10,190 by the head-first search, 4 at larger fuel, 84 by
 bounded BFS. Zero open pairs at ≤ 11 leaves. Consistency check: every pair the search refutes must have different
-INFs (the necessity theorem) — being verified by `stage413_refuted_check.py`.
+INFs (the necessity theorem) — VERIFIED: all 318 refuted pairs differ under the lazy INF comparison (0 agree).
+
+**Synchronisation (corrected, ≤ 10 leaves, `stage413_sync.py`).** Among the 689 INF-equal pairs of *head-divergent*
+terms, every pair synchronises: there are `k, l ≤ 5` with `E_k`, `F_l` of equal spine length and pairwise convertible
+items. Whenever both `k, l ≥ 1` the two stacks are LITERALLY equal (349 pairs); the only non-literal matches are at
+`(0,0)`, `(0,1)`, `(1,0)` (134 pairs), where one item differs by a convertible proper subterm (e.g. first argument
+`S (S S (S S))` versus `S (S S S S)`). So at this size, head sequences of INF-equal engines MERGE after reducing
+convertible subterms. A proof of that merging statement would be a proof of C3.
 
 "Refuted" = the search PROVED non-convertibility (nf mismatch, or hnf against no-hnf, at some depth) although the
 depth-4 INF approximants agreed: a depth-4 collision, not a counterexample. "Unknown" pairs are triaged in

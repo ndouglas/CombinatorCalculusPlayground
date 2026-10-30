@@ -32,8 +32,8 @@ if __name__ == '__main__':
         for r in p.imap_unordered(first_sync, pairs, chunksize=4):
             if r is None: nosync += 1; continue
             k, l, eq, t, u = r
-            dist[(k, l)] = dist.get((k, l), 0) + 1
-            if k >= 1 and l >= 1 and not all(eq) and len(ex) < 15: ex.append((k, l, eq, t, u))
+            dist[(k, l, 'literal' if all(eq) else 'conv-items')] = dist.get((k, l, 'literal' if all(eq) else 'conv-items'), 0) + 1
+            if not all(eq) and len(ex) < 12: ex.append((k, l, eq, t, u))
     print("first-sync distribution (k,l): count:", sorted(dist.items()))
     print("no sync within k,l <= 24:", nosync)
     for k, l, eq, t, u in ex: print(f"  ({k},{l}) literal={eq}: {show(t)}  ~  {show(u)}")
