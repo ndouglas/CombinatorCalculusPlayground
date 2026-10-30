@@ -10587,3 +10587,7 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    (`stage414_descent.py`). The descent passes through classes with no small members; no class-invariant form of size
    can be the measure. Recorded in `docs/rta97-notes.md` §6 as the precise shape of the obstacle.
  · Cross-size census through 12 leaves (82,500 terms, 37,968 divergent) running on lefford.
+ · CROSS-SIZE CENSUS THROUGH 12 LEAVES COMPLETE (lefford, 30 workers, 68 min): 82,500 terms, 37,968 divergent, 17,946
+   INF_4 classes, 65,849 INF_4-equal pairs; 12,625 refuted (each with a different INF — 0 inconsistencies) and 1,418
+   separated lazily; **51,806 ALL JOIN** (51,331 / 67 / 408 by the three stages); zero open. C30 unrefuted on every pair
+   of divergent S-terms with at most 12 leaves.
