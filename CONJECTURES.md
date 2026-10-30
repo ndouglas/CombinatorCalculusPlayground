@@ -10485,3 +10485,31 @@ transfer + Minsky). **Norm for bare encoders: REFUTED** (+ Waldmann). **Conv for
 Wolfram-prize reading "run a universal computer on S alone" is answered: impossible. Materiality: the program's headline.
 Prior art: the ingredients are all known (Waldmann; the transfer is folklore); the composition as a pinned, build-enforced
 verdict with the computability pin made explicit appears not to have been written down.
+
+### Stage 412: THE OPEN CORE PROBED — convertibility of non-normalizing S-terms (RTA #97) resists three bounded attacks
+
+Context: the Stop-hook review of Stage 411 held, correctly, that the goal ("prove encodable or prove impossible") is proved
+for every run-based reading and NOT for the bare equational one, which is RTA open problem #97. A literature check found no
+progress since 2017 (Intrigila–Statman 2007 and the RTA list still say "open"; Statman RTA 2000 places S, order 3, just past
+the order-2 boundary where his decidability results stop). Then a bounded attack, `probes/stage412_conv_probe.py`,
+`stage412_models.py`, `stage412_z3_sep.py` (all pure-S, independent of the Lean):
+ · ENUMERATION. Closed S-terms ≤ 9 leaves: 2,056; divergent (leftmost-outermost exceeds 4,000 steps or 600 leaves): 319. At
+   ≤ 7 leaves exactly 2 (C1(b) ✓: `S S S (S S) S S`, `S (S S) S S S S`) — and THEY ARE CONVERTIBLE (joined at reduct bound 40).
+ · BÖHM-TREE SIEVE. Convertibility implies equal Böhm trees (hnf = spine ≤ 2, root-active = ⊥; both reduction-invariant by
+   confluence). Depth-10 approximants split the 319 divergent terms into 57+ classes; the BT-equal pairs number 11,750, of
+   which bounded joinability (all reducts ≤ 40 leaves) joins 321. The 11,429 unresolved are dominated by ONE class: the 151
+   ROOT-ACTIVE terms (11,325 pairs, 65 components at bound 40). Deepening the tree from 4 to 10 moved only 42 pairs: the
+   hard core is exactly convertibility among root-active terms, where the Böhm tree says nothing.
+ · FINITE MODELS. A magma with s·x·y·z = (x·z)·(y·z) is a model of CL(S); unequal values PROVE non-convertibility. All 294
+   models of size ≤ 3 separate NOTHING among BT-equal divergent pairs; z3 finds NO separating model of size 4 or 5 for any
+   of the first 12 root-active pairs (20 s each). Suggestive reading: finite models of S identify all root-active terms, as
+   H identifies the unsolvables — so the method that decides normalizing pairs (normal forms) and the method that proves
+   inequalities (models) both go blind on exactly the open core.
+ · STANDARDIZATION REMARK (paper-level): for root-active t with head sequence t₀ → t₁ → …, every reduct of t is an
+   argument-wise reduct of some tₖ, so t ~ u iff ∃ k, l with tₖ, tₗ of equal arity and pairwise-convertible arguments —
+   a coinductive characterization whose arguments are themselves root-active in the observed examples. No bound on (k, l)
+   is visible; this is the shape of the difficulty, not a route.
+STATUS: RTA #97 remains OPEN; the goal's equational residue is unchanged. Three attempts made (bounded search, small
+models, SMT models), none conclusive; per the working rules, stop and record. Materiality: it is the ONLY remaining reading
+of the prize question, and it is 51 years old. Next step if ever resumed: Waldmann's head-normalization automaton (WST 1999)
+plus the standardization recursion, looking for a size bound on (k, l) from the exact growth law of head sequences.

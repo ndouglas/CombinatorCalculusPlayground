@@ -130,6 +130,16 @@ open problem, and nothing less. What can be said sharply is that even a positive
 undecidable equational theory, with the computer visible only through an oracle for `=_S`, never through
 running the term (Theorems A and B).
 
+## 3b. The open core, probed (Stage 412)
+
+A bounded attack on Proposition C(iii) was made and is recorded in `probes/stage412_*.py` and the Stage 412 ledger entry.
+Among the 319 divergent closed S-terms with at most 9 leaves, Böhm-tree equality (a necessary condition for convertibility)
+leaves 11,750 candidate pairs; bounded joinability search settles 321 of them positively, and no finite model of the
+S identity of size up to 5 separates any of the rest. The unresolved pairs are almost all between *root-active* terms
+(151 terms, 11,325 pairs), where the Böhm tree is ⊥ and finite models appear to collapse. The two divergent 7-leaf terms are
+convertible. Nothing here changes the status of RTA #97; it records where the difficulty sits (convertibility among
+root-active terms) and that the two standard tools — normal forms and finite models — are both blind exactly there.
+
 ## 4. A remark on the one-way class, and where the question now lives
 
 The README's Stage-16 sentence — *if S alone is universal, its encoding must be non-injective or must

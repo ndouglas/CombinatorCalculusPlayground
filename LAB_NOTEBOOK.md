@@ -9089,3 +9089,16 @@ incremental value.
   frontier was two already-proved lemmas apart, hidden by a limitation ("computability not pinned") that the footprint
   audit had quietly solved in Stage 76; (2) state transfers as `def … : Decidable` and never as `theorem … : p ∨ ¬p`, or
   the content is classically trivial; (3) `bareEncNorm_trivial`'s `Classical.choice` footprint is a feature — pin it.
+
+## 2026-10-30 — Stage 412: the open core, probed and left open
+
+- The Stop hook refused Stage 411 as a complete answer: the bare equational reading (halting ≤_m S-convertibility) is open,
+  and it is RTA #97. Correct. Web check: no post-2017 progress found (Intrigila–Statman 2007 "still open"; Statman 2000 —
+  S sits just past the order-2 decidability boundary).
+- Three bounded attempts on convertibility of divergent S-terms ≤ 9 leaves: bounded reduct search (joins 321 of 11,750
+  BT-equal pairs at bound 40), finite models ≤ 3 (separate nothing), z3 models of size 4–5 (separate nothing on root-active
+  pairs). The unresolved mass is one class — 151 root-active terms — where the Böhm tree is ⊥ and models seem to collapse.
+  The two 7-leaf divergent terms are convertible. First probe version had a head-step bug (rebuilt the contractum under an S
+  spine) caught by C1(b)'s floor: 108 "divergent" 7-leaf terms instead of 2 — a pinned theorem as a unit test, again.
+- Stopped after three attempts per the working rules. The honest state: the prize question is answered for every reading in
+  which a computer RUNS (Stage 411); the equational reading is a 51-year-old open problem, and this session did not solve it.
