@@ -10513,3 +10513,41 @@ STATUS: RTA #97 remains OPEN; the goal's equational residue is unchanged. Three 
 models, SMT models), none conclusive; per the working rules, stop and record. Materiality: it is the ONLY remaining reading
 of the prize question, and it is 51 years old. Next step if ever resumed: Waldmann's head-normalization automaton (WST 1999)
 plus the standardization recursion, looking for a size bound on (k, l) from the exact growth law of head sequences.
+
+### Stage 413: RTA #97 REFRAMED — the infinite left spine is the invariant; C30 (INF-completeness) registered
+
+Goal set via `/goal`: RTA open problem #97. Sources read: Waldmann's thesis Part II (Jena 1998), ch. 7 "top termination"
+and §7.6 "infinite normal forms" (downloaded from the author's page; `scratchpad/dl/thesisII.txt`). Notes:
+`docs/rta97-notes.md`. Lean: `Universality/InfSpine.lean` (5 audit pins, [propext] / [propext, Quot.sound]).
+ · KNOWN (Waldmann 1998, Thm 7.3.6 + 7.5.10): CL(S) is TOP-TERMINATING — no reduction rewrites the root infinitely
+   often. §7.6: hence every infinite reduction is strongly convergent, and with orthogonality + non-collapsingness
+   (Kennaway–Klop–Sleep–de Vries 1995) every S-term has a UNIQUE infinitary normal form INF(t). Waldmann conjectured
+   the limits are finitely describable and that "the word problem might be decidable by comparison of these
+   patterns". Remark 5.3.4: the word problem is conjectured decidable, "a proof seems out of reach".
+ · CLAIMED (paper-level, from top termination): a no-hnf term's head-sequence spine lengths tend to infinity, so its
+   bottom arguments become PERMANENT one by one and INF(t) is an INFINITE LEFT SPINE of permanent items (each
+   recursively its own INF). So the "⊥ class" of Stage 412 (151 root-active-looking terms at ≤ 9 leaves) is an
+   artifact of the finite-term notion "no hnf": in CL(S) nothing is root-active in the infinitary sense.
+ · THEOREM (necessity): t ~ u ⟹ INF(t) = INF(u) (a common finite reduct has the same limit). MACHINE-CHECKED kernel —
+   THE PEELING LEMMA: `NoHnf E` (no reduct of E has spine ≤ 2), `Steps.app_of_noHnf` (every reduct of `E c` is `E' c'`:
+   the last argument is never consumed), **`joinable_app_iff_of_noHnf`: Joinable (E c) (F d) ↔ Joinable E F ∧ Joinable
+   c d** for NoHnf E, F; `exists_step_of_spine` (spine ≥ 3 ⟹ a redex), `NoHnf.not_normalizes`. Holds for all Terms.
+ · **C30 (INF-COMPLETENESS), registered** = the converse: INF(t) = INF(u) ⟹ t ~ u. FALSE for orthogonal non-collapsing
+   top-terminating TRSs in general (a → f a, b → f b), so it is a statement about S. A minimal counterexample would be a
+   pair of no-hnf terms (hnf pairs peel to smaller pairs; normalizing pairs compare nf's). Consequence if C30 holds, with
+   head normalization decidable (Waldmann WST 1999, title only — text not obtained): THE WORD PROBLEM FOR S IS DECIDABLE
+   (parallel semi-decisions: joinability search vs. finite-depth INF difference). RTA #97 = C30 + W3.
+ · EVIDENCE (probes `stage413_inf.py`, `stage413_par.py` on lefford, `stage413_unknowns.py`, `stage413_full.py`):
+   exhaustive over closed S-terms. ≤ 9 leaves: 319 divergent, 225 INF_4 classes, 176 INF-equal pairs, ALL joined (but
+   all synchronise within one head step — the trivial regime). ≤ 10: 1,803 divergent, 1,109 INF_4-equal pairs: 1,045
+   joined, 0 refuted, 64 unknown at fuel 24. ≤ 11: 8,638 divergent (4,092 no-hnf), 5,696 INF_4 classes, 6,791 pairs:
+   5,367 joined, 318 REFUTED (depth-4 collisions whose INF differs deeper — not counterexamples), 1,106 unknown at fuel
+   24. Spine growth: no no-hnf term ≤ 11 leaves dips below spine 8 between head steps 300 and 600. Triage of the 1,170
+   unknowns (INF_8, then fuel 48 / depth 10) running; the first hand-checked unknown is an INF_8 difference.
+ · HONEST ASSESSMENT (asked by the user mid-stage): the evidence supports INF as THE invariant; it does NOT yet support
+   C30 — small terms cannot hold two different engines (the smallest no-hnf term has 8 leaves), and the λ-calculus
+   analogue (Y vs Θ: equal Böhm trees, not convertible) fails only at engine size. Needed: a proof, or a targeted
+   two-engine counterexample search; exhaustive runs at 12–13 leaves are feasible on lefford.
+ · NO FIXED-POINT COMBINATOR (paper-level): no S-term Y has Y f ⟶* f (…) for a variable f — f, entering as the last
+   argument, never reaches the head of the whole term (heads come from first arguments, which are subterms of Y). The
+   Y/Θ mechanism is therefore unavailable verbatim; whether its engine-level analogue exists is exactly C30.

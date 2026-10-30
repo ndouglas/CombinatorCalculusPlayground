@@ -64,8 +64,13 @@ certificates; `None` is "not found".
 | leaves ≤ | terms | divergent | no-hnf | INF classes (divergent) | INF-equal pairs | joined | refuted | unknown |
 |---|---|---|---|---|---|---|---|---|
 | 9 | 2,056 | 319 | 151 | 225 | 176 | 176 | 0 | 0 |
-| 10 | pending | | | | | | | |
-| 11 | 23,714 | 8,638 | 4,092 | pending | | | | |
+| 10 | 6,918 | 1,803 | 892 | 1,252 | 1,109 | 1,045 | 0 | 64 |
+| 11 | 23,714 | 8,638 | 4,092 | 5,696 | 6,791 | 5,367 | 318 | 1,106 |
+
+"Refuted" = the search PROVED non-convertibility (nf mismatch, or hnf against no-hnf, at some depth) although the
+depth-4 INF approximants agreed: a depth-4 collision, not a counterexample. "Unknown" pairs are triaged in
+`stage413_unknowns.py` (deeper INF comparison, then fuel 48 / depth 10); what survives is listed below as
+PERSISTENT — the candidate counterexamples to C3, if any.
 
 Spine growth: no no-hnf term ≤ 11 leaves has a head-sequence spine shorter than 8 between steps 300 and 600
 (consistent with top termination; the spines grow roughly linearly).

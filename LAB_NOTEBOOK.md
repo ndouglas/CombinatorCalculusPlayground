@@ -9102,3 +9102,19 @@ incremental value.
   spine) caught by C1(b)'s floor: 108 "divergent" 7-leaf terms instead of 2 — a pinned theorem as a unit test, again.
 - Stopped after three attempts per the working rules. The honest state: the prize question is answered for every reading in
   which a computer RUNS (Stage 411); the equational reading is a 51-year-old open problem, and this session did not solve it.
+
+## 2026-10-30 — Stage 413: RTA #97, the infinite spine
+
+- Goal reset by the user to RTA #97 itself. First move: look at head sequences of the "root-active" terms — spine lengths
+  GROW (linearly, with ±1 jitter). So they are not root-active; Waldmann's thesis ch. 7 (top termination) says exactly
+  this, and §7.6 already defines the infinitary normal form and conjectures the word problem is decidable by comparing
+  limits. The Stage 412 "bot class" was an artifact of the finite notion.
+- Built the INF approximant and a standardization-based convertibility search; exhaustive at 9/10/11 leaves (11 on
+  lefford, 28 workers, 14 min). Every INF-equal pair at 9 leaves joins; at 10–11 there are unknowns under triage.
+  Peeling lemma formalised in Lean in one sitting (three compile errors: `by_contra` is Mathlib; an equation direction;
+  and `induction` generalising an outer hypothesis into the IH — fixed by a separate helper theorem).
+- User asked mid-run whether the evidence is strong enough; answered no, with reasons (trivial regime at small sizes;
+  Y/Θ-type failures need engine size; heuristic caps). Registered C30 rather than claiming it.
+- Method notes: (1) when a class looks degenerate ("⊥"), ask what the FINITE notion is hiding — the limit object may be
+  rich; (2) read the thesis chapter before re-deriving: §7.6 had the whole frame; (3) state the decision procedure as
+  "two semi-decisions, one conjecture" so the open content is isolated in one sentence.
