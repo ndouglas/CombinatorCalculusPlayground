@@ -9118,3 +9118,8 @@ incremental value.
 - Method notes: (1) when a class looks degenerate ("⊥"), ask what the FINITE notion is hiding — the limit object may be
   rich; (2) read the thesis chapter before re-deriving: §7.6 had the whole frame; (3) state the decision procedure as
   "two semi-decisions, one conjecture" so the open content is isolated in one sentence.
+- Late Stage 413: the permanent-items bug (stack orientation) found via a pair `X S` vs `X (S S)`; all INF numbers redone.
+  A second slip — the BFS stage patched locally but not copied to lefford — made 229 twelve-leaf pairs look persistent;
+  repeated run with the stage in place: all join. A side agent flagged 47 non-synchronising pairs from the pre-fix census;
+  they were artifacts of the same bug (post-fix: 689/689 synchronise). Lesson for the ledger: re-copy every script to the
+  compute server before every launch, and never read a census before its invariant has passed a known-answer test.

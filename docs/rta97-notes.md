@@ -66,7 +66,7 @@ certificates; `None` is "not found".
 | 9 | 2,056 | 319 | 151 | 169 | 266 | 266 | 0 | 0 |
 | 10 | 6,918 | 1,803 | 892 | 916 | 1,781 | 1,781 | 0 | 0 |
 | 11 | 23,714 | 8,638 | 4,092 | 4,243 | 10,614 | 10,614 | 0 | 0 |
-| =12 (exactly 12 leaves) | 58,786 | 29,330 | — | 15,052 | 42,868 | 32,626 + (229 under BFS check) | 0 | see text |
+| =12 (exactly 12 leaves) | 58,786 | 29,330 | — | 15,052 | 42,868 | 32,855 | 0 | 0 |
 
 **Correction (Stage 413, same day).** The first version of `permanent_items` returned the TOP of the stack (the spine
 list is first-argument-first), i.e. engine items instead of permanent items; every INF number computed before the fix
@@ -86,8 +86,11 @@ INFs (the necessity theorem) — VERIFIED: all 318 refuted pairs differ under th
 Exactly-12-leaf run (lefford, 30 workers, 48 min): 15,052 INF_4 classes; 42,868 INF_4-equal pairs; 8,905 refuted by
 the search and 1,108 separated by the lazy comparison (collisions, consistency check pending), 32,587 + 39 joined by
 the search; 229 reached the BFS stage, which — by a deployment slip — had not been copied to the server, so they were
-reported PERSISTENT; the 100 that were printed all join by bounded BFS instantly, and the run is being repeated with
-the BFS stage and the consistency check in place.
+reported PERSISTENT. REPEATED with both stages in place (30 workers, 49 min): the 229 all join by bounded BFS, so
+32,587 + 39 + 229 = 32,855 joined and ZERO open; and every one of the 8,905 search-refuted pairs has a different INF
+under the lazy comparison (0 inconsistent, 0 timeouts) — the necessity theorem checked on 8,905 + 318 pairs. Totals,
+corrected, through 12 leaves: 55,877 INF₄-equal pairs of divergent terms; 10,331 are depth-4 collisions with provably
+different INFs; the remaining 45,546 ALL have a finite common reduct; none open.
 
 **Synchronisation (corrected, ≤ 10 leaves, `stage413_sync.py`).** Among the 689 INF-equal pairs of *head-divergent*
 terms, every pair synchronises: there are `k, l ≤ 5` with `E_k`, `F_l` of equal spine length and pairwise convertible

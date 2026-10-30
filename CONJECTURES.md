@@ -10568,3 +10568,8 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    head steps; whenever both sides step, the stacks are LITERALLY equal (349 pairs); the 134 non-literal matches differ
    in one convertible proper subterm. Head sequences of INF-equal engines merge — the statement whose proof would be C30.
  · 12-leaf exact run launched on lefford (58,786 terms, 29,330 divergent).
+ · 12-LEAF EXACT RUN (lefford, 30 workers, 49 min, `stage413_full.py 12 30 exact`): 15,052 INF_4 classes; 42,868 INF_4-equal
+   pairs; 8,905 refuted by the search — EVERY ONE with a different INF under the lazy comparison (the necessity theorem,
+   checked on 9,223 pairs in all) — and 1,108 separated by the lazy comparison; **the remaining 32,855 ALL JOIN** (32,587
+   head-first, 39 at fuel 32/depth 8, 229 by bounded BFS). Zero open. Through 12 leaves: 45,546 INF-equal pairs of
+   divergent S-terms, all convertible; C30 unrefuted; still unproved, and still untested at engine-pair sizes.
