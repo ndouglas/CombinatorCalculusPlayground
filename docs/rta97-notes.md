@@ -1,0 +1,88 @@
+# RTA #97 working notes — the word problem for S via infinitary normal forms
+
+**Stages 413–, 2026-10-30.** Probes: `probes/stage413_inf.py`, `stage413_par.py`, `stage413_joins.py`,
+`stage413_headseq.py`. Status words: *known* (literature), *observed* (probe data), *claimed* (paper-level argument
+written here, not machine-checked), *conjectured*.
+
+## 1. The reduction of the problem (known + claimed)
+
+Write `t ~ u` for convertibility (= joinability, by confluence). Normal forms are decidable (Waldmann 1998) and
+`t ~ u` for normalizing `t` reduces to `nf t = nf u`; a normalizing term is never convertible with a
+non-normalizing one. So the open core is `t ~ u` for *non-normalizing* `t, u`.
+
+**Head reduction as a stack machine.** Every S-term is `S a₁ … aₙ`. If `n ≥ 3` the head step is
+`S a₁ a₂ a₃ R → a₁ a₃ (a₂ a₃) R`, i.e. with the spine read as a stack (top first):
+`[a₁, a₂, a₃ | R] ↦ spine(a₁) ++ [a₃, (a₂ a₃)] ++ R`. The stack length changes by `m − 1` where `m = |spine a₁|`.
+A head normal form is a term with spine length ≤ 2.
+
+**Known (Waldmann 1998, thesis ch. 7, Thm 7.3.6 + 7.5.10): CL(S) is top-terminating** — no reduction rewrites
+the root infinitely often. Consequences (Waldmann §7.6, citing Kennaway–Klop–Sleep–de Vries 1995): every
+infinite reduction is strongly convergent; CL(S) is orthogonal and non-collapsing, so the infinitary
+Church–Rosser property holds and every S-term `t` has a **unique infinitary normal form `INF(t)`**, the limit of
+any fair reduction.
+
+*Claimed corollary (spine growth).* If `t` has no hnf then its head-sequence spine lengths `nₖ → ∞`. (Top
+termination gives `nₖ = 3` only finitely often; from then on the bottom item is permanent and the top part is
+again a no-hnf term, so by induction `nₖ ≥ p` eventually, for every `p`.) Hence `INF(t)` is an **infinite left
+spine** `⋯ N₃ N₂ N₁` whose items `Nᵢ = INF(cᵢ)` are the infinitary normal forms of the *permanent items* `cᵢ`:
+the bottom stack entries that are never consumed.
+
+**Theorem (necessity; known in substance).** `t ~ u ⟹ INF(t) = INF(u)`. Proof: a common finite reduct `v` has
+`INF(t) = INF(v) = INF(u)` by infinitary confluence. ∎  This is the invariant that the Böhm tree with ⊥ for
+root-active terms throws away: in CL(S) there are no root-active terms, so the "⊥" class of Stage 412 (151 terms
+at ≤ 9 leaves) is split by `INF` into its true pieces.
+
+**Conjecture C3 (sufficiency).** `INF(t) = INF(u) ⟹ t ~ u` (a *finite* common reduct exists). In general
+orthogonal non-collapsing top-terminating TRSs this FAILS (`a → f a`, `b → f b`: `INF a = INF b = f^ω`, `a ≁ b`),
+so C3 is a statement about S specifically. Waldmann §7.6 conjectured that limits "have enough leaves at finite
+depths so that the word problem might be decidable by comparison of these patterns", which presupposes C3.
+
+**Why a minimal counterexample would be a no-hnf pair.** If `t, u` both have hnfs `S a b`, `S a' b'` (or shorter)
+with equal INF, then `INF a = INF a'`, `INF b = INF b'`, and `a, a', b, b'` are smaller; if one has an hnf and the
+other not, the INFs differ (finite vs infinite top spine); if both normalize they are equal nf's. So the first
+failure of C3, by size, is between two terms without hnf.
+
+## 2. The conditional decision procedure (claimed)
+
+Assume C3 and that "does `t` have an hnf?" is decidable (Waldmann, WST 1999, *Deciding head normalization and
+proving top termination for CL(S)* — title and listing confirmed on the author's page; the text was not
+obtained). Then `t ~ u` is decidable: run in parallel (a) the joinability search, which terminates iff `t ~ u`;
+(b) the comparison of `INF` approximants at increasing depth — an item at depth `i` of the stack is permanent iff
+the stack above it, read as a term, has no hnf, so approximants are computable, and `INF(t) ≠ INF(u)` is
+witnessed at a finite depth. By the theorem and C3 exactly one of the two halts. Equivalently: C3 + decidable
+head normalization ⟹ RTA #97 is answered positively. The whole weight is on C3.
+
+## 3. Evidence for C3 (observed)
+
+Exhaustive over closed S-terms by leaf count; "divergent" = leftmost-outermost run exceeds 3,000 steps or 400
+leaves (heuristic as in every census here; at ≤ 7 leaves it gives exactly the two terms of C1(b)); `INF` to
+depth 4, permanence judged over 120 head steps; convertibility search = standardization-based recursion
+(`conv` in `stage413_inf.py`): equal nf's for normalizing pairs, exact recursion through hnfs, and for no-hnf
+pairs a search for `k, l ≤ 24` with equal spine lengths and pairwise convertible items. `True`/`False` are
+certificates; `None` is "not found".
+
+| leaves ≤ | terms | divergent | no-hnf | INF classes (divergent) | INF-equal pairs | joined | refuted | unknown |
+|---|---|---|---|---|---|---|---|---|
+| 9 | 2,056 | 319 | 151 | 225 | 176 | 176 | 0 | 0 |
+| 10 | pending | | | | | | | |
+| 11 | 23,714 | 8,638 | 4,092 | pending | | | | |
+
+Spine growth: no no-hnf term ≤ 11 leaves has a head-sequence spine shorter than 8 between steps 300 and 600
+(consistent with top termination; the spines grow roughly linearly).
+
+At ≤ 9 leaves every INF-equal no-hnf pair synchronises after at most one head step on each side, with items
+literally equal or normalizing to the same nf — the pairs are "trivially" related, as expected at this size. The
+test that matters is at 11–12 leaves, where two different engines could first fit.
+
+## 4. What a proof of C3 would need (thinking notes)
+
+- Non-erasure is the lever: a consumed item `a₁` re-surfaces as its spine arguments, `a₂` inside `(a₂ a₃)`,
+  `a₃` as an item and inside `(a₂ a₃)`. Nothing an engine holds can stay hidden; it is either permanent or it is
+  re-pushed in transformed form. Two engines with the same output must therefore keep producing INF-equal
+  material from INF-equal material.
+- The obstacle is the measure: pushed items `(a₂ a₃)` are not subterms, so induction on size fails, and the
+  "engine" (non-permanent top) of `tₖ` has the same INF as the engine of `u_l` once the permanent parts agree,
+  which is the original problem again. A proof must find a well-founded measure on engines, or show that INF-equal
+  engines are eventually literally equal up to item convertibility (a rigidity statement).
+- A counterexample would be two no-hnf terms with equal INF but no common reduct; the minimal one is at the
+  first leaf count where the exhaustive run reports an `unknown` that survives increased fuel.

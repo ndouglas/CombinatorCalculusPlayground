@@ -16,6 +16,7 @@ import CombinatorCalculusPlayground.Conservation
 import CombinatorCalculusPlayground.Recurrence
 import CombinatorCalculusPlayground.Universality.OneRule
 import CombinatorCalculusPlayground.Universality.PureSVerdict
+import CombinatorCalculusPlayground.Universality.InfSpine
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -1642,3 +1643,20 @@ import CombinatorCalculusPlayground.Universality.PureSVerdict
 
 /-- info: 'bareEncNorm_trivial' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms bareEncNorm_trivial
+
+-- ## Stage 413: the peeling lemma (permanent arguments under head-divergent operators)
+
+/-- info: 'exists_step_of_spine' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms exists_step_of_spine
+
+/-- info: 'NoHnf.not_normalizes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoHnf.not_normalizes
+
+/-- info: 'Steps.app_of_noHnf' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Steps.app_of_noHnf
+
+/-- info: 'joinable_app_iff_of_noHnf' depends on axioms: [propext] -/
+#guard_msgs in #print axioms joinable_app_iff_of_noHnf
+
+/-- info: 'joinable_app_iff_of_noHnf'' depends on axioms: [propext] -/
+#guard_msgs in #print axioms joinable_app_iff_of_noHnf'
