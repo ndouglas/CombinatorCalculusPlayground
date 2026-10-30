@@ -63,9 +63,9 @@ certificates; `None` is "not found".
 
 | leaves ≤ | terms | divergent | no-hnf | INF classes (divergent) | INF-equal pairs | joined | refuted | unknown |
 |---|---|---|---|---|---|---|---|---|
-| 9 | 2,056 | 319 | 151 | 225 | 176 | 176 | 0 | 0 |
+| 9 | 2,056 | 319 | 151 | 169 | 266 | 266 | 0 | 0 |
 | 10 | 6,918 | 1,803 | 892 | 916 | 1,781 | 1,781 | 0 | 0 |
-| 11 | 23,714 | 8,638 | 4,092 | (rerunning) | | | | |
+| 11 | 23,714 | 8,638 | 4,092 | 4,243 | 10,614 | 10,614 | 0 | 0 |
 
 **Correction (Stage 413, same day).** The first version of `permanent_items` returned the TOP of the stack (the spine
 list is first-argument-first), i.e. engine items instead of permanent items; every INF number computed before the fix
@@ -75,6 +75,12 @@ The corrected 10-leaf row above: 916 classes; of 1,781 INF-equal pairs, 1,764 jo
 the remaining 17 join by bounded BFS (the head-first search is incomplete: head-normalising first can duplicate a
 one-step internal difference into every level of an infinite hnf tree — e.g. `S (S S) (S S) (S (S S) S S)` reduces in
 one internal step to `S (S S) (S S) (S S S (S S))`, which the head-first search never sees). Zero refuted, zero open.
+
+Corrected 11-leaf row (lefford, 28 workers, 16 min): 4,243 INF_4 classes; 10,614 INF_4-equal pairs, of which 318 are
+proved non-convertible by the search (depth-4 collisions — see the consistency check below), 18 are separated by the
+lazy INF comparison, and the remaining 10,278 ALL JOIN: 10,190 by the head-first search, 4 at larger fuel, 84 by
+bounded BFS. Zero open pairs at ≤ 11 leaves. Consistency check: every pair the search refutes must have different
+INFs (the necessity theorem) — being verified by `stage413_refuted_check.py`.
 
 "Refuted" = the search PROVED non-convertibility (nf mismatch, or hnf against no-hnf, at some depth) although the
 depth-4 INF approximants agreed: a depth-4 collision, not a counterexample. "Unknown" pairs are triaged in
