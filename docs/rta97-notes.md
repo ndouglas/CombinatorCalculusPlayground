@@ -91,3 +91,30 @@ test that matters is at 11–12 leaves, where two different engines could first 
   engines are eventually literally equal up to item convertibility (a rigidity statement).
 - A counterexample would be two no-hnf terms with equal INF but no common reduct; the minimal one is at the
   first leaf count where the exhaustive run reports an `unknown` that survives increased fuel.
+
+## 5. The descent (claimed) — how the first permanent item is made
+
+Let `E = G c` be a term without hnf (`c` its last argument, `G` the rest). Then exactly one of:
+
+- `G` has no hnf: `c` is permanent and `INF E = INF G · INF c` (peeling, machine-checked at one level).
+- `G` has an hnf, which must have exactly two arguments `S p q` (one or zero would make `E` itself head-normalize):
+  `E →h S p q c → p c (q c)`, a root step; continue with `G' = p c`, `c' = q c`.
+
+Top termination makes the second case happen only finitely often, so `E ~ G_r c_r` with `G_r` head-divergent, where
+`G₀ = G, c₀ = c, hnf(G_i) = S p_i q_i, G_{i+1} = p_i c_i, c_{i+1} = q_i c_i`. The first permanent item is the chain
+`c_r = q_{r-1} (q_{r-2} (… (q₀ c)))` and the engine above it is `G_r = p_{r-1} c_{r-1}`. Every item ever produced is such
+a wrapping of an original argument by hnf-arguments of built terms; nothing is erased, nothing is invented.
+
+**Infinite descent of counterexamples.** If `(A, B)` is a counterexample to C3 — equal INF, no common reduct — then,
+writing `A ~ G c`, `B ~ H d` as above, either `(G, H)` or `(c, d)` is again a counterexample (if both pairs were
+convertible, so would `A, B` be). So a counterexample spawns an infinite sequence of counterexamples, one per level of
+the infinite spine. In λ-calculus this is exactly what `Y f` versus `Θ f` do (the pairs `(Y' f, Θ f)` recur at every
+level, all of the same size), so the descent alone proves nothing; what would prove C3 is a measure on pairs that the
+descent strictly decreases. Leaf count fails (head reduction grows terms through the duplication of `c`); DAG size
+grows by a constant per step; the minimal representative size of an INF class need not drop when passing to a
+subtree. No such measure is known to me. This is the precise shape of the obstacle.
+
+**No fixed-point combinator in CL(S).** For a variable `f`, no S-term `Y` has `Y f ⟶* f (…)`: the head of any reduct
+of `Y f` is reached through first arguments, which are subterms of `Y`, so `f`, entering as the last argument, never
+becomes the head of the whole term. The Y/Θ mechanism is therefore not available verbatim. Whether an engine-level
+analogue exists — two head-divergent terms with the same permanent-item stream and no common reduct — is C3 itself.
