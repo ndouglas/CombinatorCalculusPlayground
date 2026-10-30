@@ -16,7 +16,20 @@ def work(args):
     for t, u in itertools.combinations(ts, 2):
         r = I.conv(t, u, 24)
         if r is True: out['joined'] += 1; continue
-        if r is False: out['refuted'] += 1; continue
+        if r is False:
+            # consistency check of the necessity theorem: a refuted pair must have different INFs
+            signal.signal(signal.SIGALRM, _alarm)
+            try:
+                signal.alarm(240)
+                lc = lazy_compare(t, u, 600)
+                signal.alarm(0)
+                if lc[0] == 'differs': out['refuted'] += 1
+                else:
+                    out['refuted-INCONSISTENT'] = out.get('refuted-INCONSISTENT', 0) + 1
+                    out['pers'].append((show(t), show(u), f"REFUTED but INF agree on {lc[1]} nodes"))
+            except TO:
+                out['refuted-timeout'] = out.get('refuted-timeout', 0) + 1
+            continue
         signal.signal(signal.SIGALRM, _alarm)
         try:
             signal.alarm(240)
@@ -41,7 +54,7 @@ def work(args):
             if joined: out['joined-bfs'] = out.get('joined-bfs', 0) + 1
             else:
                 out['PERSISTENT'] += 1
-                if len(out['pers']) < 20: out['pers'].append((show(t), show(u), lc[1]))
+                out['pers'].append((show(t), show(u), lc[1]))
     return out
 if __name__ == '__main__':
     N = int(sys.argv[1]); W = int(sys.argv[2])
@@ -62,4 +75,4 @@ if __name__ == '__main__':
                 if k == 'pers': pers += v
                 else: tot[k] = tot.get(k, 0) + v
     print(f"RESULT {N}: {tot} ({time.time()-t0:.0f}s)")
-    for a, b, n in pers[:100]: print(f"  PERSISTENT (INF agree on {n} nodes):", a, " ~? ", b)
+    for a, b, n in pers: print(f"  PERSISTENT ({n}):", a, " ~? ", b)

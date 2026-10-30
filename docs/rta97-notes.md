@@ -66,6 +66,7 @@ certificates; `None` is "not found".
 | 9 | 2,056 | 319 | 151 | 169 | 266 | 266 | 0 | 0 |
 | 10 | 6,918 | 1,803 | 892 | 916 | 1,781 | 1,781 | 0 | 0 |
 | 11 | 23,714 | 8,638 | 4,092 | 4,243 | 10,614 | 10,614 | 0 | 0 |
+| =12 (exactly 12 leaves) | 58,786 | 29,330 | — | 15,052 | 42,868 | 32,626 + (229 under BFS check) | 0 | see text |
 
 **Correction (Stage 413, same day).** The first version of `permanent_items` returned the TOP of the stack (the spine
 list is first-argument-first), i.e. engine items instead of permanent items; every INF number computed before the fix
@@ -81,6 +82,12 @@ proved non-convertible by the search (depth-4 collisions — see the consistency
 lazy INF comparison, and the remaining 10,278 ALL JOIN: 10,190 by the head-first search, 4 at larger fuel, 84 by
 bounded BFS. Zero open pairs at ≤ 11 leaves. Consistency check: every pair the search refutes must have different
 INFs (the necessity theorem) — VERIFIED: all 318 refuted pairs differ under the lazy INF comparison (0 agree).
+
+Exactly-12-leaf run (lefford, 30 workers, 48 min): 15,052 INF_4 classes; 42,868 INF_4-equal pairs; 8,905 refuted by
+the search and 1,108 separated by the lazy comparison (collisions, consistency check pending), 32,587 + 39 joined by
+the search; 229 reached the BFS stage, which — by a deployment slip — had not been copied to the server, so they were
+reported PERSISTENT; the 100 that were printed all join by bounded BFS instantly, and the run is being repeated with
+the BFS stage and the consistency check in place.
 
 **Synchronisation (corrected, ≤ 10 leaves, `stage413_sync.py`).** Among the 689 INF-equal pairs of *head-divergent*
 terms, every pair synchronises: there are `k, l ≤ 5` with `E_k`, `F_l` of equal spine length and pairwise convertible
