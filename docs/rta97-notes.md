@@ -153,3 +153,25 @@ subtree. No such measure is known to me. This is the precise shape of the obstac
 of `Y f` is reached through first arguments, which are subterms of `Y`, so `f`, entering as the last argument, never
 becomes the head of the whole term. The Y/Θ mechanism is therefore not available verbatim. Whether an engine-level
 analogue exists — two head-divergent terms with the same permanent-item stream and no common reduct — is C3 itself.
+
+## 6. Two induction schemes tested and found wanting (Stage 414, observed)
+
+Both are attempts to make the descent of §5 decrease a well-founded measure, so that a minimal counterexample to C3
+would be impossible. `probes/stage414_minreps.py`, `probes/stage414_descent.py`, ≤ 9 and ≤ 10 leaves.
+
+- **Descent-ready minimal representatives.** If every class had a minimal-size member whose last argument is
+  permanent (spine type) or which is already an hnf (hnf type), induction on the minimal size would prove C3 at once
+  (the parts are proper subterms of that member). FALSE at 9 leaves: 55 of 81 hnf-type classes and 77 of 88
+  spine-type classes have NO such minimal member — minimal representatives are typically root redexes `S a b c`
+  whose last argument is consumed at once.
+- **Descent into smaller classes.** Weaker: for SOME member `M` of the class, after the last root step `M ~ G c`,
+  the classes of `G` and `c` have minimal representatives smaller than the class's own. FALSE at 10 leaves for every
+  one of the 501 head-divergent classes: the parts `G = a c`, `c' = b c` produced at the last root step are built
+  from items that have grown by duplication, and their classes have no enumerated representative at all (none with
+  ≤ 10 leaves). The descent really does pass through classes without small members. Size, in any class-invariant
+  form, is not the measure.
+
+What survives: the descent itself (every counterexample spawns one a level down), the necessity theorem, and the
+merging observation. A proof of C3 must find a quantity that is invariant under head reduction, strictly decreases
+when passing from `S a b c` to `a c` and to `b c`, and is well-founded. Leaf count fails the first requirement; the
+number of root steps remaining fails the second (the parts may have more root steps than the whole).

@@ -10573,3 +10573,17 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    checked on 9,223 pairs in all) — and 1,108 separated by the lazy comparison; **the remaining 32,855 ALL JOIN** (32,587
    head-first, 39 at fuel 32/depth 8, 229 by bounded BFS). Zero open. Through 12 leaves: 45,546 INF-equal pairs of
    divergent S-terms, all convertible; C30 unrefuted; still unproved, and still untested at engine-pair sizes.
+
+### Stage 414: TWO INDUCTION SCHEMES FOR C30 REFUTED EMPIRICALLY; W3 CONFIRMED FROM THE PRIMARY SOURCE
+
+ · W3 CONFIRMED: Waldmann's WST 1999 slides (downloaded from his talk page, `scratchpad/dl/wst99.txt`): "Thm. The set H
+   of head normalizing S terms is regular" (81 regular tree expressions by infer-and-compute), top termination via 1,878
+   expressions, and the closing line "word problem will remain open (need effective description of limits)". So the
+   conditional decision procedure of Stage 413 rests on exactly one unproved statement, C30.
+ · INDUCTION SCHEME 1 (descent-ready minimal representatives) FAILS at 9 leaves: 132 of 169 divergent classes have no
+   minimal member whose last argument is permanent / which is an hnf (`stage414_minreps.py`).
+ · INDUCTION SCHEME 2 (descent lands in smaller classes) FAILS at 10 leaves: 0 of 501 head-divergent classes have a
+   member whose last-root-step parts `a c`, `b c` lie in classes with any representative ≤ 10 leaves at all
+   (`stage414_descent.py`). The descent passes through classes with no small members; no class-invariant form of size
+   can be the measure. Recorded in `docs/rta97-notes.md` §6 as the precise shape of the obstacle.
+ · Cross-size census through 12 leaves (82,500 terms, 37,968 divergent) running on lefford.
