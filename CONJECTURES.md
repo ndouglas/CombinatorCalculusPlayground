@@ -10442,3 +10442,46 @@ probes, all negative in the searched space; one structural law emerges.
    ceiling of this regime, and the undecidability question (if it has a positive answer) lives outside spines of
    numerals: in self-reproducing heads (the glider, the G-machines of C13) that halt on fuel — which is C22 again,
    seen from the stash side.
+
+### Stage 411: THE PURE-S VERDICT — pure S hosts NO Simulation of a universal computer (all three pinned cells closed)
+
+`Universality/PureSVerdict.lean`; 10 audit pins; footprints [propext, Quot.sound] or none. Write-up: `docs/pure-s-verdict.md`.
+The session's goal was the prize question itself: prove that a universal computer can be encoded in pure S, or that it
+cannot. Two pieces had sat uncomposed since Stages 2 and 116: Goal 3 (`stepsDecidable` — pure-S reachability is
+decidable by an executable, certified procedure) and `Simulation.transferDecidable` (reachability is EQUIVALENT across a
+Simulation, so deciding the host decides the source). Stage 116 drew the consequence for `{S,C}` and left the pure-S cell
+registered "open (prize-adjacent)". Composed, it is the verdict:
+ · `RS.PureS.stepsDecidable` (Goal 3 on the RS carrier); **`Simulation.decideSourceReach : Simulation A RS.PureS → ∀ a a',
+   Decidable (A.Steps a a')`** — ANY Simulation into pure S is an executable decider for its source's reachability.
+ · `RS.Tag.normalForm_iff` (tag normal forms = the empty word or words shorter than the deletion number),
+   `RS.Tag.normalizes_iff` (a word halts iff it reaches one of the finitely many short words — `haltWords`, a concrete
+   list), `RS.Tag.decideNormalizes`; **`tagHaltingDecider` / `finTagHaltingDecider`**: a Simulation of a finite-alphabet
+   2-tag system into pure S decides that system's HALTING problem. Minsky 1961 / Cocke–Minsky 1964 (external): some 2-tag
+   system has undecidable halting. So no computable Simulation of it into pure S exists.
+ · `UniversalNorm.toReach`, `UniversalConv.toReach`: both other cells CONTAIN a Simulation, so all three
+   `Universal* (RS.Tag T) RS.PureS` cells fall together. The Stage-4 table's pure-S row vs Tag — "open (prize-adjacent) /
+   open, expected FALSE / open" — is now REFUTED / REFUTED / REFUTED at the pinned class.
+ · `normTransfer`: a BARE normalization-preserving encoder (no Simulation) plus Waldmann 2000 (taken as the explicit
+   hypothesis `hW : ∀ t, Decidable (RS.PureS.Normalizes t)`) decides the source's halting — the spec's background fact
+   made exact; independent of Goal 3.
+ · `convTransfer`: the same for convertibility, with decidability of the word problem for CL(S) as the explicit
+   hypothesis `hC`. That word problem is RTA open problem #97 (Barendregt 1975), still listed open; Stage 4 narrowed it to
+   convertibility of two non-normalizing S-terms. The bare-encoder Conv cell is EQUIVALENT to its undecidability — the one
+   sense in which "S encodes a universal computer" is undecided, and it is a 50-year-old open problem, not a gap here.
+THE COMPUTABILITY PIN, made concrete. The repository cannot state "enc is computable"; it can observe footprints. Every
+transfer is a `def` producing a `Decidable` (as a Prop the content would evaporate — `p ∨ ¬p` is classically free), and a
+choice-free closed `Decidable` term is a program. So: a Simulation whose own footprint is choice-free yields a choice-free
+decider. The contrast is pinned too: `bareEncNorm_trivial`'s oracle encoder — the 2007-dispute cheat — depends on
+`Classical.choice`. The non-computable encoding is exactly the one the footprint flags. (Stage 3's "registered limitation"
+is thereby discharged as far as it can be without a computability theory: the metatheoretic step is Lean's constructive
+core, one sentence, and it is the ONLY external step on the Reach side besides Minsky.)
+REMARK (paper-level, not checked): the README's Stage-16 sentence ("non-injective or fails to preserve paths") was about SK
+as source. For a counter-augmented (acyclic) universal tag system an injective, path-preserving, computable encoding into
+pure S EXISTS trivially — grade words by `|w| + L·n`, rank within grades, and map rank i to the i-th term of one infinite
+pure-S reduction (`c1a` + `no_pure_S_cycle` make the terms distinct). It encodes nothing. So `PathEncoding` refutations are
+statements about cycles only, and `bwd` is the whole of the question — with `bwd`, the answer is no.
+STATUS. **Reach / Norm / Conv for pure S against any universal reference: REFUTED at the Simulation class** (machine-checked
+transfer + Minsky). **Norm for bare encoders: REFUTED** (+ Waldmann). **Conv for bare encoders: OPEN = RTA #97.** The
+Wolfram-prize reading "run a universal computer on S alone" is answered: impossible. Materiality: the program's headline.
+Prior art: the ingredients are all known (Waldmann; the transfer is folklore); the composition as a pinned, build-enforced
+verdict with the computability pin made explicit appears not to have been written down.

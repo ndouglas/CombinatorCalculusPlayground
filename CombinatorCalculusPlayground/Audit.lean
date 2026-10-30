@@ -15,6 +15,7 @@ import CombinatorCalculusPlayground.Universality.SigmaDance
 import CombinatorCalculusPlayground.Conservation
 import CombinatorCalculusPlayground.Recurrence
 import CombinatorCalculusPlayground.Universality.OneRule
+import CombinatorCalculusPlayground.Universality.PureSVerdict
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -1606,3 +1607,38 @@ import CombinatorCalculusPlayground.Universality.OneRule
 
 /-- info: 'sc_tri_full' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms sc_tri_full
+
+-- ## Stage 411: the pure-S verdict at the Simulation class
+-- Each transfer is a `def` producing a `Decidable`; its footprint IS the computability
+-- pin (no `Classical.choice` ⇒ a program). The last pin is the contrast: the oracle
+-- encoder of the negative control is exactly the one the footprint flags.
+
+/-- info: 'RS.PureS.stepsDecidable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RS.PureS.stepsDecidable
+
+/-- info: 'Simulation.decideSourceReach' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Simulation.decideSourceReach
+
+/-- info: 'UniversalNorm.toReach' does not depend on any axioms -/
+#guard_msgs in #print axioms UniversalNorm.toReach
+
+/-- info: 'UniversalConv.toReach' does not depend on any axioms -/
+#guard_msgs in #print axioms UniversalConv.toReach
+
+/-- info: 'RS.Tag.normalizes_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RS.Tag.normalizes_iff
+
+/-- info: 'tagHaltingDecider' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms tagHaltingDecider
+
+/-- info: 'finTagHaltingDecider' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms finTagHaltingDecider
+
+/-- info: 'normTransfer' does not depend on any axioms -/
+#guard_msgs in #print axioms normTransfer
+
+/-- info: 'convTransfer' does not depend on any axioms -/
+#guard_msgs in #print axioms convTransfer
+
+/-- info: 'bareEncNorm_trivial' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms bareEncNorm_trivial

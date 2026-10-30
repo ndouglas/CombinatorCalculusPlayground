@@ -421,7 +421,14 @@ over abstract rewriting systems — see Goal 2.
 **Status: DONE — taxonomy built, calibrated in both directions, and the open
 item CLOSED (Stages 75–79): a genuine tag system is hosted by a machine-checked
 `Simulation`, generalised to EVERY finite-alphabet 2-tag system. See "the open
-item" below for the route.**
+item" below for the route. And the PURE-S ROW IS CLOSED (Stage 411,
+`Universality/PureSVerdict.lean`, `docs/pure-s-verdict.md`): `Simulation.decideSourceReach`
+makes any `Simulation` into pure S an executable decider for its source's
+reachability, `finTagHaltingDecider` makes one for a tag system's halting, so no
+computable `Simulation` of a universal reference into pure S exists; `UniversalNorm.toReach`
+/ `UniversalConv.toReach` take the other two cells down with it; `normTransfer`
+refutes bare normalization encoders given Waldmann 2000; `convTransfer` ties bare
+convertibility encoders to the word problem for S (RTA #97, open).**
 
 Three observation modes, all quantifying over a pinned encoding class:
 `UniversalReach` / `UniversalNorm` / `UniversalConv` (`Universality/Defs.lean`).
@@ -446,6 +453,10 @@ substantive rather than bookkeeping.
 | **a `Simulation` of a genuine multi-step machine INSIDE SK** | `countdownInSK` |
 | **a `Simulation` of a genuine TAG SYSTEM inside SK — the open item, closed** | `tagABInSK`, `universalReach_tagAB_SK` |
 | **...generalised: EVERY finite-alphabet 2-tag system is hosted** | `tagTInSK`, `finTagInSK`, `universalReach_finTag` |
+| **any Simulation into pure S decides its source's reachability (Stage 411)** | `RS.PureS.stepsDecidable`, `Simulation.decideSourceReach` |
+| **...and a tag system's halting — so pure S hosts no universal computer** | `RS.Tag.normalizes_iff`, `tagHaltingDecider`, `finTagHaltingDecider` |
+| Norm and Conv cells contain the Reach cell | `UniversalNorm.toReach`, `UniversalConv.toReach` |
+| Norm / Conv transfers with the host decider as explicit hypothesis (Waldmann; RTA #97) | `normTransfer`, `convTransfer` |
 
 **Negative controls** — what the definitions would collapse to if loosened:
 `bareEncNorm_trivial` (an oracle encoder witnesses unpinned normalization-based
@@ -1737,9 +1748,16 @@ machine code is normal, so a fixpoint's self-application is safe).
 
 ## What this program does not claim
 
-- It does not resolve the Wolfram prize question. What it establishes is where
-  the question lives: **if S alone is universal, its encoding must be
-  non-injective or must fail to preserve reduction paths.**
+- It resolves the Wolfram prize question only in the program's pinned sense
+  (Stage 411, `docs/pure-s-verdict.md`): **no computable `Simulation` of a system
+  with undecidable halting into pure S exists**, so the Reach, Norm and Conv cells
+  are all refuted for pure S against every universal reference, and bare
+  normalization-based encodings are refuted via Waldmann 2000. It does NOT decide
+  the bare equational reading — whether halting can be many-one reduced to
+  convertibility of S-terms — because that is RTA open problem #97 (Barendregt
+  1975), the word problem for S. Two steps are external and stay so: 2-tag
+  halting is undecidable (Minsky 1961; Cocke–Minsky 1964), and a
+  `Classical.choice`-free Lean term is a program.
 - It does not claim priority on C1, C2, or C5 — all are external or probably so.
 - It does not claim `Simulation` is the right definition of universality. It
   claims the definition is *pinned*, *calibrated in both directions*, and that

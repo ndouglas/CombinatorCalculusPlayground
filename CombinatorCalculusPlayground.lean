@@ -35,3 +35,4 @@ import CombinatorCalculusPlayground.Universality.SCDecidability
 import CombinatorCalculusPlayground.Universality.SCMembers
 import CombinatorCalculusPlayground.Universality.DecEngine
 import CombinatorCalculusPlayground.Universality.SigmaDance
+import CombinatorCalculusPlayground.Universality.PureSVerdict

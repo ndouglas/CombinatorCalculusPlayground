@@ -9072,3 +9072,20 @@ incremental value.
 - Method notes: (1) a symbolic census with a dominance order gives uniform, Lean-shaped derivations and is far cheaper
   than numeric grids; (2) loop detection must be in the state's own coordinates — substitution of the family's
   parameters misses real loops; (3) a 4-leaf self-metered family `N_P (N_Q N_M) S` exists (smaller than Q0's 10).
+
+## 2026-10-30 — Stage 411: the pure-S verdict
+
+- Goal set via `/goal`: prove a universal computer can be encoded in pure S, or prove it cannot. Survey first: the repo
+  already held Goal 3 (`stepsDecidable`) and Stage 116's `transferDecidable`, and had used their composite as an argument
+  about `{S,C}` — while the pure-S cell stayed "open (prize-adjacent)" in the ledger and the README said "not resolved
+  here". The whole stage is the composition plus the tag-halting step (`normalizes_iff`: halting = reaching one of a
+  concrete finite list of short words) plus making the computability pin concrete as an axiom footprint.
+- Subagent (fork) built `Universality/PureSVerdict.lean` and the 10 audit pins from a fixed name list; one build, zero
+  warnings, no deviations. Main session: literature check (RTA open problem #97 — the word problem for S, Barendregt 1975,
+  still open; Waldmann RTA 1998 / I&C 2000; Minsky 1961; Cocke–Minsky 1964) and `docs/pure-s-verdict.md`.
+- Verdict: pure S hosts no computable Simulation of any system with undecidable halting; Norm and Conv cells fall with it
+  (they contain a Simulation); bare normalization encoders fall by Waldmann; bare convertibility encoders ARE RTA #97.
+- Method notes: (1) the difficulty-estimate pattern recurs in reverse — a result the program treated as a research
+  frontier was two already-proved lemmas apart, hidden by a limitation ("computability not pinned") that the footprint
+  audit had quietly solved in Stage 76; (2) state transfers as `def … : Decidable` and never as `theorem … : p ∨ ¬p`, or
+  the content is classically trivial; (3) `bareEncNorm_trivial`'s `Classical.choice` footprint is a feature — pin it.

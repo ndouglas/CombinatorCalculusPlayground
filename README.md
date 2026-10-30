@@ -32,7 +32,12 @@ Zero dependencies (no Mathlib, no Batteries). No `sorry`, no `native_decide`, no
 
 Three of the spec's four goals are done, closed, or ongoing-by-design.
 Reachability between pure S-terms is decidable. No one-combinator, single-rule
-first-order system of any arity can host SK. Whether S alone is universal is
-**not** resolved here — what is established is where the question lives: *if S
-alone is universal, its encoding must be non-injective or must fail to preserve
-reduction paths.*
+first-order system of any arity can host SK. And the prize question, in the
+program's pinned sense, is answered negatively (Stage 411,
+[docs/pure-s-verdict.md](docs/pure-s-verdict.md)): **pure S hosts no computable
+simulation of any system with undecidable halting** — any `Simulation` into pure
+S is an executable decider for its source's reachability (Goal 3 composed with
+Stage 116), and for tag systems that decides halting. Normalization-based
+encodings fall too (Waldmann 2000). The one reading not settled is the bare
+equational one, and it is exactly RTA open problem #97 — is the word problem for
+S decidable? — open since 1975.
