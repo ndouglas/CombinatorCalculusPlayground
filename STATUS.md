@@ -568,6 +568,21 @@ a `Simulation` inhabitant) it is **discharged**.
 
 ---
 
+## RTA #97 — the word problem for S (Stages 413–)
+
+**Status: OPEN, reframed.** `docs/rta97-notes.md`. Waldmann (1998) proved CL(S) top-terminating, so every S-term
+has a unique infinitary normal form `INF`; for a head-divergent term it is an infinite left spine of permanent
+arguments (its head-sequence spine length tends to infinity — the "root-active" class of Stage 412 was an artifact of
+the finite notion). `t ~ u ⟹ INF t = INF u` is immediate; its finite kernel, the peeling lemma
+`joinable_app_iff_of_noHnf` (`Universality/InfSpine.lean`), is machine-checked. The open content is **C30:
+`INF t = INF u ⟹ t ~ u`**; with decidable head normalization (Waldmann WST 1999) it yields a decision procedure.
+Evidence (exhaustive, corrected after a stack-orientation bug): every INF-equal pair of divergent S-terms with ≤ 11
+leaves is joinable (266 / 1,781 / 10,278 pairs at 9 / 10 / 11 leaves; zero open), the 336 search-refuted pairs all
+have distinct INFs (318 checked directly), and INF-equal head-divergent terms ≤ 10 leaves literally merge within
+five head steps. The evidence is consistent with C30 but does not establish it: small terms cannot hold two
+different engines, and a Y/Θ-type failure would need engine-sized pairs. A proof needs a measure that the INF
+descent decreases; none is known here.
+
 ## Goal 3 — is reachability between pure S-terms decidable?
 
 **Status: CLOSED. Yes, for K-free sources.**

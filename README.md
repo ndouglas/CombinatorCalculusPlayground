@@ -40,4 +40,8 @@ S is an executable decider for its source's reachability (Goal 3 composed with
 Stage 116), and for tag systems that decides halting. Normalization-based
 encodings fall too (Waldmann 2000). The one reading not settled is the bare
 equational one, and it is exactly RTA open problem #97 — is the word problem for
-S decidable? — open since 1975.
+S decidable? — open since 1975. Stage 413 reframes it
+([docs/rta97-notes.md](docs/rta97-notes.md)): convertibility is conjectured to
+coincide with equality of Waldmann's infinitary normal forms, which for
+head-divergent terms are infinite left spines of permanent arguments; the
+conjecture holds exhaustively through 11 leaves and is unproved.
