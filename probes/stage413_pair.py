@@ -20,13 +20,14 @@ def desc(t):
     h = hnf(t)
     if h is not None: return "hnf " + show(h)
     return "NOHNF " + show(t)
-t = parse(sys.argv[1]); u = parse(sys.argv[2])
-for x in (t, u):
-    print(show(x), "|", desc(x)[:160])
-    if hnf(x) is None:
-        print("   spine lengths:", [len(spine(y)) for y in head_items(x, 30)])
-        for c in permanent_items(x, 200)[:8]: print("    perm:", desc(c)[:150])
-    else:
-        for c in spine(hnf(x)): print("    hnf arg:", desc(c)[:150])
-print("INF4 equal:", INF(t, 4) == INF(u, 4), " INF8 equal:", INF(t, 8, 240) == INF(u, 8, 240))
-print("conv fuel 48 depth 10:", conv(t, u, 48, 10))
+if __name__ == '__main__':
+  t = parse(sys.argv[1]); u = parse(sys.argv[2])
+  for x in (t, u):
+      print(show(x), "|", desc(x)[:160])
+      if hnf(x) is None:
+          print("   spine lengths:", [len(spine(y)) for y in head_items(x, 30)])
+          for c in permanent_items(x, 200)[:8]: print("    perm:", desc(c)[:150])
+      else:
+          for c in spine(hnf(x)): print("    hnf arg:", desc(c)[:150])
+  print("INF4 equal:", INF(t, 4) == INF(u, 4), " INF8 equal:", INF(t, 8, 240) == INF(u, 8, 240))
+  print("conv fuel 48 depth 10:", conv(t, u, 48, 10))

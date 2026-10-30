@@ -4,21 +4,44 @@ import sys, itertools, time
 from multiprocessing import Pool
 from stage412_conv_probe import S, terms, spine, show
 import stage413_inf as I
+import signal
+from stage413_lazy import lazy_compare
+from stage412_conv_probe import reducts, leaves
+class TO(Exception): pass
+def _alarm(signum, frame): raise TO()
 def inf4(t): return (t, I.INF(t, 4))
 def work(args):
     key, ts = args
-    out = {'joined': 0, 'refuted': 0, 'inf8-differs': 0, 'joined-fuel48': 0, 'refuted-deep': 0, 'PERSISTENT': 0, 'pers': []}
+    out = {'joined': 0, 'refuted': 0, 'joined-deeper': 0, 'refuted-deep': 0, 'PERSISTENT': 0, 'pers': []}
     for t, u in itertools.combinations(ts, 2):
         r = I.conv(t, u, 24)
         if r is True: out['joined'] += 1; continue
         if r is False: out['refuted'] += 1; continue
-        if I.INF(t, 8, 240) != I.INF(u, 8, 240): out['inf8-differs'] += 1; continue
-        r = I.conv(t, u, 48, 10)
-        if r is True: out['joined-fuel48'] += 1
+        signal.signal(signal.SIGALRM, _alarm)
+        try:
+            signal.alarm(240)
+            lc = lazy_compare(t, u, 600)
+            if lc[0] == 'differs': out['inf-differs'] = out.get('inf-differs', 0) + 1; signal.alarm(0); continue
+            r = I.conv(t, u, 32, 8)
+            signal.alarm(0)
+        except TO:
+            out['timeout'] = out.get('timeout', 0) + 1; continue
+        if r is True: out['joined-deeper'] += 1
         elif r is False: out['refuted-deep'] += 1
         else:
-            out['PERSISTENT'] += 1
-            if len(out['pers']) < 20: out['pers'].append((show(t), show(u)))
+            # third stage: bounded BFS joinability (head-normalising first can hide a one-step internal join)
+            joined = False
+            try:
+                signal.alarm(240)
+                for B in range(max(leaves(t), leaves(u)) + 4, 61, 4):
+                    if reducts(t, B) & reducts(u, B): joined = True; break
+                signal.alarm(0)
+            except TO:
+                pass
+            if joined: out['joined-bfs'] = out.get('joined-bfs', 0) + 1
+            else:
+                out['PERSISTENT'] += 1
+                if len(out['pers']) < 20: out['pers'].append((show(t), show(u), lc[1]))
     return out
 if __name__ == '__main__':
     N = int(sys.argv[1]); W = int(sys.argv[2])
@@ -39,4 +62,4 @@ if __name__ == '__main__':
                 if k == 'pers': pers += v
                 else: tot[k] = tot.get(k, 0) + v
     print(f"RESULT {N}: {tot} ({time.time()-t0:.0f}s)")
-    for a, b in pers[:100]: print("  PERSISTENT:", a, " ~? ", b)
+    for a, b, n in pers[:100]: print(f"  PERSISTENT (INF agree on {n} nodes):", a, " ~? ", b)

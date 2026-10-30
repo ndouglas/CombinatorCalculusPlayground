@@ -38,8 +38,9 @@ def permanent_items(t, K):
     """items of t_{K//2} that are never consumed during steps K//2..K (depth <= min spine - 3), bottom first"""
     us = head_items(t, K)
     m = min(len(spine(u)) for u in us[K // 2:])
-    st = spine(us[K // 2])
-    return st[:max(m - 3, 0)]
+    st = spine(us[K // 2])                 # top-first: st[0] is the first argument, st[-1] the bottom of the stack
+    q = max(m - 3, 0)
+    return st[len(st) - q:][::-1]          # the bottom q items, listed bottom first (BUG FIXED Stage 413: was st[:q], the TOP items)
 def INF(t, d, K=120):
     """approximant of the infinitary normal form: nf | ('H', ...) hnf with INF args | ('L', items...) infinite spine"""
     if d == 0: return '*'

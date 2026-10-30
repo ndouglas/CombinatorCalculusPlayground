@@ -64,8 +64,17 @@ certificates; `None` is "not found".
 | leaves ≤ | terms | divergent | no-hnf | INF classes (divergent) | INF-equal pairs | joined | refuted | unknown |
 |---|---|---|---|---|---|---|---|---|
 | 9 | 2,056 | 319 | 151 | 225 | 176 | 176 | 0 | 0 |
-| 10 | 6,918 | 1,803 | 892 | 1,252 | 1,109 | 1,045 | 0 | 64 |
-| 11 | 23,714 | 8,638 | 4,092 | 5,696 | 6,791 | 5,367 | 318 | 1,106 |
+| 10 | 6,918 | 1,803 | 892 | 916 | 1,781 | 1,781 | 0 | 0 |
+| 11 | 23,714 | 8,638 | 4,092 | (rerunning) | | | | |
+
+**Correction (Stage 413, same day).** The first version of `permanent_items` returned the TOP of the stack (the spine
+list is first-argument-first), i.e. engine items instead of permanent items; every INF number computed before the fix
+(the 9-leaf 225 classes, the 10-leaf 1,252 classes / 64 unknowns, the 11-leaf 5,696 classes / 318 refuted / 1,106
+unknowns) is withdrawn. The bug was caught by a pair `X S` versus `X (S S)` that the lazy comparison called equal.
+The corrected 10-leaf row above: 916 classes; of 1,781 INF-equal pairs, 1,764 join by the standardisation search and
+the remaining 17 join by bounded BFS (the head-first search is incomplete: head-normalising first can duplicate a
+one-step internal difference into every level of an infinite hnf tree — e.g. `S (S S) (S S) (S (S S) S S)` reduces in
+one internal step to `S (S S) (S S) (S S S (S S))`, which the head-first search never sees). Zero refuted, zero open.
 
 "Refuted" = the search PROVED non-convertibility (nf mismatch, or hnf against no-hnf, at some depth) although the
 depth-4 INF approximants agreed: a depth-4 collision, not a counterexample. "Unknown" pairs are triaged in
