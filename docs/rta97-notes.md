@@ -104,6 +104,9 @@ items. Whenever both `k, l ≥ 1` the two stacks are LITERALLY equal (349 pairs)
 `(0,0)`, `(0,1)`, `(1,0)` (134 pairs), where one item differs by a convertible proper subterm (e.g. first argument
 `S (S S (S S))` versus `S (S S S S)`). So at this size, head sequences of INF-equal engines MERGE after reducing
 convertible subterms. A proof of that merging statement would be a proof of C3.
+At ≤ 11 leaves (lefford): 3,744 INF-equal pairs of head-divergent terms, ALL synchronise within `k, l ≤ 24`; the
+non-literal matches now also occur at `(1,1)` (6 pairs) and `(0,2)` (9 pairs), still always a single convertible
+proper-subterm difference; the remaining 2,800-odd matches are literal.
 
 "Refuted" = the search PROVED non-convertibility (nf mismatch, or hnf against no-hnf, at some depth) although the
 depth-4 INF approximants agreed: a depth-4 collision, not a counterexample. "Unknown" pairs are triaged in

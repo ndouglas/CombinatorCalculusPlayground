@@ -10591,3 +10591,6 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    INF_4 classes, 65,849 INF_4-equal pairs; 12,625 refuted (each with a different INF — 0 inconsistencies) and 1,418
    separated lazily; **51,806 ALL JOIN** (51,331 / 67 / 408 by the three stages); zero open. C30 unrefuted on every pair
    of divergent S-terms with at most 12 leaves.
+ · MERGING AT 11 LEAVES (`stage413_sync.py 11`): 3,744 INF-equal head-divergent pairs, all synchronise within k, l ≤ 24;
+   non-literal matches (one convertible proper subterm) now appear also at (1,1) and (0,2); none fail.
+ · 13-leaf exact census (208,012 terms, 120,058 divergent) running on lefford.
