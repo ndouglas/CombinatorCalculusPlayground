@@ -393,7 +393,10 @@ head-divergent, `c_new = b`, `E' = G`. Suppose every `c_i ⟶* n`.
 AND whose engines never make `r = 0` steps has a spiral; step 1 is the only place constancy of the normal form is
 used. For an eventually periodic normalizing stream of period `p ≥ 2`, `r = 0` steps are not excluded (the fixed-point
 argument needs the same normal form on both sides), and at such a step the engine shrinks to one of its own items;
-whether the chain can still be bounded is open. (b) Theorem A is the first unconditional statement here about which
+whether the chain can still be bounded is open. And `r = 0` is the common case, not the exception: over the 892 no-hnf terms ≤ 10 leaves
+(`probes/stage416_rdist.py`, 200 head steps, 29,389 (term, item) pairs) the counts are `r = 0`: 8,348, `r = 1`: 8,001,
+`r = 2`: 6,843, `r = 3`: 4,240, `r = 4`: 1,581, `r ≥ 5`: 376, and 860 of the 892 terms make an `r = 0` step after their
+first item. So the constant case is special precisely because its fixed-point obstruction removes the common case. (b) Theorem A is the first unconditional statement here about which
 infinite trees are NOT infinitary normal forms of finite S-terms — the direction Waldmann called "an effective
 description of limits". (c) Census consistency: no constant-item stream appears among the lazy-periodic survivors at
 ≤ 11 leaves (none survive at all).
