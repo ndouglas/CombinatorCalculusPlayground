@@ -10642,3 +10642,12 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    them (the operator chain `X ⟶* X' ⟶* X'' ⟶* ⋯` is itself an infinite reduction, so its labels are unbounded).
  · RTA #97 and C30 remain open. Registered: **C31 (no reduct-spiral in S)** — no S-term reduces to a term containing a
    term convertible with itself as a proper subterm. C31 ⟹ the descent of C30 counterexamples never recurs.
+ · **Theorem A (Stage 416, paper-level modulo BEKW Theorem 14): no S-term has infinitary normal form `n^ω`** — no
+   head-divergent S-term has a permanent stream whose items all normalize to one normal form `n`. Proof (notes §10):
+   an `r = 0` engine would make `a₂ n ⟶* n` (`fixedPoint_not_normalizing`, machine-checked); with `r ≥ 1` the bottom
+   items grow and are bounded by `|n|`, so eventually `r = 1` with a fixed bottom `b`; then the operator chain
+   `G_{k+1} = p_k` (first hnf-argument of `G_k`) is bounded because a head step producing `S u v` fired `S S y u`
+   (`HeadSteps.hnf_shape`, machine-checked), so `|p_k| < |q_k| ≤ |n| − |b|` unless `G_k` is literally the hnf; a
+   bounded chain repeats, and a repeated engine is a literal spiral `E_k ⟶⁺ E_k c_j ⋯ c_{k+1}`, contradicting
+   Waldmann. First unconditional exclusion of a candidate limit tree; the periodic case `p ≥ 2` stays open (`r = 0`
+   steps are not excluded there).

@@ -588,7 +588,7 @@ Klop–Waldmann's *Dance of the Starlings* (2017); their Böhm-tree version has 
 a self-prefixing engine `X ~ X a⃗`, hence a periodic permanent stream and a reduct-spiral (`Universality/SelfPrefix.lean`);
 neither occurs at the sizes searched (no reduct-spiral ≤ 13 leaves at bound +16 or ≤ 12 at +24; no lazy-periodic stream
 among the 4,984 no-hnf terms ≤ 11 leaves). Waldmann's no-spiral theorem (*Dance of the Starlings* Thm 14) closes the
-literal case `t ⟶⁺ C[t]`; the convertibility-level version is C31.
+literal case `t ⟶⁺ C[t]`; the convertibility-level version is C31. Theorem A (paper-level modulo Waldmann): no S-term has infinitary normal form `n^ω`.
 
 ## Goal 3 — is reachability between pure S-terms decidable?
 
