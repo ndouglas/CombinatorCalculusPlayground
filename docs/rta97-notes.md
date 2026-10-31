@@ -181,3 +181,13 @@ What survives: the descent itself (every counterexample spawns one a level down)
 merging observation. A proof of C3 must find a quantity that is invariant under head reduction, strictly decreases
 when passing from `S a b c` to `a c` and to `b c`, and is well-founded. Leaf count fails the first requirement; the
 number of root steps remaining fails the second (the parts may have more root steps than the whole).
+
+## 7. The divergence heuristic, quantified (Stage 414)
+
+Every census above labels a term divergent when its leftmost-outermost run exceeds 3,000 steps or 400 leaves. That
+is a heuristic, not Waldmann's decision procedure, and his "monsters" (normalizing terms with normal forms of
+thousands of leaves, e.g. one of 6,131 leaves at 14 leaves) show it can misfile. A misfiled normalizing term can
+only remove pairs from the "INF-equal and joined" counts or add false "refuted" pairs; it cannot manufacture a
+counterexample to C3, so the direction of the evidence is unaffected, but the headline counts carry this caveat.
+`probes/stage414_divcheck.py` re-tests every heuristically divergent term with caps of 300,000 steps and 60,000
+leaves: at ≤ 9 leaves all 319 exceed 60,000 leaves (0 misfiled); the ≤ 12 re-test is running on lefford.
