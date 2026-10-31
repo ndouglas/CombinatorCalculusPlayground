@@ -10607,3 +10607,15 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    misfiled normalizing terms at exactly 13 leaves, normal forms 401–3,124 leaves (largest `S S S (S S (S S) (S S S)
    S S S)`); every misfiled run grows monotonically to its normal form. 13-leaf divergent count ≤ 119,954 (lower bound
    on misfiles — caps miss normal forms > 5,000 leaves). Rule: never cap below 5,000 leaves in an S census.
+
+### Stage 415: QUESTION 31 OF "DANCE OF THE STARLINGS" ANSWERED (BÖHM TREES CANNOT DECIDE S-CONVERTIBILITY); C30 IS ITS REFINEMENT
+
+ · Found the primary survey: Barendregt–Endrullis–Klop–Waldmann, *Dance of the Starlings* (Springer 2017, DOI
+   10.1007/978-3-319-68732-2_5). Its Q30 = RTA #97; Q10 = W3; Q31 asks whether non-convertible S-terms with equal Böhm
+   trees exist and, if not, whether convertibility reduces to Böhm-tree equality.
+ · ANSWER: they exist, at 9 leaves. For the 8-leaf no-hnf term `X = S (S S S) S (S S S)` (smallest size; 15 such terms;
+   all 7-leaf divergent terms have hnfs), `X S` and `X (S S)` both have Böhm tree ⊥ (in CL and in λ) and are
+   non-convertible by the machine-checked peeling lemma (`S ≁ S S`). Only `NoHnf X` is cited (Waldmann). Clocked Böhm
+   trees do not help (⊥ carries no clock). The fine-enough invariant is the ⊥-free INF (Berarducci tree, total for
+   S-terms by SN∞), and the refined Question 31 is C30. `probes/stage415_q31.py`; docs/rta97-notes.md §8.
+ · RTA #97 itself remains open; this locates the project's frame inside the authors' own list of questions.

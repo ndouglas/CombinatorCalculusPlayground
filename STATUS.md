@@ -582,7 +582,9 @@ leaves is joinable (51,806 pairs over all terms through 12 leaves and 154,420 pa
 open), the 222,184 search-refuted pairs all have distinct INFs (checked pair by pair), and INF-equal head-divergent terms ≤ 10 leaves literally merge within
 five head steps. The evidence is consistent with C30 but does not establish it: small terms cannot hold two
 different engines, and a Y/Θ-type failure would need engine-sized pairs. A proof needs a measure that the INF
-descent decreases; none is known here.
+descent decreases; none is known here. Stage 415: this is the refinement of Question 31 of Barendregt–Endrullis–
+Klop–Waldmann's *Dance of the Starlings* (2017); their Böhm-tree version has a negative answer at 9 leaves
+(`X S` vs `X (S S)` for the 8-leaf no-hnf `X = S (S S S) S (S S S)`), so Böhm trees cannot decide S-convertibility.
 
 ## Goal 3 — is reachability between pure S-terms decidable?
 

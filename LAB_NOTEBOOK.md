@@ -9143,3 +9143,15 @@ incremental value.
 - Full listing through 13 leaves with cheap caps (5,000 / 5,000, 7 min): the 51 recovered exactly, plus ≥ 104 at 13 leaves
   with normal forms up to 3,124 leaves. Every misfiled run grows monotonically to its normal form — the monsters are
   not oscillators, they are pure growth that happens to stop.
+
+## 2026-10-31 — Stage 415: the survey, and Question 31
+
+- A literature re-check (the goal hook kept asking for a resolution; the one cheap move left was to look again) found
+  the primary survey *Dance of the Starlings* (Barendregt, Endrullis, Klop, Waldmann 2017). Its Question 31 proposes
+  Böhm trees as the route to RTA #97. The census machinery answers it in one line: no-hnf terms all have Böhm tree ⊥,
+  so `X S` vs `X (S S)` are equal-BT and non-convertible (peeling lemma); smallest witness 9 leaves. The sharp
+  invariant is the ⊥-free INF, and the refined question is our C30 — so the project's frame was the right one, and is
+  now anchored to the authors' own open-question list.
+- Fact worth keeping: the 7-leaf divergent terms have hnfs; no-hnf S-terms start at 8 leaves (15 of them).
+- Method: when a goal is stuck, re-read the primary survey — it had the question in a form that the existing tools
+  could answer immediately.

@@ -222,3 +222,34 @@ sizes, the largest intermediate IS the normal form: these runs grow monotonicall
 13-leaf term whose normal form exceeds 5,000 leaves (Waldmann's 14-leaf monster has 6,131), 104 is a lower bound and
 the 13-leaf divergent count is at most 119,954. Practical rule for future censuses: a 400-leaf cap is far too tight
 for S; use at least 5,000 leaves, and report the split as heuristic unless Waldmann's regular-language test is run.
+
+## 8. "Dance of the Starlings" and its Question 31 (Stage 415)
+
+Barendregt, Endrullis, Klop and Waldmann, *Dance of the Starlings*, in *Raymond Smullyan on Self Reference* (Springer
+2017, pp. 67–111, DOI 10.1007/978-3-319-68732-2_5), is the survey of everything known about S. Its Question 30 is RTA
+#97 (decidability of convertibility, in CL and in λ-calculus); its Question 10 is W3 (the automaton for head
+normalization, which Waldmann's WST 1999 slides state as a theorem); its Conjecture 17 is the no-spiral question;
+and its Question 31 asks whether Böhm-tree techniques can help:
+
+> Are there non-convertible (finite) S-terms having equal Böhm trees? If such S-terms do not exist, then
+> convertibility of S-terms can be reduced to equality of their Böhm trees. If these terms exist, then the question
+> can be strengthened to equality of clocked Böhm trees.
+
+**Answer to the first question: yes, and cheaply.** A Böhm tree records head normal forms and writes ⊥ where there is
+none. Every S-term without hnf therefore has Böhm tree ⊥ — in CL, and also for its λ-translation, since a term whose
+spine never drops below three arguments head-reduces identically in both calculi. Take any no-hnf `X` and the pair
+`X S`, `X (S S)`: both have Böhm tree ⊥, and they are not convertible, because by the peeling lemma
+(`joinable_app_iff_of_noHnf`, machine-checked) `X S ~ X (S S)` would force `S ~ S S`, two distinct normal forms.
+The smallest no-hnf S-terms have 8 leaves (there are 15; every 7-leaf divergent term has an hnf), e.g.
+`X = S (S S S) S (S S S)`, so the smallest such witnesses have 9 leaves (`probes/stage415_q31.py`). The only
+non-finitary ingredient is `NoHnf X`, which is Waldmann's decidable head normalization (cited; no 8-leaf no-hnf term
+reproduces itself under head reduction, which would have given a purely finite certificate).
+
+So convertibility of S-terms does NOT reduce to Böhm-tree equality, and clocks do not repair this: a clocked Böhm
+tree annotates hnf steps and a ⊥ node carries none. The invariant that is fine enough is the ⊥-free infinitary
+normal form — the Berarducci tree, which for finite S-terms is total because they are SN∞ (the same survey, §A.6) —
+and the refined Question 31 is exactly C30: *do equal infinitary normal forms imply convertibility?* Everything
+above (the necessity theorem with its machine-checked kernel, the conditional decision procedure, the exhaustive
+evidence through 13 leaves with no counterexample, the two failed induction schemes) is evidence on that refined
+question. The strengthening the authors suggest, clocks, would matter only in the hnf-rich regime, where C30 has so
+far held outright (every INF-equal pair with an hnf at ≤ 13 leaves joins).
