@@ -9123,3 +9123,13 @@ incremental value.
   repeated run with the stage in place: all join. A side agent flagged 47 non-synchronising pairs from the pre-fix census;
   they were artifacts of the same bug (post-fix: 689/689 synchronise). Lesson for the ledger: re-copy every script to the
   compute server before every launch, and never read a census before its invariant has passed a known-answer test.
+
+## 2026-10-31 — Stage 414: the 13-leaf census lands
+
+- `stage413_full.py 13 30 exact` on lefford, 4 h 41 min: 408,192 INF₄-equal pairs among 120,058 divergent 13-leaf terms;
+  154,420 INF-equal pairs ALL join (975 needed the BFS stage), 209,559 refuted pairs ALL have distinct INFs, zero
+  persistent. Cumulative evidence for C30: 206,226 joined / 222,184 consistently refuted / 0 open.
+- Observation: the depth-4 INF key is now a coarse hash — 62% of depth-4 agreements at 13 leaves are not INF
+  agreements. Fine for a census with a consistency check; for larger sizes key on INF₆ or INF₈ to shrink the search.
+- The 12-leaf divergence re-test (300,000 steps / 60,000 leaves) is still running; the headline divergent counts stay
+  marked heuristic until it reports.

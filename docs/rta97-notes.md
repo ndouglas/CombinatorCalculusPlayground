@@ -71,6 +71,7 @@ certificates; `None` is "not found".
 | 11 | 23,714 | 8,638 | 4,092 | 4,243 | 10,614 | 10,614 | 0 | 0 |
 | =12 (exactly 12 leaves) | 58,786 | 29,330 | — | 15,052 | 42,868 | 32,855 | 0 | 0 |
 | ≤ 12 (all pairs, cross-size) | 82,500 | 37,968 | — | 17,946 | 65,849 | 51,806 | 0 | 0 |
+| =13 (exactly 13 leaves) | 208,012 | 120,058 | — | 58,809 | 408,192 | 154,420 | 0 | 0 |
 
 **Correction (Stage 413, same day).** The first version of `permanent_items` returned the TOP of the stack (the spine
 list is first-argument-first), i.e. engine items instead of permanent items; every INF number computed before the fix
@@ -97,6 +98,17 @@ corrected, through 12 leaves (all pairs, cross-size run, lefford 68 min): 65,849
 14,043 are depth-4 collisions with provably different INFs (12,625 refuted by the search, every one re-checked to
 have a different INF; 1,418 separated by the lazy comparison); the remaining 51,806 ALL have a finite common reduct
 (51,331 head-first, 67 at larger fuel, 408 by bounded BFS); none open.
+
+Exactly-13-leaf run (lefford, 30 workers, 4 h 41 min; pairs within the size only, so 13-versus-smaller pairs are not
+covered): 208,012 terms, 120,058 heuristically divergent; 58,809 INF₄ classes (largest 467, 32,567 singletons);
+408,192 INF₄-equal pairs. Of these 253,772 are depth-4 collisions with provably different INFs — 209,559 refuted by
+the search, EVERY ONE re-checked to have a different INF (0 inconsistent, 0 timeouts: the necessity theorem checked on
+209,559 more pairs), and 44,213 separated by the lazy comparison. The remaining **154,420 ALL JOIN** (152,855
+head-first, 590 at larger fuel, 975 by bounded BFS); ZERO persistent. Note the collision share: at 13 leaves more than
+half of the depth-4 agreements are not INF agreements, so the depth-4 approximant is becoming coarse as a class key;
+the consistency check is what makes the refuted count usable. Cumulative: 206,226 INF-equal pairs of divergent
+S-terms (all pairs ≤ 12, plus all pairs at exactly 13) have a finite common reduct; 222,184 search-refuted pairs
+have distinct INFs; no pair is open.
 
 **Synchronisation (corrected, ≤ 10 leaves, `stage413_sync.py`).** Among the 689 INF-equal pairs of *head-divergent*
 terms, every pair synchronises: there are `k, l ≤ 5` with `E_k`, `F_l` of equal spine length and pairwise convertible
