@@ -245,6 +245,11 @@ The smallest no-hnf S-terms have 8 leaves (there are 15; every 7-leaf divergent 
 non-finitary ingredient is `NoHnf X`, which is Waldmann's decidable head normalization (cited; no 8-leaf no-hnf term
 reproduces itself under head reduction, which would have given a purely finite certificate).
 
+Scope: the non-convertibility argument is for CL (Question 30 (i)), where the peeling lemma lives. The same pair
+has Böhm tree ⊥ under λ-translation too, but their β-inconvertibility is not established here; it would follow
+from uniqueness of infinitary normal forms in λ∞β applied to the translated spines, which this project has not
+formalised or checked.
+
 So convertibility of S-terms does NOT reduce to Böhm-tree equality, and clocks do not repair this: a clocked Böhm
 tree annotates hnf steps and a ⊥ node carries none. The invariant that is fine enough is the ⊥-free infinitary
 normal form — the Berarducci tree, which for finite S-terms is total because they are SN∞ (the same survey, §A.6) —
