@@ -37,3 +37,4 @@ import CombinatorCalculusPlayground.Universality.DecEngine
 import CombinatorCalculusPlayground.Universality.SigmaDance
 import CombinatorCalculusPlayground.Universality.PureSVerdict
 import CombinatorCalculusPlayground.Universality.InfSpine
+import CombinatorCalculusPlayground.Universality.SelfPrefix

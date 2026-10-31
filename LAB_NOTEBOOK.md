@@ -9155,3 +9155,20 @@ incremental value.
 - Fact worth keeping: the 7-leaf divergent terms have hnfs; no-hnf S-terms start at 8 leaves (15 of them).
 - Method: when a goal is stuck, re-read the primary survey — it had the question in a form that the existing tools
   could answer immediately.
+
+## 2026-10-31 — Stage 416: recurrence, self-prefixing, and Waldmann's no-spiral theorem
+
+- Asked what a Y/Θ-type counterexample to C30 would have to look like in S. Answer, now machine-checked
+  (`Universality/SelfPrefix.lean`): an engine recurring up to convertibility forces a self-prefixing engine `X ~ X a⃗`,
+  which is exactly `X ⟶* X' a⃗'` with `X'` a reduct of `X` — a reduct-spiral — and forces a periodic permanent stream.
+  Two censuses looked for both; neither exists at the sizes reached. The streams are quasi-periodic with drifting
+  sizes, the familiar spiral-with-growth, and the one 10-leaf coarse survivor was separated at node 1,749.
+- Re-reading the survey closed an old question by citation: Theorem 14 (Waldmann 2000) says no S-term spirals,
+  `t ⟶⁺ C[t]`. Stages 36–39 had reduced "self-embedding impossible?" to an empty-looking `HalfShape` residue and left it
+  open; it was a theorem all along. The lesson repeats Stage 415's: read the primary survey before building a route.
+- A first attempt to refute self-prefixing from top termination was wrong (a root step of a prefix is not a root
+  step of the whole) and is recorded in notes §9 so it is not re-tried; the labelled-termination argument also does not
+  reach reduct-spirals, for a reason that is now written down.
+- Engineering: streams hundreds of head steps deep are hopeless as tuples (Python re-hashes the whole tree) and
+  trivial as hash-consed DAGs (`stage416_hc.py`); per-task `reset()` keeps worker memory bounded — the unbounded
+  version reached 345 GB on lefford and thrashed the laptop into 25 GB of swap. Kill orphans after every TaskStop.

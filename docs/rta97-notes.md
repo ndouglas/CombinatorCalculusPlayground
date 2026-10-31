@@ -228,7 +228,8 @@ for S; use at least 5,000 leaves, and report the split as heuristic unless Waldm
 Barendregt, Endrullis, Klop and Waldmann, *Dance of the Starlings*, in *Raymond Smullyan on Self Reference* (Springer
 2017, pp. 67–111, DOI 10.1007/978-3-319-68732-2_5), is the survey of everything known about S. Its Question 30 is RTA
 #97 (decidability of convertibility, in CL and in λ-calculus); its Question 10 is W3 (the automaton for head
-normalization, which Waldmann's WST 1999 slides state as a theorem); its Conjecture 17 is the no-spiral question;
+normalization, which Waldmann's WST 1999 slides state as a theorem); its Theorem 14 (Waldmann 2000) is the no-spiral
+theorem for ground S-terms and its Conjecture 17 the open-spiral question (see §9);
 and its Question 31 asks whether Böhm-tree techniques can help:
 
 > Are there non-convertible (finite) S-terms having equal Böhm trees? If such S-terms do not exist, then
@@ -258,3 +259,96 @@ above (the necessity theorem with its machine-checked kernel, the conditional de
 evidence through 13 leaves with no counterexample, the two failed induction schemes) is evidence on that refined
 question. The strengthening the authors suggest, clocks, would matter only in the hnf-rich regime, where C30 has so
 far held outright (every INF-equal pair with an hnf at ≤ 13 leaves joins).
+
+## 9. Engine recurrence, self-prefixing and reduct-spirals (Stage 416)
+
+The λ-calculus counterexamples to "equal infinite normal form ⟹ convertible" (`Y f` versus `Θ f`) all work by
+RECURRENCE: the descent of §5 returns to a pair it has seen before. This section pins down what recurrence would
+mean for S, reduces it to a single structural property of head sequences, and relates that property to Waldmann's
+no-spiral theorem. Kernel: `Universality/SelfPrefix.lean` (no `sorry`, no hypotheses beyond the project's own
+confluence; nothing needs K-freeness or top termination). Probes: `probes/stage416_selfembed.py`,
+`probes/stage416_hc.py`, `probes/stage416_verify.py`.
+
+**Engines.** For a no-hnf `t` with permanent items `c₁, c₂, …` (bottom first) let `E_k` be the engine above `c_k`
+— the term formed by the stack above `c_k` once `c_k` is in place. It is well defined up to head reduction, no-hnf,
+and `E_k ⟶* E_j c_j ⋯ c_{k+1}` for `k < j` (the later engine sits above the items produced in between).
+
+**Definitions.** `X` is *self-prefixing* if `X ~ X a_p ⋯ a_1` for some non-empty block `a⃗`. `t` is a *reduct-spiral*
+(`SelfEmbed` in Lean) if some reduct of `t` contains, as a proper subterm, a term convertible with `t` — equivalently
+(confluence) `t ⟶* C[t']` with `t ⟶* t'` and `C` non-trivial. A *spiral* in the sense of BEKW Definition 11 is the
+literal case `t ⟶⁺ C[t]`.
+
+**Claims (all machine-checked unless marked).**
+
+1. *Block permanence* (`Steps.apps_of_noHnf`): every reduct of `E a₁ ⋯ aₙ` with `NoHnf E` is `E' a₁' ⋯ aₙ'`.
+2. *Self-prefixing characterised* (`selfPrefix_iff`): for `NoHnf X`, `X ~ X a⃗` iff `X ⟶* X' a⃗'` for some reduct
+   `X'` of `X` (and `a⃗ ⟶* a⃗'`). So self-prefixing is a property of the head sequence of `X` alone: a reduct whose
+   stack is (a reduct of an earlier stack) with extra items underneath.
+3. *Engine recurrence forces self-prefixing* (`engine_recurrence`): if `E_k ~ E_j` with `k < j` then
+   `E_j ~ E_j c_j ⋯ c_{k+1}`. Hence a descent that cycles at the engine level produces a self-prefixing engine.
+4. *Self-prefixing is a reduct-spiral* (`selfEmbed_of_selfPrefix`): the operator `X'` of claim 2 is a proper subterm
+   of the reduct `X' a⃗'` and convertible with `X`.
+5. *Self-prefixing forces periodicity* (paper-level, from the necessity theorem): `INF(X) = INF(X)·INF(a_p)⋯INF(a_1)`
+   means the permanent stream of `X` is purely periodic with period `p` and `INF(c_i) = INF(a_i)` for `i ≤ p`.
+6. *Under C30 the converse holds* (paper-level): if the stream of `t` is periodic from `c_{k+1}` with period `p` then
+   `INF(E_k) = INF(E_k c_{k+p} ⋯ c_{k+1})`, so C30 makes `E_k` self-prefixing.
+
+**Consequences.** (a) If no S-term is a reduct-spiral, then no head-divergent S-term is self-prefixing, the engines
+`E₁, E₂, …` of every no-hnf term are pairwise non-convertible, and the descent of §5 can never recur at the engine
+level: a counterexample to C30 would have to be an infinite sequence of pairwise non-convertible pairs, not a cycle.
+(b) In that case any eventually periodic permanent stream is a COUNTEREXAMPLE to C30 (by claim 6 the engine would
+have to be self-prefixing). Without (a), a periodic-stream term that fails to self-prefix is still a counterexample.
+So the periodic-stream probe is a direct counterexample hunt, and the reduct-spiral census is a direct test of the
+only mechanism known from λ-calculus.
+
+**Literature: Waldmann's no-spiral theorem.** BEKW Theorem 14 (Waldmann 2000): *there is no spiralling S-term* —
+no `t ⟶⁺ C[t]` for any context `C` (Bergstra 1975 is the cyclic case `C = □`). Proof idea: label every application
+node with the length of its right spine, `M ·ρ(N) N`; the labelled S-rule `S ·a x ·b y ·c z → (x ·c z) ·1+c (y ·c z)`
+plus a label-lifting rule simulate S-reduction (canonical labels are restored by lifting), the subsystem with labels
+≤ m is terminating by a recursive path order with `·a < ·b` for `a > b`, and a spiral `t ⟶⁺ C[t]` repeated inside
+its own context `C[C[t]], …` is an infinite labelled reduction using only the labels of the first round. This CLOSES
+the project's Stage 36–39 question "is self-embedding impossible in pure S?" (`selfEmbed_imp_halfShape`,
+`HalfShape`): the `HalfShape` residue is empty, by the literature. Conjecture 17 of the survey is the OPEN-term
+version (`M ⟶⁺ C[Mσ]`), which is not what the loop route needed. (Correction to §8, which called Conjecture 17 "the
+no-spiral question".)
+
+The labelled argument does NOT extend to reduct-spirals as it stands: from `t ⟶* C[t']`, `t ⟶* t'` one gets, by
+confluence and the survival of the occurrence of `t'` (a subterm of spine length ≥ 3 is never a proper prefix of a
+redex, so it is never destroyed, only copied or reduced), `t' ⟶* C'[t'']` with `t' ⟶* t''`, and so on — an infinite
+reduction `t ⟶* C[t'] ⟶* C[C'[t'']] ⟶* ⋯` of nested but DIFFERENT contexts, whose rounds are different labelled
+reductions with no common bound on their labels. Whether "no reduct-spiral" holds is therefore a genuine strengthening
+of Theorem 14, exactly as much stronger as C30's recurrence question needs. (A first attempt here to refute
+self-prefixing from top termination was wrong and is recorded so it is not repeated: a root step of the prefix `X'` in
+`X' a⃗'` is not a root step of the whole term, so top termination constrains nothing.)
+
+**Fixed points are non-normalizing** (paper-level, one line): if `a b ~ b` and `b` normalizes with normal form `n`,
+then `a n ⟶* n`, impossible since leaf counts never decrease and `|a n| > |n|`. So any fixed-point-like item relation
+in a periodic stream (`c_{i+1} = q c_i ~ c_i`) needs non-normalizing items.
+
+**Observed (Stage 416).** Reduct-spiral census, `stage416_selfembed.py`: for every S-term `t` with ≤ 13 leaves, the
+set of reducts with ≤ |t| + 16 leaves (11,784,779 reducts in all, 290,512 terms, 76 s) contains NO term having another
+member of the set as a proper subterm; the same at ≤ 12 leaves with bound |t| + 24 (9,097,314 reducts, lefford,
+106 s). Zero reduct-spirals at those bounds. (Literal spirals are impossible by Theorem 14; this is the
+convertibility-level census, which Theorem 14 does not cover.)
+
+Periodic streams, `stage416_hc.py` (hash-consed terms, so that items hundreds of head steps deep — huge as trees,
+small as DAGs — are cheap) and `stage416_verify.py` (lazy breadth-first INF comparison, first difference wins):
+
+| leaves ≤ | no-hnf terms | literal repeat `c_i = c_j` in the first items | coarse-periodic candidates (INF₃ keys, ≥ 3 periods, 300 head steps) | lazy-periodic survivors (budget 1,000 nodes) |
+|---|---|---|---|---|
+| 10 | 892 | 42 | 24 | **0** |
+
+Every coarse candidate is separated by the lazy comparison: the streams are QUASI-periodic — item sizes recur in
+blocks with a slow drift (e.g. `S (S (S S S)) (S (S S)) (S S)`, 46 items in 300 steps, sizes
+`[49, 161, 130, 96 | 47, 151, 122, 90 | 55, 181, 146, 108 | 53, 171, 138, 102 | …]`, all items no-hnf; the pairs
+`(i, i+4)` agree on hundreds of lazily explored nodes and the pair `(16, 20)` differs at node 1,749). This is the
+spiral-with-growth shape familiar from the {S,C} thread (the C11 law), not a cycle. Literal repeats are isolated
+(one pair per stream, typically two copies of a small item such as `S` at the bottom); no stream is literally periodic.
+The 11- and 12-leaf rows are pending (lefford).
+
+**Where this leaves C30.** The only mechanism known to produce "equal infinite normal form, not convertible" — descent
+recurrence — would show up as a periodic stream or a reduct-spiral, and neither occurs at the sizes searched. The
+remaining logical possibility for a counterexample is a descent through infinitely many pairwise non-convertible
+pairs, the shape §6 already found no measure for. A proof of "no reduct-spiral in S" would close the recurrence
+mechanism outright; Waldmann's labelling does not give it (the chain `X ⟶* X' ⟶* X'' ⟶* ⋯` of operators is itself
+an infinite reduction, hence uses unbounded labels, so bounded-label termination cannot be applied round by round).

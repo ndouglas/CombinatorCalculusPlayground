@@ -10619,3 +10619,26 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    trees do not help (⊥ carries no clock). The fine-enough invariant is the ⊥-free INF (Berarducci tree, total for
    S-terms by SN∞), and the refined Question 31 is C30. `probes/stage415_q31.py`; docs/rta97-notes.md §8.
  · RTA #97 itself remains open; this locates the project's frame inside the authors' own list of questions.
+
+### Stage 416: THE RECURRENCE MECHANISM FOR A C30 COUNTEREXAMPLE PINNED DOWN; WALDMANN'S NO-SPIRAL THEOREM CLOSES THE LOOP ROUTE
+
+ · The λ-calculus way to break "equal infinite normal form ⟹ convertible" (`Y f` vs `Θ f`) is RECURRENCE of the
+   descent: an engine `E_k` of the infinite left spine convertible with a later engine `E_j`. Since
+   `E_k ⟶* E_j c_j ⋯ c_{k+1}`, recurrence forces `E_j` to be SELF-PREFIXING (`E_j ~ E_j c_j ⋯ c_{k+1}`); for a no-hnf
+   `X`, `X ~ X a⃗` holds iff `X ⟶* X' a⃗'` with `X'` a reduct of `X`; and that makes `X` a REDUCT-SPIRAL (a reduct of
+   `X` contains a term convertible with `X` as a proper subterm). Self-prefixing also forces a purely periodic
+   permanent stream, and under C30 the converse holds. Kernel `Universality/SelfPrefix.lean` (`Steps.apps_of_noHnf`,
+   `selfPrefix_iff`, `engine_recurrence`, `selfEmbed_of_selfPrefix`; no `sorry`, no K-freeness, no top termination).
+ · Consequence: a periodic permanent stream together with "no reduct-spiral" would be a COUNTEREXAMPLE to C30; a
+   periodic-stream term that fails to self-prefix is one outright. Two direct hunts, both empty: no reduct-spiral for
+   any S-term ≤ 13 leaves among reducts ≤ |t|+16 (11,784,779 reducts) nor ≤ 12 leaves among reducts ≤ |t|+24
+   (9,097,314); no lazy-periodic permanent stream among the 892 no-hnf terms ≤ 10 leaves (24 coarse candidates, all
+   separated; streams are quasi-periodic with drifting sizes — the spiral-with-growth shape, not a cycle).
+   `probes/stage416_selfembed.py`, `stage416_hc.py` (hash-consed terms), `stage416_verify.py`; notes §9.
+ · LITERATURE CORRECTION: *Dance of the Starlings* Theorem 14 (Waldmann 2000) proves there is NO spiralling S-term
+   (`t ⟶⁺ C[t]`), by right-spine labels and a recursive path order. That closes the Stage 36–39 question "is
+   self-embedding impossible in pure S?" (`HalfShape` residue empty by the literature). Conjecture 17 of the survey is
+   the open-term version only. Reduct-spirals are strictly more general and the labelled argument does not reach
+   them (the operator chain `X ⟶* X' ⟶* X'' ⟶* ⋯` is itself an infinite reduction, so its labels are unbounded).
+ · RTA #97 and C30 remain open. Registered: **C31 (no reduct-spiral in S)** — no S-term reduces to a term containing a
+   term convertible with itself as a proper subterm. C31 ⟹ the descent of C30 counterexamples never recurs.

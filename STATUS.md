@@ -584,7 +584,11 @@ five head steps. The evidence is consistent with C30 but does not establish it: 
 different engines, and a Y/Θ-type failure would need engine-sized pairs. A proof needs a measure that the INF
 descent decreases; none is known here. Stage 415: this is the refinement of Question 31 of Barendregt–Endrullis–
 Klop–Waldmann's *Dance of the Starlings* (2017); their Böhm-tree version has a negative answer at 9 leaves
-(`X S` vs `X (S S)` for the 8-leaf no-hnf `X = S (S S S) S (S S S)`), so Böhm trees cannot decide S-convertibility.
+(`X S` vs `X (S S)` for the 8-leaf no-hnf `X = S (S S S) S (S S S)`), so Böhm trees cannot decide S-convertibility. Stage 416: the λ-style recurrence mechanism for a counterexample (engine `E_k ~ E_j`) is machine-checked to force
+a self-prefixing engine `X ~ X a⃗`, hence a periodic permanent stream and a reduct-spiral (`Universality/SelfPrefix.lean`);
+neither occurs at the sizes searched (no reduct-spiral ≤ 13 leaves at bound +16 or ≤ 12 at +24; no lazy-periodic stream
+among the 892 no-hnf terms ≤ 10 leaves). Waldmann's no-spiral theorem (*Dance of the Starlings* Thm 14) closes the
+literal case `t ⟶⁺ C[t]`; the convertibility-level version is C31.
 
 ## Goal 3 — is reachability between pure S-terms decidable?
 
