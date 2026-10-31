@@ -321,8 +321,8 @@ of Theorem 14, exactly as much stronger as C30's recurrence question needs. (A f
 self-prefixing from top termination was wrong and is recorded so it is not repeated: a root step of the prefix `X'` in
 `X' a⃗'` is not a root step of the whole term, so top termination constrains nothing.)
 
-**Fixed points are non-normalizing** (paper-level, one line): if `a b ~ b` and `b` normalizes with normal form `n`,
-then `a n ⟶* n`, impossible since leaf counts never decrease and `|a n| > |n|`. So any fixed-point-like item relation
+**Fixed points are non-normalizing** (`fixedPoint_not_normalizing`, machine-checked): if `a b ~ b` and `b` normalizes
+with normal form `n`, then `a n ⟶* n`, impossible since pure-S reduction never loses leaves and `|a n| > |n|`. So any fixed-point-like item relation
 in a periodic stream (`c_{i+1} = q c_i ~ c_i`) needs non-normalizing items.
 
 **Observed (Stage 416).** Reduct-spiral census, `stage416_selfembed.py`: for every S-term `t` with ≤ 13 leaves, the

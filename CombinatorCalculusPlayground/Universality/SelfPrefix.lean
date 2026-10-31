@@ -149,3 +149,24 @@ theorem selfEmbed_of_selfPrefix {X : Term} (hX : NoHnf X) (a : Term) (as : List 
     have := leafCount_lt_apps X' a' as'
     rw [← heq] at this
     exact Nat.lt_irrefl _ this
+
+/-- **Fixed points of S-terms never normalize.** If `a b ~ b` and `b ⟶* n` with `n` normal, then
+`a n ~ n`, so `a n ⟶* n`; but pure-S reduction never loses leaves and `a n` has more leaves than `n`.
+(Notes §9: a fixed-point-like item relation in a periodic stream needs non-normalizing items.) -/
+theorem fixedPoint_not_normalizing {a b n : Term} (hk : KFree (app a n))
+    (hab : Joinable (app a b) b) (hbn : b ⟶* n) (hn : NormalForm n) : False := by
+  obtain ⟨w, haw, hbw⟩ := hab
+  -- app a b ⟶* n: join w with n, which is normal
+  obtain ⟨v, hwv, hnv⟩ := confluence hbw hbn
+  have hvn : v = n := hn.steps_eq hnv
+  rw [hvn] at hwv
+  have h1 : app a b ⟶* n := Steps.trans haw hwv
+  have h2 : app a b ⟶* app a n := Steps.congR hbn
+  -- app a n and n are joinable, hence app a n ⟶* n
+  obtain ⟨u, hu1, hu2⟩ := confluence h2 h1
+  have hun : u = n := hn.steps_eq hu2
+  rw [hun] at hu1
+  have := leafCount_le_of_steps hk hu1
+  have := leafCount_pos a
+  simp [leafCount] at *
+  omega
