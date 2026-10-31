@@ -10632,8 +10632,8 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
  · Consequence: a periodic permanent stream together with "no reduct-spiral" would be a COUNTEREXAMPLE to C30; a
    periodic-stream term that fails to self-prefix is one outright. Two direct hunts, both empty: no reduct-spiral for
    any S-term ≤ 13 leaves among reducts ≤ |t|+16 (11,784,779 reducts) nor ≤ 12 leaves among reducts ≤ |t|+24
-   (9,097,314); no lazy-periodic permanent stream among the 892 no-hnf terms ≤ 10 leaves (24 coarse candidates, all
-   separated; streams are quasi-periodic with drifting sizes — the spiral-with-growth shape, not a cycle).
+   (9,097,314); no lazy-periodic permanent stream among the 4,984 no-hnf terms ≤ 11 leaves (160 coarse candidates, all
+   separated, the deepest at lazy node 2,043; streams are quasi-periodic with drifting sizes — the spiral-with-growth shape, not a cycle).
    `probes/stage416_selfembed.py`, `stage416_hc.py` (hash-consed terms), `stage416_verify.py`; notes §9.
  · LITERATURE CORRECTION: *Dance of the Starlings* Theorem 14 (Waldmann 2000) proves there is NO spiralling S-term
    (`t ⟶⁺ C[t]`), by right-spine labels and a recursive path order. That closes the Stage 36–39 question "is

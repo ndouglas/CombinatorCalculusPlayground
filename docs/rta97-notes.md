@@ -337,14 +337,18 @@ small as DAGs — are cheap) and `stage416_verify.py` (lazy breadth-first INF co
 | leaves ≤ | no-hnf terms | literal repeat `c_i = c_j` in the first items | coarse-periodic candidates (INF₃ keys, ≥ 3 periods, 300 head steps) | lazy-periodic survivors (budget 1,000 nodes) |
 |---|---|---|---|---|
 | 10 | 892 | 42 | 24 | **0** |
+| 11 | 4,092 | 273 | 136 | **0** (3 survive budget 1,000, all separated at node 2,043 with budget 10,000) |
 
 Every coarse candidate is separated by the lazy comparison: the streams are QUASI-periodic — item sizes recur in
 blocks with a slow drift (e.g. `S (S (S S S)) (S (S S)) (S S)`, 46 items in 300 steps, sizes
 `[49, 161, 130, 96 | 47, 151, 122, 90 | 55, 181, 146, 108 | 53, 171, 138, 102 | …]`, all items no-hnf; the pairs
 `(i, i+4)` agree on hundreds of lazily explored nodes and the pair `(16, 20)` differs at node 1,749). This is the
-spiral-with-growth shape familiar from the {S,C} thread (the C11 law), not a cycle. Literal repeats are isolated
+spiral-with-growth shape familiar from the {S,C} thread (the C11 law), not a cycle. The three 11-leaf near-misses are one
+family, `S (S X) (S (S S)) (S S)` with `X ∈ {S S S S, S S (S S), S (S S S)}`, period 3 from the first item, agreeing on
+2,042 lazily explored nodes before the first difference; their item sizes run in period-3 blocks that drift by −2 per
+block and jump by +8 every few blocks (`[51, 77, 42 | 49, 73, 40 | 57, 85, 46 | 55, 81, 44 | 53, 77, 42 | 63, 93, 50 | …]`). Literal repeats are isolated
 (one pair per stream, typically two copies of a small item such as `S` at the bottom); no stream is literally periodic.
-The 11- and 12-leaf rows are pending (lefford).
+The 12-leaf row is pending (lefford).
 
 **Where this leaves C30.** The only mechanism known to produce "equal infinite normal form, not convertible" — descent
 recurrence — would show up as a periodic stream or a reduct-spiral, and neither occurs at the sizes searched. The
