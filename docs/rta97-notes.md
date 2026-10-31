@@ -198,8 +198,18 @@ number of root steps remaining fails the second (the parts may have more root st
 
 Every census above labels a term divergent when its leftmost-outermost run exceeds 3,000 steps or 400 leaves. That
 is a heuristic, not Waldmann's decision procedure, and his "monsters" (normalizing terms with normal forms of
-thousands of leaves, e.g. one of 6,131 leaves at 14 leaves) show it can misfile. A misfiled normalizing term can
-only remove pairs from the "INF-equal and joined" counts or add false "refuted" pairs; it cannot manufacture a
-counterexample to C3, so the direction of the evidence is unaffected, but the headline counts carry this caveat.
-`probes/stage414_divcheck.py` re-tests every heuristically divergent term with caps of 300,000 steps and 60,000
-leaves: at ≤ 9 leaves all 319 exceed 60,000 leaves (0 misfiled); the ≤ 12 re-test is running on lefford.
+thousands of leaves, e.g. one of 6,131 leaves at 14 leaves) show it can misfile. A misfiled normalizing term does
+not damage the census verdicts — every join and every refutation is a certificate, and the refuted pairs are
+re-checked against the INF — but it inflates the "divergent" headline and puts a few normalizing terms into the
+divergent population. `probes/stage414_divcheck.py` re-tests every heuristically divergent term with caps of 300,000
+steps and 60,000 leaves.
+
+**Result.** At ≤ 9 leaves all 319 exceed 60,000 leaves (0 misfiled). At ≤ 12 leaves (lefford, 6 h 30 min): of 37,968
+heuristically divergent terms, **51 normalize** — the side agent's worry was justified — and 37,917 exceed 60,000
+leaves. Every one of the 51 normalizes within 1,111 leftmost-outermost steps with an intermediate of at most 1,563
+leaves, i.e. they fail the 400-leaf cap, not the 3,000-step cap. They are a single family: three 10-leaf cores,
+`S S (S S) (S S S) S S S`, `S S S S (S S S) S S S`, `S (S S S) (S S) S S S S`, in various S-contexts. So the 10-, 11-
+and 12-leaf censuses each carried a handful of normalizing terms in their "divergent" sets. Verified divergent count
+through 12 leaves (at the 300,000 / 60,000 caps, itself still a heuristic, though a far stronger one): **37,917**. The
+13-leaf count of 120,058 is unverified; a cheap-cap listing (5,000 steps / 5,000 leaves, which catches all 51 at ≤ 12)
+of the misfiled terms through 13 leaves is `probes/stage414_divlist.py`.

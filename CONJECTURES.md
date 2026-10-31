@@ -10598,3 +10598,8 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    inconsistencies) and 44,213 separated lazily; **154,420 ALL JOIN** (152,855 / 590 / 975 by the three stages); zero
    open. Cumulative: 206,226 INF-equal pairs join, 222,184 refuted pairs have distinct INFs, none open. C30 unrefuted
    on every pair of divergent S-terms with ≤ 12 leaves and every pair with exactly 13.
+ · DIVERGENCE HEURISTIC CHECKED THROUGH 12 LEAVES (`stage414_divcheck.py 12`, lefford, 6 h 30 min): of 37,968 terms the
+   3,000-step / 400-leaf heuristic calls divergent, **51 normalize** (all within 1,111 steps, intermediates ≤ 1,563
+   leaves — one family built on three 10-leaf cores, e.g. `S S (S S) (S S S) S S S`); 37,917 exceed 60,000 leaves.
+   Verified divergent count ≤ 12: 37,917. Census verdicts are unaffected (every join/refutation is a certificate); the
+   divergent headline counts were heuristic and are now marked so. The 13-leaf figure (120,058) is unverified.

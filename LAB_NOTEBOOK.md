@@ -9133,3 +9133,9 @@ incremental value.
   agreements. Fine for a census with a consistency check; for larger sizes key on INF₆ or INF₈ to shrink the search.
 - The 12-leaf divergence re-test (300,000 steps / 60,000 leaves) is still running; the headline divergent counts stay
   marked heuristic until it reports.
+- The 12-leaf divergence re-test (300,000 steps / 60,000 leaves, 6 h 30 min on lefford) found 51 misfiled normalizing
+  terms among 37,968 — the side agent's caution was right. All are one family on three 10-leaf cores (e.g.
+  `S S (S S) (S S S) S S S`), normalizing in ~1,100 steps through intermediates of 1,563 leaves: they trip the 400-leaf
+  cap, not the step cap. Verdicts unaffected (certificates), headline divergent counts corrected to 37,917 at ≤ 12 and
+  marked heuristic at 13. Lesson: a size cap of 400 leaves is too tight for S; 5,000 leaves catches this family at
+  negligible cost. Cheap-cap listing through 13 leaves (`stage414_divlist.py`) running.

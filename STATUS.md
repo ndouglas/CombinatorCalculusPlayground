@@ -576,7 +576,8 @@ arguments (its head-sequence spine length tends to infinity — the "root-active
 the finite notion). `t ~ u ⟹ INF t = INF u` is immediate; its finite kernel, the peeling lemma
 `joinable_app_iff_of_noHnf` (`Universality/InfSpine.lean`), is machine-checked. The open content is **C30:
 `INF t = INF u ⟹ t ~ u`**; with decidable head normalization (Waldmann WST 1999) it yields a decision procedure.
-Evidence (exhaustive, corrected after a stack-orientation bug): every INF-equal pair of divergent S-terms with ≤ 11
+Evidence (exhaustive, corrected after a stack-orientation bug; "divergent" is the 3,000-step / 400-leaf heuristic,
+which misfiles 51 normalizing terms among 37,968 through 12 leaves): every INF-equal pair of divergent S-terms with ≤ 11
 leaves is joinable (51,806 pairs over all terms through 12 leaves and 154,420 pairs at exactly 13 leaves; zero
 open), the 222,184 search-refuted pairs all have distinct INFs (checked pair by pair), and INF-equal head-divergent terms ≤ 10 leaves literally merge within
 five head steps. The evidence is consistent with C30 but does not establish it: small terms cannot hold two
