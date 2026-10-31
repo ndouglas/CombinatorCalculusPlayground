@@ -170,3 +170,46 @@ theorem fixedPoint_not_normalizing {a b n : Term} (hk : KFree (app a n))
   have := leafCount_pos a
   simp [leafCount] at *
   omega
+
+-- ## Head reduction and the shape of a head normal form's first argument (Stage 416, Theorem A)
+
+/-- One head step: fire the head redex `S f g x`, possibly under further arguments. -/
+inductive HeadStep : Term → Term → Prop
+  | root (f g x : Term) : HeadStep (app (app (app S f) g) x) (app (app f x) (app g x))
+  | arg {t u : Term} (a : Term) : HeadStep t u → HeadStep (app t a) (app u a)
+
+inductive HeadSteps : Term → Term → Prop
+  | refl (t : Term) : HeadSteps t t
+  | tail {t u v : Term} : HeadStep t u → HeadSteps u v → HeadSteps t v
+
+theorem HeadStep.not_S {t : Term} (h : HeadStep t S) : False := by cases h
+theorem HeadStep.not_K {t : Term} (h : HeadStep t K) : False := by cases h
+
+/-- A head step never produces a term of spine length one with head `S`. -/
+theorem HeadStep.not_app_S {t u : Term} (h : HeadStep t (app S u)) : False := by
+  cases h with
+  | arg a h' => exact h'.not_S
+
+/-- **The first argument of a head normal form is born as a third argument.** If a head step
+produces `S u v` (spine length two) then the step fired `S S y u`, so `v = y u`. -/
+theorem HeadStep.hnf_shape {t u v : Term} (h : HeadStep t (app (app S u) v)) :
+    ∃ y, v = app y u := by
+  cases h with
+  | root => exact ⟨_, rfl⟩
+  | arg a h' => exact absurd h' HeadStep.not_app_S
+
+/-- Along a head reduction to a two-argument head normal form `S u v`, either the start already
+is that hnf or `v = y u` for some `y`: in the second case `|u| < |v|`. (Stage 416 Theorem A:
+this is what bounds the operator chain of a constant normalizing stream.) -/
+theorem HeadSteps.hnf_shape : ∀ {t w : Term}, HeadSteps t w → ∀ {u v : Term},
+    w = app (app S u) v → t = w ∨ ∃ y, v = app y u := by
+  intro t w h
+  induction h with
+  | refl t => intro u v _; exact Or.inl rfl
+  | tail s _ ih =>
+    intro u v hw
+    rcases ih hw with h1 | hy
+    · subst h1
+      rw [hw] at s
+      exact Or.inr (HeadStep.hnf_shape s)
+    · exact Or.inr hy

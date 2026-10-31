@@ -356,3 +356,44 @@ remaining logical possibility for a counterexample is a descent through infinite
 pairs, the shape §6 already found no measure for. A proof of "no reduct-spiral in S" would close the recurrence
 mechanism outright; Waldmann's labelling does not give it (the chain `X ⟶* X' ⟶* X'' ⟶* ⋯` of operators is itself
 an infinite reduction, hence uses unbounded labels, so bounded-label termination cannot be applied round by round).
+
+## 10. Theorem A: no S-term has infinitary normal form `n^ω` (Stage 416, claimed modulo Theorem 14)
+
+The simplest periodic stream would be a CONSTANT one with a normalizing item: a no-hnf `X` all of whose permanent
+items `c₁, c₂, …` reduce to one normal form `n`, i.e. `INF(X) = ⋯ n n n`. Under C30 such an `X` would be a canonical
+"`n^ω`" and self-prefixing (`X ~ X n`). It does not exist. Status: paper-level, every step elementary except the
+appeal to BEKW Theorem 14 (Waldmann 2000, no spiralling S-term); the two combinatorial kernels are machine-checked.
+
+**Theorem A.** No head-divergent S-term has a permanent stream whose items all normalize to the same normal form.
+
+*Proof.* Write the engine above the latest permanent item as `E = G b` (`b` its bottom item). By top termination
+`E` makes finitely many root steps, `r ≥ 0`, before the next permanent item is fixed; §5 computes
+`c_new = q_{r-1}(⋯(q₀ b))` and the next engine `E' = p_{r-1} b'` with `b' = q_{r-2}(⋯(q₀ b))` when `r ≥ 1`, while
+for `r = 0` the engine is `E = S a₁ a₂ a₃` at its last root step... more precisely `r = 0` means `G` is itself
+head-divergent, `c_new = b`, `E' = G`. Suppose every `c_i ⟶* n`.
+
+1. *`r = 0` never happens.* If `r = 0` at some stage then the previous permanent item was created by a root step
+   `S a₁ a₂ b → a₁ b (a₂ b)` with `c_prev = a₂ b` and now `c_new = b`. Both normalize to `n`, so `a₂ n ~ a₂ b ~ n`
+   and, `n` being normal, `a₂ n ⟶* n`: impossible, pure-S reduction never loses leaves
+   (`fixedPoint_not_normalizing`, machine-checked).
+2. *Bottom items stabilise.* With `r ≥ 1` always, `b' = q_{r-2}(⋯(q₀ b)) ⊇ b`, strictly larger iff `r ≥ 2`, and
+   `|b'| < |c_new| ≤ |n|` since `c_new ⟶* n`. A non-decreasing sequence of bounded sizes is eventually constant: from
+   some stage on `r = 1` and the bottom item is one fixed term `b`.
+3. *The operator chain is bounded.* From then on `E_k = G_k b`, `G_k` head-reduces to a two-argument hnf
+   `S p_k q_k` (one or zero arguments would make `E_k` head-normalize), `E_k → p_k b (q_k b)`, `c_{k+1} = q_k b` and
+   `G_{k+1} = p_k`. Since `q_k b ⟶* n`, `|q_k| ≤ Q := |n| − |b|`. By `HeadSteps.hnf_shape` (machine-checked: a head
+   step that produces `S u v` fired `S S y u`, so `v = y u`), either `G_k = S p_k q_k` literally — then
+   `|G_{k+1}| < |G_k|` — or `q_k = y p_k`, so `|G_{k+1}| = |p_k| < |q_k| ≤ Q`. Hence `|G_k| ≤ max(|G_{k₀}|, Q)` for all
+   `k ≥ k₀`.
+4. *Bounded means repeating, and repeating is a spiral.* Finitely many terms of bounded size, so `G_k = G_j` for some
+   `k < j`, hence `E_k = E_j` literally, and `E_k ⟶* E_j c_j ⋯ c_{k+1} = E_k c_j ⋯ c_{k+1}`: a spiralling reduction
+   with a non-trivial context, contradicting Theorem 14. ∎
+
+**Remarks.** (a) The same argument shows more: any head-divergent term whose permanent items are all bounded in size
+AND whose engines never make `r = 0` steps has a spiral; step 1 is the only place constancy of the normal form is
+used. For an eventually periodic normalizing stream of period `p ≥ 2`, `r = 0` steps are not excluded (the fixed-point
+argument needs the same normal form on both sides), and at such a step the engine shrinks to one of its own items;
+whether the chain can still be bounded is open. (b) Theorem A is the first unconditional statement here about which
+infinite trees are NOT infinitary normal forms of finite S-terms — the direction Waldmann called "an effective
+description of limits". (c) Census consistency: no constant-item stream appears among the lazy-periodic survivors at
+≤ 11 leaves (none survive at all).
