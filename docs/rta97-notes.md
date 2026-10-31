@@ -207,9 +207,18 @@ steps and 60,000 leaves.
 **Result.** At ≤ 9 leaves all 319 exceed 60,000 leaves (0 misfiled). At ≤ 12 leaves (lefford, 6 h 30 min): of 37,968
 heuristically divergent terms, **51 normalize** — the side agent's worry was justified — and 37,917 exceed 60,000
 leaves. Every one of the 51 normalizes within 1,111 leftmost-outermost steps with an intermediate of at most 1,563
-leaves, i.e. they fail the 400-leaf cap, not the 3,000-step cap. They are a single family: three 10-leaf cores,
-`S S (S S) (S S S) S S S`, `S S S S (S S S) S S S`, `S (S S S) (S S) S S S S`, in various S-contexts. So the 10-, 11-
-and 12-leaf censuses each carried a handful of normalizing terms in their "divergent" sets. Verified divergent count
-through 12 leaves (at the 300,000 / 60,000 caps, itself still a heuristic, though a far stronger one): **37,917**. The
-13-leaf count of 120,058 is unverified; a cheap-cap listing (5,000 steps / 5,000 leaves, which catches all 51 at ≤ 12)
-of the misfiled terms through 13 leaves is `probes/stage414_divlist.py`.
+leaves, i.e. they fail the 400-leaf cap, not the 3,000-step cap. By size: 3 at 10 leaves (the cores
+`S S (S S) (S S S) S S S`, `S S S S (S S S) S S S`, `S (S S S) (S S) S S S S`, normal form 1,561 leaves), 6 at 11, 42 at
+12; by normal-form size 495 (2), 681–682 (6), 1,530 (5), 1,561–1,563 (38). So the 10-, 11- and 12-leaf censuses
+each carried a few normalizing terms in their "divergent" sets. Verified divergent count through 12 leaves (at the
+300,000 / 60,000 caps, itself still a heuristic, though a far stronger one): **37,917**.
+
+**13 leaves (lower bound).** `probes/stage414_divlist.py 13 36 5000 5000` (lefford, 7 min) re-tests all 158,026
+heuristically divergent terms through 13 leaves with cheap caps of 5,000 steps / 5,000 leaves. Known-answer check:
+it recovers exactly the 51 at ≤ 12. At exactly 13 leaves it finds **104 more** misfiled normalizing terms, with 14
+distinct normal-form sizes from 401 to 3,124 leaves (largest: `S S S (S S (S S) (S S S) S S S)`, 2,215 steps); the
+families of nf-size 1,564 (31), 3,066 (21), 1,562 (13) and 683 (12) dominate. In every misfiled term found, at both
+sizes, the largest intermediate IS the normal form: these runs grow monotonically. Because the cheap caps miss any
+13-leaf term whose normal form exceeds 5,000 leaves (Waldmann's 14-leaf monster has 6,131), 104 is a lower bound and
+the 13-leaf divergent count is at most 119,954. Practical rule for future censuses: a 400-leaf cap is far too tight
+for S; use at least 5,000 leaves, and report the split as heuristic unless Waldmann's regular-language test is run.

@@ -34,4 +34,4 @@ if __name__ == '__main__':
     divsize = {}
     for t in divs: divsize[leaves(t)] = divsize.get(leaves(t), 0) + 1
     print("misfiled by leaf count:", dict(sorted(bysize.items())), " of heuristically divergent:", dict(sorted(divsize.items())))
-    for n, k, mx, nf, t in sorted(found): print(f"   [{n}] {show(t)}  normalizes in {k} steps, max {mx} leaves, nf {nf} leaves")
+    for n, k, mx, nf, t in sorted(found, key=lambda e: (e[0], e[1], e[2])): print(f"   [{n}] {show(t)}  normalizes in {k} steps, max {mx} leaves, nf {nf} leaves")

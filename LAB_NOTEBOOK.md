@@ -9134,8 +9134,12 @@ incremental value.
 - The 12-leaf divergence re-test (300,000 steps / 60,000 leaves) is still running; the headline divergent counts stay
   marked heuristic until it reports.
 - The 12-leaf divergence re-test (300,000 steps / 60,000 leaves, 6 h 30 min on lefford) found 51 misfiled normalizing
-  terms among 37,968 — the side agent's caution was right. All are one family on three 10-leaf cores (e.g.
-  `S S (S S) (S S S) S S S`), normalizing in ~1,100 steps through intermediates of 1,563 leaves: they trip the 400-leaf
-  cap, not the step cap. Verdicts unaffected (certificates), headline divergent counts corrected to 37,917 at ≤ 12 and
+  terms among 37,968 — the side agent's caution was right. 38 of them belong to a family on three 10-leaf cores (e.g.
+  `S S (S S) (S S S) S S S`, nf 1,561 leaves); the rest have normal forms of 495–1,530 leaves. (First reading said
+  "one family" because the report listed the 15 largest — a sampling slip, corrected by the full listing.) They trip
+  the 400-leaf cap, not the step cap. Verdicts unaffected (certificates), headline divergent counts corrected to 37,917 at ≤ 12 and
   marked heuristic at 13. Lesson: a size cap of 400 leaves is too tight for S; 5,000 leaves catches this family at
   negligible cost. Cheap-cap listing through 13 leaves (`stage414_divlist.py`) running.
+- Full listing through 13 leaves with cheap caps (5,000 / 5,000, 7 min): the 51 recovered exactly, plus ≥ 104 at 13 leaves
+  with normal forms up to 3,124 leaves. Every misfiled run grows monotonically to its normal form — the monsters are
+  not oscillators, they are pure growth that happens to stop.
