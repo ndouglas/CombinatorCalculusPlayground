@@ -24,7 +24,7 @@
 # Usage: python3 probes/stage402_certify.py [lo=3] [hi=2000] [workers=8]
 import sys, time, os, threading
 from collections import Counter
-from multiprocessing import Pool
+from poolguard import Pool
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import stage402_lib as L
 

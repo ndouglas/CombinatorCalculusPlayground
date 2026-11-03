@@ -3,7 +3,8 @@
 # normal form of 5 leaves (as run; 6 was too slow locally) (the "machine", any position incl. head) and the others are the numeral holes
 # Q (fuel), M (stash), D (target), each once, plus optionally one extra leaf S or C. Screen for halting
 # sets depending on all three numerals; print grids.
-import sys, os, itertools, multiprocessing as mp, time
+import sys, os, itertools, time
+from poolguard import Pool
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from stage407_lib import Heap, normalize, build, render, closed_normal, from_spine, top_active, leaves
 HP = None
@@ -55,7 +56,7 @@ def families():
                         if top_active(t2): yield t2
 def main():
     t0 = time.time(); n = 0; out = []
-    with mp.Pool(8) as pool:
+    with Pool(8) as pool:
         for r in pool.imap_unordered(work, families(), chunksize=32):
             n += 1
             if r is not None: out.append(r)

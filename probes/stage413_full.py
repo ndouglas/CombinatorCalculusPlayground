@@ -1,7 +1,7 @@
 # Stage 413: the full C3 test at leaf count N (parallel): INF_4 classes of divergent terms, fuel-24 convertibility
 # search within classes, then triage of unknowns (INF_8 with horizon 240; fuel 48 depth 10); PERSISTENT pairs printed.
 import sys, itertools, time
-from multiprocessing import Pool
+from poolguard import Pool
 from stage412_conv_probe import S, terms, spine, show
 import stage413_inf as I
 import signal

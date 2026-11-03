@@ -2,7 +2,7 @@
 # Candidate periods come from the coarse keys of the K-step stream (>= 3 periods); each candidate is then checked by
 # lazy comparison of every pair (i, i+p), i >= s, with the given node budget. Survivors are printed.
 import sys, time
-from multiprocessing import Pool
+from poolguard import Pool
 import stage416_hc as H
 N = int(sys.argv[1]); W = int(sys.argv[2]); KS = int(sys.argv[3]) if len(sys.argv) > 3 else 300
 BUD = int(sys.argv[4]) if len(sys.argv) > 4 else 1000

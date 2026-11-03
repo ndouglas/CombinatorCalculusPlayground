@@ -1,7 +1,7 @@
 # Cheap triage sample: for the fuel-24 unknown pairs at <= N leaves, classify by INF_8 first (cheap-ish), and for the
 # INF_8-equal survivors try a BFS joinability search bounded by leaf count B. Reports only; per-pair time printed.
 import sys, itertools, time
-from multiprocessing import Pool
+from poolguard import Pool
 from stage412_conv_probe import S, terms, spine, show, reducts
 import stage413_inf as I
 def inf4(t): return (t, I.INF(t, 4))

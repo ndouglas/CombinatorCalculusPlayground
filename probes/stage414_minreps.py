@@ -6,7 +6,7 @@
 # then C30 follows by induction on the sum of minimal representative sizes (see docs/rta97-notes.md §6).
 # This probe tests that property on INF_4 classes of divergent terms with <= N leaves.
 import sys, itertools, time
-from multiprocessing import Pool
+from poolguard import Pool
 from stage412_conv_probe import S, terms, spine, show, leaves, head_step
 import stage413_inf as I
 from stage413_lazy import lazy_compare

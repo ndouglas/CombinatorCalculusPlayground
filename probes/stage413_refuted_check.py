@@ -1,7 +1,7 @@
 # Consistency check of the necessity theorem: every pair the search REFUTES (proved non-convertible) must have
 # DIFFERENT infinitary normal forms. Recompute INF_4 classes at <= N leaves, collect refuted pairs, run lazy_compare.
 import sys, itertools, time
-from multiprocessing import Pool
+from poolguard import Pool
 from stage412_conv_probe import terms, show
 import stage413_inf as I
 from stage413_lazy import lazy_compare

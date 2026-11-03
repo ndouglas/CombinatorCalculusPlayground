@@ -1,6 +1,6 @@
 # Second-stage check of PERSISTENT pairs: bounded BFS joinability (all reducts up to B leaves), B increasing, time-boxed.
 import sys, re, time, signal
-from multiprocessing import Pool
+from poolguard import Pool
 from stage412_conv_probe import reducts, show, leaves
 from stage413_pair import parse
 class TO(Exception): pass

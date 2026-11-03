@@ -1,7 +1,7 @@
 # How do INF-equal no-hnf pairs synchronise? Distribution of the first (k, l) with equal spine lengths and pairwise
 # convertible items, and examples where both k, l >= 1 and the items are not literally equal (the non-trivial regime).
 import sys, itertools, time
-from multiprocessing import Pool
+from poolguard import Pool
 from stage412_conv_probe import S, terms, spine, show
 import stage413_inf as I
 def inf4(t): return (t, I.INF(t, 4))

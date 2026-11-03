@@ -21,7 +21,8 @@
 # OUTPUT: class counts, and for each class the distinct fate grids (behaviours) with their smallest witness;
 # all survivors of the full stage are written to probes/stage407_census_<source><MAXN>.jsonl for later stages.
 # Usage: python3 probes/stage407_census.py gen 7 24 | spine 6 24 | tmpl 5 24
-import sys, os, time, json, itertools, multiprocessing as mp
+import sys, os, time, json, itertools
+from poolguard import Pool
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from stage407_lib import *
 
@@ -106,7 +107,7 @@ def main():
     print(f"== Stage 407b relation census: source {SRC} {MAXN}, full grid [0,{G}]²", flush=True)
     n = 0; surv = 0; classes = {}; behav = {}
     outp = os.path.join(os.path.dirname(os.path.abspath(__file__)), f'stage407_census_{SRC}{MAXN}.jsonl')
-    with open(outp, 'w') as fo, mp.Pool(WORKERS) as pool:
+    with open(outp, 'w') as fo, Pool(WORKERS) as pool:
         for res in pool.imap_unordered(work, src(), chunksize=64):
             n += 1
             if n % 100000 == 0: print(f"   … {n} families, {surv} survivors, {time.time()-t0:.0f}s", flush=True)

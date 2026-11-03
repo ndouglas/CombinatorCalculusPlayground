@@ -4,7 +4,7 @@
 # c among enumerated terms (INF_4 key + lazy verification); nu(class) = min leaf count of an enumerated member, or None
 # if no enumerated term has that INF. Report, per class, whether SOME member has nu(G) < nu(C) and nu(c) < nu(C).
 import sys, itertools, time
-from multiprocessing import Pool
+from poolguard import Pool
 from stage412_conv_probe import S, terms, spine, show, leaves, head_step
 import stage413_inf as I
 from stage413_lazy import lazy_compare

@@ -4,7 +4,7 @@
 # Returns ('differs', node_index, kind_t, kind_u) or ('agree', nodes_compared).
 import sys, itertools, time, signal
 from collections import deque
-from multiprocessing import Pool
+from poolguard import Pool
 from stage412_conv_probe import S, terms, spine, show
 import stage413_inf as I
 ITEMS = 12; HORIZON = 120

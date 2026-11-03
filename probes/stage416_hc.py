@@ -2,7 +2,7 @@
 # small as DAGs, can be inspected cheaply. S = 0; app(a, b) is interned. Provides head_step, lo_step with caps (nf),
 # hnf, head_items, permanent_items, INF keys — the stage413 vocabulary — plus the periodic-stream analysis.
 import sys, time
-from multiprocessing import Pool
+from poolguard import Pool
 sys.setrecursionlimit(1000000)
 S = 0
 L = [None]; R = [None]; LV = [1]; APP = {}; APPD = {}; BASE = [0]

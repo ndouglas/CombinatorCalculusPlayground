@@ -3,7 +3,7 @@
 # counterexample, just an INF_4 collision); (2) otherwise re-run the convertibility search with fuel 48, depth 10;
 # (3) what remains is PERSISTENT — a candidate counterexample to C3, printed in full.
 import sys, itertools, time
-from multiprocessing import Pool
+from poolguard import Pool
 from stage412_conv_probe import S, terms, spine, show
 import stage413_inf as I
 def inf4(t): return (t, I.INF(t, 4))

@@ -2,7 +2,7 @@
 # steps / 400 leaves) calls divergent, with caps raised to STEPS / SIZE. Reports how many normalize after all, the
 # largest normal form and longest run seen, and examples.
 import sys, time
-from multiprocessing import Pool
+from poolguard import Pool
 from stage412_conv_probe import S, terms, lo_step, leaves, show
 import stage413_inf as I
 STEPS, SIZE = 300000, 60000

@@ -2,7 +2,7 @@
 # (t ->* C[t'] with t ->* t', C nonempty)?  Self-prefixing (X ~ X a, the descent cycle) and the fixed-point-like
 # equation p ~ S p q both need it (notes §9). Bounded BFS over reducts of leaf count <= |t| + E.
 import sys, time, functools
-from multiprocessing import Pool
+from poolguard import Pool
 from stage412_conv_probe import S, terms, show, one_steps
 @functools.lru_cache(maxsize=None)
 def leaves(t):

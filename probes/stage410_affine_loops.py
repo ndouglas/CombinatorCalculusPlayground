@@ -24,7 +24,8 @@
 #   symbolic derivations at concrete values, and of generic rounds at random points satisfying their side conditions.
 # Usage: python3 probes/stage410_affine_loops.py check
 #        python3 probes/stage410_affine_loops.py gen3 7 | gen2 7 | tmpl        (WORKERS=n, BUDGET=400, SIZE=400)
-import sys, os, time, json, itertools, random, multiprocessing as mp
+import sys, os, time, json, itertools, random
+from poolguard import Pool
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from stage410_lib import *
 from stage407_lib import Heap, from_spine, render, gen_trees, top_active, count, leaves, closed_normal
@@ -232,7 +233,7 @@ def census(src, label):
     print(f"[{label}] {len(fams)} families, enumerated in {time.time() - T0:.1f} s; BUDGET={BUDGET} SIZE={SIZE} MAXEV={MAXEV} WORKERS={WORKERS}", flush=True)
     chunks = [fams[i:i + 400] for i in range(0, len(fams), 400)]
     tot = dict(fates={}, maps={}, nev=0); done = 0; T1 = time.time()
-    with mp.Pool(WORKERS) as pool:
+    with Pool(WORKERS) as pool:
         for part in pool.imap_unordered(work, chunks):
             merge(tot, part); done += 1
             if done % 200 == 0: print(f"  {done}/{len(chunks)} chunks, {time.time() - T1:.0f} s, fates {tot['fates']}", flush=True)

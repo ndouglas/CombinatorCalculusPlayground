@@ -28,7 +28,7 @@
 # Usage: python3 probes/stage404_tailfree.py [M=10000] [workers=8]
 import sys, os, time, bisect
 from collections import Counter
-from multiprocessing import Pool
+from poolguard import Pool
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import stage402_lib as L
 from stage402_lib import atom, mk

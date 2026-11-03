@@ -13,7 +13,7 @@
 # Usage: python3 probes/stage402_phase2_grid.py [M=40] [FUEL=20000] [workers=8]
 import sys, os, time, threading
 from collections import Counter, defaultdict
-from multiprocessing import Pool
+from poolguard import Pool
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import stage402_lib as L
 

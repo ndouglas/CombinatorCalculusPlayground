@@ -1,6 +1,6 @@
 # Parallel driver: INF classes of divergent S-terms with <= N leaves; conv search within classes (multiprocessing).
 import sys, itertools, time
-from multiprocessing import Pool
+from poolguard import Pool
 from stage412_conv_probe import S, terms, spine, show
 import stage413_inf as I
 def inf_of(t): return (t, I.INF(t, D))

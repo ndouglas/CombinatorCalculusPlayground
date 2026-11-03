@@ -3,7 +3,7 @@
 # within 1,111 steps and 1,563 leaves), and print EVERY normalizing one with its leaf count, run length and nf size,
 # plus a per-size breakdown. Known answer: `13 W 5000 5000` must report exactly 51 misfiled terms with <= 12 leaves.
 import sys, time
-from multiprocessing import Pool
+from poolguard import Pool
 from stage412_conv_probe import S, terms, lo_step, leaves, show
 import stage413_inf as I
 STEPS, SIZE = 5000, 5000

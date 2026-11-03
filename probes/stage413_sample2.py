@@ -1,6 +1,6 @@
 # Time-boxed triage: INF_8 split first; survivors get conv(fuel 32, depth 8) under a per-pair alarm.
 import sys, itertools, time, signal
-from multiprocessing import Pool
+from poolguard import Pool
 from stage412_conv_probe import S, terms, spine, show
 import stage413_inf as I
 class TO(Exception): pass

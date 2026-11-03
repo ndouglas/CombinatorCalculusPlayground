@@ -36,7 +36,8 @@
 # Outcomes: a class ev-per(p ≥ 2) with no U involvement that survives BIGFUEL is a natural
 #   parity/residue detector; if every interesting class involves U, the spectrum is (within
 #   these bounds) residue-blind and only the fuel frontier moves with k.
-import sys, time, multiprocessing as mp
+import sys, time
+from poolguard import Pool
 sys.setrecursionlimit(20000)
 S, C = 0, 1
 MAXLEAVES = int(sys.argv[1]) if len(sys.argv) > 1 else 8
@@ -231,7 +232,7 @@ def main():
     Ucount = {f: 0 for f in FAMS}; Nvec = {f: 0 for f in FAMS}
     inter = {}   # (fam, fc, sc-kind) -> [count, witnesses list (≤3) of (leaves, ctx, fates, steps)]
     def leaves(c): return 1 if isinstance(c, str) else leaves(c[0]) + leaves(c[1])
-    with mp.Pool(WORKERS) as pool:
+    with Pool(WORKERS) as pool:
         for ctx, out in pool.imap_unordered(work, ctxs, chunksize=256):
             ncx += 1
             pl = placement(ctx)
@@ -274,7 +275,7 @@ def main():
     print(f"\n-- RE-VERIFICATION of each interesting class's smallest witness at fuel {BIGFUEL}, cap {BIGCAP}"
           f" (50× the first pass; 'SAME' = identical fate vector and step counts):")
     jobs = [(ik[0], ws[0][2]) for ik, (cnt, ws) in items]
-    with mp.Pool(WORKERS) as pool:
+    with Pool(WORKERS) as pool:
         res = pool.map(reverify, jobs, chunksize=1)
     for (ik, (cnt, ws)), (f2, s2) in zip(items, res):
         lv, r, ctx, fates, steps = ws[0]
