@@ -163,3 +163,107 @@ theorem rootIter_good (O : HnfOracle) {G b : Term} (hg : Good G b) :
       obtain ⟨p, q, rfl, hs, hgood⟩ := Good.hnf_shape O hgn ho
       rw [rootIter_succ_of O ho]
       exact ⟨hgood, hcn.snoc hs⟩
+
+-- ## Stage 2: one round
+--
+-- From a good engine the oracle's iteration stops (top termination), and at the least stopping
+-- index `i` the operator `G'` is head-divergent, so it splits as `G'' b''`: the new good engine,
+-- with the bottom `c` reached as the permanent item. Zero root steps is `Round.zero`, at least one
+-- is `Round.pos` (the bottom strictly grew, so the round is nontrivial).
+
+/-- A good engine as data: operator, bottom, and the proof that `G b` is K-free and head-divergent. -/
+structure GoodEng where
+  G : Term
+  b : Term
+  good : Good G b
+
+/-- Under top termination the oracle's iteration from a good engine stops. -/
+theorem exists_stop (O : HnfOracle) (htop : TopTerm) (e : GoodEng) :
+    ∃ i, O.hnf (rootIter O e.G e.b i).1 = none := by
+  obtain ⟨n, hn⟩ := htop e.G e.b e.good.1 e.good.2
+  have aux : ∀ m, (∃ i, i < m ∧ O.hnf (rootIter O e.G e.b i).1 = none) ∨
+      (∀ i, i < m → O.hnf (rootIter O e.G e.b i).1 ≠ none) := by
+    intro m
+    induction m with
+    | zero => exact Or.inr (fun i hi => absurd hi (Nat.not_lt_zero _))
+    | succ m ih =>
+      rcases ih with ⟨i, hi, h⟩ | hall
+      · exact Or.inl ⟨i, Nat.lt_succ_of_lt hi, h⟩
+      · cases hm : O.hnf (rootIter O e.G e.b m).1 with
+        | none => exact Or.inl ⟨m, Nat.lt_succ_self m, hm⟩
+        | some h =>
+          refine Or.inr (fun i hi => ?_)
+          rcases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hi) with hi' | rfl
+          · exact hall i hi'
+          · rw [hm]; intro hc; cases hc
+  rcases aux n with ⟨i, _, h⟩ | hall
+  · exact ⟨i, h⟩
+  · refine ⟨n, ?_⟩
+    have hnh := hn _ _ (rootIter_good O e.good n hall).2
+    cases ho : O.hnf (rootIter O e.G e.b n).1 with
+    | none => rfl
+    | some h =>
+      obtain ⟨hs, hsp⟩ := O.some_spec ho
+      have := hnh _ hs.steps
+      omega
+
+/-- Split an application into operator and argument (atoms get themselves twice). -/
+def split : Term → Term × Term
+  | app l r => (l, r)
+  | t => (t, t)
+
+theorem split_eq {t : Term} (h : 3 ≤ spineLength t) : t = app (split t).1 (split t).2 := by
+  cases t with
+  | app l r => rfl
+  | _ => simp only [spineLength] at h; omega
+
+/-- The index at which the oracle round from `e` stops: the least `i` with `O.hnf (rootIter O e.G e.b i).1 = none`. -/
+def stopIdx (O : HnfOracle) (htop : TopTerm) (e : GoodEng) : Nat := (findLeast (exists_stop O htop e)).1
+
+private theorem stopIdx_spec (O : HnfOracle) (htop : TopTerm) (e : GoodEng) :
+    O.hnf (rootIter O e.G e.b (stopIdx O htop e)).1 = none ∧
+      ∀ i, i < stopIdx O htop e → O.hnf (rootIter O e.G e.b i).1 ≠ none :=
+  findLeast_spec (exists_stop O htop e)
+
+private theorem stop_good (O : HnfOracle) (htop : TopTerm) (e : GoodEng) :
+    Good (split (rootIter O e.G e.b (stopIdx O htop e)).1).1
+      (split (rootIter O e.G e.b (stopIdx O htop e)).1).2 := by
+  obtain ⟨hnone, hbelow⟩ := stopIdx_spec O htop e
+  have hno := O.none_spec hnone
+  have hg := (rootIter_good O e.good _ hbelow).1
+  have hk : KFree (rootIter O e.G e.b (stopIdx O htop e)).1 := by
+    cases hg.1 with | app hl _ => exact hl
+  have heq := split_eq hno.self
+  rw [heq] at hk hno
+  exact ⟨hk, hno⟩
+
+/-- One oracle round from a good engine: the next good engine and the permanent item made. -/
+def descendRound (O : HnfOracle) (htop : TopTerm) (e : GoodEng) : GoodEng × Term :=
+  (⟨(split (rootIter O e.G e.b (stopIdx O htop e)).1).1,
+    (split (rootIter O e.G e.b (stopIdx O htop e)).1).2, stop_good O htop e⟩,
+   (rootIter O e.G e.b (stopIdx O htop e)).2)
+
+/-- The round is a `Round` in the sense of `ItemGrowth.lean`. -/
+theorem descendRound_round (O : HnfOracle) (htop : TopTerm) (e : GoodEng) :
+    Round e.G e.b (descendRound O htop e).1.G (descendRound O htop e).1.b (descendRound O htop e).2 := by
+  obtain ⟨hnone, hbelow⟩ := stopIdx_spec O htop e
+  have hchain := (rootIter_good O e.good _ hbelow).2
+  have heq := split_eq (O.none_spec hnone).self
+  simp only [descendRound]
+  generalize stopIdx O htop e = i at hchain heq
+  cases i with
+  | zero =>
+    have h0 : rootIter O e.G e.b 0 = (e.G, e.b) := rfl
+    rw [h0] at heq ⊢
+    simp only at heq ⊢
+    have hR := Round.zero (split e.G).1 (split e.G).2 e.b
+    rw [← heq] at hR
+    exact hR
+  | succ k =>
+    have hlt := hchain.bottom_lt
+    have hc := hchain.rootChain
+    rw [heq] at hc
+    refine Round.pos hc ?_
+    rintro ⟨_, hcb⟩
+    rw [hcb] at hlt
+    exact Nat.lt_irrefl _ hlt

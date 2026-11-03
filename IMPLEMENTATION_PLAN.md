@@ -19,7 +19,7 @@ New file `CombinatorCalculusPlayground/Universality/Descent.lean`, imported from
 **Goal**: from a good engine the oracle round ends (`exists_stop`), the least stopping index gives a `Round`.
 **Success Criteria**: `descendRound : GoodEng → GoodEng × Term` with `descendRound_round : Round …`.
 **Tests**: Audit pin for `descendRound_round`.
-**Status**: Not Started
+**Status**: Complete
 
 ## Stage 3: the stream and the corollaries
 **Goal**: `exists_stream`, `items_unbounded_of_noHnf`, Theorem C package for arbitrary no-hnf terms; notes §20,

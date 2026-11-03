@@ -1708,3 +1708,12 @@ import CombinatorCalculusPlayground.Universality.Descent
 
 /-- info: 'rootIter_good' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms rootIter_good
+
+/-- info: 'exists_stop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms exists_stop
+
+/-- info: 'split_eq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms split_eq
+
+/-- info: 'descendRound_round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms descendRound_round
