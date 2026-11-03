@@ -9285,4 +9285,4 @@ incremental value.
   ended; relaunched from a script file (`setsid nohup sh run.sh`) and all 7 separated. Long jobs go in a script file.
 - Scripts gained a leaf-count argument (`stage422_fastfamily.py`, `stage423_period1.py`); new `stage425_jumps.py`
   (locates size jumps, emits pair specs) and `stage425_budget.py`.
-- Addendum: the new stream separates across its second jump at node 741,223 (predicted ~700,000). Row closed.
+- Addendum: the new stream separates across its second jump at node 741,223 (predicted ~700,000). Row closed.- The companion pair (43, 46) of the same jump needs 2,793,215 nodes (13 min); the 4M budget was the right order.

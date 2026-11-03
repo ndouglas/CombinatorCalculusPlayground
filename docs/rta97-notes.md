@@ -704,3 +704,5 @@ pattern) and all separate. Launch long jobs from a file on the host, not from an
 **Addendum.** The new stream's second jump separates at node **741,223** (`stage425_pairs2_13.out`, 211 s), against the
 ×11 prediction of ~700,000 from its first jump at 63,297. The 13-leaf row is closed: all five deep streams separate
 across both of their first two jumps, with no engine recurrence from any engine before the second jump.
+The companion pair `(43, 46)` of the same jump (sizes 96/134) separates at node 2,793,215 (787 s): within one jump the
+pairs of the block separate at depths that differ by ×3.8, so the per-jump law is a law for the first pair of the block.
