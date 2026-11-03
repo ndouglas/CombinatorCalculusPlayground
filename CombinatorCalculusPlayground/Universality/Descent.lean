@@ -3,22 +3,29 @@
 -- for a permanent stream `IsStream G b c` given as data. The descent of notes §5 says every
 -- K-free head-divergent term has one: from the engine `G b` make root steps — whenever the
 -- operator head-reduces to a two-argument hnf `S p q`, pass to `(p b, q b)` — until the operator
--- is head-divergent (top termination, Waldmann 1998), then peel off the bottom as a permanent
--- item and continue inside the operator.
+-- is head-divergent, then peel off the bottom as a permanent item and continue inside the
+-- operator. This file builds that stream and transfers Theorems B and C to every K-free
+-- head-divergent term.
 --
--- Choosing at each step whether the operator has an hnf is the only classical content. Here it is
--- a parameter: an `HnfOracle` decides head normalisation and carries its specification. Nothing
--- below chooses; sequences are built by structural recursion and the least stopping index by a
--- `WellFounded.fix` search (`findLeast`), so every theorem depends on at most
--- `[propext, Quot.sound]`.
+-- Axiom discipline. Choosing at each step whether the operator has an hnf is the only classical
+-- content, and it is a parameter: an `HnfOracle` decides head normalisation and carries its
+-- specification (classically one exists). Nothing below chooses; sequences are built by
+-- structural recursion and the least stopping index by a `WellFounded.fix` search (`findLeast`),
+-- so every theorem depends on at most `[propext, Quot.sound]`. Two paper-level results enter as
+-- explicit hypotheses: top termination (`TopTerm`, Waldmann 1998) and BEKW Theorem 14 (no K-free
+-- argument-spiral, `h14`, Waldmann 2000), the latter only for Theorem B.
 --
---   * `findLeast` — the least witness of a decidable predicate, as data (Mathlib's `Nat.findX`).
---   * `RootChainN n` — `RootChain` with its number of root steps; `bottom_lt` after one step.
---   * `TopTerm` — Waldmann's top termination, as a hypothesis.
---   * `Good`, `Good.hnf_shape` — K-free and head-divergent; the oracle's hnf of a good engine's
---     operator is `S p q`, and the root step keeps the engine good.
---   * `rootIter`, `rootIter_good` — the oracle's root-step iteration is a genuine chain of good
---     engines for as long as the oracle has not stopped.
+--   * Oracle (Stage 1): `findLeast` — constructive least witness (Mathlib's `Nat.findX`);
+--     `HnfOracle`; `RootChainN n` — `RootChain` with its number of root steps, `bottom_lt`;
+--     `TopTerm`; `Good`, `Good.hnf_shape`; `rootIter`, `rootIter_good` — the oracle's root-step
+--     iteration is a genuine chain of good engines until the oracle stops.
+--   * Round (Stage 2): `GoodEng`; `exists_stop` (from `TopTerm`); `stopIdx` (least stop);
+--     `descendRound`, `descendRound_round` — one oracle round is a `Round`.
+--   * Stream (Stage 3): `descent`, `dG`/`db`/`dc`; `descent_isStream`, `descent_good`;
+--     `GoodEng.ofTerm` — a K-free head-divergent term is a good engine.
+--   * The three term-level theorems: `exists_stream` (every K-free head-divergent term is the
+--     engine `E_0` of a permanent stream of good engines), `items_unbounded_of_noHnf` (Theorem B
+--     for terms, modulo `h14`), `item_periodic_of_noHnf` (Theorem C for terms).
 import CombinatorCalculusPlayground.Universality.ItemGrowth
 
 open Term
@@ -267,3 +274,67 @@ theorem descendRound_round (O : HnfOracle) (htop : TopTerm) (e : GoodEng) :
     rintro ⟨_, hcb⟩
     rw [hcb] at hlt
     exact Nat.lt_irrefl _ hlt
+
+-- ## Stage 3: the stream
+--
+-- Iterating `descendRound` from a good engine (by structural recursion on the round number) gives
+-- a permanent stream all of whose engines are good. Every K-free head-divergent term is a good
+-- engine (`GoodEng.ofTerm`), so Theorems B and C (`ItemGrowth.lean`) hold for every such term.
+
+/-- The descent from a good engine: engine `k` and the item made in round `k` (item `0` is the starting bottom). -/
+def descent (O : HnfOracle) (htop : TopTerm) (e₀ : GoodEng) : Nat → GoodEng × Term
+  | 0 => (e₀, e₀.b)
+  | k + 1 => descendRound O htop (descent O htop e₀ k).1
+
+/-- Operators, bottoms and items of the descent, as sequences. -/
+def dG (O : HnfOracle) (htop : TopTerm) (e₀ : GoodEng) (k : Nat) : Term := (descent O htop e₀ k).1.G
+def db (O : HnfOracle) (htop : TopTerm) (e₀ : GoodEng) (k : Nat) : Term := (descent O htop e₀ k).1.b
+def dc (O : HnfOracle) (htop : TopTerm) (e₀ : GoodEng) (k : Nat) : Term := (descent O htop e₀ k).2
+
+/-- The descent is a permanent stream in the sense of `ItemGrowth.lean`. -/
+theorem descent_isStream (O : HnfOracle) (htop : TopTerm) (e₀ : GoodEng) :
+    IsStream (dG O htop e₀) (db O htop e₀) (dc O htop e₀) := by
+  intro k
+  exact descendRound_round O htop (descent O htop e₀ k).1
+
+/-- Every engine of the descent is head-divergent and K-free. -/
+theorem descent_good (O : HnfOracle) (htop : TopTerm) (e₀ : GoodEng) (k : Nat) :
+    KFree (eng (dG O htop e₀) (db O htop e₀) k) ∧ NoHnf (eng (dG O htop e₀) (db O htop e₀) k) :=
+  (descent O htop e₀ k).1.good
+
+/-- A K-free head-divergent term is a good engine (it is an application, being of spine length ≥ 3). -/
+def GoodEng.ofTerm {E : Term} (hK : KFree E) (hE : NoHnf E) : GoodEng where
+  G := (split E).1
+  b := (split E).2
+  good := by
+    have h := split_eq hE.self
+    rw [h] at hK hE
+    exact ⟨hK, hE⟩
+
+theorem GoodEng.ofTerm_eng {E : Term} (hK : KFree E) (hE : NoHnf E) :
+    app (GoodEng.ofTerm hK hE).G (GoodEng.ofTerm hK hE).b = E :=
+  (split_eq hE.self).symm
+
+/-- **The descent** (notes §5), machine-checked relative to an hnf oracle and top termination: every K-free
+head-divergent term is the engine `E_0` of a permanent stream all of whose engines are head-divergent and K-free. -/
+theorem exists_stream (O : HnfOracle) (htop : TopTerm) {E : Term} (hK : KFree E) (hE : NoHnf E) :
+    ∃ G b c, IsStream G b c ∧ eng G b 0 = E ∧ (∀ k, NoHnf (eng G b k)) ∧ (∀ k, KFree (eng G b k)) :=
+  ⟨dG O htop (GoodEng.ofTerm hK hE), db O htop (GoodEng.ofTerm hK hE), dc O htop (GoodEng.ofTerm hK hE),
+    descent_isStream O htop _, GoodEng.ofTerm_eng hK hE,
+    fun k => (descent_good O htop _ k).2, fun k => (descent_good O htop _ k).1⟩
+
+/-- **Theorem B for terms**: modulo Waldmann's no-spiral theorem, the permanent items of every K-free
+head-divergent term are unbounded. -/
+theorem items_unbounded_of_noHnf (O : HnfOracle) (htop : TopTerm) (h14 : ∀ t, KFree t → ¬ ArgSpiral t)
+    {E : Term} (hK : KFree E) (hE : NoHnf E) :
+    ∃ G b c, IsStream G b c ∧ eng G b 0 = E ∧ ¬ ∃ N, ∀ k, leafCount (c k) ≤ N := by
+  obtain ⟨G, b, c, hs, h0, _, hk⟩ := exists_stream O htop hK hE
+  exact ⟨G, b, c, hs, h0, hs.items_unbounded (hk 0) h14⟩
+
+/-- **Theorem C for terms**: an engine recurrence `E_j ~ E_{j+p}` of the descent of `E` makes every later
+item joinable with the item one period on. -/
+theorem item_periodic_of_noHnf (O : HnfOracle) (htop : TopTerm) {E : Term} (hK : KFree E) (hE : NoHnf E) :
+    ∃ G b c, IsStream G b c ∧ eng G b 0 = E ∧
+      ∀ j p, 0 < p → Joinable (eng G b j) (eng G b (j + p)) → ∀ i, j < i → Joinable (c i) (c (i + p)) := by
+  obtain ⟨G, b, c, hs, h0, hno, _⟩ := exists_stream O htop hK hE
+  exact ⟨G, b, c, hs, h0, fun _ _ hp hrec => hs.item_periodic_from hno hrec hp⟩

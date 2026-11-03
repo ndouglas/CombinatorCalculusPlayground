@@ -25,4 +25,4 @@ New file `CombinatorCalculusPlayground/Universality/Descent.lean`, imported from
 **Goal**: `exists_stream`, `items_unbounded_of_noHnf`, Theorem C package for arbitrary no-hnf terms; notes §20,
 ledgers, Audit pins.
 **Success Criteria**: pins `[propext, Quot.sound]`; notes/CONJECTURES/LAB_NOTEBOOK/STATUS updated; plan file removed.
-**Status**: Not Started
+**Status**: In Progress (Lean done; notes pending)

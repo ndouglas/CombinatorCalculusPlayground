@@ -1717,3 +1717,18 @@ import CombinatorCalculusPlayground.Universality.Descent
 
 /-- info: 'descendRound_round' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms descendRound_round
+
+/-- info: 'descent_isStream' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms descent_isStream
+
+/-- info: 'descent_good' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms descent_good
+
+/-- info: 'exists_stream' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms exists_stream
+
+/-- info: 'items_unbounded_of_noHnf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms items_unbounded_of_noHnf
+
+/-- info: 'item_periodic_of_noHnf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms item_periodic_of_noHnf
