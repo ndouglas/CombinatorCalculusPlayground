@@ -461,3 +461,33 @@ which the refill exists but may not repeat at the same size.
 impossible) and the shape of any counterexample (its items and engines grow without bound), but it does not touch the
 remaining mechanism of §9: a descent through infinitely many pairwise non-convertible pairs. C31 (no reduct-spiral)
 is untouched; Theorem B uses only literal spirals.
+
+## 12. The sequence kernel of Theorem B, and the anatomy of a sawtooth (Stage 418)
+
+**Machine-checked (`Universality/ItemGrowth.lean`, Stage 418 section).** `Round G b G' b' c` is one full round
+between consecutive permanent items: either zero root steps (`G = G' b'` head-divergent, `c = b`) or a non-trivial
+`RootChain G b (G' b') c`. `IsStream G b c` strings rounds together (`∀ k, Round (G k) (b k) (G (k+1)) (b (k+1)) (c (k+1))`).
+Then `Round.bottom_subterm` (`b ⊂ c`), `Round.operator_bound` (`|G'| + 1 ≤ max(|c|, |G|)`), and
+**`IsStream.engine_bound`: if every item has at most `N` leaves then every engine `G k b k` has at most
+`max(N, |G 0|) + N`.** Footprint `[propext, Quot.sound]`, pinned in `Audit.lean`. What remains paper-level in
+Theorem B is now exactly: (i) every no-hnf term's descent is an `IsStream` with infinitely many items (§5, top
+termination); (ii) `E_k ⟶* E_j c_j ⋯ c_{k+1}` (§9); (iii) pigeonhole on terms of bounded leaf count; (iv) BEKW Theorem 14.
+
+**Sawtooth anatomy (`stage417_sawtooth.py`, 8,000 head steps).**
+
+| term | refill events (item, peak), last few | countdown lengths | peak step |
+|---|---|---|---|
+| `S S S (S (S S)) (S (S S)) S` | (708, 361), (746, 370), …, (1280, 478) | 37, 38, 39, …, 50 (+1 per cycle) | +9 |
+| `S (S S S) S (S (S S) (S S))` | (710, 858), (787, 892), …, (1333, 1096) | 77, 81, 85, …, 101 (+4 per cycle) | +34 |
+| `S (S (S S S)) S (S (S S) (S S))` | (900, 520), (975, 536), …, (1395, 616) | 75, 78, 81, …, 90 (+3 per cycle) | +16 |
+
+The items are NUMERAL TOWERS: in the first family each item is `T_a T_b T_c` with `T_n = S (S S) (S (S S) (⋯ (S (S S) u)))`
+(`n` layers of the 3-leaf constructor `S (S S)` around a small core), and the countdown strips one layer per item —
+hence the `−3`; a refill adds three layers to the peak, and each cycle's countdown is one item longer. In the other
+two families the layer is the 2-leaf `S S (·)` and the countdown runs in period-4 blocks. With `m` cycles the item
+index grows like `m²` and the peak like `m`: item size grows as the square root of the item index — the slowest growth
+seen at 11 leaves, and exactly the growth Theorem B forces (a countdown that refilled to the SAME peak would be a
+bounded stream). The items are not normal forms (each is three towers applied together) and their normalization is
+beyond the 400-leaf cap; whether the sawtooth streams are normalizing-item streams is open. Compare the {S,C} thread:
+the Stage 410 triangular descent (S copies the counter each round, quadratic boundary, C28) and the self-metering law
+C29 (no refill loop in numeral states). Pure S has the refill loop — but Theorem B makes every refill larger.

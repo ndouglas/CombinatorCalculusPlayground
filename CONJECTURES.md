@@ -10674,3 +10674,20 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    at 8,000 steps. Every countdown refills larger — the pure-S echo of C29's self-metering law.
  · RTA #97, C30 and C31 remain open; Theorem B constrains limit trees and counterexample shape, not the descent through
    pairwise non-convertible pairs.
+
+### Stage 418: THEOREM B'S INDUCTIVE HEART MACHINE-CHECKED (`IsStream.engine_bound`); THE SAWTOOTH IS A NUMERAL COUNTDOWN
+
+ · `Universality/ItemGrowth.lean` now carries the sequence statement: `Round` (one full round between consecutive
+   permanent items, zero or more root steps), `IsStream` (rounds strung together), `Round.bottom_subterm`,
+   `Round.operator_bound` (`|G'| + 1 ≤ max(|c|, |G|)`), and **`IsStream.engine_bound`: items ≤ N leaves ⟹ every engine
+   ≤ max(N, |G₀|) + N leaves**. Footprint `[propext, Quot.sound]`, pinned in `Audit.lean`. Theorem B's paper residue is
+   now exactly: the descent is an `IsStream` with infinitely many items (top termination), `E_k ⟶* E_j c_j ⋯ c_{k+1}`,
+   pigeonhole on bounded terms, and BEKW Theorem 14. Notes §12.
+ · Sawtooth anatomy (`stage417_sawtooth.py`): the slow streams are numeral countdowns. Items are towers
+   `T_n = S (S S) (S (S S) (⋯ u))` (or `S S (S S (⋯))`) applied to each other; each item strips one layer (`−3` or `−2`
+   leaves), each refill adds layers (peak `+9`, `+34`, `+16` per cycle) and lengthens the next countdown (`37, 38, …, 50`;
+   `77, 81, …, 101`; `75, 78, …, 90`). Item size grows as the square root of the item index — the pure-S refill loop that
+   C29 forbids in {S,C} numeral states, forced larger each cycle by Theorem B. Items are not normal forms; their
+   normalization is beyond the 400-leaf cap (open).
+ · Running: the 12-leaf lazy-periodic verification on lefford (`stage416_verify.py 12 24 300 1000`, under poolguard);
+   the coarse census there had 501 candidates among 16,822 no-hnf terms.

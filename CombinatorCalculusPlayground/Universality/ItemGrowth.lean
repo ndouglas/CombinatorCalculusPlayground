@@ -97,3 +97,68 @@ theorem RootChain.operator_bound {G b G' b' : Term} (h : RootChain G b G' b')
 operator, strictly smaller than the old engine. -/
 theorem RootChain.refl_shrinks (G b : Term) : leafCount G < leafCount (app G b) := by
   simp only [leafCount]; have := leafCount_pos b; omega
+
+-- ## Stage 418: bounded items force bounded engines — the sequence statement
+--
+-- A full round between consecutive permanent items takes the engine `G b` to the engine `G' b'`
+-- and makes the item `c`: either zero root steps (the operator `G` is head-divergent, so `b`
+-- itself is the item and `G = G' b'` is the new engine) or at least one (`RootChain`, ending at
+-- `G' b'` with the chain's final bottom as the item). `IsStream` strings rounds together. Then
+-- `IsStream.engine_bound`: if every item has at most `N` leaves, every engine has at most
+-- `max N |G₀| + N`. The rest of Theorem B is pigeonhole (`E_k = E_j`), the head reduction
+-- `E_k ⟶* E_j c_j ⋯ c_{k+1}`, and Waldmann's Theorem 14 (notes §11).
+
+/-- One full round from engine `G b` to engine `G' b'`, producing the permanent item `c`. -/
+inductive Round : Term → Term → Term → Term → Term → Prop
+  | zero (G' b' b : Term) : Round (app G' b') b G' b' b
+  | pos {G b G' b' c : Term} : RootChain G b (app G' b') c → ¬ (app G' b' = G ∧ c = b) →
+      Round G b G' b' c
+
+/-- The bottom of the old engine is inside the item the round makes (nothing is erased). -/
+theorem Round.bottom_subterm {G b G' b' c : Term} (h : Round G b G' b' c) : Subterm b c := by
+  cases h with
+  | zero => exact Subterm.refl _
+  | pos hc _ => exact hc.subterm
+
+/-- The new operator is smaller than the old one or bounded by the item just made. -/
+theorem Round.operator_bound {G b G' b' c : Term} (h : Round G b G' b' c) :
+    leafCount G' + 1 ≤ max (leafCount c) (leafCount G) := by
+  cases h with
+  | zero G' b' b =>
+    have := leafCount_pos b'
+    exact Nat.le_trans (by simp only [leafCount]; omega) (Nat.le_max_right _ _)
+  | pos hc hne =>
+    obtain ⟨p, β, h1, _, h3⟩ := hc.operator_bound hne
+    have hp : G' = p := (Term.app.inj h1).1
+    subst hp
+    exact Nat.le_trans (by omega) h3
+
+/-- A permanent stream, round by round: engines `G k b k`, items `c (k+1)`. -/
+def IsStream (G b c : Nat → Term) : Prop :=
+  ∀ k, Round (G k) (b k) (G (k + 1)) (b (k + 1)) (c (k + 1))
+
+theorem IsStream.operator_bound {G b c : Nat → Term} (h : IsStream G b c) {N : Nat}
+    (hN : ∀ k, leafCount (c k) ≤ N) : ∀ k, leafCount (G k) ≤ max N (leafCount (G 0)) := by
+  intro k
+  induction k with
+  | zero => exact Nat.le_max_right _ _
+  | succ k ih =>
+    have h1 := (h k).operator_bound
+    have h2 : max (leafCount (c (k + 1))) (leafCount (G k)) ≤ max N (leafCount (G 0)) :=
+      Nat.max_le.mpr ⟨Nat.le_trans (hN (k + 1)) (Nat.le_max_left _ _), ih⟩
+    exact Nat.le_of_succ_le (Nat.le_trans h1 h2)
+
+theorem IsStream.bottom_bound {G b c : Nat → Term} (h : IsStream G b c) {N : Nat}
+    (hN : ∀ k, leafCount (c k) ≤ N) : ∀ k, leafCount (b k) ≤ N :=
+  fun k => Nat.le_trans (h k).bottom_subterm.leafCount_le (hN (k + 1))
+
+/-- **Bounded items force bounded engines** (Theorem B's inductive heart, machine-checked):
+if every permanent item has at most `N` leaves, every engine has at most `max N |G₀| + N`. -/
+theorem IsStream.engine_bound {G b c : Nat → Term} (h : IsStream G b c) {N : Nat}
+    (hN : ∀ k, leafCount (c k) ≤ N) :
+    ∀ k, leafCount (app (G k) (b k)) ≤ max N (leafCount (G 0)) + N := by
+  intro k
+  have h1 := h.operator_bound hN k
+  have h2 := h.bottom_bound hN k
+  simp only [leafCount]
+  omega

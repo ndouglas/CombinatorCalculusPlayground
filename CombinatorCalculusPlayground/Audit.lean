@@ -1665,3 +1665,7 @@ import CombinatorCalculusPlayground.Universality.ItemGrowth
 -- Stage 417, Theorem B's kernel (`Universality/ItemGrowth.lean`).
 /-- info: 'RootChain.operator_bound' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms RootChain.operator_bound
+
+-- Stage 418: bounded items force bounded engines (the sequence statement).
+/-- info: 'IsStream.engine_bound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms IsStream.engine_bound

@@ -9192,3 +9192,17 @@ incremental value.
   item growth) for all eight, and is the countdown a numeral in the Stage-410 sense? (2) can `RootChain` be joined to
   `InfSpine`'s permanence so that "bounded items ⟹ `E_k = E_j`" is itself machine-checked, leaving only Theorem 14 as
   the paper step? (3) the 12-leaf periodic-stream row on lefford, now with poolguard.
+
+## 2026-11-03 — Stage 418: the sequence kernel, and what a sawtooth is made of
+
+- Pushed Theorem B's bookkeeping one level up: `Round` and `IsStream` make "bounded items ⟹ bounded engines" a
+  single machine-checked statement (`IsStream.engine_bound`), so the paper residue is only the descent's existence,
+  the head-reduction relation between engines, pigeonhole, and Waldmann. Built first time.
+- Looked inside the eight slow streams: numeral towers, one layer stripped per item, more layers added per refill,
+  each countdown one (or four, or three) items longer than the last. Square-root growth of item size in item index.
+  Theorem B explains why the refill cannot repeat at the same height; the census shows what the minimum obedience
+  looks like. Items are not normal; their normalization is past the cap.
+- Launched the pending 12-leaf lazy-periodic verification on lefford with 24 guarded workers (501 coarse candidates).
+- Next: (1) the 12-leaf survivors, if any; (2) whether sawtooth items normalize (raise the cap for those terms only);
+  (3) formalise `E_k ⟶* E_j c_j ⋯ c_{k+1}` on top of `IsStream` (needs the descent's head-reduction content, not just
+  its sizes); (4) C30/C31 remain the open core.
