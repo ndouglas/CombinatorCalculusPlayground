@@ -10780,3 +10780,5 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    separation at depth ≤ 10 for the rest (`stage425_budget.py`), period 1 independently for all 151.
  · The 13-leaf row is closed at the examined starts and periods, modulo the one pending pair. Separation depth is a
    property of the stream, not the term: no new slow streams appeared, only the old ones re-wrapped. Notes §19.
+ · Addendum: the new period-3 stream separates across its second jump at node 741,223 (×11.7 from its first jump,
+   as the §17 law predicts). The 13-leaf row is closed with no pending pair.

@@ -700,3 +700,7 @@ term. The one new stream has the same shape (countdown blocks, refills, growth) 
 Method note: the first 30-pair run on lefford stopped silently after 23 results (no `done` line, no traceback) when
 the launching ssh session was torn down; the seven missing pairs were rerun from a script file (`run_pairs3.sh`
 pattern) and all separate. Launch long jobs from a file on the host, not from an inline ssh command line.
+
+**Addendum.** The new stream's second jump separates at node **741,223** (`stage425_pairs2_13.out`, 211 s), against the
+×11 prediction of ~700,000 from its first jump at 63,297. The 13-leaf row is closed: all five deep streams separate
+across both of their first two jumps, with no engine recurrence from any engine before the second jump.
