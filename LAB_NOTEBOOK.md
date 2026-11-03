@@ -9206,3 +9206,18 @@ incremental value.
 - Next: (1) the 12-leaf survivors, if any; (2) whether sawtooth items normalize (raise the cap for those terms only);
   (3) formalise `E_k ⟶* E_j c_j ⋯ c_{k+1}` on top of `IsStream` (needs the descent's head-reduction content, not just
   its sizes); (4) C30/C31 remain the open core.
+
+## 2026-11-03 — Stage 419: Theorem B modulo Waldmann, machine-checked
+
+- Closed the gap between `IsStream.engine_bound` and the spiral: head steps are steps, a round is a head reduction,
+  the engine of round `j` head-reduces to the engine of round `j+n` over the block made in between, equal engines
+  give `t ⟶* t a⃗`, and the C5 pigeonhole over `smallTerms` supplies the equal engines. `IsStream.items_unbounded`
+  takes Theorem 14 as an explicit hypothesis and built on the first try. Theorem B's paper residue is now just
+  Theorem 14 and the descent's existence.
+- The sawtooth's numeral towers are themselves divergent (no nf at 200k steps / 20k leaves). The slowest-growing
+  all-finite-item streams remain unidentified.
+- lefford's 12-leaf lazy-periodic verification is still running (24 guarded workers).
+- Next: (1) the 12-leaf survivors; (2) formalise the descent itself (`InfSpine` permanence ⟹ `IsStream`), which would
+  make Theorem B "modulo Theorem 14" in Lean rather than on paper; (3) C30/C31 remain the open core — Theorem B now
+  says any counterexample's items and engines are unbounded, with the only known recurrence route needing a periodic
+  stream of unbounded divergent items.

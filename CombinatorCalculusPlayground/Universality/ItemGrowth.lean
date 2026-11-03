@@ -20,6 +20,7 @@
 -- `E_k ⟶⁺ E_k c_j ⋯ c_{k+1}` is a literal spiral, impossible by BEKW Theorem 14 (notes §11).
 -- Nothing here needs K-freeness, top termination or confluence; the lemmas hold for all `Term`s.
 import CombinatorCalculusPlayground.Universality.SelfPrefix
+import CombinatorCalculusPlayground.Decidability
 
 open Term
 
@@ -162,3 +163,107 @@ theorem IsStream.engine_bound {G b c : Nat → Term} (h : IsStream G b c) {N : N
   have h2 := h.bottom_bound hN k
   simp only [leafCount]
   omega
+
+-- ## Stage 419: Theorem B modulo Waldmann, machine-checked
+--
+-- Head steps are steps; a round is a head reduction `G b ⟶h* G' b' c`; so the engine of
+-- round `j` head-reduces to the engine of round `j + n` applied to the block of items made in
+-- between (`IsStream.headSteps`). Two equal engines then give a literal spiral
+-- `E_j ⟶* E_j c_k ⋯ c_{j+1}` (`ArgSpiral`). With bounded items the engines are bounded
+-- (`IsStream.engine_bound`), live in the finite list `smallTerms`, and repeat by the
+-- pigeonhole of `Conservation`. So, given Waldmann's theorem as a hypothesis (no K-free term
+-- is an argument-spiral), no K-free permanent stream has bounded items
+-- (`IsStream.items_unbounded`). The only paper steps left in Theorem B are Theorem 14 itself
+-- and the fact that every no-hnf term's descent is an `IsStream` (notes §5, top termination).
+
+theorem HeadStep.step {t u : Term} (h : HeadStep t u) : t ⟶ u := by
+  induction h with
+  | root f g x => exact Step.S_red f g x
+  | arg a _ ih => exact Step.appL ih
+
+theorem HeadSteps.steps {t u : Term} (h : HeadSteps t u) : t ⟶* u := by
+  induction h with
+  | refl t => exact Steps.refl t
+  | tail s _ ih => exact Steps.tail s.step ih
+
+theorem HeadSteps.trans {t u : Term} (h1 : HeadSteps t u) :
+    ∀ {v : Term}, HeadSteps u v → HeadSteps t v := by
+  induction h1 with
+  | refl _ => intro v h2; exact h2
+  | tail s _ ih => intro v h2; exact HeadSteps.tail s (ih h2)
+
+theorem HeadSteps.congArg {t u : Term} (a : Term) (h : HeadSteps t u) :
+    HeadSteps (app t a) (app u a) := by
+  induction h with
+  | refl t => exact HeadSteps.refl _
+  | tail s _ ih => exact HeadSteps.tail (HeadStep.arg a s) ih
+
+theorem HeadSteps.congApps {t u : Term} (h : HeadSteps t u) :
+    ∀ as : List Term, HeadSteps (apps t as) (apps u as) := by
+  intro as
+  induction as generalizing t u with
+  | nil => exact h
+  | cons a as ih => exact ih (h.congArg a)
+
+/-- A round is a head reduction of the engine. -/
+theorem RootChain.headSteps {G b G' b' : Term} (h : RootChain G b G' b') :
+    HeadSteps (app G b) (app G' b') := by
+  induction h with
+  | refl G b => exact HeadSteps.refl _
+  | @step G b p q G' b' hs _ ih =>
+    exact HeadSteps.trans (hs.congArg b) (HeadSteps.tail (HeadStep.root p q b) ih)
+
+theorem Round.headSteps {G b G' b' c : Term} (h : Round G b G' b' c) :
+    HeadSteps (app G b) (app (app G' b') c) := by
+  cases h with
+  | zero => exact HeadSteps.refl _
+  | pos hc _ => exact hc.headSteps
+
+/-- The engine of round `k`. -/
+def eng (G b : Nat → Term) (k : Nat) : Term := app (G k) (b k)
+
+/-- `blk c j n = [c (j+n), …, c (j+1)]`: the items made in rounds `j+1 … j+n`, in application order. -/
+def blk (c : Nat → Term) (j : Nat) : Nat → List Term
+  | 0 => []
+  | n + 1 => c (j + n + 1) :: blk c j n
+
+/-- **The later engine sits above the items made in between**: `E_j ⟶h* E_{j+n} c_{j+n} ⋯ c_{j+1}`. -/
+theorem IsStream.headSteps {G b c : Nat → Term} (h : IsStream G b c) (j : Nat) :
+    ∀ n, HeadSteps (eng G b j) (apps (eng G b (j + n)) (blk c j n)) := by
+  intro n
+  induction n with
+  | zero => exact HeadSteps.refl _
+  | succ n ih =>
+    have h1 : HeadSteps (eng G b (j + n)) (app (eng G b (j + n + 1)) (c (j + n + 1))) :=
+      (h (j + n)).headSteps
+    exact HeadSteps.trans ih (h1.congApps (blk c j n))
+
+/-- A literal spiral through an argument context: `t ⟶* t a₁ ⋯ aₙ`, `n ≥ 1`. (BEKW Theorem 14,
+Waldmann 2000: no K-free term does this — the hypothesis `h14` below.) -/
+def ArgSpiral (t : Term) : Prop := ∃ a as, t ⟶* apps t (a :: as)
+
+/-- Two equal engines make the earlier one an argument-spiral. -/
+theorem IsStream.argSpiral_of_eq {G b c : Nat → Term} (h : IsStream G b c) {j k : Nat}
+    (hjk : j < k) (heq : eng G b j = eng G b k) : ArgSpiral (eng G b j) := by
+  obtain ⟨n, rfl⟩ : ∃ n, k = j + (n + 1) := ⟨k - j - 1, by omega⟩
+  refine ⟨c (j + n + 1), blk c j n, ?_⟩
+  have hs := (h.headSteps j (n + 1)).steps
+  rw [← heq] at hs
+  exact hs
+
+/-- **Theorem B modulo Waldmann** (machine-checked): a K-free permanent stream has no bound on
+its items, provided no K-free term is an argument-spiral (BEKW Theorem 14). -/
+theorem IsStream.items_unbounded {G b c : Nat → Term} (h : IsStream G b c)
+    (hk : KFree (eng G b 0)) (h14 : ∀ t, KFree t → ¬ ArgSpiral t) :
+    ¬ ∃ N, ∀ k, leafCount (c k) ≤ N := by
+  rintro ⟨N, hN⟩
+  have hkE : ∀ k, KFree (eng G b k) := by
+    intro k
+    have hs := (h.headSteps 0 k).steps
+    rw [Nat.zero_add] at hs
+    exact KFree.of_subterm (Subterm.apps _ _) (hk.of_steps hs)
+  have hM := h.engine_bound hN
+  have hmem : ∀ k, eng G b k ∈ smallTerms (max N (leafCount (G 0)) + N) :=
+    fun k => mem_smallTerms (hkE k) (hM k)
+  exact not_injective_into_list _ (eng G b) hmem
+    (fun i j hij heq => h14 _ (hkE i) (h.argSpiral_of_eq hij heq))

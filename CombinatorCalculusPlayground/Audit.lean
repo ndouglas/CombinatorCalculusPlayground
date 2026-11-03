@@ -1669,3 +1669,7 @@ import CombinatorCalculusPlayground.Universality.ItemGrowth
 -- Stage 418: bounded items force bounded engines (the sequence statement).
 /-- info: 'IsStream.engine_bound' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms IsStream.engine_bound
+
+-- Stage 419: Theorem B modulo Waldmann (Theorem 14 is the explicit hypothesis `h14`).
+/-- info: 'IsStream.items_unbounded' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms IsStream.items_unbounded

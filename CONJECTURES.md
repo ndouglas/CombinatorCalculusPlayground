@@ -10691,3 +10691,17 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    normalization is beyond the 400-leaf cap (open).
  · Running: the 12-leaf lazy-periodic verification on lefford (`stage416_verify.py 12 24 300 1000`, under poolguard);
    the coarse census there had 501 candidates among 16,822 no-hnf terms.
+
+### Stage 419: THEOREM B MODULO WALDMANN IS MACHINE-CHECKED END TO END (`IsStream.items_unbounded`)
+
+ · `Universality/ItemGrowth.lean` now proves, from `IsStream G b c`, `KFree (G 0 (b 0))` and the hypothesis
+   `h14 : ∀ t, KFree t → ¬ ArgSpiral t` (BEKW Theorem 14 in its argument-context form `t ⟶* t a⃗`), that the items `c k`
+   have no size bound. Ingredients, all machine-checked: `HeadStep.step`/`HeadSteps.steps` (head steps are steps),
+   `RootChain.headSteps`/`Round.headSteps` (a round is a head reduction `G b ⟶h* G' b' c`), `IsStream.headSteps`
+   (`E_j ⟶h* E_{j+n} c_{j+n} ⋯ c_{j+1}`), `IsStream.argSpiral_of_eq` (equal engines ⟹ argument-spiral),
+   `IsStream.engine_bound` (Stage 418), `smallTerms` completeness (Stage 6) and `not_injective_into_list` (the C5
+   pigeonhole). Footprint `[propext, Quot.sound]`, pinned in `Audit.lean`. Paper residue of Theorem B: Theorem 14
+   itself, and that every no-hnf term's descent is an `IsStream` (notes §5, top termination). Notes §13.
+ · Sawtooth items are divergent: with caps 200,000 steps / 20,000 leaves none of the sampled items of
+   `S S S (S (S S)) (S (S S)) S` (27 … 247 leaves) normalizes (`stage418_sawtooth_nf.py`). Whether an all-finite-item
+   stream can grow as slowly as a sawtooth is open.

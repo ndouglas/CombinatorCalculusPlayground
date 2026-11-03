@@ -491,3 +491,31 @@ bounded stream). The items are not normal forms (each is three towers applied to
 beyond the 400-leaf cap; whether the sawtooth streams are normalizing-item streams is open. Compare the {S,C} thread:
 the Stage 410 triangular descent (S copies the counter each round, quadratic boundary, C28) and the self-metering law
 C29 (no refill loop in numeral states). Pure S has the refill loop — but Theorem B makes every refill larger.
+
+## 13. Theorem B modulo Waldmann, machine-checked (Stage 419)
+
+`Universality/ItemGrowth.lean`, Stage 419 section. Head steps are steps (`HeadStep.step`, `HeadSteps.steps`); a round
+is a head reduction of the engine (`RootChain.headSteps`, `Round.headSteps`: `G b ⟶h* G' b' c`); so the engine of
+round `j` head-reduces to the engine of round `j + n` applied to the block of items made in between
+(`IsStream.headSteps`: `E_j ⟶h* E_{j+n} c_{j+n} ⋯ c_{j+1}`, with `eng G b k = G k (b k)` and
+`blk c j n = [c (j+n), …, c (j+1)]`). Two equal engines therefore make the earlier one an ARGUMENT-SPIRAL,
+`ArgSpiral t := ∃ a as, t ⟶* t a as` (`IsStream.argSpiral_of_eq`). With bounded items the engines are bounded
+(`IsStream.engine_bound`), K-free (`KFree.of_steps`, `KFree.of_subterm`), hence members of the finite list
+`smallTerms` (Stage 6 completeness), and repeat by the constructive pigeonhole of `Conservation`
+(`not_injective_into_list`). Hence:
+
+**`IsStream.items_unbounded`** — for an `IsStream G b c` with `KFree (G 0 (b 0))`, given
+`h14 : ∀ t, KFree t → ¬ ArgSpiral t`, there is no `N` with `∀ k, |c k| ≤ N`. Footprint `[propext, Quot.sound]`, pinned
+in `Audit.lean`.
+
+What remains paper-level in Theorem B is now exactly two things: (a) BEKW Theorem 14 (Waldmann 2000), used only in its
+argument-context form `t ⟶* t a⃗` (a special case of `t ⟶⁺ C[t]`); (b) that the descent of §5 turns every no-hnf term
+into an `IsStream` with the term's permanent items — the existence of the rounds, which needs top termination to
+make each round finite. Everything from "bounded items" to "a literal spiral" is machine-checked.
+
+**Sawtooth items do not normalize** (`stage418_sawtooth_nf.py`): with the LO caps raised to 200,000 steps and 20,000
+leaves, none of the first twelve nor the last six items of `S S S (S (S S)) (S (S S)) S` (sizes 27 … 247) has a normal
+form. So the sawtooth's numeral towers `T_a T_b T_c` are divergent terms themselves; the limit tree of a sawtooth term
+has infinite subtrees at every spine position, with the towers' sizes running down and refilling. The question "is
+there an all-finite-item stream whose sizes grow as slowly as a sawtooth?" is open; the only all-finite streams
+excluded so far are the bounded ones (Theorem B).
