@@ -1,5 +1,5 @@
 """Tests for poolguard: results unchanged, memory cap, no orphans, SIGTERM cleanup."""
-import os, signal, subprocess, sys, time
+import multiprocessing, os, signal, subprocess, sys, time
 from pathlib import Path
 
 import pytest
@@ -31,6 +31,11 @@ def test_cap_raises_in_parent():
     with Pool(1, mem_cap=200 * 2**20) as p:
         with pytest.raises(MemoryCapExceeded):
             list(p.imap_unordered(hog, [0]))
+
+
+def test_forkserver_rejected():
+    with pytest.raises(ValueError):
+        Pool(1, context=multiprocessing.get_context("forkserver"))
 
 
 def trip_while_idle():  # initializer: cap trips between tasks

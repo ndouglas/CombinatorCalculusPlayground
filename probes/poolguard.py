@@ -2,11 +2,14 @@
 
 Why: killed parents left workers running for hours, and unbounded worker RSS exhausted the laptop.
 rlimits are unusable on macOS here, so a watchdog thread in each worker polls RSS instead.
+The cap is on GROWTH of RSS since the worker started (measured after the user initializer), not absolute RSS:
+under fork, /proc counts pages shared copy-on-write with the parent, so a fresh worker already "has" the parent's RSS.
 """
-import ctypes, ctypes.util, multiprocessing.pool as _mp, os, signal, sys, threading, time
+import ctypes, ctypes.util, multiprocessing, multiprocessing.pool as _mp, os, signal, sys, threading, time
 
 POLL = 0.5
 _in_task = False   # worker-side: a guarded task is executing
+_baseline = None  # worker-side: RSS after init; the cap applies to growth beyond this
 _tripped = False   # worker-side: cap was hit; RSS never shrinks on macOS, so refuse all later tasks
 
 
@@ -44,17 +47,27 @@ def total_ram() -> int:
 def _on_usr1(signum, frame):
     if not _in_task:
         return  # task already finished (race with the watchdog): raising here would corrupt the pool's queues; _tripped makes the next task refuse
-    rss, cap = current_rss(), _cap
-    raise MemoryCapExceeded(f"worker {os.getpid()} rss {rss / 2**20:.0f} MB > cap {cap / 2**20:.0f} MB")
+    growth, cap = current_rss() - (_baseline or 0), _cap
+    raise MemoryCapExceeded(f"worker {os.getpid()} rss grew {growth / 2**20:.0f} MB since start > cap {cap / 2**20:.0f} MB")
 
 
 def _watchdog(parent_pid, cap):
     global _tripped
+    _warned = False
     while True:
         time.sleep(POLL)
         if os.getppid() != parent_pid:
             os._exit(1)  # parent is gone, nobody is waiting for results
-        if _in_task and not _tripped and current_rss() > cap:
+        if not _in_task or _tripped or _baseline is None:
+            continue
+        try:
+            growth = current_rss() - _baseline
+        except Exception as e:  # keep the orphan check alive even if the RSS reader breaks
+            if not _warned:
+                _warned = True
+                print(f"poolguard: worker {os.getpid()} cannot read RSS, cap disabled: {e!r}", file=sys.stderr)
+            continue
+        if growth > cap:
             _tripped = True
             os.kill(os.getpid(), signal.SIGUSR1)  # raise inside the task (main thread) so the parent sees the error
 
@@ -63,13 +76,14 @@ _cap = 0
 
 
 def _worker_init(parent_pid, cap, user_init, user_initargs):
-    global _cap
+    global _cap, _baseline
     _cap = cap
     signal.signal(signal.SIGTERM, signal.SIG_DFL)  # fork workers inherit the parent's handler; terminate() must kill them
     signal.signal(signal.SIGUSR1, _on_usr1)
     threading.Thread(target=_watchdog, args=(parent_pid, cap), daemon=True).start()
     if user_init is not None:
         user_init(*user_initargs)
+    _baseline = current_rss()  # after the user initializer: its allocations are legitimate steady state
 
 
 class _Guarded:
@@ -94,7 +108,17 @@ def _term(signum, frame):
 
 
 class _GuardedPool(_mp.Pool):
+    """Guarded Pool. mem_cap is bytes of RSS growth per worker since it started (default 0.6*RAM/processes).
+
+    With Pool.map a cap trip surfaces only after all chunks finish (stdlib MapResult stores the first error and
+    waits), so the failure is loud but late; imap_unordered surfaces it at the next result.
+    """
+
     def __init__(self, processes=None, initializer=None, initargs=(), maxtasksperchild=50, *, mem_cap=None, **kw):
+        self._state = _mp.CLOSE  # so Pool.__del__ stays quiet if we raise before the stdlib __init__ runs
+        if (kw.get("context") or multiprocessing.get_context()).get_start_method() == "forkserver":
+            raise ValueError("poolguard.Pool does not support the forkserver start method: workers would see the fork server as their parent and exit at once")
+        current_rss()  # fail fast in the parent if the RSS reader is broken
         n = processes or os.cpu_count() or 1
         cap = mem_cap if mem_cap is not None else int(0.6 * total_ram() / n)
         if signal.getsignal(signal.SIGTERM) is signal.SIG_DFL:
