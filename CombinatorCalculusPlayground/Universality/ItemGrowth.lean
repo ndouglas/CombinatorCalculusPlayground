@@ -267,3 +267,107 @@ theorem IsStream.items_unbounded {G b c : Nat → Term} (h : IsStream G b c)
     fun k => mem_smallTerms (hkE k) (hM k)
   exact not_injective_into_list _ (eng G b) hmem
     (fun i j hij heq => h14 _ (hkE i) (h.argSpiral_of_eq hij heq))
+
+-- ## Stage 420: engine recurrence makes the stream periodic up to convertibility
+--
+-- If an engine recurs, `E_j ~ E_{j+m}`, then `E_{j+m} c_{j+m} ⋯ c_{j+1}` (a head reduct of `E_j`)
+-- is joinable with `E_{j+2m} c_{j+2m} ⋯ c_{j+m+1}` (a head reduct of `E_{j+m}`), and PEELING the
+-- two blocks (`joinable_app_iff_of_noHnf`, Stage 413) gives `E_{j+m} ~ E_{j+2m}` and
+-- `c_{j+i} ~ c_{j+m+i}` for every `i ≤ m`. So the recurrence propagates block by block and the
+-- permanent stream is periodic up to CONVERTIBILITY — not merely up to INF (notes §9, claim 5),
+-- and with no appeal to C30. Together with Theorem B this forces a recurrent stream to contain
+-- non-normalizing items (notes §14).
+
+theorem Joinable.of_steps {t u : Term} (h : t ⟶* u) : Joinable t u := ⟨u, h, Steps.refl u⟩
+
+theorem Joinable.symm {t u : Term} (h : Joinable t u) : Joinable u t :=
+  let ⟨w, h1, h2⟩ := h; ⟨w, h2, h1⟩
+
+theorem Joinable.trans {t u v : Term} (h1 : Joinable t u) (h2 : Joinable u v) : Joinable t v := by
+  obtain ⟨w1, ht, hu1⟩ := h1
+  obtain ⟨w2, hu2, hv⟩ := h2
+  obtain ⟨z, hz1, hz2⟩ := confluence hu1 hu2
+  exact ⟨z, Steps.trans ht hz1, Steps.trans hv hz2⟩
+
+/-- Pairwise joinability of two lists. -/
+inductive JoinList : List Term → List Term → Prop
+  | nil : JoinList [] []
+  | cons {a b : Term} {as bs : List Term} : Joinable a b → JoinList as bs → JoinList (a :: as) (b :: bs)
+
+/-- **Block peeling.** Under head-divergent operators, joinable blocks of equal length are
+joinable operator-wise and item-wise. -/
+theorem joinable_apps_of_noHnf {E F : Term} (hE : NoHnf E) (hF : NoHnf F) :
+    ∀ {as bs : List Term}, as.length = bs.length → Joinable (apps E as) (apps F bs) →
+      Joinable E F ∧ JoinList as bs := by
+  intro as
+  induction as generalizing E F with
+  | nil =>
+    intro bs hl h
+    cases bs with
+    | nil => exact ⟨h, JoinList.nil⟩
+    | cons b bs => exact absurd hl (Nat.succ_ne_zero bs.length).symm
+  | cons a as ih =>
+    intro bs hl h
+    cases bs with
+    | nil => exact absurd hl (Nat.succ_ne_zero as.length)
+    | cons b bs =>
+      have hl' : as.length = bs.length := Nat.succ.inj hl
+      obtain ⟨h1, h2⟩ := ih (hE.app a) (hF.app b) hl' h
+      obtain ⟨hEF, hab⟩ := (joinable_app_iff_of_noHnf hE hF).mp h1
+      exact ⟨hEF, JoinList.cons hab h2⟩
+
+theorem blk_length (c : Nat → Term) (j : Nat) : ∀ n, (blk c j n).length = n := by
+  intro n
+  induction n with
+  | zero => rfl
+  | succ n ih => simp [blk, ih]
+
+theorem JoinList.blk {c : Nat → Term} {j j' : Nat} :
+    ∀ {n : Nat}, JoinList (blk c j n) (blk c j' n) →
+      ∀ i, i < n → Joinable (c (j + i + 1)) (c (j' + i + 1)) := by
+  intro n
+  induction n with
+  | zero => intro _ i hi; exact absurd hi (Nat.not_lt_zero i)
+  | succ n ih =>
+    intro h i hi
+    cases h with
+    | cons hab hrest =>
+      rcases Nat.lt_succ_iff_lt_or_eq.mp hi with hlt | rfl
+      · exact ih hrest i hlt
+      · exact hab
+
+/-- **One block of the recurrence.** If `E_j ~ E_{j+m}` (all engines head-divergent) then the next
+engine recurs too, `E_{j+m} ~ E_{j+2m}`, and each item is joinable with the item one period later. -/
+theorem IsStream.block_shift {G b c : Nat → Term} (h : IsStream G b c)
+    (hno : ∀ k, NoHnf (eng G b k)) {j m : Nat}
+    (hrec : Joinable (eng G b j) (eng G b (j + m))) :
+    Joinable (eng G b (j + m)) (eng G b (j + m + m)) ∧
+      ∀ i, i < m → Joinable (c (j + i + 1)) (c (j + m + i + 1)) := by
+  have hA : eng G b j ⟶* apps (eng G b (j + m)) (blk c j m) := (h.headSteps j m).steps
+  have hB : eng G b (j + m) ⟶* apps (eng G b (j + m + m)) (blk c (j + m) m) :=
+    (h.headSteps (j + m) m).steps
+  have hAB : Joinable (apps (eng G b (j + m)) (blk c j m))
+      (apps (eng G b (j + m + m)) (blk c (j + m) m)) :=
+    (Joinable.of_steps hA).symm.trans (hrec.trans (Joinable.of_steps hB))
+  have hl : (blk c j m).length = (blk c (j + m) m).length := by rw [blk_length, blk_length]
+  obtain ⟨hE, hitems⟩ := joinable_apps_of_noHnf (hno (j + m)) (hno (j + m + m)) hl hAB
+  exact ⟨hE, JoinList.blk hitems⟩
+
+/-- **Theorem C (machine-checked): engine recurrence makes the stream periodic up to
+convertibility.** From `E_0 ~ E_m`, every engine `E_{n·m}` recurs and every item `c_i` (`i ≥ 1`)
+is joinable with `c_{i+m}`. -/
+theorem IsStream.periodic_of_recurrence {G b c : Nat → Term} (h : IsStream G b c)
+    (hno : ∀ k, NoHnf (eng G b k)) {m : Nat} (hrec : Joinable (eng G b 0) (eng G b m)) :
+    ∀ n, Joinable (eng G b (n * m)) (eng G b (n * m + m)) ∧
+      ∀ i, i < m → Joinable (c (n * m + i + 1)) (c (n * m + m + i + 1)) := by
+  intro n
+  induction n with
+  | zero =>
+    have h0 : Joinable (eng G b (0 * m)) (eng G b (0 * m + m)) := by
+      simpa [Nat.zero_mul, Nat.zero_add] using hrec
+    exact ⟨h0, (h.block_shift hno h0).2⟩
+  | succ n ih =>
+    have e : (n + 1) * m = n * m + m := Nat.succ_mul n m
+    rw [e]
+    have r := h.block_shift hno ih.1
+    exact ⟨r.1, (h.block_shift hno r.1).2⟩

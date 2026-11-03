@@ -9221,3 +9221,19 @@ incremental value.
   make Theorem B "modulo Theorem 14" in Lean rather than on paper; (3) C30/C31 remain the open core — Theorem B now
   says any counterexample's items and engines are unbounded, with the only known recurrence route needing a periodic
   stream of unbounded divergent items.
+
+## 2026-11-03 — Stage 420: Theorem C, and poolguard's first catch
+
+- The peeling lemma had more to give than Stage 413 took: an engine recurrence `E_0 ~ E_m` peels, block by block,
+  into `c_i ~ c_{i+m}` for every item. Machine-checked as `IsStream.periodic_of_recurrence` after one wrong
+  induction step and one `simp` that smuggled in `Classical.choice` (replaced by `Nat.succ.inj`). With Theorem B
+  this says every recurrent descent carries a non-normalizing item class — the Y/Θ route keeps narrowing.
+- poolguard earned its keep: the 12-leaf verification on lefford hit a 9.7 GB single-task runaway and died loudly
+  in fifteen minutes instead of eating the server. Added a per-task node budget to the hash-consed engine; the
+  verifier now reports such terms as unverified and continues. Relaunched (detached with `setsid`, which the first
+  launch was not — the ssh session hung on the inherited stdin).
+- Two new 12-leaf lazy-periodic survivors, period 3 from item 55, both of the shape `S (S S S) S (S S (…))`. Deep
+  examination (budget 10,000) running locally.
+- Next: (1) the survivors' verdicts at budget 10,000 and the full 12-leaf row; (2) for any true survivor, try to
+  refute the recurrence with one provably non-convertible pair `c_i ≁ c_{i+3}` (Theorem C's contrapositive) — or join
+  them; (3) C30/C31 remain the open core.

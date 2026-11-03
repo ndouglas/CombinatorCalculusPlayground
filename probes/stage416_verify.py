@@ -17,6 +17,9 @@ def coarse_periods(keys):
                 out.append((s, p)); break
     return out
 def check(t):
+    try: return check_(t)
+    except H.BudgetExceeded as e: return (t, -1, [], [], [('BUDGET', str(e))])
+def check_(t):
     H.reset()
     if H.nf(t) is not None or H.hnf(t) is not None: return None
     items = H.permanent_items(t, KS); n = len(items)
@@ -37,15 +40,17 @@ if __name__ == '__main__':
     t0 = time.time()
     allt = [t for n in range(1, N + 1) for t in H.terms(n)]
     with Pool(W, initializer=init, initargs=(N,)) as p:
-        tot = flagged = surv = lit = 0
+        tot = flagged = surv = lit = budget = 0
         for r in p.imap_unordered(check, allt, chunksize=5):
             if r is None: continue
             t, n, litpairs, cands, sv = r
             tot += 1
             if litpairs: lit += 1
             if cands: flagged += 1
+            if n < 0:
+                budget += 1; print(f"BUDGET {H.show(t)}: {sv[0][1]} — unverified", flush=True); continue
             if sv:
                 surv += 1
                 print(f"SURVIVOR {H.show(t)}: {n} items, lazy-periodic {sv} (budget {BUD}); literal {litpairs[:6]}", flush=True)
     print(f"<= {N}, K={KS}, budget {BUD}: no-hnf {tot}; literal repeats {lit}; coarse-periodic candidates {flagged}; "
-          f"lazy-periodic survivors {surv} ({time.time()-t0:.0f}s)", flush=True)
+          f"lazy-periodic survivors {surv}; over node budget (unverified) {budget} ({time.time()-t0:.0f}s)", flush=True)

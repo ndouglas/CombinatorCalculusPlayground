@@ -6,12 +6,16 @@ from poolguard import Pool
 sys.setrecursionlimit(1000000)
 S = 0
 L = [None]; R = [None]; LV = [1]; APP = {}; APPD = {}; BASE = [0]
+NODE_BUDGET = 20_000_000          # per-task scratch nodes; a runaway term raises BudgetExceeded instead of eating the host
+class BudgetExceeded(Exception): pass
 def app(a, b):
     k = (a, b); i = APP.get(k)
     if i is None:
         i = APPD.get(k)
         if i is None:
-            i = len(L); (APPD if BASE[0] else APP)[k] = i; L.append(a); R.append(b); LV.append(LV[a] + LV[b])
+            i = len(L)
+            if BASE[0] and i - BASE[0] > NODE_BUDGET: raise BudgetExceeded(f"{i - BASE[0]} scratch nodes")
+            (APPD if BASE[0] else APP)[k] = i; L.append(a); R.append(b); LV.append(LV[a] + LV[b])
     return i
 def freeze():
     """everything interned so far is permanent (the enumerated terms); later ids are per-task scratch"""

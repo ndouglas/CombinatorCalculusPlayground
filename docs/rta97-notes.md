@@ -519,3 +519,39 @@ form. So the sawtooth's numeral towers `T_a T_b T_c` are divergent terms themsel
 has infinite subtrees at every spine position, with the towers' sizes running down and refilling. The question "is
 there an all-finite-item stream whose sizes grow as slowly as a sawtooth?" is open; the only all-finite streams
 excluded so far are the bounded ones (Theorem B).
+
+## 14. Theorem C: engine recurrence makes the stream periodic up to convertibility (Stage 420, machine-checked)
+
+§9 showed that the only mechanism known from λ-calculus for an "equal infinite normal form, not convertible" pair —
+RECURRENCE of the descent, `E_j ~ E_{j+m}` — forces a self-prefixing engine and (claim 5, paper-level) an
+INF-periodic stream. The peeling lemma gives more, with no appeal to C30:
+
+**Theorem C** (`IsStream.periodic_of_recurrence`, `Universality/ItemGrowth.lean`, `[propext, Quot.sound]`, pinned).
+For an `IsStream` whose engines are all head-divergent, `E_0 ~ E_m` implies `E_{nm} ~ E_{(n+1)m}` for every `n` and
+`c_i ~ c_{i+m}` for every `i ≥ 1`: the permanent stream is periodic up to CONVERTIBILITY.
+
+*Proof.* `E_j ⟶h* E_{j+m} c_{j+m} ⋯ c_{j+1}` and `E_{j+m} ⟶h* E_{j+2m} c_{j+2m} ⋯ c_{j+m+1}` (`IsStream.headSteps`), so
+`E_j ~ E_{j+m}` makes the two right-hand sides joinable; both are a head-divergent operator applied to `m` items, and
+block peeling (`joinable_apps_of_noHnf`, iterating `joinable_app_iff_of_noHnf`) gives `E_{j+m} ~ E_{j+2m}` and
+`c_{j+i} ~ c_{j+m+i}` for `i = 1..m` (`IsStream.block_shift`). Induction on the block index. ∎
+
+**Consequences.** (a) With Theorem B: if `c_1, …, c_m` all normalized, with normal forms `n_i`, every `c_{i+nm} ~ c_i`
+would reduce to `n_i` (confluence, `n_i` normal), so `|c_{i+nm}| ≤ |n_i|` and the whole stream would be bounded —
+impossible. So a RECURRENT descent has a non-normalizing item in every period (paper-level, one line from
+`joinable_normalizes`). (b) The Y/Θ mechanism therefore needs a stream that is periodic up to convertibility with
+items of unbounded size and at least one non-normalizing class; a lazy-periodic candidate (Stage 416's survivors) can
+be refuted as an engine recurrence by exhibiting ONE pair `c_i`, `c_{i+p}` that is provably non-convertible — and
+confirmed as the real thing only by joining all of them. (c) The INF-periodicity of claim 5 is the image of
+convertibility-periodicity under the necessity theorem.
+
+**The hypothesis `hno`.** `IsStream` records the size bookkeeping of the descent, not the head-divergence of its
+engines; Theorem C takes `∀ k, NoHnf (E_k)` as a hypothesis, which the descent of §5 supplies by construction (a round
+ends exactly when the operator is head-divergent).
+
+**Engineering (Stage 420).** The first production catch of `poolguard`: in the 12-leaf lazy-periodic verification on
+lefford, one task's INF-key computation grew 9.7 GB inside a single term; the cap fired inside the task and the run
+failed loudly after fifteen minutes (`stage416_verify_12_capped.out`) — the Stage 416 version of this run had reached
+345 GB. `stage416_hc.app` now has a per-task node budget (`NODE_BUDGET = 20,000,000`, `BudgetExceeded`), and the
+verifier reports such terms as `BUDGET … unverified` and goes on. Before the cap: two NEW 12-leaf lazy-periodic
+survivors, `S (S S S) S (S S (S S (S S) S))` and `S (S S S) S (S S (S S S S S))` (67 items, period 3 from item 55 at
+budget 1,000) — under deeper examination.

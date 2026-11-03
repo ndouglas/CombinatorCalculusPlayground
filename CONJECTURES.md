@@ -10705,3 +10705,19 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
  · Sawtooth items are divergent: with caps 200,000 steps / 20,000 leaves none of the sampled items of
    `S S S (S (S S)) (S (S S)) S` (27 … 247 leaves) normalizes (`stage418_sawtooth_nf.py`). Whether an all-finite-item
    stream can grow as slowly as a sawtooth is open.
+
+### Stage 420: THEOREM C — ENGINE RECURRENCE MAKES THE STREAM PERIODIC UP TO CONVERTIBILITY (machine-checked)
+
+ · `IsStream.periodic_of_recurrence` (`Universality/ItemGrowth.lean`, `[propext, Quot.sound]`, pinned in `Audit.lean`):
+   for a permanent stream with head-divergent engines, `E_0 ~ E_m` implies `E_{nm} ~ E_{(n+1)m}` for all `n` and
+   `c_i ~ c_{i+m}` for all `i ≥ 1`. Proof: `E_j ⟶h* E_{j+m} c_{j+m} ⋯ c_{j+1}`, the two head reducts are joinable, and
+   BLOCK PEELING (`joinable_apps_of_noHnf`, the Stage 413 peel iterated over a block) splits the joinability into
+   operators and items (`IsStream.block_shift`). No C30, no K-freeness, no top termination. Notes §14.
+ · Consequence with Theorem B: a recurrent descent has a non-normalizing item in every period (else the stream would
+   be bounded by the normal forms). The Y/Θ mechanism now needs a convertibility-periodic stream of unbounded,
+   partly non-normalizing items; one provably non-convertible pair `c_i ≁ c_{i+p}` refutes a candidate recurrence.
+ · Engineering: first production catch of `poolguard` — a 9.7 GB single-task runaway in the 12-leaf lazy-periodic
+   verification on lefford stopped loudly in fifteen minutes (`stage416_verify_12_capped.out`); `stage416_hc` now has a
+   per-task node budget and the verifier reports over-budget terms as unverified. Two new 12-leaf lazy-periodic
+   survivors surfaced before the cap (`S (S S S) S (S S (S S (S S) S))`, `S (S S S) S (S S (S S S S S))`, period 3 from
+   item 55); the full 12-leaf run and the deep examination are in progress.
