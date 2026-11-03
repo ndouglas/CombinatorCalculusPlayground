@@ -18,6 +18,7 @@ import CombinatorCalculusPlayground.Universality.OneRule
 import CombinatorCalculusPlayground.Universality.PureSVerdict
 import CombinatorCalculusPlayground.Universality.InfSpine
 import CombinatorCalculusPlayground.Universality.ItemGrowth
+import CombinatorCalculusPlayground.Universality.Descent
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -1691,3 +1692,19 @@ import CombinatorCalculusPlayground.Universality.ItemGrowth
 
 /-- info: 'IsStream.no_recurrence_of_nf_ne' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms IsStream.no_recurrence_of_nf_ne
+
+-- Stage 426: the descent relative to an hnf oracle (`Universality/Descent.lean`).
+/-- info: 'findLeast_spec' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms findLeast_spec
+
+/-- info: 'RootChainN.rootChain' does not depend on any axioms -/
+#guard_msgs in #print axioms RootChainN.rootChain
+
+/-- info: 'RootChainN.bottom_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RootChainN.bottom_lt
+
+/-- info: 'Good.hnf_shape' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Good.hnf_shape
+
+/-- info: 'rootIter_good' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms rootIter_good
