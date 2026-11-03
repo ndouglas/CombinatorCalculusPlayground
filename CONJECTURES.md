@@ -10782,3 +10782,14 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    property of the stream, not the term: no new slow streams appeared, only the old ones re-wrapped. Notes §19.
  · Addendum: the new period-3 stream separates across its second jump at node 741,223 (×11.7 from its first jump,
    as the §17 law predicts). The 13-leaf row is closed with no pending pair.
+
+### Stage 426: THE DESCENT MACHINE-CHECKED RELATIVE TO AN HNF ORACLE (`exists_stream`, Theorems B and C for terms)
+
+ · `Universality/Descent.lean`: an `HnfOracle` (a `Term → Option Term` with its specification) and top termination
+   (`TopTerm`, Waldmann 1998, explicit hypothesis) make §5's descent a construction: `rootIter_good` (the oracle's
+   root steps form a chain of good engines), `descendRound_round` (one round is a `Round`), `descent_isStream`.
+ · **`exists_stream`**: every K-free head-divergent term is `E_0` of a permanent stream with all engines
+   head-divergent; **`items_unbounded_of_noHnf`** (Theorem B for terms, modulo Theorem 14); **`item_periodic_of_noHnf`**
+   (Theorem C for terms). All `[propext, Quot.sound]`; no choice — the oracle is a parameter, sequences are built
+   by recursion, the stop index by a `WellFounded.fix` least-witness search (`findLeast`). Notes §20.
+ · Open as before: C30, C31, RTA #97. The 14-leaf census is running on lefford.

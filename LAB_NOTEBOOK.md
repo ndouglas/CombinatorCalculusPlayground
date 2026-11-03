@@ -9286,3 +9286,14 @@ incremental value.
 - Scripts gained a leaf-count argument (`stage422_fastfamily.py`, `stage423_period1.py`); new `stage425_jumps.py`
   (locates size jumps, emits pair specs) and `stage425_budget.py`.
 - Addendum: the new stream separates across its second jump at node 741,223 (predicted ~700,000). Row closed.- The companion pair (43, 46) of the same jump needs 2,793,215 nodes (13 min); the 4M budget was the right order.
+
+## 2026-11-03 — Stage 426: the descent as a stream
+
+- The "needs choice or a new discipline" item is settled by the discipline: take the hnf decision as an oracle
+  parameter with its spec, keep every sequence recursive, and find the stop index with a `WellFounded.fix` search.
+  Nothing chooses; the footprint stays `[propext, Quot.sound]`. Three subagent tasks (oracle and chains; one round;
+  the stream and the term-level theorems), each committed green; no statement had to change.
+- Theorems B and C now hold for every K-free head-divergent term, modulo two named paper-level facts (top
+  termination, Theorem 14) and the oracle's existence. The census certificates therefore speak about the descent
+  of any term.
+- 14-leaf census running on lefford (launched from a script file this time).

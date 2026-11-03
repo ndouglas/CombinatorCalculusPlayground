@@ -706,3 +706,35 @@ pattern) and all separate. Launch long jobs from a file on the host, not from an
 across both of their first two jumps, with no engine recurrence from any engine before the second jump.
 The companion pair `(43, 46)` of the same jump (sizes 96/134) separates at node 2,793,215 (787 s): within one jump the
 pairs of the block separate at depths that differ by ×3.8, so the per-jump law is a law for the first pair of the block.
+
+## 20. The descent, machine-checked relative to an hnf oracle (Stage 426)
+
+Theorems B and C (§§11–18) were stated for a stream `IsStream G b c` given as data; §5's descent, which makes
+such a stream out of any head-divergent term, was paper-level, and §14 noted that its hypothesis `hno` was
+"supplied by construction". `Universality/Descent.lean` now builds the stream. The only classical content of §5 is
+the choice, at every round, of whether the operator has an hnf; the file takes that as a parameter — an `HnfOracle`
+is a function `Term → Option Term` with its specification (`some h` ⟹ `t` head-reduces to `h` of spine length ≤ 2;
+`none` ⟹ `NoHnf t`) — and chooses nothing itself: sequences are built by structural recursion, and the least
+stopping index of a round by a `WellFounded.fix` search (`findLeast`, Mathlib's `Nat.findX` ported), so every
+theorem depends on `[propext, Quot.sound]` only. Top termination (Waldmann 1998) enters as the explicit hypothesis
+`TopTerm`: from a K-free head-divergent engine, after some number `n` of root steps every operator reached is
+head-divergent.
+
+- `rootIter_good`: the oracle's root-step iteration from a good (K-free, head-divergent) engine is a genuine
+  `RootChainN` between good engines for as long as the oracle has not stopped (the hnf it returns for a good
+  operator is an `S p q`, `Good.hnf_shape`).
+- `exists_stop`, `descendRound_round`: under `TopTerm` the iteration stops; at the least stopping index the
+  engine `(G', c)` has a head-divergent operator, which is an application `G'' b''`; the round from `(G, b)` to
+  `(G'', b'')` with item `c` is a `Round` (zero root steps: `Round.zero`; otherwise the chain with `c ≠ b` by size).
+- `descent_isStream`, `descent_good`: iterating the round gives `IsStream dG db dc` with every engine K-free and
+  head-divergent.
+- **`exists_stream`**: every K-free head-divergent `E` is `E_0` of a permanent stream whose engines are all
+  head-divergent and K-free. **`items_unbounded_of_noHnf`** (Theorem B for terms, modulo Theorem 14) and
+  **`item_periodic_of_noHnf`** (Theorem C for terms: an engine recurrence `E_j ~ E_{j+p}` of the descent makes
+  every later item pair at distance `p` joinable) follow by instantiation.
+
+What this changes in the ledger: "Theorem B/C modulo the descent" becomes "Theorem B/C modulo an hnf oracle and
+top termination" — both paper-level facts are now named hypotheses rather than an unformalised construction, and
+the census certificates of §18 apply to the descent of any term, not only to a stream handed in as data. The
+oracle is honest about where classical reasoning sits: an hnf oracle exists by excluded middle and nothing else;
+a decision procedure for hnf would make it computable, but none is needed for the theorems.
