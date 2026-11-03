@@ -1,0 +1,4 @@
+SURVIVOR S (S (S S (S (S S)))) (S (S S)) (S S): 62 items, lazy-periodic [(0, 4)] (budget 10000); literal []
+SURVIVOR S (S (S (S S S S))) (S (S S)) (S S): 69 items, lazy-periodic [(1, 4)] (budget 10000); literal []
+SURVIVOR S (S (S (S (S S) S))) (S (S S)) (S S): 68 items, lazy-periodic [(8, 4)] (budget 10000); literal []
+SURVIVOR S (S (S (S S (S S)))) (S (S S)) (S S): 69 items, lazy-periodic [(1, 4)] (budget 10000); literal []

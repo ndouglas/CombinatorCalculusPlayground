@@ -6,7 +6,8 @@ from poolguard import Pool
 sys.setrecursionlimit(1000000)
 S = 0
 L = [None]; R = [None]; LV = [1]; APP = {}; APPD = {}; BASE = [0]
-NODE_BUDGET = 20_000_000          # per-task scratch nodes; a runaway term raises BudgetExceeded instead of eating the host
+import os
+NODE_BUDGET = int(os.environ.get('HC_NODE_BUDGET', 20_000_000))   # per-task scratch nodes; a runaway term raises BudgetExceeded
 class BudgetExceeded(Exception): pass
 def app(a, b):
     k = (a, b); i = APP.get(k)

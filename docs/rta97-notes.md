@@ -576,3 +576,24 @@ recurs is being tested through its items (`stage420_joins.py`: join `c_i` with `
 
 **Addendum (Stage 421).** `IsStream.not_literally_periodic`: no K-free stream is literally periodic (`c (k+p) = c k`
 for all `k ≥ 1`), since the first period would bound every item — Theorem B's simplest corollary, pinned.
+
+## 16. The 12-leaf lazy-periodic row, read through Theorem C (Stage 422)
+
+`stage416_verify.py 12 24 300 1000` on lefford (24 guarded workers, per-task node budget 20 M, 2,795 s): of the 16,822
+no-hnf terms ≤ 12 leaves, 1,558 have a literal repeat among their first items, 680 are coarse-periodic candidates
+(INF₃ keys, ≥ 3 periods in 300 head steps), 29 survive the lazy comparison at budget 1,000, and 40 exceed the node
+budget (unverified; all contain the fragment `S (S (S S)) S`, see below). `stage422_deep.py` then compared, for each
+survivor, eight pairs `(c_i, c_{i+p})` from the flagged start at budget 10,000 (16 workers, 41 s): **25 separated**, 4
+open. By Theorem C a separated pair `c_i ≁ c_{i+p}` (INF differs, so not convertible by the necessity theorem)
+refutes any engine recurrence `E_j ~ E_{j+p}` with `j < i`; the separations come at lazy nodes 1,289 … 8,504, the
+latest for the period-3 family `S (S X) (S S) (S S (…))` starting at item 50–51.
+
+The four open terms are one family, period 4: `S (S (S X)) (S (S S)) (S S)` with `X ∈ {S S (S (S S)), S S S S,
+(S S) S, S S (S S)}` — the 12-leaf cousins of the 11-leaf period-3 survivors `S (S X) (S (S S)) (S S)` (separated at
+node 2,043). They agree on eight pairs through 10,000 lazily explored nodes each; the 100,000-node comparison is
+running. The pattern "one more `S (…)` wrapper on the first argument, one more unit of period" is itself worth a look:
+the 11-leaf family is period 3, this one period 4; a 13-leaf `S (S (S (S X))) (S (S S)) (S S)` family of period 5
+would be the prediction.
+
+**The over-budget family.** All 40 unverified terms contain `S (S (S S)) S` (or `S (S (S S))` applied to two
+arguments); their INF₃ keys explode within one task. `stage422_family.py` examines one under a guarded single worker.

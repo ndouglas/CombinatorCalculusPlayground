@@ -9246,3 +9246,14 @@ incremental value.
 - Still running: the 12-leaf lazy-periodic verification on lefford (now with the node budget; two over-budget terms
   reported so far and the run continues), the deep examination of the two new 12-leaf survivors, and the join probe
   on all five survivors (Theorem C's contrapositive).
+
+## 2026-11-03 — Stage 422: the 12-leaf row
+
+- The full 12-leaf lazy-periodic verification finished on lefford under poolguard with the node budget: 29 survivors,
+  40 unverified (one family). The batch deep examination refuted 25 as recurrences in 41 seconds; Theorem C is what
+  turns "lazy separation" into "no engine recurrence of this period". Four period-4 terms of the shape
+  `S (S (S X)) (S (S S)) (S S)` remain open at 10,000 nodes; the 100,000-node run is on lefford.
+- The 11-leaf period-3 family and this 12-leaf period-4 family differ by one `S (…)` wrapper on the first argument.
+  Prediction to test at 13 leaves: `S (S (S (S X))) (S (S S)) (S S)` with period 5.
+- Pitfall recorded: the single-process candidate script ends with an unguarded BFS self-prefix join (12 GB locally);
+  stopped, and the batch script skips it.

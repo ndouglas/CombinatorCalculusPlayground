@@ -10733,3 +10733,14 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    (B), a non-normalizing item in every period (this), and a self-prefixing engine that is a reduct-spiral (§9).
  · Addendum: `IsStream.not_literally_periodic` (pinned) — no K-free stream has `c (k+p) = c k` for all `k ≥ 1`, `p ≥ 1`;
    the items would be bounded by the first period. The Stage 416 observation "no stream is literally periodic" is now a theorem modulo Theorem 14.
+
+### Stage 422: THE 12-LEAF LAZY-PERIODIC ROW — 29 SURVIVORS, 25 REFUTED AS RECURRENCES BY THEOREM C, 4 OPEN (PERIOD 4)
+
+ · lefford, 24 guarded workers, 2,795 s: 16,822 no-hnf terms ≤ 12 leaves; 680 coarse candidates; 29 lazy-periodic at
+   budget 1,000; 40 over the per-task node budget (unverified, one family with fragment `S (S (S S)) S`). Batch deep
+   examination (`stage422_deep.py`, budget 10,000, 8 pairs each, 41 s): 25 SEPARATED (first differences at nodes
+   1,289 … 8,504) — by Theorem C no engine recurrence of the flagged period for any of them; 4 OPEN, all period 4,
+   all `S (S (S X)) (S (S S)) (S S)`, the 12-leaf cousins of the 11-leaf period-3 family; 100,000-node comparison in
+   progress. Notes §16.
+ · Engineering: `stage416_hc.NODE_BUDGET` is overridable (`HC_NODE_BUDGET`); the single-process candidate script's final
+   BFS self-prefix join reached 12 GB locally and was stopped — Theorem C makes it redundant once items separate.
