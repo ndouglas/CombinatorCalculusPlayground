@@ -573,3 +573,6 @@ whose descent recurs, and such a term has: a permanent stream periodic up to con
 item size (Theorem B), with a non-normalizing item in every period (this section), and a self-prefixing engine that
 is a reduct-spiral (§9). The 11- and 12-leaf lazy-periodic survivors are the only candidates seen; whether any of them
 recurs is being tested through its items (`stage420_joins.py`: join `c_i` with `c_{i+3}`, or refute).
+
+**Addendum (Stage 421).** `IsStream.not_literally_periodic`: no K-free stream is literally periodic (`c (k+p) = c k`
+for all `k ≥ 1`), since the first period would bound every item — Theorem B's simplest corollary, pinned.

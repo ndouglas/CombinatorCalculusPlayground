@@ -10731,3 +10731,5 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    forbids the bound. Normal forms enter as data, so no choice principle. Notes §15.
  · The Y/Θ route to a C30 counterexample now needs, all at once: a convertibility-periodic stream (C), unbounded items
    (B), a non-normalizing item in every period (this), and a self-prefixing engine that is a reduct-spiral (§9).
+ · Addendum: `IsStream.not_literally_periodic` (pinned) — no K-free stream has `c (k+p) = c k` for all `k ≥ 1`, `p ≥ 1`;
+   the items would be bounded by the first period. The Stage 416 observation "no stream is literally periodic" is now a theorem modulo Theorem 14.

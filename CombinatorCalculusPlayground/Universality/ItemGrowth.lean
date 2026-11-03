@@ -443,3 +443,29 @@ theorem IsStream.recurrence_needs_divergent_item {G b c : Nat → Term} (h : IsS
     have hle := leafCount_le_of_steps (h.kfree_item hk k) (hj.steps_nf hs hn)
     exact Nat.le_trans hle
       (Nat.le_trans (le_maxBelow (fun i => leafCount (nf i)) m (k % m) hi) (Nat.le_max_right _ _))
+
+/-- **No literally periodic stream** (corollary of Theorem B): a K-free stream cannot satisfy
+`c (k + p) = c k` for all `k ≥ 1` with `p ≥ 1`, since its items would then be bounded by the
+first period. -/
+theorem IsStream.not_literally_periodic {G b c : Nat → Term} (h : IsStream G b c)
+    (hk : KFree (eng G b 0)) (h14 : ∀ t, KFree t → ¬ ArgSpiral t) {p : Nat} (hp : 0 < p)
+    (hper : ∀ k, c (k + 1 + p) = c (k + 1)) : False := by
+  apply h.items_unbounded hk h14
+  refine ⟨max (leafCount (c 0)) (maxBelow (fun i => leafCount (c (i + 1))) p), ?_⟩
+  have hshift : ∀ n k, c (n * p + k + 1) = c (k + 1) := by
+    intro n k
+    induction n with
+    | zero => rw [Nat.zero_mul, Nat.zero_add]
+    | succ n ih =>
+      have e : (n + 1) * p + k + 1 = n * p + k + 1 + p := by rw [Nat.succ_mul]; omega
+      rw [e, hper, ih]
+  intro k
+  cases k with
+  | zero => exact Nat.le_max_left _ _
+  | succ k =>
+    have hdiv := Nat.div_add_mod k p
+    have hi : k % p < p := Nat.mod_lt k hp
+    have e : k + 1 = k / p * p + k % p + 1 := by rw [Nat.mul_comm]; omega
+    rw [e, hshift]
+    exact Nat.le_trans (le_maxBelow (fun i => leafCount (c (i + 1))) p (k % p) hi)
+      (Nat.le_max_right _ _)

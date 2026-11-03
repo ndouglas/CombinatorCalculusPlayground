@@ -1681,3 +1681,6 @@ import CombinatorCalculusPlayground.Universality.ItemGrowth
 -- Stage 421: a recurrent descent has a non-normalizing item in every period (Theorems B + C).
 /-- info: 'IsStream.recurrence_needs_divergent_item' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms IsStream.recurrence_needs_divergent_item
+
+/-- info: 'IsStream.not_literally_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms IsStream.not_literally_periodic
