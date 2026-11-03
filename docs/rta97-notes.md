@@ -636,3 +636,6 @@ no-hnf): 46 are lazy-periodic at budget 2,000 — periods 3 and 4 for every `k`,
 `(S (S S)) (S S)`, not by the number of wrappers (the "period `k + 2`" guess of §16 is wrong). This family is the
 natural laboratory for spiral-with-growth streams; its period-1 member is the first candidate for a stream whose
 items are pairwise INF-equal, and is under deeper examination.
+
+**Addendum.** The period-1 candidate separates at once: adjacent items differ at lazy nodes 51, 171 and 1,899
+(`stage423_period1cand.out`); its budget-2,000 flag was marginal. No period-1 stream has survived any examination.

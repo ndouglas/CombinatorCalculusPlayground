@@ -10758,3 +10758,4 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
  · The wrapper family `S (S^k X) (S (S S)) (S S)` (92 terms, k ≤ 4, |X| ≤ 5): 46 lazy-periodic at budget 2,000, periods 3
    and 4 for every k (the §16 "period k+2" guess is wrong — the tail sets the period); one period-1 candidate
    `S (S (S (S (S S) (S S)))) (S (S S)) (S S)` from item 5, under examination. Notes §17.
+ · Addendum: the wrapper family's period-1 candidate separates at nodes 51–1,899; refuted.
