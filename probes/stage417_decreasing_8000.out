@@ -1,0 +1,40 @@
+
+S S S (S (S S)) (S (S S)) S: no-hnf at K=8000; spine (min after K/2, min, max) (1317, 3, 2644); short-horizon items still in place: True
+  items 1314; sizes head [27, 145, 100, 247, 171, 29, 37, 34, 46, 43, 40, 55, 52, 49, 46, 64]
+  sizes tail [448, 445, 442, 439, 436, 433, 430, 427, 424, 421, 418, 415, 412, 409, 406, 403, 400, 397, 394, 391, 388, 385, 382, 379]
+  new running maxima at items [785, 825, 866, 908, 951, 995, 1040, 1086, 1133, 1181, 1230, 1280] (last of 28); overall max 478, min 27
+
+S (S S S) S (S (S S) (S S)): no-hnf at K=8000; spine (min after K/2, min, max) (1341, 3, 2679); short-horizon items still in place: True
+  items 1338; sizes head [44, 144, 484, 286, 86, 78, 64, 244, 824, 486, 146, 20, 84, 280, 228, 166]
+  sizes tail [506, 272, 852, 704, 500, 270, 842, 696, 494, 268, 832, 688, 488, 266, 822, 680, 482, 66, 324, 1096, 900, 646, 322, 1086]
+  new running maxima at items [1, 2, 8, 710, 787, 868, 953, 1042, 1135, 1232, 1333] (last of 11); overall max 1096, min 20
+
+S (S (S S S)) S (S (S S) (S S)): no-hnf at K=8000; spine (min after K/2, min, max) (1478, 3, 2971); short-horizon items still in place: True
+  items 1475; sizes head [114, 67, 56, 281, 163, 43, 108, 88, 505, 291, 75, 26, 197, 164, 115, 112]
+  sizes tail [350, 540, 274, 348, 536, 272, 346, 532, 270, 344, 528, 268, 342, 524, 266, 340, 520, 264, 338, 516, 262, 336, 512, 260]
+  new running maxima at items [3, 8, 900, 975, 1053, 1134, 1218, 1305, 1395] (last of 9); overall max 616, min 26
+
+S (S S (S S)) S (S (S S) (S S)): no-hnf at K=8000; spine (min after K/2, min, max) (1468, 3, 2954); short-horizon items still in place: True
+  items 1465; sizes head [46, 246, 143, 38, 83, 68, 400, 231, 60, 21, 162, 134, 95, 92, 50, 93]
+  sizes tail [512, 260, 329, 508, 258, 327, 504, 256, 325, 500, 254, 323, 496, 252, 321, 492, 250, 319, 488, 248, 317, 484, 246, 315]
+  new running maxima at items [6, 628, 691, 757, 826, 898, 973, 1051, 1132, 1216, 1303, 1393] (last of 13); overall max 576, min 21
+
+S S S (S (S S) (S S)) (S (S S)): no-hnf at K=8000; spine (min after K/2, min, max) (1352, 3, 2694); short-horizon items still in place: True
+  items 1349; sizes head [29, 222, 93, 79, 68, 690, 288, 173, 20, 42, 31, 246, 182, 103, 240, 178]
+  sizes tail [858, 644, 361, 852, 640, 359, 846, 636, 357, 840, 632, 355, 834, 628, 353, 828, 624, 351, 822, 620, 349, 816, 616, 347]
+  new running maxima at items [1, 5, 695, 761, 830, 902, 977, 1055, 1136, 1220, 1307] (last of 11); overall max 894, min 20
+
+S (S S S S) S (S (S S) (S S)): no-hnf at K=8000; spine (min after K/2, min, max) (1467, 3, 2954); short-horizon items still in place: True
+  items 1464; sizes head [46, 246, 143, 38, 83, 68, 400, 231, 60, 21, 162, 134, 95, 92, 50, 93]
+  sizes tail [331, 512, 260, 329, 508, 258, 327, 504, 256, 325, 500, 254, 323, 496, 252, 321, 492, 250, 319, 488, 248, 317, 484, 246]
+  new running maxima at items [6, 628, 691, 757, 826, 898, 973, 1051, 1132, 1216, 1303, 1393] (last of 13); overall max 576, min 21
+
+S S S (S (S S)) (S (S S)) S S: no-hnf at K=8000; spine (min after K/2, min, max) (1318, 4, 2645); short-horizon items still in place: True
+  items 1315; sizes head [1, 27, 145, 100, 247, 171, 29, 37, 34, 46, 43, 40, 55, 52, 49, 46]
+  sizes tail [448, 445, 442, 439, 436, 433, 430, 427, 424, 421, 418, 415, 412, 409, 406, 403, 400, 397, 394, 391, 388, 385, 382, 379]
+  new running maxima at items [786, 826, 867, 909, 952, 996, 1041, 1087, 1134, 1182, 1231, 1281] (last of 29); overall max 478, min 1
+
+S (S S S) S (S (S S) (S S)) S: no-hnf at K=8000; spine (min after K/2, min, max) (1342, 4, 2680); short-horizon items still in place: True
+  items 1339; sizes head [1, 44, 144, 484, 286, 86, 78, 64, 244, 824, 486, 146, 20, 84, 280, 228]
+  sizes tail [506, 272, 852, 704, 500, 270, 842, 696, 494, 268, 832, 688, 488, 266, 822, 680, 482, 66, 324, 1096, 900, 646, 322, 1086]
+  new running maxima at items [1, 2, 3, 9, 711, 788, 869, 954, 1043, 1136, 1233, 1334] (last of 12); overall max 1096, min 1

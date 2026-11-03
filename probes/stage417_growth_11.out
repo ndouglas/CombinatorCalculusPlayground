@@ -1,0 +1,13 @@
+<= 11: 23714 terms, no-hnf 4092 (4s)
+items in 400 head steps: second-half max > first-half max for 3894 terms; not for 198; too few items 0 (12s)
+longest stall of the running maximum (stall length: terms): [(4, 2), (5, 2), (6, 5), (7, 39), (8, 37), (9, 62), (10, 159), (11, 333), (12, 298), (13, 263), (14, 396), (15, 392), (16, 422), (17, 288), (18, 145), (19, 218), (20, 232), (21, 162), (22, 137), (23, 76), (24, 68), (25, 26), (26, 29), (27, 23), (28, 3), (29, 5), (30, 2), (31, 5), (32, 5), (33, 24), (34, 6), (35, 13), (36, 17), (37, 3), (39, 2), (40, 1), (41, 2), (45, 2), (46, 1), (47, 1), (48, 4), (49, 10), (51, 4), (53, 4), (55, 6), (56, 6), (57, 1), (58, 9), (59, 7), (60, 7), (61, 13), (62, 11), (63, 15), (64, 47), (66, 42)]
+re-examining 198 stalled streams with K = 1600:
+  STILL FLAT: S (S S S) S (S (S S) (S S))  items 266  max first/second half 824/586  tail [546, 448, 322, 164, 536, 440, 316, 162, 526, 432, 310, 160]
+  STILL FLAT: S S S (S (S S)) (S (S S)) S  items 257  max first/second half 247/217  tail [190, 187, 184, 181, 178, 175, 172, 169, 166, 163, 160, 157]
+  STILL FLAT: S (S S (S S)) S (S (S S) (S S))  items 283  max first/second half 400/304  tail [304, 156, 191, 300, 154, 189, 296, 152, 187, 292, 150, 185]
+  STILL FLAT: S (S (S S S)) S (S (S S) (S S))  items 288  max first/second half 505/344  tail [340, 174, 214, 336, 172, 212, 332, 170, 210, 328, 168, 208]
+  STILL FLAT: S (S S S S) S (S (S S) (S S))  items 283  max first/second half 400/304  tail [304, 156, 191, 300, 154, 189, 296, 152, 187, 292, 150, 185]
+  STILL FLAT: S S S (S (S S) (S S)) (S (S S))  items 273  max first/second half 690/486  tail [330, 187, 432, 326, 185, 426, 322, 183, 420, 318, 181, 42]
+  STILL FLAT: S (S S S) S (S (S S) (S S)) S  items 267  max first/second half 824/586  tail [546, 448, 322, 164, 536, 440, 316, 162, 526, 432, 310, 160]
+  STILL FLAT: S S S (S (S S)) (S (S S)) S S  items 258  max first/second half 247/217  tail [190, 187, 184, 181, 178, 175, 172, 169, 166, 163, 160, 157]
+stalled at K = 1600: 8 / 198 (20s)

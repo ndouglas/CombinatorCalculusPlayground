@@ -9172,3 +9172,23 @@ incremental value.
 - Engineering: streams hundreds of head steps deep are hopeless as tuples (Python re-hashes the whole tree) and
   trivial as hash-consed DAGs (`stage416_hc.py`); per-task `reset()` keeps worker memory bounded — the unbounded
   version reached 345 GB on lefford and thrashed the laptop into 25 GB of swap. Kill orphans after every TaskStop.
+
+## 2026-11-03 — Stage 417: Theorem B (unbounded items) and the sawtooth stream
+
+- Engineering first: the laptop's recurring out-of-memory failures were three structural defects (pool workers that
+  outlive a killed parent, memo dicts never cleared in never-recycled workers, no ceiling — `setrlimit` is dead on this
+  Mac). `probes/poolguard.py` is now the drop-in `Pool` for every probe (parent-death exit, per-worker RSS-growth cap
+  raised inside the task, recycling, SIGTERM cleanup, forkserver rejected); both engines bound their caches. The 11-leaf
+  censuses below ran locally in seconds with six guarded workers and left no orphans.
+- Re-read Theorem A's remark (a) with fresh eyes: the `r = 0` rounds that blocked the periodic case are not an
+  obstacle but a gift — they shrink the engine. With the one-round operator bound (`RootChain.operator_bound`,
+  machine-checked at the first build) bounded items give bounded engines, hence a literal spiral, hence Theorem B:
+  the permanent items of every no-hnf S-term are unbounded. Theorem A and its whole periodic extension fall out with
+  no fixed-point argument at all.
+- The census agreed, and then showed the shape growth takes when it is reluctant: eight 11-leaf streams whose item
+  sizes fall linearly for hundreds of items and then refill higher, each countdown one item longer than the last. The
+  sawtooth is what Theorem B's "every countdown refills larger" looks like in practice. Notes §11.
+- Open: C30, C31, RTA #97. Next: (1) does the sawtooth's refill size grow linearly in the cycle count (sqrt-of-index
+  item growth) for all eight, and is the countdown a numeral in the Stage-410 sense? (2) can `RootChain` be joined to
+  `InfSpine`'s permanence so that "bounded items ⟹ `E_k = E_j`" is itself machine-checked, leaving only Theorem 14 as
+  the paper step? (3) the 12-leaf periodic-stream row on lefford, now with poolguard.

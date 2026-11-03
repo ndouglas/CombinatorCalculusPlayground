@@ -10651,3 +10651,26 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    bounded chain repeats, and a repeated engine is a literal spiral `E_k ⟶⁺ E_k c_j ⋯ c_{k+1}`, contradicting
    Waldmann. First unconditional exclusion of a candidate limit tree; the periodic case `p ≥ 2` stays open (`r = 0`
    steps are not excluded there).
+
+### Stage 417: THEOREM B — THE PERMANENT ITEMS OF EVERY HEAD-DIVERGENT S-TERM ARE UNBOUNDED; THE SAWTOOTH STREAM
+
+ · Theorem A's open case (periodic streams, `p ≥ 2`) was blocked by `r = 0` rounds — the engine's bottom item is
+   permanent at once. They need no exclusion: an `r = 0` round strictly shrinks the engine (`E_{k+1} = G_k`), and an
+   `r ≥ 1` round gives `E_{k+1} = p β` with `|p| + 2 ≤ max(|c_{k+1}|, |G_k|)` and `β ⊂ c_{k+1}`. So bounded items force
+   bounded engines, a bounded engine sequence repeats, and `E_k = E_j` is a literal spiral `E_k ⟶⁺ E_k c_j ⋯ c_{k+1}`,
+   impossible by BEKW Theorem 14. **Theorem B (paper-level modulo Theorem 14): no head-divergent S-term has a permanent
+   stream of bounded size.** Kernel `Universality/ItemGrowth.lean`: `RootChain` (one descent round), `RootChain.subterm`,
+   `RootChain.shape` (the invariant: `|p| + 2 ≤ |b'|`, or the operators were literal hnfs all the way down and the chain
+   shrinks from `G = S p₀ q₀`), `RootChain.operator_bound`; footprint `[propext, Quot.sound]`, pinned in `Audit.lean`;
+   nothing needs K-freeness, top termination or confluence. Notes §11.
+ · Corollaries: no S-term has an infinitary normal form whose spine items are all finite and bounded — Theorem A and
+   its periodic extension for every period, with no fixed-point argument; the engines of every no-hnf term are
+   unbounded; a C30 counterexample with a periodic INF stream must realise the same tree with items of unbounded size.
+ · Observed: `stage417_growth.py` — 3,894 of the 4,092 no-hnf terms ≤ 11 leaves have a larger maximum item in the
+   second half of their first 400 head steps than in the first; 190 of the other 198 turn around by 1,600 steps; the
+   last 8 are SAWTOOTH streams (`stage417_decreasing.py`): item sizes fall linearly (`190, 187, 184, …`, or in period-4
+   blocks `546, 448, 322, 164 | 536, 440, 316, 162 | …`) then refill to a higher peak, each countdown one item longer
+   than the last (new maxima at items 785, 825, 866, 908, …), all eight still head-divergent with every item in place
+   at 8,000 steps. Every countdown refills larger — the pure-S echo of C29's self-metering law.
+ · RTA #97, C30 and C31 remain open; Theorem B constrains limit trees and counterexample shape, not the descent through
+   pairwise non-convertible pairs.

@@ -400,3 +400,64 @@ first item. So the constant case is special precisely because its fixed-point ob
 infinite trees are NOT infinitary normal forms of finite S-terms — the direction Waldmann called "an effective
 description of limits". (c) Census consistency: no constant-item stream appears among the lazy-periodic survivors at
 ≤ 11 leaves (none survive at all).
+
+## 11. Theorem B: the permanent items of every no-hnf S-term are unbounded (Stage 417, claimed modulo Theorem 14)
+
+Theorem A (§10) excluded the constant stream `n^ω` and left the periodic case `p ≥ 2` open because `r = 0` steps —
+rounds in which the engine's bottom item is permanent at once — escaped the fixed-point argument. They do not need
+it. An `r = 0` round strictly SHRINKS the engine (the new engine is the old operator), and every `r ≥ 1` round bounds
+the new operator by the item it has just made or by the old operator. So bounded items force bounded engines, and a
+bounded engine sequence repeats, which is a literal spiral. Kernel `Universality/ItemGrowth.lean` (`RootChain`,
+`RootChain.subterm`, `RootChain.shape`, `RootChain.operator_bound`; no `sorry`, footprint `[propext, Quot.sound]`;
+nothing needs K-freeness, top termination or confluence). Probes `stage417_growth.py`, `stage417_decreasing.py`.
+
+**Setting.** `t` no-hnf with permanent items `c₁, c₂, …` (bottom first; infinitely many, by top termination applied
+to each engine in turn: `E_k` is no-hnf, so it is a three-spine only finitely often, so the item above `c_k` is
+eventually never consumed). `E_k` is the engine above `c_k` at the moment `c_k` is fixed; write `E_k = G_k b_k`
+(`b_k` its bottom argument, `G_k` the rest). One round (§5) is a `RootChain G_k b_k Γ_r β_r`: `Γ₀ = G_k, β₀ = b_k`,
+`Γ_i ⟶h* S p_i q_i`, `(Γ_{i+1}, β_{i+1}) = (p_i β_i, q_i β_i)`, stopping at the first `r` with `Γ_r` no-hnf; then
+`c_{k+1} = β_r` and `E_{k+1} = Γ_r`. (`Γ_i` must reach a two-argument hnf exactly: fewer arguments would make
+`Γ_i β_i c_k ⋯ c₁` consume `c_k`, or be an hnf when `k = 0`.)
+
+**Lemma (one round, machine-checked).** (i) `b_k` is a subterm of `c_{k+1}` (`RootChain.subterm`). (ii) If `r ≥ 1`
+then `E_{k+1} = p β` with `β` a proper subterm of `c_{k+1}` and `|p| + 2 ≤ max(|c_{k+1}|, |G_k|)`
+(`RootChain.operator_bound`). Proof of (ii): along the chain, `Γ_i ⟶h* S p_i q_i` either takes a head step — then by
+`HeadSteps.hnf_shape` the last step fired `S S y p_i`, so `q_i = y p_i` and `|p_i| < |q_i| ≤ |c_{k+1}| − |b_k|` since
+`q_i` sits inside `c_{k+1} = q_{r-1}(⋯(q₀ b_k))` — or takes none, and then `Γ_i = S p_i q_i` literally: for `i = 0`
+this is `G_k = S p₀ q₀` with `|p₀| < |G_k|`, and for `i ≥ 1` it is `p_{i-1} β_{i-1} = S p_i q_i`, so
+`p_{i-1} = S p_i` and the chain shrinks by one leaf per literal step. The invariant `RootChain.shape` carries exactly
+these two alternatives (`|p| + 2 ≤ |b'|`, or `G = S p₀ q₀` and `|p| ≤ |p₀|`). (iii) If `r = 0` then `E_{k+1} = G_k`,
+a proper subterm of `E_k`.
+
+**Theorem B.** No head-divergent S-term has a permanent stream of bounded size: `sup_i |c_i| = ∞`.
+
+*Proof.* Suppose `|c_i| ≤ N` for all `i`. By (ii) and (iii), `|G_{k+1}| ≤ max(N − 2, |G_k| − 1)` in every round
+(for `r ≥ 1`, `G_{k+1} = p` and `b_{k+1} = β`; for `r = 0`, `G_{k+1} b_{k+1} = G_k`), so `|G_k| ≤ M := max(N, |G₁|)`
+for all `k`. By (i), `|b_k| ≤ |c_{k+1}| ≤ N` for all `k`. So `|E_k| ≤ M + N` for every `k`: finitely many terms, so
+`E_k = E_j` for some `k < j`. But `E_k ⟶* E_j c_j ⋯ c_{k+1}` by the head steps between the two moments (every head
+step of `E c⃗` with `E` of spine length ≥ 3 is a head step of `E` under `c⃗`, §9), so `E_k ⟶⁺ E_k c_j ⋯ c_{k+1}`: a
+spiralling S-term, contradicting BEKW Theorem 14 (Waldmann 2000). ∎
+
+**Corollaries.** (a) Theorem A, and its periodic extension: no S-term has an infinitary normal form whose spine items
+are all finite (normal forms) and bounded in size — in particular no eventually periodic one with normalizing items,
+for any period. Nothing about `r = 0` was needed. (b) The engines `E_k` of every no-hnf term are unbounded too (the
+pigeonhole step). (c) The quasi-periodic "spiral with growth" of §9 is not an accident of small terms: every permanent
+stream must grow, and so must every engine; a C30 counterexample with a periodic INF stream would have to realise the
+same infinite tree with items of unbounded size. (d) Every countdown refills larger (below).
+
+**Observed (Stage 417).** `stage417_growth.py`, all 4,092 no-hnf terms ≤ 11 leaves, items within 400 head steps:
+3,894 streams have a larger maximum item in their second half than in their first; 198 do not, and 190 of those turn
+around by 1,600 steps. The remaining 8 are one phenomenon, the SAWTOOTH STREAM: item sizes fall linearly for a long
+stretch — `190, 187, 184, …` (`S S S (S (S S)) (S (S S)) S`), or in period-4 blocks `546, 448, 322, 164 | 536, 440, 316,
+162 | …` (`S (S S S) S (S (S S) (S S))`) — then refill to a higher peak. Traced to 8,000 head steps
+(`stage417_decreasing.py`): all eight stay head-divergent (spine length never below 1,317 after step 4,000), every
+item found at the short horizon is still in place, and the running maximum keeps moving — for the first term at
+items 785, 825, 866, 908, 951, 995, 1040, 1086, 1133, 1181, 1230, 1280, each countdown one item longer than the last
+(gaps 40, 41, 42, …), peak 478 after 1,314 items. A countdown engine whose refill is forced, by Theorem B, to be
+larger every time: the {S,C} thread's self-metering law (C29, no refill loop in numeral states) has a pure-S echo in
+which the refill exists but may not repeat at the same size.
+
+**Where this leaves C30 and RTA #97.** Open. Theorem B constrains the limit trees (bounded finite items are
+impossible) and the shape of any counterexample (its items and engines grow without bound), but it does not touch the
+remaining mechanism of §9: a descent through infinitely many pairwise non-convertible pairs. C31 (no reduct-spiral)
+is untouched; Theorem B uses only literal spirals.

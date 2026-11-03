@@ -17,6 +17,7 @@ import CombinatorCalculusPlayground.Recurrence
 import CombinatorCalculusPlayground.Universality.OneRule
 import CombinatorCalculusPlayground.Universality.PureSVerdict
 import CombinatorCalculusPlayground.Universality.InfSpine
+import CombinatorCalculusPlayground.Universality.ItemGrowth
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -1660,3 +1661,7 @@ import CombinatorCalculusPlayground.Universality.InfSpine
 
 /-- info: 'joinable_app_iff_of_noHnf'' depends on axioms: [propext] -/
 #guard_msgs in #print axioms joinable_app_iff_of_noHnf'
+
+-- Stage 417, Theorem B's kernel (`Universality/ItemGrowth.lean`).
+/-- info: 'RootChain.operator_bound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RootChain.operator_bound
