@@ -1,0 +1,269 @@
+BUDGET S S S (S (S (S S)) S) S S: 20000001 scratch nodes — unverified
+BUDGET S (S S) (S (S (S S))) S S S: 20000001 scratch nodes — unverified
+SURVIVOR S (S (S S S S)) (S (S S)) (S S): 52 items, lazy-periodic [(0, 3), (0, 6), (0, 9), (0, 12), (0, 15)] (budget 1000); literal []
+BUDGET S S S (S (S (S S)) S) S (S S): 20000001 scratch nodes — unverified
+BUDGET S (S S) (S (S (S S))) S S (S S): 20000001 scratch nodes — unverified
+SURVIVOR S (S (S S (S S))) (S (S S)) (S S): 52 items, lazy-periodic [(0, 3), (0, 6), (0, 9), (0, 12), (0, 15)] (budget 1000); literal []
+SURVIVOR S (S (S (S S S))) (S (S S)) (S S): 59 items, lazy-periodic [(1, 3), (1, 6), (1, 9), (1, 12), (1, 15), (1, 18)] (budget 1000); literal []
+BUDGET S (S S S (S (S (S S)) S)) S S: 20000001 scratch nodes — unverified
+BUDGET S (S (S S) (S (S (S S))) S) S S: 20000001 scratch nodes — unverified
+BUDGET S S S (S (S (S S)) S) S S S: 20000001 scratch nodes — unverified
+SURVIVOR S (S S S) S (S S (S S (S S) S)): 67 items, lazy-periodic [(55, 3)] (budget 1000); literal []
+SURVIVOR S (S S S) S (S S (S S S S S)): 67 items, lazy-periodic [(55, 3)] (budget 1000); literal []
+BUDGET S (S S) (S (S (S S))) S S S S: 20000001 scratch nodes — unverified
+BUDGET S (S S S) S (S (S (S (S S)) S) S): 20000001 scratch nodes — unverified
+SURVIVOR S (S (S S S)) (S S) (S S S S S): 60 items, lazy-periodic [(51, 3)] (budget 1000); literal []
+SURVIVOR S (S S S S) (S S) (S S (S S) S): 60 items, lazy-periodic [(50, 3)] (budget 1000); literal []
+SURVIVOR S (S (S S S)) (S S) (S S (S S) S): 63 items, lazy-periodic [(51, 3)] (budget 1000); literal []
+SURVIVOR S (S S S) (S (S S)) (S S S (S S)): 43 items, lazy-periodic [(40, 1)] (budget 1000); literal []
+SURVIVOR S (S S (S S)) (S S) (S S (S S) S): 60 items, lazy-periodic [(50, 3)] (budget 1000); literal []
+SURVIVOR S (S S (S S)) (S S) (S S (S S S)): 62 items, lazy-periodic [(50, 3)] (budget 1000); literal []
+SURVIVOR S (S S (S S)) (S S) (S (S S) (S S)): 52 items, lazy-periodic [(0, 3), (0, 6), (0, 9), (0, 12), (0, 15)] (budget 1000); literal []
+SURVIVOR S (S S S S) (S S) (S S (S S S)): 62 items, lazy-periodic [(50, 3)] (budget 1000); literal []
+SURVIVOR S (S S S S) (S S) (S (S S) (S S)): 52 items, lazy-periodic [(0, 3), (0, 6), (0, 9), (0, 12), (0, 15)] (budget 1000); literal []
+SURVIVOR S (S (S (S S) S)) (S S) (S (S S) S): 56 items, lazy-periodic [(50, 2)] (budget 1000); literal []
+SURVIVOR S (S (S S S)) (S S) (S S (S S S)): 64 items, lazy-periodic [(51, 3)] (budget 1000); literal []
+SURVIVOR S (S (S S S)) (S S) (S (S S) (S S)): 59 items, lazy-periodic [(1, 3), (1, 6), (1, 9), (1, 12), (1, 15), (1, 18)] (budget 1000); literal []
+SURVIVOR S (S S S (S (S (S S)))) S (S (S S)): 46 items, lazy-periodic [(41, 1)] (budget 1000); literal []
+SURVIVOR S (S S) S (S (S (S S S) S)) (S S): 62 items, lazy-periodic [(53, 3)] (budget 1000); literal []
+BUDGET S S S (S (S (S S)) S) S (S (S S)): 20000001 scratch nodes — unverified
+BUDGET S S S (S (S (S S)) S) S (S S S): 20000001 scratch nodes — unverified
+BUDGET S (S S) (S (S (S S))) S S (S (S S)): 20000001 scratch nodes — unverified
+BUDGET S (S S) (S (S (S S))) S S (S S S): 20000001 scratch nodes — unverified
+SURVIVOR S (S (S S (S (S S)))) (S (S S)) (S S): 46 items, lazy-periodic [(0, 4), (0, 8), (0, 12)] (budget 1000); literal []
+SURVIVOR S (S (S (S (S S S)))) (S (S S)) (S S): 51 items, lazy-periodic [(1, 4), (1, 8), (1, 12), (1, 16)] (budget 1000); literal []
+SURVIVOR S (S (S S S (S (S (S S))))) S (S S): 46 items, lazy-periodic [(41, 1)] (budget 1000); literal []
+SURVIVOR S (S (S (S S (S S)))) (S (S S)) (S S): 51 items, lazy-periodic [(1, 4), (1, 8), (1, 12), (1, 16)] (budget 1000); literal []
+SURVIVOR S (S (S (S (S S) S))) (S (S S)) (S S): 50 items, lazy-periodic [(8, 4), (8, 8), (8, 12)] (budget 1000); literal []
+SURVIVOR S (S (S (S S S S))) (S (S S)) (S S): 51 items, lazy-periodic [(1, 4), (1, 8), (1, 12), (1, 16)] (budget 1000); literal []
+BUDGET S S S (S (S (S S)) S) S S (S S): 20000001 scratch nodes — unverified
+BUDGET S (S S) (S (S (S S))) S S S (S S): 20000001 scratch nodes — unverified
+BUDGET S S S (S S S (S (S (S S)) S)) S: 20000001 scratch nodes — unverified
+BUDGET S S S (S (S (S S S) (S (S S)))) S: 20000001 scratch nodes — unverified
+BUDGET S S S (S (S S) (S (S (S S))) S) S: 20000001 scratch nodes — unverified
+BUDGET S (S S) S (S (S (S S S) (S S))) S: 20000001 scratch nodes — unverified
+BUDGET S (S S) S (S (S (S (S S)) S) S) S: 20000001 scratch nodes — unverified
+BUDGET S (S (S S S)) (S (S (S (S S)) S)) S: 20000001 scratch nodes — unverified
+BUDGET S S (S (S S)) (S (S (S (S S)) S)) S: 20000001 scratch nodes — unverified
+BUDGET S (S S) (S S S) (S (S (S S)) S) S: 20000001 scratch nodes — unverified
+BUDGET S (S S S (S (S (S S)) S)) (S S) S: 20000001 scratch nodes — unverified
+BUDGET S (S (S S) (S (S (S S))) S) (S S) S: 20000001 scratch nodes — unverified
+SURVIVOR S (S (S S S S)) (S (S S)) (S S) S: 53 items, lazy-periodic [(1, 3), (1, 6), (1, 9), (1, 12), (1, 15)] (budget 1000); literal []
+BUDGET S S S (S (S (S S)) S) S (S S) S: 20000001 scratch nodes — unverified
+SURVIVOR S (S (S (S S S (S (S (S S)))))) S S: 46 items, lazy-periodic [(41, 1)] (budget 1000); literal []
+BUDGET S (S S) (S (S (S S))) S S (S S) S: 20000001 scratch nodes — unverified
+BUDGET S (S S S (S (S (S S)) S) S) S S: 20000001 scratch nodes — unverified
+BUDGET S (S (S S) (S (S (S S))) S S) S S: 20000001 scratch nodes — unverified
+BUDGET S (S S) (S (S S) (S (S (S S)))) S S: 20000001 scratch nodes — unverified
+SURVIVOR S (S (S (S S S))) (S (S S)) (S S) S: 60 items, lazy-periodic [(2, 3), (2, 6), (2, 9), (2, 12), (2, 15), (2, 18)] (budget 1000); literal []
+SURVIVOR S (S (S S (S S))) (S (S S)) (S S) S: 53 items, lazy-periodic [(1, 3), (1, 6), (1, 9), (1, 12), (1, 15)] (budget 1000); literal []
+BUDGET S (S (S S)) (S (S (S (S S)) S)) S S: 20000001 scratch nodes — unverified
+BUDGET S S (S S S) (S (S (S S)) S) S S: 20000001 scratch nodes — unverified
+BUDGET S S (S S) S (S (S (S S)) S) S S: 20000001 scratch nodes — unverified
+BUDGET S S S S S (S (S (S S)) S) S S: 20000001 scratch nodes — unverified
+BUDGET S (S (S S) (S (S (S S))) S) S S S: 20000001 scratch nodes — unverified
+BUDGET S (S S S (S (S (S S)) S)) S S S: 20000001 scratch nodes — unverified
+BUDGET S (S S (S S)) (S (S (S S))) S S S: 20000001 scratch nodes — unverified
+BUDGET S (S S S S) (S (S (S S))) S S S: 20000001 scratch nodes — unverified
+BUDGET S S S (S (S (S S)) S) S S S S: 20000001 scratch nodes — unverified
+BUDGET S (S S) (S (S (S S))) S S S S S: 20000001 scratch nodes — unverified
+SURVIVOR S (S S S) S (S (S S (S (S (S S) S)))): 69 items, lazy-periodic [(61, 2)] (budget 1000); literal []
+SURVIVOR S (S S S) S (S S (S (S S S S S))): 67 items, lazy-periodic [(54, 3)] (budget 1000); literal []
+SURVIVOR S (S S S) S (S S (S S (S (S S S)))): 68 items, lazy-periodic [(56, 3)] (budget 1000); literal []
+SURVIVOR S (S S S) S (S (S (S S (S (S S)) S))): 57 items, lazy-periodic [(41, 5)] (budget 1000); literal []
+SURVIVOR S (S S S) S (S (S S (S (S S) (S S)))): 69 items, lazy-periodic [(61, 2)] (budget 1000); literal []
+SURVIVOR S (S S S) S (S S (S S (S (S S)) S)): 67 items, lazy-periodic [(55, 3)] (budget 1000); literal []
+SURVIVOR S (S S S) S (S S (S (S S (S S) S))): 69 items, lazy-periodic [(54, 3)] (budget 1000); literal []
+SURVIVOR S (S S S) S (S S (S (S S (S S S)))): 69 items, lazy-periodic [(54, 3)] (budget 1000); literal []
+SURVIVOR S (S S S) S (S S (S S (S (S S) S))): 67 items, lazy-periodic [(55, 3)] (budget 1000); literal []
+BUDGET S (S S S) (S S) (S (S (S (S S S) S))): 20000001 scratch nodes — unverified
+SURVIVOR S (S S (S S)) S (S (S S (S (S S S)))): 65 items, lazy-periodic [(57, 2)] (budget 1000); literal []
+BUDGET S (S S S) (S S) (S (S (S (S (S S)) S))): 20000001 scratch nodes — unverified
+BUDGET S (S (S S S)) S (S (S (S (S S)) S) S): 20000001 scratch nodes — unverified
+BUDGET S (S S (S S)) S (S (S (S (S S)) S) S): 20000001 scratch nodes — unverified
+SURVIVOR S (S S S S) S (S (S S (S (S S S)))): 65 items, lazy-periodic [(57, 2)] (budget 1000); literal []
+BUDGET S (S (S S) S) S (S (S (S (S S)) S) S): 20000001 scratch nodes — unverified
+BUDGET S (S S S S) S (S (S (S (S S)) S) S): 20000001 scratch nodes — unverified
+BUDGET S (S (S S) S) S (S (S (S (S (S S)) S))): 20000001 scratch nodes — unverified
+BUDGET S (S (S S) S) S (S (S (S (S S S) S))): 20000001 scratch nodes — unverified
+BUDGET S S S (S S) S (S (S (S (S S)) S) S): 20000001 scratch nodes — unverified
+BUDGET S (S S) S S S (S (S (S (S S)) S) S): 20000001 scratch nodes — unverified
+SURVIVOR S (S S (S S)) (S S) (S (S S (S S S))): 64 items, lazy-periodic [(61, 1)] (budget 1000); literal []
+SURVIVOR S (S (S S S)) (S S) (S (S S (S S) S)): 66 items, lazy-periodic [(62, 1)] (budget 1000); literal []
+SURVIVOR S (S (S (S S) S)) (S S) (S (S S) (S S)): 50 items, lazy-periodic [(8, 4), (8, 8), (8, 12)] (budget 1000); literal []
+SURVIVOR S (S S (S (S S))) (S S) (S (S S) (S S)): 46 items, lazy-periodic [(0, 4), (0, 8), (0, 12)] (budget 1000); literal []
+SURVIVOR S (S (S S S S)) (S S) (S (S S) (S S)): 51 items, lazy-periodic [(1, 4), (1, 8), (1, 12), (1, 16)] (budget 1000); literal []
+SURVIVOR S (S (S (S S S))) (S S) (S (S S) (S S)): 51 items, lazy-periodic [(1, 4), (1, 8), (1, 12), (1, 16)] (budget 1000); literal []
+SURVIVOR S (S (S S (S S))) (S S) (S (S S) (S S)): 51 items, lazy-periodic [(1, 4), (1, 8), (1, 12), (1, 16)] (budget 1000); literal []
+SURVIVOR S (S (S (S (S S)) S)) (S S) (S (S S) S): 55 items, lazy-periodic [(49, 2)] (budget 1000); literal []
+BUDGET S S S (S (S (S S)) S) S (S S S S): 20000001 scratch nodes — unverified
+BUDGET S (S S) (S (S (S S))) S S (S S S S): 20000001 scratch nodes — unverified
+SURVIVOR S S S (S S S (S (S (S S)))) (S (S S)): 46 items, lazy-periodic [(41, 1)] (budget 1000); literal []
+BUDGET S S S (S (S (S S)) S) S (S (S (S S))): 20000001 scratch nodes — unverified
+BUDGET S S S (S (S (S S)) S) S (S (S S S)): 20000001 scratch nodes — unverified
+BUDGET S S S (S (S (S S)) S) S (S S (S S)): 20000001 scratch nodes — unverified
+BUDGET S S S (S (S (S S)) S) S (S (S S) S): 20000001 scratch nodes — unverified
+BUDGET S S S (S (S (S (S (S S)) S))) (S S S): 20000001 scratch nodes — unverified
+BUDGET S S S (S (S (S (S S S) S))) (S S S): 20000001 scratch nodes — unverified
+BUDGET S (S S) (S (S (S S))) S S (S (S (S S))): 20000001 scratch nodes — unverified
+BUDGET S (S S) (S (S (S S))) S S (S (S S S)): 20000001 scratch nodes — unverified
+BUDGET S (S S) (S (S (S S))) S S (S S (S S)): 20000001 scratch nodes — unverified
+BUDGET S (S S) (S (S (S S))) S S (S (S S) S): 20000001 scratch nodes — unverified
+SURVIVOR S (S S) (S S S) (S (S (S S))) (S (S S)): 46 items, lazy-periodic [(41, 1)] (budget 1000); literal []
+SURVIVOR S (S S S (S (S (S S)))) (S S) (S (S S)): 46 items, lazy-periodic [(41, 1)] (budget 1000); literal []
+BUDGET S S S (S (S (S S)) S) S S (S (S S)): 20000001 scratch nodes — unverified
+BUDGET S S S (S (S (S S)) S) S S (S S S): 20000001 scratch nodes — unverified
+BUDGET S (S S) (S (S (S S))) S S S (S (S S)): 20000001 scratch nodes — unverified
+BUDGET S (S S) (S (S (S S))) S S S (S S S): 20000001 scratch nodes — unverified
+BUDGET S (S S) S (S (S (S (S S)) S) S) (S S): 20000001 scratch nodes — unverified
+SURVIVOR S (S (S (S S) S)) (S S (S (S S))) (S S): 48 items, lazy-periodic [(38, 3)] (budget 1000); literal []
+SURVIVOR S (S S S (S S (S S))) (S (S S)) (S S): 51 items, lazy-periodic [(2, 3), (2, 6), (2, 9), (2, 12), (2, 15)] (budget 1000); literal []
+SURVIVOR S (S (S S S S S S)) (S (S S)) (S S): 50 items, lazy-periodic [(1, 3), (1, 6), (1, 9), (1, 12), (1, 15)] (budget 1000); literal []
+SURVIVOR S (S (S (S (S (S S S))))) (S (S S)) (S S): 52 items, lazy-periodic [(1, 4), (1, 8), (1, 12), (1, 16)] (budget 1000); literal []
+SURVIVOR S (S (S S (S S S S))) (S (S S)) (S S): 51 items, lazy-periodic [(1, 3), (1, 6), (1, 9), (1, 12), (1, 15)] (budget 1000); literal []
+SURVIVOR S (S (S S (S S S) S)) (S (S S)) (S S): 51 items, lazy-periodic [(1, 3), (1, 6), (1, 9), (1, 12), (1, 15)] (budget 1000); literal []
+SURVIVOR S (S (S S S S (S S))) (S (S S)) (S S): 52 items, lazy-periodic [(1, 3), (1, 6), (1, 9), (1, 12), (1, 15)] (budget 1000); literal []
+SURVIVOR S (S (S S (S S) (S S))) (S (S S)) (S S): 52 items, lazy-periodic [(1, 3), (1, 6), (1, 9), (1, 12), (1, 15)] (budget 1000); literal []
+SURVIVOR S (S S S (S S S S)) (S (S S)) (S S): 50 items, lazy-periodic [(2, 3), (2, 6), (2, 9), (2, 12), (2, 15)] (budget 1000); literal []
+SURVIVOR S (S (S (S S)) (S (S S))) (S S S) (S S): 39 items, lazy-periodic [(18, 3), (18, 6)] (budget 1000); literal []
+SURVIVOR S (S (S (S (S S)) (S S))) (S (S S)) (S S): 47 items, lazy-periodic [(1, 2), (1, 4), (1, 6), (1, 8), (1, 10), (1, 12), (1, 14)] (budget 1000); literal []
+SURVIVOR S (S (S (S S S S S))) (S (S S)) (S S): 58 items, lazy-periodic [(4, 3), (4, 6), (4, 9), (4, 12), (4, 15), (4, 18)] (budget 1000); literal []
+SURVIVOR S (S (S S (S (S (S S))))) (S (S S)) (S S): 46 items, lazy-periodic [(0, 5), (0, 10), (0, 15)] (budget 1000); literal []
+SURVIVOR S (S (S (S (S S) (S S)))) (S (S S)) (S S): 46 items, lazy-periodic [(0, 3), (0, 6), (0, 9), (0, 12), (0, 15)] (budget 1000); literal []
+SURVIVOR S (S (S (S (S (S S)) S))) (S (S S)) (S S): 51 items, lazy-periodic [(7, 4), (7, 8), (7, 12)] (budget 1000); literal []
+SURVIVOR S (S (S (S (S S (S S))))) (S (S S)) (S S): 51 items, lazy-periodic [(1, 4), (1, 8), (1, 12), (1, 16)] (budget 1000); literal []
+SURVIVOR S (S (S (S (S S S S)))) (S (S S)) (S S): 51 items, lazy-periodic [(1, 4), (1, 8), (1, 12), (1, 16)] (budget 1000); literal []
+SURVIVOR S (S (S S) (S S S) S) (S (S S)) (S S): 50 items, lazy-periodic [(2, 3), (2, 6), (2, 9), (2, 12), (2, 15)] (budget 1000); literal []
+SURVIVOR S (S (S (S S (S S) S))) (S (S S)) (S S): 58 items, lazy-periodic [(4, 3), (4, 6), (4, 9), (4, 12), (4, 15), (4, 18)] (budget 1000); literal []
+SURVIVOR S (S (S (S S (S (S S))))) (S (S S)) (S S): 49 items, lazy-periodic [(1, 5), (1, 10), (1, 15)] (budget 1000); literal []
+SURVIVOR S (S (S (S S (S S S)))) (S (S S)) (S S): 58 items, lazy-periodic [(4, 3), (4, 6), (4, 9), (4, 12), (4, 15), (4, 18)] (budget 1000); literal []
+SURVIVOR S (S (S (S S S) S S)) (S (S S)) (S S): 50 items, lazy-periodic [(1, 3), (1, 6), (1, 9), (1, 12), (1, 15)] (budget 1000); literal []
+SURVIVOR S (S (S S (S S) S S)) (S (S S)) (S S): 50 items, lazy-periodic [(1, 3), (1, 6), (1, 9), (1, 12), (1, 15)] (budget 1000); literal []
+SURVIVOR S (S (S S (S (S S S)))) (S (S S)) (S S): 58 items, lazy-periodic [(3, 3), (3, 6), (3, 9), (3, 12), (3, 15), (3, 18)] (budget 1000); literal []
+SURVIVOR S (S (S S (S S (S S)))) (S (S S)) (S S): 51 items, lazy-periodic [(1, 3), (1, 6), (1, 9), (1, 12), (1, 15)] (budget 1000); literal []
+BUDGET S S S (S (S (S S)) S) S (S S) (S S): 20000001 scratch nodes — unverified
+SURVIVOR S (S (S S S S)) (S (S S)) (S S) (S S): 53 items, lazy-periodic [(1, 3), (1, 6), (1, 9), (1, 12), (1, 15)] (budget 1000); literal []
+BUDGET S (S S) (S (S (S S))) S S (S S) (S S): 20000001 scratch nodes — unverified
+SURVIVOR S (S (S (S S S))) (S (S S)) (S S) (S S): 60 items, lazy-periodic [(2, 3), (2, 6), (2, 9), (2, 12), (2, 15), (2, 18)] (budget 1000); literal []
+SURVIVOR S (S (S S (S S))) (S (S S)) (S S) (S S): 53 items, lazy-periodic [(1, 3), (1, 6), (1, 9), (1, 12), (1, 15)] (budget 1000); literal []
+BUDGET S (S S S (S (S (S S)) S) S) S (S S): 20000001 scratch nodes — unverified
+SURVIVOR S (S (S (S S S S)) (S (S S))) S (S S): 52 items, lazy-periodic [(1, 3), (1, 6), (1, 9), (1, 12), (1, 15)] (budget 1000); literal []
+BUDGET S (S (S S) (S (S (S S))) S S) S (S S): 20000001 scratch nodes — unverified
+BUDGET S (S (S S)) (S (S (S (S S)) S)) S (S S): 20000001 scratch nodes — unverified
+BUDGET S S (S S S) (S (S (S S)) S) S (S S): 20000001 scratch nodes — unverified
+BUDGET S S (S S) S (S (S (S S)) S) S (S S): 20000001 scratch nodes — unverified
+SURVIVOR S (S (S (S (S S S))) (S (S S))) S (S S): 60 items, lazy-periodic [(2, 3), (2, 6), (2, 9), (2, 12), (2, 15), (2, 18)] (budget 1000); literal []
+SURVIVOR S (S (S (S S (S S))) (S (S S))) S (S S): 53 items, lazy-periodic [(1, 3), (1, 6), (1, 9), (1, 12), (1, 15)] (budget 1000); literal []
+BUDGET S S S S S (S (S (S S)) S) S (S S): 20000001 scratch nodes — unverified
+BUDGET S (S S S (S (S (S S)) S)) S S (S S): 20000001 scratch nodes — unverified
+BUDGET S (S (S S) (S (S (S S))) S) S S (S S): 20000001 scratch nodes — unverified
+BUDGET S (S S (S S)) (S (S (S S))) S S (S S): 20000001 scratch nodes — unverified
+BUDGET S (S S S S) (S (S (S S))) S S (S S): 20000001 scratch nodes — unverified
+BUDGET S S S (S (S (S S)) S) S S S (S S): 20000001 scratch nodes — unverified
+BUDGET S (S S) (S (S (S S))) S S S S (S S): 20000001 scratch nodes — unverified
+BUDGET S S S (S S S (S (S (S S)) S) S) S: 20000001 scratch nodes — unverified
+BUDGET S S S (S (S S) (S (S (S S))) S S) S: 20000001 scratch nodes — unverified
+BUDGET S S (S S) (S S S (S (S (S S)) S)) S: 20000001 scratch nodes — unverified
+BUDGET S S (S S) (S (S S) (S (S (S S))) S) S: 20000001 scratch nodes — unverified
+BUDGET S S S S (S S S (S (S (S S)) S)) S: 20000001 scratch nodes — unverified
+BUDGET S S S S (S (S S) (S (S (S S))) S) S: 20000001 scratch nodes — unverified
+BUDGET S (S (S S)) S (S (S (S S S) (S S))) S: 20000001 scratch nodes — unverified
+SURVIVOR S (S S S) S (S S (S S (S S) S)) S: 68 items, lazy-periodic [(56, 3)] (budget 1000); literal []
+SURVIVOR S (S S S) S (S S (S S S S S)) S: 68 items, lazy-periodic [(56, 3)] (budget 1000); literal []
+BUDGET S (S S S) S (S (S (S (S S)) S) S) S: 20000001 scratch nodes — unverified
+BUDGET S (S (S S)) S (S (S (S (S S)) S) S) S: 20000001 scratch nodes — unverified
+BUDGET S (S (S (S S S))) (S (S (S (S S)) S)) S: 20000001 scratch nodes — unverified
+BUDGET S (S (S (S S) S)) (S (S (S (S S)) S)) S: 20000001 scratch nodes — unverified
+BUDGET S (S (S S (S S))) (S (S (S (S S)) S)) S: 20000001 scratch nodes — unverified
+BUDGET S (S (S S S S)) (S (S (S (S S)) S)) S: 20000001 scratch nodes — unverified
+BUDGET S (S S S (S S)) (S (S (S (S S)) S)) S: 20000001 scratch nodes — unverified
+BUDGET S S (S (S (S S))) (S (S (S (S S)) S)) S: 20000001 scratch nodes — unverified
+BUDGET S (S (S S) S S) (S (S (S (S S)) S)) S: 20000001 scratch nodes — unverified
+BUDGET S S S (S (S S)) (S (S (S (S S)) S)) S: 20000001 scratch nodes — unverified
+SURVIVOR S (S S (S S)) (S S) (S S (S S S)) S: 63 items, lazy-periodic [(51, 3)] (budget 1000); literal []
+SURVIVOR S (S (S S S)) (S S) (S S (S S) S) S: 64 items, lazy-periodic [(52, 3)] (budget 1000); literal []
+SURVIVOR S (S (S S S)) (S S) (S S S S S) S: 61 items, lazy-periodic [(52, 3)] (budget 1000); literal []
+SURVIVOR S (S S S) (S (S S)) (S S S (S S)) S: 44 items, lazy-periodic [(41, 1)] (budget 1000); literal []
+SURVIVOR S (S S S S) (S S) (S S (S S) S) S: 61 items, lazy-periodic [(51, 3)] (budget 1000); literal []
+SURVIVOR S (S S (S S)) (S S) (S (S S) (S S)) S: 53 items, lazy-periodic [(1, 3), (1, 6), (1, 9), (1, 12), (1, 15)] (budget 1000); literal []
+SURVIVOR S (S S (S S)) (S S) (S S (S S) S) S: 61 items, lazy-periodic [(51, 3)] (budget 1000); literal []
+SURVIVOR S (S S S S) (S S) (S S (S S S)) S: 63 items, lazy-periodic [(51, 3)] (budget 1000); literal []
+SURVIVOR S (S S S S) (S S) (S (S S) (S S)) S: 53 items, lazy-periodic [(1, 3), (1, 6), (1, 9), (1, 12), (1, 15)] (budget 1000); literal []
+SURVIVOR S (S (S S S)) (S S) (S S (S S S)) S: 65 items, lazy-periodic [(52, 3)] (budget 1000); literal []
+SURVIVOR S (S (S S S)) (S S) (S (S S) (S S)) S: 60 items, lazy-periodic [(2, 3), (2, 6), (2, 9), (2, 12), (2, 15), (2, 18)] (budget 1000); literal []
+SURVIVOR S (S (S (S S) S)) (S S) (S (S S) S) S: 57 items, lazy-periodic [(51, 2)] (budget 1000); literal []
+BUDGET S (S S S (S (S (S S)) S)) (S (S S)) S: 20000001 scratch nodes — unverified
+BUDGET S (S S S (S (S (S S)) S)) (S S S) S: 20000001 scratch nodes — unverified
+SURVIVOR S S (S S) S (S (S (S S))) (S (S S)) S: 46 items, lazy-periodic [(43, 1)] (budget 1000); literal []
+SURVIVOR S S (S S S) (S (S (S S))) (S (S S)) S: 47 items, lazy-periodic [(43, 1)] (budget 1000); literal []
+BUDGET S (S (S S) (S (S (S S))) S) (S (S S)) S: 20000001 scratch nodes — unverified
+BUDGET S (S (S S) (S (S (S S))) S) (S S S) S: 20000001 scratch nodes — unverified
+SURVIVOR S S S S S (S (S (S S))) (S (S S)) S: 46 items, lazy-periodic [(43, 1)] (budget 1000); literal []
+SURVIVOR S (S S S (S (S (S S)))) S (S (S S)) S: 47 items, lazy-periodic [(42, 1)] (budget 1000); literal []
+BUDGET S S S (S (S (S S)) S) S (S (S S)) S: 20000001 scratch nodes — unverified
+BUDGET S S S (S (S (S S)) S) S (S S S) S: 20000001 scratch nodes — unverified
+BUDGET S (S S) (S (S (S S))) S S (S (S S)) S: 20000001 scratch nodes — unverified
+BUDGET S (S S) (S (S (S S))) S S (S S S) S: 20000001 scratch nodes — unverified
+BUDGET S (S (S S) (S (S (S S))) S S) (S S) S: 20000001 scratch nodes — unverified
+BUDGET S (S S S (S (S (S S)) S) S) (S S) S: 20000001 scratch nodes — unverified
+SURVIVOR S (S S) S (S (S (S S S) S)) (S S) S: 63 items, lazy-periodic [(54, 3)] (budget 1000); literal []
+SURVIVOR S (S (S (S (S (S S))))) (S (S S)) (S S) S: 52 items, lazy-periodic [(2, 4), (2, 8), (2, 12), (2, 16)] (budget 1000); literal []
+SURVIVOR S (S (S (S S S S))) (S (S S)) (S S) S: 52 items, lazy-periodic [(2, 4), (2, 8), (2, 12), (2, 16)] (budget 1000); literal []
+SURVIVOR S (S (S S (S (S S)))) (S (S S)) (S S) S: 47 items, lazy-periodic [(1, 4), (1, 8), (1, 12)] (budget 1000); literal []
+SURVIVOR S (S (S S S (S (S (S S))))) S (S S) S: 47 items, lazy-periodic [(42, 1)] (budget 1000); literal []
+SURVIVOR S (S (S (S (S S S)))) (S (S S)) (S S) S: 52 items, lazy-periodic [(2, 4), (2, 8), (2, 12), (2, 16)] (budget 1000); literal []
+SURVIVOR S (S (S (S S (S S)))) (S (S S)) (S S) S: 52 items, lazy-periodic [(2, 4), (2, 8), (2, 12), (2, 16)] (budget 1000); literal []
+SURVIVOR S (S (S (S (S S) S))) (S (S S)) (S S) S: 51 items, lazy-periodic [(9, 4), (9, 8), (9, 12)] (budget 1000); literal []
+BUDGET S S S (S (S (S S)) S) S S (S S) S: 20000001 scratch nodes — unverified
+BUDGET S (S S) (S (S (S S))) S S S (S S) S: 20000001 scratch nodes — unverified
+BUDGET S (S (S S S (S (S (S S)) S) S)) S S: 20000001 scratch nodes — unverified
+BUDGET S (S (S (S S) (S (S (S S))) S S)) S S: 20000001 scratch nodes — unverified
+SURVIVOR S (S (S (S (S (S S S))) (S (S S)))) S S: 59 items, lazy-periodic [(2, 3), (2, 6), (2, 9), (2, 12), (2, 15), (2, 18)] (budget 1000); literal []
+SURVIVOR S (S (S (S (S S (S S))) (S (S S)))) S S: 52 items, lazy-periodic [(1, 3), (1, 6), (1, 9), (1, 12), (1, 15)] (budget 1000); literal []
+SURVIVOR S (S (S (S (S S S S)) (S (S S)))) S S: 52 items, lazy-periodic [(1, 3), (1, 6), (1, 9), (1, 12), (1, 15)] (budget 1000); literal []
+BUDGET S (S (S (S S)) (S (S (S (S S)) S))) S S: 20000001 scratch nodes — unverified
+BUDGET S (S S (S S) S (S (S (S S)) S)) S S: 20000001 scratch nodes — unverified
+BUDGET S (S S (S S S) (S (S (S S)) S)) S S: 20000001 scratch nodes — unverified
+BUDGET S (S S S S S (S (S (S S)) S)) S S: 20000001 scratch nodes — unverified
+SURVIVOR S (S S S (S (S (S S))) (S (S S))) S S: 47 items, lazy-periodic [(42, 1)] (budget 1000); literal []
+BUDGET S (S (S S S (S (S (S S)) S)) S) S S: 20000001 scratch nodes — unverified
+BUDGET S (S (S (S S) (S (S (S S))) S) S) S S: 20000001 scratch nodes — unverified
+BUDGET S (S (S S (S S)) (S (S (S S))) S) S S: 20000001 scratch nodes — unverified
+BUDGET S (S (S S S S) (S (S (S S))) S) S S: 20000001 scratch nodes — unverified
+BUDGET S (S S S (S (S (S S)) S) S S) S S: 20000001 scratch nodes — unverified
+BUDGET S (S (S S) (S (S (S S))) S S S) S S: 20000001 scratch nodes — unverified
+BUDGET S (S S) (S S S (S (S (S S)) S)) S S: 20000001 scratch nodes — unverified
+BUDGET S (S S) (S (S S) (S (S (S S))) S) S S: 20000001 scratch nodes — unverified
+BUDGET S S S (S S S (S (S (S S)) S)) S S: 20000001 scratch nodes — unverified
+BUDGET S S S (S (S (S S S) (S (S S)))) S S: 20000001 scratch nodes — unverified
+BUDGET S S S (S (S S) (S (S (S S))) S) S S: 20000001 scratch nodes — unverified
+BUDGET S (S S S) (S (S S) (S (S (S S)))) S S: 20000001 scratch nodes — unverified
+BUDGET S (S S) S (S (S (S (S S)) S) S) S S: 20000001 scratch nodes — unverified
+BUDGET S (S S) S (S (S (S S S) (S S))) S S: 20000001 scratch nodes — unverified
+BUDGET S (S (S (S S))) (S (S (S (S S)) S)) S S: 20000001 scratch nodes — unverified
+BUDGET S (S (S S S)) (S (S (S (S S)) S)) S S: 20000001 scratch nodes — unverified
+BUDGET S S (S (S S)) (S (S (S (S S)) S)) S S: 20000001 scratch nodes — unverified
+BUDGET S (S S) (S S S) (S (S (S S)) S) S S: 20000001 scratch nodes — unverified
+BUDGET S (S S S (S (S (S S)) S)) (S S) S S: 20000001 scratch nodes — unverified
+BUDGET S (S (S S) (S (S (S S))) S) (S S) S S: 20000001 scratch nodes — unverified
+SURVIVOR S (S (S S S S)) (S (S S)) (S S) S S: 54 items, lazy-periodic [(2, 3), (2, 6), (2, 9), (2, 12), (2, 15)] (budget 1000); literal [(0, 1)]
+BUDGET S S S (S (S (S S)) S) S (S S) S S: 20000001 scratch nodes — unverified
+BUDGET S (S S) (S (S (S S))) S S (S S) S S: 20000001 scratch nodes — unverified
+SURVIVOR S (S (S (S S S (S (S (S S)))))) S S S: 47 items, lazy-periodic [(42, 1)] (budget 1000); literal []
+SURVIVOR S S (S (S (S S))) (S (S S)) (S S) S S: 47 items, lazy-periodic [(3, 2), (3, 4), (3, 6), (3, 8), (3, 10), (3, 12), (3, 14)] (budget 1000); literal [(1, 2)]
+SURVIVOR S (S (S (S S S))) (S (S S)) (S S) S S: 61 items, lazy-periodic [(3, 3), (3, 6), (3, 9), (3, 12), (3, 15), (3, 18)] (budget 1000); literal [(0, 1)]
+SURVIVOR S (S (S S (S S))) (S (S S)) (S S) S S: 54 items, lazy-periodic [(2, 3), (2, 6), (2, 9), (2, 12), (2, 15)] (budget 1000); literal [(0, 1)]
+BUDGET S (S S S (S (S (S S)) S) S) S S S: 20000001 scratch nodes — unverified
+BUDGET S (S (S S) (S (S (S S))) S S) S S S: 20000001 scratch nodes — unverified
+BUDGET S (S S) (S (S S) (S (S (S S)))) S S S: 20000001 scratch nodes — unverified
+BUDGET S (S (S S)) (S (S (S (S S)) S)) S S S: 20000001 scratch nodes — unverified
+BUDGET S S (S S S) (S (S (S S)) S) S S S: 20000001 scratch nodes — unverified
+BUDGET S S S S S (S (S (S S)) S) S S S: 20000001 scratch nodes — unverified
+BUDGET S S (S S) S (S (S (S S)) S) S S S: 20000001 scratch nodes — unverified
+BUDGET S (S S S (S (S (S S)) S)) S S S S: 20000001 scratch nodes — unverified
+BUDGET S (S (S S) (S (S (S S))) S) S S S S: 20000001 scratch nodes — unverified
+BUDGET S (S S (S S)) (S (S (S S))) S S S S: 20000001 scratch nodes — unverified
+BUDGET S (S S S S) (S (S (S S))) S S S S: 20000001 scratch nodes — unverified
+BUDGET S S S (S (S (S S)) S) S S S S S: 20000001 scratch nodes — unverified
+BUDGET S (S S) (S (S (S S))) S S S S S S: 20000001 scratch nodes — unverified
+<= 13, K=300, budget 1000: no-hnf 65794; literal repeats 7781; coarse-periodic candidates 2730; lazy-periodic survivors 117; over node budget (unverified) 151 (11404s)

@@ -8,6 +8,7 @@ from poolguard import Pool
 import stage416_hc as H
 from stage417_decreasing import parse
 IN = sys.argv[1]; W = int(sys.argv[2]); M = int(sys.argv[3]) if len(sys.argv) > 3 else 40; PMAX = 8
+N = int(sys.argv[4]) if len(sys.argv) > 4 else 12  # leaf count of the census (initialises the hash-consed tables)
 def init(n):
     for k in range(1, n + 1): H.terms(k)
     H.freeze(); H.NF_STEPS = 20000; H.NF_SIZE = 4000
@@ -26,7 +27,7 @@ if __name__ == '__main__':
     terms = [m.group(1) for m in (re.match(r"BUDGET (.+?): ", l) for l in open(IN)) if m]
     print(f"{len(terms)} over-budget terms; first {M} items; periods 1..{PMAX}", flush=True)
     allp = 0
-    with Pool(W, initializer=init, initargs=(12,)) as pl:
+    with Pool(W, initializer=init, initargs=(N,)) as pl:
         for s, n, nn, ref in pl.imap_unordered(exam, terms, chunksize=1):
             if n < 0: print(f"BUDGET {s}: {ref}", flush=True); continue
             full = all(p in ref for p in range(1, PMAX + 1)); allp += full

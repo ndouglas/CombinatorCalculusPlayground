@@ -7,6 +7,7 @@ from poolguard import Pool
 import stage416_hc as H
 from stage417_decreasing import parse
 IN = sys.argv[1]; W = int(sys.argv[2]); M = int(sys.argv[3]) if len(sys.argv) > 3 else 10; BUD = int(sys.argv[4]) if len(sys.argv) > 4 else 500
+N = int(sys.argv[5]) if len(sys.argv) > 5 else 12  # leaf count of the census
 def init(n):
     for k in range(1, n + 1): H.terms(k)
     H.freeze()
@@ -21,7 +22,7 @@ def exam(s):
 if __name__ == '__main__':
     terms = [m.group(1) for m in (re.match(r"BUDGET (.+?): ", l) for l in open(IN)) if m]
     tally = {}
-    with Pool(W, initializer=init, initargs=(12,)) as pl:
+    with Pool(W, initializer=init, initargs=(N,)) as pl:
         for s, tag, i, info in pl.imap_unordered(exam, terms, chunksize=1):
             tally[tag] = tally.get(tag, 0) + 1
             print(f"{tag} {s}: pair ({i}, {i+1 if i is not None else None}) {info}", flush=True)
