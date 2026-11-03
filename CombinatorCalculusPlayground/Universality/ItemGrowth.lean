@@ -371,3 +371,75 @@ theorem IsStream.periodic_of_recurrence {G b c : Nat → Term} (h : IsStream G b
     rw [e]
     have r := h.block_shift hno ih.1
     exact ⟨r.1, (h.block_shift hno r.1).2⟩
+
+-- ## Stage 421: a recurrent descent has a non-normalizing item in every period (Theorems B + C)
+
+theorem Joinable.steps_nf {t u n : Term} (h : Joinable t u) (ht : t ⟶* n) (hn : NormalForm n) :
+    u ⟶* n := by
+  obtain ⟨w, hw1, hw2⟩ := h
+  obtain ⟨v, hv1, hv2⟩ := confluence hw1 ht
+  have hvn : v = n := hn.steps_eq hv2
+  subst hvn
+  exact Steps.trans hw2 hv1
+
+/-- Every item is joinable with the item at the same phase of the first period. -/
+theorem IsStream.joinable_first_period {G b c : Nat → Term} (h : IsStream G b c)
+    (hno : ∀ k, NoHnf (eng G b k)) {m : Nat} (hrec : Joinable (eng G b 0) (eng G b m)) :
+    ∀ n i, i < m → Joinable (c (i + 1)) (c (n * m + i + 1)) := by
+  intro n i hi
+  induction n with
+  | zero =>
+    rw [Nat.zero_mul, Nat.zero_add]
+    exact ⟨_, Steps.refl _, Steps.refl _⟩
+  | succ n ih =>
+    have e : (n + 1) * m = n * m + m := Nat.succ_mul n m
+    rw [e]
+    exact ih.trans ((h.periodic_of_recurrence hno hrec n).2 i hi)
+
+/-- Items of a K-free stream are K-free (each sits inside a head reduct of the first engine). -/
+theorem IsStream.kfree_item {G b c : Nat → Term} (h : IsStream G b c) (hk : KFree (eng G b 0))
+    (k : Nat) : KFree (c (k + 1)) := by
+  have hk2 := hk.of_steps (h.headSteps 0 (k + 1)).steps
+  have hsub : Subterm (c (0 + k + 1)) (apps (eng G b (0 + (k + 1))) (blk c 0 (k + 1))) :=
+    Subterm.trans (Subterm.appR _ _) (Subterm.apps _ _)
+  simp only [Nat.zero_add] at hsub hk2
+  exact KFree.of_subterm hsub hk2
+
+/-- `maxBelow f n = max (f 0) … (f (n-1))`. -/
+def maxBelow (f : Nat → Nat) : Nat → Nat
+  | 0 => 0
+  | n + 1 => max (maxBelow f n) (f n)
+
+theorem le_maxBelow (f : Nat → Nat) : ∀ n i, i < n → f i ≤ maxBelow f n := by
+  intro n
+  induction n with
+  | zero => intro i hi; exact absurd hi (Nat.not_lt_zero i)
+  | succ n ih =>
+    intro i hi
+    rcases Nat.lt_succ_iff_lt_or_eq.mp hi with hlt | rfl
+    · exact Nat.le_trans (ih i hlt) (Nat.le_max_left _ _)
+    · exact Nat.le_max_right _ _
+
+/-- **A recurrent descent has a non-normalizing item in every period** (machine-checked modulo
+Waldmann): if the engines of a K-free stream recur with period `m ≥ 1` and the first-period items
+`c 1, …, c m` all had normal forms, every later item would reduce to one of them (Theorem C and
+confluence), so the stream would be bounded, contradicting Theorem B. -/
+theorem IsStream.recurrence_needs_divergent_item {G b c : Nat → Term} (h : IsStream G b c)
+    (hk : KFree (eng G b 0)) (hno : ∀ k, NoHnf (eng G b k)) (h14 : ∀ t, KFree t → ¬ ArgSpiral t)
+    {m : Nat} (hm : 0 < m) (hrec : Joinable (eng G b 0) (eng G b m)) (nf : Nat → Term)
+    (hnf : ∀ i, i < m → (c (i + 1) ⟶* nf i) ∧ NormalForm (nf i)) : False := by
+  apply h.items_unbounded hk h14
+  refine ⟨max (leafCount (c 0)) (maxBelow (fun i => leafCount (nf i)) m), ?_⟩
+  intro k
+  cases k with
+  | zero => exact Nat.le_max_left _ _
+  | succ k =>
+    have hdiv := Nat.div_add_mod k m
+    have hi : k % m < m := Nat.mod_lt k hm
+    have hj := h.joinable_first_period hno hrec (k / m) (k % m) hi
+    have e : k / m * m + k % m + 1 = k + 1 := by rw [Nat.mul_comm]; omega
+    rw [e] at hj
+    obtain ⟨hs, hn⟩ := hnf (k % m) hi
+    have hle := leafCount_le_of_steps (h.kfree_item hk k) (hj.steps_nf hs hn)
+    exact Nat.le_trans hle
+      (Nat.le_trans (le_maxBelow (fun i => leafCount (nf i)) m (k % m) hi) (Nat.le_max_right _ _))

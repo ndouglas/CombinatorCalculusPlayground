@@ -555,3 +555,21 @@ failed loudly after fifteen minutes (`stage416_verify_12_capped.out`) — the St
 verifier reports such terms as `BUDGET … unverified` and goes on. Before the cap: two NEW 12-leaf lazy-periodic
 survivors, `S (S S S) S (S S (S S (S S) S))` and `S (S S S) S (S S (S S S S S))` (67 items, period 3 from item 55 at
 budget 1,000) — under deeper examination.
+
+## 15. A recurrent descent has a non-normalizing item in every period (Stage 421, machine-checked modulo Theorem 14)
+
+`IsStream.recurrence_needs_divergent_item` (`Universality/ItemGrowth.lean`, `[propext, Quot.sound]`, pinned): for a
+K-free stream with head-divergent engines, Theorem 14 as hypothesis, an engine recurrence `E_0 ~ E_m` (`m ≥ 1`), and
+normal forms `nf i` for the first-period items `c 1, …, c m` — contradiction. Proof: by Theorem C every item
+`c (n·m + i + 1)` is joinable with `c (i + 1)` (`IsStream.joinable_first_period`), so it reduces to `nf i`
+(`Joinable.steps_nf`, confluence with a normal target), so `|c k| ≤ max(|c 0|, max_i |nf i|)` for every `k`
+(`leafCount_le_of_steps` needs K-freeness of items, `IsStream.kfree_item`), which Theorem B forbids. The index
+bookkeeping is `Nat.div_add_mod`; the finite maximum is `maxBelow`. The normal forms are taken as data (a function
+`nf`) so that no choice principle is needed.
+
+**What this says about C30.** Combining §9, §11, §14 and this section, the Y/Θ mechanism — the only route known
+from λ-calculus to an "equal infinite normal form, not convertible" pair — would have to be a head-divergent S-term
+whose descent recurs, and such a term has: a permanent stream periodic up to convertibility (Theorem C), of unbounded
+item size (Theorem B), with a non-normalizing item in every period (this section), and a self-prefixing engine that
+is a reduct-spiral (§9). The 11- and 12-leaf lazy-periodic survivors are the only candidates seen; whether any of them
+recurs is being tested through its items (`stage420_joins.py`: join `c_i` with `c_{i+3}`, or refute).

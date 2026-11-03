@@ -1677,3 +1677,7 @@ import CombinatorCalculusPlayground.Universality.ItemGrowth
 -- Stage 420: engine recurrence ⟹ the stream is periodic up to convertibility (Theorem C).
 /-- info: 'IsStream.periodic_of_recurrence' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms IsStream.periodic_of_recurrence
+
+-- Stage 421: a recurrent descent has a non-normalizing item in every period (Theorems B + C).
+/-- info: 'IsStream.recurrence_needs_divergent_item' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms IsStream.recurrence_needs_divergent_item

@@ -9237,3 +9237,12 @@ incremental value.
 - Next: (1) the survivors' verdicts at budget 10,000 and the full 12-leaf row; (2) for any true survivor, try to
   refute the recurrence with one provably non-convertible pair `c_i ≁ c_{i+3}` (Theorem C's contrapositive) — or join
   them; (3) C30/C31 remain the open core.
+
+## 2026-11-03 — Stage 421: the recurrence route needs divergent items
+
+- Chained Theorems B and C: if the descent recurs and the first period's items all normalize, every item reduces to
+  one of finitely many normal forms and the stream is bounded. Machine-checked with the normal forms as data (no
+  choice); two small elaboration fixes, standard footprint.
+- Still running: the 12-leaf lazy-periodic verification on lefford (now with the node budget; two over-budget terms
+  reported so far and the run continues), the deep examination of the two new 12-leaf survivors, and the join probe
+  on all five survivors (Theorem C's contrapositive).

@@ -10721,3 +10721,13 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    per-task node budget and the verifier reports over-budget terms as unverified. Two new 12-leaf lazy-periodic
    survivors surfaced before the cap (`S (S S S) S (S S (S S (S S) S))`, `S (S S S) S (S S (S S S S S))`, period 3 from
    item 55); the full 12-leaf run and the deep examination are in progress.
+
+### Stage 421: A RECURRENT DESCENT HAS A NON-NORMALIZING ITEM IN EVERY PERIOD (machine-checked modulo Theorem 14)
+
+ · `IsStream.recurrence_needs_divergent_item` (`[propext, Quot.sound]`, pinned): K-free stream, head-divergent engines,
+   Theorem 14 as hypothesis, `E_0 ~ E_m` with `m ≥ 1`, and normal forms for `c 1 … c m` ⟹ `False`. Theorem C joins every
+   item with its first-period phase (`IsStream.joinable_first_period`), confluence sends it to that phase's normal form
+   (`Joinable.steps_nf`), K-freeness bounds its size (`IsStream.kfree_item`, `leafCount_le_of_steps`), and Theorem B
+   forbids the bound. Normal forms enter as data, so no choice principle. Notes §15.
+ · The Y/Θ route to a C30 counterexample now needs, all at once: a convertibility-periodic stream (C), unbounded items
+   (B), a non-normalizing item in every period (this), and a self-prefixing engine that is a reduct-spiral (§9).
