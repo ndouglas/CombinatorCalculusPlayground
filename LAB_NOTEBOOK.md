@@ -9257,3 +9257,13 @@ incremental value.
   Prediction to test at 13 leaves: `S (S (S (S X))) (S (S S)) (S S)` with period 5.
 - Pitfall recorded: the single-process candidate script ends with an unguarded BFS self-prefix join (12 GB locally);
   stopped, and the batch script skips it.
+
+## 2026-11-03 — Stage 423: where to look
+
+- The lesson of the day's censuses: a lazy-periodic survivor is decided across its size jumps, not inside its blocks.
+  All four period-4 terms separate at every jump tested (24,496 and 272,902 nodes), the over-budget family falls to
+  normal-form inequality and adjacent separation, and the 12-leaf row closes with no engine recurrence. Theorem C is
+  the bridge each time: separation ⟹ non-convertible items ⟹ no recurrence from any earlier engine.
+- The wrapper family is a laboratory, not a ladder: the period comes from the `(S (S S)) (S S)` tail. One period-1
+  candidate at 13 leaves is being examined on lefford.
+- Still open: C30, C31, RTA #97. The recurrence route has now been tested on every candidate through 12 leaves.

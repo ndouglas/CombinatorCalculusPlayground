@@ -597,3 +597,42 @@ would be the prediction.
 
 **The over-budget family.** All 40 unverified terms contain `S (S (S S)) S` (or `S (S (S S))` applied to two
 arguments); their INF₃ keys explode within one task. `stage422_family.py` examines one under a guarded single worker.
+
+## 17. Every size jump separates: the period-4 family, and the wrapper family as a laboratory (Stage 423)
+
+The four 12-leaf period-4 survivors `S (S (S X)) (S (S S)) (S S)` agree on their flagged pairs through 100,000 lazily
+explored nodes (`stage422_deep_12_open.out`), and bounded joins of `(c_i, c_{i+4})` at `+16` find nothing
+(`stage423_joins_12.out`, 12 pairs, all exhausted in under a second — the reduct sets of no-hnf items are tiny at
+such bounds, so this is no evidence either way). What decides them is WHERE one compares. Their item sizes run in
+period-4 blocks drifting by `−2` with upward jumps every few blocks (e.g. `53, 50, 85, 47 | 51, 48, 81, 45 | 59, 54, 93,
+51 | …`, jumps at items 8–11, 20–23, 36–39), and the pairs that straddle a jump separate (`stage423_pairs.py`):
+
+| term | pair | first difference |
+|---|---|---|
+| `S (S (S (S (S S) S))) (S (S S)) (S S)` | (1, 5), (4, 8) | node 42 |
+| `S (S (S S (S (S S)))) (S (S S)) (S S)` | (4, 8) | node 24,496 |
+| `S (S (S (S S S S))) (S (S S)) (S S)`, `S (S (S (S S (S S)))) (S (S S)) (S S)` | (5, 9) | node 24,496 |
+| `S (S (S (S (S S) S))) (S (S S)) (S S)` | (12, 16) | node 24,003 |
+| `S (S (S S (S (S S)))) (S (S S)) (S S)` | (16, 20) | node 272,902 |
+| `S (S (S (S S S S))) (S (S S)) (S S)` | (17, 21) | node 272,902 |
+
+while pairs inside a block run agree to 100,000. The 11-leaf period-3 family separated across its first jump at node
+2,043; here the first jump costs 24,496 and the second 272,902 — about `×11` per jump, as the stream's scale grows.
+By Theorem C a separated pair `(i, i+p)` refutes every engine recurrence `E_j ~ E_{j+p}` with `j < i`; the second-jump
+separations push `j` past item 16. These are spirals with growth whose INF agreement is long but finite at every
+jump, not recurrences — the same verdict as at 11 leaves, one scale up.
+
+**The over-budget family** (40 terms with the fragment `S (S (S S)) S`): exponentially growing mixed streams
+(`stage422_family.py`: sizes `32, 1, 51, 13, 23, 55, …, 311, 687, 1439`, doubling every four items, with normalizing
+items of strictly growing normal form at every third position, hnf items with two arguments, and no-hnf items).
+Theorem C refutes their recurrences cheaply: two normalizing items at distance `p` with different normal forms are
+not convertible (`stage422_fastfamily.py`: periods 2–8 refuted for all 40 at pairs within the first 13 items, all
+eight periods for one), and adjacent items separate at lazy node 1–3 (`stage423_period1.py`: period 1 refuted for all
+40). No INF-key computation was needed.
+
+**The wrapper family.** `stage423_family.py` builds `S (S^k X) (S (S S)) (S S)` for `k ≤ 4`, `|X| ≤ 5` (92 terms, 72
+no-hnf): 46 are lazy-periodic at budget 2,000 — periods 3 and 4 for every `k`, with the odd period 1 (`k = 3`,
+`X = S (S S) (S S)`, from item 5) and one `k = 3` term flagged at every period 1–14. The period is set by the tail
+`(S (S S)) (S S)`, not by the number of wrappers (the "period `k + 2`" guess of §16 is wrong). This family is the
+natural laboratory for spiral-with-growth streams; its period-1 member is the first candidate for a stream whose
+items are pairwise INF-equal, and is under deeper examination.

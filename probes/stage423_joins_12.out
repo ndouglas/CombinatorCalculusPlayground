@@ -1,0 +1,14 @@
+12 join attempts at bound +16
+no join S (S (S S (S (S S)))) (S (S S)) (S S) (0, 4) sizes 53/51: 0s, 26,237 nodes
+no join S (S (S S (S (S S)))) (S (S S)) (S S) (1, 5) sizes 50/48: 0s, 26,229 nodes
+no join S (S (S S (S (S S)))) (S (S S)) (S S) (2, 6) sizes 85/81: 0s, 26,559 nodes
+no join S (S (S (S S S S))) (S (S S)) (S S) (1, 5) sizes 65/63: 0s, 28,477 nodes
+no join S (S (S (S S S S))) (S (S S)) (S S) (2, 6) sizes 56/54: 0s, 28,441 nodes
+no join S (S (S (S S S S))) (S (S S)) (S S) (3, 7) sizes 97/93: 0s, 28,861 nodes
+no join S (S (S (S (S S) S))) (S (S S)) (S S) (8, 12) sizes 67/65: 0s, 28,556 nodes
+no join S (S (S (S (S S) S))) (S (S S)) (S S) (9, 13) sizes 58/56: 0s, 28,520 nodes
+no join S (S (S (S S (S S)))) (S (S S)) (S S) (1, 5) sizes 65/63: 0s, 28,620 nodes
+no join S (S (S (S (S S) S))) (S (S S)) (S S) (10, 14) sizes 99/95: 0s, 28,925 nodes
+no join S (S (S (S S (S S)))) (S (S S)) (S S) (2, 6) sizes 56/54: 0s, 28,584 nodes
+no join S (S (S (S S (S S)))) (S (S S)) (S S) (3, 7) sizes 97/93: 0s, 29,004 nodes
+done

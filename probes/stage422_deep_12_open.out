@@ -1,0 +1,6 @@
+4 survivors from probes/stage422_open_12.txt; K=400, budget 100000, 3 pairs each
+OPEN S (S (S S (S (S S)))) (S (S S)) (S S) (s=0, p=4, 62 items): [(0, 100000), (1, 100000), (2, 100000)]
+OPEN S (S (S (S S S S))) (S (S S)) (S S) (s=1, p=4, 69 items): [(1, 100000), (2, 100000), (3, 100000)]
+OPEN S (S (S (S S (S S)))) (S (S S)) (S S) (s=1, p=4, 69 items): [(1, 100000), (2, 100000), (3, 100000)]
+OPEN S (S (S (S (S S) S))) (S (S S)) (S S) (s=8, p=4, 68 items): [(8, 100000), (9, 100000), (10, 100000)]
+done: {'OPEN': 4} (107s)

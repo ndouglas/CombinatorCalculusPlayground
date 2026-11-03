@@ -1,0 +1,10 @@
+8 pairs, K=400, budget 100000
+SEPARATED S (S (S (S (S S) S))) (S (S S)) (S S) (4, 8) sizes 50/67: ('differs', 42) 0s
+SEPARATED S (S (S (S (S S) S))) (S (S S)) (S S) (1, 5) sizes 39/83: ('differs', 42) 0s
+SEPARATED S (S (S S (S (S S)))) (S (S S)) (S S) (4, 8) sizes 51/59: ('differs', 24496) 10s
+SEPARATED S (S (S (S S S S))) (S (S S)) (S S) (5, 9) sizes 63/71: ('differs', 24496) 10s
+AGREE S (S (S S (S (S S)))) (S (S S)) (S S) (6, 10) sizes 81/93: ('agree', 100000) 33s
+AGREE S (S (S (S S S S))) (S (S S)) (S S) (8, 12) sizes 51/57: ('agree', 100000) 35s
+AGREE S (S (S (S S (S S)))) (S (S S)) (S S) (6, 10) sizes 54/60: ('agree', 100000) 36s
+AGREE S (S (S (S S (S S)))) (S (S S)) (S S) (8, 12) sizes 51/57: ('agree', 100000) 37s
+done

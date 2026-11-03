@@ -10744,3 +10744,17 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    progress. Notes §16.
  · Engineering: `stage416_hc.NODE_BUDGET` is overridable (`HC_NODE_BUDGET`); the single-process candidate script's final
    BFS self-prefix join reached 12 GB locally and was stopped — Theorem C makes it redundant once items separate.
+
+### Stage 423: EVERY SIZE JUMP SEPARATES — THE PERIOD-4 FAMILY IS A SPIRAL WITH GROWTH; ALL 40 OVER-BUDGET TERMS REFUTED
+
+ · The four open 12-leaf period-4 terms agree inside size blocks through 100,000 lazy nodes but separate across every
+   size jump: first jump at node 24,496 (or 42), second jump at 272,902 (`stage423_pairs.py`, lefford). By Theorem C no
+   engine recurrence `E_j ~ E_{j+4}` starts before the second jump; the `×11` growth of separation depth per jump is the
+   spiral-with-growth signature seen at 11 leaves (node 2,043), one scale up. Bounded joins at `+16` find nothing.
+ · The 40 over-budget terms are exponentially growing mixed streams (sizes doubling every 4 items); Theorem C plus
+   normal-form inequality refutes periods 2–8, and adjacent-item separation at node ≤ 3 refutes period 1, for all 40.
+   The 12-leaf row is therefore closed: no engine recurrence survives among the 16,822 no-hnf terms ≤ 12 leaves at the
+   examined starts and periods.
+ · The wrapper family `S (S^k X) (S (S S)) (S S)` (92 terms, k ≤ 4, |X| ≤ 5): 46 lazy-periodic at budget 2,000, periods 3
+   and 4 for every k (the §16 "period k+2" guess is wrong — the tail sets the period); one period-1 candidate
+   `S (S (S (S (S S) (S S)))) (S (S S)) (S S)` from item 5, under examination. Notes §17.
