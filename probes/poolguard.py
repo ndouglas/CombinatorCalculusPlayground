@@ -27,8 +27,11 @@ def current_rss() -> int:
     if sys.platform == "darwin":
         if _libproc is None:
             _libproc = ctypes.CDLL(ctypes.util.find_library("proc"))
+        _libproc.proc_pidinfo.restype = ctypes.c_int
         ti = _TaskInfo()
-        _libproc.proc_pidinfo(os.getpid(), 4, ctypes.c_uint64(0), ctypes.byref(ti), ctypes.sizeof(ti))  # 4 = PROC_PIDTASKINFO
+        n = _libproc.proc_pidinfo(os.getpid(), 4, ctypes.c_uint64(0), ctypes.byref(ti), ctypes.sizeof(ti))  # 4 = PROC_PIDTASKINFO
+        if n < 16:  # a silent 0 would mean the cap never trips
+            raise RuntimeError(f"proc_pidinfo failed (returned {n})")
         return ti.resident
     with open("/proc/self/statm") as f:
         return int(f.read().split()[1]) * os.sysconf("SC_PAGE_SIZE")
@@ -39,6 +42,8 @@ def total_ram() -> int:
 
 
 def _on_usr1(signum, frame):
+    if not _in_task:
+        return  # task already finished (race with the watchdog): raising here would corrupt the pool's queues; _tripped makes the next task refuse
     rss, cap = current_rss(), _cap
     raise MemoryCapExceeded(f"worker {os.getpid()} rss {rss / 2**20:.0f} MB > cap {cap / 2**20:.0f} MB")
 
@@ -60,6 +65,7 @@ _cap = 0
 def _worker_init(parent_pid, cap, user_init, user_initargs):
     global _cap
     _cap = cap
+    signal.signal(signal.SIGTERM, signal.SIG_DFL)  # fork workers inherit the parent's handler; terminate() must kill them
     signal.signal(signal.SIGUSR1, _on_usr1)
     threading.Thread(target=_watchdog, args=(parent_pid, cap), daemon=True).start()
     if user_init is not None:

@@ -33,6 +33,22 @@ def test_cap_raises_in_parent():
             list(p.imap_unordered(hog, [0]))
 
 
+def trip_while_idle():  # initializer: cap trips between tasks
+    import poolguard
+    poolguard._tripped = True
+    os.kill(os.getpid(), signal.SIGUSR1)
+
+
+def test_trip_while_idle_refuses_next_task_instead_of_hanging():
+    signal.alarm(10)  # a regression hangs Pool.map; fail instead
+    try:
+        with Pool(1, initializer=trip_while_idle) as p:
+            with pytest.raises(MemoryCapExceeded):
+                p.map(square, range(5))
+    finally:
+        signal.alarm(0)
+
+
 PARENT = """
 import sys, time
 sys.path.insert(0, {probes!r})
@@ -70,6 +86,8 @@ def _kill_parent_and_check(tmp_path, sig):
         deadline = time.time() + 5
         while time.time() < deadline and not all(_gone(p) for p in pids):
             time.sleep(0.1)
+        if sig == signal.SIGTERM:
+            assert proc.returncode == 143  # our handler ran (default death would be -15)
         return [p for p in pids if not _gone(p)]
     finally:
         proc.kill()
