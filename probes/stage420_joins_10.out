@@ -1,0 +1,26 @@
+
+S (S (S S S S)) (S (S S)) (S S): 70 items, period 3 from 0
+  (0, 3) sizes 51/49: conv None; bfs join at +10: False (0s)
+  (1, 4) sizes 77/73: conv None; bfs join at +10: False (0s)
+  (2, 5) sizes 42/40: conv None; bfs join at +10: False (0s)
+  (3, 6) sizes 49/57: conv None; bfs join at +10: False (0s)
+  (4, 7) sizes 73/85: conv None; bfs join at +10: False (0s)
+  (5, 8) sizes 40/46: conv None; bfs join at +10: False (0s)
+
+S (S (S S (S S))) (S (S S)) (S S): 70 items, period 3 from 0
+  (0, 3) sizes 51/49: conv None; bfs join at +10: False (0s)
+  (1, 4) sizes 77/73: conv None; bfs join at +10: False (0s)
+  (2, 5) sizes 42/40: conv None; bfs join at +10: False (0s)
+  (3, 6) sizes 49/57: conv None; bfs join at +10: False (0s)
+  (4, 7) sizes 73/85: conv None; bfs join at +10: False (0s)
+  (5, 8) sizes 40/46: conv None; bfs join at +10: False (0s)
+
+S (S (S (S S S))) (S (S S)) (S S): 80 items, period 3 from 1
+  (1, 4) sizes 63/61: conv None; bfs join at +10: False (0s)
+  (2, 5) sizes 89/85: conv None; bfs join at +10: False (0s)
+  (3, 6) sizes 48/46: conv None; bfs join at +10: False (0s)
+  (4, 7) sizes 61/69: conv None; bfs join at +10: False (0s)
+  (5, 8) sizes 85/97: conv None; bfs join at +10: False (0s)
+  (6, 9) sizes 46/52: conv None; bfs join at +10: False (0s)
+
+S (S S S) S (S S (S S (S S) S)): 91 items, period 3 from 55
