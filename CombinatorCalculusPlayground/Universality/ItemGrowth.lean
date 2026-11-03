@@ -469,3 +469,55 @@ theorem IsStream.not_literally_periodic {G b c : Nat → Term} (h : IsStream G b
     rw [e, hshift]
     exact Nat.le_trans (le_maxBelow (fun i => leafCount (c (i + 1))) p (k % p) hi)
       (Nat.le_max_right _ _)
+
+
+-- ## Stage 424: the census certificates (Theorem C's contrapositive)
+--
+-- The lazy-periodic censuses refute an engine recurrence `E_j ~ E_{j+p}` by exhibiting ONE later pair
+-- `c_i`, `c_{i+p}` (`i > j`) that is not convertible: two normalizing items with different normal
+-- forms (the over-budget family, `joinable_iff_nf_eq`), or two items separated by the lazy INF
+-- comparison (not joinable, via the paper-level necessity theorem `t ~ u ⟹ INF t = INF u`). Both
+-- are Theorem C read backwards, for the stream that starts at engine `j`.
+
+/-- The stream seen from engine `j`: rounds `j, j+1, …`. -/
+theorem IsStream.shift {G b c : Nat → Term} (h : IsStream G b c) (j : Nat) :
+    IsStream (fun k => G (j + k)) (fun k => b (j + k)) (fun k => c (j + k)) := by
+  intro k
+  have := h (j + k)
+  simpa [Nat.add_assoc] using this
+
+/-- Theorem C from engine `j`: `E_j ~ E_{j+p}` makes every later item joinable with the item one
+period on. -/
+theorem IsStream.item_periodic_from {G b c : Nat → Term} (h : IsStream G b c)
+    (hno : ∀ k, NoHnf (eng G b k)) {j p : Nat} (hrec : Joinable (eng G b j) (eng G b (j + p)))
+    (hp : 0 < p) : ∀ i, j < i → Joinable (c i) (c (i + p)) := by
+  intro i hji
+  have hs := h.shift j
+  have hno' : ∀ k, NoHnf (eng (fun k => G (j + k)) (fun k => b (j + k)) k) := fun k => hno (j + k)
+  have hrec' : Joinable (eng (fun k => G (j + k)) (fun k => b (j + k)) 0)
+      (eng (fun k => G (j + k)) (fun k => b (j + k)) p) := by
+    simpa [eng] using hrec
+  obtain ⟨d, rfl⟩ : ∃ d, i = j + d + 1 := ⟨i - j - 1, by omega⟩
+  have hi : d % p < p := Nat.mod_lt d hp
+  have hdiv := Nat.div_add_mod d p
+  have hper := (hs.periodic_of_recurrence hno' hrec' (d / p)).2 (d % p) hi
+  -- hper : Joinable (c (j + (d/p*p + d%p + 1))) (c (j + (d/p*p + p + d%p + 1)))
+  have e1 : j + (d / p * p + d % p + 1) = j + d + 1 := by rw [Nat.mul_comm]; omega
+  have e2 : j + (d / p * p + p + d % p + 1) = j + d + 1 + p := by rw [Nat.mul_comm]; omega
+  simpa [e1, e2] using hper
+
+/-- **Census certificate 1.** A later pair at distance `p` that is not joinable refutes the
+recurrence `E_j ~ E_{j+p}`. -/
+theorem IsStream.no_recurrence_of_not_joinable {G b c : Nat → Term} (h : IsStream G b c)
+    (hno : ∀ k, NoHnf (eng G b k)) {j p i : Nat} (hp : 0 < p) (hji : j < i)
+    (hsep : ¬ Joinable (c i) (c (i + p))) : ¬ Joinable (eng G b j) (eng G b (j + p)) :=
+  fun hrec => hsep (h.item_periodic_from hno hrec hp i hji)
+
+/-- **Census certificate 2.** Two normalizing later items at distance `p` with different normal
+forms refute the recurrence. -/
+theorem IsStream.no_recurrence_of_nf_ne {G b c : Nat → Term} (h : IsStream G b c)
+    (hno : ∀ k, NoHnf (eng G b k)) {j p i : Nat} (hp : 0 < p) (hji : j < i) {n n' : Term}
+    (h1 : c i ⟶* n) (hn : NormalForm n) (h2 : c (i + p) ⟶* n') (hn' : NormalForm n')
+    (hne : n ≠ n') : ¬ Joinable (eng G b j) (eng G b (j + p)) :=
+  h.no_recurrence_of_not_joinable hno hp hji
+    (fun hj => hne ((joinable_iff_nf_eq h1 hn h2 hn').mp hj))

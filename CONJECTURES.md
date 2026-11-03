@@ -10759,3 +10759,10 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    and 4 for every k (the §16 "period k+2" guess is wrong — the tail sets the period); one period-1 candidate
    `S (S (S (S (S S) (S S)))) (S (S S)) (S S)` from item 5, under examination. Notes §17.
  · Addendum: the wrapper family's period-1 candidate separates at nodes 51–1,899; refuted.
+
+### Stage 424: THE CENSUS CERTIFICATES MACHINE-CHECKED (`IsStream.no_recurrence_of_not_joinable`, `…_of_nf_ne`)
+
+ · Theorem C from an arbitrary engine (`IsStream.shift`, `IsStream.item_periodic_from`) and its two contrapositives,
+   pinned `[propext, Quot.sound]`: a non-joinable later pair at distance `p`, or two normalizing later items with
+   different normal forms, refutes `E_j ~ E_{j+p}`. The second needs no heuristic; the first inherits the necessity
+   theorem and the hnf cap from the lazy comparison. Notes §18. The 13-leaf verification is running on lefford.

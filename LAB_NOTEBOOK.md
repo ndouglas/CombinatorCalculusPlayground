@@ -9267,3 +9267,8 @@ incremental value.
 - The wrapper family is a laboratory, not a ladder: the period comes from the `(S (S S)) (S S)` tail. One period-1
   candidate at 13 leaves is being examined on lefford.
 - Still open: C30, C31, RTA #97. The recurrence route has now been tested on every candidate through 12 leaves.
+
+## 2026-11-03 — Stage 424: certificates pinned; 13 leaves launched
+
+- Pinned the two refutation certificates the censuses use, so that every "no recurrence" verdict of the day is Theorem
+  C plus a computed separation. Launched the 13-leaf lazy-periodic verification on lefford (28 guarded workers).

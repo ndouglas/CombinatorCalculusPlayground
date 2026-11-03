@@ -1684,3 +1684,10 @@ import CombinatorCalculusPlayground.Universality.ItemGrowth
 
 /-- info: 'IsStream.not_literally_periodic' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms IsStream.not_literally_periodic
+
+-- Stage 424: the census certificates (Theorem C read backwards).
+/-- info: 'IsStream.no_recurrence_of_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms IsStream.no_recurrence_of_not_joinable
+
+/-- info: 'IsStream.no_recurrence_of_nf_ne' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms IsStream.no_recurrence_of_nf_ne

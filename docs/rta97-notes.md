@@ -639,3 +639,20 @@ items are pairwise INF-equal, and is under deeper examination.
 
 **Addendum.** The period-1 candidate separates at once: adjacent items differ at lazy nodes 51, 171 and 1,899
 (`stage423_period1cand.out`); its budget-2,000 flag was marginal. No period-1 stream has survived any examination.
+
+## 18. The census certificates, machine-checked (Stage 424)
+
+Every refutation in §§16–17 is Theorem C read backwards from an arbitrary engine. `Universality/ItemGrowth.lean`,
+Stage 424 section: `IsStream.shift` (the stream seen from engine `j` is a stream), `IsStream.item_periodic_from`
+(`E_j ~ E_{j+p}`, `p ≥ 1` ⟹ `c_i ~ c_{i+p}` for every `i > j`), and the two certificates, pinned:
+
+- **`IsStream.no_recurrence_of_not_joinable`**: a later pair `c_i`, `c_{i+p}` (`i > j`) that is not joinable refutes
+  `E_j ~ E_{j+p}`. The lazy INF separation supplies non-joinability through the necessity theorem (`t ~ u ⟹ INF t =
+  INF u`, paper-level, §"Facts used"), modulo the hnf-cap heuristic that classifies nodes as no-hnf.
+- **`IsStream.no_recurrence_of_nf_ne`**: two normalizing later items at distance `p` with different normal forms
+  refute it (`joinable_iff_nf_eq`); this certificate needs no heuristic at all, and it is what closed the over-budget
+  family.
+
+So the statement "no engine recurrence survives through 12 leaves at the examined starts and periods" rests on:
+Theorem C (machine-checked), the certificates (machine-checked), the lazy separations (computed), and, for the lazy
+route only, the necessity theorem and the hnf cap.
