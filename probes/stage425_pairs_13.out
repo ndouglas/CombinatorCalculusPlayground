@@ -1,0 +1,24 @@
+30 pairs, K=400, budget 400000
+SEPARATED S (S (S (S (S S) (S S)))) (S (S S)) (S S) (3, 6) sizes 45/53: ('differs', 24363) 10s
+SEPARATED S (S (S S (S (S S)))) (S (S S)) (S S) (4, 8) sizes 51/59: ('differs', 24496) 10s
+SEPARATED S (S (S (S (S S) S))) (S (S S)) (S S) (12, 16) sizes 65/73: ('differs', 24003) 11s
+SEPARATED S (S (S (S S) S)) (S S) (S (S S) (S S)) (12, 16) sizes 65/73: ('differs', 24003) 11s
+SEPARATED S (S (S (S S S S))) (S (S S)) (S S) (5, 9) sizes 63/71: ('differs', 24496) 11s
+SEPARATED S (S (S (S S (S S)))) (S (S S)) (S S) (5, 9) sizes 63/71: ('differs', 24496) 11s
+SEPARATED S (S (S (S (S (S S)) S))) (S (S S)) (S S) (11, 15) sizes 65/73: ('differs', 24003) 11s
+SEPARATED S (S (S (S S)) (S (S S))) (S S S) (S S) (27, 30) sizes 189/255: ('differs', 63297) 20s
+SEPARATED S (S (S S S S)) (S S) (S (S S) (S S)) (5, 9) sizes 63/71: ('differs', 24496) 11s
+SEPARATED S (S S (S (S S))) (S S) (S (S S) (S S)) (4, 8) sizes 51/59: ('differs', 24496) 10s
+SEPARATED S (S (S (S (S S) (S S)))) (S (S S)) (S S) (12, 15) sizes 49/59: ('differs', 273155) 97s
+SEPARATED S (S (S S (S (S S)))) (S (S S)) (S S) (16, 20) sizes 55/65: ('differs', 272902) 97s
+SEPARATED S (S (S (S S S S))) (S (S S)) (S S) (17, 21) sizes 67/77: ('differs', 272902) 103s
+SEPARATED S (S (S (S S) S)) (S S) (S (S S) (S S)) (24, 28) sizes 69/79: ('differs', 272775) 103s
+SEPARATED S (S (S (S (S S) S))) (S (S S)) (S S) (24, 28) sizes 69/79: ('differs', 272775) 103s
+SEPARATED S (S (S S (S S))) (S S) (S (S S) (S S)) (5, 9) sizes 63/71: ('differs', 24496) 11s
+SEPARATED S (S (S (S S (S S)))) (S (S S)) (S S) (17, 21) sizes 67/77: ('differs', 272902) 103s
+SEPARATED S (S (S S (S (S S)))) (S (S S)) (S S) S (5, 9) sizes 51/59: ('differs', 24496) 10s
+SEPARATED S (S (S (S S S S))) (S (S S)) (S S) S (6, 10) sizes 63/71: ('differs', 24496) 11s
+SEPARATED S (S (S (S S (S S)))) (S (S S)) (S S) S (6, 10) sizes 63/71: ('differs', 24496) 11s
+SEPARATED S (S (S (S (S (S S)) S))) (S (S S)) (S S) (23, 27) sizes 69/79: ('differs', 272775) 103s
+SEPARATED S (S (S (S (S S) S))) (S (S S)) (S S) S (13, 17) sizes 65/73: ('differs', 24003) 11s
+AGREE S (S (S (S S)) (S (S S))) (S S S) (S S) (42, 45) sizes 207/285: ('agree', 400000) 120s

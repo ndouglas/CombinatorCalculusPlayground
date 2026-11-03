@@ -656,3 +656,47 @@ Stage 424 section: `IsStream.shift` (the stream seen from engine `j` is a stream
 So the statement "no engine recurrence survives through 12 leaves at the examined starts and periods" rests on:
 Theorem C (machine-checked), the certificates (machine-checked), the lazy separations (computed), and, for the lazy
 route only, the necessity theorem and the hnf cap.
+
+## 19. The 13-leaf row: five streams, the same two jumps (Stage 425)
+
+The 13-leaf lazy-periodic verification (`stage416_verify_13.out`, lefford, 28 guarded workers, 3 h 10 min): among
+the 65,794 no-hnf terms with ≤ 13 leaves, 7,781 literal repeats, 2,730 coarse-periodic candidates, 117 lazy-periodic
+survivors at budget 1,000, and 151 terms over the 20M-node scratch budget. The batch deep examination
+(`stage422_deep_13.out`, K = 400, budget 10,000, 8 pairs each) separates 102 of the 117 in 100 s; the 15 that agree to
+10,000 are, by their item-size sequences, **five streams**:
+
+| stream (first representative) | period | terms | first jump | second jump |
+|---|---|---|---|---|
+| `S (S (S (S (S S) S))) (S (S S)) (S S)` | 4 | 4 | 24,003 | 272,775 |
+| `S (S (S S (S (S S)))) (S (S S)) (S S)` | 4 | 3 | 24,496 | 272,902 |
+| `S (S (S (S S S S))) (S (S S)) (S S)` | 4 | 6 | 24,496 | 272,902 |
+| `S (S (S (S (S S) (S S)))) (S (S S)) (S S)` | 3 | 1 | 24,363 | 273,155 |
+| `S (S (S (S S)) (S (S S))) (S S S) (S S)` | 3 | 1 | 63,297 | agrees to 400,000 (4M run pending) |
+
+The first three are the 12-leaf period-4 streams of §17 item for item (sizes `53, 50, 85, 47 | 51, 48, 81, 45 | …`
+and the two others), reached through a trailing `S`, through the tail `(S S) (S (S S) (S S))` in place of
+`(S (S S)) (S S)`, or through one more `S` in the wrapper — thirteen terms, three streams, and the separation nodes
+are the 12-leaf numbers to the digit (`stage425_pairs_13.out`, `stage425_pairs3_13.out`). The fourth is the §17
+period-1 candidate seen as period 3 from item 0, and it separates at the same two depths. Only the fifth is new: a
+period-3 countdown `225, 106, 45 | 213, 100, 43 | 201, 94, 41 | 189, 88, 39 | 255, 120, 51 | …` with blocks drifting by
+`−12` and refilling by `+66` every four blocks; it separates across its first jump at node 63,297 and across its
+second jump agrees to 400,000 nodes. The ×11 law of §17 predicts a separation near 700,000; the 4M-node comparison is
+running.
+
+The 151 over-budget terms (`stage422_fastfamily_13.out`, `stage425_budget_13.out`, `stage423_period1_13.out`):
+normal-form inequality (certificate `IsStream.no_recurrence_of_nf_ne`) refutes every period ≤ 8 for 10 of them and
+leaves one to four periods open for 141 (82 of these period 1 only); lazy comparison of the early pairs `(i, i+p)`,
+`i < 12`, at budget 2,000 refutes every remaining period for all 141 — the deepest refuting pair separates at node
+10 — and the period-1 check of §17 refutes period 1 for all 151 independently. So every over-budget term is closed for
+periods 1–8 by Theorem C.
+
+**Verdict of the row.** Through 13 leaves no engine recurrence survives at the examined starts and periods: every
+lazy-periodic survivor either separates inside its blocks (102), or is one of five streams that separate across
+their size jumps (14 of 15 pairs so far), and every over-budget term fails Theorem C by normal forms or an early
+separation. The new fact is the *stability of the jumps*: adding a leaf did not produce new slow streams, it produced
+the old streams under more wrappers, with the same separation depths — the depths belong to the stream, not to the
+term. The one new stream has the same shape (countdown blocks, refills, growth) one scale larger.
+
+Method note: the first 30-pair run on lefford stopped silently after 23 results (no `done` line, no traceback) when
+the launching ssh session was torn down; the seven missing pairs were rerun from a script file (`run_pairs3.sh`
+pattern) and all separate. Launch long jobs from a file on the host, not from an inline ssh command line.

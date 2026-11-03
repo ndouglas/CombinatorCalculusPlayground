@@ -1,0 +1,152 @@
+REFUTED S S S (S (S (S S)) S) S S: pair (0, 1) 1
+REFUTED S (S S) (S (S (S S))) S S S: pair (0, 1) 1
+REFUTED S S S (S (S (S S)) S) S (S S): pair (0, 1) 1
+REFUTED S (S S) (S (S (S S))) S S (S S): pair (0, 1) 1
+REFUTED S (S S S (S (S (S S)) S)) S S: pair (0, 1) 1
+REFUTED S (S (S S) (S (S (S S))) S) S S: pair (0, 1) 1
+REFUTED S S S (S (S (S S)) S) S S S: pair (0, 1) 1
+REFUTED S (S S) (S (S (S S))) S S S S: pair (0, 1) 1
+REFUTED S S S (S (S (S S)) S) S (S (S S)): pair (0, 1) 1
+REFUTED S (S S S) S (S (S (S (S S)) S) S): pair (0, 1) 1
+REFUTED S S S (S (S (S S)) S) S (S S S): pair (0, 1) 1
+REFUTED S (S S) (S (S (S S))) S S (S (S S)): pair (0, 1) 1
+REFUTED S (S S) (S (S (S S))) S S (S S S): pair (0, 1) 1
+REFUTED S S S (S (S (S S)) S) S S (S S): pair (0, 1) 1
+REFUTED S (S S) (S (S (S S))) S S S (S S): pair (0, 1) 1
+REFUTED S S S (S S S (S (S (S S)) S)) S: pair (0, 1) 1
+REFUTED S S S (S (S (S S S) (S (S S)))) S: pair (0, 1) 1
+REFUTED S S S (S (S S) (S (S (S S))) S) S: pair (0, 1) 1
+REFUTED S (S S) S (S (S (S S S) (S S))) S: pair (0, 1) 1
+REFUTED S (S S) S (S (S (S (S S)) S) S) S: pair (0, 1) 1
+REFUTED S (S (S S S)) (S (S (S (S S)) S)) S: pair (0, 1) 1
+REFUTED S S (S (S S)) (S (S (S (S S)) S)) S: pair (0, 1) 1
+REFUTED S (S S S (S (S (S S)) S)) (S S) S: pair (0, 1) 1
+REFUTED S (S (S S) (S (S (S S))) S) (S S) S: pair (0, 1) 1
+REFUTED S S S (S (S (S S)) S) S (S S) S: pair (0, 1) 1
+REFUTED S (S S) (S S S) (S (S (S S)) S) S: pair (0, 1) 3
+REFUTED S (S S) (S (S (S S))) S S (S S) S: pair (0, 1) 1
+REFUTED S (S S S (S (S (S S)) S) S) S S: pair (0, 1) 1
+REFUTED S (S (S S) (S (S (S S))) S S) S S: pair (0, 1) 1
+REFUTED S (S S) (S (S S) (S (S (S S)))) S S: pair (0, 1) 1
+REFUTED S S (S S S) (S (S (S S)) S) S S: pair (0, 1) 1
+REFUTED S (S (S S)) (S (S (S (S S)) S)) S S: pair (0, 1) 1
+REFUTED S S (S S) S (S (S (S S)) S) S S: pair (0, 1) 1
+REFUTED S S S S S (S (S (S S)) S) S S: pair (0, 1) 1
+REFUTED S (S (S S) (S (S (S S))) S) S S S: pair (0, 1) 1
+REFUTED S (S S S (S (S (S S)) S)) S S S: pair (0, 1) 1
+REFUTED S (S S (S S)) (S (S (S S))) S S S: pair (0, 1) 1
+REFUTED S (S S S S) (S (S (S S))) S S S: pair (0, 1) 1
+REFUTED S S S (S (S (S S)) S) S S S S: pair (1, 2) 1
+REFUTED S (S S) (S (S (S S))) S S S S S: pair (1, 2) 1
+REFUTED S (S S S) (S S) (S (S (S (S S S) S))): pair (0, 1) 1
+REFUTED S (S S (S S)) S (S (S (S (S S)) S) S): pair (0, 1) 1
+REFUTED S (S (S S S)) S (S (S (S (S S)) S) S): pair (0, 1) 2
+REFUTED S (S (S S) S) S (S (S (S (S S)) S) S): pair (0, 1) 1
+REFUTED S (S S S S) S (S (S (S (S S)) S) S): pair (0, 1) 1
+REFUTED S (S S S) (S S) (S (S (S (S (S S)) S))): pair (0, 1) 4
+REFUTED S (S (S S) S) S (S (S (S (S S S) S))): pair (0, 1) 1
+REFUTED S S S (S (S (S S)) S) S (S S S S): pair (0, 1) 1
+REFUTED S (S (S S) S) S (S (S (S (S (S S)) S))): pair (0, 1) 4
+REFUTED S S S (S S) S (S (S (S (S S)) S) S): pair (0, 1) 3
+REFUTED S (S S) (S (S (S S))) S S (S S S S): pair (0, 1) 1
+REFUTED S (S S) S S S (S (S (S (S S)) S) S): pair (0, 1) 3
+REFUTED S S S (S (S (S S)) S) S (S (S (S S))): pair (0, 1) 1
+REFUTED S S S (S (S (S S)) S) S (S (S S S)): pair (0, 1) 1
+REFUTED S S S (S (S (S S)) S) S (S S (S S)): pair (0, 1) 1
+REFUTED S S S (S (S (S S)) S) S (S (S S) S): pair (0, 1) 1
+REFUTED S (S S) (S (S (S S))) S S (S (S (S S))): pair (0, 1) 1
+REFUTED S S S (S (S (S (S S S) S))) (S S S): pair (0, 1) 1
+REFUTED S (S S) (S (S (S S))) S S (S (S S S)): pair (0, 1) 1
+REFUTED S S S (S (S (S (S (S S)) S))) (S S S): pair (0, 1) 3
+REFUTED S (S S) (S (S (S S))) S S (S S (S S)): pair (0, 1) 1
+REFUTED S S S (S (S (S S)) S) S S (S (S S)): pair (0, 1) 1
+REFUTED S (S S) (S (S (S S))) S S (S (S S) S): pair (0, 1) 1
+REFUTED S (S S) (S (S (S S))) S S S (S (S S)): pair (0, 1) 1
+REFUTED S S S (S (S (S S)) S) S S (S S S): pair (0, 1) 1
+REFUTED S (S S) (S (S (S S))) S S S (S S S): pair (0, 1) 1
+REFUTED S (S S) S (S (S (S (S S)) S) S) (S S): pair (0, 1) 1
+REFUTED S S S (S (S (S S)) S) S (S S) (S S): pair (0, 1) 1
+REFUTED S (S S) (S (S (S S))) S S (S S) (S S): pair (0, 1) 1
+REFUTED S (S S S (S (S (S S)) S) S) S (S S): pair (0, 1) 1
+REFUTED S (S (S S) (S (S (S S))) S S) S (S S): pair (0, 1) 1
+REFUTED S S (S S S) (S (S (S S)) S) S (S S): pair (0, 1) 1
+REFUTED S (S (S S)) (S (S (S (S S)) S)) S (S S): pair (0, 1) 1
+REFUTED S S (S S) S (S (S (S S)) S) S (S S): pair (0, 1) 1
+REFUTED S S S S S (S (S (S S)) S) S (S S): pair (0, 1) 1
+REFUTED S (S S S (S (S (S S)) S)) S S (S S): pair (0, 1) 1
+REFUTED S (S S (S S)) (S (S (S S))) S S (S S): pair (0, 1) 1
+REFUTED S (S (S S) (S (S (S S))) S) S S (S S): pair (0, 1) 1
+REFUTED S (S S S S) (S (S (S S))) S S (S S): pair (0, 1) 1
+REFUTED S S S (S (S (S S)) S) S S S (S S): pair (0, 1) 1
+REFUTED S (S S) (S (S (S S))) S S S S (S S): pair (0, 1) 1
+REFUTED S S S (S S S (S (S (S S)) S) S) S: pair (0, 1) 1
+REFUTED S S S (S (S S) (S (S (S S))) S S) S: pair (0, 1) 1
+REFUTED S S (S S) (S (S S) (S (S (S S))) S) S: pair (0, 1) 1
+REFUTED S S (S S) (S S S (S (S (S S)) S)) S: pair (0, 1) 1
+REFUTED S S S S (S S S (S (S (S S)) S)) S: pair (0, 1) 1
+REFUTED S S S S (S (S S) (S (S (S S))) S) S: pair (0, 1) 1
+REFUTED S (S S S) S (S (S (S (S S)) S) S) S: pair (0, 1) 1
+REFUTED S (S (S S)) S (S (S (S S S) (S S))) S: pair (0, 1) 1
+REFUTED S (S (S S)) S (S (S (S (S S)) S) S) S: pair (0, 1) 1
+REFUTED S (S (S (S S) S)) (S (S (S (S S)) S)) S: pair (0, 1) 1
+REFUTED S (S (S S (S S))) (S (S (S (S S)) S)) S: pair (0, 1) 1
+REFUTED S (S (S (S S S))) (S (S (S (S S)) S)) S: pair (0, 1) 2
+REFUTED S (S (S S S S)) (S (S (S (S S)) S)) S: pair (0, 1) 1
+REFUTED S S (S (S (S S))) (S (S (S (S S)) S)) S: pair (0, 1) 1
+REFUTED S (S S S (S (S (S S)) S)) (S (S S)) S: pair (0, 1) 1
+REFUTED S (S S S (S S)) (S (S (S (S S)) S)) S: pair (0, 1) 3
+REFUTED S S S (S (S S)) (S (S (S (S S)) S)) S: pair (0, 1) 3
+REFUTED S (S (S S) S S) (S (S (S (S S)) S)) S: pair (0, 1) 3
+REFUTED S (S S S (S (S (S S)) S)) (S S S) S: pair (0, 1) 1
+REFUTED S (S (S S) (S (S (S S))) S) (S (S S)) S: pair (0, 1) 1
+REFUTED S (S (S S) (S (S (S S))) S) (S S S) S: pair (0, 1) 1
+REFUTED S S S (S (S (S S)) S) S (S (S S)) S: pair (0, 1) 1
+REFUTED S S S (S (S (S S)) S) S (S S S) S: pair (0, 1) 1
+REFUTED S (S S) (S (S (S S))) S S (S (S S)) S: pair (0, 1) 1
+REFUTED S (S S) (S (S (S S))) S S (S S S) S: pair (0, 1) 1
+REFUTED S (S (S S) (S (S (S S))) S S) (S S) S: pair (0, 1) 1
+REFUTED S (S S S (S (S (S S)) S) S) (S S) S: pair (0, 1) 1
+REFUTED S S S (S (S (S S)) S) S S (S S) S: pair (0, 1) 1
+REFUTED S (S S) (S (S (S S))) S S S (S S) S: pair (0, 1) 1
+REFUTED S (S (S S S (S (S (S S)) S) S)) S S: pair (0, 1) 1
+REFUTED S (S (S (S S) (S (S (S S))) S S)) S S: pair (0, 1) 1
+REFUTED S (S (S (S S)) (S (S (S (S S)) S))) S S: pair (0, 1) 1
+REFUTED S (S S (S S) S (S (S (S S)) S)) S S: pair (0, 1) 1
+REFUTED S (S S (S S S) (S (S (S S)) S)) S S: pair (0, 1) 1
+REFUTED S (S S S S S (S (S (S S)) S)) S S: pair (0, 1) 1
+REFUTED S (S (S S S (S (S (S S)) S)) S) S S: pair (0, 1) 1
+REFUTED S (S (S (S S) (S (S (S S))) S) S) S S: pair (0, 1) 1
+REFUTED S (S S S (S (S (S S)) S) S S) S S: pair (0, 1) 1
+REFUTED S (S (S S (S S)) (S (S (S S))) S) S S: pair (0, 1) 1
+REFUTED S (S (S S S S) (S (S (S S))) S) S S: pair (0, 1) 1
+REFUTED S (S (S S) (S (S (S S))) S S S) S S: pair (0, 1) 1
+REFUTED S (S S) (S S S (S (S (S S)) S)) S S: pair (0, 1) 1
+REFUTED S S S (S (S (S S S) (S (S S)))) S S: pair (0, 1) 1
+REFUTED S (S S) (S (S S) (S (S (S S))) S) S S: pair (0, 1) 1
+REFUTED S S S (S S S (S (S (S S)) S)) S S: pair (0, 1) 1
+REFUTED S S S (S (S S) (S (S (S S))) S) S S: pair (0, 1) 1
+REFUTED S (S S) S (S (S (S (S S)) S) S) S S: pair (0, 1) 1
+REFUTED S (S S) S (S (S (S S S) (S S))) S S: pair (0, 1) 1
+REFUTED S (S S S) (S (S S) (S (S (S S)))) S S: pair (0, 1) 1
+REFUTED S (S (S S S)) (S (S (S (S S)) S)) S S: pair (0, 1) 1
+REFUTED S (S (S (S S))) (S (S (S (S S)) S)) S S: pair (0, 1) 1
+REFUTED S S (S (S S)) (S (S (S (S S)) S)) S S: pair (0, 1) 1
+REFUTED S (S S) (S S S) (S (S (S S)) S) S S: pair (0, 1) 1
+REFUTED S (S (S S) (S (S (S S))) S) (S S) S S: pair (0, 1) 1
+REFUTED S (S S S (S (S (S S)) S)) (S S) S S: pair (0, 1) 1
+REFUTED S S S (S (S (S S)) S) S (S S) S S: pair (1, 2) 1
+REFUTED S (S S S (S (S (S S)) S) S) S S S: pair (0, 1) 1
+REFUTED S (S (S S) (S (S (S S))) S S) S S S: pair (0, 1) 1
+REFUTED S (S S) (S (S (S S))) S S (S S) S S: pair (1, 2) 1
+REFUTED S (S (S S)) (S (S (S (S S)) S)) S S S: pair (0, 1) 1
+REFUTED S (S S) (S (S S) (S (S (S S)))) S S S: pair (0, 1) 1
+REFUTED S S (S S S) (S (S (S S)) S) S S S: pair (0, 1) 1
+REFUTED S S (S S) S (S (S (S S)) S) S S S: pair (0, 1) 1
+REFUTED S S S S S (S (S (S S)) S) S S S: pair (0, 1) 1
+REFUTED S (S S S (S (S (S S)) S)) S S S S: pair (1, 2) 1
+REFUTED S (S (S S) (S (S (S S))) S) S S S S: pair (1, 2) 1
+REFUTED S (S S (S S)) (S (S (S S))) S S S S: pair (0, 1) 1
+REFUTED S (S S S S) (S (S (S S))) S S S S: pair (0, 1) 1
+REFUTED S S S (S (S (S S)) S) S S S S S: pair (2, 3) 1
+REFUTED S (S S) (S (S (S S))) S S S S S S: pair (2, 3) 1
+done: {'REFUTED': 151}

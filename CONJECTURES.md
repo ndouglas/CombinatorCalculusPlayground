@@ -10766,3 +10766,17 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    pinned `[propext, Quot.sound]`: a non-joinable later pair at distance `p`, or two normalizing later items with
    different normal forms, refutes `E_j ~ E_{j+p}`. The second needs no heuristic; the first inherits the necessity
    theorem and the hnf cap from the lazy comparison. Notes §18. The 13-leaf verification is running on lefford.
+
+### Stage 425: THE 13-LEAF ROW — 117 SURVIVORS, 151 OVER BUDGET, FIVE DEEP STREAMS WITH THE 12-LEAF JUMP DEPTHS
+
+ · Census ≤ 13 leaves (lefford, 28 guarded workers, 3 h 10 min): 65,794 no-hnf; 7,781 literal repeats; 2,730
+   coarse-periodic; 117 lazy-periodic survivors at budget 1,000; 151 over the 20M-node scratch budget.
+ · Deep examination at budget 10,000: 102 separate inside their blocks; the 15 open terms are five streams by item
+   sizes — three are the 12-leaf period-4 streams under extra wrappers (trailing `S`, tail `(S S) (S (S S) (S S))`,
+   one more `S`), separating at the 12-leaf depths to the digit (24,003/24,496 and 272,775/272,902); one is the §17
+   period-1 candidate as period 3 (24,363 and 273,155); one is new, a period-3 countdown with `−12` drift and `+66`
+   refills, separating at 63,297 across its first jump and agreeing to 400,000 across its second (4M run pending).
+ · All 151 over-budget terms refuted for periods 1–8: normal-form inequality (10 fully, 141 partly), early-pair lazy
+   separation at depth ≤ 10 for the rest (`stage425_budget.py`), period 1 independently for all 151.
+ · The 13-leaf row is closed at the examined starts and periods, modulo the one pending pair. Separation depth is a
+   property of the stream, not the term: no new slow streams appeared, only the old ones re-wrapped. Notes §19.

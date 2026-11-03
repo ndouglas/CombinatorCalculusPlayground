@@ -9272,3 +9272,16 @@ incremental value.
 
 - Pinned the two refutation certificates the censuses use, so that every "no recurrence" verdict of the day is Theorem
   C plus a computed separation. Launched the 13-leaf lazy-periodic verification on lefford (28 guarded workers).
+
+## 2026-11-03 — Stage 425: the 13-leaf row
+
+- Census done (3 h 10 min, 28 workers, 136 GB free throughout): 117 survivors, 151 over budget. The batch deep
+  examination took 100 s; the hard cases are five streams, three of them the 12-leaf streams re-wrapped, with the
+  same separation nodes to the digit. One new period-3 stream (`S (S (S (S S)) (S (S S))) (S S S) (S S)`) separates
+  across its first jump at 63,297 and is being compared across its second at 4M nodes.
+- Over-budget terms: the normal-form refuter and a new early-pair closer (`stage425_budget.py`) together refute every
+  period ≤ 8 for all 151; the period-1 script agrees independently.
+- Lesson: a 30-pair job launched from an inline ssh command died silently with 7 results missing when the ssh session
+  ended; relaunched from a script file (`setsid nohup sh run.sh`) and all 7 separated. Long jobs go in a script file.
+- Scripts gained a leaf-count argument (`stage422_fastfamily.py`, `stage423_period1.py`); new `stage425_jumps.py`
+  (locates size jumps, emits pair specs) and `stage425_budget.py`.
