@@ -109,3 +109,35 @@ def test_sigterm_terminates_workers(tmp_path):
 
 def test_import_from_probes_dir_and_repo_root():
     subprocess.run([sys.executable, "-c", "import poolguard"], cwd=PROBES, check=True)
+
+
+def test_stage413_memo_bounded(monkeypatch):
+    import stage413_inf as M
+    monkeypatch.setattr(M, "MEMO_LIMIT", 1000)
+    M.reset()
+    allt = [t for n in range(1, 10) for t in M.terms(n)]
+    peak = 0
+    div = []
+    for t in allt:
+        if M.nf(t) is None: div.append(t)
+        peak = max(peak, len(M._nf), len(M._h))
+    for t in div[:40]:
+        M.INF(t, 3)
+        peak = max(peak, len(M._nf), len(M._h))
+    assert len(allt) > 1000  # without clearing, _nf alone would exceed the limit
+    assert peak <= 1000
+    sample = allt[::97]
+    cached = [(M.nf(t), M.hnf(t)) for t in sample]
+    M.reset()
+    assert cached == [(M.nf(t), M.hnf(t)) for t in sample]
+
+
+def test_stage416_classify_resets():
+    import stage416_hc as H
+    H.init(7)
+    ts = [t for n in range(1, 8) for t in H.terms(n)]
+    for t in ts[::50]:
+        H.classify(t)
+    H.classify(H.S)  # allocates nothing, so what is left is what its reset() failed to drop
+    assert len(H.L) == H.BASE[0]
+    assert H.APPD == {}

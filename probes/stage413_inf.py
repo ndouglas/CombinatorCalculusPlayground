@@ -8,6 +8,10 @@ import sys, itertools
 from stage412_conv_probe import S, terms, spine, unspine, head_step, show, leaves, lo_step
 sys.setrecursionlimit(1000000)
 NF_STEPS, NF_SIZE, HCAP = 3000, 400, 300
+MEMO_LIMIT = 500_000  # cache entries per dict; clearing only costs recomputation, never changes results
+def _memo(d, k, v):
+    if len(d) >= MEMO_LIMIT: d.clear()
+    d[k] = v; return v
 _nf = {}
 def nf(t):
     """normal form, or None if the LO run exceeds caps (treated as divergent — heuristic as in every census here)"""
@@ -15,19 +19,20 @@ def nf(t):
     u = t
     for _ in range(NF_STEPS):
         v = lo_step(u)
-        if v is None: _nf[t] = u; return u
-        if leaves(v) > NF_SIZE: _nf[t] = None; return None
+        if v is None: return _memo(_nf, t, u)
+        if leaves(v) > NF_SIZE: return _memo(_nf, t, None)
         u = v
-    _nf[t] = None; return None
+    return _memo(_nf, t, None)
 _h = {}
 def hnf(t):
     if t in _h: return _h[t]
     u = t
     for _ in range(HCAP):
         v = head_step(u)
-        if v is None: _h[t] = u; return u
+        if v is None: return _memo(_h, t, u)
         u = v
-    _h[t] = None; return None
+    return _memo(_h, t, None)
+def reset(): _nf.clear(); _h.clear()
 def head_items(t, K):
     """spine-length profile and the stack at each step"""
     us = [t]; u = t
