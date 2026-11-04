@@ -9304,4 +9304,5 @@ incremental value.
   from script files without incident. Ten streams among 64 open terms; the known streams reappear re-wrapped with
   identical separation depths, confirming that depth is a property of the stream.
 - First period-5 stream, and the first pair to agree through 4M nodes. Growth ×1.3 per period, not a countdown.
-  If it does not separate with the remaining pairs or by normal forms, it becomes the object to study.
+  If it does not separate with the remaining pairs or by normal forms, it becomes the object to study.- Closed: the period-5 stream's lead items across refills separate at 1,729 and 18,351 nodes; the companions that
+  agreed to 4M carry the same numeral under larger wrappers. The jump locator should emit lead pairs first.

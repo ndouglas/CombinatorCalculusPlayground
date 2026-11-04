@@ -10805,3 +10805,5 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
  · OPEN: `S (S (S S) (S S)) (S S S) (S (S S) (S S))`, period 5 from item 26, blocks growing ×1.3 per period; its pair
    `(26, 31)` agrees to 4,000,000 lazy nodes — the deepest agreement so far. Further pairs and a normal-form check
    running. Notes §21.
+ · Addendum: the period-5 stream's lead refill pairs separate at nodes 1,729 and 18,351 (`(25,30)`, `(45,50)`); by Theorem C
+   no engine recurrence `E_j ~ E_{j+5}` with `j < 45`. THE 14-LEAF ROW IS CLOSED. Lesson: compare lead items across refills.

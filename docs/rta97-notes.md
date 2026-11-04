@@ -788,3 +788,12 @@ period-4 streams of §17, with the lead item followed by four companions of size
 `(26, 31)` straddles the refill `41 → 51`, so it is a first-jump pair, and it costs more than 4M nodes where the
 period-4 streams' first jumps cost 24k: the countdown is already four blocks long at item 26, and the separation
 depth grows with the height of the numeral towers compared. No item normalizes within the caps.
+
+**Addendum (the period-5 stream closes).** The lead pairs across the refills separate at once: `(25, 30)` (sizes
+41/51) at lazy node **1,729** and `(45, 50)` (sizes 45/57) at node **18,351** (`stage427_p5_deep.out`,
+`stage427_p5_14.out`), while every companion pair `(i, i+5)` for `27 ≤ i ≤ 36` agrees to 400,000 and `(26, 31)` to
+4,000,000. By Theorem C (`IsStream.no_recurrence_of_not_joinable`) the separated pair `(45, 50)` refutes every engine
+recurrence `E_j ~ E_{j+5}` with `j < 45` — in particular the candidate from item 26 — so the 14-leaf row is closed
+with no engine recurrence at the examined starts and periods. Lesson for the pipeline: across a refill, compare the
+LEAD items of the two blocks (the smallest, the bare countdown numerals), not the first index of the jump block —
+the companions carry the same numeral under larger wrappers and separate only orders of magnitude deeper.
