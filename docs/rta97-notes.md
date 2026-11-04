@@ -738,3 +738,44 @@ top termination" — both paper-level facts are now named hypotheses rather than
 the census certificates of §18 apply to the descent of any term, not only to a stream handed in as data. The
 oracle is honest about where classical reasoning sits: an hnf oracle exists by excluded middle and nothing else;
 a decision procedure for hnf would make it computable, but none is needed for the theorems.
+
+## 21. The 14-leaf row: ten streams, one period-5 newcomer (Stage 427)
+
+The 14-leaf verification (`stage416_verify_14.out`, lefford, 28 guarded workers, 13 h 30 min): 251,409 no-hnf terms
+with ≤ 14 leaves, 36,274 literal repeats, 10,736 coarse-periodic candidates, **522 lazy-periodic survivors** at
+budget 1,000, **575 over** the 20M-node scratch budget. The batch deep examination (`stage422_deep_14.out`, budget
+10,000, 8 pairs) separates 458 of the 522 in 409 s; the 64 that agree are, by item sizes, ten streams:
+
+| stream (representative) | period | terms | first jump | second jump |
+|---|---|---|---|---|
+| `S (S (S (S S S S))) (S (S S)) (S S)` (12-leaf, §17) | 4 | 26 | 24,496 | 272,902 |
+| `S (S (S (S (S S) S))) (S (S S)) (S S)` (12-leaf) | 4 | 15 | 24,003 | 272,775 |
+| `S (S (S S (S (S S)))) (S (S S)) (S S)` (12-leaf) | 4 | 9 (+1 with a two-item prelude) | 24,496 | 272,902 |
+| `S (S (S (S S)) (S (S S))) (S S S) (S S)` (13-leaf, §19) | 3 | 5 | 63,297 | 741,223 |
+| `S (S (S (S (S S) (S S)))) (S (S S)) (S S)` (13-leaf) | 3 | 3 | 24,363 | 273,155 |
+| `S (S S S S) (S S) (S S (S (S S) (S S)))` | 3 | 2 | 10,429 / 18,351 | 92,369 |
+| `S (S (S S S)) (S S) (S S (S (S S) (S S)))` | 3 | 1 | separates | separates |
+| `S (S (S (S S)) (S (S S))) (S S S S) (S S)` | 3 | 1 | separates | separates |
+| `S (S (S S) (S S)) (S S S) (S (S S) (S S))` | **5** | 1 | **agrees to 4,000,000** | — |
+
+(`stage425_jumps_14.out`, `stage425_pairs_14.out`, `stage425_pairs2_14.out`.) Fifty of the 64 are the three
+12-leaf streams under one more wrapper — a trailing `S` or `(S S)`, the tail `(S S) (S (S S) (S S))`, an extra
+`S` in the wrapper, or `S (S (S (…) (S (S S)))) S S` — and separate at the 12-leaf nodes to the digit; eight are the
+two 13-leaf streams, likewise. The prelude variant `S (S (S S (S S (S (S S))))) (S (S S)) (S S)` (sizes `57, 33 |
+53, 50, 85, 47 | …`) needs 1,757,784 nodes for its prelude pair `(0, 4)` and the 12-leaf depths afterwards. Three
+period-3 streams are new and shallow. The 575 over-budget terms are closed as at 13 leaves: normal-form inequality
+refutes every period ≤ 8 for 68, the early-pair closer refutes the remaining periods for the other 507 (deepest
+pair at node ≤ 10), and the period-1 check refutes period 1 for all 575 independently.
+
+**The period-5 stream.** `S (S (S S) (S S)) (S S S) (S (S S) (S S))`, lazy-periodic with period 5 from item 26,
+sizes `134, 450, 266, 80, 51 | 174, 586, 346, 104, 65 | …` — blocks growing by ×1.3 per period rather than drifting
+down and refilling. Its "first jump" pair `(26, 31)` agrees to 4,000,000 lazy nodes (1,076 s), the deepest
+agreement of any pair in the project so far; the ×11 law has no first-jump datum to extrapolate from. The
+remaining pairs of its first block and a normal-form check of its early items are being run. Until it separates it
+is the only candidate engine recurrence open at 14 leaves.
+
+**Verdict of the row (modulo the period-5 stream).** Adding the fourteenth leaf multiplied the no-hnf population
+by 3.8 and the lazy-periodic survivors by 4.5, but produced only three shallow new streams and one deep one;
+58 of the 64 deep survivors are re-wrappings of the 12- and 13-leaf streams with identical separation depths.
+Every engine recurrence `E_j ~ E_{j+p}` at the examined starts and periods is refuted by Theorem C, except possibly
+in the period-5 stream.

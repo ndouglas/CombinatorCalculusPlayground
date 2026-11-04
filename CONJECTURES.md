@@ -10793,3 +10793,15 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    (Theorem C for terms). All `[propext, Quot.sound]`; no choice — the oracle is a parameter, sequences are built
    by recursion, the stop index by a `WellFounded.fix` least-witness search (`findLeast`). Notes §20.
  · Open as before: C30, C31, RTA #97. The 14-leaf census is running on lefford.
+
+### Stage 427: THE 14-LEAF ROW — 522 SURVIVORS, 575 OVER BUDGET, TEN STREAMS, A PERIOD-5 STREAM AGREEING TO 4M NODES
+
+ · Census ≤ 14 leaves (lefford, 13 h 30 min): 251,409 no-hnf; 36,274 literal repeats; 10,736 coarse-periodic; 522
+   lazy-periodic survivors at budget 1,000; 575 over budget. Deep examination: 458 separate at budget 10,000; the 64
+   open terms are ten item-size streams, 58 of them the five 12/13-leaf streams re-wrapped (same separation nodes to
+   the digit), three new shallow period-3 streams, and one new period-5 stream.
+ · 127 of 128 first/second-jump pairs separate (`stage425_pairs_14.out`, `stage425_pairs2_14.out`); the prelude pair
+   of a shifted copy of the 53-stream needs 1,757,784 nodes. All 575 over-budget terms refuted for periods 1–8.
+ · OPEN: `S (S (S S) (S S)) (S S S) (S (S S) (S S))`, period 5 from item 26, blocks growing ×1.3 per period; its pair
+   `(26, 31)` agrees to 4,000,000 lazy nodes — the deepest agreement so far. Further pairs and a normal-form check
+   running. Notes §21.

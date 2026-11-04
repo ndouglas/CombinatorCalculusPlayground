@@ -9297,3 +9297,11 @@ incremental value.
   termination, Theorem 14) and the oracle's existence. The census certificates therefore speak about the descent
   of any term.
 - 14-leaf census running on lefford (launched from a script file this time).
+
+## 2026-11-04 — Stage 427: the 14-leaf row
+
+- Census 13 h 30 min; the pipeline (deep → jumps → pairs at 400k → 4M; fastfamily → budget closer → period-1) ran
+  from script files without incident. Ten streams among 64 open terms; the known streams reappear re-wrapped with
+  identical separation depths, confirming that depth is a property of the stream.
+- First period-5 stream, and the first pair to agree through 4M nodes. Growth ×1.3 per period, not a countdown.
+  If it does not separate with the remaining pairs or by normal forms, it becomes the object to study.
