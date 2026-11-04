@@ -30,5 +30,10 @@ if __name__ == '__main__':
         for s, st, p, sizes, jumps in pl.imap_unordered(exam, jobs, chunksize=1):
             print(f"{s} (s={st}, p={p}): sizes {sizes}", flush=True)
             print(f"  jump pairs {[(i, i + p) for i in jumps]}", flush=True)
-            for i in jumps[:3]: specs.append(f"{s}|{i}|{p}")
+            # Stage 427 lesson: across a refill compare the LEAD items (smallest of the block) first — the
+            # companions carry the same numeral under larger wrappers and separate orders of magnitude deeper.
+            blocks = [i for k, i in enumerate(jumps) if k == 0 or jumps[k - 1] + 1 != i]
+            leads = [min(range(i, min(i + p, len(sizes) - p)), key=lambda j: sizes[j]) for i in blocks]
+            print(f"  lead pairs {[(i, i + p) for i in leads]}", flush=True)
+            for i in leads[:3]: specs.append(f"{s}|{i}|{p}")
     print("PAIRS " + " ".join(f'"{x}"' for x in specs), flush=True)
