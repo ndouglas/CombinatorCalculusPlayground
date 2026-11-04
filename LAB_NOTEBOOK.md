@@ -9306,3 +9306,7 @@ incremental value.
 - First period-5 stream, and the first pair to agree through 4M nodes. Growth ×1.3 per period, not a countdown.
   If it does not separate with the remaining pairs or by normal forms, it becomes the object to study.- Closed: the period-5 stream's lead items across refills separate at 1,729 and 18,351 nodes; the companions that
   agreed to 4M carry the same numeral under larger wrappers. The jump locator should emit lead pairs first.
+- The silent pool death (results missing, no traceback, no `done`) did not reproduce: the eight missing pairs rerun
+  under identical settings completed with exit 0 (`stage427_p5b_14.out`); poolguard now logs parent SIGTERM and
+  parent-gone exits so a third occurrence leaves a trace. Three companion pairs inside the countdown separate at
+  197,583–377,759 nodes, so even within-countdown companions separate eventually; the leads across a refill are fastest.
