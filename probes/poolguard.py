@@ -57,6 +57,7 @@ def _watchdog(parent_pid, cap):
     while True:
         time.sleep(POLL)
         if os.getppid() != parent_pid:
+            print(f"poolguard: worker {os.getpid()} exiting, parent {parent_pid} is gone", file=sys.stderr, flush=True)
             os._exit(1)  # parent is gone, nobody is waiting for results
         if not _in_task or _tripped or _baseline is None:
             continue
@@ -104,6 +105,7 @@ class _Guarded:
 
 
 def _term(signum, frame):
+    print(f"poolguard: parent {os.getpid()} received SIGTERM, terminating the pool", file=sys.stderr, flush=True)
     raise SystemExit(143)  # unwinds `with Pool(...)` so workers get terminated
 
 
