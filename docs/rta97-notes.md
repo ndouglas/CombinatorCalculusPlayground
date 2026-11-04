@@ -797,3 +797,9 @@ recurrence `E_j ~ E_{j+5}` with `j < 45` — in particular the candidate from it
 with no engine recurrence at the examined starts and periods. Lesson for the pipeline: across a refill, compare the
 LEAD items of the two blocks (the smallest, the bare countdown numerals), not the first index of the jump block —
 the companions carry the same numeral under larger wrappers and separate only orders of magnitude deeper.
+
+**Addendum 2 (the companion pair finally separates).** Run to a 40M-node budget, `(26, 31)` (sizes 134/174) separates
+at lazy node **13,552,813** after 5,684 s (`stage427_p5_deep.out`) — 7,800× deeper than its lead pair `(25, 30)` at
+1,729. The same numeral refill, read through a wrapper 3.3× the lead's size, costs four orders of magnitude more to
+tell apart: the companion is not a different kind of witness, only a far costlier reading of the same one. No pair of
+the period-5 stream agrees any more; the lead-pair rule is now also an efficiency statement with a measured constant.

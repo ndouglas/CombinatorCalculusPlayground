@@ -9310,3 +9310,6 @@ incremental value.
   under identical settings completed with exit 0 (`stage427_p5b_14.out`); poolguard now logs parent SIGTERM and
   parent-gone exits so a third occurrence leaves a trace. Three companion pairs inside the countdown separate at
   197,583–377,759 nodes, so even within-countdown companions separate eventually; the leads across a refill are fastest.
+- The 40M-node run of the companion refill pair `(26, 31)` separates at node 13,552,813 (1 h 35 min): the same refill
+  the lead pair `(25, 30)` witnesses at 1,729, read through a 3.3× wrapper, costs 7,800× more. Every pair of the
+  period-5 stream now separates; the lead-pair rule has a measured constant.

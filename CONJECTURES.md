@@ -10807,3 +10807,5 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    running. Notes §21.
  · Addendum: the period-5 stream's lead refill pairs separate at nodes 1,729 and 18,351 (`(25,30)`, `(45,50)`); by Theorem C
    no engine recurrence `E_j ~ E_{j+5}` with `j < 45`. THE 14-LEAF ROW IS CLOSED. Lesson: compare lead items across refills.
+ · Addendum 2: the companion pair `(26,31)` separates too, at node 13,552,813 (5,684 s, 40M budget;
+   `stage427_p5_deep.out`) — 7,800× deeper than its lead pair. No pair of the period-5 stream agrees.

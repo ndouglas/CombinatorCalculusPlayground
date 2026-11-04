@@ -1,2 +1,4 @@
 2 pairs, K=400, budget 40000000
 SEPARATED S (S (S S) (S S)) (S S S) (S (S S) (S S)) (25, 30) sizes 41/51: ('differs', 1729) 1s
+SEPARATED S (S (S S) (S S)) (S S S) (S (S S) (S S)) (26, 31) sizes 134/174: ('differs', 13552813) 5684s
+done
