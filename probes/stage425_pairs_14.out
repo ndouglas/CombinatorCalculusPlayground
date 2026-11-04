@@ -1,0 +1,130 @@
+128 pairs, K=400, budget 400000
+SEPARATED S (S (S S (S (S S)))) (S (S S)) (S S) (4, 8) sizes 51/59: ('differs', 24496) 11s
+SEPARATED S (S S (S (S S))) (S S) (S (S S) (S S)) (4, 8) sizes 51/59: ('differs', 24496) 11s
+SEPARATED S (S (S (S (S S) S))) (S (S S)) (S S) (12, 16) sizes 65/73: ('differs', 24003) 11s
+SEPARATED S (S (S (S S S S))) (S (S S)) (S S) (5, 9) sizes 63/71: ('differs', 24496) 12s
+SEPARATED S (S (S (S S) S)) (S S) (S (S S) (S S)) (12, 16) sizes 65/73: ('differs', 24003) 11s
+SEPARATED S (S (S (S S (S S)))) (S (S S)) (S S) (5, 9) sizes 63/71: ('differs', 24496) 12s
+SEPARATED S (S (S S (S S))) (S S) (S (S S) (S S)) (5, 9) sizes 63/71: ('differs', 24496) 12s
+SEPARATED S (S (S (S S)) (S (S S))) (S S S) (S S) (27, 30) sizes 189/255: ('differs', 63297) 21s
+SEPARATED S (S (S (S (S S) (S S)))) (S (S S)) (S S) (3, 6) sizes 45/53: ('differs', 24363) 11s
+SEPARATED S (S (S S (S (S S)))) (S (S S)) (S S) S (5, 9) sizes 51/59: ('differs', 24496) 11s
+SEPARATED S (S (S S S S)) (S S) (S (S S) (S S)) (5, 9) sizes 63/71: ('differs', 24496) 11s
+SEPARATED S (S (S (S (S (S S)) S))) (S (S S)) (S S) (11, 15) sizes 65/73: ('differs', 24003) 11s
+SEPARATED S (S (S (S S S S))) (S (S S)) (S S) S (6, 10) sizes 63/71: ('differs', 24496) 11s
+SEPARATED S (S (S (S (S S) S))) (S (S S)) (S S) S (13, 17) sizes 65/73: ('differs', 24003) 11s
+SEPARATED S (S (S S)) (S (S S)) (S S) (S (S S) S S) (27, 30) sizes 189/255: ('differs', 63297) 19s
+SEPARATED S (S (S (S S (S S)))) (S (S S)) (S S) S (6, 10) sizes 63/71: ('differs', 24496) 11s
+SEPARATED S (S S (S (S S))) (S S) (S (S S) (S S)) (16, 20) sizes 55/65: ('differs', 272902) 98s
+SEPARATED S (S (S S (S (S S)))) (S (S S)) (S S) (16, 20) sizes 55/65: ('differs', 272902) 99s
+SEPARATED S (S (S S (S S))) (S S) (S (S S) (S S)) (17, 21) sizes 67/77: ('differs', 272902) 104s
+SEPARATED S (S (S (S S) S)) (S S) (S (S S) (S S)) (24, 28) sizes 69/79: ('differs', 272775) 104s
+SEPARATED S (S (S (S S (S S)))) (S (S S)) (S S) (17, 21) sizes 67/77: ('differs', 272902) 104s
+SEPARATED S (S (S (S S S S))) (S (S S)) (S S) (17, 21) sizes 67/77: ('differs', 272902) 105s
+SEPARATED S (S (S (S (S S) S))) (S (S S)) (S S) (24, 28) sizes 69/79: ('differs', 272775) 105s
+SEPARATED S (S (S (S (S S) (S S)))) (S (S S)) (S S) (12, 15) sizes 49/59: ('differs', 273155) 98s
+SEPARATED S (S (S S S)) (S S) (S S (S (S S) (S S))) (1, 4) sizes 73/81: ('differs', 24363) 12s
+SEPARATED S (S (S S S S)) (S S) (S (S S) (S S)) (17, 21) sizes 67/77: ('differs', 272902) 103s
+SEPARATED S (S S S S) (S S) (S S (S (S S) (S S))) (0, 3) sizes 57/65: ('differs', 24363) 12s
+SEPARATED S (S S (S S)) (S S) (S S (S (S S) (S S))) (0, 3) sizes 57/65: ('differs', 24363) 11s
+SEPARATED S (S (S S) (S S)) (S S S) (S (S S) (S S)) (45, 50) sizes 45/57: ('differs', 18351) 6s
+SEPARATED S (S (S (S (S (S S)) S))) (S (S S)) (S S) (23, 27) sizes 69/79: ('differs', 272775) 105s
+SEPARATED S (S (S (S S)) (S (S S))) (S S S S) (S S) (27, 30) sizes 93/125: ('differs', 10429) 3s
+SEPARATED S (S (S (S (S S)) S)) (S S) (S (S S) (S S)) (11, 15) sizes 65/73: ('differs', 24003) 11s
+SEPARATED S (S (S S (S (S S)))) (S (S S)) (S S) S (17, 21) sizes 55/65: ('differs', 272902) 101s
+AGREE S (S (S (S S)) (S (S S))) (S S S) (S S) (42, 45) sizes 207/285: ('agree', 400000) 122s
+SEPARATED S (S (S (S S S S))) (S (S S)) (S S) S (18, 22) sizes 67/77: ('differs', 272902) 104s
+SEPARATED S (S (S (S (S S) S))) (S (S S)) (S S) S (25, 29) sizes 69/79: ('differs', 272775) 105s
+SEPARATED S (S (S (S S) (S S))) (S S) (S (S S) (S S)) (3, 6) sizes 45/53: ('differs', 24363) 10s
+SEPARATED S (S (S (S (S (S (S S))) S))) (S (S S)) (S S) (14, 18) sizes 65/73: ('differs', 24003) 11s
+SEPARATED S (S (S S)) (S (S S)) (S S) (S S S (S S)) (27, 30) sizes 189/255: ('differs', 63297) 20s
+SEPARATED S (S (S (S S (S (S S)) S))) (S (S S)) (S S) (15, 19) sizes 65/73: ('differs', 24003) 11s
+SEPARATED S (S (S (S S)) (S (S S))) (S S S S) (S S) (42, 45) sizes 101/139: ('differs', 92369) 21s
+SEPARATED S (S (S S (S S (S (S S))))) (S (S S)) (S S) (6, 10) sizes 51/59: ('differs', 24496) 11s
+SEPARATED S (S (S (S S S S (S S)))) (S (S S)) (S S) (6, 10) sizes 63/71: ('differs', 24496) 11s
+SEPARATED S (S (S (S S (S S) S S))) (S (S S)) (S S) (8, 12) sizes 63/71: ('differs', 24496) 11s
+AGREE S (S (S S)) (S (S S)) (S S) (S (S S) S S) (42, 45) sizes 207/285: ('agree', 400000) 119s
+SEPARATED S (S (S (S S (S (S S) S)))) (S (S S)) (S S) (15, 19) sizes 65/73: ('differs', 24003) 11s
+SEPARATED S (S (S (S S (S S S) S))) (S (S S)) (S S) (8, 12) sizes 63/71: ('differs', 24496) 11s
+SEPARATED S (S (S (S S (S S)))) (S (S S)) (S S) S (18, 22) sizes 67/77: ('differs', 272902) 105s
+SEPARATED S (S (S (S S (S S (S S))))) (S (S S)) (S S) (8, 12) sizes 63/71: ('differs', 24496) 11s
+SEPARATED S (S (S (S (S S))) (S (S S))) (S S S) (S S) (25, 28) sizes 189/255: ('differs', 63297) 20s
+SEPARATED S (S S S S) (S S) (S S (S (S S) (S S))) (9, 12) sizes 61/71: ('differs', 273155) 106s
+SEPARATED S (S S (S S)) (S S) (S S (S (S S) (S S))) (9, 12) sizes 61/71: ('differs', 273155) 107s
+SEPARATED S (S (S S S)) (S S) (S S (S (S S) (S S))) (10, 13) sizes 77/87: ('differs', 273155) 117s
+SEPARATED S (S (S (S (S S)) S)) (S S) (S (S S) (S S)) (23, 27) sizes 69/79: ('differs', 272775) 104s
+SEPARATED S (S (S (S S) (S S))) (S S) (S (S S) (S S)) (12, 15) sizes 49/59: ('differs', 273155) 98s
+SEPARATED S (S (S (S S (S S) (S S)))) (S (S S)) (S S) (6, 10) sizes 63/71: ('differs', 24496) 11s
+AGREE S (S (S S) (S S)) (S S S) (S (S S) (S S)) (26, 31) sizes 134/174: ('agree', 400000) 117s
+SEPARATED S (S (S (S S S S S S))) (S (S S)) (S S) (8, 12) sizes 63/71: ('differs', 24496) 11s
+SEPARATED S (S (S (S (S (S (S S))) S))) (S (S S)) (S S) (26, 30) sizes 69/79: ('differs', 272775) 105s
+SEPARATED S (S S S (S S (S (S S)))) (S (S S)) (S S) (8, 12) sizes 51/59: ('differs', 24496) 11s
+SEPARATED S (S (S (S S (S (S S)) S))) (S (S S)) (S S) (27, 31) sizes 69/79: ('differs', 272775) 104s
+SEPARATED S (S (S (S (S S S) S S))) (S (S S)) (S S) (6, 10) sizes 63/71: ('differs', 24496) 11s
+AGREE S (S (S S)) (S (S S)) (S S) (S S S (S S)) (42, 45) sizes 207/285: ('agree', 400000) 122s
+SEPARATED S (S (S S (S (S S S S)))) (S (S S)) (S S) (7, 11) sizes 63/71: ('differs', 24496) 11s
+SEPARATED S (S (S (S S S S (S S)))) (S (S S)) (S S) (18, 22) sizes 67/77: ('differs', 272902) 103s
+SEPARATED S (S (S S (S (S S (S S))))) (S (S S)) (S S) (7, 11) sizes 63/71: ('differs', 24496) 11s
+SEPARATED S (S (S (S S (S S) S S))) (S (S S)) (S S) (20, 24) sizes 67/77: ('differs', 272902) 105s
+SEPARATED S (S (S (S S (S S S S)))) (S (S S)) (S S) (8, 12) sizes 63/71: ('differs', 24496) 11s
+SEPARATED S (S (S S (S (S (S S) S)))) (S (S S)) (S S) (14, 18) sizes 65/73: ('differs', 24003) 11s
+SEPARATED S (S (S (S S (S (S S) S)))) (S (S S)) (S S) (27, 31) sizes 69/79: ('differs', 272775) 105s
+SEPARATED S (S (S S (S (S S)))) (S (S S)) (S S) (S S) (5, 9) sizes 51/59: ('differs', 24496) 11s
+SEPARATED S (S (S (S S (S S S) S))) (S (S S)) (S S) (20, 24) sizes 67/77: ('differs', 272902) 103s
+SEPARATED S (S (S (S (S S) S))) (S (S S)) (S S) (S S) (13, 17) sizes 65/73: ('differs', 24003) 11s
+SEPARATED S (S (S (S S (S S)))) (S (S S)) (S S) (S S) (6, 10) sizes 63/71: ('differs', 24496) 11s
+AGREE S (S (S S (S S (S (S S))))) (S (S S)) (S S) (0, 4) sizes 57/85: ('agree', 400000) 142s
+SEPARATED S (S (S (S S (S (S S)))) (S (S S))) S (S S) (5, 9) sizes 51/59: ('differs', 24496) 10s
+SEPARATED S (S (S (S S (S S (S S))))) (S (S S)) (S S) (20, 24) sizes 67/77: ('differs', 272902) 105s
+SEPARATED S (S S (S (S S))) (S S) (S (S S) (S S)) S (5, 9) sizes 51/59: ('differs', 24496) 11s
+SEPARATED S (S (S (S (S S (S S)))) (S (S S))) S (S S) (6, 10) sizes 63/71: ('differs', 24496) 11s
+SEPARATED S (S (S (S (S S S S))) (S (S S))) S (S S) (6, 10) sizes 63/71: ('differs', 24496) 12s
+SEPARATED S (S (S (S S (S S) (S S)))) (S (S S)) (S S) (18, 22) sizes 67/77: ('differs', 272902) 105s
+SEPARATED S (S S S (S S (S (S S)))) (S (S S)) (S S) (20, 24) sizes 55/65: ('differs', 272902) 98s
+AGREE S (S (S (S (S S))) (S (S S))) (S S S) (S S) (40, 43) sizes 207/285: ('agree', 400000) 125s
+SEPARATED S (S (S (S S S S S S))) (S (S S)) (S S) (20, 24) sizes 67/77: ('differs', 272902) 104s
+SEPARATED S (S (S S S S)) (S S) (S (S S) (S S)) S (6, 10) sizes 63/71: ('differs', 24496) 11s
+SEPARATED S (S (S (S (S S S) S S))) (S (S S)) (S S) (18, 22) sizes 67/77: ('differs', 272902) 105s
+SEPARATED S (S (S (S S) S)) (S S) (S (S S) (S S)) S (13, 17) sizes 65/73: ('differs', 24003) 11s
+SEPARATED S (S (S S (S (S S S S)))) (S (S S)) (S S) (19, 23) sizes 67/77: ('differs', 272902) 104s
+SEPARATED S (S (S S (S (S S (S S))))) (S (S S)) (S S) (19, 23) sizes 67/77: ('differs', 272902) 104s
+SEPARATED S (S (S (S (S (S S) S))) (S (S S))) S (S S) (13, 17) sizes 65/73: ('differs', 24003) 11s
+SEPARATED S (S (S (S S (S S S S)))) (S (S S)) (S S) (20, 24) sizes 67/77: ('differs', 272902) 104s
+SEPARATED S (S (S (S (S S) (S S)))) (S (S S)) (S S) S (4, 7) sizes 45/53: ('differs', 24363) 11s
+SEPARATED S (S (S S (S (S S)))) (S (S S)) (S S) (S S) (17, 21) sizes 55/65: ('differs', 272902) 97s
+SEPARATED S (S (S S (S (S (S S) S)))) (S (S S)) (S S) (26, 30) sizes 69/79: ('differs', 272775) 105s
+SEPARATED S (S (S S (S S))) (S S) (S (S S) (S S)) S (6, 10) sizes 63/71: ('differs', 24496) 11s
+SEPARATED S (S (S (S S)) (S (S S))) (S S S) (S S) S (28, 31) sizes 189/255: ('differs', 63297) 21s
+SEPARATED S (S (S (S (S (S S)) S))) (S (S S)) (S S) S (12, 16) sizes 65/73: ('differs', 24003) 11s
+SEPARATED S (S (S (S (S S) S))) (S (S S)) (S S) (S S) (25, 29) sizes 69/79: ('differs', 272775) 109s
+SEPARATED S (S (S (S (S (S S (S S)))) (S (S S)))) S S (6, 10) sizes 63/71: ('differs', 24496) 11s
+SEPARATED S (S (S (S S (S S)))) (S (S S)) (S S) (S S) (18, 22) sizes 67/77: ('differs', 272902) 104s
+SEPARATED S (S (S (S (S (S (S S) S))) (S (S S)))) S S (13, 17) sizes 65/73: ('differs', 24003) 11s
+SEPARATED S (S (S (S S (S (S S)))) (S (S S))) S (S S) (17, 21) sizes 55/65: ('differs', 272902) 99s
+SEPARATED S (S S (S (S S))) (S S) (S (S S) (S S)) S (17, 21) sizes 55/65: ('differs', 272902) 99s
+SEPARATED S (S (S (S S S S))) (S (S S)) (S S) (S S) (6, 10) sizes 63/71: ('differs', 24496) 11s
+SEPARATED S (S (S (S (S (S S S S))) (S (S S)))) S S (6, 10) sizes 63/71: ('differs', 24496) 11s
+SEPARATED S (S (S (S S S S))) (S (S S)) (S S) S S (7, 11) sizes 63/71: ('differs', 24496) 11s
+SEPARATED S (S (S (S (S S (S S)))) (S (S S))) S (S S) (18, 22) sizes 67/77: ('differs', 272902) 105s
+SEPARATED S (S (S (S (S S (S (S S)))) (S (S S)))) S S (5, 9) sizes 51/59: ('differs', 24496) 10s
+SEPARATED S (S (S (S S (S S)))) (S (S S)) (S S) S S (7, 11) sizes 63/71: ('differs', 24496) 11s
+SEPARATED S (S (S (S (S S S S))) (S (S S))) S (S S) (18, 22) sizes 67/77: ('differs', 272902) 105s
+SEPARATED S (S (S (S (S S) S))) (S (S S)) (S S) S S (14, 18) sizes 65/73: ('differs', 24003) 11s
+SEPARATED S (S (S S (S (S S)))) (S (S S)) (S S) S S (6, 10) sizes 51/59: ('differs', 24496) 11s
+SEPARATED S (S (S S S S)) (S S) (S (S S) (S S)) S (18, 22) sizes 67/77: ('differs', 272902) 103s
+SEPARATED S (S (S (S S) S)) (S S) (S (S S) (S S)) S (25, 29) sizes 69/79: ('differs', 272775) 104s
+SEPARATED S (S (S (S (S S) (S S)))) (S (S S)) (S S) S (13, 16) sizes 49/59: ('differs', 273155) 97s
+SEPARATED S (S (S (S (S (S S) S))) (S (S S))) S (S S) (25, 29) sizes 69/79: ('differs', 272775) 106s
+SEPARATED S (S (S S (S S))) (S S) (S (S S) (S S)) S (18, 22) sizes 67/77: ('differs', 272902) 105s
+SEPARATED S (S (S (S (S (S S)) S))) (S (S S)) (S S) S (24, 28) sizes 69/79: ('differs', 272775) 105s
+SEPARATED S (S (S (S (S (S S (S S)))) (S (S S)))) S S (18, 22) sizes 67/77: ('differs', 272902) 104s
+AGREE S (S (S (S S)) (S (S S))) (S S S) (S S) S (43, 46) sizes 207/285: ('agree', 400000) 125s
+SEPARATED S (S (S (S S S S))) (S (S S)) (S S) (S S) (18, 22) sizes 67/77: ('differs', 272902) 103s
+SEPARATED S (S (S (S (S (S (S S) S))) (S (S S)))) S S (25, 29) sizes 69/79: ('differs', 272775) 108s
+SEPARATED S (S (S (S (S (S S S S))) (S (S S)))) S S (18, 22) sizes 67/77: ('differs', 272902) 106s
+SEPARATED S (S (S (S S S S))) (S (S S)) (S S) S S (19, 23) sizes 67/77: ('differs', 272902) 103s
+SEPARATED S (S (S (S (S S (S (S S)))) (S (S S)))) S S (17, 21) sizes 55/65: ('differs', 272902) 97s
+SEPARATED S (S (S (S S (S S)))) (S (S S)) (S S) S S (19, 23) sizes 67/77: ('differs', 272902) 102s
+SEPARATED S (S (S (S (S S) S))) (S (S S)) (S S) S S (26, 30) sizes 69/79: ('differs', 272775) 104s
+SEPARATED S (S (S S (S (S S)))) (S (S S)) (S S) S S (18, 22) sizes 55/65: ('differs', 272902) 98s
+done
