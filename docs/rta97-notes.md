@@ -779,3 +779,12 @@ by 3.8 and the lazy-periodic survivors by 4.5, but produced only three shallow n
 58 of the 64 deep survivors are re-wrappings of the 12- and 13-leaf streams with identical separation depths.
 Every engine recurrence `E_j ~ E_{j+p}` at the examined starts and periods is refuted by Theorem C, except possibly
 in the period-5 stream.
+
+**Addendum (the period-5 stream read).** Its items (`stage427_p5_items.out`) come in blocks of five whose lead
+sizes run `33 | 39, 37 | 45, 43, 41 | 51, 49, 47, 45 | …`: a sawtooth countdown (§12) of block length 5, dropping
+by 2 per block and refilling by `+8` with the countdown one block longer each cycle — the same mechanism as the
+period-4 streams of §17, with the lead item followed by four companions of sizes `≈ 3.3×, 11×, 6.5×, 2×` the lead
+(e.g. `41, 134, 450, 266, 80` at items 25–29 and again at items 5–9 with sizes `39, 134, 450, 266, 80`). The pair
+`(26, 31)` straddles the refill `41 → 51`, so it is a first-jump pair, and it costs more than 4M nodes where the
+period-4 streams' first jumps cost 24k: the countdown is already four blocks long at item 26, and the separation
+depth grows with the height of the numeral towers compared. No item normalizes within the caps.

@@ -1,0 +1,47 @@
+S (S (S S) (S S)) (S S S) (S (S S) (S S)): 56 items at K=400
+item   0 size    33 nf none: S (S S) (S S) (S S S (S (S S) (S S))) (S (S S) (S S) (S S (S (S S) (S S))) (S S S (S (S S) (S S))))
+item   1 size   114 nf none: S (S S) (S S) (S S (S (S S) (S S))) (S S S (S (S S) (S S))) (S (S (S S) (S S)) (S (S S) (S S) (S S (S (S S) (S S))) (S S S (S (S S) (S S))))) (S (S S) (S S) (S 
+item   2 size   382 nf none: S (S S) (S S) (S S (S (S S) (S S))) (S S S (S (S S) (S S))) (S S (S (S S) (S S) (S S (S (S S) (S S))) (S S S (S (S S) (S S))))) (S (S (S S) (S S)) (S (S S) (S S
+item   3 size   226 nf none: S (S S) (S S) (S S (S (S S) (S S))) (S S S (S (S S) (S S))) (S S (S (S S) (S S) (S S (S (S S) (S S))) (S S S (S (S S) (S S))))) (S (S (S S) (S S)) (S (S S) (S S
+item   4 size    68 nf none: S (S S) (S S) (S S (S (S S) (S S))) (S S S (S (S S) (S S))) (S S (S (S S) (S S) (S S (S (S S) (S S))) (S S S (S (S S) (S S))))) (S (S (S S) (S S)) (S (S S) (S S
+item   5 size    39 nf none: S S (S (S S) (S S)) (S S S (S (S S) (S S))) (S S (S (S S) (S S)) (S S (S S (S (S S) (S S)))) (S S S (S (S S) (S S))))
+item   6 size   134 nf none: S S (S (S S) (S S)) (S S (S S (S (S S) (S S)))) (S S S (S (S S) (S S))) (S (S (S S) (S S)) (S S (S (S S) (S S)) (S S (S S (S (S S) (S S)))) (S S S (S (S S) (S S
+item   7 size   450 nf none: S S (S (S S) (S S)) (S S (S S (S (S S) (S S)))) (S S S (S (S S) (S S))) (S S (S S (S (S S) (S S)) (S S (S S (S (S S) (S S)))) (S S S (S (S S) (S S))))) (S (S (S
+item   8 size   266 nf none: S S (S (S S) (S S)) (S S (S S (S (S S) (S S)))) (S S S (S (S S) (S S))) (S S (S S (S (S S) (S S)) (S S (S S (S (S S) (S S)))) (S S S (S (S S) (S S))))) (S (S (S
+item   9 size    80 nf none: S S (S (S S) (S S)) (S S (S S (S (S S) (S S)))) (S S S (S (S S) (S S))) (S S (S S (S (S S) (S S)) (S S (S S (S (S S) (S S)))) (S S S (S (S S) (S S))))) (S (S (S
+item  10 size    37 nf none: S S (S (S S) (S S)) (S S S (S (S S) (S S))) (S (S S) (S S) (S S (S S (S (S S) (S S)))) (S S S (S (S S) (S S))))
+item  11 size   124 nf none: S (S S) (S S) (S S (S S (S (S S) (S S)))) (S S S (S (S S) (S S))) (S (S (S S) (S S)) (S (S S) (S S) (S S (S S (S (S S) (S S)))) (S S S (S (S S) (S S))))) (S (S 
+item  12 size   416 nf none: S (S S) (S S) (S S (S S (S (S S) (S S)))) (S S S (S (S S) (S S))) (S S (S (S S) (S S) (S S (S S (S (S S) (S S)))) (S S S (S (S S) (S S))))) (S (S (S S) (S S)) (
+item  13 size   246 nf none: S (S S) (S S) (S S (S S (S (S S) (S S)))) (S S S (S (S S) (S S))) (S S (S (S S) (S S) (S S (S S (S (S S) (S S)))) (S S S (S (S S) (S S))))) (S (S (S S) (S S)) (
+item  14 size    74 nf none: S (S S) (S S) (S S (S S (S (S S) (S S)))) (S S S (S (S S) (S S))) (S S (S (S S) (S S) (S S (S S (S (S S) (S S)))) (S S S (S (S S) (S S))))) (S (S (S S) (S S)) (
+item  15 size    45 nf none: S S (S S (S (S S) (S S))) (S S S (S (S S) (S S))) (S S (S S (S (S S) (S S))) (S S (S S (S S (S (S S) (S S))))) (S S S (S (S S) (S S))))
+item  16 size   154 nf none: S S (S S (S (S S) (S S))) (S S (S S (S S (S (S S) (S S))))) (S S S (S (S S) (S S))) (S (S (S S) (S S)) (S S (S S (S (S S) (S S))) (S S (S S (S S (S (S S) (S S))
+item  17 size   518 nf none: S S (S S (S (S S) (S S))) (S S (S S (S S (S (S S) (S S))))) (S S S (S (S S) (S S))) (S S (S S (S S (S (S S) (S S))) (S S (S S (S S (S (S S) (S S))))) (S S S (S 
+item  18 size   306 nf none: S S (S S (S (S S) (S S))) (S S (S S (S S (S (S S) (S S))))) (S S S (S (S S) (S S))) (S S (S S (S S (S (S S) (S S))) (S S (S S (S S (S (S S) (S S))))) (S S S (S 
+item  19 size    92 nf none: S S (S S (S (S S) (S S))) (S S (S S (S S (S (S S) (S S))))) (S S S (S (S S) (S S))) (S S (S S (S S (S (S S) (S S))) (S S (S S (S S (S (S S) (S S))))) (S S S (S 
+item  20 size    43 nf none: S S (S S (S (S S) (S S))) (S S S (S (S S) (S S))) (S S (S (S S) (S S)) (S S (S S (S S (S (S S) (S S))))) (S S S (S (S S) (S S))))
+item  21 size   144 nf none: S S (S (S S) (S S)) (S S (S S (S S (S (S S) (S S))))) (S S S (S (S S) (S S))) (S (S (S S) (S S)) (S S (S (S S) (S S)) (S S (S S (S S (S (S S) (S S))))) (S S S (
+item  22 size   484 nf none: S S (S (S S) (S S)) (S S (S S (S S (S (S S) (S S))))) (S S S (S (S S) (S S))) (S S (S S (S (S S) (S S)) (S S (S S (S S (S (S S) (S S))))) (S S S (S (S S) (S S))
+item  23 size   286 nf none: S S (S (S S) (S S)) (S S (S S (S S (S (S S) (S S))))) (S S S (S (S S) (S S))) (S S (S S (S (S S) (S S)) (S S (S S (S S (S (S S) (S S))))) (S S S (S (S S) (S S))
+item  24 size    86 nf none: S S (S (S S) (S S)) (S S (S S (S S (S (S S) (S S))))) (S S S (S (S S) (S S))) (S S (S S (S (S S) (S S)) (S S (S S (S S (S (S S) (S S))))) (S S S (S (S S) (S S))
+item  25 size    41 nf none: S S (S S (S (S S) (S S))) (S S S (S (S S) (S S))) (S (S S) (S S) (S S (S S (S S (S (S S) (S S))))) (S S S (S (S S) (S S))))
+item  26 size   134 nf none: S (S S) (S S) (S S (S S (S S (S (S S) (S S))))) (S S S (S (S S) (S S))) (S (S (S S) (S S)) (S (S S) (S S) (S S (S S (S S (S (S S) (S S))))) (S S S (S (S S) (S S
+item  27 size   450 nf none: S (S S) (S S) (S S (S S (S S (S (S S) (S S))))) (S S S (S (S S) (S S))) (S S (S (S S) (S S) (S S (S S (S S (S (S S) (S S))))) (S S S (S (S S) (S S))))) (S (S (S
+item  28 size   266 nf none: S (S S) (S S) (S S (S S (S S (S (S S) (S S))))) (S S S (S (S S) (S S))) (S S (S (S S) (S S) (S S (S S (S S (S (S S) (S S))))) (S S S (S (S S) (S S))))) (S (S (S
+item  29 size    80 nf none: S (S S) (S S) (S S (S S (S S (S (S S) (S S))))) (S S S (S (S S) (S S))) (S S (S (S S) (S S) (S S (S S (S S (S (S S) (S S))))) (S S S (S (S S) (S S))))) (S (S (S
+item  30 size    51 nf none: S S (S S (S S (S (S S) (S S)))) (S S S (S (S S) (S S))) (S S (S S (S S (S (S S) (S S)))) (S S (S S (S S (S S (S (S S) (S S)))))) (S S S (S (S S) (S S))))
+item  31 size   174 nf none: S S (S S (S S (S (S S) (S S)))) (S S (S S (S S (S S (S (S S) (S S)))))) (S S S (S (S S) (S S))) (S (S (S S) (S S)) (S S (S S (S S (S (S S) (S S)))) (S S (S S (S
+item  32 size   586 nf none: S S (S S (S S (S (S S) (S S)))) (S S (S S (S S (S S (S (S S) (S S)))))) (S S S (S (S S) (S S))) (S S (S S (S S (S S (S (S S) (S S)))) (S S (S S (S S (S S (S (S 
+item  33 size   346 nf none: S S (S S (S S (S (S S) (S S)))) (S S (S S (S S (S S (S (S S) (S S)))))) (S S S (S (S S) (S S))) (S S (S S (S S (S S (S (S S) (S S)))) (S S (S S (S S (S S (S (S 
+item  34 size   104 nf none: S S (S S (S S (S (S S) (S S)))) (S S (S S (S S (S S (S (S S) (S S)))))) (S S S (S (S S) (S S))) (S S (S S (S S (S S (S (S S) (S S)))) (S S (S S (S S (S S (S (S 
+item  35 size    49 nf none: S S (S S (S S (S (S S) (S S)))) (S S S (S (S S) (S S))) (S S (S S (S (S S) (S S))) (S S (S S (S S (S S (S (S S) (S S)))))) (S S S (S (S S) (S S))))
+item  36 size   164 nf none: S S (S S (S (S S) (S S))) (S S (S S (S S (S S (S (S S) (S S)))))) (S S S (S (S S) (S S))) (S (S (S S) (S S)) (S S (S S (S (S S) (S S))) (S S (S S (S S (S S (S (
+item  37 size   552 nf none: S S (S S (S (S S) (S S))) (S S (S S (S S (S S (S (S S) (S S)))))) (S S S (S (S S) (S S))) (S S (S S (S S (S (S S) (S S))) (S S (S S (S S (S S (S (S S) (S S)))))
+item  38 size   326 nf none: S S (S S (S (S S) (S S))) (S S (S S (S S (S S (S (S S) (S S)))))) (S S S (S (S S) (S S))) (S S (S S (S S (S (S S) (S S))) (S S (S S (S S (S S (S (S S) (S S)))))
+item  39 size    98 nf none: S S (S S (S (S S) (S S))) (S S (S S (S S (S S (S (S S) (S S)))))) (S S S (S (S S) (S S))) (S S (S S (S S (S (S S) (S S))) (S S (S S (S S (S S (S (S S) (S S)))))
+item  40 size    47 nf none: S S (S S (S S (S (S S) (S S)))) (S S S (S (S S) (S S))) (S S (S (S S) (S S)) (S S (S S (S S (S S (S (S S) (S S)))))) (S S S (S (S S) (S S))))
+item  41 size   154 nf none: S S (S (S S) (S S)) (S S (S S (S S (S S (S (S S) (S S)))))) (S S S (S (S S) (S S))) (S (S (S S) (S S)) (S S (S (S S) (S S)) (S S (S S (S S (S S (S (S S) (S S)))
+item  42 size   518 nf none: S S (S (S S) (S S)) (S S (S S (S S (S S (S (S S) (S S)))))) (S S S (S (S S) (S S))) (S S (S S (S (S S) (S S)) (S S (S S (S S (S S (S (S S) (S S)))))) (S S S (S 
+item  43 size   306 nf none: S S (S (S S) (S S)) (S S (S S (S S (S S (S (S S) (S S)))))) (S S S (S (S S) (S S))) (S S (S S (S (S S) (S S)) (S S (S S (S S (S S (S (S S) (S S)))))) (S S S (S 
+item  44 size    92 nf none: S S (S (S S) (S S)) (S S (S S (S S (S S (S (S S) (S S)))))) (S S S (S (S S) (S S))) (S S (S S (S (S S) (S S)) (S S (S S (S S (S S (S (S S) (S S)))))) (S S S (S 
+item  45 size    45 nf none: S S (S S (S S (S (S S) (S S)))) (S S S (S (S S) (S S))) (S (S S) (S S) (S S (S S (S S (S S (S (S S) (S S)))))) (S S S (S (S S) (S S))))
