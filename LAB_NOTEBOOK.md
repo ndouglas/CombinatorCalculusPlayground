@@ -9313,3 +9313,11 @@ incremental value.
 - The 40M-node run of the companion refill pair `(26, 31)` separates at node 13,552,813 (1 h 35 min): the same refill
   the lead pair `(25, 30)` witnesses at 1,729, read through a 3.3× wrapper, costs 7,800× more. Every pair of the
   period-5 stream now separates; the lead-pair rule has a measured constant.
+
+## 2026-11-06 — Stage 428: the 15-leaf row
+
+- Census finished after 58 h 18 min on lefford (28 workers, K=300, budget 1,000): 950,245 head-divergent terms,
+  160,211 literal repeats, 41,661 coarse-periodic candidates, 2,099 lazy-periodic survivors, 2,158 over budget.
+  Roughly 4× the 14-leaf counts in every column (522 survivors, 575 over budget there), the same ratio as 13 → 14.
+- Pipeline launched from script files: deep examination (24 workers) and the fast-family chain (fastfamily → budget
+  closer → period-1) concurrently; the jump locator and the lead-pair comparisons follow the deep run.
