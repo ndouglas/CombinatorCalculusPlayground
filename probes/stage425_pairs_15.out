@@ -1,0 +1,644 @@
+641 pairs, K=400, budget 400000
+SEPARATED S (S (S (S S)) (S (S S))) (S S S) (S S) (29, 32) sizes 39/51: ('differs', 25183) 10s
+SEPARATED S (S (S (S S)) (S (S S))) (S S S) (S S) (44, 47) sizes 43/57: ('differs', 294825) 127s
+AGREE S (S (S S (S (S S)))) (S (S S)) (S S) (19, 23) sizes 47/55: ('agree', 400000) 154s
+AGREE S (S (S (S S S S))) (S (S S)) (S S) (36, 40) sizes 55/65: ('agree', 400000) 166s
+AGREE S (S (S S (S S))) (S S) (S (S S) (S S)) (8, 12) sizes 51/57: ('agree', 400000) 168s
+AGREE S (S (S (S (S (S S)) S))) (S (S S)) (S S) (26, 30) sizes 54/62: ('agree', 400000) 162s
+AGREE S (S (S (S S (S S)))) (S (S S)) (S S) (8, 12) sizes 51/57: ('agree', 400000) 183s
+AGREE S (S (S S S S)) (S S) (S (S S) (S S)) (8, 12) sizes 51/57: ('agree', 400000) 169s
+AGREE S (S (S (S S (S S)))) (S (S S)) (S S) (20, 24) sizes 53/61: ('agree', 400000) 192s
+AGREE S (S (S S (S (S S)))) (S (S S)) (S S) (7, 11) sizes 45/51: ('agree', 400000) 194s
+AGREE S (S (S S S S)) (S S) (S (S S) (S S)) (36, 40) sizes 55/65: ('agree', 400000) 180s
+AGREE S (S (S S S S)) (S S) (S (S S) (S S)) (20, 24) sizes 53/61: ('agree', 400000) 183s
+AGREE S (S S (S (S S))) (S S) (S (S S) (S S)) (19, 23) sizes 47/55: ('agree', 400000) 189s
+AGREE S (S (S (S S S S))) (S (S S)) (S S) (20, 24) sizes 53/61: ('agree', 400000) 208s
+AGREE S (S (S (S S S S))) (S (S S)) (S S) (8, 12) sizes 51/57: ('agree', 400000) 209s
+AGREE S (S (S (S S) S)) (S S) (S (S S) (S S)) (27, 31) sizes 54/62: ('agree', 400000) 204s
+AGREE S (S (S (S S (S S)))) (S (S S)) (S S) (36, 40) sizes 55/65: ('agree', 400000) 217s
+AGREE S (S (S (S (S S) S))) (S (S S)) (S S) (43, 47) sizes 56/66: ('agree', 400000) 210s
+AGREE S (S S (S (S S))) (S S) (S (S S) (S S)) (35, 39) sizes 49/59: ('agree', 400000) 209s
+AGREE S (S (S (S (S (S S)) S))) (S (S S)) (S S) (14, 18) sizes 52/58: ('agree', 400000) 210s
+AGREE S (S (S S (S S))) (S S) (S (S S) (S S)) (20, 24) sizes 53/61: ('agree', 400000) 231s
+AGREE S (S (S (S (S (S S)) S))) (S (S S)) (S S) (42, 46) sizes 56/66: ('agree', 400000) 225s
+AGREE S (S (S (S (S S) S))) (S (S S)) (S S) (15, 19) sizes 52/58: ('agree', 400000) 229s
+AGREE S (S (S S (S (S S)))) (S (S S)) (S S) (35, 39) sizes 49/59: ('agree', 400000) 243s
+AGREE S (S (S (S (S S) S))) (S (S S)) (S S) (27, 31) sizes 54/62: ('agree', 400000) 235s
+AGREE S (S (S (S S) S)) (S S) (S (S S) (S S)) (43, 47) sizes 56/66: ('agree', 400000) 250s
+AGREE S (S (S S (S S))) (S S) (S (S S) (S S)) (36, 40) sizes 55/65: ('agree', 400000) 262s
+AGREE S (S S (S (S S))) (S S) (S (S S) (S S)) (7, 11) sizes 45/51: ('agree', 400000) 263s
+SEPARATED S (S (S S)) (S (S S)) (S S) (S S S (S S)) (29, 32) sizes 39/51: ('differs', 25183) 17s
+AGREE S (S (S (S S) S)) (S S) (S (S S) (S S)) (15, 19) sizes 52/58: ('agree', 400000) 273s
+SEPARATED S (S (S S) (S S)) (S S S) (S (S S) (S S)) (45, 50) sizes 45/57: ('differs', 18351) 11s
+AGREE S (S (S S (S (S S)))) (S (S S)) (S S) S (8, 12) sizes 45/51: ('agree', 400000) 147s
+AGREE S (S (S S (S (S S)))) (S (S S)) (S S) S (20, 24) sizes 47/55: ('agree', 400000) 149s
+SEPARATED S (S (S S)) (S (S S)) (S S) (S (S S) S S) (29, 32) sizes 39/51: ('differs', 25183) 8s
+AGREE S (S (S (S S S S))) (S (S S)) (S S) S (9, 13) sizes 51/57: ('agree', 400000) 158s
+SEPARATED S (S (S (S S)) (S (S S))) (S S S S) (S S) (29, 32) sizes 41/53: ('differs', 2315) 1s
+AGREE S (S (S (S (S S) (S S)))) (S (S S)) (S S) (5, 8) sizes 42/48: ('agree', 400000) 219s
+SEPARATED S (S (S (S S)) (S (S S))) (S S S S) (S S) (44, 47) sizes 45/59: ('differs', 20511) 6s
+AGREE S (S (S (S (S S) S))) (S (S S)) (S S) S (16, 20) sizes 52/58: ('agree', 400000) 156s
+AGREE S (S (S (S S S S))) (S (S S)) (S S) S (37, 41) sizes 55/65: ('agree', 400000) 164s
+SEPARATED S (S (S (S (S S))) (S (S S))) (S S S) (S S) (27, 30) sizes 39/51: ('differs', 25183) 16s
+AGREE S (S (S (S (S S) (S S)))) (S (S S)) (S S) (14, 17) sizes 44/52: ('agree', 400000) 230s
+AGREE S (S (S (S S) (S S))) (S S) (S (S S) (S S)) (5, 8) sizes 42/48: ('agree', 400000) 142s
+AGREE S (S (S S (S (S S)))) (S (S S)) (S S) S (36, 40) sizes 49/59: ('agree', 400000) 209s
+AGREE S (S (S S) (S S)) (S S S) (S (S S) (S S)) (30, 35) sizes 51/49: ('agree', 400000) 117s
+AGREE S (S S S S) (S S) (S S (S (S S) (S S))) (23, 26) sizes 52/62: ('agree', 400000) 156s
+SEPARATED S (S (S S)) (S (S S)) (S S) (S S S (S S)) (44, 47) sizes 43/57: ('differs', 294825) 128s
+AGREE S (S S (S S)) (S S) (S S (S (S S) (S S))) (11, 14) sizes 50/58: ('agree', 400000) 174s
+AGREE S (S (S (S S) (S S))) (S S) (S (S S) (S S)) (26, 29) sizes 46/56: ('agree', 400000) 155s
+AGREE S (S (S (S (S S) (S S)))) (S (S S)) (S S) (26, 29) sizes 46/56: ('agree', 400000) 245s
+AGREE S (S S (S S)) (S S) (S S (S (S S) (S S))) (23, 26) sizes 52/62: ('agree', 400000) 192s
+AGREE S (S (S (S (S S) S))) (S (S S)) (S S) S (44, 48) sizes 56/66: ('agree', 400000) 220s
+AGREE S (S (S (S (S S) S))) (S (S S)) (S S) S (28, 32) sizes 54/62: ('agree', 400000) 226s
+AGREE S (S (S (S S (S S)))) (S (S S)) (S S) S (37, 41) sizes 55/65: ('agree', 400000) 214s
+AGREE S (S S (S S)) (S S) (S S (S (S S) (S S))) (2, 5) sizes 48/54: ('agree', 400000) 211s
+SEPARATED S (S (S S)) (S (S S)) (S S) (S (S S) S S) (44, 47) sizes 43/57: ('differs', 294825) 110s
+AGREE S (S S S S) (S S) (S S (S (S S) (S S))) (11, 14) sizes 50/58: ('agree', 400000) 209s
+AGREE S (S (S (S S (S S)))) (S (S S)) (S S) S (9, 13) sizes 51/57: ('agree', 400000) 250s
+AGREE S (S (S (S S S S))) (S (S S)) (S S) S (21, 25) sizes 53/61: ('agree', 400000) 275s
+AGREE S (S (S (S S (S S)))) (S (S S)) (S S) S (21, 25) sizes 53/61: ('agree', 400000) 264s
+AGREE S (S S S S) (S S) (S S (S (S S) (S S))) (2, 5) sizes 48/54: ('agree', 400000) 259s
+AGREE S (S (S (S S) (S S))) (S S) (S (S S) (S S)) (14, 17) sizes 44/52: ('agree', 400000) 247s
+AGREE S (S (S S (S S (S (S S))))) (S (S S)) (S S) (21, 25) sizes 47/55: ('agree', 400000) 144s
+AGREE S (S (S S S)) (S S) (S S (S (S S) (S S))) (24, 27) sizes 60/70: ('agree', 400000) 182s
+AGREE S (S (S S (S S (S (S S))))) (S (S S)) (S S) (1, 5) sizes 33/47: ('agree', 400000) 161s
+SEPARATED S (S (S (S (S S))) (S (S S))) (S S S) (S S) (42, 45) sizes 43/57: ('differs', 294825) 140s
+AGREE S (S (S S S)) (S S) (S S (S (S S) (S S))) (3, 6) sizes 56/62: ('agree', 400000) 259s
+AGREE S (S (S (S S S S S S))) (S (S S)) (S S) (11, 15) sizes 51/57: ('agree', 400000) 151s
+AGREE S (S (S (S S S S S S))) (S (S S)) (S S) (39, 43) sizes 55/65: ('agree', 400000) 152s
+AGREE S (S (S S S)) (S S) (S S (S (S S) (S S))) (12, 15) sizes 58/66: ('agree', 400000) 264s
+AGREE S (S (S (S S (S S) S S))) (S (S S)) (S S) (23, 27) sizes 53/61: ('agree', 400000) 152s
+AGREE S (S (S (S (S S)) S)) (S S) (S (S S) (S S)) (14, 18) sizes 52/58: ('agree', 400000) 195s
+AGREE S (S (S (S S (S S) (S S)))) (S (S S)) (S S) (37, 41) sizes 55/65: ('agree', 400000) 154s
+AGREE S (S (S (S S (S S S) S))) (S (S S)) (S S) (11, 15) sizes 51/57: ('agree', 400000) 213s
+AGREE S (S (S S (S S (S (S S))))) (S (S S)) (S S) (9, 13) sizes 45/51: ('agree', 400000) 262s
+AGREE S (S (S (S (S S S) S S))) (S (S S)) (S S) (21, 25) sizes 53/61: ('agree', 400000) 154s
+AGREE S (S (S (S S S S S S))) (S (S S)) (S S) (23, 27) sizes 53/61: ('agree', 400000) 217s
+AGREE S (S (S (S (S S)) S)) (S S) (S (S S) (S S)) (26, 30) sizes 54/62: ('agree', 400000) 247s
+AGREE S (S (S (S (S S)) S)) (S S) (S (S S) (S S)) (42, 46) sizes 56/66: ('agree', 400000) 240s
+AGREE S (S (S (S S (S S S) S))) (S (S S)) (S S) (39, 43) sizes 55/65: ('agree', 400000) 221s
+AGREE S (S (S (S S (S S) S S))) (S (S S)) (S S) (11, 15) sizes 51/57: ('agree', 400000) 217s
+AGREE S (S (S (S S (S S) S S))) (S (S S)) (S S) (39, 43) sizes 55/65: ('agree', 400000) 220s
+AGREE S (S (S (S S (S S S) S))) (S (S S)) (S S) (23, 27) sizes 53/61: ('agree', 400000) 260s
+AGREE S (S (S (S S (S (S S)) S))) (S (S S)) (S S) (18, 22) sizes 52/58: ('agree', 400000) 153s
+AGREE S (S S S (S S (S (S S)))) (S (S S)) (S S) (23, 27) sizes 47/55: ('agree', 400000) 194s
+AGREE S (S (S S (S (S S (S S))))) (S (S S)) (S S) (22, 26) sizes 53/61: ('agree', 400000) 179s
+AGREE S (S (S (S (S S S) S S))) (S (S S)) (S S) (9, 13) sizes 51/57: ('agree', 400000) 235s
+AGREE S (S S S (S S (S (S S)))) (S (S S)) (S S) (39, 43) sizes 49/59: ('agree', 400000) 192s
+AGREE S (S (S (S S (S S) (S S)))) (S (S S)) (S S) (21, 25) sizes 53/61: ('agree', 400000) 253s
+AGREE S (S (S S (S (S S (S S))))) (S (S S)) (S S) (10, 14) sizes 51/57: ('agree', 400000) 195s
+AGREE S (S (S S (S (S S (S S))))) (S (S S)) (S S) (38, 42) sizes 55/65: ('agree', 400000) 192s
+AGREE S (S (S (S S (S (S S)) S))) (S (S S)) (S S) (30, 34) sizes 54/62: ('agree', 400000) 168s
+AGREE S (S (S (S S (S S) (S S)))) (S (S S)) (S S) (9, 13) sizes 51/57: ('agree', 400000) 281s
+AGREE S (S S S (S S (S (S S)))) (S (S S)) (S S) (11, 15) sizes 45/51: ('agree', 400000) 250s
+AGREE S (S (S (S S (S (S S)) S))) (S (S S)) (S S) (46, 50) sizes 56/66: ('agree', 400000) 181s
+AGREE S (S (S (S (S (S (S S))) S))) (S (S S)) (S S) (17, 21) sizes 52/58: ('agree', 400000) 156s
+AGREE S (S (S (S S S S (S S)))) (S (S S)) (S S) (21, 25) sizes 53/61: ('agree', 400000) 189s
+AGREE S (S (S (S (S S S) S S))) (S (S S)) (S S) (37, 41) sizes 55/65: ('agree', 400000) 278s
+AGREE S (S (S (S S (S S S S)))) (S (S S)) (S S) (23, 27) sizes 53/61: ('agree', 400000) 152s
+AGREE S (S (S (S S S S (S S)))) (S (S S)) (S S) (37, 41) sizes 55/65: ('agree', 400000) 189s
+AGREE S (S (S S (S (S S S S)))) (S (S S)) (S S) (22, 26) sizes 53/61: ('agree', 400000) 155s
+AGREE S (S (S (S S S S (S S)))) (S (S S)) (S S) (9, 13) sizes 51/57: ('agree', 400000) 245s
+AGREE S (S (S S (S (S S S S)))) (S (S S)) (S S) (10, 14) sizes 51/57: ('agree', 400000) 168s
+AGREE S (S (S (S (S (S (S S))) S))) (S (S S)) (S S) (45, 49) sizes 56/66: ('agree', 400000) 206s
+AGREE S (S (S (S (S (S (S S))) S))) (S (S S)) (S S) (29, 33) sizes 54/62: ('agree', 400000) 226s
+AGREE S (S (S (S S (S S S S)))) (S (S S)) (S S) (11, 15) sizes 51/57: ('agree', 400000) 229s
+AGREE S (S (S (S S (S S (S S))))) (S (S S)) (S S) (23, 27) sizes 53/61: ('agree', 400000) 153s
+AGREE S (S (S (S S (S S (S S))))) (S (S S)) (S S) (11, 15) sizes 51/57: ('agree', 400000) 172s
+AGREE S (S (S (S S (S (S S) S)))) (S (S S)) (S S) (46, 50) sizes 56/66: ('agree', 400000) 182s
+AGREE S (S (S (S S (S (S S)))) (S (S S))) S (S S) (20, 24) sizes 47/55: ('agree', 400000) 181s
+AGREE S (S (S S (S (S S S S)))) (S (S S)) (S S) (38, 42) sizes 55/65: ('agree', 400000) 237s
+AGREE S (S (S (S S (S (S S)))) (S (S S))) S (S S) (8, 12) sizes 45/51: ('agree', 400000) 191s
+AGREE S (S (S (S (S S S S))) (S (S S))) S (S S) (21, 25) sizes 53/61: ('agree', 400000) 153s
+AGREE S (S (S (S (S S S S))) (S (S S))) S (S S) (37, 41) sizes 55/65: ('agree', 400000) 153s
+AGREE S (S (S (S S (S (S S) S)))) (S (S S)) (S S) (30, 34) sizes 54/62: ('agree', 400000) 203s
+AGREE S (S (S S (S (S (S S) S)))) (S (S S)) (S S) (45, 49) sizes 56/66: ('agree', 400000) 223s
+SEPARATED S (S (S (S S)) (S (S S))) (S S S) (S S) S (30, 33) sizes 39/51: ('differs', 25183) 9s
+AGREE S (S (S S (S (S (S S) S)))) (S (S S)) (S S) (17, 21) sizes 52/58: ('agree', 400000) 256s
+AGREE S (S (S S (S (S (S S) S)))) (S (S S)) (S S) (29, 33) sizes 54/62: ('agree', 400000) 247s
+AGREE S (S (S (S S (S S S S)))) (S (S S)) (S S) (39, 43) sizes 55/65: ('agree', 400000) 281s
+AGREE S (S (S S (S (S S)))) (S (S S)) (S S) (S S) (20, 24) sizes 47/55: ('agree', 400000) 143s
+AGREE S (S (S (S S (S (S S)))) (S (S S))) S (S S) (36, 40) sizes 49/59: ('agree', 400000) 227s
+AGREE S (S (S (S (S (S S) S))) (S (S S))) S (S S) (28, 32) sizes 54/62: ('agree', 400000) 169s
+AGREE S (S (S (S S (S (S S) S)))) (S (S S)) (S S) (18, 22) sizes 52/58: ('agree', 400000) 250s
+AGREE S (S (S (S S (S S (S S))))) (S (S S)) (S S) (39, 43) sizes 55/65: ('agree', 400000) 236s
+AGREE S (S (S S (S (S S)))) (S (S S)) (S S) (S S) (8, 12) sizes 45/51: ('agree', 400000) 181s
+AGREE S (S (S (S (S S) S))) (S (S S)) (S S) (S S) (16, 20) sizes 52/58: ('agree', 400000) 177s
+AGREE S (S (S S (S (S S)))) (S (S S)) (S S) (S S) (36, 40) sizes 49/59: ('agree', 400000) 188s
+AGREE S (S (S (S (S S S S))) (S (S S))) S (S S) (9, 13) sizes 51/57: ('agree', 400000) 279s
+AGREE S (S (S (S (S (S S) S))) (S (S S))) S (S S) (16, 20) sizes 52/58: ('agree', 400000) 262s
+AGREE S (S (S (S S (S S)))) (S (S S)) (S S) (S S) (9, 13) sizes 51/57: ('agree', 400000) 151s
+AGREE S (S (S (S S (S S)))) (S (S S)) (S S) (S S) (21, 25) sizes 53/61: ('agree', 400000) 152s
+AGREE S (S (S (S (S (S S) S))) (S (S S))) S (S S) (44, 48) sizes 56/66: ('agree', 400000) 270s
+AGREE S (S (S (S S (S S)))) (S (S S)) (S S) (S S) (37, 41) sizes 55/65: ('agree', 400000) 153s
+SEPARATED S (S (S (S S)) (S (S S))) (S S S) (S S) S (45, 48) sizes 43/57: ('differs', 294825) 138s
+AGREE S (S (S (S S S S))) (S (S S)) (S S) (S S) (21, 25) sizes 53/61: ('agree', 400000) 153s
+AGREE S (S (S S (S S))) (S S) (S (S S) (S S)) S (9, 13) sizes 51/57: ('agree', 400000) 152s
+AGREE S (S S (S (S S))) (S S) (S (S S) (S S)) S (8, 12) sizes 45/51: ('agree', 400000) 144s
+AGREE S (S (S (S S S S))) (S (S S)) (S S) (S S) (37, 41) sizes 55/65: ('agree', 400000) 183s
+AGREE S (S (S (S S) S)) (S S) (S (S S) (S S)) S (28, 32) sizes 54/62: ('agree', 400000) 170s
+AGREE S (S (S (S (S S) S))) (S (S S)) (S S) (S S) (28, 32) sizes 54/62: ('agree', 400000) 267s
+AGREE S (S (S (S (S S (S S)))) (S (S S))) S (S S) (21, 25) sizes 53/61: ('agree', 400000) 226s
+AGREE S (S S (S (S S))) (S S) (S (S S) (S S)) S (20, 24) sizes 47/55: ('agree', 400000) 160s
+AGREE S (S (S (S (S S (S S)))) (S (S S))) S (S S) (9, 13) sizes 51/57: ('agree', 400000) 248s
+AGREE S (S (S (S (S S) S))) (S (S S)) (S S) (S S) (44, 48) sizes 56/66: ('agree', 400000) 265s
+AGREE S (S (S (S S) S)) (S S) (S (S S) (S S)) S (16, 20) sizes 52/58: ('agree', 400000) 194s
+AGREE S (S (S (S (S S (S S)))) (S (S S))) S (S S) (37, 41) sizes 55/65: ('agree', 400000) 237s
+AGREE S (S S (S (S S))) (S S) (S (S S) (S S)) S (36, 40) sizes 49/59: ('agree', 400000) 196s
+AGREE S (S (S (S (S S) (S S)))) (S (S S)) (S S) S (6, 9) sizes 42/48: ('agree', 400000) 142s
+AGREE S (S (S S (S S))) (S S) (S (S S) (S S)) S (21, 25) sizes 53/61: ('agree', 400000) 246s
+AGREE S (S (S (S S S S))) (S (S S)) (S S) (S S) (9, 13) sizes 51/57: ('agree', 400000) 278s
+AGREE S (S (S S S S)) (S S) (S (S S) (S S)) S (37, 41) sizes 55/65: ('agree', 400000) 186s
+AGREE S (S (S S (S S))) (S S) (S (S S) (S S)) S (37, 41) sizes 55/65: ('agree', 400000) 269s
+AGREE S (S (S (S S) S)) (S S) (S (S S) (S S)) S (44, 48) sizes 56/66: ('agree', 400000) 254s
+AGREE S (S (S (S (S (S S)) S))) (S (S S)) (S S) S (27, 31) sizes 54/62: ('agree', 400000) 164s
+AGREE S (S (S (S (S S) (S S)))) (S (S S)) (S S) S (27, 30) sizes 46/56: ('agree', 400000) 182s
+AGREE S (S (S (S (S (S S S S))) (S (S S)))) S S (37, 41) sizes 55/65: ('agree', 400000) 153s
+AGREE S (S (S (S (S S (S (S S)))) (S (S S)))) S S (8, 12) sizes 45/51: ('agree', 400000) 143s
+AGREE S (S (S (S (S (S S)) S))) (S (S S)) (S S) S (15, 19) sizes 52/58: ('agree', 400000) 178s
+AGREE S (S (S (S (S (S S)) S))) (S (S S)) (S S) S (43, 47) sizes 56/66: ('agree', 400000) 184s
+AGREE S (S (S (S (S S (S (S S)))) (S (S S)))) S S (20, 24) sizes 47/55: ('agree', 400000) 147s
+SEPARATED S (S (S S)) (S (S S)) (S S) (S S S S (S S)) (29, 32) sizes 41/53: ('differs', 2315) 1s
+SEPARATED S (S (S S)) (S (S S)) (S S) (S S S S (S S)) (44, 47) sizes 45/59: ('differs', 20511) 5s
+AGREE S (S (S (S (S (S S S S))) (S (S S)))) S S (21, 25) sizes 53/61: ('agree', 400000) 187s
+AGREE S (S (S (S (S (S S S S))) (S (S S)))) S S (9, 13) sizes 51/57: ('agree', 400000) 201s
+AGREE S (S (S S S S)) (S S) (S (S S) (S S)) S (9, 13) sizes 51/57: ('agree', 400000) 277s
+AGREE S (S (S S S S)) (S S) (S (S S) (S S)) S (21, 25) sizes 53/61: ('agree', 400000) 280s
+AGREE S (S (S (S (S S) (S S)))) (S (S S)) (S S) S (15, 18) sizes 44/52: ('agree', 400000) 255s
+AGREE S (S (S (S S (S S)))) (S (S S)) (S S) S S (22, 26) sizes 53/61: ('agree', 400000) 156s
+AGREE S (S (S (S (S S (S (S S)))) (S (S S)))) S S (36, 40) sizes 49/59: ('agree', 400000) 196s
+AGREE S (S (S (S (S (S (S S) S))) (S (S S)))) S S (44, 48) sizes 56/66: ('agree', 400000) 191s
+AGREE S (S (S S (S (S S)))) (S (S S)) (S S) S S (9, 13) sizes 45/51: ('agree', 400000) 170s
+AGREE S (S (S S (S (S S)))) (S (S S)) (S S) S S (37, 41) sizes 49/59: ('agree', 400000) 148s
+SEPARATED S (S (S S) (S S)) (S S) (S S (S (S S) (S S))) (3, 5) sizes 39/47: ('differs', 43361) 17s
+AGREE S (S (S (S (S S) S))) (S (S S)) (S S) S S (17, 21) sizes 52/58: ('agree', 400000) 152s
+AGREE S (S (S (S (S (S S (S S)))) (S (S S)))) S S (37, 41) sizes 55/65: ('agree', 400000) 229s
+SEPARATED S (S (S S)) (S (S S)) (S S) (S (S (S S)) S S) (17, 20) sizes 27/35: ('differs', 67238) 15s
+AGREE S (S (S (S (S (S S (S S)))) (S (S S)))) S S (9, 13) sizes 51/57: ('agree', 400000) 254s
+AGREE S (S (S (S (S (S S (S S)))) (S (S S)))) S S (21, 25) sizes 53/61: ('agree', 400000) 255s
+AGREE S (S (S (S S (S S)))) (S (S S)) (S S) S S (38, 42) sizes 55/65: ('agree', 400000) 219s
+AGREE S (S S (S (S S))) (S S) (S S (S (S S) (S S))) (15, 19) sizes 49/57: ('agree', 400000) 150s
+SEPARATED S (S (S S)) (S (S S)) (S S) (S (S S S) S S) (29, 32) sizes 41/53: ('differs', 2315) 1s
+AGREE S (S (S (S (S S) S))) (S (S S)) (S S) S S (29, 33) sizes 54/62: ('agree', 400000) 183s
+AGREE S (S (S (S (S (S (S S) S))) (S (S S)))) S S (16, 20) sizes 52/58: ('agree', 400000) 279s
+SEPARATED S (S (S S)) (S (S S)) (S S) (S (S S S) S S) (44, 47) sizes 45/59: ('differs', 20511) 5s
+AGREE S (S (S (S (S (S (S S) S))) (S (S S)))) S S (28, 32) sizes 54/62: ('agree', 400000) 282s
+SEPARATED S (S (S S)) (S (S S)) (S S) (S S S (S S) S) (27, 30) sizes 41/53: ('differs', 18632) 11s
+AGREE S (S S (S (S S))) (S S) (S S (S (S S) (S S))) (3, 7) sizes 47/53: ('agree', 400000) 179s
+SEPARATED S (S S) (S S) (S (S S) (S S)) (S (S S) S S) (29, 32) sizes 39/51: ('differs', 25183) 16s
+AGREE S (S (S (S S S S))) (S (S S)) (S S) S S (38, 42) sizes 55/65: ('agree', 400000) 185s
+AGREE S (S (S (S S (S S)))) (S (S S)) (S S) S S (10, 14) sizes 51/57: ('agree', 400000) 278s
+AGREE S (S (S (S S S))) (S S) (S S (S (S S) (S S))) (16, 20) sizes 55/63: ('agree', 400000) 161s
+SEPARATED S (S S) (S S) (S (S S) (S S)) (S S S (S S)) (29, 32) sizes 39/51: ('differs', 25183) 9s
+SEPARATED S (S (S (S S)) (S S)) (S S S) (S (S S) (S S)) (41, 46) sizes 45/57: ('differs', 18351) 11s
+AGREE S (S (S (S S S))) (S S) (S S (S (S S) (S S))) (32, 36) sizes 57/67: ('agree', 400000) 163s
+SEPARATED S (S (S S)) S (S (S S) (S S)) (S (S S) (S S)) (48, 56) sizes 51/61: ('differs', 144) 0s
+AGREE S (S (S (S S S S))) (S (S S)) (S S) S S (10, 14) sizes 51/57: ('agree', 400000) 204s
+SEPARATED S (S (S S) (S S)) (S S S S) (S (S S) (S S)) (36, 40) sizes 47/59: ('differs', 19023) 6s
+AGREE S (S (S S (S (S S)))) (S (S S)) (S S) S S (21, 25) sizes 47/55: ('agree', 400000) 255s
+AGREE S (S (S S)) (S (S S)) (S S) (S (S (S S)) S S) (29, 32) sizes 29/39: ('agree', 400000) 84s
+SEPARATED S (S (S S)) S (S (S S) (S S)) (S (S S) (S S)) (31, 39) sizes 29/35: ('differs', 34522) 20s
+SEPARATED S (S (S S)) (S (S S)) (S S) (S S S (S S) S) (42, 45) sizes 45/59: ('differs', 201928) 56s
+AGREE S (S (S S (S S))) (S S) (S S (S (S S) (S S))) (32, 36) sizes 59/69: ('agree', 400000) 164s
+AGREE S (S (S S)) (S (S S)) (S S) (S (S (S S)) S S) (44, 47) sizes 31/43: ('agree', 400000) 84s
+AGREE S (S (S (S S) S)) (S S) (S S (S (S S) (S S))) (25, 29) sizes 58/66: ('agree', 400000) 162s
+AGREE S (S (S (S S S))) (S S) (S S (S (S S) (S S))) (4, 8) sizes 53/59: ('agree', 400000) 217s
+AGREE S (S (S (S S S S))) (S (S S)) (S S) S S (22, 26) sizes 53/61: ('agree', 400000) 256s
+AGREE S (S S (S (S S))) (S S) (S S (S (S S) (S S))) (31, 35) sizes 51/61: ('agree', 400000) 241s
+AGREE S (S (S (S (S S) S))) (S (S S)) (S S) S S (45, 49) sizes 56/66: ('agree', 400000) 282s
+AGREE S (S (S (S S) S)) (S S) (S S (S (S S) (S S))) (13, 17) sizes 56/62: ('agree', 400000) 198s
+SEPARATED S (S S) (S S) (S (S S) (S S)) (S (S S) S S) (44, 47) sizes 43/57: ('differs', 294825) 99s
+AGREE S (S (S S (S S))) (S S) (S S (S (S S) (S S))) (4, 8) sizes 55/61: ('agree', 400000) 255s
+AGREE S (S (S S) (S S)) (S S) (S S (S (S S) (S S))) (9, 11) sizes 43/53: ('agree', 400000) 181s
+AGREE S (S (S S (S S))) (S S) (S S (S (S S) (S S))) (16, 20) sizes 57/65: ('agree', 400000) 252s
+AGREE S (S (S S S S)) (S S) (S S (S (S S) (S S))) (4, 8) sizes 55/61: ('agree', 400000) 195s
+AGREE S (S (S S)) (S (S S)) (S S) (S S S (S S) S) (18, 21) sizes 47/45: ('agree', 400000) 178s
+SEPARATED S (S S) (S S) (S (S S) (S S)) (S S S (S S)) (44, 47) sizes 43/57: ('differs', 294825) 158s
+AGREE S (S (S S) (S S)) (S S) (S S (S (S S) (S S))) (17, 19) sizes 47/59: ('agree', 400000) 223s
+AGREE S (S (S (S S)) (S S)) (S S S) (S (S S) (S S)) (26, 31) sizes 51/49: ('agree', 400000) 168s
+AGREE S (S (S S) (S S)) (S (S S) S) (S (S S) (S S)) (39, 43) sizes 38/48: ('agree', 400000) 176s
+AGREE S (S (S (S S) S)) (S S) (S S (S (S S) (S S))) (41, 45) sizes 60/70: ('agree', 400000) 298s
+AGREE S (S (S S (S (S S) S))) (S S) (S (S S) (S S)) (46, 50) sizes 56/66: ('agree', 400000) 162s
+AGREE S (S (S S S S)) (S S) (S S (S (S S) (S S))) (32, 36) sizes 59/69: ('agree', 400000) 234s
+AGREE S (S (S S) (S S)) (S S S S) (S (S S) (S S)) (24, 28) sizes 53/51: ('agree', 400000) 186s
+AGREE S (S (S S (S S (S S)))) (S S) (S (S S) (S S)) (23, 27) sizes 53/61: ('agree', 400000) 167s
+AGREE S (S (S S) (S S)) (S (S S) S) (S (S S) (S S)) (23, 27) sizes 36/44: ('agree', 400000) 205s
+AGREE S (S (S S (S S (S S)))) (S S) (S (S S) (S S)) (11, 15) sizes 51/57: ('agree', 400000) 182s
+AGREE S (S (S S S S)) (S S) (S S (S (S S) (S S))) (16, 20) sizes 57/65: ('agree', 400000) 265s
+AGREE S (S (S S (S (S S) S))) (S S) (S (S S) (S S)) (18, 22) sizes 52/58: ('agree', 400000) 214s
+AGREE S (S (S S (S (S S)) S)) (S S) (S (S S) (S S)) (18, 22) sizes 52/58: ('agree', 400000) 160s
+AGREE S (S (S S (S (S S)) S)) (S S) (S (S S) (S S)) (30, 34) sizes 54/62: ('agree', 400000) 153s
+AGREE S (S (S S (S S) (S S))) (S S) (S (S S) (S S)) (37, 41) sizes 55/65: ('agree', 400000) 200s
+AGREE S (S (S S S S S S)) (S S) (S (S S) (S S)) (39, 43) sizes 55/65: ('agree', 400000) 185s
+AGREE S (S (S S (S S) (S S))) (S S) (S (S S) (S S)) (21, 25) sizes 53/61: ('agree', 400000) 213s
+AGREE S (S (S S (S (S S) S))) (S S) (S (S S) (S S)) (30, 34) sizes 54/62: ('agree', 400000) 241s
+AGREE S (S (S S (S S (S S)))) (S S) (S (S S) (S S)) (39, 43) sizes 55/65: ('agree', 400000) 232s
+SEPARATED S (S (S (S S))) (S (S S)) (S S) (S (S S) S S) (27, 30) sizes 39/51: ('differs', 25183) 8s
+AGREE S (S (S S (S (S S)) S)) (S S) (S (S S) (S S)) (46, 50) sizes 56/66: ('agree', 400000) 162s
+AGREE S (S (S S (S S) (S S))) (S S) (S (S S) (S S)) (9, 13) sizes 51/57: ('agree', 400000) 237s
+SEPARATED S (S (S (S S))) (S (S S)) (S S) (S S S (S S)) (27, 30) sizes 39/51: ('differs', 25183) 16s
+AGREE S (S (S S S S S S)) (S S) (S (S S) (S S)) (11, 15) sizes 51/57: ('agree', 400000) 236s
+AGREE S (S S (S (S S (S S)))) (S S) (S (S S) (S S)) (10, 14) sizes 51/57: ('agree', 400000) 151s
+AGREE S (S (S S S S S S)) (S S) (S (S S) (S S)) (23, 27) sizes 53/61: ('agree', 400000) 259s
+AGREE S (S S (S (S (S S) S))) (S S) (S (S S) (S S)) (29, 33) sizes 54/62: ('agree', 400000) 222s
+AGREE S (S S (S (S (S S) S))) (S S) (S (S S) (S S)) (17, 21) sizes 52/58: ('agree', 400000) 226s
+AGREE S (S (S S (S S S S))) (S S) (S (S S) (S S)) (39, 43) sizes 55/65: ('agree', 400000) 156s
+AGREE S (S S (S (S S (S S)))) (S S) (S (S S) (S S)) (38, 42) sizes 55/65: ('agree', 400000) 193s
+AGREE S (S S (S (S S (S S)))) (S S) (S (S S) (S S)) (22, 26) sizes 53/61: ('agree', 400000) 205s
+AGREE S (S (S S (S S S S))) (S S) (S (S S) (S S)) (23, 27) sizes 53/61: ('agree', 400000) 203s
+AGREE S (S (S (S (S (S S))) S)) (S S) (S (S S) (S S)) (17, 21) sizes 52/58: ('agree', 400000) 163s
+AGREE S (S (S (S S S) S S)) (S S) (S (S S) (S S)) (9, 13) sizes 51/57: ('agree', 400000) 151s
+AGREE S (S (S S S S (S S))) (S S) (S (S S) (S S)) (21, 25) sizes 53/61: ('agree', 400000) 186s
+AGREE S (S S (S (S S S S))) (S S) (S (S S) (S S)) (38, 42) sizes 55/65: ('agree', 400000) 199s
+SEPARATED S (S (S (S S))) (S (S S)) (S S) (S (S S) S S) (42, 45) sizes 43/57: ('differs', 294825) 135s
+SEPARATED S (S (S (S S))) (S (S S)) (S S) (S S S (S S)) (42, 45) sizes 43/57: ('differs', 294825) 110s
+AGREE S (S S (S (S (S S) S))) (S S) (S (S S) (S S)) (45, 49) sizes 56/66: ('agree', 400000) 260s
+AGREE S (S (S (S S S) S S)) (S S) (S (S S) (S S)) (37, 41) sizes 55/65: ('agree', 400000) 153s
+AGREE S (S (S (S (S (S S))) S)) (S S) (S (S S) (S S)) (45, 49) sizes 56/66: ('agree', 400000) 177s
+AGREE S (S (S S (S S S S))) (S S) (S (S S) (S S)) (11, 15) sizes 51/57: ('agree', 400000) 252s
+AGREE S (S S (S (S S S S))) (S S) (S (S S) (S S)) (10, 14) sizes 51/57: ('agree', 400000) 234s
+AGREE S (S (S S S S (S S))) (S S) (S (S S) (S S)) (37, 41) sizes 55/65: ('agree', 400000) 216s
+AGREE S (S (S S S S (S S))) (S S) (S (S S) (S S)) (9, 13) sizes 51/57: ('agree', 400000) 233s
+AGREE S (S S (S (S S S S))) (S S) (S (S S) (S S)) (22, 26) sizes 53/61: ('agree', 400000) 244s
+AGREE S (S (S S (S S) S S)) (S S) (S (S S) (S S)) (39, 43) sizes 55/65: ('agree', 400000) 179s
+AGREE S (S (S (S S S) S S)) (S S) (S (S S) (S S)) (21, 25) sizes 53/61: ('agree', 400000) 208s
+AGREE S (S (S S (S S S) S)) (S S) (S (S S) (S S)) (23, 27) sizes 53/61: ('agree', 400000) 164s
+AGREE S (S (S S (S S) S S)) (S S) (S (S S) (S S)) (23, 27) sizes 53/61: ('agree', 400000) 204s
+AGREE S (S (S (S (S (S S))) S)) (S S) (S (S S) (S S)) (29, 33) sizes 54/62: ('agree', 400000) 260s
+AGREE S (S (S (S S (S S))) (S S)) S (S (S S) (S S)) (21, 25) sizes 53/61: ('agree', 400000) 152s
+AGREE S (S (S S (S S S) S)) (S S) (S (S S) (S S)) (11, 15) sizes 51/57: ('agree', 400000) 212s
+AGREE S (S (S S (S S S) S)) (S S) (S (S S) (S S)) (39, 43) sizes 55/65: ('agree', 400000) 197s
+AGREE S (S (S S (S S) S S)) (S S) (S (S S) (S S)) (11, 15) sizes 51/57: ('agree', 400000) 264s
+AGREE S (S S (S S (S (S S)))) (S S) (S (S S) (S S)) (21, 25) sizes 47/55: ('agree', 400000) 198s
+AGREE S (S (S (S (S S) S)) (S S)) S (S (S S) (S S)) (16, 20) sizes 52/58: ('agree', 400000) 153s
+AGREE S S S (S S (S (S S))) (S S) (S (S S) (S S)) (11, 15) sizes 45/51: ('agree', 400000) 143s
+AGREE S (S (S (S S S S)) (S S)) S (S (S S) (S S)) (9, 13) sizes 51/57: ('agree', 400000) 165s
+AGREE S (S S (S S (S (S S)))) (S S) (S (S S) (S S)) (9, 13) sizes 45/51: ('agree', 400000) 234s
+AGREE S (S S (S S (S (S S)))) (S S) (S (S S) (S S)) (1, 5) sizes 33/47: ('agree', 400000) 241s
+AGREE S (S (S (S S S S)) (S S)) S (S (S S) (S S)) (37, 41) sizes 55/65: ('agree', 400000) 172s
+AGREE S S S (S S (S (S S))) (S S) (S (S S) (S S)) (39, 43) sizes 49/59: ('agree', 400000) 173s
+AGREE S (S (S S (S (S S))) (S S)) S (S (S S) (S S)) (20, 24) sizes 47/55: ('agree', 400000) 170s
+AGREE S (S (S (S S (S S))) (S S)) S (S (S S) (S S)) (37, 41) sizes 55/65: ('agree', 400000) 221s
+AGREE S (S (S (S S S S)) (S S)) S (S (S S) (S S)) (21, 25) sizes 53/61: ('agree', 400000) 202s
+AGREE S (S (S S (S (S S)))) (S (S S)) (S S) (S S S) (20, 24) sizes 47/55: ('agree', 400000) 175s
+AGREE S (S (S S (S (S S))) (S S)) S (S (S S) (S S)) (8, 12) sizes 45/51: ('agree', 400000) 201s
+AGREE S (S (S (S S (S S))) (S S)) S (S (S S) (S S)) (9, 13) sizes 51/57: ('agree', 400000) 270s
+SEPARATED S (S (S (S (S S))) (S (S S))) (S S S S) (S S) (27, 30) sizes 41/53: ('differs', 2315) 2s
+AGREE S (S (S S (S (S S))) (S S)) S (S (S S) (S S)) (36, 40) sizes 49/59: ('agree', 400000) 202s
+SEPARATED S (S (S (S (S S))) (S (S S))) (S S S S) (S S) (42, 45) sizes 45/59: ('differs', 20511) 10s
+AGREE S (S (S (S (S S) S)) (S S)) S (S (S S) (S S)) (44, 48) sizes 56/66: ('agree', 400000) 246s
+AGREE S S S (S S (S (S S))) (S S) (S (S S) (S S)) (23, 27) sizes 47/55: ('agree', 400000) 232s
+AGREE S (S (S (S S S S))) (S (S S)) (S S) (S (S S)) (9, 13) sizes 51/57: ('agree', 400000) 188s
+AGREE S (S (S (S (S S) S)) (S S)) S (S (S S) (S S)) (28, 32) sizes 54/62: ('agree', 400000) 269s
+AGREE S (S (S S (S (S S)))) (S (S S)) (S S) (S S S) (36, 40) sizes 49/59: ('agree', 400000) 213s
+AGREE S (S (S (S (S S) S))) (S (S S)) (S S) (S S S) (16, 20) sizes 52/58: ('agree', 400000) 186s
+AGREE S (S (S S (S (S S)))) (S (S S)) (S S) (S S S) (8, 12) sizes 45/51: ('agree', 400000) 248s
+AGREE S (S (S (S S (S S)))) (S (S S)) (S S) (S (S S)) (37, 41) sizes 55/65: ('agree', 400000) 153s
+AGREE S (S (S (S S S S))) (S (S S)) (S S) (S (S S)) (21, 25) sizes 53/61: ('agree', 400000) 226s
+AGREE S (S (S (S S S S))) (S (S S)) (S S) (S (S S)) (37, 41) sizes 55/65: ('agree', 400000) 223s
+SEPARATED S (S (S (S (S S))) (S (S S))) (S S (S S)) (S S) (42, 45) sizes 45/59: ('differs', 20511) 6s
+AGREE S (S (S (S (S S) S))) (S (S S)) (S S) (S S S) (44, 48) sizes 56/66: ('agree', 400000) 198s
+AGREE S (S (S (S S (S S)))) (S (S S)) (S S) (S (S S)) (9, 13) sizes 51/57: ('agree', 400000) 188s
+AGREE S S S (S (S (S S (S (S S)))) (S (S S))) (S S) (36, 40) sizes 49/59: ('agree', 400000) 144s
+AGREE S (S (S (S S (S S)))) (S (S S)) (S S) (S (S S)) (21, 25) sizes 53/61: ('agree', 400000) 208s
+AGREE S (S (S (S S S S))) (S (S S)) (S S) (S S S) (21, 25) sizes 53/61: ('agree', 400000) 190s
+AGREE S S S (S (S (S S (S (S S)))) (S (S S))) (S S) (8, 12) sizes 45/51: ('agree', 400000) 184s
+AGREE S (S (S (S S (S S)))) (S (S S)) (S S) (S S S) (37, 41) sizes 55/65: ('agree', 400000) 153s
+AGREE S (S (S (S S S S))) (S (S S)) (S S) (S S S) (37, 41) sizes 55/65: ('agree', 400000) 198s
+AGREE S S S (S (S (S S (S (S S)))) (S (S S))) (S S) (20, 24) sizes 47/55: ('agree', 400000) 196s
+AGREE S (S (S (S S S S))) (S (S S)) (S S) (S S S) (9, 13) sizes 51/57: ('agree', 400000) 237s
+AGREE S S S (S (S (S (S S (S S)))) (S (S S))) (S S) (9, 13) sizes 51/57: ('agree', 400000) 151s
+AGREE S (S (S (S (S S) S))) (S (S S)) (S S) (S S S) (28, 32) sizes 54/62: ('agree', 400000) 270s
+AGREE S S S (S (S (S (S S (S S)))) (S (S S))) (S S) (21, 25) sizes 53/61: ('agree', 400000) 162s
+AGREE S (S (S (S (S S) S))) (S (S S)) (S S) (S (S S)) (28, 32) sizes 54/62: ('agree', 400000) 155s
+AGREE S (S (S S (S (S S)))) (S (S S)) (S S) (S (S S)) (36, 40) sizes 49/59: ('agree', 400000) 197s
+AGREE S (S (S (S (S S) S))) (S (S S)) (S S) (S (S S)) (44, 48) sizes 56/66: ('agree', 400000) 164s
+AGREE S (S (S S (S (S S)))) (S (S S)) (S S) (S (S S)) (8, 12) sizes 45/51: ('agree', 400000) 222s
+AGREE S (S (S (S S (S S)))) (S (S S)) (S S) (S S S) (21, 25) sizes 53/61: ('agree', 400000) 234s
+AGREE S (S (S (S S (S S)))) (S (S S)) (S S) (S S S) (9, 13) sizes 51/57: ('agree', 400000) 268s
+AGREE S (S (S S (S (S S)))) (S (S S)) (S S) (S (S S)) (20, 24) sizes 47/55: ('agree', 400000) 246s
+AGREE S (S (S S (S S))) (S S) (S (S S) (S S)) (S S) (9, 13) sizes 51/57: ('agree', 400000) 151s
+AGREE S (S (S S (S S))) (S S) (S (S S) (S S)) (S S) (37, 41) sizes 55/65: ('agree', 400000) 154s
+AGREE S S S (S (S (S (S S S S))) (S (S S))) (S S) (21, 25) sizes 53/61: ('agree', 400000) 177s
+AGREE S S S (S (S (S (S S (S S)))) (S (S S))) (S S) (37, 41) sizes 55/65: ('agree', 400000) 248s
+AGREE S S S (S (S (S (S S S S))) (S (S S))) (S S) (9, 13) sizes 51/57: ('agree', 400000) 205s
+AGREE S S S (S (S (S (S (S S) S))) (S (S S))) (S S) (28, 32) sizes 54/62: ('agree', 400000) 235s
+AGREE S (S (S S S S)) (S S) (S (S S) (S S)) (S S) (37, 41) sizes 55/65: ('agree', 400000) 168s
+AGREE S (S S (S (S S))) (S S) (S (S S) (S S)) (S S) (36, 40) sizes 49/59: ('agree', 400000) 159s
+AGREE S (S (S (S (S S) S))) (S (S S)) (S S) (S (S S)) (16, 20) sizes 52/58: ('agree', 400000) 280s
+AGREE S (S S (S (S S))) (S S) (S (S S) (S S)) (S S) (8, 12) sizes 45/51: ('agree', 400000) 174s
+AGREE S (S (S S S S)) (S S) (S (S S) (S S)) (S S) (21, 25) sizes 53/61: ('agree', 400000) 182s
+AGREE S S S (S (S (S (S (S S) S))) (S (S S))) (S S) (16, 20) sizes 52/58: ('agree', 400000) 277s
+AGREE S (S (S (S S) S)) (S S) (S (S S) (S S)) (S S) (16, 20) sizes 52/58: ('agree', 400000) 153s
+AGREE S S S (S (S (S (S S S S))) (S (S S))) (S S) (37, 41) sizes 55/65: ('agree', 400000) 251s
+AGREE S S S (S (S (S (S (S S) S))) (S (S S))) (S S) (44, 48) sizes 56/66: ('agree', 400000) 282s
+AGREE S (S (S S S S)) (S S) (S (S S) (S S)) (S S) (9, 13) sizes 51/57: ('agree', 400000) 231s
+AGREE S (S (S S (S S))) (S S) (S (S S) (S S)) (S S) (21, 25) sizes 53/61: ('agree', 400000) 262s
+AGREE S (S (S (S (S S) (S S S S)))) (S (S S)) (S S) (37, 41) sizes 55/65: ('agree', 400000) 152s
+AGREE S (S (S (S (S S) (S S S S)))) (S (S S)) (S S) (21, 25) sizes 53/61: ('agree', 400000) 158s
+AGREE S (S (S (S (S (S (S S))) (S S)))) (S (S S)) (S S) (13, 16) sizes 44/52: ('agree', 400000) 208s
+AGREE S (S (S (S (S (S (S S))) (S S)))) (S (S S)) (S S) (4, 7) sizes 42/48: ('agree', 400000) 213s
+AGREE S (S (S (S S) S)) (S S) (S (S S) (S S)) (S S) (44, 48) sizes 56/66: ('agree', 400000) 196s
+AGREE S (S (S (S S (S (S (S S)) S)))) (S (S S)) (S S) (45, 49) sizes 56/66: ('agree', 400000) 156s
+AGREE S (S (S (S (S (S (S S))) (S S)))) (S (S S)) (S S) (25, 28) sizes 46/56: ('agree', 400000) 239s
+AGREE S (S S (S (S S))) (S S) (S (S S) (S S)) (S S) (20, 24) sizes 47/55: ('agree', 400000) 262s
+AGREE S (S (S (S (S S) (S S S S)))) (S (S S)) (S S) (9, 13) sizes 51/57: ('agree', 400000) 202s
+AGREE S (S (S (S S (S (S (S S))) S))) (S (S S)) (S S) (29, 33) sizes 54/62: ('agree', 400000) 153s
+AGREE S (S (S (S S (S (S (S S)) S)))) (S (S S)) (S S) (29, 33) sizes 54/62: ('agree', 400000) 167s
+AGREE S (S (S (S S (S (S (S S)) S)))) (S (S S)) (S S) (17, 21) sizes 52/58: ('agree', 400000) 216s
+AGREE S (S (S (S (S S) (S (S S) S)))) (S (S S)) (S S) (16, 20) sizes 52/58: ('agree', 400000) 156s
+AGREE S (S (S (S S) S)) (S S) (S (S S) (S S)) (S S) (28, 32) sizes 54/62: ('agree', 400000) 279s
+AGREE S (S (S (S S (S (S S)) (S S)))) (S (S S)) (S S) (15, 18) sizes 44/52: ('agree', 400000) 145s
+AGREE S (S (S (S (S S) (S S (S S))))) (S (S S)) (S S) (9, 13) sizes 51/57: ('agree', 400000) 188s
+AGREE S (S (S (S S (S (S (S S))) S))) (S (S S)) (S S) (17, 21) sizes 52/58: ('agree', 400000) 231s
+AGREE S (S (S (S (S S) (S (S S) S)))) (S (S S)) (S S) (44, 48) sizes 56/66: ('agree', 400000) 180s
+AGREE S (S (S (S (S S) (S S (S S))))) (S (S S)) (S S) (21, 25) sizes 53/61: ('agree', 400000) 192s
+AGREE S (S (S (S S (S (S S)) (S S)))) (S (S S)) (S S) (27, 30) sizes 46/56: ('agree', 400000) 163s
+AGREE S (S (S (S (S S) (S (S S) S)))) (S (S S)) (S S) (28, 32) sizes 54/62: ('agree', 400000) 194s
+AGREE S (S (S (S S (S (S S))) (S S))) (S (S S)) (S S) (20, 24) sizes 47/55: ('agree', 400000) 145s
+SEPARATED S (S (S (S (S (S S)))) (S (S S))) (S S S) (S S) (28, 31) sizes 39/51: ('differs', 25183) 15s
+AGREE S (S (S (S (S S (S S)) (S S)))) (S (S S)) (S S) (12, 15) sizes 50/58: ('agree', 400000) 172s
+AGREE S (S (S (S S (S (S (S S))) S))) (S (S S)) (S S) (45, 49) sizes 56/66: ('agree', 400000) 270s
+AGREE S (S (S (S S (S (S S)) (S S)))) (S (S S)) (S S) (6, 9) sizes 42/48: ('agree', 400000) 230s
+AGREE S (S (S (S (S S (S S)) (S S)))) (S (S S)) (S S) (24, 27) sizes 52/62: ('agree', 400000) 190s
+AGREE S (S (S (S S (S (S S))) (S S))) (S (S S)) (S S) (36, 40) sizes 49/59: ('agree', 400000) 196s
+AGREE S (S (S (S S (S (S S))) (S S))) (S (S S)) (S S) (8, 12) sizes 45/51: ('agree', 400000) 202s
+AGREE S (S (S (S (S S S S) (S S)))) (S (S S)) (S S) (24, 27) sizes 52/62: ('agree', 400000) 183s
+AGREE S (S (S (S (S S (S S)) (S S)))) (S (S S)) (S S) (3, 6) sizes 48/54: ('agree', 400000) 245s
+AGREE S (S (S (S S) (S (S S (S S))))) (S (S S)) (S S) (9, 13) sizes 51/57: ('agree', 400000) 186s
+AGREE S (S (S (S (S S) (S S (S S))))) (S (S S)) (S S) (37, 41) sizes 55/65: ('agree', 400000) 285s
+AGREE S (S (S S (S (S (S (S S)) S)))) (S (S S)) (S S) (28, 32) sizes 54/62: ('agree', 400000) 197s
+AGREE S (S (S (S S) (S (S S (S S))))) (S (S S)) (S S) (21, 25) sizes 53/61: ('agree', 400000) 216s
+SEPARATED S (S (S S (S (S S))) (S (S S))) (S S S) (S S) (30, 33) sizes 39/51: ('differs', 25183) 9s
+AGREE S (S (S S (S (S (S (S S)) S)))) (S (S S)) (S S) (16, 20) sizes 52/58: ('agree', 400000) 226s
+AGREE S (S (S (S S) (S (S S (S S))))) (S (S S)) (S S) (37, 41) sizes 55/65: ('agree', 400000) 229s
+SEPARATED S (S (S (S (S (S S)))) (S (S S))) (S S S) (S S) (43, 46) sizes 43/57: ('differs', 294825) 127s
+AGREE S (S (S (S S) (S (S (S S) S)))) (S (S S)) (S S) (44, 48) sizes 56/66: ('agree', 400000) 154s
+AGREE S (S (S (S (S S S S) (S S)))) (S (S S)) (S S) (12, 15) sizes 50/58: ('agree', 400000) 276s
+AGREE S (S (S (S (S S S S) (S S)))) (S (S S)) (S S) (3, 6) sizes 48/54: ('agree', 400000) 283s
+AGREE S (S (S (S (S (S S S)) (S S)))) (S (S S)) (S S) (4, 7) sizes 56/62: ('agree', 400000) 206s
+AGREE S (S (S (S (S (S S S)) (S S)))) (S (S S)) (S S) (25, 28) sizes 60/70: ('agree', 400000) 200s
+AGREE S (S (S (S S) (S (S (S S) S)))) (S (S S)) (S S) (16, 20) sizes 52/58: ('agree', 400000) 201s
+AGREE S (S (S (S S) (S (S (S S) S)))) (S (S S)) (S S) (28, 32) sizes 54/62: ('agree', 400000) 205s
+AGREE S (S (S (S S) (S (S S S S)))) (S (S S)) (S S) (9, 13) sizes 51/57: ('agree', 400000) 188s
+AGREE S (S (S S (S (S (S (S S)) S)))) (S (S S)) (S S) (44, 48) sizes 56/66: ('agree', 400000) 284s
+AGREE S (S (S (S (S (S S S)) (S S)))) (S (S S)) (S S) (13, 16) sizes 58/66: ('agree', 400000) 240s
+AGREE S (S (S (S S) (S (S S S S)))) (S (S S)) (S S) (37, 41) sizes 55/65: ('agree', 400000) 216s
+AGREE S (S (S (S (S (S S) S)) (S S))) (S (S S)) (S S) (16, 20) sizes 52/58: ('agree', 400000) 195s
+AGREE S (S (S (S (S (S S) S)) (S S))) (S (S S)) (S S) (28, 32) sizes 54/62: ('agree', 400000) 194s
+AGREE S (S (S (S (S (S S) S)) (S S))) (S (S S)) (S S) (44, 48) sizes 56/66: ('agree', 400000) 177s
+SEPARATED S (S (S S (S (S S))) (S (S S))) (S S S) (S S) (45, 48) sizes 43/57: ('differs', 294825) 101s
+AGREE S (S (S (S (S S (S S))) (S S))) (S (S S)) (S S) (9, 13) sizes 51/57: ('agree', 400000) 189s
+AGREE S (S (S (S S) (S S (S (S S))))) (S (S S)) (S S) (36, 40) sizes 49/59: ('agree', 400000) 153s
+AGREE S (S (S (S S) (S (S S S S)))) (S (S S)) (S S) (21, 25) sizes 53/61: ('agree', 400000) 248s
+AGREE S (S (S (S S) (S S (S (S S))))) (S (S S)) (S S) (8, 12) sizes 45/51: ('agree', 400000) 182s
+AGREE S (S (S (S (S S (S S))) (S S))) (S (S S)) (S S) (21, 25) sizes 53/61: ('agree', 400000) 223s
+AGREE S (S (S S) (S (S S (S (S S))))) (S (S S)) (S S) (8, 12) sizes 45/51: ('agree', 400000) 143s
+AGREE S (S (S S (S (S (S S) (S S))))) (S (S S)) (S S) (1, 4) sizes 34/44: ('agree', 400000) 198s
+AGREE S (S (S S (S (S (S S) (S S))))) (S (S S)) (S S) (7, 10) sizes 42/48: ('agree', 400000) 202s
+AGREE S (S (S (S (S S (S S))) (S S))) (S (S S)) (S S) (37, 41) sizes 55/65: ('agree', 400000) 250s
+AGREE S (S (S S) (S (S S (S (S S))))) (S (S S)) (S S) (20, 24) sizes 47/55: ('agree', 400000) 185s
+AGREE S (S (S (S S) (S S (S (S S))))) (S (S S)) (S S) (20, 24) sizes 47/55: ('agree', 400000) 244s
+SEPARATED S (S (S (S S)) (S (S S))) (S S S) (S S) (S S) (30, 33) sizes 39/51: ('differs', 25183) 9s
+AGREE S (S (S S) (S (S (S S (S S))))) (S (S S)) (S S) (9, 13) sizes 51/57: ('agree', 400000) 155s
+AGREE S (S (S S) (S (S (S S S S)))) (S (S S)) (S S) (9, 13) sizes 51/57: ('agree', 400000) 214s
+AGREE S (S S) (S (S (S S (S (S S))))) (S (S S)) (S S) (8, 12) sizes 45/51: ('agree', 400000) 142s
+AGREE S (S (S S (S (S (S S) (S S))))) (S (S S)) (S S) (16, 19) sizes 44/52: ('agree', 400000) 253s
+AGREE S (S S) (S (S (S S (S (S S))))) (S (S S)) (S S) (20, 24) sizes 47/55: ('agree', 400000) 157s
+AGREE S (S (S (S S (S (S S)))) (S (S S))) (S S) (S S) (8, 12) sizes 45/51: ('agree', 400000) 144s
+AGREE S (S (S (S S (S (S S)))) (S (S S))) (S S) (S S) (20, 24) sizes 47/55: ('agree', 400000) 143s
+AGREE S (S (S S) (S (S (S S (S S))))) (S (S S)) (S S) (37, 41) sizes 55/65: ('agree', 400000) 187s
+AGREE S (S (S (S S (S (S S)))) (S (S S))) (S S) (S S) (36, 40) sizes 49/59: ('agree', 400000) 145s
+AGREE S (S (S S) (S (S (S (S S) S)))) (S (S S)) (S S) (16, 20) sizes 52/58: ('agree', 400000) 180s
+AGREE S (S (S S) (S (S S (S (S S))))) (S (S S)) (S S) (36, 40) sizes 49/59: ('agree', 400000) 259s
+AGREE S (S (S (S (S S S S)) (S S))) (S (S S)) (S S) (9, 13) sizes 51/57: ('agree', 400000) 233s
+AGREE S (S S) (S (S (S (S (S S) S)))) (S (S S)) (S S) (16, 20) sizes 52/58: ('agree', 400000) 156s
+AGREE S (S S) (S (S (S S (S (S S))))) (S (S S)) (S S) (36, 40) sizes 49/59: ('agree', 400000) 172s
+AGREE S (S (S (S (S S S S)) (S S))) (S (S S)) (S S) (37, 41) sizes 55/65: ('agree', 400000) 236s
+AGREE S (S (S (S (S S S S)) (S S))) (S (S S)) (S S) (21, 25) sizes 53/61: ('agree', 400000) 238s
+SEPARATED S (S (S (S (S S)) (S (S S))) (S S S)) S (S S) (30, 33) sizes 39/51: ('differs', 25183) 14s
+AGREE S (S (S S) (S (S (S S S S)))) (S (S S)) (S S) (37, 41) sizes 55/65: ('agree', 400000) 258s
+AGREE S (S (S S) (S (S (S (S S) S)))) (S (S S)) (S S) (28, 32) sizes 54/62: ('agree', 400000) 200s
+SEPARATED S (S (S (S S)) (S (S S))) (S S S) (S S) (S S) (45, 48) sizes 43/57: ('differs', 294825) 92s
+AGREE S (S (S S) (S (S (S S S S)))) (S (S S)) (S S) (21, 25) sizes 53/61: ('agree', 400000) 269s
+AGREE S (S (S S) (S (S (S S (S S))))) (S (S S)) (S S) (21, 25) sizes 53/61: ('agree', 400000) 261s
+AGREE S (S (S S) (S (S (S (S S) S)))) (S (S S)) (S S) (44, 48) sizes 56/66: ('agree', 400000) 235s
+AGREE S (S (S (S (S S) (S S)))) (S (S S)) (S S) (S S) (6, 9) sizes 42/48: ('agree', 400000) 143s
+AGREE S (S (S (S (S S (S S)))) (S (S S))) (S S) (S S) (21, 25) sizes 53/61: ('agree', 400000) 217s
+AGREE S (S S) (S (S (S (S (S S) S)))) (S (S S)) (S S) (28, 32) sizes 54/62: ('agree', 400000) 243s
+AGREE S (S S) (S (S (S (S (S S) S)))) (S (S S)) (S S) (44, 48) sizes 56/66: ('agree', 400000) 239s
+AGREE S (S (S (S (S S) (S S)))) (S (S S)) (S S) (S S) (27, 30) sizes 46/56: ('agree', 400000) 163s
+AGREE S (S (S (S (S S (S S)))) (S (S S))) (S S) (S S) (9, 13) sizes 51/57: ('agree', 400000) 253s
+AGREE S (S (S (S (S S S S))) (S (S S))) (S S) (S S) (37, 41) sizes 55/65: ('agree', 400000) 190s
+AGREE S (S (S (S (S S S S))) (S (S S))) (S S) (S S) (9, 13) sizes 51/57: ('agree', 400000) 218s
+SEPARATED S (S (S (S (S S)) (S (S S))) (S S S)) S (S S) (45, 48) sizes 43/57: ('differs', 294825) 149s
+AGREE S (S (S (S (S S (S S)))) (S (S S))) (S S) (S S) (37, 41) sizes 55/65: ('agree', 400000) 241s
+AGREE S (S S) (S (S (S (S S S S)))) (S (S S)) (S S) (9, 13) sizes 51/57: ('agree', 400000) 180s
+AGREE S (S (S (S (S (S S) (S S)))) (S (S S))) S (S S) (6, 9) sizes 42/48: ('agree', 400000) 161s
+AGREE S (S (S (S (S S) (S S)))) (S (S S)) (S S) (S S) (15, 18) sizes 44/52: ('agree', 400000) 218s
+AGREE S (S S) (S (S (S (S S (S S))))) (S (S S)) (S S) (37, 41) sizes 55/65: ('agree', 400000) 175s
+AGREE S (S S) (S (S (S (S S (S S))))) (S (S S)) (S S) (9, 13) sizes 51/57: ('agree', 400000) 181s
+AGREE S (S (S (S (S S S S))) (S (S S))) (S S) (S S) (21, 25) sizes 53/61: ('agree', 400000) 253s
+AGREE S (S (S (S (S (S S) (S S)))) (S (S S))) S (S S) (27, 30) sizes 46/56: ('agree', 400000) 145s
+SEPARATED S (S (S S) (S S)) (S S S) (S (S S) (S S)) S (46, 51) sizes 45/57: ('differs', 18351) 6s
+SEPARATED S (S (S S)) (S (S S)) (S S) (S (S S) S S) S (30, 33) sizes 39/51: ('differs', 25183) 8s
+AGREE S (S S) (S (S (S (S S S S)))) (S (S S)) (S S) (21, 25) sizes 53/61: ('agree', 400000) 218s
+AGREE S (S (S (S (S (S S) S))) (S (S S))) (S S) (S S) (44, 48) sizes 56/66: ('agree', 400000) 204s
+AGREE S (S (S (S (S (S S)) S))) (S (S S)) (S S) (S S) (43, 47) sizes 56/66: ('agree', 400000) 187s
+AGREE S (S (S (S (S (S S) S))) (S (S S))) (S S) (S S) (16, 20) sizes 52/58: ('agree', 400000) 220s
+AGREE S (S (S (S (S (S S) (S S)))) (S (S S))) S (S S) (15, 18) sizes 44/52: ('agree', 400000) 192s
+AGREE S (S (S (S (S (S (S S)) S))) (S (S S))) S (S S) (15, 19) sizes 52/58: ('agree', 400000) 165s
+SEPARATED S (S (S (S S)) (S (S S))) (S S S S) (S S) S (30, 33) sizes 41/53: ('differs', 2315) 1s
+SEPARATED S (S (S (S S)) (S (S S))) (S S S S) (S S) S (45, 48) sizes 45/59: ('differs', 20511) 5s
+AGREE S (S S) (S (S (S (S S (S S))))) (S (S S)) (S S) (21, 25) sizes 53/61: ('agree', 400000) 220s
+AGREE S (S S) (S (S (S (S S S S)))) (S (S S)) (S S) (37, 41) sizes 55/65: ('agree', 400000) 244s
+SEPARATED S (S (S S)) (S (S S)) (S S) (S S S (S S)) S (30, 33) sizes 39/51: ('differs', 25183) 9s
+AGREE S (S (S (S (S (S S) S))) (S (S S))) (S S) (S S) (28, 32) sizes 54/62: ('agree', 400000) 251s
+AGREE S (S (S (S (S (S S)) S))) (S (S S)) (S S) (S S) (27, 31) sizes 54/62: ('agree', 400000) 238s
+AGREE S (S (S S (S (S S)))) (S (S S)) (S S) S (S S) (21, 25) sizes 47/55: ('agree', 400000) 146s
+AGREE S (S (S S (S (S S)))) (S (S S)) (S S) S (S S) (37, 41) sizes 49/59: ('agree', 400000) 148s
+AGREE S (S (S (S (S (S S)) S))) (S (S S)) (S S) (S S) (15, 19) sizes 52/58: ('agree', 400000) 283s
+AGREE S (S (S (S S (S S)))) (S (S S)) (S S) S (S S) (10, 14) sizes 51/57: ('agree', 400000) 152s
+AGREE S (S (S (S (S (S (S S)) S))) (S (S S))) S (S S) (27, 31) sizes 54/62: ('agree', 400000) 209s
+AGREE S (S (S S (S (S S)))) (S (S S)) (S S) S (S S) (9, 13) sizes 45/51: ('agree', 400000) 197s
+SEPARATED S (S (S S)) (S (S S)) (S S) (S (S S) S S) S (45, 48) sizes 43/57: ('differs', 294825) 122s
+AGREE S (S (S (S (S (S (S S)) S))) (S (S S))) S (S S) (43, 47) sizes 56/66: ('agree', 400000) 220s
+AGREE S (S (S S) (S S)) (S S S) (S (S S) (S S)) S (31, 36) sizes 51/49: ('agree', 400000) 154s
+SEPARATED S (S (S S)) (S (S S)) (S S) (S S S (S S)) S (45, 48) sizes 43/57: ('differs', 294825) 114s
+AGREE S (S (S (S S (S S)))) (S (S S)) (S S) S (S S) (22, 26) sizes 53/61: ('agree', 400000) 193s
+AGREE S (S S (S S)) (S S) (S S (S (S S) (S S))) S (12, 15) sizes 50/58: ('agree', 400000) 160s
+AGREE S (S S S S) (S S) (S S (S (S S) (S S))) S (12, 15) sizes 50/58: ('agree', 400000) 157s
+AGREE S (S (S (S S (S S)))) (S (S S)) (S S) S (S S) (38, 42) sizes 55/65: ('agree', 400000) 208s
+AGREE S (S (S (S (S S) S))) (S (S S)) (S S) S (S S) (17, 21) sizes 52/58: ('agree', 400000) 197s
+AGREE S (S S (S S)) (S S) (S S (S (S S) (S S))) S (3, 6) sizes 48/54: ('agree', 400000) 195s
+AGREE S (S (S (S S S S))) (S (S S)) (S S) S (S S) (10, 14) sizes 51/57: ('agree', 400000) 249s
+AGREE S (S (S (S S S S))) (S (S S)) (S S) S (S S) (38, 42) sizes 55/65: ('agree', 400000) 244s
+AGREE S (S (S (S (S S) S))) (S (S S)) (S S) S (S S) (29, 33) sizes 54/62: ('agree', 400000) 219s
+AGREE S (S S S S) (S S) (S S (S (S S) (S S))) S (3, 6) sizes 48/54: ('agree', 400000) 203s
+AGREE S (S (S (S (S S) S))) (S (S S)) (S S) S (S S) (45, 49) sizes 56/66: ('agree', 400000) 223s
+AGREE S (S S (S S)) (S S) (S S (S (S S) (S S))) S (24, 27) sizes 52/62: ('agree', 400000) 208s
+AGREE S (S (S (S S S S))) (S (S S)) (S S) S (S S) (22, 26) sizes 53/61: ('agree', 400000) 273s
+AGREE S (S (S (S S) (S S))) (S S) (S (S S) (S S)) S (6, 9) sizes 42/48: ('agree', 400000) 204s
+AGREE S (S (S (S (S S)) S)) (S S) (S (S S) (S S)) S (43, 47) sizes 56/66: ('agree', 400000) 155s
+AGREE S (S S S S) (S S) (S S (S (S S) (S S))) S (24, 27) sizes 52/62: ('agree', 400000) 227s
+AGREE S (S (S (S S) (S S))) (S S) (S (S S) (S S)) S (15, 18) sizes 44/52: ('agree', 400000) 213s
+AGREE S (S (S (S (S S)) S)) (S S) (S (S S) (S S)) S (15, 19) sizes 52/58: ('agree', 400000) 205s
+AGREE S (S (S (S S) (S S))) (S S) (S (S S) (S S)) S (27, 30) sizes 46/56: ('agree', 400000) 217s
+AGREE S (S (S S S)) (S S) (S S (S (S S) (S S))) S (4, 7) sizes 56/62: ('agree', 400000) 175s
+AGREE S (S (S (S (S S)) S)) (S S) (S (S S) (S S)) S (27, 31) sizes 54/62: ('agree', 400000) 217s
+AGREE S (S (S S (S S (S (S S))))) (S (S S)) (S S) S (10, 14) sizes 45/51: ('agree', 400000) 189s
+AGREE S (S (S S (S S (S (S S))))) (S (S S)) (S S) S (2, 6) sizes 33/47: ('agree', 400000) 203s
+AGREE S (S (S (S S (S S S) S))) (S (S S)) (S S) S (24, 28) sizes 53/61: ('agree', 400000) 179s
+AGREE S (S (S S S)) (S S) (S S (S (S S) (S S))) S (13, 16) sizes 58/66: ('agree', 400000) 248s
+AGREE S (S (S (S S (S (S S)) S))) (S (S S)) (S S) S (31, 35) sizes 54/62: ('agree', 400000) 211s
+AGREE S (S (S (S S (S S S) S))) (S (S S)) (S S) S (12, 16) sizes 51/57: ('agree', 400000) 204s
+AGREE S (S (S S (S S (S (S S))))) (S (S S)) (S S) S (22, 26) sizes 47/55: ('agree', 400000) 245s
+AGREE S (S (S (S S (S S S S)))) (S (S S)) (S S) S (12, 16) sizes 51/57: ('agree', 400000) 182s
+AGREE S (S (S S S)) (S S) (S S (S (S S) (S S))) S (25, 28) sizes 60/70: ('agree', 400000) 264s
+AGREE S (S (S (S S (S (S S) S)))) (S (S S)) (S S) S (31, 35) sizes 54/62: ('agree', 400000) 193s
+AGREE S (S (S (S S (S (S S)) S))) (S (S S)) (S S) S (19, 23) sizes 52/58: ('agree', 400000) 250s
+SEPARATED S (S (S (S (S S))) (S (S S))) (S S S) (S S) S (28, 31) sizes 39/51: ('differs', 25183) 16s
+AGREE S (S (S (S S S S S S))) (S (S S)) (S S) S (12, 16) sizes 51/57: ('agree', 400000) 189s
+AGREE S (S (S (S S (S (S S) S)))) (S (S S)) (S S) S (19, 23) sizes 52/58: ('agree', 400000) 228s
+AGREE S (S (S (S S S S S S))) (S (S S)) (S S) S (24, 28) sizes 53/61: ('agree', 400000) 195s
+AGREE S (S (S (S S S S S S))) (S (S S)) (S S) S (40, 44) sizes 55/65: ('agree', 400000) 181s
+AGREE S (S (S (S S (S S S) S))) (S (S S)) (S S) S (40, 44) sizes 55/65: ('agree', 400000) 241s
+AGREE S (S (S (S (S S S) S S))) (S (S S)) (S S) S (22, 26) sizes 53/61: ('agree', 400000) 152s
+AGREE S (S (S (S S (S S S S)))) (S (S S)) (S S) S (24, 28) sizes 53/61: ('agree', 400000) 218s
+AGREE S (S (S (S S (S (S S) S)))) (S (S S)) (S S) S (47, 51) sizes 56/66: ('agree', 400000) 232s
+AGREE S (S (S (S S (S S) S S))) (S (S S)) (S S) S (24, 28) sizes 53/61: ('agree', 400000) 186s
+AGREE S (S (S (S (S S S) S S))) (S (S S)) (S S) S (10, 14) sizes 51/57: ('agree', 400000) 181s
+AGREE S (S (S (S S (S (S S)) S))) (S (S S)) (S S) S (47, 51) sizes 56/66: ('agree', 400000) 282s
+AGREE S (S (S (S (S S S) S S))) (S (S S)) (S S) S (38, 42) sizes 55/65: ('agree', 400000) 178s
+AGREE S (S (S (S S (S S S S)))) (S (S S)) (S S) S (40, 44) sizes 55/65: ('agree', 400000) 236s
+AGREE S (S (S (S S (S S (S S))))) (S (S S)) (S S) S (12, 16) sizes 51/57: ('agree', 400000) 176s
+AGREE S (S (S (S S (S S (S S))))) (S (S S)) (S S) S (24, 28) sizes 53/61: ('agree', 400000) 165s
+AGREE S (S (S S (S (S S (S S))))) (S (S S)) (S S) S (11, 15) sizes 51/57: ('agree', 400000) 154s
+AGREE S (S (S (S S (S S) S S))) (S (S S)) (S S) S (12, 16) sizes 51/57: ('agree', 400000) 239s
+AGREE S (S (S (S S (S S (S S))))) (S (S S)) (S S) S (40, 44) sizes 55/65: ('agree', 400000) 189s
+AGREE S (S (S S (S (S S (S S))))) (S (S S)) (S S) S (23, 27) sizes 53/61: ('agree', 400000) 152s
+AGREE S (S (S (S S (S S) S S))) (S (S S)) (S S) S (40, 44) sizes 55/65: ('agree', 400000) 279s
+SEPARATED S (S (S (S (S S))) (S (S S))) (S S S) (S S) S (43, 46) sizes 43/57: ('differs', 294825) 169s
+AGREE S (S S (S (S S (S (S S))))) (S (S S)) (S S) S (9, 13) sizes 45/51: ('agree', 400000) 143s
+AGREE S (S S (S (S S (S (S S))))) (S (S S)) (S S) S (37, 41) sizes 49/59: ('agree', 400000) 145s
+AGREE S (S (S (S S (S S) (S S)))) (S (S S)) (S S) S (22, 26) sizes 53/61: ('agree', 400000) 169s
+AGREE S (S S S (S S (S (S S)))) (S (S S)) (S S) S (24, 28) sizes 47/55: ('agree', 400000) 144s
+AGREE S (S (S (S (S (S (S S))) S))) (S (S S)) (S S) S (30, 34) sizes 54/62: ('agree', 400000) 214s
+AGREE S (S S S (S S (S (S S)))) (S (S S)) (S S) S (40, 44) sizes 49/59: ('agree', 400000) 153s
+AGREE S (S (S (S S (S S) (S S)))) (S (S S)) (S S) S (10, 14) sizes 51/57: ('agree', 400000) 203s
+AGREE S (S (S (S S S S (S S)))) (S (S S)) (S S) S (10, 14) sizes 51/57: ('agree', 400000) 166s
+AGREE S (S S (S (S (S S S S)))) (S (S S)) (S S) S (22, 26) sizes 53/61: ('agree', 400000) 153s
+AGREE S (S S (S (S (S S S S)))) (S (S S)) (S S) S (38, 42) sizes 55/65: ('agree', 400000) 152s
+AGREE S (S S (S (S S (S (S S))))) (S (S S)) (S S) S (21, 25) sizes 47/55: ('agree', 400000) 196s
+AGREE S (S (S S (S (S (S S) S)))) (S (S S)) (S S) S (30, 34) sizes 54/62: ('agree', 400000) 201s
+AGREE S (S (S (S (S (S (S S))) S))) (S (S S)) (S S) S (18, 22) sizes 52/58: ('agree', 400000) 259s
+AGREE S (S (S (S (S (S (S S))) S))) (S (S S)) (S S) S (46, 50) sizes 56/66: ('agree', 400000) 250s
+AGREE S (S (S S (S (S S (S S))))) (S (S S)) (S S) S (39, 43) sizes 55/65: ('agree', 400000) 277s
+AGREE S (S S (S (S (S S S S)))) (S (S S)) (S S) S (10, 14) sizes 51/57: ('agree', 400000) 188s
+AGREE S (S (S (S S (S S) (S S)))) (S (S S)) (S S) S (38, 42) sizes 55/65: ('agree', 400000) 242s
+AGREE S (S S S (S S (S (S S)))) (S (S S)) (S S) S (12, 16) sizes 45/51: ('agree', 400000) 225s
+SEPARATED S (S (S (S (S (S S)) (S (S S))) (S S S))) S S (30, 33) sizes 39/51: ('differs', 25183) 16s
+AGREE S (S (S S (S (S (S S) S)))) (S (S S)) (S S) S (18, 22) sizes 52/58: ('agree', 400000) 272s
+AGREE S (S (S (S S S S (S S)))) (S (S S)) (S S) S (22, 26) sizes 53/61: ('agree', 400000) 240s
+AGREE S (S S (S (S (S (S S) S)))) (S (S S)) (S S) S (17, 21) sizes 52/58: ('agree', 400000) 216s
+AGREE S (S S (S (S (S (S S) S)))) (S (S S)) (S S) S (29, 33) sizes 54/62: ('agree', 400000) 215s
+AGREE S (S (S S (S (S (S S) S)))) (S (S S)) (S S) S (46, 50) sizes 56/66: ('agree', 400000) 284s
+AGREE S (S (S S (S (S S)))) (S (S S)) (S S) (S S) S (9, 13) sizes 45/51: ('agree', 400000) 144s
+AGREE S (S S (S (S (S (S S) S)))) (S (S S)) (S S) S (45, 49) sizes 56/66: ('agree', 400000) 201s
+AGREE S (S (S (S S S S (S S)))) (S (S S)) (S S) S (38, 42) sizes 55/65: ('agree', 400000) 259s
+AGREE S (S (S S (S (S S)))) (S (S S)) (S S) (S S) S (21, 25) sizes 47/55: ('agree', 400000) 143s
+AGREE S (S S (S (S (S S (S S))))) (S (S S)) (S S) S (10, 14) sizes 51/57: ('agree', 400000) 245s
+AGREE S (S S (S (S (S S (S S))))) (S (S S)) (S S) S (22, 26) sizes 53/61: ('agree', 400000) 229s
+AGREE S (S (S S (S (S S S S)))) (S (S S)) (S S) S (11, 15) sizes 51/57: ('agree', 400000) 201s
+AGREE S (S (S S (S (S S)))) (S (S S)) (S S) (S S) S (37, 41) sizes 49/59: ('agree', 400000) 214s
+AGREE S (S (S (S (S S S S))) (S (S S))) S (S S) S (10, 14) sizes 51/57: ('agree', 400000) 187s
+AGREE S (S (S (S (S S S S))) (S (S S))) S (S S) S (38, 42) sizes 55/65: ('agree', 400000) 179s
+AGREE S (S (S (S S (S S)))) (S (S S)) (S S) (S S) S (38, 42) sizes 55/65: ('agree', 400000) 178s
+AGREE S (S (S (S (S (S S) S))) (S (S S))) S (S S) S (45, 49) sizes 56/66: ('agree', 400000) 155s
+AGREE S (S S (S (S (S S (S S))))) (S (S S)) (S S) S (38, 42) sizes 55/65: ('agree', 400000) 244s
+AGREE S (S (S (S (S (S S) S))) (S (S S))) S (S S) S (17, 21) sizes 52/58: ('agree', 400000) 182s
+AGREE S (S (S (S (S S) S))) (S (S S)) (S S) (S S) S (17, 21) sizes 52/58: ('agree', 400000) 153s
+SEPARATED S (S (S (S (S (S S)) (S (S S))) (S S S))) S S (45, 48) sizes 43/57: ('differs', 294825) 163s
+AGREE S (S (S (S S (S S)))) (S (S S)) (S S) (S S) S (22, 26) sizes 53/61: ('agree', 400000) 201s
+AGREE S (S (S S (S (S S S S)))) (S (S S)) (S S) S (23, 27) sizes 53/61: ('agree', 400000) 231s
+AGREE S (S (S S (S (S S S S)))) (S (S S)) (S S) S (39, 43) sizes 55/65: ('agree', 400000) 232s
+AGREE S (S (S (S (S (S S) S))) (S (S S))) S (S S) S (29, 33) sizes 54/62: ('agree', 400000) 197s
+AGREE S (S (S (S (S S S S))) (S (S S))) S (S S) S (22, 26) sizes 53/61: ('agree', 400000) 234s
+AGREE S (S (S (S (S S) S))) (S (S S)) (S S) (S S) S (45, 49) sizes 56/66: ('agree', 400000) 171s
+AGREE S (S (S (S S (S S)))) (S (S S)) (S S) (S S) S (10, 14) sizes 51/57: ('agree', 400000) 253s
+AGREE S (S (S (S S S S))) (S (S S)) (S S) (S S) S (10, 14) sizes 51/57: ('agree', 400000) 192s
+AGREE S (S (S (S (S (S (S S) (S S)))) (S (S S)))) S S (15, 18) sizes 44/52: ('agree', 400000) 174s
+AGREE S (S (S (S (S (S (S S) (S S)))) (S (S S)))) S S (6, 9) sizes 42/48: ('agree', 400000) 188s
+AGREE S (S (S (S (S S) S))) (S (S S)) (S S) (S S) S (29, 33) sizes 54/62: ('agree', 400000) 234s
+AGREE S (S (S (S S S S))) (S (S S)) (S S) (S S) S (22, 26) sizes 53/61: ('agree', 400000) 217s
+AGREE S (S (S (S (S (S (S S) (S S)))) (S (S S)))) S S (27, 30) sizes 46/56: ('agree', 400000) 216s
+AGREE S (S (S (S (S S (S S)))) (S (S S))) S (S S) S (38, 42) sizes 55/65: ('agree', 400000) 177s
+AGREE S (S (S (S (S S (S S)))) (S (S S))) S (S S) S (22, 26) sizes 53/61: ('agree', 400000) 228s
+SEPARATED S (S (S (S S)) (S (S S))) (S S S) (S S) S S (31, 34) sizes 39/51: ('differs', 25183) 9s
+AGREE S (S (S (S S S S))) (S (S S)) (S S) (S S) S (38, 42) sizes 55/65: ('agree', 400000) 259s
+AGREE S (S (S (S (S S (S S)))) (S (S S))) S (S S) S (10, 14) sizes 51/57: ('agree', 400000) 255s
+AGREE S (S (S (S (S S S S))) (S (S S)) (S S)) S S (10, 14) sizes 51/57: ('agree', 400000) 159s
+AGREE S (S (S (S (S S S S))) (S (S S)) (S S)) S S (22, 26) sizes 53/61: ('agree', 400000) 158s
+AGREE S (S (S (S S (S (S S)))) (S (S S))) S (S S) S (9, 13) sizes 45/51: ('agree', 400000) 195s
+AGREE S (S S (S (S S))) (S S) (S (S S) (S S)) S S (37, 41) sizes 49/59: ('agree', 400000) 148s
+AGREE S (S (S (S S (S (S S)))) (S (S S))) S (S S) S (37, 41) sizes 49/59: ('agree', 400000) 190s
+AGREE S (S (S (S (S (S (S (S S)) S))) (S (S S)))) S S (27, 31) sizes 54/62: ('agree', 400000) 186s
+AGREE S (S (S (S S (S (S S)))) (S (S S)) (S S)) S S (9, 13) sizes 45/51: ('agree', 400000) 228s
+AGREE S (S (S (S (S (S S) S))) (S (S S)) (S S)) S S (29, 33) sizes 54/62: ('agree', 400000) 154s
+AGREE S (S (S (S S (S (S S)))) (S (S S)) (S S)) S S (21, 25) sizes 47/55: ('agree', 400000) 226s
+AGREE S (S (S (S (S (S (S (S S)) S))) (S (S S)))) S S (15, 19) sizes 52/58: ('agree', 400000) 213s
+AGREE S (S (S (S S (S (S S)))) (S (S S))) S (S S) S (21, 25) sizes 47/55: ('agree', 400000) 219s
+AGREE S (S S (S (S S))) (S S) (S (S S) (S S)) S S (21, 25) sizes 47/55: ('agree', 400000) 184s
+AGREE S (S (S (S S) S)) (S S) (S (S S) (S S)) S S (17, 21) sizes 52/58: ('agree', 400000) 152s
+AGREE S (S (S (S S (S (S S)))) (S (S S)) (S S)) S S (37, 41) sizes 49/59: ('agree', 400000) 247s
+AGREE S (S (S (S S) S)) (S S) (S (S S) (S S)) S S (45, 49) sizes 56/66: ('agree', 400000) 164s
+AGREE S (S (S (S (S S S S))) (S (S S)) (S S)) S S (38, 42) sizes 55/65: ('agree', 400000) 247s
+AGREE S (S (S S (S S))) (S S) (S (S S) (S S)) S S (10, 14) sizes 51/57: ('agree', 400000) 169s
+AGREE S (S S (S (S S))) (S S) (S (S S) (S S)) S S (9, 13) sizes 45/51: ('agree', 400000) 245s
+AGREE S (S (S (S (S (S (S (S S)) S))) (S (S S)))) S S (43, 47) sizes 56/66: ('agree', 400000) 262s
+AGREE S (S (S S (S S))) (S S) (S (S S) (S S)) S S (22, 26) sizes 53/61: ('agree', 400000) 156s
+SEPARATED S (S (S (S S)) (S (S S))) (S S S) (S S) S S (46, 49) sizes 43/57: ('differs', 294825) 142s
+AGREE S (S (S (S (S (S S) S))) (S (S S)) (S S)) S S (17, 21) sizes 52/58: ('agree', 400000) 255s
+AGREE S (S (S (S (S (S S) S))) (S (S S)) (S S)) S S (45, 49) sizes 56/66: ('agree', 400000) 240s
+AGREE S (S (S S S S)) (S S) (S (S S) (S S)) S S (10, 14) sizes 51/57: ('agree', 400000) 174s
+AGREE S (S (S S (S S))) (S S) (S (S S) (S S)) S S (38, 42) sizes 55/65: ('agree', 400000) 198s
+AGREE S (S (S (S S) S)) (S S) (S (S S) (S S)) S S (29, 33) sizes 54/62: ('agree', 400000) 256s
+AGREE S (S (S (S (S S (S S)))) (S (S S)) (S S)) S S (22, 26) sizes 53/61: ('agree', 400000) 179s
+AGREE S (S (S (S (S S (S (S S)))) (S (S S)))) S S S (37, 41) sizes 49/59: ('agree', 400000) 146s
+AGREE S (S (S (S (S S (S S)))) (S (S S)) (S S)) S S (38, 42) sizes 55/65: ('agree', 400000) 175s
+AGREE S (S (S S S S)) (S S) (S (S S) (S S)) S S (22, 26) sizes 53/61: ('agree', 400000) 201s
+AGREE S (S (S (S (S (S S)) S))) (S (S S)) (S S) S S (44, 48) sizes 56/66: ('agree', 400000) 160s
+AGREE S (S (S (S (S S) (S S)))) (S (S S)) (S S) S S (7, 10) sizes 42/48: ('agree', 400000) 193s
+AGREE S (S (S (S (S (S (S S) S))) (S (S S)))) S S S (17, 21) sizes 52/58: ('agree', 400000) 166s
+AGREE S (S (S (S (S S (S S)))) (S (S S)) (S S)) S S (10, 14) sizes 51/57: ('agree', 400000) 231s
+AGREE S (S (S (S (S (S (S S) S))) (S (S S)))) S S S (29, 33) sizes 54/62: ('agree', 400000) 177s
+AGREE S (S (S S S S)) (S S) (S (S S) (S S)) S S (38, 42) sizes 55/65: ('agree', 400000) 247s
+AGREE S (S (S (S (S (S S)) S))) (S (S S)) (S S) S S (28, 32) sizes 54/62: ('agree', 400000) 210s
+AGREE S (S (S (S (S (S (S S) S))) (S (S S)))) S S S (45, 49) sizes 56/66: ('agree', 400000) 172s
+AGREE S (S (S (S (S S (S (S S)))) (S (S S)))) S S S (9, 13) sizes 45/51: ('agree', 400000) 235s
+AGREE S (S (S (S (S S) (S S)))) (S (S S)) (S S) S S (28, 31) sizes 46/56: ('agree', 400000) 240s
+AGREE S (S (S (S (S S) (S S)))) (S (S S)) (S S) S S (16, 19) sizes 44/52: ('agree', 400000) 243s
+AGREE S (S (S (S (S (S S)) S))) (S (S S)) (S S) S S (16, 20) sizes 52/58: ('agree', 400000) 222s
+AGREE S (S (S (S (S (S S (S S)))) (S (S S)))) S S S (22, 26) sizes 53/61: ('agree', 400000) 167s
+AGREE S (S (S (S (S (S S (S S)))) (S (S S)))) S S S (10, 14) sizes 51/57: ('agree', 400000) 170s
+AGREE S (S (S (S (S S (S (S S)))) (S (S S)))) S S S (21, 25) sizes 47/55: ('agree', 400000) 235s
+AGREE S (S (S (S (S (S S S S))) (S (S S)))) S S S (10, 14) sizes 51/57: ('agree', 400000) 190s
+AGREE S (S (S (S (S (S S S S))) (S (S S)))) S S S (38, 42) sizes 55/65: ('agree', 400000) 204s
+AGREE S (S (S (S (S (S S (S S)))) (S (S S)))) S S S (38, 42) sizes 55/65: ('agree', 400000) 194s
+AGREE S (S (S (S (S (S S S S))) (S (S S)))) S S S (22, 26) sizes 53/61: ('agree', 400000) 223s
+AGREE S (S (S S (S (S S)))) (S (S S)) (S S) S S S (22, 26) sizes 47/55: ('agree', 400000) 163s
+AGREE S (S (S S (S (S S)))) (S (S S)) (S S) S S S (10, 14) sizes 45/51: ('agree', 400000) 180s
+AGREE S (S (S (S S S S))) (S (S S)) (S S) S S S (39, 43) sizes 55/65: ('agree', 400000) 191s
+AGREE S (S (S (S S S S))) (S (S S)) (S S) S S S (11, 15) sizes 51/57: ('agree', 400000) 210s
+AGREE S (S (S (S (S S) S))) (S (S S)) (S S) S S S (30, 34) sizes 54/62: ('agree', 400000) 153s
+AGREE S (S (S (S S S S))) (S (S S)) (S S) S S S (23, 27) sizes 53/61: ('agree', 400000) 204s
+AGREE S (S (S S (S (S S)))) (S (S S)) (S S) S S S (38, 42) sizes 49/59: ('agree', 400000) 168s
+AGREE S (S (S (S (S S) S))) (S (S S)) (S S) S S S (18, 22) sizes 52/58: ('agree', 400000) 165s
+AGREE S (S (S (S S (S S)))) (S (S S)) (S S) S S S (23, 27) sizes 53/61: ('agree', 400000) 151s
+AGREE S (S (S (S S (S S)))) (S (S S)) (S S) S S S (11, 15) sizes 51/57: ('agree', 400000) 158s
+AGREE S (S (S (S (S S) S))) (S (S S)) (S S) S S S (46, 50) sizes 56/66: ('agree', 400000) 168s
+AGREE S (S (S (S S (S S)))) (S (S S)) (S S) S S S (39, 43) sizes 55/65: ('agree', 400000) 157s
+done
+exit 0
