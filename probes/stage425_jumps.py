@@ -30,10 +30,13 @@ if __name__ == '__main__':
         for s, st, p, sizes, jumps in pl.imap_unordered(exam, jobs, chunksize=1):
             print(f"{s} (s={st}, p={p}): sizes {sizes}", flush=True)
             print(f"  jump pairs {[(i, i + p) for i in jumps]}", flush=True)
-            # Stage 427 lesson: across a refill compare the LEAD items (smallest of the block) first — the
-            # companions carry the same numeral under larger wrappers and separate orders of magnitude deeper.
+            # Stage 428 lesson: which position of a block separates fastest is stream-specific (the smallest item for
+            # the period-5 stream, the first item for the period-4 streams), so emit EVERY position of the first two
+            # jump blocks; the cheapest pair in each block decides. Lead pairs are printed for information only.
             blocks = [i for k, i in enumerate(jumps) if k == 0 or jumps[k - 1] + 1 != i]
             leads = [min(range(i, min(i + p, len(sizes) - p)), key=lambda j: sizes[j]) for i in blocks]
             print(f"  lead pairs {[(i, i + p) for i in leads]}", flush=True)
-            for i in leads[:3]: specs.append(f"{s}|{i}|{p}")
+            cut = blocks[2] if len(blocks) > 2 else len(sizes)
+            for i in jumps:
+                if i < cut: specs.append(f"{s}|{i}|{p}")
     print("PAIRS " + " ".join(f'"{x}"' for x in specs), flush=True)
