@@ -9321,3 +9321,11 @@ incremental value.
   Roughly 4× the 14-leaf counts in every column (522 survivors, 575 over budget there), the same ratio as 13 → 14.
 - Pipeline launched from script files: deep examination (24 workers) and the fast-family chain (fastfamily → budget
   closer → period-1) concurrently; the jump locator and the lead-pair comparisons follow the deep run.
+- Over-budget side closed first: all 2,158 refuted for periods 1–8. Deep examination left 224 open (64 at 14 leaves),
+  all sawtooths; two new periods (2 and 8), both plain countdowns.
+- The lead-pair ("smallest item") rule from Stage 427 failed on 192 of the 224: for the period-4 streams the FIRST
+  block position separates at 24k while the smallest-item pair agrees to 400k. Lesson: the fastest position is
+  stream-specific — compare every position of the first two jump blocks (`stage425_jumps.py` changed accordingly).
+  The all-positions run (1,953 pairs, 28 workers, ~1 h) closed every remaining term; fastest pair ≤ 67,238 nodes.
+- 15-leaf row CLOSED. Fifteen distinct separation depths across 224 terms: at most fifteen streams, two new.
+  Next row costs ≈ 4× (≈ 10 days of census); C30/C31 open.

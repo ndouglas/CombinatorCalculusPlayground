@@ -803,3 +803,58 @@ at lazy node **13,552,813** after 5,684 s (`stage427_p5_deep.out`) — 7,800× d
 1,729. The same numeral refill, read through a wrapper 3.3× the lead's size, costs four orders of magnitude more to
 tell apart: the companion is not a different kind of witness, only a far costlier reading of the same one. No pair of
 the period-5 stream agrees any more; the lead-pair rule is now also an efficiency statement with a measured constant.
+
+## 22. The 15-leaf row: 224 open sawtooths, two new periods, and a corrected pair rule (Stage 428)
+
+**Census.** `stage416_verify.py 15 28 300 1000` on lefford, 58 h 18 min: 950,245 head-divergent terms; 160,211 literal
+repeats; 41,661 coarse-periodic candidates; **2,099 lazy-periodic survivors** at budget 1,000; **2,158 over budget**
+(`stage416_verify_15.out`). Every column is ≈ 4× the 14-leaf one (522 / 575), the ratio seen from 13 to 14.
+
+**Over-budget terms.** All 2,158 fail Theorem C for periods 1–8: the fast-family pass refutes 378 outright and the
+budget closer the remaining 1,780 at i < 12, budget 2,000; the period-1 pass refutes all 2,158 by an adjacent pair
+(`stage422_fastfamily_15.out`, `stage425_budget_15.out`, `stage423_period1_15.out`).
+
+**Deep examination.** Of the 2,099 survivors, 1,875 separate at budget 10,000 and **224 stay open**
+(`stage422_deep_15.out`): 173 of period 4, 46 of period 3, 3 of period 5, and — new at this leaf count — one of
+period 2 and one of period 8. The jump locator finds size jumps in every one of the 224 (`stage425_jumps_15.out`):
+all are sawtooth countdowns refilling larger each cycle.
+
+**The two new streams** (`stage428_new_streams.out`):
+- `S (S (S S) (S S)) (S S) (S S (S (S S) (S S)))`, period 2 from item 0: blocks of two, sizes
+  `73,41 | 69,39 | 83,47 | 79,45 | 75,43 | 93,53 | …` — the lead countdown `41,39 | 47,45,43 | 53,51,49,47 | 59,…`
+  refills 6 larger and one step longer each cycle. Its first refill pair `(3, 5)` (sizes 39/47) separates at node
+  **43,361**.
+- `S (S (S S)) S (S (S S) (S S)) (S (S S) (S S))`, period 8 from item 25: blocks of eight, lead sizes
+  `21 | 27 | 31,29 | 35,33,31 | 39,…` — a countdown by 2 refilling +4 and one step longer. Its refill pair `(31, 39)`
+  (sizes 29/35) separates at node **34,522**, and `(48, 56)` at node **144**.
+- The third period-5 term, `S (S (S (S S)) (S S)) (S S S) (S (S S) (S S))`, has the 14-leaf period-5 stream's item
+  profile to the leaf (`39,37 | 45,43,41 | 51,49,47,45 | …`) and separates at `(41, 46)` at node **18,351** — the
+  14-leaf stream's `(45, 50)` depth exactly, shifted by four items. A re-wrapping, as §21 predicted.
+
+**The pair rule, corrected.** The first comparison run used the §21 lead-pair rule — across a refill, compare the
+smallest item of each block — and it failed: only 32 of the 224 terms separated at 400,000 nodes
+(`stage425_pairs_15.out`), the other 192 agreeing on every lead pair. The shared term
+`S (S (S S (S (S S)))) (S (S S)) (S S)` shows why: its period-4 blocks have sizes `51, 48, 81, 45`, the 14-leaf run had
+compared the first position `(4, 8)` and separated at node 24,496, while the smallest-item pair `(7, 11)` agrees to
+400,000. The position of a block that carries the countdown numeral in a shallow reading is **stream-specific**: the
+smallest item for the period-5 streams, the first item for the period-4 streams, either the first or the last for the
+period-3 streams. Comparing every position of the first two jump blocks with `i ≥ s` closes all 192 remaining terms
+(`stage425_pairs2_15.out`: 1,953 pairs, 383 separate, 1,570 agree). Over the 224 open terms the fastest pair separates
+at a median of 24,496 nodes and at most **67,238**; the locator now emits every block position (`stage425_jumps.py`).
+
+| fastest pair's size rank within its block | period 3 | period 4 | period 5 | period 2 | period 8 |
+|---|---|---|---|---|---|
+| smallest | 26 | 1 | 3 | 1 | — |
+| second | 20 | 1 | — | — | — |
+| third | — | 171 | — | — | 1 |
+
+**Re-wrapping, again.** The separation depths repeat the earlier rows' constants: 117 terms separate at node 24,496,
+50 at 24,003, 20 at 24,363 (the three 12-leaf period-4 streams under wrappers), 18 at 25,183, 5 at 2,315, 3 at 18,351,
+3 at 26,091, and eight singletons (144 … 67,238). Fifteen distinct depths for 224 terms: the 15-leaf row contains at
+most fifteen streams, two of them new, and the separation depth is a property of the stream, as §19 and §21 found.
+
+**Verdict.** By Theorem C (`IsStream.no_recurrence_of_not_joinable`) every lazy-periodic candidate `(s, p)` at 15
+leaves is refuted by a separated pair `(i, i+p)` with `i ≥ s`: **the 15-leaf row is closed with no engine recurrence.**
+C30 and C31 remain open; the recurrence route has now been tested on every candidate through 15 leaves. Each row costs
+≈ 4× the previous one (58 h for the census alone), so a 16-leaf census (≈ 10 days) is the next affordable step, and
+the only one that this pipeline offers.

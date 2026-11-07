@@ -10809,3 +10809,20 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    no engine recurrence `E_j ~ E_{j+5}` with `j < 45`. THE 14-LEAF ROW IS CLOSED. Lesson: compare lead items across refills.
  · Addendum 2: the companion pair `(26,31)` separates too, at node 13,552,813 (5,684 s, 40M budget;
    `stage427_p5_deep.out`) — 7,800× deeper than its lead pair. No pair of the period-5 stream agrees.
+
+### Stage 428: THE 15-LEAF ROW — 2,099 SURVIVORS, 2,158 OVER BUDGET, 224 OPEN SAWTOOTHS, PERIOD-2 AND PERIOD-8 NEWCOMERS, ROW CLOSED
+
+ · Census ≤ 15 leaves (lefford, 58 h 18 min): 950,245 no-hnf; 160,211 literal repeats; 41,661 coarse-periodic; 2,099
+   lazy-periodic survivors at budget 1,000; 2,158 over budget (≈ 4× the 14-leaf row in every column).
+ · Over budget: all 2,158 refuted for periods 1–8 (378 by fastfamily, 1,780 by the budget closer; period 1 for all).
+ · Deep examination: 1,875 separate at budget 10,000; 224 open — 173 period 4, 46 period 3, 3 period 5, one period 2
+   (`S (S (S S) (S S)) (S S) (S S (S (S S) (S S)))`, block-length-2 countdown, separates at node 43,361) and one period 8
+   (`S (S (S S)) S (S (S S) (S S)) (S (S S) (S S))`, block-length-8 countdown, separates at nodes 34,522 and 144). The
+   third period-5 term is the 14-leaf period-5 stream re-wrapped (same profile, separates at node 18,351).
+ · The §21 "smallest item" lead-pair rule FAILS at 15 leaves: 192 of 224 terms agree on every lead pair to 400k nodes.
+   The fastest-separating block position is stream-specific (smallest for period 5, first for period 4). Comparing
+   every position of the first two jump blocks closes all 192 (1,953 pairs; fastest pair per term ≤ 67,238 nodes).
+   `stage425_jumps.py` now emits every position.
+ · Fifteen distinct separation depths for 224 terms (117 at 24,496; 50 at 24,003; 20 at 24,363; …): at most fifteen
+   streams, two new. THE 15-LEAF ROW IS CLOSED (no engine recurrence at any examined start and period). Notes §22.
+   C30, C31 open. Next affordable step: a 16-leaf census (≈ 10 days).
