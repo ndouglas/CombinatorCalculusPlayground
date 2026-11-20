@@ -9329,3 +9329,16 @@ incremental value.
   The all-positions run (1,953 pairs, 28 workers, ~1 h) closed every remaining term; fastest pair ≤ 67,238 nodes.
 - 15-leaf row CLOSED. Fifteen distinct separation depths across 224 terms: at most fifteen streams, two new.
   Next row costs ≈ 4× (≈ 10 days of census); C30/C31 open.
+
+## 2026-11-20 — the 16-leaf census, killed and relaunched resumable
+
+- The 16-leaf census launched on 2026-11-06 stopped on 2026-11-08 at 16:06, 43 h in, with 1,209 survivors logged.
+  poolguard's new diagnostic names the cause: `parent … received SIGTERM`. lefford's shell history shows a `kill` of
+  the wrapper and `killall python3` from an interactive login one minute earlier — killed by hand, not a crash. The
+  earlier "silent pool deaths" (13- and 14-leaf rows) match `kill` entries in the same history (no timestamps there,
+  so plausible rather than confirmed).
+- `stage416_verify.py` now checkpoints (`CKPT done=… tot=… …` lines every 50,000 terms on lefford) and resumes from
+  its own output when given as a fifth argument; ordered `imap` makes "the first `done` terms are reported" exact.
+  Three subprocess tests (`test_stage416_verify.py`) demand that a stopped-and-resumed 8-leaf census reproduces the
+  one-shot one. Relaunched 13:28 EST from `run_verify16.sh`, which resumes automatically when rerun after a kill
+  (output appended; the killed partial set aside as `stage416_verify_16_killed_1108.out` on lefford).
