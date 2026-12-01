@@ -1,0 +1,19 @@
+items 601, 602: k = 32, 31; u = S (S (S S)) (S (S S)); a = 35@S[S[S[S]], S[S[S]]]; core of X: S (S (S S)) (S (S S))
+  Z_32 vs Z_31 window 12: BFS ('agree', 20000, None, None)  | 
+  Z_32 vs Z_31 window 12: DFS ('agree', 20000, 401) path   | 
+  Z_32 vs Z_31 window 40: BFS ('differs', 1418, 4, (1, 1, 31, 36)) HNF 2 args | no-hnf, 40 items
+  Z_32 vs Z_31 window 40: DFS ('agree', 20000, 401) path   | 
+  T_32 u a vs T_31 u a window 12: BFS ('agree', 20000, None, None)  | 
+  T_32 u a vs T_31 u a window 12: DFS ('agree', 20000, 401) path   | 
+  T_32 u a vs T_31 u a window 40: BFS ('differs', 1378, 4, (1, 1, 30, 36)) HNF 2 args | no-hnf, 40 items
+  T_32 u a vs T_31 u a window 40: DFS ('agree', 20000, 401) path   | 
+  T_1 u a vs u a window 12: BFS ('agree', 20000, None, None)  | 
+  T_1 u a vs u a window 12: DFS ('agree', 20000, 401) path   | 
+  T_1 u a vs u a window 40: BFS ('differs', 1579, 4, (1, 1, 35, 37)) HNF 2 args | no-hnf, 40 items
+  T_1 u a vs u a window 40: DFS ('agree', 20000, 401) path   | 
+  a = T_35 v, v = S (S (S S)) (S (S S))
+  T_35 v (y a) vs T_34 v (y a) window 12: BFS ('agree', 20000, None, None)  | 
+  T_35 v (y a) vs T_34 v (y a) window 12: DFS ('agree', 20000, 401) path   | 
+  T_35 v (y a) vs T_34 v (y a) window 40: BFS ('differs', 1499, 4, (1, 1, 33, 37)) HNF 2 args | no-hnf, 40 items
+  T_35 v (y a) vs T_34 v (y a) window 40: DFS ('agree', 20000, 401) path   | 
+exit 124

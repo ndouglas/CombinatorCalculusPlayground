@@ -244,7 +244,7 @@ def self_prefix_test(t, K, s, p, fuel=24, B=24):
     return ('joined' if r else 'REFUTED', LV[E], LV[X])
 # ---- lazy breadth-first INF comparison (port of stage413_lazy): stops at the first difference ----
 from collections import deque
-LZ_ITEMS = 12; LZ_HORIZON = 120
+LZ_ITEMS = int(os.environ.get("HC_LZ_ITEMS", 12)); LZ_HORIZON = int(os.environ.get("HC_LZ_HORIZON", 120))  # Stage 430: a window shorter than a countdown cannot see its count
 def node(t):
     n = nf(t)
     if n is not None: return ('N', n), []
