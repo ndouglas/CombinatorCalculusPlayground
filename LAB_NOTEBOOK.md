@@ -9342,3 +9342,33 @@ incremental value.
   Three subprocess tests (`test_stage416_verify.py`) demand that a stopped-and-resumed 8-leaf census reproduces the
   one-shot one. Relaunched 13:28 EST from `run_verify16.sh`, which resumes automatically when rerun after a kill
   (output appended; the killed partial set aside as `stage416_verify_16_killed_1108.out` on lefford).
+
+## 2026-12-01 — Stage 430 (interim): the sawtooth count is invisible to a 12-item lazy window
+
+- Decision (with the user): finish the 16-leaf row, then stop the row censuses (each row costs ≈ 4× the last, and a
+  closed row leaves C30/C31 where they were) and go after a formal non-periodicity theorem for the sawtooth class.
+  The tower probe for that theorem started while the census finishes (13.25 M of 13.40 M terms at 13:40 EST).
+- `stage430_towers.py` (11-leaf sawtooths, 4,000 head steps): a countdown item of the first family is explicitly
+  `S (S S) (T₃₄ c) (S (S S) (Tₖ u) (T₃₅ v)) S`, `k` falling by one per item (33, 32, …), both fixed towers rising by one
+  at a refill. The second family has the same structure with 2-leaf layers in period-4 blocks.
+- Under the default lazy comparison (12 permanent items per divergent node, 120-step horizon) EVERY pair of countdown
+  items at distance 1–4 agrees through 20,000 nodes — including refill-straddling pairs and pairs at counts 3 vs 2
+  (`stage430_window.py`). Depth-first search along the first child finds the refill-straddling difference at depth 38
+  (the raised tower's hnf-peeling chain), nothing for in-countdown pairs.
+- Cause: the count `k` is the NUMBER OF PERMANENT ITEMS of a tower-headed descent (`Tₖ u a w` pushes `k` items
+  `a (Tⱼ u a) w` before its core acts), and the lazy node exposes only the first 12. With a 40-item window and 400-step
+  horizon the same pairs separate at ≈ 2,900 nodes; the varying sub-terms `Z₃₂` vs `Z₃₁`, `T₃₂ u a` vs `T₃₁ u a`, and the
+  chain bottoms `T₁ u a` vs `u a`, `T₃₅ v (y a)` vs `T₃₄ v (y a)` all separate at depth 4 on a path through permanent
+  item ≈ count (hnf with 2 args vs no-hnf; `stage430_zcompare.py`). Window now settable: `HC_LZ_ITEMS`,
+  `HC_LZ_HORIZON` (defaults unchanged; 12 probe tests pass).
+- Two consequences under test: (a) every pairs run of Stages 423–428 used the 12-item window, so the exponentially
+  growing separation depths per jump and the 13.5 M-node companion at 14 leaves may be window artefacts — the companion
+  pair is being re-compared on lefford with windows 40 and 100; (b) a census refutes an engine recurrence `E_j ~ E_{j+p}`
+  only by a separated pair later than `j`: the 11-leaf sawtooth was refuted through its chaotic first items, which says
+  nothing about a recurrence starting inside the countdown (item 300+). Ten countdown pairs at 4 M nodes (old window)
+  are running on lefford as a baseline.
+- Dead end recorded: finite models of the S equation as a cheap conversion invariant — all 108 nondegenerate models of
+  size 3 give every countdown item the same value; nothing in the literature on finite models of S.
+- Theorem shape that emerges: iterated peeling makes the permanent stream of a term a conversion invariant item by
+  item; the sawtooth count is such an item count; what is left is the finite check that a tower's core, once reached,
+  yields an item of a different kind (hnf vs no-hnf) from a tower layer — the depth-4 mismatch seen above.
