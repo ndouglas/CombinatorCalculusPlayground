@@ -4,16 +4,26 @@
 -- `T_n x = S (S S) (⋯ (S (S S) x))` over `w = S (S (S S)) (S (S S))` (`sawW`). This file
 -- defines the family and proves its transitions as explicit head reductions: the generic round
 -- of `S (S S) x y' y` (`sawG_round`), the countdown `A(k+1, b) ⟶h* A(k, b) · item`
--- (`sawA_succ_round`), the refill `A(0, b) ⟶h* R(b) · item' ` and `R(b) ⟶h* A(b+1, b+1)`
+-- (`sawA_succ_round`), the refill `A(0, b) ⟶h* R(b) · item'` and `R(b) ⟶h* A(b+1, b+1)`
 -- (`sawA_zero_round`, `sawR_step`), and the 27-step prefix of `T₀` by computation with an
 -- executable head-step function (`headStep?`, `headStepsN`, `sawT0_prefix`).
 -- The explicit permanent stream of `T₀` (`sawEng`, `sawC`) is driven by a state machine (`SawSt`):
 -- its head chains (`sawChain`), head-divergent engines (`sawEng_noHnf`), and cycle indices
 -- (`cycleStart`, `sawSt_countdown_shift`).
 --
--- Every lemma is stated for an ARBITRARY trailing argument `y`, because `y` always sits below
--- the head redex: the stream of an item `sawItem j b S` replays the engine with `S` replaced by
--- `tower 1 (sawZ j b)` (`sawZ_app_tower1`), and the stream of `T₀` itself is the case `y = S`.
+-- The ENGINE lemmas are stated for an ARBITRARY trailing argument `y`, because `y` always sits
+-- below the head redex: the stream of an item `sawItem j b S` replays the engine with `S`
+-- replaced by `tower 1 (sawZ j b)` (`sawZ_app_tower1`), and the stream of `T₀` itself is the
+-- case `y = S`. The stream, reading and theorem sections below fix `y = S`.
+--
+-- Later sections prove canonicity (`items_canonical`, `saw_items_canonical`): any head-divergent
+-- decomposition of a reduct of `sawT0` agrees with the explicit stream item by item up to
+-- convertibility. The counter reading (`sawItem_not_joinable`) shows that items of one cycle
+-- with different counters are never convertible: an item's own permanent stream replays the
+-- engine from `sawA j b` with trailing argument `tower 1 (sawZ j b)`, and two peels at indices
+-- `b+4+j'` then `b+2` expose that trailing argument, an hnf with two arguments, against a
+-- head-divergent term. Theorem S (`sawtooth_nonperiodic`, `saw_recurrence_periodic`,
+-- `sawtooth_no_recurrence`) assembles these.
 -- The Python twin is `probes/stage431_engine.py`; the prefix literals are copied from
 -- `probes/stage431_engine.out`.
 import CombinatorCalculusPlayground.Universality.HeadNorm

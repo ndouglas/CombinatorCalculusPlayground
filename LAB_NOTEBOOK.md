@@ -9391,7 +9391,7 @@ incremental value.
   hypotheses only in the `h14` style (none were needed); the general INF-path invariant on paper only. A scratch run had
   already shown the engine to be parametric: a two-parameter family `A(k, b)` / `R(b)`, a 3-step countdown round, a
   1-step refill, a short prefix.
-- Task 1 (`stage431_engine.py`, six tests): the transitions hold for `b < 60` and `k ≤ b+1`; the predicted stream matches
+- Task 1 (`stage431_engine.py`, seven tests): the transitions hold for `b < 60` and `k ≤ b+1`; the predicted stream matches
   3,304 concrete items (20,000 head steps). Corrections forced by the data: towers are layers of `S (S S)`, and cycles
   start at `b = 1` (`R(0)` refills straight to `A(1, 1)` without emitting an item).
 - Task 2 (`stage431_reading.py`): same-cycle items separate at depth 2 on the path `(b+4+j', b+2)`, kinds "hnf with two

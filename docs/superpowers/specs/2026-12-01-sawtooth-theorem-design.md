@@ -50,7 +50,7 @@ Stage 426 descent).
    conversion invariants; hnf arguments are convertible).
 3. A symbolic (parametric) description of the `T₀` engine — states, items, refill — verified
    against the concrete run over several cycles before anything is proved about it.
-4. Notes §25, CONJECTURES/STATUS/LAB_NOTEBOOK entries, memory update.
+4. Notes §24, CONJECTURES/STATUS/LAB_NOTEBOOK entries, memory update.
 
 ## Non-goals
 
@@ -77,7 +77,7 @@ Stage 426 descent).
 - Project norms: TDD (probe tests under `probes/test_*.py`; Lean statements before proofs),
   incremental commits, `IMPLEMENTATION_PLAN.md` with 3–5 stages, subagent-driven execution,
   shellcheck for launch scripts, lefford for anything heavier than a minute.
-- Ledgers: `docs/rta97-notes.md` §25, `CONJECTURES.md`, `STATUS.md`, `LAB_NOTEBOOK.md`.
+- Ledgers: `docs/rta97-notes.md` §24, `CONJECTURES.md`, `STATUS.md`, `LAB_NOTEBOOK.md`.
 
 ## The mathematics as decided
 

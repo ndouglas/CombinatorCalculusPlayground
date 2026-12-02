@@ -1762,6 +1762,9 @@ import CombinatorCalculusPlayground.Universality.Sawtooth
 -- Stage 431: canonicity of items (`Universality/Sawtooth.lean`).
 /-- info: 'items_canonical' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms items_canonical
+
+/-- info: 'saw_items_canonical' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms saw_items_canonical
 -- Stage 431: the counter reading — items of one sawtooth cycle are pairwise non-convertible (`Universality/Sawtooth.lean`).
 /-- info: 'sawItem_not_joinable' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms sawItem_not_joinable

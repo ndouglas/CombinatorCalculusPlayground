@@ -15,6 +15,10 @@
 -- followed by an internal parallel step `ParI` (`Par.headSteps_parI`), an internal parallel
 -- step followed by a head step can be swapped (`ParI.headStep`), and `ParI` keeps the spine
 -- length.
+--
+-- The file also proves that hnf arity (with convertible arguments) and head divergence are
+-- invariants of `Joinable` (`hnf2_of_joinable`, `NoHnf.of_joinable`,
+-- `not_joinable_of_noHnf_hnf2`), and `NoHnf.of_headSteps_to`.
 import CombinatorCalculusPlayground.Universality.ItemGrowth
 
 open Term
@@ -74,7 +78,7 @@ theorem HeadStep.det {t u v : Term} (h1 : HeadStep t u) (h2 : HeadStep t v) : u 
 
 /-- Argument steps do not commute one at a time with a head step: in `S (S S S S) S S`, the
 argument step `S S S S ⟶ S S (S S)` becomes a head step after the head step fires, and
-`ArgSteps` cannot change the spine length (6 versus 4). -/
+`ArgSteps` cannot change the spine length (5 versus 4). -/
 example : ¬ ∀ {t t' u' : Term}, ArgStep t t' → HeadStep t' u' →
     ∃ u, HeadStep t u ∧ ArgSteps u u' := by
   intro H

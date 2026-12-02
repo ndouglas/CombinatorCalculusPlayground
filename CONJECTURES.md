@@ -10851,7 +10851,7 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    Corollary `sawtooth_no_recurrence`: `¬ Joinable (E j) (E (j+p))` for all `j`, `p ≥ 1` (via `saw_recurrence_periodic`,
    Theorem C for the explicit stream). `[propext, Quot.sound]`, pinned in `Audit.lean`; no hypotheses (no Theorem 14,
    no oracle, no `TopTerm`). Canonicity (`items_canonical`, `saw_items_canonical`): every head-divergent decomposition
-   of a reduct of `T₀` has the same items up to convertibility, so the theorem is about `T₀`, oracle descent included.
+   of a reduct of `T₀` has the same items up to convertibility, so the theorem is about `T₀`, oracle descent included (on paper).
  · Engine: with `w = S (S (S S)) (S (S S))`, `T_n` the `S (S S)`-tower over `w`: `A(k,b) = S (S S) T_k T_{b+1} y`,
    `R(b) = w T_{b+1} y`; `R(b) ⟶h A(b+1,b+1)`, `A(k+1,b) ⟶h³ A(k,b) · item`, `A(0,b) ⟶h³ R(b) · item'`, `T₀ ⟶h²⁷ A(1,1)`
    over six prefix items (`decide`). Cycle `b` has `b+1` items. Every lemma is generic in the trailing argument `y`.

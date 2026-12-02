@@ -940,7 +940,7 @@ driven by a state machine `SawSt`: `prefix 0 … prefix 5`, then `countdown k b`
 and the refill folded into `countdown 0 b ↦ countdown (b+1) (b+1)`. Cycle `b ≥ 1` pushes `sawItem (b-1) b, …,
 sawItem 0 b, sawItem' b` — `b+1` items — and starts at index `cycleStart b` (`cycleStart 1 = 6`, `cycleStart (b+1) =
 cycleStart b + b + 1`; `sawSt_cycleStart`, `sawSt_countdown_shift`). `sawChain` is `E_j ⟶h* E_{j+n} c_{j+n} ⋯ c_{j+1}`.
-The Python twin (`stage431_engine.py`, six tests) checks the transitions for `b < 60` and `k ≤ b+1`, and the predicted
+The Python twin (`stage431_engine.py`, seven tests) checks the transitions for `b < 60` and `k ≤ b+1`, and the predicted
 stream against 3,304 concrete items (20,000 head steps).
 
 **Head divergence.** Until Stage 431 the repo had no proof that any concrete term is `NoHnf`: head divergence was always
