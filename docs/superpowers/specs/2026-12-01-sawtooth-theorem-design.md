@@ -110,53 +110,110 @@ by `confluence` plus "no root redex at spine length ≤ 2".
 all `i`. Combined with §2 this makes "the number of leading items of kind K in the stream of the
 node at path π" a conversion invariant, for any finite path π through the INF tree.
 
-### 4. The engine of `T₀` (symbolic anatomy, Stage 1 of the plan)
+### 4. The engine of `T₀` (observed in a scratch run on 2026-12-01; Stage 1 verifies it with tests)
 
-Stage 430 found the countdown items to be `S (S S) (T_a c) (S (S S) (T_k u) (T_b v)) S` with
-`T_n x = S (S S) (T_{n-1} x)`, `T_0 x = x`, `k` falling by one per item, `a` and `b` rising by one
-per cycle, cores `c, u, v` fixed. What is NOT yet known symbolically: the engine state between
-items, the refill transition (how the cycle-`m` engine with `k = 0` becomes the cycle-`m+1` engine,
-and which items it emits on the way), the first cycle at which the parametric form holds, and the
-exact path and kinds that read `k`, `a`, `b` off an item's INF tree.
+Write `w = S (S (S S)) (S (S S))` (the common core), `T_0 x = x`, `T_{n+1} x = S (S S) (T_n x)`, and
 
-Stage 1 is a PROBE, not a proof: a symbolic head-reduction tool that treats tower heights as
-parameters (or, at the builder's choice, runs the concrete engine across cycles `m₀ … m₀+5` and
-fits/verifies a parametric form against every state). Its output is a table: `Eng(m, k)`,
-`Item(m, k)`, the refill chain `Eng(m, 0) ⟶h* Eng(m+1, k₀(m+1)) · (refill items)`, the countdown
-length as a function of `m`, and the count-reading path with its kinds. The Lean statements of
-Stages 3–4 are transcribed from that table; nothing is guessed.
+    A(k, B)   = S (S S) (T_k w) (T_B w) S            (countdown engine, counter k, fixed tower B)
+    R(B)      = w (T_B w) S                           (refill engine)
+    Item(j,B) = S (S S) (T_{B-1} w) (S (S S) (T_j w) (T_B w)) S    (countdown item)
+    Item'(B)  = S (S S) (T_{B-1} w) (w (T_B w)) S                  (refill item)
 
-### 5. Tower injectivity (the heart)
+Observed head-reduction dynamics (every head step of the first 8,900 is accounted for):
 
-**Lemma (count reading).** In the context that Stage 1 identifies (a tower applied to fixed
-arguments, inside a fixed path of the item's INF tree), the sub-stream consists of exactly `k`
-items of one kind followed by an item of a different kind (Stage 430: hnf with two arguments vs
-no-hnf). Proved by induction on `k` for the parametric family: `T_{k+1} u a⃗` head-reduces to
-(a fixed item) applied under `T_k u a⃗'`, and the core `T_0 u a⃗ = u a⃗` reaches a different kind.
+    T₀            ⟶h²⁶  R(1) c₆ ⋯ c₁                 (six prefix items, not towers)
+    R(B)          ⟶h¹   A(B, B+1)
+    A(k+1, B)     ⟶h³   A(k, B) · Item(k, B)
+    A(0, B)       ⟶h³   R(B) · Item'(B)
 
-**Lemma (item injectivity).** `Joinable (Item (m, k)) (Item (m', k'))` implies `m = m'` and
-`k = k'`: read `k` from the varying tower and `a` (hence `m`) from a fixed tower, both via §§2–3 and
-the count-reading lemma.
+So cycle `B ≥ 2` runs `A(B-1, B) → … → A(0, B) → R(B)`, pushing `Item(B-2, B), …, Item(0, B), Item'(B)`
+(`B` items, `3B + 1` head steps), and hands over to cycle `B + 1`. The countdown gets one item longer
+per cycle, the fixed tower one layer higher — Theorem B's growth, now explicit. Note that an item is
+itself an engine of the same family: `Item(j, B) = A(B-1, B)` with the third argument `T_B w`
+replaced by `Z_j = S (S S) (T_j w) (T_B w)`, so its own permanent stream is
+`Z_j (T_{B-2} w Z_j) S, …, Z_j (T_1 w Z_j) S, Z_j (w Z_j) S`, then the stream of `w Z_j S`.
+
+Stage 1 turns this table into a tested probe (`probes/stage431_engine.py` + `probes/test_stage431_engine.py`):
+build the parametric terms, head-step them with `stage416_hc.head_step`, and assert the four
+transitions for `B = 2 … 60` and every `k`; assert that the concrete stream of `T₀` equals the
+predicted item sequence for the first 3,000 items. The Lean statements of Stage 4 are these four
+transitions and nothing else.
+
+### 5. Reading the counter (the heart; the reading path is a hypothesis for Stage 1 to settle)
+
+What the theorem needs is only: for every `B ≥ 3` and `j ≠ j' < B - 1`,
+`¬ Joinable (Item(j, B)) (Item(j', B))` — the assembly compares items of ONE cycle, so the fixed
+tower never has to be read (the builder check pointed this out; the earlier plan to read `B` is
+dropped).
+
+Stage 430 measured that `Item(j, B)` and `Item(j', B)` separate at BFS depth 4 of the lazy tree
+(paths `(1, 1, 30, 36)`, `(1, 1, 31, 36)`, `(1, 1, 35, 37)` for `B = 36`), the last two indices
+near `B`, with the kinds "hnf with two arguments" vs "no-hnf". The naive model "a sub-stream with
+exactly `j` items of one kind, then another kind" does NOT obviously fit these paths (builder check,
+question 2); the count may be readable only at an index that depends on `B` as well as `j`, or
+through a longer peeling chain.
+
+Stage 1 therefore also delivers the READING: a path of peelings and kind observations, parametric
+in `(j, B)`, under which `Item(j, B)` and `Item(j', B)` show different kinds for all `j ≠ j'`. The
+tool is the §4 dynamics: every node on the path is an engine of a known parametric family (the
+items of `Item(j, B)` are `Z_j (T_i w Z_j) S`, whose head sequence is three towers interleaving),
+so the path can be found by running the concrete lazy tree for several `(j, B)` and reading the
+tower heights off the nodes with `stage430_towers.describe`, then checked for all `B ≤ 60`.
+
+Go/no-go after Stage 1: if a parametric finite-depth reading exists, Stages 3–5 formalise it. If
+none is found at depth ≤ 6, the fallback is the STREAM reading: compare the two items' whole
+permanent streams by induction along §4's dynamics (the `j`-th level of `Z_j`'s tower is consumed at
+a `j`-dependent round), which needs no path but a longer Lean induction. Either way the work
+continues; the builder reports which branch it took and why.
+
+What must be proved about every node on the chosen path, in both items: head divergence (for the
+peel) or an hnf (for the kind). Head divergence of a parametric family is discharged by §1's
+invariant-set corollary with the family's own transition table — the same shape of lemma as Stage
+4, one per family on the path. Budget: each such family is one Lean lemma; if the path needs more
+than four families, prefer the stream reading.
 
 ### 6. Assembly
 
-For given `j`, `p`: countdown lengths grow without bound (one longer per cycle), so some cycle
-`m ≥ m₀` beyond `j` has a countdown longer than `p`; take `i` and `i + p` both countdown items of
-that cycle (same `m`, different `k`); item injectivity gives `¬ Joinable`. The corollary follows
-from Theorem C's `IsStream.block_shift` (or directly from `joinable_apps_of_noHnf` on
-`E_j ⟶h* E_{j+p} c⃗` — builder's choice, whichever matches the explicit stream more cheaply) and
-`engine_recurrence`.
+For given `j₀` and `p ≥ 1`: pick a cycle `B ≥ p + 3` whose first item index exceeds `j₀` (the
+item index of `Item(B-2, B)` is `6 + Σ_{B' < B} B'`, explicit). Then `c_i = Item(B-2, B)` and
+`c_{i+p} = Item(B-2-p, B)` are two items of one cycle with different counters, and §5 gives
+`¬ Joinable`. The corollary follows from `joinable_apps_of_noHnf` applied to
+`E_j ⟶h* E_{j+p} c_{j+p} ⋯ c_{j+1}` (the §4 chains), or from `IsStream.block_shift` if the explicit
+stream is packaged as an `IsStream` — builder's choice.
+
+**What "the stream of `T₀`" means (builder check, question 1).** The theorem is stated for the
+explicit stream of §4 (engines `A(k,B)`/`R(B)`, items as listed), not for the Stage 426 oracle
+descent. That is enough to be a statement about `T₀` itself because of a CANONICITY lemma (new,
+small, to be proved in Stage 5): if `T₀ ⟶* E c_n ⋯ c_1` and `T₀ ⟶* F d_m ⋯ d_1` with `NoHnf E`,
+`NoHnf F`, `n ≤ m`, then `c_i ~ d_i` for `i ≤ n` and `E ~ F d_m ⋯ d_{n+1}` (confluence plus
+`Steps.app_of_noHnf` on both sides: the common reduct is one term whose bottom `n` arguments
+are read twice). So every decomposition of `T₀`'s head sequence with head-divergent engines has
+the same items up to convertibility, and "no engine recurrence" holds for every such
+decomposition — in particular for the oracle descent, without proving it is the least-stop one.
+
+**Hypotheses (builder check, question 3).** The target is unconditional. An intermediate milestone
+"Theorem S modulo hypothesis X" is acceptable ONLY in the project's existing style — X an explicit
+Lean hypothesis of the theorem (as `h14` is for Theorem B), named in the notes as paper residue
+with the paper argument written out. Expected residue candidates: none; Lemma HN and the per-family
+head-divergence lemmas are finite inductions. The CLAUDE.md three-attempts rule applies per lemma:
+after three failed proof strategies, the implementer records what failed and the controller
+decides between a hypothesis and a different route; no stage has a wall-clock limit.
+
+**General invariant or instance (builder check, question 4).** Instance only: the Lean proof is a
+fixed chain of peelings and kind observations for these families. The general "number of leading
+items of one kind at a path of the INF tree is a conversion invariant" is stated and proved on
+paper in notes §24 as the conceptual content; formalising INF-tree paths is a non-goal here.
 
 ## Staging (for the plan)
 
-1. Symbolic anatomy probe (Python, tests, output committed; local if it runs in minutes, else
-   lefford).
+1. Engine probe (verify the §4 table with tests) and the counter-reading search (§5), Python,
+   outputs committed; local if it runs in minutes, else lefford.
 2. Lean: head normalisation + invariant-set corollary + kind invariants (`Universality/HeadNorm.lean`,
    audit-pinned).
 3. Lean: towers, count-reading lemma, item injectivity (`Universality/Sawtooth.lean`).
-4. Lean: the `T₀` engine — explicit stream, head-step chains, countdown and refill by induction on
-   the cycle; the stream's engines are `NoHnf` via the invariant set.
-5. Assembly (Theorem S, corollary), audit pins, notes §25, ledgers, memory.
+4. Lean: the `T₀` engine — the four transitions of §4, the explicit stream, its engines `NoHnf`
+   via the invariant set, the item-index arithmetic.
+5. Assembly (Theorem S, corollary, canonicity lemma), audit pins, notes §24, ledgers, memory.
 
 ## Left to the builder
 
@@ -169,16 +226,19 @@ from Theorem C's `IsStream.block_shift` (or directly from `joinable_apps_of_noHn
 ## Calls I made (the user has not confirmed these)
 
 - Target is the first 11-leaf family only; the 2-leaf-layer families are deferred.
+- The four answers to the builder check (§§5–6): explicit stream plus canonicity; the reading path
+  is a Stage 1 hypothesis with a stream-reading fallback; hypotheses only in the `h14` style; the
+  invariant is formalised for the instance only.
 - Lean, not paper, is the deliverable; paper residue only where a Lean detail is disproportionate.
 - The explicit-stream formulation (no oracle, no `TopTerm`), so the theorem is unconditional.
 - Stage 1 as a probe before any Lean statement about the engine.
 
 ## Risks
 
-- The refill transition may not be uniformly parametric in `m` (e.g. depends on `m mod 2`).
-  Stage 1 checks at least six cycles; a non-uniform but eventually periodic-in-form transition
-  still works (case split on the residue).
-- The count-reading path might shift with `m`. Acceptable if parametric.
+- The §4 table comes from one scratch run read by eye; Stage 1's tests are the check. (The
+  refill turned out to be a single head step, so the earlier worry about a non-uniform refill is
+  gone.)
+- The count-reading path is the real risk (§5); the fallback is the stream reading.
 - Long head-reduction chains in Lean. Mitigation: computable head step + `rfl` for the concrete
   parts; induction only where a parameter varies.
 - Lemma HN is a standardisation-type argument; if the commutation proof balloons, fall back to
