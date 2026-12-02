@@ -9383,3 +9383,41 @@ incremental value.
   (`stage422_fastfamily.py` → `stage425_budget.py` → `stage423_period1.py`) launched together on lefford at 22:35 EST,
   the same arguments as row 15. Next: `stage425_jumps.py` on the deep output, then `stage423_pairs.py` at 400k.
 - This is the last row census (decision recorded under Stage 430 above).
+
+## 2026-12-02 — Stage 431: Theorem S
+
+- Design (`docs/superpowers/specs/2026-12-01-sawtooth-theorem-design.md`) and builder check: target the first 11-leaf
+  family `T₀ = S S S (S (S S)) (S (S S)) S`; the explicit stream plus a canonicity lemma (no oracle, no `TopTerm`);
+  hypotheses only in the `h14` style (none were needed); the general INF-path invariant on paper only. A scratch run had
+  already shown the engine to be parametric: a two-parameter family `A(k, b)` / `R(b)`, a 3-step countdown round, a
+  1-step refill, a short prefix.
+- Task 1 (`stage431_engine.py`, six tests): the transitions hold for `b < 60` and every `k`; the predicted stream matches
+  3,304 concrete items (20,000 head steps). Corrections forced by the data: towers are layers of `S (S S)`, and cycles
+  start at `b = 1` (`R(0)` refills straight to `A(1, 1)` without emitting an item).
+- Task 2 (`stage431_reading.py`): same-cycle items separate at depth 2 on the path `(b+4+j', b+2)`, kinds "hnf with two
+  arguments" vs "no-hnf", for `b = 6 … 30` (adjacent pairs first at depth 3 on `(0, b, b+2)`; `b = 40` skipped, ~9 GB
+  per pair at `b = 30`; a wider window gives the same path). Anatomy: an item's stream REPLAYS the engine from its own
+  counter with trailing argument `y₁ = S (S S) Z_j`, and a replay item exposes `y₁` at index `b+2` — the counter is read
+  as the phase of the replay. Every engine lemma was restated generic in the trailing argument.
+- Task 3: the planned commutation lemma (argument step, then head step ⟹ head step, then argument steps) is FALSE —
+  `S (S S S S) S S`: a step inside `f` becomes a head step after `S f g x` fires. Kept as an `example`; head
+  normalisation (`headSteps_of_hnf`) went through Takahashi's parallel reduction instead (`ParI`,
+  `Par.headSteps_parI`, `ParI.headStep`). Task 4: the kind invariants needed `KFree` of the partner (`K a b ⟶ a` drops
+  the spine), a ruling recorded in the plan.
+- Tasks 5a–5c: the engine in Lean, generic in `y`; the 27-step prefix by `decide` on an executable head step; head
+  divergence of every engine from a six-shape invariant (`SawShape`: `A`, the two intermediates of the countdown round,
+  `R`, the two of the bottom round); prefix engines found after `s_m = 0, 8, 17, 17, 26, 26` head steps (two 0-step
+  rounds); the state machine `SawSt`, `sawChain`, `sawEng_noHnf`, `cycleStart`. Task 6: canonicity (`items_canonical`).
+- Task 7: the counter reading `sawItem_not_joinable` — two peels, each one `joinable_apps_of_noHnf` on explicit lists of
+  equal length (`b+5+j'`, then `b+3`), then `not_joinable_of_noHnf_hnf2`. The bounds `j, j' < b` are not needed. Two
+  slips in the brief's sketch fixed (the middle of the replay list is `replayItemsFrom (d+1)`, and the tail term goes
+  head-divergent through two generic rounds, `tail_noHnf`).
+- Task 8: Theorem S (`sawtooth_nonperiodic`, witness the first two items `p` apart in cycle `max j₀ (p+1)`),
+  `saw_recurrence_periodic`, corollary `sawtooth_no_recurrence`; all `[propext, Quot.sound]`, pinned.
+- Meanwhile on lefford: the 14-leaf period-5 companion at window 40 — `(26, 31)` agrees through 4M nodes (18,313 s),
+  `(25, 30)` separates at 63,251; the window-100 pass hit its 20,000 s timeout before reporting. Still unexplained.
+- Commits (`sawtooth-theorem`): `92b67f9`, `62b11ab` engine probe; `c96708e`, `622eef2` reading search; `cd8c8f3` head
+  normalisation; `1161146` kind invariants; `00a0f4d` engine in Lean; `82a3f82` six-shape invariant; `2ec89c8` prefix
+  engines; `792c868` explicit stream; `fa32370` canonicity; `b745995` counter reading; `7364466` Theorem S; `f1809f6`
+  companion at window 40; plan/spec amendments `cda2d18`, `ea94007`, `7c57c9c`, `16218e2`, `22f7c4e`, `621dda0`. Write-up:
+  notes §24, CONJECTURES, STATUS. C30, C31 open.

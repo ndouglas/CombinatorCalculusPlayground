@@ -906,3 +906,119 @@ is finite and symbolic: the engine of `S S S (S (S S)) (S (S S)) S` as a counter
 induction on the cycle), and the core of a tower yielding an item of a different kind from a layer. The design
 document above stages it; the repo also needs its first concrete head-divergence proof (a head-normalisation lemma),
 which nothing so far has required.
+
+## 24. Theorem S: the sawtooth stream never recurs (Stage 431)
+
+**Theorem S** (`sawtooth_nonperiodic`, `Universality/Sawtooth.lean`, `[propext, Quot.sound]`, pinned in `Audit.lean`).
+Let `c₁, c₂, …` be the permanent stream of `T₀ = S S S (S (S S)) (S (S S)) S` (`sawT0`, the first 11-leaf sawtooth
+family of Stage 418). For every start `j₀` and every period `p ≥ 1` there is `i ≥ j₀` with `¬ Joinable (c i) (c (i+p))`.
+**Corollary** (`sawtooth_no_recurrence`, pinned): `¬ Joinable (E j) (E (j+p))` for every `j` and `p ≥ 1` — the descent
+of `T₀` never cycles. It goes through `saw_recurrence_periodic` (pinned), Theorem C (§14) restated for the explicit
+stream: `E_j ~ E_{j+p}` would give `c_i ~ c_{i+p}` for every `i > j`, and Theorem S at `j₀ = j+1` refutes that. There
+are no hypotheses: no Theorem 14, no hnf oracle, no `TopTerm`. The stream is given explicitly, not through the Stage 426
+descent, and the canonicity lemma below makes that a statement about `T₀` itself. It is the first result of the
+programme that rules out an engine recurrence at EVERY start and EVERY period for an infinite stream.
+
+**The engine.** With `w = S (S (S S)) (S (S S))` (`sawW`), `tower 0 x = x`, `tower (n+1) x = S (S S) (tower n x)`, write
+`T_n = tower n w`. Everything runs on the generic round `sawG x y' y = S (S S) x y' y ⟶h³ x y' y (y' (x y') y)`
+(`sawG_round`). The countdown engine is `A(k, b, y) = S (S S) T_k T_{b+1} y` (`sawA`), the refill engine
+`R(b, y) = w T_{b+1} y` (`sawR`), the items `sawItem j b y = S (S S) T_b Z_j y` with `Z_j = S (S S) T_j T_{b+1}`
+(`sawZ j b`) and `sawItem' b y = S (S S) T_b (w T_{b+1}) y`. Every lemma takes an ARBITRARY trailing argument `y`,
+because `y` always sits below the head redex; `T₀`'s stream is the case `y = S`. The four transitions:
+
+| transition | head steps | Lean |
+|---|---|---|
+| `R(b) ⟶h A(b+1, b+1)` | 1 | `sawR_step` |
+| `A(k+1, b) ⟶h* A(k, b) · sawItem k b` | 3 | `sawA_succ_round` |
+| `A(0, b) ⟶h* R(b) · sawItem' b` | 3 | `sawA_zero_round` |
+| `T₀ ⟶h* A(1, 1) · c₆ ⋯ c₁` | 27 | `sawT0_prefix` (`decide` on `headStepsN 27`) |
+
+The prefix items appear after `s_m = 0, 8, 17, 17, 26, 26` head steps (two pairs land in one step each; 26 steps reach
+`R(0)`, one more reaches `A(1, 1)`); the six prefix engines and items are literals copied from
+`probes/stage431_engine.out`, every prefix round checked by `decide` (`sawRoundOf`). The stream `sawEng`/`sawC` is
+driven by a state machine `SawSt`: `prefix 0 … prefix 5`, then `countdown k b`, with `countdown (k+1) b ↦ countdown k b`
+and the refill folded into `countdown 0 b ↦ countdown (b+1) (b+1)`. Cycle `b ≥ 1` pushes `sawItem (b-1) b, …,
+sawItem 0 b, sawItem' b` — `b+1` items — and starts at index `cycleStart b` (`cycleStart 1 = 6`, `cycleStart (b+1) =
+cycleStart b + b + 1`; `sawSt_cycleStart`, `sawSt_countdown_shift`). `sawChain` is `E_j ⟶h* E_{j+n} c_{j+n} ⋯ c_{j+1}`.
+The Python twin (`stage431_engine.py`, six tests) checks the transitions for `b < 60` and every `k`, and the predicted
+stream against 3,304 concrete items (20,000 head steps).
+
+**Head divergence.** Until Stage 431 the repo had no proof that any concrete term is `NoHnf`: head divergence was always
+a hypothesis, and `NoHnf` quantifies over every reduct. `Universality/HeadNorm.lean` reduces it to the head sequence,
+for K-free terms. The planned route — an argument step commutes with a following head step — is FALSE: in
+`S (S S S S) S S` the step `S S S S ⟶ S S (S S)` inside `f` becomes a head step once `S f g x` fires, and argument steps
+cannot change the spine length (6 against 4); the counterexample is kept as an `example` in the file. The proof follows
+Takahashi instead: internal parallel reduction `ParI` (head atom fixed, arguments by the `Par` of `Confluence.lean`)
+keeps the spine length; a `Par` step out of a K-free term factors as head steps then `ParI` (`Par.headSteps_parI`); a
+`ParI` step followed by a head step swaps (`ParI.headStep`). Hence **head normalisation** (`headSteps_of_hnf`,
+`[propext]`): a K-free term that reaches spine length ≤ 2 by any path does so by head steps. Consumer forms:
+`NoHnf.of_headInvariant` (a predicate forcing spine ≥ 3 and carried by the deterministic head step proves `NoHnf`) and
+`NoHnf.of_headSteps_to` (a K-free term whose head sequence reaches a `NoHnf` term is `NoHnf`). `KFree` is essential: a
+`K` root step is not a head step, and `K a b ⟶ a` drops the spine length, so the kind invariants below take `KFree` of
+the partner. The sawtooth invariant is `SawShape`, six parametric shapes — `A(k, b, y)`, the two intermediate terms of
+its countdown round, `R(b, y)`, the two intermediates of the bottom round — closed under one head step with the pushed
+items applied outside (`SawState`). It gives `sawA_noHnf` and `sawR_noHnf` for every K-free `y`; the prefix engines
+follow backwards from `A(1, 1)` by `NoHnf.of_headSteps_to` (`sawEng_noHnf`).
+
+**Kind invariants** (`HeadNorm.lean`, by confluence). Hnf arity is a conversion invariant with convertible arguments
+(`hnf2_of_joinable`: `t ⟶* S a b` and `t ~ u` give `u ⟶* S a' b'` with `a ~ a'`, `b ~ b'`); head divergence is one
+(`NoHnf.of_joinable`); so a head-divergent term is never convertible with a K-free term reaching `S a b`
+(`not_joinable_of_noHnf_hnf2`).
+
+**The counter reading** (`sawItem_not_joinable`, pinned): `j ≠ j'` gives `¬ Joinable (sawItem j b S) (sawItem j' b S)`.
+Index the permanent stream of an item from its outermost argument (index 0). With `Z = sawZ j b` and `y₁ = tower 1 Z`,
+the stream of `sawItem j b y` is: indices `0 … b`, the countdown items `Z (T_{b-i} Z) y`; index `b+1`, the tail
+`y₁ (Z y₁) y`; index `b+2`, `y` itself; then a REPLAY, because `Z y₁` is literally `A(j, b, y₁)` (`sawZ_app_tower1`,
+`rfl`): `sawItem (j-1) b y₁, …, sawItem 0 b y₁` from index `b+3`, `sawItem' b y₁` at `b+3+j`, and from `b+4+j` the next
+cycle `sawItem b (b+1) y₁, …` (`sawItem_chain_start`, `sawA_chain`, `sawA_chain_from`). A replay item exposes its own
+trailing argument at its own index `b'+2` (`sawItem_exposes`, `sawItem'_exposes`). So for `j > j'`, at index `b+4+j'`
+the `j`-tree still holds a cycle-`b` replay item (`sawItem' b y₁` if `j = j'+1`, `sawItem d b y₁` if `j = j'+2+d`),
+whose index-`(b+2)` item is `y₁ = S (S S) Z`, an hnf with two arguments; the `j'`-tree, whose replay refilled `j − j'`
+rounds earlier, holds `sawItem b (b+1) y₁'`, whose index-`(b+2)` item is the tail `T_1 Z'' (Z'' (T_1 Z'')) y₁'`,
+`Z'' = sawZ b (b+1)` — head-divergent, since two generic rounds bring it to `A(b−1, b+1, ·)` (`R(1, ·)` for `b = 0`)
+under three items (`tail_noHnf`). The proof is two peels, each ONE call of `joinable_apps_of_noHnf` on explicit item
+lists of equal length (`b+5+j'`, then `b+3`; `joinList_of_headSteps`, `not_joinable_next_cycle`), and
+`not_joinable_of_noHnf_hnf2` to finish. The counter bounds `j, j' < b` that make both terms items of cycle `b` turned
+out unnecessary: they stay in the statement as unused hypotheses (`_hj`, `_hj'`), and the reading holds for every
+`j ≠ j'`. The path was found before it was proved (`probes/stage431_reading.out`: BFS first differences for the pairs
+`(b−1, b−2)`, `(b−1, 0)`, `(3, 2)`, `(1, 0)` at `b = 6, 8, 10, 12, 16, 20, 30`; non-adjacent pairs separate at depth 2
+on the path `(b+4+j', b+2)`, adjacent ones first at depth 3 on `(0, b, b+2)`; the kinds are `H2|L` in every row; a
+wider window at `b = 8` finds the same path, so the indices track `b`, not the window edge). Theorem S then compares
+`c_i = sawItem (B−1) B S` with `c_{i+p} = sawItem (B−1−p) B S`, `B = max j₀ (p+1)`, `i = cycleStart B + 1 ≥ j₀`
+(`cycleStart_ge`): two items of one cycle with different counters.
+
+**Canonicity** (`items_canonical`, pinned; `saw_items_canonical`). If `T ⟶* E cs` and `T ⟶* F (ds₁ ++ ds₂)` with `E`,
+`F` head-divergent and `|cs| = |ds₂|`, then `E ~ F ds₁` and `cs`, `ds₂` are joinable item by item (confluence, one
+block peel). For `T₀`: ANY reduct `F (ds₁ ++ ds₂)` with `F` head-divergent and `|ds₂| = n` has `sawEng n ~ F ds₁` and
+items convertible with `c₁ … c_n`. The explicit stream is therefore not a choice: every head-divergent decomposition of
+a reduct of `T₀` has the same items up to convertibility, Theorem S holds for all of them, and an engine recurrence in
+any of them — in particular in the Stage 426 oracle descent (`exists_stream`), whose `n`-th engine sits over `n` items
+— would be one for `sawEng`, which `sawtooth_no_recurrence` excludes. (That last transfer is one line on paper; it is
+not a separate Lean statement.)
+
+**The general invariant (paper).** For a K-free term `t` and a finite path `π` define the node `t[π]`: `t[()] = t`; if
+`t` is head-divergent with permanent stream `c₀, c₁, …` (indexed as above), `t[n·π] = c_n[π]`; if `t ⟶* S a b`,
+`t[0·π] = a[π]` and `t[1·π] = b[π]` (and `S a` likewise). The KIND of a node is no-hnf or hnf of arity 0, 1, 2.
+*Claim: if `t ~ u`, then for every `π` defined on both sides `t[π] ~ u[π]`, and the kinds agree.* Induction on the
+length of `π`: at a no-hnf node, iterated peeling (`joinable_apps_of_noHnf`) with canonicity makes the two streams
+convertible item by item; at an hnf node, `hnf2_of_joinable` and its arity-0/1 analogues make the arguments
+convertible; kinds agree by `NoHnf.of_joinable` and hnf-arity invariance. Hence *the number of leading nodes of one
+kind along a fixed direction of the INF tree is a conversion invariant*. The sawtooth reads its counter in exactly this
+way, as the PHASE of a replay: in the stream of `sawItem j b S` the nodes `(b+3+m, b+2)` are `y₁` (kind H2) for
+`m = 0 … j` and the node `(b+4+j, b+2)` is head-divergent — a run of `j+1` H2 nodes. Lean formalises the instance only
+(one fixed chain of peels and kind observations), not INF-tree paths.
+
+**The Stage 430 question.** The separating observation is not a property of any finite reduct of the two items — both
+are head-divergent, there is no normal form or hnf to compare — but the kind of a depth-two node of their infinitary
+normal forms, on a path whose first index `b+4+j'` moves with the counter. A comparison with a fixed window of items
+can see it only while `b` is small: this is the §23 window effect, now explained. The abstraction jump is real: a
+decision procedure for no-hnf terms would have to use invariants of this type, read off the INF tree below depth one,
+not off reducts. And the coverage gap of §23 is closed for this term: no recurrence starts anywhere, inside a late
+countdown or not.
+
+**What remains.** The 2-leaf-layer sawtooths (period-4/5 blocks, counts 1–4), first of all the 14-leaf period-5
+companion `S (S (S S) (S S)) (S S S) (S (S S) (S S))`: at window 40 / horizon 400 its pair `(26, 31)` agrees through
+4,000,000 nodes (18,313 s) while `(25, 30)` separates at node 63,251; the window-100 pass was stopped by its 20,000 s
+timeout before reporting (`probes/stage430_comp14.out`). Its separation mechanism is not the window and is still
+unexplained; the invariant above is the tool to try. C31 (no reduct-spiral) and C30 (INF-completeness) are open in
+general; for `T₀` the recurrence route to a C30 counterexample — the only one known — is now closed.

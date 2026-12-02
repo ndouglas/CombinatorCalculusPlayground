@@ -10843,3 +10843,29 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
  · NEXT: Theorem S (machine-checked sawtooth non-periodicity for every start and period), design in
    `docs/superpowers/specs/2026-12-01-sawtooth-theorem-design.md`; needs a head-normalisation lemma (first concrete
    `NoHnf` proof in the repo). Notes §23. C30, C31 open.
+
+### Stage 431: THEOREM S — THE 11-LEAF SAWTOOTH STREAM IS NON-PERIODIC UP TO CONVERTIBILITY FROM EVERY START; ITS ENGINES NEVER RECUR (MACHINE-CHECKED)
+
+ · **Theorem S** (`sawtooth_nonperiodic`, `Universality/Sawtooth.lean`): for the permanent stream `c` of
+   `T₀ = S S S (S (S S)) (S (S S)) S` and every `j₀`, `p ≥ 1`, some `i ≥ j₀` has `¬ Joinable (c i) (c (i+p))`.
+   Corollary `sawtooth_no_recurrence`: `¬ Joinable (E j) (E (j+p))` for all `j`, `p ≥ 1` (via `saw_recurrence_periodic`,
+   Theorem C for the explicit stream). `[propext, Quot.sound]`, pinned in `Audit.lean`; no hypotheses (no Theorem 14,
+   no oracle, no `TopTerm`). Canonicity (`items_canonical`, `saw_items_canonical`): every head-divergent decomposition
+   of a reduct of `T₀` has the same items up to convertibility, so the theorem is about `T₀`, oracle descent included.
+ · Engine: with `w = S (S (S S)) (S (S S))`, `T_n` the `S (S S)`-tower over `w`: `A(k,b) = S (S S) T_k T_{b+1} y`,
+   `R(b) = w T_{b+1} y`; `R(b) ⟶h A(b+1,b+1)`, `A(k+1,b) ⟶h³ A(k,b) · item`, `A(0,b) ⟶h³ R(b) · item'`, `T₀ ⟶h²⁷ A(1,1)`
+   over six prefix items (`decide`). Cycle `b` has `b+1` items. Every lemma is generic in the trailing argument `y`.
+ · Head normalisation (`Universality/HeadNorm.lean`, `headSteps_of_hnf`): a K-free term with an hnf reaches one by head
+   steps — the repo's first route to a concrete `NoHnf` proof (`NoHnf.of_headInvariant`, `NoHnf.of_headSteps_to`). The
+   planned commutation lemma was FALSE (counterexample `S (S S S S) S S` kept in the file); proved by Takahashi's
+   parallel-reduction route (`ParI`). Engines head-divergent by a six-shape invariant (`SawShape`).
+ · The counter reading (`sawItem_not_joinable`, any `j ≠ j'`): the stream of an item replays the engine from its own
+   counter with trailing argument `y₁ = S (S S) Z_j`; at index `b+4+j'` the larger counter still shows a replay item
+   whose index-`(b+2)` item is `y₁` (hnf, two arguments), the smaller one the next cycle's first item, whose
+   index-`(b+2)` item is head-divergent. Two peels (`joinable_apps_of_noHnf`) and `not_joinable_of_noHnf_hnf2`. Kind
+   invariants: `hnf2_of_joinable`, `NoHnf.of_joinable`. Path found first by `probes/stage431_reading.out` (b = 6…30).
+ · Paper (notes §24): the number of leading nodes of one kind along a fixed direction of the INF tree is a conversion
+   invariant; the sawtooth reads its counter as the phase of a replay, at depth two — invisible to any fixed window.
+   The §23 coverage gap is closed for `T₀`.
+ · Open: the 2-leaf-layer sawtooths (the 14-leaf period-5 companion `(26,31)` agrees to 4M at window 40; the window-100
+   pass timed out at 20,000 s); C31 and C30 open in general — for `T₀` the recurrence route is closed. Notes §24.
