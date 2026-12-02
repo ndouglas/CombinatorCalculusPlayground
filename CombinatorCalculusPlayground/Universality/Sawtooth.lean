@@ -140,3 +140,122 @@ theorem sawZ_app_tower1 (j b : Nat) :
 /-- **The 27-step prefix**: `T₀ ⟶h²⁷ A(1, 1) c₆ ⋯ c₁` (by computation). -/
 theorem sawT0_prefix : HeadSteps sawT0 (apps (sawA 1 1 S) sawPrefix.reverse) := by
   exact headStepsN_sound (by decide : headStepsN 27 sawT0 = some (apps (sawA 1 1 S) sawPrefix.reverse))
+
+/-! ## Head divergence of the engines, for every trailing argument
+
+The head sequence of `A_y(k, b)` cycles through six parametric shapes (`SawShape`): the engine
+`A_y(k, b)`, the two intermediate terms of its round (countdown for `k + 1`, bottom for `0`),
+and the refill engine `R_y(b)`. In each the trailing `y` sits below the head redex, and the
+items already pushed are applied outside (`SawState`). That set is closed under one head step
+and has spine length ≥ 3 everywhere, so `NoHnf.of_headInvariant` applies. -/
+
+/-- `apps` over a concatenation: `t (as ++ bs) = (t as) bs`. -/
+theorem apps_append (t : Term) (as bs : List Term) : apps t (as ++ bs) = apps (apps t as) bs := by
+  induction as generalizing t with
+  | nil => rfl
+  | cons a as ih => exact ih (app t a)
+
+/-- A head step of the operator is a head step of the operator applied to any arguments. -/
+theorem HeadStep.apps {e e' : Term} (h : HeadStep e e') :
+    ∀ as : List Term, HeadStep (apps e as) (apps e' as) := by
+  intro as
+  induction as generalizing e e' with
+  | nil => exact h
+  | cons a as ih => exact ih (HeadStep.arg a h)
+
+/-- Each argument adds one to the spine. -/
+theorem spineLength_apps (e : Term) (as : List Term) :
+    spineLength (apps e as) = spineLength e + as.length := by
+  induction as generalizing e with
+  | nil => rfl
+  | cons a as ih => simp only [apps_cons, ih, spineLength, List.length_cons]; omega
+
+/-- The six bare engine shapes, each with an arbitrary trailing argument `y`: `A_y(k, b)`; the two
+intermediate terms of its countdown round `S S T (X T) y` and `S (X T) (T (X T)) y` with
+`T = T_{b+1} w`, `X = T_{k+1} w`; the refill engine `R_y(b)`; and the two intermediate terms of
+the bottom round, with `w` in place of `X`. -/
+def SawShape (t : Term) : Prop :=
+  (∃ k b y, t = sawA k b y) ∨
+  (∃ k b y, t = app (app (app (app S S) (tower (b+1) sawW))
+    (app (tower (k+1) sawW) (tower (b+1) sawW))) y) ∨
+  (∃ k b y, t = app (app (app S (app (tower (k+1) sawW) (tower (b+1) sawW)))
+    (app (tower (b+1) sawW) (app (tower (k+1) sawW) (tower (b+1) sawW)))) y) ∨
+  (∃ b y, t = sawR b y) ∨
+  (∃ b y, t = app (app (app (app S S) (tower (b+1) sawW)) (app sawW (tower (b+1) sawW))) y) ∨
+  (∃ b y, t = app (app (app S (app sawW (tower (b+1) sawW)))
+    (app (tower (b+1) sawW) (app sawW (tower (b+1) sawW)))) y)
+
+/-- An engine shape with the items it has pushed applied outside. -/
+def SawState (t : Term) : Prop := ∃ e as, SawShape e ∧ t = apps e as
+
+/-- Every engine shape has its head `S` under at least three arguments. -/
+theorem sawShape_spine {e : Term} (h : SawShape e) : 3 ≤ spineLength e := by
+  rcases h with ⟨k, b, y, rfl⟩ | ⟨k, b, y, rfl⟩ | ⟨k, b, y, rfl⟩ | ⟨b, y, rfl⟩ | ⟨b, y, rfl⟩ |
+      ⟨b, y, rfl⟩ <;>
+    simp [spineLength, sawA, sawB, sawG, sawR, sawW]
+
+/-- Every engine shape makes one head step to an engine shape under (possibly) a new item. -/
+theorem sawShape_next {e : Term} (h : SawShape e) :
+    ∃ e' as, SawShape e' ∧ HeadStep e (apps e' as) := by
+  rcases h with ⟨k, b, y, rfl⟩ | ⟨k, b, y, rfl⟩ | ⟨k, b, y, rfl⟩ | ⟨b, y, rfl⟩ | ⟨b, y, rfl⟩ |
+      ⟨b, y, rfl⟩
+  · cases k with
+    | succ k =>
+      exact ⟨_, [], Or.inr (Or.inl ⟨k, b, y, rfl⟩),
+        HeadStep.arg y (HeadStep.root (app S S) (tower (k+1) sawW) (tower (b+1) sawW))⟩
+    | zero =>
+      exact ⟨_, [], Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨b, y, rfl⟩)))),
+        HeadStep.arg y (HeadStep.root (app S S) sawW (tower (b+1) sawW))⟩
+  · exact ⟨_, [], Or.inr (Or.inr (Or.inl ⟨k, b, y, rfl⟩)),
+      HeadStep.arg y
+        (HeadStep.root S (tower (b+1) sawW) (app (tower (k+1) sawW) (tower (b+1) sawW)))⟩
+  · exact ⟨sawA k b y, [sawItem k b y], Or.inl ⟨k, b, y, rfl⟩,
+      HeadStep.root (app (tower (k+1) sawW) (tower (b+1) sawW))
+        (app (tower (b+1) sawW) (app (tower (k+1) sawW) (tower (b+1) sawW))) y⟩
+  · exact ⟨sawA (b+1) (b+1) y, [], Or.inl ⟨b+1, b+1, y, rfl⟩, sawW_step (tower (b+1) sawW) y⟩
+  · exact ⟨_, [], Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨b, y, rfl⟩)))),
+      HeadStep.arg y (HeadStep.root S (tower (b+1) sawW) (app sawW (tower (b+1) sawW)))⟩
+  · exact ⟨sawR b y, [sawItem' b y], Or.inr (Or.inr (Or.inr (Or.inl ⟨b, y, rfl⟩))),
+      HeadStep.root (app sawW (tower (b+1) sawW))
+        (app (tower (b+1) sawW) (app sawW (tower (b+1) sawW))) y⟩
+
+/-- Engine states are closed under the head step. -/
+theorem sawState_next {t : Term} (h : SawState t) : ∃ t', HeadStep t t' ∧ SawState t' := by
+  obtain ⟨e, as, he, rfl⟩ := h
+  obtain ⟨e', as', he', hs⟩ := sawShape_next he
+  exact ⟨apps e' (as' ++ as), (apps_append e' as' as) ▸ hs.apps as, e', as' ++ as, he', rfl⟩
+
+/-- Every engine state has its head `S` under at least three arguments. -/
+theorem sawState_spine {t : Term} (h : SawState t) : 3 ≤ spineLength t := by
+  obtain ⟨e, as, he, rfl⟩ := h
+  have := sawShape_spine he
+  rw [spineLength_apps]; omega
+
+/-- `w` is K-free. -/
+theorem sawW_kfree : KFree sawW := by
+  repeat constructor
+
+/-- A tower over a K-free base is K-free. -/
+theorem tower_kfree {x : Term} (hx : KFree x) (n : Nat) : KFree (tower n x) := by
+  induction n with
+  | zero => exact hx
+  | succ n ih => exact KFree.app (KFree.app KFree.S (KFree.app KFree.S KFree.S)) ih
+
+/-- The countdown engine is K-free when its trailing argument is. -/
+theorem sawA_kfree (k b : Nat) {y : Term} (hy : KFree y) : KFree (sawA k b y) :=
+  KFree.app (KFree.app (KFree.app (KFree.app KFree.S (KFree.app KFree.S KFree.S))
+    (tower_kfree sawW_kfree k)) (tower_kfree sawW_kfree (b+1))) hy
+
+/-- The refill engine is K-free when its trailing argument is. -/
+theorem sawR_kfree (b : Nat) {y : Term} (hy : KFree y) : KFree (sawR b y) :=
+  KFree.app (KFree.app sawW_kfree (tower_kfree sawW_kfree (b+1))) hy
+
+/-- **Every countdown engine is head-divergent**, whatever its (K-free) trailing argument. -/
+theorem sawA_noHnf (k b : Nat) {y : Term} (hy : KFree y) : NoHnf (sawA k b y) :=
+  NoHnf.of_headInvariant (sawA_kfree k b hy) SawState (fun _ => sawState_spine)
+    (fun _ => sawState_next) ⟨sawA k b y, [], Or.inl ⟨k, b, y, rfl⟩, rfl⟩
+
+/-- **Every refill engine is head-divergent**, whatever its (K-free) trailing argument. -/
+theorem sawR_noHnf (b : Nat) {y : Term} (hy : KFree y) : NoHnf (sawR b y) :=
+  NoHnf.of_headInvariant (sawR_kfree b hy) SawState (fun _ => sawState_spine)
+    (fun _ => sawState_next) ⟨sawR b y, [], Or.inr (Or.inr (Or.inr (Or.inl ⟨b, y, rfl⟩))), rfl⟩

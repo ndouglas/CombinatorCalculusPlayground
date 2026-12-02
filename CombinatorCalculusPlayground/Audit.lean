@@ -1747,3 +1747,8 @@ import CombinatorCalculusPlayground.Universality.Sawtooth
 #guard_msgs in #print axioms NoHnf.of_joinable
 /-- info: 'not_joinable_of_noHnf_hnf2' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms not_joinable_of_noHnf_hnf2
+-- Stage 431: every sawtooth engine is head-divergent, whatever its trailing argument (`Universality/Sawtooth.lean`).
+/-- info: 'sawA_noHnf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sawA_noHnf
+/-- info: 'sawR_noHnf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sawR_noHnf
