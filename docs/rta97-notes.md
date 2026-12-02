@@ -1116,8 +1116,10 @@ distance `3p`, `holdout_items_canonical`), and the **14-leaf period-5 companion*
 `compT = S (S (S S) (S S)) (S S S) (S (S S) (S S))` (`compY = S S S c`, `q = 5`; `companion_no_recurrence`,
 `companion_nonperiodic`, `companion_nonperiodic_mul` at distance `5p`, `companion_items_canonical`). There are no
 hypotheses beyond the two structures, which each instance discharges (`holdRound`, `holdSlots`, `compRound`,
-`compSlots`). It is the first theorem of the programme that is generic in a parameter — the trailing argument `y` —
-rather than about one term: Theorem S (§24) stated its engine lemmas for every `y` but read the counter of `y = S` only.
+`compSlots`). It is the first non-recurrence theorem of the programme that is generic in the trailing argument `y`
+(Theorems B and C, `IsStream.items_unbounded` and `IsStream.periodic_of_recurrence`, and Stage 426's `exists_stream`
+already quantify over all streams or terms, but none of them excludes a recurrence): Theorem S (§24) was about one term, `T₀` — it stated its engine lemmas for every `y` but read the counter
+of `y = S` only.
 
 **The engine** (the uniform `F` form of the design, which merges Stage 432's `E` and `R`). With `c = S (S S) (S S)`
 (`saw2c`), `tower2 0 x = x`, `tower2 (n+1) x = S S (tower2 n x)` (`T'_n`), the engine is
@@ -1187,7 +1189,8 @@ default window) of `W(b, y, F(1, b, y))` against `W(b+1, y, F(1, b+1, y))` for `
 4,874, 54,609; companion 27, 171, 1,729, 18,351 — from `b = 1` on a factor of 10–12 per level, the ×11-per-jump law of
 §17 and §19 and the growth with the cycle of the §25 addendum. The companion's last two numbers are exactly the depths
 at which its lead pairs `(25, 30)` and `(45, 50)` separated in §21 (1,729 and 18,351; 18,351 is also one of row 16's
-recorded depths, §25). The question §23 and §24 left open for this family — window or depth — is answered: depth, `b`
+recorded depths, §25). The question §23, §24 and §25 left open for this family (§25 addendum: "for this family the count is not where
+§23 found it") — window or depth — is answered: depth, `b`
 storeys of `W`-tower.
 
 **Kind tables** (`probes/stage433_engine2.out`, the block of `(j, b) = (3, 2)`, window 12; the first six children of
@@ -1229,8 +1232,9 @@ are fixed-`y` instances of this engine with 29 distinct `y` (the Stage 432 noteb
 the classifier's summary lists 29), and all 29 have the `b`-independent round property with `Z`, `W` opaque (2–18 head
 steps, 2–8 items, `W` always among them; Stage 432 addendum). The largest classes: `S S S (S S)` 63 terms,
 `S S S S (S S)` 19, `S (S S) S S` 18, `S (S S (S S c)) (S S c (S S (S S c)))` 16, `S S S c` 14 (the companion's), and
-the hold-out's `y` with 1. Theorem S′ covers every class with `q ≥ 3` once its `Layer2Slots` is proved — a per-`y` peel,
-done here for the two instances only. NOT covered: the `q = 2` class `y = S S (S S c)` (4 terms), whose shift
+the hold-out's `y` with 1. Theorem S′ covers every class with `q ≥ 3` once its `y` also exhibits an `sH` slot
+`apps Z (g Z W)` with constant `|g Z W|` (`Layer2Round.hslot`, `g_length`; the Stage 432 addendum established only the
+round property with `W` among the items) and its `Layer2Slots` peel is proved — done here for the two instances only. NOT covered: the `q = 2` class `y = S S (S S c)` (4 terms), whose shift
 `q − 2 = 0` is a multiple of `q`, so this reading says nothing about it; the 919 nested terms, whose trailing argument
 alternates between a fixed `y₀` and an engine state; and the period-8 outlier. C30 and C31 remain open in general.
 

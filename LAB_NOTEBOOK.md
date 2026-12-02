@@ -9509,7 +9509,7 @@ separation stands; `stage425_pairs16w40_4m.out`).
   27, 171, 1,729, 18,351 (≈ ×11 per storey from `b = 1`: the ×11 law, explained; 1,729 and 18,351 are exactly the §21
   lead-pair depths); same-cycle engines `b = 1` 9,333 / 8,553, `b = 2` 104,344 / 91,267.
 - Coverage: all 29 fixed `y` of the Stage 432 classification (181 terms; the earlier "30 distinct" was a miscount) have
-  the round property; each needs only its `Layer2Slots` peel, except the `q = 2` class `S S (S S c)` (4 terms, shift 0).
+  the round property; each needs only its `Layer2Slots` peel and an `sH` slot (`Layer2Round.hslot`), except the `q = 2` class `S S (S S c)` (4 terms, shift 0).
   Open: the 919 nested terms, the period-8 outlier, C30, C31.
 - Commits (`layer2-sawtooth`): `e0190ce` probe; `d62c0c7` engine; `952786e` stream; `9d6b3f2` reading; `371d278`
   Theorem S′; `168f20a` constructive restatement; `c4ff9ea` hold-out; `62de20c` companion; plan amendments `a4e3f12`,
