@@ -1,0 +1,62 @@
+b=0
+  refill   R(0) -> A(1,1)
+  countdown A(k+1,0) -> A(k,0) . item(k,0) for k = 0..1 (3 head steps each)
+  bottom   A(0,0) -> R(0) . itemR(0) (3 head steps)
+  items of cycle 0: itemR(0)
+b=1
+  refill   R(1) -> A(2,2)
+  countdown A(k+1,1) -> A(k,1) . item(k,1) for k = 0..2 (3 head steps each)
+  bottom   A(0,1) -> R(1) . itemR(1) (3 head steps)
+  items of cycle 1: item(0,1), itemR(1)
+b=2
+  refill   R(2) -> A(3,3)
+  countdown A(k+1,2) -> A(k,2) . item(k,2) for k = 0..3 (3 head steps each)
+  bottom   A(0,2) -> R(2) . itemR(2) (3 head steps)
+  items of cycle 2: item(1,2), item(0,2), itemR(2)
+b=3
+  refill   R(3) -> A(4,4)
+  countdown A(k+1,3) -> A(k,3) . item(k,3) for k = 0..4 (3 head steps each)
+  bottom   A(0,3) -> R(3) . itemR(3) (3 head steps)
+  items of cycle 3: item(2,3), item(1,3), item(0,3), itemR(3)
+b=4
+  refill   R(4) -> A(5,5)
+  countdown A(k+1,4) -> A(k,4) . item(k,4) for k = 0..5 (3 head steps each)
+  bottom   A(0,4) -> R(4) . itemR(4) (3 head steps)
+  items of cycle 4: item(3,4), item(2,4), item(1,4), item(0,4), itemR(4)
+b=5
+  refill   R(5) -> A(6,6)
+  countdown A(k+1,5) -> A(k,5) . item(k,5) for k = 0..6 (3 head steps each)
+  bottom   A(0,5) -> R(5) . itemR(5) (3 head steps)
+  items of cycle 5: item(4,5), item(3,5), item(2,5), item(1,5), item(0,5), itemR(5)
+b=6
+  refill   R(6) -> A(7,7)
+  countdown A(k+1,6) -> A(k,6) . item(k,6) for k = 0..7 (3 head steps each)
+  bottom   A(0,6) -> R(6) . itemR(6) (3 head steps)
+  items of cycle 6: item(5,6), item(4,6), item(3,6), item(2,6), item(1,6), item(0,6), itemR(6)
+b=7
+  refill   R(7) -> A(8,8)
+  countdown A(k+1,7) -> A(k,7) . item(k,7) for k = 0..8 (3 head steps each)
+  bottom   A(0,7) -> R(7) . itemR(7) (3 head steps)
+  items of cycle 7: item(6,7), item(5,7), item(4,7), item(3,7), item(2,7), item(1,7), item(0,7), itemR(7)
+b=8
+  refill   R(8) -> A(9,9)
+  countdown A(k+1,8) -> A(k,8) . item(k,8) for k = 0..9 (3 head steps each)
+  bottom   A(0,8) -> R(8) . itemR(8) (3 head steps)
+  items of cycle 8: item(7,8), item(6,8), item(5,8), item(4,8), item(3,8), item(2,8), item(1,8), item(0,8), itemR(8)
+b=9
+  refill   R(9) -> A(10,10)
+  countdown A(k+1,9) -> A(k,9) . item(k,9) for k = 0..10 (3 head steps each)
+  bottom   A(0,9) -> R(9) . itemR(9) (3 head steps)
+  items of cycle 9: item(8,9), item(7,9), item(6,9), item(5,9), item(4,9), item(3,9), item(2,9), item(1,9), item(0,9), itemR(9)
+b=10
+  refill   R(10) -> A(11,11)
+  countdown A(k+1,10) -> A(k,10) . item(k,10) for k = 0..11 (3 head steps each)
+  bottom   A(0,10) -> R(10) . itemR(10) (3 head steps)
+  items of cycle 10: item(9,10), item(8,10), item(7,10), item(6,10), item(5,10), item(4,10), item(3,10), item(2,10), item(1,10), item(0,10), itemR(10)
+PREFIX_ITEMS (Lean, bottom first):
+  0: app (app S (app (app (app S (app S (app S S))) (app S (app S S))) S)) (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S)
+  1: app (app (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S) (app (app (app (app S (app S S)) S) (app S (app (app S (app S S)) S))) (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S))) (app (app (app (app (app (app S (app S S)) S) (app S (app (app S (app S S)) S))) (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S)) (app S (app (app (app (app S (app S S)) S) (app S (app (app S (app S S)) S))) (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S)))) (app (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S) (app (app (app (app S (app S S)) S) (app S (app (app S (app S S)) S))) (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S))))
+  2: app (app (app (app (app (app S (app S S)) S) (app S (app (app S (app S S)) S))) (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S)) (app S (app (app (app (app S (app S S)) S) (app S (app (app S (app S S)) S))) (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S)))) (app (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S) (app (app (app (app S (app S S)) S) (app S (app (app S (app S S)) S))) (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S)))
+  3: app (app (app (app (app S (app (app S (app S S)) S)) (app S (app S (app (app S (app S S)) S)))) (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S)) (app (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S) (app (app (app S (app (app S (app S S)) S)) (app S (app S (app (app S (app S S)) S)))) (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S)))) (app (app (app (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S) (app (app (app S (app (app S (app S S)) S)) (app S (app S (app (app S (app S S)) S)))) (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S))) (app S (app (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S) (app (app (app S (app (app S (app S S)) S)) (app S (app S (app (app S (app S S)) S)))) (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S))))) (app (app (app (app S (app (app S (app S S)) S)) (app S (app S (app (app S (app S S)) S)))) (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S)) (app (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S) (app (app (app S (app (app S (app S S)) S)) (app S (app S (app (app S (app S S)) S)))) (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S)))))
+  4: app (app (app (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S) (app (app (app S (app (app S (app S S)) S)) (app S (app S (app (app S (app S S)) S)))) (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S))) (app S (app (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S) (app (app (app S (app (app S (app S S)) S)) (app S (app S (app (app S (app S S)) S)))) (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S))))) (app (app (app (app S (app (app S (app S S)) S)) (app S (app S (app (app S (app S S)) S)))) (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S)) (app (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S) (app (app (app S (app (app S (app S S)) S)) (app S (app S (app (app S (app S S)) S)))) (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S))))
+  5: app (app (app S (app (app S (app S S)) S)) (app S (app S (app (app S (app S S)) S)))) (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S)
