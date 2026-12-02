@@ -9460,7 +9460,7 @@ incremental value.
 - Consequence: a single Theorem S′ for `E(·, ·, y)`, generic in `y` through the lemmas that do not touch `y` and
   instantiated twice, covers both resisting terms. Next: design spec (brainstorm with the user).
 - **Classification** (`probes/stage432_classify.py`, lefford, 28 workers, K=400; `stage432_classify.out`): of the
-  1,101 open sawtooths of rows 12–16, ALL run the 2-leaf-layer engine `E(k, b, y) = S S (T'_k c) (T'_b c) y` with core
+  1,101 open sawtooths of rows 12–16 (line count; 794 distinct terms — see Stage 434), ALL run the 2-leaf-layer engine `E(k, b, y) = S S (T'_k c) (T'_b c) y` with core
   `c = S (S S) (S S)` — no 3-leaf-layer instance occurs among them (Theorem S's `T₀` classifies as an instance of its
   own engine, as a check). 181 are plain instances with a fixed trailing argument `y` (30 distinct `y`, e.g.
   `S S S (S S)` 63 terms, `S S S S (S S)` 19, `S (S S) S S` 18, the companion's `S S S c` 14, the hold-out's
@@ -9514,3 +9514,33 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Commits (`layer2-sawtooth`): `e0190ce` probe; `d62c0c7` engine; `952786e` stream; `9d6b3f2` reading; `371d278`
   Theorem S′; `168f20a` constructive restatement; `c4ff9ea` hold-out; `62de20c` companion; plan amendments `a4e3f12`,
   `a08b455`. Write-up: notes §26, CONJECTURES, STATUS.
+
+## 2026-12-02 — Stage 434: symbolic certificates (Theorem S′ for 791 of the 794 open sawtooths of rows 12–16)
+
+- Design `docs/superpowers/specs/2026-12-02-symbolic-certificates-design.md`, plan
+  `docs/superpowers/plans/2026-12-02-symbolic-certificates.md`. Instead of a hand proof per `y`, Lean checks a
+  certificate about a symbolic term with holes; one soundness theorem, every instance by `decide`.
+- Probe `probes/stage434_certs.py` (9 tests; suite 41; `stage434_certs.out`): symbolic rounds, `sW`/`sH`/`rH`, per-`d`
+  slot choice, six-rule certificate search (depth ≤ 7), term table with every prefix checked against the concrete
+  stream, Lean emitters (`emit-y`, `emit-terms`).
+- Lean: `Universality/Symbolic.lean` (`STerm`, `subst`, substitution lemma `sHeadStepsN_sound`);
+  `Layer2Round.hslot` weakened to a head reduction and `Layer2Slots.mismatch` given a per-`d` slot `s`
+  (`Sawtooth2.lean`; statements of Theorem S′ unchanged); `Universality/Certificates.lean` (`sKind`, `Cert`, `wAlts`,
+  `checkCert`, valuation `σc`, `checkCert_sound`; `lOf`, `Layer2Round.ofSym`, `checkSlots`, `Layer2Slots.ofCerts`;
+  `Saw2Term` with `no_recurrence` / `nonperiodic` / `nonperiodic_mul` / `items_canonical`); generated
+  `Sawtooth2Y.lean` (39 `y`, cross-checks `y19` = hold-out, `y04` = companion) and `Sawtooth2Terms/Row12…Row16.lean` +
+  `Sawtooth2Terms.lean` (`allTerms`, `allTerms_length = 791`, `allTerms_terms`, `rows12_16_no_recurrence`;
+  `t0018` = companion, `t0258` = hold-out). 13 pins in `Audit.lean`, all `[propext, Quot.sound]` or `[propext]`.
+- Numbers: 40 distinct `y`, 39 certified (`q` = 3: 15, 4: 21, 5: 2, 8: 1), 108 certificates, depth ≤ 7; 17 `y` need the
+  weakened `hslot` (`rH` = 2–7), one (`y20`) a slot `s = 1`; 791 of 794 distinct terms kept (4 / 11 / 49 / 159 / 568),
+  start states `(0, 1)`, `(1, 1)`, `(2, 2)`, no prefix check failed; build 1.39 s (`Sawtooth2Y`), 19.5 s (rows +
+  summary, `Row16` 15 s).
+- ERRATUM: the 1,101 of Stages 432–433 is a line count (the `stage422_deep_n.out` files are cumulative, ≤ n leaves):
+  794 distinct terms. No "nested" class (fixed-`y` instances with `rH` = 4–5 that the dominant-key rule missed); the
+  period-8 outlier is `t0074` with the `q = 8` `y` `S S (S c) c`. Marked in notes §26, CONJECTURES, STATUS and the Stage
+  432 entry above.
+- Remains: the `q = 2` family (`y = S S (S S c)`, 3 terms; scratch: W-reading separates at `b = 0, 1`, ×23 per level,
+  same-cycle engines not within 300k nodes); 3-leaf-layer engines not attempted; C30, C31 open in general.
+- Commits (`layer2-certificates`, on `layer2-sawtooth`): `aade470`, `8822945` design; `b3a6ad1` plan; `efbbea1` probe;
+  `c334245` symbolic terms; `13e2b15` weakened hypotheses; `fedf9c0` checker + soundness; `a052164`, `be93975`
+  `y`-instances; `cc6109c`, `9db69ed` per-term instances. Write-up: notes §27, CONJECTURES, STATUS.

@@ -1,6 +1,6 @@
 # Stage 434: symbolic certificates — Theorem S′ for every 2-leaf-layer sawtooth (design)
 
-Status: written by the controller under the Stage 433 autonomy ruling (the user has not reviewed it; the branch it is
+Status: implemented by plan docs/superpowers/plans/2026-12-02-symbolic-certificates.md. Written by the controller under the Stage 433 autonomy ruling (the user has not reviewed it; the branch it is
 built on, `layer2-sawtooth`, is itself unmerged). Builds on Theorem S′ (`Universality/Sawtooth2.lean`, notes §26).
 
 ## Intent and the why

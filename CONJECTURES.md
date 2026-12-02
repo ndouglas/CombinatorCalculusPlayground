@@ -10905,6 +10905,31 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    (W-reading depths 15, 415, 4,874, 54,609 hold-out; 27, 171, 1,729, 18,351 companion).
  · Instances: the 16-leaf hold-out (`holdY = S (S (S (S S))) S`, q = 3; `holdout_*`) and the 14-leaf period-5
    companion (`compY = S S S c`, q = 5; `companion_*`), each `Layer2Slots` one peel plus an hnf-arity mismatch.
- · Coverage: the 181 fixed-`y` terms of the Stage 432 classification (29 distinct `y`, all with the round property)
+ · Coverage: the 181 fixed-`y` terms (line count; 794 distinct terms in all — see Stage 434) of the Stage 432 classification (29 distinct `y`, all with the round property)
    would follow from the generic theorem once each `y` exhibits an `sH` slot (`Layer2Round.hslot`, `g_length`), its `Layer2Slots` peel is proved (it may fail for some `y`) and its own prefix lemma (`T ⟶h* apps (saw2E y s₀) pre`) is proved, EXCEPT the `q = 2` class `y = S S (S S c)` (4 terms; shift 0). Not
-   covered: the 919 nested terms and the period-8 outlier. C30, C31 open in general. Notes §26.
+   covered: the 919 nested terms (line count; no nested class exists — see Stage 434) and the period-8 outlier. C30, C31 open in general. Notes §26.
+
+### Stage 434: SYMBOLIC CERTIFICATES — THEOREM S′ FOR 791 OF THE 794 OPEN SAWTOOTHS OF ROWS 12–16 (MACHINE-CHECKED BY COMPUTATION); STAGE 432 CORRECTED
+
+ · **Statement** (`Universality/Certificates.lean`, `Sawtooth2Y.lean`, `Sawtooth2Terms.lean`, `[propext, Quot.sound]`,
+   pinned in `Audit.lean`): every certified open sawtooth of rows 12–16 is a `Saw2Term` (term, `y`, `Layer2Round`,
+   `Layer2Slots`, start `s₀`, prefix `pre`, `T ⟶h* apps (saw2E y s₀) pre` by `decide`), and
+   `rows12_16_no_recurrence` (`∀ t ∈ allTerms`, the engine stream never recurs); per term also `Saw2Term.nonperiodic`,
+   `Saw2Term.nonperiodic_mul`, `Saw2Term.items_canonical`. Covered exactly: the generic Theorem S′ + 39 `y`-instances +
+   791 term instances (`allTerms_length = 791`).
+ · Method: symbolic terms with holes and the substitution lemma (`sHeadStepsN_sound`: a symbolic head step is a head step
+   of every instance); a six-rule mismatch certificate checker (`arity | hnfVsDiv | hnfArg | peel | unfoldL | unfoldR`)
+   with soundness `checkCert_sound` for the atom valuation `σc` (`Z`, `Z'` head-divergent K-free engines, `W`-atoms
+   `saw2W (b−k) y Z`, `b, b' ≥ 1`); `Layer2Round.ofSym` and `Layer2Slots.ofCerts` with every hypothesis a `decide`.
+   Theorem S′'s hypotheses weakened (statements unchanged): `Layer2Round.hslot` a head reduction (17 of the 39 `y`
+   need it), `Layer2Slots.mismatch` with a slot `s` chosen per `d` (`y20` needs `s = 1` at `d = 3`).
+ · Counts: 40 distinct `y`, 39 certified (`q ∈ {3, 4, 5, 8}`), 108 certificates of depth ≤ 7; 791 of the 794 distinct
+   terms (4 / 11 / 49 / 159 / 568 by leaf count), every prefix verified; build 1.39 s (`Sawtooth2Y`) + 19.5 s (terms).
+ · **ERRATUM (Stages 432–433):** "1,101 open sawtooths of rows 12–16" counted LINES of `stage432_classify.out`
+   (`stage422_deep_n.out` lists all open terms of ≤ n leaves, so a `k`-leaf term repeats `17 − k` times): 794 distinct
+   terms. The 181 / 919 / 1 split is a line count; the "nested" class does not exist (fixed-`y` instances whose engine
+   slot needs `rH` = 4–5 head steps, missed by the classifier's dominant-key rule); the period-8 "outlier" is `t0074`,
+   an instance of the `q = 8` `y` `S S (S c) c`.
+ · Open: the `q = 2` family (`y = S S (S S c)`, 3 distinct terms; `Layer2Round.q3` fails, shift 0); whether the
+   certificates also cover 3-leaf-layer engines (not attempted); C30, C31 in general — nothing claimed beyond 16 leaves.
+   Notes §27.

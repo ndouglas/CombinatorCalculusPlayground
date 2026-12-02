@@ -1227,7 +1227,7 @@ gives `saw2_nonperiodic`. Theorem S had `q = 1` — one item per round — so it
 `compT` themselves, every head-divergent decomposition of their reducts included (the transfer to the oracle descent is
 again one line on paper).
 
-**What the Stage 432 classification now says** (`probes/stage432_classify.out`, rows 12–16, 1,101 open sawtooths). 181
+**What the Stage 432 classification now says** (`probes/stage432_classify.out`, rows 12–16, 1,101 open sawtooths (line count; 794 distinct terms — see Stage 434, §27)). 181
 are fixed-`y` instances of this engine with 29 distinct `y` (the Stage 432 notebook entry and the design draft said 30;
 the classifier's summary lists 29), and all 29 have the `b`-independent round property with `Z`, `W` opaque (2–18 head
 steps, 2–8 items, `W` always among them; Stage 432 addendum). The largest classes: `S S S (S S)` 63 terms,
@@ -1252,3 +1252,127 @@ node counts above are those printed in `probes/stage433_engine2.out`.
 `saw2Chain` (`[propext]`); head divergence `NoHnf.of_headCycle`, `saw2F_noHnf`, `saw2W_noHnf`; instances `holdout_*`,
 `companion_*` (four each). All `[propext, Quot.sound]` unless noted; 21 pins in `Audit.lean` (Stage 433 block); file
 `Universality/Sawtooth2.lean`, no `sorry`.
+
+## 27. Symbolic certificates: Theorem S′ for every 2-leaf-layer sawtooth (Stage 434)
+
+**Result** (`Universality/Certificates.lean`, `Universality/Sawtooth2Y.lean`, `Universality/Sawtooth2Terms.lean`,
+`[propext, Quot.sound]`, pinned in `Audit.lean`). Of the 794 distinct open sawtooths of rows 12–16, **791 are
+machine-checked instances of Theorem S′** (§26): each is a `Saw2Term` — the term `T`, its trailing argument `y` with
+`Layer2Round` and `Layer2Slots`, a start state `s₀` and a prefix `pre` with `T ⟶h* apps (saw2E y s₀) pre` — and
+`Saw2Term.no_recurrence`, `Saw2Term.nonperiodic`, `Saw2Term.nonperiodic_mul` (distance `t.q * p`) and
+`Saw2Term.items_canonical` restate the four statements of §26 for it. `allTerms` lists the 791 (`allTerms_length`, and
+`allTerms_terms`, the literal list of terms; both `rfl`), and
+
+| statement | Lean |
+|---|---|
+| `∀ t ∈ allTerms, ∀ n p, 1 ≤ p → ¬ Joinable (saw2E t.y (saw2St t.s₀ n)) (saw2E t.y (saw2St t.s₀ (n+p)))` | `rows12_16_no_recurrence` |
+
+What is proved is exactly: the generic Theorem S′, 39 `y`-instances (`yNNR`, `yNNS`) and 791 term instances (`t0000` …
+`t0790`, by leaf count 4 / 11 / 49 / 159 / 568 in `Sawtooth2Terms/Row12.lean` … `Row16.lean`). The three terms of the
+`q = 2` family are NOT covered (below). Nothing per `y` or per term is proved by hand: every hypothesis is a `decide`
+(or `rfl`) on symbolic data, and one soundness theorem turns the computations into the two structures.
+
+**Symbolic terms** (`Universality/Symbolic.lean`). `STerm` is a pure-S term with numbered holes (`S | var n | app`);
+`subst σ` fills the holes and is a homomorphism (`subst_sapps`, `subst_srename`, `subst_eq_of_agree`, `subst_closed`,
+`subst_kfree`). The symbolic head step `sHeadStep?` mirrors `headStep?` and fails at a hole-headed spine; the
+**substitution lemma** `sHeadStepsN_sound : sHeadStepsN n t = some u → HeadSteps (subst σ t) (subst σ u)` says that a
+symbolic head step is a head step of EVERY instance — the head redex `S f g x` is matched on the skeleton, and the holes
+sit only inside `f`, `g`, `x` or later arguments. With `σ₂ Z W` (`0 ↦ Z`, `1 ↦ W`, else `S`) the round property of §26
+becomes one computation, `sHeadStepsN ry (ysym Z W) = some (sapps Z lsym)`, and `lOf lsym Z W = lsym.map (subst (σ₂ Z
+W))` is the round list (Stage 433 did this with `headStepsN_sound` and free variables, per instance).
+
+**The hypotheses, weakened** (`Universality/Sawtooth2.lean`; every Theorem S′ statement unchanged, so the theorem is
+stronger). (1) `Layer2Round.hslot` is now `HeadSteps ((l Z W).getD sH S) (apps Z (g Z W))` instead of an equality: 17 of
+the 39 certified `y` — among them all 11 that occur only on Stage 432's `MIXED` lines — have no slot that is
+syntactically `apps Z (g Z W)`; their engine slot reaches that form in `rH` = 2–7 head steps
+(`probes/stage434_certs.out`, column `rH`). (2) `Layer2Slots.mismatch` chooses, for each `d`, a left slot `s` with
+`s + d < q` and refutes slot `s` against slot `s + d` (was: slot 0 against slot `d`); one `y`, `S (S (S S S)) S (S S)`
+(`y20`, `q = 5`), has no slot-0 certificate of depth ≤ 7 at `d = 3` and is certified at `s = 1`. `saw2_shift` and the hand instances
+(`holdSlots`, `compSlots` with `s = 0`; `hslot` by `HeadSteps.refl`) were adapted.
+
+**The certificate checker** (`Universality/Certificates.lean`). `sKind fuel t` head-normalises symbolically (fuel 200)
+to `hnf k args` (`S` under `k ≤ 2` arguments) or `div h args` (the atom `var h` under `args`). Atoms are read through
+the valuation `σc y b b' Z Z'`: `0 ↦ Z`, `1 ↦ Z'`, `2+2k ↦ saw2W (b−k) y Z`, `3+2k ↦ saw2W (b'−k) y Z'` — two engines
+and the `W`-towers above them. A `Cert` has six rules:
+
+| rule | refutes `x` against `x'` when … | proof ingredient |
+|---|---|---|
+| `arity` | both are `S`-hnfs, of different arity | `not_joinable_hnf_arity` (S-shape lemmas) |
+| `hnfVsDiv` | one is an `S`-hnf, the other atom-headed (every atom is head-divergent) | `not_joinable_of_noHnf_hnf` |
+| `hnfArg i c` | both are `S`-hnfs of one arity and `c` refutes the `i`-th arguments | `joinable_hnf_args` |
+| `peel i c` | both are atom-headed; the shorter argument list is aligned with the tail of the longer (`drop`), `c` refutes position `i` | `joinable_apps_of_noHnf`, `joinable_aligned` |
+| `unfoldL cs` / `unfoldR cs` | the head atom of one side is a `W`-atom; `cs` refutes every alternative of `wAlts` | `saw2W_succ`, `saw2W_zero`, `Joinable.trans` |
+
+`wAlts` unfolds `W_0` by one round, and `W_k`, `k ≥ 1`, by the case split tower `0` (`saw2W_zero`, two items) / tower
+`≥ 1` (one round), both branches certified — this is how one certificate covers all `b, b' ≥ 1`. **Soundness**
+(`checkCert_sound`): if `checkCert ysym lsym fuel x x' c = true`, `Layer2Round y l q` holds, `ysym` is closed
+(`maxVar = 0`) with `subst (fun _ => S) ysym = y`, `lsym` has its holes among `var 0`, `var 1` (`maxVar ≤ 2`) with
+`l Z W = lsym.map (subst (σ₂ Z W))`, `1 ≤ b, b'`, and `Z`, `Z'` are head-divergent and K-free, then
+`¬ Joinable (subst (σc y b b' Z Z') x) (subst (σc y b b' Z Z') x')`. Proof: one lemma per rule (`cert_arity_sound` …
+`cert_unfoldR_sound`), assembled by strong induction on the certificate's size with the fuel quantified inside
+(`checkCert_sound_gen`); `σc_noHnf`, `σc_kfree` and `σc_unfold` discharge the atom side conditions.
+
+**Instances by computation.** `Layer2Round.ofSym` builds `Layer2Round y (lOf lsym) q` from decidable side conditions
+(closed `ysym`, `KFree y`, `3 ≤ q`, `|lsym| = q`, the symbolic round in `ry` steps, `lsym[sW] = var 1`, slot `sH`
+symbolically to `sapps (var 0) gsym` in `rH` steps); `Layer2Slots.ofCerts` builds `Layer2Slots` from
+`checkSlots ysym lsym q certs = true` — one `(s, c)` per `d`, checked at fuel 7 on `leftSlot lsym s` against
+`rightSlot lsym (s+d)` (`checkSlots_spec`). `Sawtooth2Y.lean` (generated, `probes/stage434_certs.py emit-y`) holds for
+each certified `y` the data `yNN`, `yNNsym`, `yNNl`, `yNNg`, `yNNcerts` and `yNNR := Layer2Round.ofSym … (by decide) …`,
+`yNNS := Layer2Slots.ofCerts … (by decide)`, with cross-checks `y19 = holdY`, `lOf y19l = holdL`, `y04 = compY`,
+`lOf y04l = compL`. `Sawtooth2Terms/RowNN.lean` (`emit-terms`) holds `def tKKKK : Saw2Term := ⟨T, yNN, lOf yNNl, q,
+yNNR, yNNS, s₀, pre, headStepsN_sound (by decide)⟩`, with cross-checks `t0018` = the companion (`pre = saw2Block compY
+compL (0, 0)`) and `t0258` = the hold-out (`pre = holdPrefix`).
+
+**Counts** (`probes/stage434_certs.out`; 9 tests in `probes/test_stage434_certs.py`, suite 41).
+
+| | |
+|---|---|
+| distinct trailing arguments `y` | 40 (29 `INSTANCE` keys of Stage 432 + 12 dominant keys of the `MIXED` lines, one overlap) |
+| certified `y` | 39: `q = 3` 15, `q = 4` 21, `q = 5` 2, `q = 8` 1; rounds of 3–18 head steps |
+| certificates | 108 (one per `d` per certified `y`), depth ≤ 7 (the deepest: `y39`, `d = 2`) |
+| uncertified `y` | `S S (S S c)` = `S S (S S (S (S S) (S S)))`, `q = 2` |
+| distinct open terms, rows 12–16 | 794 = 791 certified (each prefix by `decide`) + 3 with the `q = 2` `y` |
+| start states | `s₀ ∈ {(0, 1), (1, 1), (2, 2)}`, always `s₀.2 ≥ 1`; ≤ 57 head steps to the start; no prefix check failed |
+| build (laptop, incremental) | `Sawtooth2Y.lean` 1.39 s; rows and summary 19.5 s (`Row16`, 568 terms, 15 s) |
+
+The two `rfl` list theorems need `set_option maxRecDepth 8000` (the default 512 overflows on 791 elements), an
+elaboration option, not a trust change. The probe verifies every kept term's prefix against its concrete stream and
+re-checks every certificate with `check_cert`, the Python twin of `checkCert`.
+
+**ERRATUM (Stages 432–433).** The "1,101 open sawtooths of rows 12–16" of the Stage 432 notebook entry, of §26 and of the
+Stage 434 design counted LINES of `probes/stage432_classify.out`, whose input files repeat terms: each
+`stage422_deep_n.out` lists the open terms of all sizes `≤ n` (checked: `stage422_deep_16.out` holds exactly the 794
+distinct terms, by leaf count 4 / 11 / 49 / 160 / 570), so a `k`-leaf term occurs `17 − k` times — 570 terms once, 160
+twice, 49 three times, 11 four times, 4 five times: 1,101 lines, **794 distinct terms**. The 181 / 919 / 1 split of §26
+is a line count too. (By the same reading the row totals of §22 and §25, 224 and 794, are the open terms of at most 15
+and 16 leaves.) Second, **the "nested" class of Stage 432 does not exist**: those terms are fixed-`y` instances whose `y`
+(e.g. `S (S S) c (S S c)`, 152 lines; `S S (S S c) (c (S S c))`, 414 lines) reaches its engine slot only after `rH` = 4–5
+head steps; mid-round states carry other trailing arguments, and the classifier's dominant-key rule (≥ 90 % of the
+matched states) failed on them. Their prefixes verify like every other term's. Third, the **period-8 "outlier"**
+`S (S (S S)) S c c` is `t0074`, an ordinary instance with the `q = 8` `y` `S S (S c) c` (`y08`, seven certificates, all
+of depth 0). `probes/stage432_classify.py` and `.out` stay as committed evidence.
+
+**The `q = 2` family (open).** `y = S S (S S c)`, three distinct terms (4 lines): `S c (S S) (S S c)`, the same followed by
+`S`, and `S (S (S (S c (S S)))) (S (S S)) (S S)`. Its round has two items, so `Layer2Round.q3` fails: the W-reading's
+shift by `q − 2 = 0` is a multiple of `q`, and §26's reading says nothing — although the probe does find a slot
+certificate at `d = 1` (depth 5), the `y` is reported `FAIL` for `q < 3`. Scratch evidence only (not committed): its
+W-reading separates at `b = 0, 1` with a factor ≈ 23 per level, and its same-cycle engines do not separate within
+300,000 nodes. Its reading, if any, is a different one.
+
+**What this means.** Every open sawtooth of rows 12–16 except the three `q = 2` terms is machine-checked non-recurrent at
+engine level, its block stream is non-periodic and its items are not eventually periodic for any period (the
+constructive form, §26), and canonicity makes these statements about the terms themselves. The census rows were the
+evidence base for C30/C31; nothing is claimed beyond 16 leaves, and C30 and C31 remain open in general. The method is
+the level-up the programme needed: Lean checks not a proof about one term but a certificate about a symbolic term with
+holes, valid for every instantiation; adding a `y` costs a probe run and a `decide`.
+
+**What remains.** The `q = 2` family (3 terms); whether the certificate language also covers 3-leaf-layer engines
+(Theorem S's family, §24) — not attempted; C30 and C31 in general.
+
+**Footprint.** Symbolic layer `sHeadStepsN_sound`, `subst_sapps` (`[propext]`), `subst_srename` (`[propext]`); checker
+`checkCert_sound`, `not_joinable_hnf_arity` (`[propext]`), `joinable_hnf_args` (`[propext]`); instances by computation
+`Layer2Round.ofSym`, `Layer2Slots.ofCerts`, `y19S` (hold-out), `y04S` (companion); per term `Saw2Term.no_recurrence`,
+`Saw2Term.nonperiodic`, `rows12_16_no_recurrence`. All `[propext, Quot.sound]` unless noted; 13 pins in `Audit.lean`
+(Stage 434 block); files `Universality/Symbolic.lean`, `Universality/Certificates.lean`, `Universality/Sawtooth2Y.lean`,
+`Universality/Sawtooth2Terms.lean`, `Universality/Sawtooth2Terms/Row12.lean` … `Row16.lean`; no `sorry`, no
+`native_decide`.
