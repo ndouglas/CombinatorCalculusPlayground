@@ -269,12 +269,12 @@ theorem headStepsN_sound {n : Nat} {t u : Term} (h : headStepsN n t = some u) : 
 theorem sawR_step (b : Nat) : HeadSteps (sawR b) (sawA (b+1) (b+1))
 theorem sawA_succ_round (k b : Nat) : HeadSteps (sawA (k+1) b) (app (sawA k b) (sawItem k b))
 theorem sawA_zero_round (b : Nat) : HeadSteps (sawA 0 b) (app (sawR b) (sawItem' b))
-theorem sawT0_prefix : HeadSteps sawT0 (apps (sawR 0) sawPrefix.reverse)
+theorem sawT0_prefix : HeadSteps sawT0 (apps (sawA 1 1) sawPrefix.reverse)   -- 27 head steps: 26 to sawR 0, one refill step
 ```
 (`apps E [c₆, …, c₁]` applies `c₆` first; check against `blk`'s convention in `ItemGrowth.lean:225` — the deepest argument is the EARLIEST item, so `sawPrefix.reverse` with `sawPrefix` bottom-first is right: bottom item `c₁` is the outermost argument. The implementer verifies this reading on the Python side with `H.spine` before writing it.)
 
 - [ ] **Step 1: Statements with `sorry`; `lake build`.**
-- [ ] **Step 2: Prove.** `headStep?` by pattern matching on the spine: `app (app (app S f) g) x ↦ some (app (app f x) (app g x))`, `app t a ↦ (headStep? t).map (· a)` otherwise, `S`/`K` ↦ `none`; soundness by induction. `sawT0_prefix`: `headStepsN_sound (by decide)` (if `decide` times out, use `by rfl` on the `Option` equality after `simp only [headStepsN, headStep?]`, or raise `maxRecDepth`). The three parametric rounds: unfold `tower (k+1)`/`tower (b+1)` with `show`, then `HeadSteps.tail (HeadStep.arg _ (HeadStep.root _ _ _)) …` three times (`sawR_step` once); `rfl` closes the final term equality.
+- [ ] **Step 2: Prove.** `headStep?` by pattern matching on the spine: `app (app (app S f) g) x ↦ some (app (app f x) (app g x))`, `app t a ↦ (headStep? t).map (· a)` otherwise, `S`/`K` ↦ `none`; soundness by induction. `sawT0_prefix`: `headStepsN_sound (by decide : headStepsN 27 sawT0 = some _)` (if `decide` times out, use `by rfl` on the `Option` equality after `simp only [headStepsN, headStep?]`, or raise `maxRecDepth`). The three parametric rounds: unfold `tower (k+1)`/`tower (b+1)` with `show`, then `HeadSteps.tail (HeadStep.arg _ (HeadStep.root _ _ _)) …` three times (`sawR_step` once); `rfl` closes the final term equality.
 - [ ] **Step 3: Build, commit** `"Stage 431: the sawtooth engine in Lean — towers, the four head-reduction transitions, 26-step prefix by computation"`.
 
 ### Task 5b: Head divergence of the engines
@@ -331,12 +331,24 @@ theorem sawSt_countdown_shift (b m : Nat) (hm : m ≤ b) : sawSt (cycleStart b +
 theorem sawC_of_countdown {n k b : Nat} (h : sawSt n = .countdown (k+1) b) : sawC (n+1) = sawItem k b
 theorem cycleStart_ge (b : Nat) : b ≤ cycleStart b
 ```
-State machine (decided here): `sawEng n` for `n ≤ 6` is the engine the 26-step prefix leaves above item `n` — to avoid six separate prefix engines, make the prefix ONE round: declare the stream's engine 0 to be `sawT0` with a single round of SIX items? `blk`/`Round` are one item per round, so instead set `sawEng 0 := sawT0` and `sawEng 1 … sawEng 6` to the concrete engines read off `headStepsN` at the step where each prefix item becomes permanent (the implementer finds those six step counts with `probes/stage431_engine.py` — add a `PREFIX_ENGINES` printout to it in this task, with a test asserting `head_steps(T0, s_i)`'s spine bottom `i` args are the first `i` prefix items). Then `countdown k b` has engine `sawA k b` and emits `sawItem (k-1) b` going to `countdown (k-1) b` for `k ≥ 1`; `countdown 0 b` has engine `sawA 0 b`, emits `sawItem' b`, goes to `refill b`; `refill b` has engine `sawR b`, emits NOTHING but... a round must emit one item — so merge: the refill step is folded into the `countdown 0 b` round: `sawA 0 b ⟶h³ sawR b · sawItem' b ⟶h¹ sawA (b+1) (b+1) · sawItem' b`, so `countdown 0 b` goes directly to `countdown (b+1) (b+1)` in one round of four head steps, and `SawSt` needs no `refill` constructor. Decided: `SawSt = prefix (Fin 6) | countdown (k b : Nat)`; `sawNext (countdown 0 b) = countdown (b+1) (b+1)`; `sawNext (prefix 5) = countdown 1 1`? Check: the prefix ends at `sawR 0` which steps to `sawA 1 1`, so after six prefix items the state is `countdown 1 1` with engine `sawA 1 1` (fold the `sawR 0` step into the prefix: `sawT0 ⟶h²⁷ sawA 1 1 · c₆ ⋯ c₁`; adjust `sawT0_prefix` in Task 5a to 27 steps and `sawA 1 1` — do this now and keep Task 5a's test in Python in sync: `test_prefix_is_27_head_steps_to_sawA_1_1`).
-`cycleStart b` = `6 + Σ_{b' = 1}^{b-1} (b' + 1)`, defined recursively (`cycleStart 1 = 6`, `cycleStart (b+1) = cycleStart b + b + 1`; `cycleStart 0` unused, define as 6).
+State machine (decided): `SawSt = prefix (n : Fin 6) | countdown (k b : Nat)`; no refill constructor —
+the refill step is folded into the `countdown 0 b` round (`sawA 0 b ⟶h³ sawR b · sawItem' b ⟶h¹ sawA (b+1) (b+1) · sawItem' b`,
+four head steps, one item), and `sawR 0`'s step is folded into the prefix (`sawT0 ⟶h²⁷ sawA 1 1 · c₆ ⋯ c₁`, Task 5a).
+`sawNext (prefix n) = prefix (n+1)` for `n < 5`, `sawNext (prefix 5) = countdown 1 1`, `sawNext (countdown (k+1) b) = countdown k b`,
+`sawNext (countdown 0 b) = countdown (b+1) (b+1)`; `sawSt n = sawNext^[n] (prefix 0)`.
+Engines: `sawEng n` for `sawSt n = countdown k b` is `sawA k b`; for `sawSt n = prefix m` it is the concrete engine above
+item `m` of the prefix — the six terms `PREFIX_ENGINES` that Task 1's probe prints in this task (Step 1): for each
+`m = 0 … 5`, the term `head_steps(T0, s_m)` with its bottom `m` spine arguments removed, where `s_m` is the first head step
+at which `m` items are permanent (`s_0 = 0`, so `sawEng 0 = sawT0`); the Python test asserts that at step `s_m` the bottom
+`m` arguments are `PREFIX_ITEMS[:m]` and that `headStepsN (s_{m+1} - s_m)` of that engine is the next engine applied to the
+next item. Items: `sawC (n+1)` is `PREFIX_ITEMS[m]` when `sawSt n = prefix m`, `sawItem k b` when `sawSt n = countdown (k+1) b`,
+`sawItem' b` when `sawSt n = countdown 0 b`; `sawC 0 = S` (unused).
+`cycleStart b` = index `n` with `sawSt n = countdown b b`: `cycleStart 1 = 6`, `cycleStart (b+1) = cycleStart b + b + 1`
+(cycle `b` has `b + 1` items), `cycleStart 0 := 6`.
 
 - [ ] **Step 1: Add the `PREFIX_ENGINES` printout and test to Task 1's probe; run; commit.**
 - [ ] **Step 2: Statements with `sorry`; build.**
-- [ ] **Step 3: Prove** `sawRound` by cases on `sawSt n` (prefix: the concrete chains by `headStepsN_sound (by decide)`; countdown `k+1`: `sawA_succ_round`; countdown `0`: `sawA_zero_round.trans (sawR_step.congApp _)` — note `HeadSteps.congArg` in `ItemGrowth.lean:195`); `sawChain` by induction on `n` as in `IsStream.headSteps` (`ItemGrowth.lean:231`); `sawEng_noHnf` from Task 5b (prefix engines: `NoHnf.of_headSeq`? no — the prefix engines are head reducts of `sawT0` that reach `sawA 1 1 · items`, so use `NoHnf` of `sawA 1 1`, `NoHnf.apps`, and the fact that a term head-reducing to a `NoHnf` term is `NoHnf`: lemma `NoHnf.of_headSteps_to {t u} (hK : KFree t) (h : HeadSteps t u) (hu : NoHnf u) : NoHnf t` via `NoHnf.of_headSeq` and `HeadStep.det` — add to `HeadNorm.lean`); index lemmas by induction on `b`/`m`.
+- [ ] **Step 3: Prove** `sawRound` by cases on `sawSt n` (prefix: the concrete chains by `headStepsN_sound (by decide)`; countdown `k+1`: `sawA_succ_round`; countdown `0`: `(sawA_zero_round b).trans (HeadSteps.congArg _ (sawR_step b))` — `HeadSteps.congArg` is at `ItemGrowth.lean:195`); `sawChain` by induction on `n` as in `IsStream.headSteps` (`ItemGrowth.lean:231`); `sawEng_noHnf` from Task 5b (prefix engines: `NoHnf.of_headSeq`? no — the prefix engines are head reducts of `sawT0` that reach `sawA 1 1 · items`, so use `NoHnf` of `sawA 1 1`, `NoHnf.apps`, and the fact that a term head-reducing to a `NoHnf` term is `NoHnf`: lemma `NoHnf.of_headSteps_to {t u} (hK : KFree t) (h : HeadSteps t u) (hu : NoHnf u) : NoHnf t` via `NoHnf.of_headSeq` and `HeadStep.det` — add to `HeadNorm.lean`); index lemmas by induction on `b`/`m`.
 - [ ] **Step 4: Build, pin `sawChain`, `sawEng_noHnf`, commit** `"Stage 431: the explicit permanent stream of the sawtooth, its head chains, head-divergent engines, cycle indices"`.
 
 ### Task 6: Canonicity of the stream
