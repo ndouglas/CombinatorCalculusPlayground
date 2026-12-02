@@ -18,13 +18,13 @@ Detailed plan: `docs/superpowers/plans/2026-12-01-sawtooth-theorem.md`; design: 
 **Goal**: `Universality/Sawtooth.lean`: towers, four transitions, explicit stream, `sawEng_noHnf`, `sawChain`, cycle indices; canonicity lemma.
 **Success Criteria**: `lake build` clean; pins.
 **Tests**: `decide`-checked prefix; pins.
-**Status**: Not Started
+**Status**: Complete
 
 ## Stage 4: The counter reading (Task 7, written after Stage 1)
 **Goal**: `sawItem_not_joinable`.
 **Success Criteria**: pinned, no hypotheses.
 **Tests**: pin.
-**Status**: Not Started
+**Status**: In Progress
 
 ## Stage 5: Assembly and write-up (Tasks 8–9)
 **Goal**: `sawtooth_nonperiodic`, `sawtooth_no_recurrence`; notes §24, ledgers, memory.
