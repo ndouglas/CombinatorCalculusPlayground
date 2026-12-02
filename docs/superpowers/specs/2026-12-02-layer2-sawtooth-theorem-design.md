@@ -26,11 +26,23 @@ stream `c₁, c₂, …` and engines `E₀, E₁, …`: for every `j` and `p ≥
 As Theorem S: Lean theorems in `Universality/`, axioms `[propext, Quot.sound]`, pinned in
 `Audit.lean`, no `sorry`, no hypotheses (explicit stream, canonicity lemma for the oracle descent).
 
-**Secondary target (Stage 1 decides whether it is in scope).** Every lemma about `E` and `R` that
-does not inspect `y` is stated for all `y` (as Theorem S's engine lemmas are). If Stage 1 finds that
-more of the open sawtooths of rows 12–16 are instances `E(·, ·, y)` for other `y`, the per-instance
-work is the round table and the reading for that `y` only, and the theorem is extended to those
-instances in the same plan; otherwise they are listed as follow-ups.
+**Classification (Stage 432, `probes/stage432_classify.out`).** All 1,101 open sawtooths of rows
+12–16 run this engine with this core: 181 with a fixed trailing argument `y` (30 distinct `y`; the two
+terms above among them), 919 in a nested variant whose trailing argument alternates between a fixed
+`y₀` and an engine state `E(a, b′, y₀)`, and one period-8 term that is neither. No 3-leaf-layer
+instance occurs among the open terms.
+
+**Shape of the theorem.** The round is `E(k+1, b, y) ⟶h⁴ y · E(k, b, y) · (T'_{b-1} c y E(k, b, y))`:
+the next state is the first argument handed to `y`. So the engine lemmas are generic in `y` given a
+*round property* of `y` — `y Z W ⟶h* apps Z (l Z W)` for a fixed list-valued `l` and all `Z`, `W` —
+and Theorem S′ is stated for every `y` with that property (plus `KFree y` and whatever the reading
+needs), then instantiated for the two terms by verifying the round property of their `y` (concrete
+reductions, `Z` and `W` opaque). Stage 1 tests this shape on the probe before any Lean statement:
+if the round of some `y` unfolds the tower (depends on `b`), the hypothesis changes accordingly.
+
+**Secondary target.** The other 179 fixed-`y` instances follow from the generic theorem by verifying
+their `y`'s round property and reading; the plan includes a batch of them only if the per-`y` cost is
+a few lines (Stage 1 measures it). The nested variant is a non-goal of this plan (see below).
 
 ## Why this and why now
 
@@ -51,8 +63,7 @@ instances in the same plan; otherwise they are listed as follow-ups.
 
 - Theorem S′ for both instances, machine-checked, unconditional.
 - The engine layer (`E`, `R`, towers, the transitions that do not depend on `y`) generic in `y`.
-- A classification probe: which open sawtooths of rows 12–16 are instances of `E(·, ·, y)`, and for
-  which `y`; which are Theorem S's engine re-wrapped; which are neither (committed output, notes).
+- The classification of §Target recorded in notes §26 with the per-`y` census of the 181 fixed-`y` terms.
 - Notes §26, ledgers, memory.
 
 ## Non-goals
@@ -60,7 +71,7 @@ instances in the same plan; otherwise they are listed as follow-ups.
 - An abstract theorem over an unspecified layer term (`L` in place of `S S`/`S (S S)`): the round
   dynamics are concrete reductions, and two instances are not yet enough to see the right
   abstraction. Record in §26 what the two proofs share verbatim; that is the input for such a theorem.
-- Terms whose engine is neither of the two (if the classification finds any).
+- The nested variant (919 terms) and the period-8 outlier: a separate design once the fixed-`y` theorem exists.
 - Any change to Theorem S's files beyond factoring a definition both proofs use (e.g. a tower
   parameterised by the layer term).
 
@@ -130,8 +141,8 @@ enough that both lie in it and the reading applies; `saw_recurrence_periodic` an
 
 ## Staging (for the plan)
 
-1. Probe: engine table with tests (both `y`); classification of the open sawtooths of rows 12–16 by
-   engine; the reading search for both `y` (lefford if slow). Outputs committed.
+1. Probe: engine table with tests (both `y`), the round property of each `y` with `Z`, `W` opaque, and
+   the reading search for both `y` (lefford if slow). Outputs committed.
 2. Lean: 2-leaf tower (or the tower parameterised by its layer), `E`, `R`, generic transitions, the
    per-`y` round lemmas by `decide`/`rfl` through `headStep?` where concrete and by induction where
    `k`, `b` vary; engines `NoHnf`.

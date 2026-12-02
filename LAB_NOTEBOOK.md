@@ -9459,3 +9459,15 @@ incremental value.
   replay mechanism of §24 is literal here, at depth one.
 - Consequence: a single Theorem S′ for `E(·, ·, y)`, generic in `y` through the lemmas that do not touch `y` and
   instantiated twice, covers both resisting terms. Next: design spec (brainstorm with the user).
+- **Classification** (`probes/stage432_classify.py`, lefford, 28 workers, K=400; `stage432_classify.out`): of the
+  1,101 open sawtooths of rows 12–16, ALL run the 2-leaf-layer engine `E(k, b, y) = S S (T'_k c) (T'_b c) y` with core
+  `c = S (S S) (S S)` — no 3-leaf-layer instance occurs among them (Theorem S's `T₀` classifies as an instance of its
+  own engine, as a check). 181 are plain instances with a fixed trailing argument `y` (30 distinct `y`, e.g.
+  `S S S (S S)` 63 terms, `S S S S (S S)` 19, `S (S S) S S` 18, the companion's `S S S c` 14, the hold-out's
+  `S (S (S (S S))) S` 1); 919 are a NESTED variant in which the trailing argument alternates between a fixed `y₀` and
+  an engine state `E(a, b′, y₀)` (half the matched states each; 833 of period 4, 86 of period 3); one period-8 term
+  (`S (S (S S)) S (S (S S) (S S)) (S (S S) (S S))`) matches only 16 of 65 states and is something else.
+- The round, by hand: `E(k+1, b, y) ⟶h⁴ y · E(k, b, y) · (T'_{b-1} c y E(k, b, y))` — the next engine state is the
+  FIRST ARGUMENT handed to `y`, and the items of the round are whatever `y` pushes before it puts that argument back
+  in head position. So a round lemma is a property of `y` with the next state opaque: `y Z W ⟶h* apps Z (l y Z W)`
+  for a fixed list `l`; Stage 1 of the plan verifies it per `y`.
