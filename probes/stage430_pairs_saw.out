@@ -1,0 +1,13 @@
+10 pairs, K=4000, budget 4000000
+AGREE S S S (S (S S)) (S (S S)) S (601, 602) sizes 331/328: ('agree', 4000000) 11727s
+AGREE S S S (S (S S)) (S (S S)) S (601, 603) sizes 331/325: ('agree', 4000000) 13401s
+AGREE S S S (S (S S)) (S (S S)) S (598, 601) sizes 229/331: ('agree', 4000000) 13665s
+AGREE S S S (S (S S)) (S (S S)) S (598, 600) sizes 229/334: ('agree', 4000000) 14112s
+AGREE S S S (S (S S)) (S (S S)) S (601, 605) sizes 331/319: ('agree', 4000000) 14440s
+AGREE S S S (S (S S)) (S (S S)) S (601, 635) sizes 331/343: ('agree', 4000000) 16328s
+AGREE S S S (S (S S)) (S (S S)) S (471, 472) sizes 295/292: ('agree', 4000000) 11881s
+AGREE S S S (S (S S)) (S (S S)) S (301, 302) sizes 175/172: ('agree', 4000000) 11523s
+AGREE S S S (S (S S)) (S (S S)) S (468, 470) sizes 205/298: ('agree', 4000000) 13017s
+AGREE S S S (S (S S)) (S (S S)) S (601, 636) sizes 331/340: ('agree', 4000000) 15195s
+done
+exit 0
