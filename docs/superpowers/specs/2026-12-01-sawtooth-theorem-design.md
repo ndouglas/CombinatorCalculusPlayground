@@ -140,38 +140,30 @@ transitions for `B = 2 … 60` and every `k`; assert that the concrete stream of
 predicted item sequence for the first 3,000 items. The Lean statements of Stage 4 are these four
 transitions and nothing else.
 
-### 5. Reading the counter (the heart; the reading path is a hypothesis for Stage 1 to settle)
+### 5. Reading the counter (settled by Stage 1 on 2026-12-01)
 
 What the theorem needs is only: for every `B ≥ 3` and `j ≠ j' < B - 1`,
 `¬ Joinable (Item(j, B)) (Item(j', B))` — the assembly compares items of ONE cycle, so the fixed
-tower never has to be read (the builder check pointed this out; the earlier plan to read `B` is
-dropped).
+tower never has to be read.
 
-Stage 430 measured that `Item(j, B)` and `Item(j', B)` separate at BFS depth 4 of the lazy tree
-(paths `(1, 1, 30, 36)`, `(1, 1, 31, 36)`, `(1, 1, 35, 37)` for `B = 36`), the last two indices
-near `B`, with the kinds "hnf with two arguments" vs "no-hnf". The naive model "a sub-stream with
-exactly `j` items of one kind, then another kind" does NOT obviously fit these paths (builder check,
-question 2); the count may be readable only at an index that depends on `B` as well as `j`, or
-through a longer peeling chain.
+**Found (`probes/stage431_reading.out`, b = 6 … 30, every pair tested):** same-cycle items separate
+at lazy depth 2 (adjacent pairs also at depth 3 by another path), kinds "hnf with two arguments" vs
+"no-hnf", on the path `(b+4+j', b+2)` for `j > j'` (0-based item indices, bottom item first; `b` the
+plan's index with fixed tower `T_{b+1}`). The anatomy explains it completely. Write `Z_j =
+S (S S) (T_j w) (T_{b+1} w)` and `y₁ = S (S S) Z_j`. The permanent stream of `Item(j, b) =
+S (S S) (T_b w) Z_j S` is: `b+1` countdown items, then `y₁ (Z_j y₁) S`, then `S`, and then —
+because `Z_j y₁` IS the engine `A(j, b)` with trailing argument `y₁` instead of `S` — a REPLAY of the
+sawtooth from state `A(j, b)`: the cycle-`b` items `Item(j-1, b), …, Item(0, b), Item'(b)` and the
+cycle-`(b+1)` items, all with trailing `y₁`. A replay item exposes its trailing argument as its own
+index-`(b+2)` permanent item. So at index `b+4+j'` the `j`-tree holds a cycle-`b` replay item (its
+index-`(b+2)` item is `y₁`, an hnf with two arguments) while the `j'`-tree, whose replay refilled
+`j - j'` rounds earlier, holds the first cycle-`(b+1)` item, whose index-`(b+2)` item is
+head-divergent. The counter is read as the PHASE of the replay: how many rounds remain before the
+replay refills.
 
-Stage 1 therefore also delivers the READING: a path of peelings and kind observations, parametric
-in `(j, B)`, under which `Item(j, B)` and `Item(j', B)` show different kinds for all `j ≠ j'`. The
-tool is the §4 dynamics: every node on the path is an engine of a known parametric family (the
-items of `Item(j, B)` are `Z_j (T_i w Z_j) S`, whose head sequence is three towers interleaving),
-so the path can be found by running the concrete lazy tree for several `(j, B)` and reading the
-tower heights off the nodes with `stage430_towers.describe`, then checked for all `B ≤ 60`.
-
-Go/no-go after Stage 1: if a parametric finite-depth reading exists, Stages 3–5 formalise it. If
-none is found at depth ≤ 6, the fallback is the STREAM reading: compare the two items' whole
-permanent streams by induction along §4's dynamics (the `j`-th level of `Z_j`'s tower is consumed at
-a `j`-dependent round), which needs no path but a longer Lean induction. Either way the work
-continues; the builder reports which branch it took and why.
-
-What must be proved about every node on the chosen path, in both items: head divergence (for the
-peel) or an hnf (for the kind). Head divergence of a parametric family is discharged by §1's
-invariant-set corollary with the family's own transition table — the same shape of lemma as Stage
-4, one per family on the path. Budget: each such family is one Lean lemma; if the path needs more
-than four families, prefer the stream reading.
+This is the reading Theorem S formalises (plan Task 7): every engine lemma is stated with an arbitrary
+trailing argument, the two peels are `joinable_apps_of_noHnf` on explicit item lists of equal
+length, and the last step is `not_joinable_of_noHnf_hnf2`. No stream-reading fallback is needed.
 
 ### 6. Assembly
 

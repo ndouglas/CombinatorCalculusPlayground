@@ -240,14 +240,16 @@ theorem not_joinable_of_noHnf_hnf2 {t u a b : Term} (ht : NoHnf t) (hu : u ⟶* 
 - [ ] **Step 2: Prove.** `hnf2_shape`: induction on `Steps`, single-step inversion (`S_red`/`K_red` need spine ≥ 3 or a `K` head, impossible; `appL` recurses into `app S a` whose only step is `appR`; `appR` steps `b`). `spine_le_two`: case on `u` (`S`, `app S a`, `app (app S a) b`, else spine ≥ 3) and the shape lemmas (`app S a ⟶* v` gives `v = app S a'`; `S ⟶* v` gives `v = S`). `hnf2_of_joinable`: `confluence` of `ht` with the join, then `hnf2_shape`. `NoHnf.of_joinable`: given `u ⟶* u'`, join `u'` with the common reduct by `confluence`, apply `ht` to the result, and conclude by `spine_le_two` contrapositive. `not_joinable_of_noHnf_hnf2`: `NoHnf.of_joinable` then `(·).self` on `app (app S a) b` is `2`, contradiction.
 - [ ] **Step 3: Build, pin `hnf2_of_joinable`, `NoHnf.of_joinable`, `not_joinable_of_noHnf_hnf2`, commit** `"Stage 431: hnf arity and head divergence are conversion invariants (confluence)"`.
 
-### Task 5a: Towers and the four engine transitions — `Universality/Sawtooth.lean`
+### Task 5a: Towers and the engine transitions, generic in the trailing argument — `Universality/Sawtooth.lean`
 
 **Files:**
 - Create: `CombinatorCalculusPlayground/Universality/Sawtooth.lean`
 - Modify: `CombinatorCalculusPlayground.lean`, `Audit.lean` (import after `HeadNorm`).
 
+**Why generic:** Task 2 showed that the permanent stream of an item `sawItem j b S` REPLAYS the engine with the trailing `S` replaced by another term (`tower 1 (sawZ j b)`), so every engine lemma is stated for an arbitrary trailing argument `y`; the stream of `T₀` is the case `y = S`.
+
 **Interfaces:**
-- Consumes: `HeadStep`, `HeadSteps`, `HeadSteps.trans` (`ItemGrowth.lean:189`), `DecidableEq Term`, Task 1's printout `probes/stage431_engine.out` (prefix items as Lean literals).
+- Consumes: `HeadStep`, `HeadSteps`, `HeadSteps.trans` (`ItemGrowth.lean:189`), `HeadSteps.congArg` (`:195`), `DecidableEq Term`, `probes/stage431_engine.out` (prefix items as Lean literals).
 - Produces:
 
 ```lean
@@ -255,55 +257,69 @@ def sawW : Term := app (app S (app S (app S S))) (app S (app S S))
 def tower : Nat → Term → Term
   | 0, x => x
   | n + 1, x => app (app S (app S S)) (tower n x)
-def sawA (k b : Nat) : Term := app (app (app (app S (app S S)) (tower k sawW)) (tower (b+1) sawW)) S
-def sawR (b : Nat) : Term := app (app sawW (tower (b+1) sawW)) S
-def sawItem (j b : Nat) : Term :=
-  app (app (app (app S (app S S)) (tower b sawW)) (app (app (app S (app S S)) (tower j sawW)) (tower (b+1) sawW))) S
-def sawItem' (b : Nat) : Term := app (app (app (app S (app S S)) (tower b sawW)) (app sawW (tower (b+1) sawW))) S
+/-- the generic round engine `S (S S) x y' y` -/
+def sawG (x y' y : Term) : Term := app (app (app (app S (app S S)) x) y') y
+/-- `B_y(k, z) = S (S S) (T_k w) z y` -/
+def sawB (k : Nat) (z y : Term) : Term := sawG (tower k sawW) z y
+def sawZ (j b : Nat) : Term := app (app (app S (app S S)) (tower j sawW)) (tower (b+1) sawW)
+def sawA (k b : Nat) (y : Term) : Term := sawB k (tower (b+1) sawW) y
+def sawR (b : Nat) (y : Term) : Term := app (app sawW (tower (b+1) sawW)) y
+def sawItem (j b : Nat) (y : Term) : Term := sawB b (sawZ j b) y
+def sawItem' (b : Nat) (y : Term) : Term := sawB b (app sawW (tower (b+1) sawW)) y
 def sawT0 : Term := app (app (app (app (app S S) S) (app S (app S S))) (app S (app S S))) S
 def sawPrefix : List Term := [c₁, …, c₆]   -- six literals from stage431_engine.out, BOTTOM item first
-def headStep? : Term → Option Term            -- the unique head step, or none
-def headStepsN : Nat → Term → Option Term     -- iterate
+def headStep? : Term → Option Term
+def headStepsN : Nat → Term → Option Term
 theorem headStep?_sound {t u : Term} (h : headStep? t = some u) : HeadStep t u
 theorem headStepsN_sound {n : Nat} {t u : Term} (h : headStepsN n t = some u) : HeadSteps t u
-theorem sawR_step (b : Nat) : HeadSteps (sawR b) (sawA (b+1) (b+1))
-theorem sawA_succ_round (k b : Nat) : HeadSteps (sawA (k+1) b) (app (sawA k b) (sawItem k b))
-theorem sawA_zero_round (b : Nat) : HeadSteps (sawA 0 b) (app (sawR b) (sawItem' b))
-theorem sawT0_prefix : HeadSteps sawT0 (apps (sawA 1 1) sawPrefix.reverse)   -- 27 head steps: 26 to sawR 0, one refill step
+theorem sawG_round (x y' y : Term) :
+    HeadSteps (sawG x y' y) (app (app (app x y') y) (app (app y' (app x y')) y))
+theorem sawB_succ (k : Nat) (z y : Term) :
+    HeadSteps (sawB (k+1) z y) (app (sawB k z y) (app (app z (app (tower (k+1) sawW) z)) y))
+theorem sawB_zero (z y : Term) :
+    HeadSteps (sawB 0 z y) (app (app (app sawW z) y) (app (app z (app sawW z)) y))
+theorem sawW_step (z y : Term) : HeadStep (app (app sawW z) y) (sawG z (tower 1 z) y)
+theorem sawR_step (b : Nat) (y : Term) : HeadSteps (sawR b y) (sawA (b+1) (b+1) y)
+theorem sawA_succ_round (k b : Nat) (y : Term) : HeadSteps (sawA (k+1) b y) (app (sawA k b y) (sawItem k b y))
+theorem sawA_zero_round (b : Nat) (y : Term) : HeadSteps (sawA 0 b y) (app (sawR b y) (sawItem' b y))
+theorem sawZ_app_tower1 (j b : Nat) : app (sawZ j b) (tower 1 (sawZ j b)) = sawA j b (tower 1 (sawZ j b))  -- rfl
+theorem sawT0_prefix : HeadSteps sawT0 (apps (sawA 1 1 S) sawPrefix.reverse)   -- 27 head steps
 ```
-(`apps E [c₆, …, c₁]` applies `c₆` first; check against `blk`'s convention in `ItemGrowth.lean:225` — the deepest argument is the EARLIEST item, so `sawPrefix.reverse` with `sawPrefix` bottom-first is right: bottom item `c₁` is the outermost argument. The implementer verifies this reading on the Python side with `H.spine` before writing it.)
+(`apps E [c₆, …, c₁]` applies `c₆` first; check against `blk`'s convention in `ItemGrowth.lean:225` — the deepest argument is the LATEST item, the outermost the earliest; `sawPrefix` is bottom-first = earliest-first, so `sawPrefix.reverse` is right. The implementer verifies this reading on the Python side with `H.spine` before writing it.)
 
 - [ ] **Step 1: Statements with `sorry`; `lake build`.**
-- [ ] **Step 2: Prove.** `headStep?` by pattern matching on the spine: `app (app (app S f) g) x ↦ some (app (app f x) (app g x))`, `app t a ↦ (headStep? t).map (· a)` otherwise, `S`/`K` ↦ `none`; soundness by induction. `sawT0_prefix`: `headStepsN_sound (by decide : headStepsN 27 sawT0 = some _)` (if `decide` times out, use `by rfl` on the `Option` equality after `simp only [headStepsN, headStep?]`, or raise `maxRecDepth`). The three parametric rounds: unfold `tower (k+1)`/`tower (b+1)` with `show`, then `HeadSteps.tail (HeadStep.arg _ (HeadStep.root _ _ _)) …` three times (`sawR_step` once); `rfl` closes the final term equality.
-- [ ] **Step 3: Build, commit** `"Stage 431: the sawtooth engine in Lean — towers, the four head-reduction transitions, 26-step prefix by computation"`.
+- [ ] **Step 2: Prove.** `headStep?` by pattern matching on the spine: `app (app (app S f) g) x ↦ some (app (app f x) (app g x))`, `app t a ↦ (headStep? t).map (· a)` otherwise, `S`/`K` ↦ `none`; soundness by induction. `sawG_round` is three explicit `HeadStep.root`/`HeadStep.arg` steps (`S (S S) x y' y → S S y' (x y') y → S (x y') (y' (x y')) y → x y' y (y' (x y') y)`). `sawB_succ`/`sawB_zero` are `sawG_round` plus `rfl` (`app (tower (k+1) sawW) z` applied to `y` IS `sawB k z y` after unfolding `tower`). `sawA_*` specialise `sawB_*` with `z = tower (b+1) sawW` and `rfl` (`sawItem k b y` is `app (app (tower (b+1) sawW) (app (tower (k+1) sawW) (tower (b+1) sawW))) y` after unfolding). `sawT0_prefix`: `headStepsN_sound (by decide : headStepsN 27 sawT0 = some _)` (if `decide` times out, `by rfl` on the `Option` equality after `simp only [headStepsN, headStep?]`, or raise `maxRecDepth`).
+- [ ] **Step 3: Build, commit** `"Stage 431: the sawtooth engine in Lean, generic in the trailing argument — towers, the generic round, the countdown/refill transitions, 27-step prefix by computation"`.
 
-### Task 5b: Head divergence of the engines
+### Task 5b: Head divergence of the engines, for every trailing argument
 
 **Files:**
 - Modify: `Sawtooth.lean` (append), `Audit.lean`.
 
 **Interfaces:**
-- Consumes: `NoHnf.of_headInvariant` (Task 3), `HeadStep.det`, `NoHnf.apps` (`SelfPrefix.lean:68`), `HeadSteps.congApps`.
+- Consumes: `NoHnf.of_headInvariant` (Task 3), `HeadStep.det`, `NoHnf.apps` (`SelfPrefix.lean:68`), `KFree`.
 - Produces:
 
 ```lean
-def SawShape : Term → Prop   -- the eight bare engine shapes:
-  -- sawA k b; its two successors inside a round (k+1 → k): S S (T_{b+1} w) (T_{k+1} w (T_{b+1} w)) S and
-  -- S (T_{k+1} w (T_{b+1} w)) (T_{b+1} w (T_{k+1} w (T_{b+1} w))) S; sawR b; the two successors of sawA 0 b:
-  -- S S (T_{b+1} w) (w (T_{b+1} w)) S and S (w (T_{b+1} w)) (T_{b+1} w (w (T_{b+1} w))) S; written as
-  -- ∃ k b, t = … disjunctions (six shapes suffice; "eight" in Review Focus counts sawA/sawR twice).
+def SawShape : Term → Prop
+  -- the six bare engine shapes, each with an arbitrary trailing argument y (∃ k b y, t = …):
+  -- sawA k b y; its two successors inside a round: S S (T_{b+1} w) (T_{k+1} w (T_{b+1} w)) y and
+  -- S (T_{k+1} w (T_{b+1} w)) (T_{b+1} w (T_{k+1} w (T_{b+1} w))) y; sawR b y; the two successors of sawA 0 b y:
+  -- S S (T_{b+1} w) (w (T_{b+1} w)) y and S (w (T_{b+1} w)) (T_{b+1} w (w (T_{b+1} w))) y
 def SawState (t : Term) : Prop := ∃ e as, SawShape e ∧ t = apps e as
 theorem sawShape_spine {e : Term} (h : SawShape e) : 3 ≤ spineLength e
 theorem sawShape_next {e : Term} (h : SawShape e) : ∃ e' as, SawShape e' ∧ HeadStep e (apps e' as)
-theorem sawA_kfree (k b : Nat) : KFree (sawA k b)
-theorem sawR_kfree (b : Nat) : KFree (sawR b)
-theorem sawA_noHnf (k b : Nat) : NoHnf (sawA k b)
-theorem sawR_noHnf (b : Nat) : NoHnf (sawR b)
+theorem tower_kfree {x : Term} (hx : KFree x) (n : Nat) : KFree (tower n x)
+theorem sawA_kfree (k b : Nat) {y : Term} (hy : KFree y) : KFree (sawA k b y)
+theorem sawR_kfree (b : Nat) {y : Term} (hy : KFree y) : KFree (sawR b y)
+theorem sawA_noHnf (k b : Nat) {y : Term} (hy : KFree y) : NoHnf (sawA k b y)
+theorem sawR_noHnf (b : Nat) {y : Term} (hy : KFree y) : NoHnf (sawR b y)
 ```
+Note `y` is never inspected by a head step of these shapes (it is always below the head redex), so the invariant is the same argument with `y` carried along; `KFree y` is needed only for `NoHnf.of_headInvariant`'s `hK`.
 
 - [ ] **Step 1: Statements with `sorry`; build.**
-- [ ] **Step 2: Prove.** `sawShape_next` is six explicit head steps (the round lemmas' individual steps); `SawState` is closed under `HeadStep` via `HeadStep.arg` through `as` (lemma: `HeadStep e e' → HeadStep (apps e as) (apps e' as)`, induction on `as`), and `apps e' as'` re-associates with `apps_append`-style equations (`apps (apps e as₁) as₂ = apps e (as₁ ++ as₂)`, prove if absent). `sawA_noHnf`: `NoHnf.of_headInvariant` with `P := SawState`, `hK` from `sawA_kfree` (induction on towers: `tower_kfree`).
-- [ ] **Step 3: Build, pin `sawA_noHnf`, `sawR_noHnf`, commit** `"Stage 431: every sawtooth engine is head-divergent (invariant set of six parametric shapes)"`.
+- [ ] **Step 2: Prove.** `sawShape_next` is six explicit head steps (the individual steps of `sawA_succ_round`, `sawA_zero_round`, `sawR_step`); `SawState` is closed under `HeadStep` via a lemma `HeadStep.apps : HeadStep e e' → HeadStep (apps e as) (apps e' as)` (induction on `as`) and `apps (apps e as₁) as₂ = apps e (as₁ ++ as₂)` (`apps_append`, prove here if Task 6 has not landed yet — Task 6 then reuses it). `sawA_noHnf`: `NoHnf.of_headInvariant` with `P := SawState`.
+- [ ] **Step 3: Build, pin `sawA_noHnf`, `sawR_noHnf`, commit** `"Stage 431: every sawtooth engine is head-divergent, whatever its trailing argument (invariant set of six parametric shapes)"`.
 
 ### Task 5c: The explicit stream and its index arithmetic
 
@@ -328,7 +344,7 @@ theorem sawEng_noHnf (n : Nat) : NoHnf (sawEng n)
 def cycleStart (b : Nat) : Nat    -- index n with sawSt n = countdown b b (first countdown state of cycle b)
 theorem sawSt_cycleStart (b : Nat) : sawSt (cycleStart b) = .countdown b b
 theorem sawSt_countdown_shift (b m : Nat) (hm : m ≤ b) : sawSt (cycleStart b + m) = .countdown (b - m) b
-theorem sawC_of_countdown {n k b : Nat} (h : sawSt n = .countdown (k+1) b) : sawC (n+1) = sawItem k b
+theorem sawC_of_countdown {n k b : Nat} (h : sawSt n = .countdown (k+1) b) : sawC (n+1) = sawItem k b S
 theorem cycleStart_ge (b : Nat) : b ≤ cycleStart b
 ```
 State machine (decided): `SawSt = prefix (n : Fin 6) | countdown (k b : Nat)`; no refill constructor —
@@ -336,19 +352,19 @@ the refill step is folded into the `countdown 0 b` round (`sawA 0 b ⟶h³ sawR 
 four head steps, one item), and `sawR 0`'s step is folded into the prefix (`sawT0 ⟶h²⁷ sawA 1 1 · c₆ ⋯ c₁`, Task 5a).
 `sawNext (prefix n) = prefix (n+1)` for `n < 5`, `sawNext (prefix 5) = countdown 1 1`, `sawNext (countdown (k+1) b) = countdown k b`,
 `sawNext (countdown 0 b) = countdown (b+1) (b+1)`; `sawSt n = sawNext^[n] (prefix 0)`.
-Engines: `sawEng n` for `sawSt n = countdown k b` is `sawA k b`; for `sawSt n = prefix m` it is the concrete engine above
+Engines: `sawEng n` for `sawSt n = countdown k b` is `sawA k b S`; for `sawSt n = prefix m` it is the concrete engine above
 item `m` of the prefix — the six terms `PREFIX_ENGINES` that Task 1's probe prints in this task (Step 1): for each
 `m = 0 … 5`, the term `head_steps(T0, s_m)` with its bottom `m` spine arguments removed, where `s_m` is the first head step
 at which `m` items are permanent (`s_0 = 0`, so `sawEng 0 = sawT0`); the Python test asserts that at step `s_m` the bottom
 `m` arguments are `PREFIX_ITEMS[:m]` and that `headStepsN (s_{m+1} - s_m)` of that engine is the next engine applied to the
-next item. Items: `sawC (n+1)` is `PREFIX_ITEMS[m]` when `sawSt n = prefix m`, `sawItem k b` when `sawSt n = countdown (k+1) b`,
-`sawItem' b` when `sawSt n = countdown 0 b`; `sawC 0 = S` (unused).
+next item. Items: `sawC (n+1)` is `PREFIX_ITEMS[m]` when `sawSt n = prefix m`, `sawItem k b S` when `sawSt n = countdown (k+1) b`,
+`sawItem' b S` when `sawSt n = countdown 0 b`; `sawC 0 = S` (unused).
 `cycleStart b` = index `n` with `sawSt n = countdown b b`: `cycleStart 1 = 6`, `cycleStart (b+1) = cycleStart b + b + 1`
 (cycle `b` has `b + 1` items), `cycleStart 0 := 6`.
 
 - [ ] **Step 1: Add the `PREFIX_ENGINES` printout and test to Task 1's probe; run; commit.**
 - [ ] **Step 2: Statements with `sorry`; build.**
-- [ ] **Step 3: Prove** `sawRound` by cases on `sawSt n` (prefix: the concrete chains by `headStepsN_sound (by decide)`; countdown `k+1`: `sawA_succ_round`; countdown `0`: `(sawA_zero_round b).trans (HeadSteps.congArg _ (sawR_step b))` — `HeadSteps.congArg` is at `ItemGrowth.lean:195`); `sawChain` by induction on `n` as in `IsStream.headSteps` (`ItemGrowth.lean:231`); `sawEng_noHnf` from Task 5b (prefix engines: `NoHnf.of_headSeq`? no — the prefix engines are head reducts of `sawT0` that reach `sawA 1 1 · items`, so use `NoHnf` of `sawA 1 1`, `NoHnf.apps`, and the fact that a term head-reducing to a `NoHnf` term is `NoHnf`: lemma `NoHnf.of_headSteps_to {t u} (hK : KFree t) (h : HeadSteps t u) (hu : NoHnf u) : NoHnf t` via `NoHnf.of_headSeq` and `HeadStep.det` — add to `HeadNorm.lean`); index lemmas by induction on `b`/`m`.
+- [ ] **Step 3: Prove** `sawRound` by cases on `sawSt n` (prefix: the concrete chains by `headStepsN_sound (by decide)`; countdown `k+1`: `sawA_succ_round k b S`; countdown `0`: `(sawA_zero_round b S).trans (HeadSteps.congArg _ (sawR_step b S))` — `HeadSteps.congArg` is at `ItemGrowth.lean:195`); `sawChain` by induction on `n` as in `IsStream.headSteps` (`ItemGrowth.lean:231`); `sawEng_noHnf` from Task 5b (prefix engines: `NoHnf.of_headSeq`? no — the prefix engines are head reducts of `sawT0` that reach `sawA 1 1 · items`, so use `NoHnf` of `sawA 1 1 S` (`sawA_noHnf 1 1 KFree.S`), `NoHnf.apps`, and the fact that a term head-reducing to a `NoHnf` term is `NoHnf`: lemma `NoHnf.of_headSteps_to {t u} (hK : KFree t) (h : HeadSteps t u) (hu : NoHnf u) : NoHnf t` via `NoHnf.of_headSeq` and `HeadStep.det` — add to `HeadNorm.lean`); index lemmas by induction on `b`/`m`.
 - [ ] **Step 4: Build, pin `sawChain`, `sawEng_noHnf`, commit** `"Stage 431: the explicit permanent stream of the sawtooth, its head chains, head-divergent engines, cycle indices"`.
 
 ### Task 6: Canonicity of the stream
@@ -372,13 +388,57 @@ theorem saw_items_canonical {F : Term} {ds₁ ds₂ : List Term} (n : Nat) (hF :
 
 - [ ] **Step 1: Statements with `sorry`; build.** - [ ] **Step 2: Prove** (`confluence h1 h2`, rewrite with `apps_append`, `joinable_apps_of_noHnf hE (hF.apps ds₁)`). - [ ] **Step 3: Build, pin `items_canonical`, commit** `"Stage 431: canonicity — any head-divergent decomposition of a term has the same items up to convertibility"`.
 
-### Task 7: The counter reading (written by the controller after Task 2)
+### Task 7: The counter reading — `sawItem_not_joinable`
 
 **Files:** `Sawtooth.lean` (append), `Audit.lean`.
 
+**The mechanism (from Task 2, `probes/stage431_reading.out`, confirmed for `b = 6 … 30`).** Write `Z = sawZ j b`, `y₁ = tower 1 Z`. The permanent stream of `sawItem j b S` (bottom item = index 0) is:
+indices `0 … b`: the countdown items of `sawB b Z S` (`Z (T_{b-i} w Z) S`, then `Z (w Z) S`); index `b+1`: `tower 1 Z (Z (tower 1 Z)) S`; index `b+2`: `S`; and then, because `Z (tower 1 Z) = sawA j b y₁` (`sawZ_app_tower1`), a REPLAY of the engine with trailing argument `y₁`: indices `b+3+m = sawItem (j-1-m) b y₁` for `m < j`, index `b+3+j = sawItem' b y₁`, indices `b+4+j+m = sawItem (b-m) (b+1) y₁`. Any replay item `sawItem k b' y` (or `sawItem' b' y`) has, by the same mechanism, the item `y` at its own index `b'+2`. So for `j > j'`, at index `n = b+4+j'` the `j`-tree holds a cycle-`b` replay item whose index-`(b+2)` item is `y₁ = app (app S (app S S)) Z` — a head normal form with two arguments — while the `j'`-tree holds `sawItem b (b+1) y₁'` (first item of the NEXT replay cycle, `y₁' = tower 1 (sawZ j' b)`), whose index-`(b+2)` item is `tower 1 Z' (Z' (tower 1 Z')) y₁'` with `Z' = sawZ b (b+1)`, a head-divergent term. Two peels and `not_joinable_of_noHnf_hnf2` finish it.
+
 **Interfaces:**
-- Produces, whatever the route: `theorem sawItem_not_joinable (b j j' : Nat) (hj : j < b) (hj' : j' < b) (hne : j ≠ j') : ¬ Joinable (sawItem j b) (sawItem j' b)`.
-- The controller fills in: the parametric path, the per-family head-divergence lemmas (each in the style of Task 5b with its own shape predicate), the hnf lemmas (`∃ a c, X ⟶* app (app S a) c`, by `headStepsN_sound`/explicit chains), and the chain of `joinable_app_iff_of_noHnf'`/`hnf2_of_joinable` applications ending in `not_joinable_of_noHnf_hnf2`. Steps follow the Task 3 pattern (statements, build, proofs, pin, commit). If Task 2 found no path, the stream-reading fallback of spec §5 is written here instead.
+- Consumes: Task 5a/5b lemmas, `apps`, `apps_append`, `joinable_apps_of_noHnf` (`ItemGrowth.lean:299`, needs equal list lengths), `JoinList`, `NoHnf.app`/`NoHnf.apps`, `NoHnf.of_headSteps_to` (Task 5c adds it to `HeadNorm.lean`; if absent, add it here), `hnf2_of_joinable`, `not_joinable_of_noHnf_hnf2`, `joinable_app_iff_of_noHnf'`, `KFree` lemmas.
+- Produces:
+
+```lean
+/-- items pushed by `sawB k z y` on its way to `w z y`, latest first: `[z (w z) y, z (T_1 w z) y, …, z (T_k w z) y]` -/
+def itemsB (k : Nat) (z y : Term) : List Term
+theorem itemsB_length (k : Nat) (z y : Term) : (itemsB k z y).length = k + 1
+theorem sawB_chain (k : Nat) (z y : Term) : HeadSteps (sawB k z y) (apps (app (app sawW z) y) (itemsB k z y))
+/-- after `w z y`: one refill step and one generic round -/
+theorem sawW_chain (z y : Term) :
+    HeadSteps (app (app sawW z) y) (app (app (app z (tower 1 z)) y) (app (app (tower 1 z) (app z (tower 1 z))) y))
+/-- the replay: `sawA k b y` pushes `sawItem (k-1) b y, …, sawItem 0 b y` (latest first) and reaches `sawA 0 b y` -/
+def replayItems (k b : Nat) (y : Term) : List Term     -- [sawItem 0 b y, …, sawItem (k-1) b y]
+theorem replayItems_length (k b : Nat) (y : Term) : (replayItems k b y).length = k
+theorem sawA_chain (k b : Nat) (y : Term) : HeadSteps (sawA k b y) (apps (sawA 0 b y) (replayItems k b y))
+/-- the full stream of an item to the index-(b+4+j') engine, both cases of `j = j' + 1 + d` -/
+theorem sawItem_chain_zero (j' b : Nat) :      -- j = j' + 1: the index-(b+4+j') item is sawItem' b y₁
+    HeadSteps (sawItem (j'+1) b S) (apps (sawR b (tower 1 (sawZ (j'+1) b)))
+      (sawItem' b (tower 1 (sawZ (j'+1) b)) :: replayItems (j'+1) b (tower 1 (sawZ (j'+1) b)) ++
+        [S, app (app (tower 1 (sawZ (j'+1) b)) (app (sawZ (j'+1) b) (tower 1 (sawZ (j'+1) b)))) S] ++
+        itemsB b (sawZ (j'+1) b) S))
+theorem sawItem_chain_succ (j' d b : Nat) :     -- j = j' + 2 + d: the index-(b+4+j') item is sawItem d b y₁
+    HeadSteps (sawItem (j'+2+d) b S) (apps (sawA d b (tower 1 (sawZ (j'+2+d) b)))
+      (sawItem d b (tower 1 (sawZ (j'+2+d) b)) :: replayItems (j'+1) b … ++ [S, …] ++ itemsB b … S))
+      -- the list has exactly b + 5 + j' elements in both lemmas (prove `List.length` equalities alongside)
+theorem sawItem_chain_lo (j' b : Nat) :        -- the j'-tree: index b+4+j' is sawItem b (b+1) y₁'
+    HeadSteps (sawItem j' b S) (apps (sawA b (b+1) (tower 1 (sawZ j' b)))
+      (sawItem b (b+1) (tower 1 (sawZ j' b)) :: sawItem' b (tower 1 (sawZ j' b)) :: replayItems j' b … ++ [S, …] ++ itemsB b … S))
+/-- second peel: any replay item exposes its trailing argument at index b'+2 -/
+theorem sawItem_exposes (k b' : Nat) (y : Term) :
+    HeadSteps (sawItem k b' y) (apps (app (sawA k b' (tower 1 (sawZ k b'))) y)
+      (app (app (tower 1 (sawZ k b')) (app (sawZ k b') (tower 1 (sawZ k b')))) y :: itemsB b' (sawZ k b') y))
+    -- engine `app (sawA …) y`; the list has b'+2 elements; one more peel of `app E y` gives `y` itself
+theorem sawItem'_exposes (b' : Nat) (y : Term) :  -- same for sawItem' b' y, engine `app (sawA (b'+1) (b'+1) (tower 1 (app sawW (tower (b'+1) sawW)))) y`
+theorem tail_noHnf (b : Nat) {y : Term} (hy : KFree y) :
+    NoHnf (app (app (tower 1 (sawZ b (b+1))) (app (sawZ b (b+1)) (tower 1 (sawZ b (b+1))))) y)
+theorem sawItem_not_joinable (b j j' : Nat) (hj : j < b) (hj' : j' < b) (hne : j ≠ j') :
+    ¬ Joinable (sawItem j b S) (sawItem j' b S)
+```
+
+- [ ] **Step 1: Statements with `sorry`; build.**
+- [ ] **Step 2: Prove.** `sawB_chain` by induction on `k` from `sawB_succ`/`sawB_zero` with `HeadSteps.congArg` and `apps_append`. `sawW_chain` = `sawW_step` then `sawG_round`. `sawA_chain` by induction from `sawA_succ_round`. The three `sawItem_chain_*` lemmas are `sawB_chain` ∘ `sawW_chain` ∘ (`sawZ_app_tower1` rewrite) ∘ `sawA_chain` ∘ `sawA_zero_round` ∘ (`sawR_step` ∘ `sawA_chain` for the `lo` case), each step lifted with `HeadSteps.congApps`; prove the length equalities with `simp [itemsB_length, replayItems_length]`. `tail_noHnf`: the term head-reduces (`sawG_round`, then two explicit rounds of `sawZ b (b+1)` applied to two arguments — explicit `HeadStep.root`/`arg` steps since they are parametric) to `apps (app (sawA b (b+1) (tower 1 (sawZ b (b+1)))) y) [...]`, which is `NoHnf` by `sawA_noHnf` + `NoHnf.app` + `NoHnf.apps`; pull back with `NoHnf.of_headSteps_to`. `sawItem_not_joinable`: wlog `j' < j` (symmetry of `Joinable`), write `j = j' + 1 + d`, case on `d`; peel once with `joinable_apps_of_noHnf` (engines `NoHnf` by `sawR_noHnf`/`sawA_noHnf`, lengths equal) to get the head elements joinable (`JoinList.cons` inversion); peel again with `sawItem_exposes`/`sawItem'_exposes` on the left and `sawItem_exposes b (b+1) y₁'` on the right — on the left the engine is `app (sawA …) y₁`, so apply `joinable_app_iff_of_noHnf'` once more to reach `Joinable y₁ (…)`; on the right the head element is the tail term; finish with `not_joinable_of_noHnf_hnf2 (tail_noHnf …) (Steps.refl _)` (note `y₁ = app (app S (app S S)) (sawZ j b)` is syntactically `app (app S a) c`).
+- [ ] **Step 3: Build, pin `sawItem_not_joinable`, commit** `"Stage 431: the counter reading — items of one sawtooth cycle are pairwise non-convertible (two peels: the replayed engine exposes its trailing argument at a counter-dependent index)"`.
 
 ### Task 8: Theorem S and the corollary
 
@@ -397,7 +457,7 @@ theorem sawtooth_no_recurrence (j p : Nat) (hp : 1 ≤ p) : ¬ Joinable (sawEng 
 ```
 
 - [ ] **Step 1: Statements with `sorry`; build.**
-- [ ] **Step 2: Prove.** `sawtooth_nonperiodic`: take `b := max j₀ (p + 1)` (so `p ≤ b - 1` and `cycleStart b ≥ b ≥ j₀` by `cycleStart_ge`), `i := cycleStart b + 1`; then `sawC i = sawItem (b-1) b` and `sawC (i+p) = sawItem (b-1-p) b` by `sawSt_countdown_shift` and `sawC_of_countdown`, and `sawItem_not_joinable` with `hne` from `p ≥ 1`. `saw_recurrence_periodic`: from `hrec` and `sawChain j p`, `sawChain (j+p) p`, `joinable_apps_of_noHnf (sawEng_noHnf _) (sawEng_noHnf _)` (lengths equal by `blk` length lemma — prove `blk_length` if absent) gives the next-block recurrence and `JoinList`; induction on the block index as in `IsStream.periodic_of_recurrence` (`ItemGrowth.lean:359`), then `Nat.div_add_mod` to locate `i`. `sawtooth_no_recurrence`: `sawtooth_nonperiodic (j+1) p hp` gives `i > j`; contradiction with `saw_recurrence_periodic`.
+- [ ] **Step 2: Prove.** `sawtooth_nonperiodic`: take `b := max j₀ (p + 1)` (so `p ≤ b - 1` and `cycleStart b ≥ b ≥ j₀` by `cycleStart_ge`), `i := cycleStart b + 1`; then `sawC i = sawItem (b-1) b S` and `sawC (i+p) = sawItem (b-1-p) b S` by `sawSt_countdown_shift` and `sawC_of_countdown`, and `sawItem_not_joinable` with `hne` from `p ≥ 1`. `saw_recurrence_periodic`: from `hrec` and `sawChain j p`, `sawChain (j+p) p`, `joinable_apps_of_noHnf (sawEng_noHnf _) (sawEng_noHnf _)` (lengths equal by `blk` length lemma — prove `blk_length` if absent) gives the next-block recurrence and `JoinList`; induction on the block index as in `IsStream.periodic_of_recurrence` (`ItemGrowth.lean:359`), then `Nat.div_add_mod` to locate `i`. `sawtooth_no_recurrence`: `sawtooth_nonperiodic (j+1) p hp` gives `i > j`; contradiction with `saw_recurrence_periodic`.
 - [ ] **Step 3: Build, pin all three, commit** `"Stage 431: Theorem S — the sawtooth stream is non-periodic up to convertibility from every start; its engines never recur"`.
 
 ### Task 9: Write-up and close-out
