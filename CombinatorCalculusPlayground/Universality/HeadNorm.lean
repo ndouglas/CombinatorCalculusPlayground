@@ -294,3 +294,36 @@ theorem not_joinable_of_noHnf_hnf2 {t u a b : Term} (hK : KFree u) (ht : NoHnf t
   intro h
   have := ((NoHnf.of_joinable hK ht h).of_steps hu).self
   simp [_root_.spineLength] at this
+
+/-! ## Reaching a head-divergent term along the head sequence -/
+
+/-- A term with a head step has its head `S` under at least three arguments. -/
+theorem HeadStep.spine_ge_three {t u : Term} (h : HeadStep t u) : 3 ≤ spineLength t := by
+  induction h with
+  | root => simp [_root_.spineLength]
+  | arg _ _ ih => simp only [_root_.spineLength]; omega
+
+/-- Two head sequences out of the same term are comparable (the head step is deterministic). -/
+theorem HeadSteps.comparable {t u : Term} (h : HeadSteps t u) :
+    ∀ {w : Term}, HeadSteps t w → HeadSteps u w ∨ HeadSteps w u := by
+  induction h with
+  | refl => intro w hw; exact Or.inl hw
+  | tail s rest ih =>
+    intro w hw
+    cases hw with
+    | refl => exact Or.inr (HeadSteps.tail s rest)
+    | tail s' rest' =>
+      rw [HeadStep.det s s'] at ih
+      exact ih rest'
+
+/-- **A K-free term whose head sequence reaches a head-divergent term is head-divergent**: every
+head reduct `w` either lies past the target (then it is a reduct of a `NoHnf` term) or on the way
+to it (then it still has a head step, so spine length ≥ 3). -/
+theorem NoHnf.of_headSteps_to {t u : Term} (hK : KFree t) (h : HeadSteps t u) (hu : NoHnf u) :
+    NoHnf t := by
+  refine NoHnf.of_headSeq hK fun w hw => ?_
+  rcases h.comparable hw with huw | hwu
+  · exact hu w huw.steps
+  · cases hwu with
+    | refl => exact hu.self
+    | tail s _ => exact s.spine_ge_three

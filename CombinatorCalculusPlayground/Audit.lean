@@ -1752,3 +1752,10 @@ import CombinatorCalculusPlayground.Universality.Sawtooth
 #guard_msgs in #print axioms sawA_noHnf
 /-- info: 'sawR_noHnf' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms sawR_noHnf
+-- Stage 431: the explicit permanent stream of the sawtooth (`Universality/Sawtooth.lean`, `Universality/HeadNorm.lean`).
+/-- info: 'NoHnf.of_headSteps_to' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoHnf.of_headSteps_to
+/-- info: 'sawChain' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sawChain
+/-- info: 'sawEng_noHnf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sawEng_noHnf

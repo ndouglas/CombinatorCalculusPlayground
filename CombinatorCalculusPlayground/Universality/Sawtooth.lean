@@ -7,6 +7,9 @@
 -- (`sawA_succ_round`), the refill `A(0, b) ⟶h* R(b) · item' ` and `R(b) ⟶h* A(b+1, b+1)`
 -- (`sawA_zero_round`, `sawR_step`), and the 27-step prefix of `T₀` by computation with an
 -- executable head-step function (`headStep?`, `headStepsN`, `sawT0_prefix`).
+-- The explicit permanent stream of `T₀` (`sawEng`, `sawC`) is driven by a state machine (`SawSt`):
+-- its head chains (`sawChain`), head-divergent engines (`sawEng_noHnf`), and cycle indices
+-- (`cycleStart`, `sawSt_countdown_shift`).
 --
 -- Every lemma is stated for an ARBITRARY trailing argument `y`, because `y` always sits below
 -- the head redex: the stream of an item `sawItem j b S` replays the engine with `S` replaced by
@@ -259,3 +262,191 @@ theorem sawA_noHnf (k b : Nat) {y : Term} (hy : KFree y) : NoHnf (sawA k b y) :=
 theorem sawR_noHnf (b : Nat) {y : Term} (hy : KFree y) : NoHnf (sawR b y) :=
   NoHnf.of_headInvariant (sawR_kfree b hy) SawState (fun _ => sawState_spine)
     (fun _ => sawState_next) ⟨sawR b y, [], Or.inr (Or.inr (Or.inr (Or.inl ⟨b, y, rfl⟩))), rfl⟩
+
+/-! ## The explicit permanent stream of `T₀`
+
+The head sequence of `T₀` is driven by a state machine (`SawSt`): six prefix states, then the
+countdown states `countdown k b` of cycle `b = 1, 2, …` (`k = b, …, 0`). Each state has an engine
+(`sawEngOf`) and pushes one item (`sawItemOf`) in a round of head steps (`sawRoundOf`). The
+refill `R(b) ⟶h A(b+1, b+1)` is folded into the `countdown 0 b` round, and the prefix's last
+step `R(0) · c₆ ⟶h A(1, 1) · c₆` into the `prefix 5` round. -/
+
+/-- The engine above item `m` of the prefix, `m = 0 … 5` (`sawPrefixEng[0] = T₀`): the reduct of
+`T₀` after `s_m = 0, 8, 17, 17, 26, 26` head steps with its bottom `m` spine arguments (the items
+`c₁ … c_m`) removed. Copied from `PREFIX_ENGINES` in `probes/stage431_engine.out`. -/
+def sawPrefixEng : List Term :=
+  [ app (app (app (app (app S S) S) (app S (app S S))) (app S (app S S))) S,
+    app (app (app (app S (app S (app S S))) (app S (app S S))) S) (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S),
+    app (app (app (app (app S (app S S)) S) (app S (app (app S (app S S)) S))) (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S)) (app (app (app (app (app (app S (app S S)) S) (app S (app (app S (app S S)) S))) (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S)) (app S (app (app (app (app S (app S S)) S) (app S (app (app S (app S S)) S))) (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S)))) (app (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S) (app (app (app (app S (app S S)) S) (app S (app (app S (app S S)) S))) (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S)))),
+    app (app (app (app S (app S S)) S) (app S (app (app S (app S S)) S))) (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S),
+    app (app (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S) (app (app (app S (app (app S (app S S)) S)) (app S (app S (app (app S (app S S)) S)))) (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S))) (app (app (app (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S) (app (app (app S (app (app S (app S S)) S)) (app S (app S (app (app S (app S S)) S)))) (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S))) (app S (app (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S) (app (app (app S (app (app S (app S S)) S)) (app S (app S (app (app S (app S S)) S)))) (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S))))) (app (app (app (app S (app (app S (app S S)) S)) (app S (app S (app (app S (app S S)) S)))) (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S)) (app (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S) (app (app (app S (app (app S (app S S)) S)) (app S (app S (app (app S (app S S)) S)))) (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S))))),
+    app (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S) (app (app (app S (app (app S (app S S)) S)) (app S (app S (app (app S (app S S)) S)))) (app (app (app (app S (app S (app S S))) (app S (app S S))) (app (app S (app S S)) (app (app S (app S (app S S))) (app S (app S S))))) S)) ]
+
+/-- The states of the head sequence of `T₀`: the six prefix rounds, then the countdowns. -/
+inductive SawSt
+  | prefix (n : Fin 6)
+  | countdown (k b : Nat)
+  deriving DecidableEq
+
+/-- The next state: `prefix 0 … prefix 5`, then `countdown 1 1`; `countdown (k+1) b ↦ countdown k b`;
+the refill `countdown 0 b ↦ countdown (b+1) (b+1)`. -/
+def sawNext : SawSt → SawSt
+  | .prefix n => if h : n.val < 5 then .prefix ⟨n.val + 1, by omega⟩ else .countdown 1 1
+  | .countdown (k + 1) b => .countdown k b
+  | .countdown 0 b => .countdown (b + 1) (b + 1)
+
+/-- The state of round `n`: `sawNext` iterated `n` times from `prefix 0`. -/
+def sawSt : Nat → SawSt
+  | 0 => .prefix 0
+  | n + 1 => sawNext (sawSt n)
+
+/-- The engine of a state: the concrete prefix engine, or the countdown engine `A(k, b)`. -/
+def sawEngOf : SawSt → Term
+  | .prefix m => sawPrefixEng.getD m.val S
+  | .countdown k b => sawA k b S
+
+/-- The item a state's round pushes: the prefix item, `item(k, b)` for a countdown `k+1`, and
+`item'(b)` for the refill round. -/
+def sawItemOf : SawSt → Term
+  | .prefix m => sawPrefix.getD m.val S
+  | .countdown (k + 1) b => sawItem k b S
+  | .countdown 0 b => sawItem' b S
+
+/-- The engine above item `n` (above the items `c₁ … c_n`). -/
+def sawEng (n : Nat) : Term := sawEngOf (sawSt n)
+
+/-- Item `n` of the permanent stream (`n ≥ 1`; `sawC 0 = S` is unused). -/
+def sawC : Nat → Term
+  | 0 => S
+  | n + 1 => sawItemOf (sawSt n)
+
+theorem sawEng_zero : sawEng 0 = sawT0 := rfl
+
+/-- The round of each state: `E ⟶h* E' · c` with `E'` the next state's engine. Prefix rounds by
+computation (`s_{m+1} - s_m = 8, 9, 0, 9, 0` head steps, then `27 - s_5 = 1`). -/
+theorem sawRoundOf : ∀ s : SawSt,
+    HeadSteps (sawEngOf s) (app (sawEngOf (sawNext s)) (sawItemOf s))
+  | .prefix ⟨0, _⟩ => headStepsN_sound (by decide : headStepsN 8 (sawEngOf (.prefix 0)) =
+      some (app (sawEngOf (.prefix 1)) (sawItemOf (.prefix 0))))
+  | .prefix ⟨1, _⟩ => headStepsN_sound (by decide : headStepsN 9 (sawEngOf (.prefix 1)) =
+      some (app (sawEngOf (.prefix 2)) (sawItemOf (.prefix 1))))
+  | .prefix ⟨2, _⟩ => headStepsN_sound (by decide : headStepsN 0 (sawEngOf (.prefix 2)) =
+      some (app (sawEngOf (.prefix 3)) (sawItemOf (.prefix 2))))
+  | .prefix ⟨3, _⟩ => headStepsN_sound (by decide : headStepsN 9 (sawEngOf (.prefix 3)) =
+      some (app (sawEngOf (.prefix 4)) (sawItemOf (.prefix 3))))
+  | .prefix ⟨4, _⟩ => headStepsN_sound (by decide : headStepsN 0 (sawEngOf (.prefix 4)) =
+      some (app (sawEngOf (.prefix 5)) (sawItemOf (.prefix 4))))
+  | .prefix ⟨5, _⟩ => headStepsN_sound (by decide : headStepsN 1 (sawEngOf (.prefix 5)) =
+      some (app (sawA 1 1 S) (sawItemOf (.prefix 5))))
+  | .prefix ⟨n + 6, h⟩ => absurd h (by omega)
+  | .countdown (k + 1) b => sawA_succ_round k b S
+  | .countdown 0 b => (sawA_zero_round b S).trans (HeadSteps.congArg _ (sawR_step b S))
+
+/-- **The round**: the engine above item `n` head-reduces to the engine above item `n+1`
+applied to item `n+1`. -/
+theorem sawRound (n : Nat) : HeadSteps (sawEng n) (app (sawEng (n+1)) (sawC (n+1))) :=
+  sawRoundOf (sawSt n)
+
+/-- **The chain**: `E_j ⟶h* E_{j+n} c_{j+n} ⋯ c_{j+1}`. -/
+theorem sawChain (j n : Nat) : HeadSteps (sawEng j) (apps (sawEng (j+n)) (blk sawC j n)) := by
+  induction n with
+  | zero => exact HeadSteps.refl _
+  | succ n ih => exact HeadSteps.trans ih ((sawRound (j + n)).congApps (blk sawC j n))
+
+/-- Every state's engine is K-free. -/
+theorem sawEngOf_kfree : ∀ s : SawSt, KFree (sawEngOf s)
+  | .prefix ⟨0, _⟩ => kFree_iff.mp (by decide : kFree (sawEngOf (.prefix 0)) = true)
+  | .prefix ⟨1, _⟩ => kFree_iff.mp (by decide : kFree (sawEngOf (.prefix 1)) = true)
+  | .prefix ⟨2, _⟩ => kFree_iff.mp (by decide : kFree (sawEngOf (.prefix 2)) = true)
+  | .prefix ⟨3, _⟩ => kFree_iff.mp (by decide : kFree (sawEngOf (.prefix 3)) = true)
+  | .prefix ⟨4, _⟩ => kFree_iff.mp (by decide : kFree (sawEngOf (.prefix 4)) = true)
+  | .prefix ⟨5, _⟩ => kFree_iff.mp (by decide : kFree (sawEngOf (.prefix 5)) = true)
+  | .prefix ⟨n + 6, h⟩ => absurd h (by omega)
+  | .countdown k b => sawA_kfree k b KFree.S
+
+/-- A state whose successor's engine is head-divergent has a head-divergent engine. -/
+theorem sawEngOf_noHnf_of_next (s : SawSt) (h : NoHnf (sawEngOf (sawNext s))) :
+    NoHnf (sawEngOf s) :=
+  NoHnf.of_headSteps_to (sawEngOf_kfree s) (sawRoundOf s) (h.app _)
+
+/-- Every state's engine is head-divergent: countdowns by `sawA_noHnf`, the prefix engines
+backwards from `A(1, 1)`. -/
+theorem sawEngOf_noHnf : ∀ s : SawSt, NoHnf (sawEngOf s)
+  | .countdown k b => sawA_noHnf k b KFree.S
+  | .prefix m => by
+    have h5 : NoHnf (sawEngOf (.prefix 5)) :=
+      sawEngOf_noHnf_of_next _ (sawA_noHnf 1 1 KFree.S)
+    have h4 : NoHnf (sawEngOf (.prefix 4)) := sawEngOf_noHnf_of_next _ h5
+    have h3 : NoHnf (sawEngOf (.prefix 3)) := sawEngOf_noHnf_of_next _ h4
+    have h2 : NoHnf (sawEngOf (.prefix 2)) := sawEngOf_noHnf_of_next _ h3
+    have h1 : NoHnf (sawEngOf (.prefix 1)) := sawEngOf_noHnf_of_next _ h2
+    have h0 : NoHnf (sawEngOf (.prefix 0)) := sawEngOf_noHnf_of_next _ h1
+    match m with
+    | ⟨0, _⟩ => exact h0
+    | ⟨1, _⟩ => exact h1
+    | ⟨2, _⟩ => exact h2
+    | ⟨3, _⟩ => exact h3
+    | ⟨4, _⟩ => exact h4
+    | ⟨5, _⟩ => exact h5
+    | ⟨n + 6, h⟩ => exact absurd h (by omega)
+
+/-- **Every engine of the stream of `T₀` is head-divergent.** -/
+theorem sawEng_noHnf (n : Nat) : NoHnf (sawEng n) := sawEngOf_noHnf (sawSt n)
+
+/-! ## Cycle indices -/
+
+/-- The index of the first countdown state `countdown b b` of cycle `b ≥ 1` (`cycleStart 0 = 6`
+is a dummy). Cycle `b` has `b + 1` items. -/
+def cycleStart : Nat → Nat
+  | 0 => 6
+  | 1 => 6
+  | b + 2 => cycleStart (b + 1) + (b + 1) + 1
+
+/-- Inside a countdown, `m` rounds lower the counter by `m`. -/
+theorem sawSt_add_countdown {n k b : Nat} (h : sawSt n = .countdown k b) :
+    ∀ m, m ≤ k → sawSt (n + m) = .countdown (k - m) b := by
+  intro m
+  induction m with
+  | zero => intro _; simpa using h
+  | succ m ih =>
+    intro hm
+    show sawNext (sawSt (n + m)) = _
+    rw [ih (by omega)]
+    obtain ⟨j, hj⟩ : ∃ j, k - m = j + 1 := ⟨k - m - 1, by omega⟩
+    rw [hj]
+    show SawSt.countdown j b = _
+    congr 1; omega
+
+/-- Cycle `b ≥ 1` starts with the state `countdown b b`. (False for `b = 0`: `cycleStart 0 = 6`
+and `sawSt 6 = countdown 1 1`.) -/
+theorem sawSt_cycleStart (b : Nat) (hb : 1 ≤ b) : sawSt (cycleStart b) = .countdown b b := by
+  induction b with
+  | zero => omega
+  | succ b ih =>
+    cases b with
+    | zero => rfl
+    | succ b =>
+      have h := sawSt_add_countdown (ih (by omega)) (b + 1) (Nat.le_refl _)
+      show sawNext (sawSt (cycleStart (b + 1) + (b + 1))) = _
+      rw [h, Nat.sub_self]
+      rfl
+
+/-- `m ≤ b` rounds into cycle `b ≥ 1`: the state is `countdown (b - m) b`. -/
+theorem sawSt_countdown_shift (b m : Nat) (hb : 1 ≤ b) (hm : m ≤ b) :
+    sawSt (cycleStart b + m) = .countdown (b - m) b :=
+  sawSt_add_countdown (sawSt_cycleStart b hb) m hm
+
+/-- The round from a countdown state `k + 1` pushes `item(k, b)`. -/
+theorem sawC_of_countdown {n k b : Nat} (h : sawSt n = .countdown (k+1) b) :
+    sawC (n+1) = sawItem k b S := by
+  show sawItemOf (sawSt n) = _
+  rw [h]; rfl
+
+/-- The cycle index dominates the cycle number. -/
+theorem cycleStart_ge (b : Nat) : b ≤ cycleStart b := by
+  induction b with
+  | zero => simp [cycleStart]
+  | succ b ih =>
+    cases b with
+    | zero => simp [cycleStart]
+    | succ b => simp only [cycleStart] at ih ⊢; omega
