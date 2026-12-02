@@ -197,3 +197,100 @@ theorem NoHnf.of_headInvariant {t : Term} (hK : KFree t) (P : Term → Prop)
       rw [HeadStep.det st hs'] at ih
       exact ih hPs'
   exact NoHnf.of_headSeq hK fun w hw => h3 w (hP hw ht)
+
+/-! ## Conversion invariants: hnf arity and head divergence -/
+
+/-- `S` has no step. -/
+private theorem Step.not_S {v : Term} (h : S ⟶ v) : False := by
+  cases h
+
+/-- A step out of `S a` is a step inside `a` (`S a` is not a redex). -/
+private theorem Step.app_S {a v : Term} (h : app S a ⟶ v) : ∃ a', v = app S a' ∧ (a ⟶ a') := by
+  cases h with
+  | appL s => exact (Step.not_S s).elim
+  | appR s => exact ⟨_, rfl, s⟩
+
+/-- A step out of `S a b` is a step inside `a` or inside `b` (`S a b` is not a redex). -/
+private theorem Step.app_app_S {a b v : Term} (h : app (app S a) b ⟶ v) :
+    ∃ a' b', v = app (app S a') b' ∧ (a ⟶* a') ∧ (b ⟶* b') := by
+  cases h with
+  | appL s =>
+    obtain ⟨a', rfl, sa⟩ := Step.app_S s
+    exact ⟨a', b, rfl, Steps.tail sa (Steps.refl _), Steps.refl _⟩
+  | appR s => exact ⟨a, _, rfl, Steps.refl _, Steps.tail s (Steps.refl _)⟩
+
+/-- Reducts of `S` are `S`. -/
+private theorem Steps.S_shape {v : Term} (h : S ⟶* v) : v = S := by
+  cases h with
+  | refl => rfl
+  | tail s _ => exact (Step.not_S s).elim
+
+/-- Reducts of `S a` are `S a'` with `a ⟶* a'`. -/
+private theorem Steps.app_S_shape {a v : Term} (h : app S a ⟶* v) :
+    ∃ a', v = app S a' ∧ (a ⟶* a') := by
+  generalize hx : app S a = x at h
+  induction h generalizing a with
+  | refl => exact ⟨a, hx.symm, Steps.refl _⟩
+  | tail s _ ih =>
+    subst hx
+    obtain ⟨a₁, rfl, s₁⟩ := Step.app_S s
+    obtain ⟨a', rfl, h'⟩ := ih rfl
+    exact ⟨a', rfl, Steps.tail s₁ h'⟩
+
+/-- Reducts of `S a b` are `S a' b'` with `a ⟶* a'` and `b ⟶* b'`: a spine-two `S` head stays
+put, and reduction only happens inside the two arguments. -/
+theorem Steps.hnf2_shape {a b v : Term} (h : app (app S a) b ⟶* v) :
+    ∃ a' b', v = app (app S a') b' ∧ (a ⟶* a') ∧ (b ⟶* b') := by
+  generalize hx : app (app S a) b = x at h
+  induction h generalizing a b with
+  | refl => exact ⟨a, b, hx.symm, Steps.refl _, Steps.refl _⟩
+  | tail s _ ih =>
+    subst hx
+    obtain ⟨a₁, b₁, rfl, ha₁, hb₁⟩ := Step.app_app_S s
+    obtain ⟨a', b', rfl, ha', hb'⟩ := ih rfl
+    exact ⟨a', b', rfl, ha₁.trans ha', hb₁.trans hb'⟩
+
+/-- A K-free term of spine length ≤ 2 only reduces to terms of spine length ≤ 2. (Not true with
+`K`: `K a b` has spine two and reduces to `a`.) -/
+theorem Steps.spine_le_two {u v : Term} (hK : KFree u) (h : u ⟶* v) (hu : spineLength u ≤ 2) :
+    spineLength v ≤ 2 := by
+  match u, hK, h, hu with
+  | .S, _, h, _ => rw [Steps.S_shape h]; simp [_root_.spineLength]
+  | .app .S _, _, h, _ =>
+    obtain ⟨a', rfl, _⟩ := Steps.app_S_shape h
+    simp [_root_.spineLength]
+  | .app (.app .S _) _, _, h, _ =>
+    obtain ⟨a', b', rfl, _, _⟩ := Steps.hnf2_shape h
+    simp [_root_.spineLength]
+  | .app (.app (.app _ _) _) _, _, _, hu => simp [_root_.spineLength] at hu
+  | .app .K _, .app hk _, _, _ => cases hk
+  | .app (.app .K _) _, .app (.app hk _) _, _, _ => cases hk
+
+/-- **Hnf arity is a conversion invariant.** If `t` reduces to `S a b` and `u` is convertible
+with `t`, then `u` reduces to some `S a' b'` with `a' ≅ a` and `b' ≅ b`. -/
+theorem hnf2_of_joinable {t u a b : Term} (h : Joinable t u) (ht : t ⟶* app (app S a) b) :
+    ∃ a' b', (u ⟶* app (app S a') b') ∧ Joinable a a' ∧ Joinable b b' := by
+  obtain ⟨w, htw, huw⟩ := h
+  obtain ⟨z, hz, hwz⟩ := confluence ht htw
+  obtain ⟨a', b', rfl, ha, hb⟩ := Steps.hnf2_shape hz
+  exact ⟨a', b', huw.trans hwz, ⟨a', ha, Steps.refl _⟩, ⟨b', hb, Steps.refl _⟩⟩
+
+/-- **Head divergence is a conversion invariant** (for a K-free partner): a reduct of `u` with
+spine length ≤ 2 would, joined with the common reduct, give a reduct of `t` with spine ≤ 2. -/
+theorem NoHnf.of_joinable {t u : Term} (hK : KFree u) (ht : NoHnf t) (h : Joinable t u) :
+    NoHnf u := by
+  obtain ⟨w, htw, huw⟩ := h
+  intro u' hu'
+  obtain ⟨z, hz, hwz⟩ := confluence hu' huw
+  rcases Nat.lt_or_ge (spineLength u') 3 with hlt | hge
+  · have := Steps.spine_le_two (hK.of_steps hu') hz (by omega)
+    have := ht z (htw.trans hwz)
+    omega
+  · exact hge
+
+/-- A head-divergent term is not convertible with a K-free term reducing to an `S a b`. -/
+theorem not_joinable_of_noHnf_hnf2 {t u a b : Term} (hK : KFree u) (ht : NoHnf t)
+    (hu : u ⟶* app (app S a) b) : ¬ Joinable t u := by
+  intro h
+  have := ((NoHnf.of_joinable hK ht h).of_steps hu).self
+  simp [_root_.spineLength] at this

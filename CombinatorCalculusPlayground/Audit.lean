@@ -1739,3 +1739,10 @@ import CombinatorCalculusPlayground.Universality.HeadNorm
 #guard_msgs in #print axioms headSteps_of_hnf
 /-- info: 'NoHnf.of_headInvariant' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms NoHnf.of_headInvariant
+-- Stage 431: hnf arity and head divergence are conversion invariants (`Universality/HeadNorm.lean`).
+/-- info: 'hnf2_of_joinable' depends on axioms: [propext] -/
+#guard_msgs in #print axioms hnf2_of_joinable
+/-- info: 'NoHnf.of_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoHnf.of_joinable
+/-- info: 'not_joinable_of_noHnf_hnf2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms not_joinable_of_noHnf_hnf2
