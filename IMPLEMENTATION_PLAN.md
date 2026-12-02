@@ -37,7 +37,7 @@ Two instances: hold-out `y = S (S (S (S S))) S` and companion `y = S S S (S (S S
 **Goal**: Discharge the hypotheses for `y = S (S (S (S S))) S` (ry = 6, q = 3).
 **Success Criteria**: hold-out term never recurs, machine-checked.
 **Tests**: Lean instance theorem; literals from `stage433_engine2.out`.
-**Status**: Not Started
+**Status**: Complete
 
 ## Stage 7: Instance companion
 **Goal**: Discharge the hypotheses for `y = S S S (S (S S) (S S))` (ry = 13, q = 5).

@@ -612,3 +612,106 @@ theorem saw2_nonperiodic (n₀ p : Nat) (hp : 1 ≤ p) :
   obtain ⟨i, hi, hni⟩ := saw2_nonperiodic_mul hR hS n₀ p hp
   exact hni (hmul i hi q)
 end
+
+/-! ## Instance 1: the 16-leaf hold-out
+
+The hold-out `S (S (S (S S))) (S (S S)) (S S) (S (S (S (S S))) S)` runs the 2-leaf-layer engine
+with `y = S (S (S (S S))) S`, whose round `y Z W ⟶h⁶ Z W e₂ e₃` has three items: `W` itself (slot
+`0`), `e₂ = Z (S Z) W` (slot `1`, `Z` under two items) and `e₃ = Z (S Z) (S Z (Z (S Z))) W`.
+The literals are those of `probes/stage433_engine2.out`. -/
+
+/-- The trailing argument of the hold-out, `y = S (S (S (S S))) S`. -/
+def holdY : Term := app (app S (app S (app S (app S S)))) S
+
+/-- The round items of `holdY` in `apps` order: `[W, Z (S Z) W, Z (S Z) (S Z (Z (S Z))) W]`. -/
+def holdL (Z W : Term) : List Term :=
+  [W, app (app Z (app S Z)) W, app (app (app Z (app S Z)) (app (app S Z) (app Z (app S Z)))) W]
+
+/-- `holdY` has the round property with three items: `y Z W ⟶h⁶ Z W e₂ e₃`; slot `0` is `W`, slot `1`
+is `Z [S Z, W]`. -/
+def holdRound : Layer2Round holdY holdL 3 where
+  sW := 0
+  sH := 1
+  g := fun Z W => [app S Z, W]
+  r := 2
+  kfree := by repeat constructor
+  q3 := by decide
+  length := fun _ _ => rfl
+  round := fun _ _ => headStepsN_sound (n := 6) rfl
+  sW_lt := by decide
+  wslot := fun _ _ => rfl
+  sH_lt := by decide
+  hslot := fun _ _ => rfl
+  g_length := fun _ _ => rfl
+
+/-- The reading hypothesis for `holdY`: slot `0` (a tower `W` over the engine, three items under
+`Z`) never joins slot `1` (`Z'` under two items) or slot `2` (`Z'` under three items whose first is
+`S Z'`) of another block. -/
+theorem holdSlots : Layer2Slots holdY holdL 3 where
+  mismatch := by
+    intro d hd1 hd2 b b' Z Z' hb _ hZ hZk hZ' hZk'
+    obtain ⟨b'', rfl⟩ : ∃ b'', b = b'' + 1 := ⟨b - 1, by omega⟩
+    -- Slot `0` is `W(b''+1, y, Z) ⟶h* Z [W₀, e₂, e₃]` with `W₀ = W(b'', y, Z)`.
+    have hU := saw2W_succ holdRound b'' Z
+    obtain rfl | rfl : d = 1 ∨ d = 2 := by omega
+    · -- Slot `1` is `Z' [S Z', W']`: peeling two items pairs `S Z'` with `e₂ = Z [S Z, W₀]`.
+      intro h
+      have h' : Joinable (apps Z' [app S Z', saw2W b' holdY Z']) (saw2W (b'' + 1) holdY Z) := h.symm
+      have hJ := (joinable_apps_of_headSteps (l₁ := [app S Z', saw2W b' holdY Z'])
+        (ds₁ := [saw2W b'' holdY Z]) (ds₂ := (holdL Z (saw2W b'' holdY Z)).drop 1) hZ' hZ rfl
+        (HeadSteps.refl _) hU h').2
+      have h0 : Joinable (apps Z [app S Z, saw2W b'' holdY Z]) (app S Z') :=
+        (hJ.getD 0 (Nat.zero_lt_succ _)).symm
+      exact not_joinable_of_noHnf_hnf1 (KFree.app KFree.S hZk') (hZ.apps _) (Steps.refl _) h0
+    · -- Slot `2` is `Z' [S Z', S Z' (Z' (S Z')), W']`: peeling three items pairs `W₀` with `S Z'`.
+      intro h
+      have h' : Joinable (saw2W (b'' + 1) holdY Z)
+          (apps Z' [app S Z', app (app S Z') (app Z' (app S Z')), saw2W b' holdY Z']) := h
+      have hJ := (joinable_apps_of_headSteps (l₁ := holdL Z (saw2W b'' holdY Z)) (ds₁ := [])
+        (ds₂ := [app S Z', app (app S Z') (app Z' (app S Z')), saw2W b' holdY Z']) hZ hZ' rfl hU
+        (HeadSteps.refl _) h').2
+      have h0 : Joinable (saw2W b'' holdY Z) (app S Z') := hJ.getD 0 (Nat.zero_lt_succ _)
+      exact not_joinable_of_noHnf_hnf1 (KFree.app KFree.S hZk') (saw2W_noHnf holdRound b'' hZ hZk)
+        (Steps.refl _) h0
+
+/-- The 16-leaf hold-out `S (S (S (S S))) (S (S S)) (S S) (S (S (S (S S))) S)`. -/
+def holdT : Term := app (app (app (app S (app S (app S (app S S)))) (app S (app S S))) (app S S)) holdY
+
+/-- The one prefix item the hold-out leaves below the engine of state `(1, 1)`. -/
+def holdPrefix : List Term :=
+  [app (app (app (app S S) (app (app S (app S S)) (app S S))) (app (app (app S (app S S)) (app S S))
+    (app (app S S) (app (app S (app S S)) (app S S))))) (app (app S (app S (app S (app S S)))) S)]
+
+/-- The hold-out reaches the engine `F(2, 1, holdY)` of state `(1, 1)` above one item in 6 head steps. -/
+theorem holdT_prefix : HeadSteps holdT (apps (saw2E holdY (1, 1)) holdPrefix) :=
+  headStepsN_sound (n := 6) (by decide)
+
+example : saw2St (1, 1) 2 = (2, 2) := by decide
+
+/-- **Theorem S′ for the hold-out**: no engine of the hold-out's stream is convertible with a later one. -/
+theorem holdout_no_recurrence (n p : Nat) (hp : 1 ≤ p) :
+    ¬ Joinable (saw2E holdY (saw2St (1, 1) n)) (saw2E holdY (saw2St (1, 1) (n + p))) :=
+  saw2_no_recurrence holdRound holdSlots (1, 1) n p hp
+
+/-- The hold-out's item stream is not eventually periodic for any period `p ≥ 1`. -/
+theorem holdout_nonperiodic (n₀ p : Nat) (hp : 1 ≤ p) :
+    ¬ (∀ i, n₀ ≤ i → Joinable (saw2C holdY holdL (1, 1) holdPrefix i)
+      (saw2C holdY holdL (1, 1) holdPrefix (i + p))) :=
+  saw2_nonperiodic holdRound holdSlots (s₀ := (1, 1)) (pre := holdPrefix) n₀ p hp
+
+/-- Past any item `n₀` and for every `p ≥ 1`, some item of the hold-out's stream is not convertible
+with the item `3 p` later (the same slot of the block `p` rounds later). -/
+theorem holdout_nonperiodic_mul (n₀ p : Nat) (hp : 1 ≤ p) :
+    ∃ i, n₀ ≤ i ∧ ¬ Joinable (saw2C holdY holdL (1, 1) holdPrefix i)
+      (saw2C holdY holdL (1, 1) holdPrefix (i + 3 * p)) :=
+  saw2_nonperiodic_mul holdRound holdSlots (s₀ := (1, 1)) (pre := holdPrefix) n₀ p hp
+
+/-- **Canonicity for the hold-out**: every reduct `F ds₁ ds₂` of the hold-out with head-divergent `F`
+and `|ds₂|` the number of items after `n` rounds has `E(s_n) ~ F ds₁` and item-wise
+`saw2Items n ~ ds₂`. -/
+theorem holdout_items_canonical {F : Term} {ds₁ ds₂ : List Term} (n : Nat) (hF : NoHnf F)
+    (hl : (saw2Items holdY holdL (1, 1) holdPrefix n).length = ds₂.length)
+    (h2 : holdT ⟶* apps F (ds₁ ++ ds₂)) :
+    Joinable (saw2E holdY (saw2St (1, 1) n)) (apps F ds₁) ∧
+      JoinList (saw2Items holdY holdL (1, 1) holdPrefix n) ds₂ :=
+  saw2T_items_canonical holdRound holdT_prefix n hF hl h2

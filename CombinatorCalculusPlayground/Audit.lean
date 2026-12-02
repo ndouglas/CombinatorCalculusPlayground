@@ -1806,3 +1806,12 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2
 #guard_msgs in #print axioms saw2_nonperiodic_mul
 /-- info: 'saw2_nonperiodic' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms saw2_nonperiodic
+-- Stage 433: Theorem S′ for the 16-leaf hold-out — its y has the round property with three items per round; the hold-out's engines never recur (`Universality/Sawtooth2.lean`).
+/-- info: 'holdout_no_recurrence' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms holdout_no_recurrence
+/-- info: 'holdout_nonperiodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms holdout_nonperiodic
+/-- info: 'holdout_nonperiodic_mul' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms holdout_nonperiodic_mul
+/-- info: 'holdout_items_canonical' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms holdout_items_canonical
