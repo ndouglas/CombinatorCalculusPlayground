@@ -19,8 +19,9 @@ permanent stream `c₁, c₂, …` and engines `E₀, E₁, …` (`E_j ⟶h* E_{
 **Theorem S (sawtooth non-periodicity).** For every `j` and every `p ≥ 1` there is `i ≥ j` with
 `¬ Joinable (c i) (c (i + p))`.
 
-**Corollary (no engine recurrence).** For every `j` and `p ≥ 1`, `¬ Joinable (E j) (E (j + p))`;
-hence no engine of `T₀` is self-prefixing (§9 claim 3, `engine_recurrence`).
+**Corollary (no engine recurrence).** For every `j` and `p ≥ 1`, `¬ Joinable (E j) (E (j + p))`.
+(§9's `engine_recurrence` runs the other way — recurrence ⟹ self-prefixing — so nothing about
+self-prefixing follows; the corollary is exactly "the descent of `T₀` never cycles".)
 
 Both are to be Lean theorems in `CombinatorCalculusPlayground/Universality/`, axioms
 `[propext, Quot.sound]` only, footprints pinned in `Audit.lean`, no `sorry`, no new hypotheses
