@@ -1,0 +1,30 @@
+holdY = app (app S (app S (app S (app S S)))) S
+compY = app (app (app S S) S) (app (app S (app S S)) (app S S))
+hold l (ry = 6, q = 3): fun Z W => [W, app (app Z (app S Z)) W, app (app (app Z (app S Z)) (app (app S Z) (app Z (app S Z)))) W]
+comp l (ry = 13, q = 5): fun Z W => [app (app Z (app (app S S) Z)) (app (app S (app (app S (app S S)) (app S S))) Z), app (app (app (app Z (app (app S S) Z)) (app (app S (app (app S (app S S)) (app S S))) Z)) (app (app S S) (app (app Z (app (app S S) Z)) (app (app S (app (app S (app S S)) (app S S))) Z)))) (app Z (app (app Z (app (app S S) Z)) (app (app S (app (app S (app S S)) (app S S))) Z))), app (app (app (app Z (app (app S S) Z)) (app (app S (app (app S (app S S)) (app S S))) Z)) (app Z (app (app Z (app (app S S) Z)) (app (app S (app (app S (app S S)) (app S S))) Z)))) (app (app (app (app Z (app (app S S) Z)) (app (app S (app (app S (app S S)) (app S S))) Z)) (app (app S S) (app (app Z (app (app S S) Z)) (app (app S (app (app S (app S S)) (app S S))) Z)))) (app Z (app (app Z (app (app S S) Z)) (app (app S (app (app S (app S S)) (app S S))) Z)))), app (app Z (app (app S (app (app S (app S S)) (app S S))) Z)) (app (app Z (app (app S S) Z)) (app (app S (app (app S (app S S)) (app S S))) Z)), W]
+holdT = app (app (app (app S (app S (app S (app S S)))) (app S (app S S))) (app S S)) (app (app S (app S (app S (app S S)))) S)
+compT = app (app (app S (app (app S (app S S)) (app S S))) (app (app S S) S)) (app (app S (app S S)) (app S S))
+hold prefix item = app (app (app (app S S) (app (app S (app S S)) (app S S))) (app (app (app S (app S S)) (app S S)) (app (app S S) (app (app S (app S S)) (app S S))))) (app (app S (app S (app S (app S S)))) S)
+kinds hold, (j, b) = (3, 2), slots in apps order:
+  slot 0: [('L', 12), ('L', 12), ('L', 12), ('L', 12), ('L', 12), ('L', 12)]
+  slot 1: [('L', 12), ('H', 1), ('L', 12), ('L', 12), ('L', 12), ('L', 12)]
+  slot 2: [('L', 12), ('H', 2), ('H', 1), ('L', 12), ('L', 12), ('L', 12)]
+kinds comp, (j, b) = (3, 2), slots in apps order:
+  slot 0: [('H', 2), ('H', 2), ('L', 12), ('L', 12), ('L', 12), ('L', 12)]
+  slot 1: [('L', 12), ('H', 2), ('H', 2), ('H', 2), ('L', 12), ('L', 12)]
+  slot 2: [('L', 12), ('L', 12), ('H', 2), ('H', 2), ('L', 12), ('L', 12)]
+  slot 3: [('L', 12), ('H', 2), ('L', 12), ('L', 12), ('L', 12), ('L', 12)]
+  slot 4: [('L', 12), ('L', 12), ('L', 12), ('L', 12), ('L', 12), ('L', 12)]
+reading sanity (lazy_compare, budget 300000):
+  hold W-reading b=0 vs b+1: ('differs', 15)
+  hold W-reading b=1 vs b+1: ('differs', 415)
+  hold W-reading b=2 vs b+1: ('differs', 4874)
+  hold W-reading b=3 vs b+1: ('differs', 54609)
+  hold same-cycle engines b=1: F(2,1) vs F(1,1): ('differs', 9333)
+  hold same-cycle engines b=2: F(2,2) vs F(1,2): ('differs', 104344)
+  comp W-reading b=0 vs b+1: ('differs', 27)
+  comp W-reading b=1 vs b+1: ('differs', 171)
+  comp W-reading b=2 vs b+1: ('differs', 1729)
+  comp W-reading b=3 vs b+1: ('differs', 18351)
+  comp same-cycle engines b=1: F(2,1) vs F(1,1): ('differs', 8553)
+  comp same-cycle engines b=2: F(2,2) vs F(1,2): ('differs', 91267)
