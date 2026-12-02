@@ -191,6 +191,8 @@ theorem NoHnf.of_headInvariant {t : Term} (hK : KFree t) (P : Term → Prop)
     (ht : P t) : NoHnf t
 ```
 
+**Amendment (Task 3 execution, 2026-12-01):** `argStep_headStep` and `argSteps_headStep` are FALSE as stated (a step inside `f` of `S f g x` becomes the head step once the root fires; counterexample kept as an `example` in `HeadNorm.lean`), so `headSteps_of_hnf` is proved by Takahashi's parallel-reduction method with the project's `Par` (`Confluence.lean`) and an internal-parallel-step relation `ParI`. The consumed statements (`HeadStep.det`, `headSteps_of_hnf`, `NoHnf.of_headSeq`, `NoHnf.of_headInvariant`) are unchanged; `argSteps_headSteps` was dropped as unneeded.
+
 - [ ] **Step 1: Write the statements with `sorry` bodies, build**
 
 Run: `lake build` → succeeds with `sorry` warnings only for `HeadNorm.lean`.
