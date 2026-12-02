@@ -9372,3 +9372,14 @@ incremental value.
 - Theorem shape that emerges: iterated peeling makes the permanent stream of a term a conversion invariant item by
   item; the sawtooth count is such an item count; what is left is the finite check that a tower's core, once reached,
   yields an item of a different kind (hnf vs no-hnf) from a tower layer — the depth-4 mismatch seen above.
+
+## 2026-12-01 — Stage 429: the 16-leaf census lands
+
+- The resumable run finished at 22:30 EST after 983,082 s of wall clock (11.4 days, 28 workers, one checkpoint-resume
+  after the 2026-11-08 kill). Summary: 3,574,352 no-hnf terms, 685,534 literal repeats, 158,455 coarse-periodic
+  candidates, 8,295 lazy-periodic survivors, 7,994 over the node budget (committed as `probes/stage416_verify_16.out`).
+  Row growth: no-hnf ×3.76 over row 15, survivors ×3.95, over-budget ×3.70 — the "each row costs ≈ 4×" rule holds.
+- Deep examination (`stage422_deep.py`, budget 10,000, eight pairs per term) and the fast-family chain
+  (`stage422_fastfamily.py` → `stage425_budget.py` → `stage423_period1.py`) launched together on lefford at 22:35 EST,
+  the same arguments as row 15. Next: `stage425_jumps.py` on the deep output, then `stage423_pairs.py` at 400k.
+- This is the last row census (decision recorded under Stage 430 above).
