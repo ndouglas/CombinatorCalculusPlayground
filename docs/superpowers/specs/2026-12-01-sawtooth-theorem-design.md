@@ -146,7 +146,7 @@ What the theorem needs is only: for every `B ≥ 3` and `j ≠ j' < B - 1`,
 `¬ Joinable (Item(j, B)) (Item(j', B))` — the assembly compares items of ONE cycle, so the fixed
 tower never has to be read.
 
-**Found (`probes/stage431_reading.out`, b = 6 … 30, every pair tested):** same-cycle items separate
+**Found (`probes/stage431_reading.out`, b = 6 … 30, four pairs per cycle: (b-1, b-2), (b-1, 0), (3, 2), (1, 0)):** same-cycle items separate
 at lazy depth 2 (adjacent pairs also at depth 3 by another path), kinds "hnf with two arguments" vs
 "no-hnf", on the path `(b+4+j', b+2)` for `j > j'` (0-based item indices, bottom item first; `b` the
 plan's index with fixed tower `T_{b+1}`). The anatomy explains it completely. Write `Z_j =
