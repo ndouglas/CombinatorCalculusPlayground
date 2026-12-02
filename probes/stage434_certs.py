@@ -380,9 +380,11 @@ def emit_y_file(path, only=None):
     for i, ystr, r in certified_ys(only):
         parts.append(y_decls(i, ystr, r))
         if ystr == E.HOLD_Y:
-            parts.append(f"example : {y_name(i)} = holdY := rfl\n")
+            parts.append(f"example : {y_name(i)} = holdY := rfl")
+            parts.append(f"example : lOf {y_name(i)}l = holdL := by funext Z W; rfl\n")
         if ystr == E.COMP_Y:
-            parts.append(f"example : {y_name(i)} = compY := rfl\n")
+            parts.append(f"example : {y_name(i)} = compY := rfl")
+            parts.append(f"example : lOf {y_name(i)}l = compL := by funext Z W; rfl\n")
     with open(path, 'w') as f:
         f.write("\n".join(parts))
 
