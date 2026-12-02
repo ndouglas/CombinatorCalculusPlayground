@@ -473,3 +473,254 @@ theorem saw_items_canonical {F : Term} {ds₁ ds₂ : List Term} (n : Nat) (hF :
     have := (sawChain 0 n).steps
     rwa [sawEng_zero, Nat.zero_add] at this
   exact items_canonical (sawEng_noHnf n) hF hl h1 h2
+
+/-! ## The counter reading: items of one cycle are pairwise non-convertible
+
+The stream of an item `sawItem j b S` replays the engine with trailing argument
+`y₁ = T_1 (sawZ j b)`. For `j' < j`, the item at index `b + 4 + j'` (counted from the outermost
+argument) is a replay item of cycle `b` in the `j`-tree, but the first item `sawItem b (b+1) y₁'`
+of the NEXT cycle in the `j'`-tree. A second peel exposes, at the next level, `y₁` (an hnf
+`S a c`) on one side and a head-divergent term (`tail_noHnf`) on the other. -/
+
+/-- Items pushed by `sawB k z y` on its way to `w z y`, latest first:
+`[z (w z) y, z (T_1 w z) y, …, z (T_k w z) y]`. -/
+def itemsB : Nat → Term → Term → List Term
+  | 0, z, y => [app (app z (app sawW z)) y]
+  | k + 1, z, y => itemsB k z y ++ [app (app z (app (tower (k+1) sawW) z)) y]
+
+theorem itemsB_length (k : Nat) (z y : Term) : (itemsB k z y).length = k + 1 := by
+  induction k with
+  | zero => rfl
+  | succ k ih => simp [itemsB, ih]
+
+/-- The countdown of `B`: `sawB k z y ⟶h* w z y` under the `k + 1` pushed items. -/
+theorem sawB_chain (k : Nat) (z y : Term) :
+    HeadSteps (sawB k z y) (apps (app (app sawW z) y) (itemsB k z y)) := by
+  induction k with
+  | zero => exact sawB_zero z y
+  | succ k ih =>
+    rw [itemsB, apps_append]
+    exact (sawB_succ k z y).trans (ih.congArg _)
+
+/-- After `w z y`: one refill step and one generic round. -/
+theorem sawW_chain (z y : Term) :
+    HeadSteps (app (app sawW z) y)
+      (app (app (app z (tower 1 z)) y) (app (app (tower 1 z) (app z (tower 1 z))) y)) :=
+  HeadSteps.tail (sawW_step z y) (sawG_round z (tower 1 z) y)
+
+/-- The items `sawA (m + k) b y` pushes on its way down to `sawA m b y`, latest first:
+`[sawItem m b y, …, sawItem (m+k-1) b y]`. -/
+def replayItemsFrom (m : Nat) : Nat → Nat → Term → List Term
+  | 0, _, _ => []
+  | k + 1, b, y => replayItemsFrom m k b y ++ [sawItem (m + k) b y]
+
+/-- The full replay `[sawItem 0 b y, …, sawItem (k-1) b y]`. -/
+def replayItems (k b : Nat) (y : Term) : List Term := replayItemsFrom 0 k b y
+
+theorem replayItemsFrom_length (m k b : Nat) (y : Term) :
+    (replayItemsFrom m k b y).length = k := by
+  induction k with
+  | zero => rfl
+  | succ k ih => simp [replayItemsFrom, ih]
+
+theorem replayItems_length (k b : Nat) (y : Term) : (replayItems k b y).length = k :=
+  replayItemsFrom_length 0 k b y
+
+/-- A partial replay: `sawA (m + k) b y ⟶h* sawA m b y` under `k` items. -/
+theorem sawA_chain_from (m k b : Nat) (y : Term) :
+    HeadSteps (sawA (m + k) b y) (apps (sawA m b y) (replayItemsFrom m k b y)) := by
+  induction k with
+  | zero => exact HeadSteps.refl _
+  | succ k ih =>
+    rw [replayItemsFrom, apps_append]
+    exact (sawA_succ_round (m + k) b y).trans (ih.congArg _)
+
+/-- The replay: `sawA k b y` pushes `sawItem (k-1) b y, …, sawItem 0 b y` and reaches `sawA 0 b y`. -/
+theorem sawA_chain (k b : Nat) (y : Term) :
+    HeadSteps (sawA k b y) (apps (sawA 0 b y) (replayItems k b y)) := by
+  have h := sawA_chain_from 0 k b y
+  rwa [Nat.zero_add] at h
+
+/-- The common start of every item's stream: `sawItem j b y ⟶h* sawA j b y₁` under
+`b + 3` items, `y₁ = T_1 (sawZ j b)`. -/
+theorem sawItem_chain_start (j b : Nat) (y : Term) :
+    HeadSteps (sawItem j b y) (apps (sawA j b (tower 1 (sawZ j b)))
+      ([y, app (app (tower 1 (sawZ j b)) (app (sawZ j b) (tower 1 (sawZ j b)))) y] ++
+        itemsB b (sawZ j b) y)) := by
+  rw [apps_append]
+  exact (sawB_chain b (sawZ j b) y).trans ((sawW_chain (sawZ j b) y).congApps _)
+
+/-- A head reduction of the operator to `E'` under `l`, inside further arguments `m`. -/
+theorem HeadSteps.apps_mid {E E' : Term} {l : List Term} (h : HeadSteps E (apps E' l))
+    (m : List Term) : HeadSteps (apps E m) (apps E' (l ++ m)) := by
+  rw [apps_append]; exact h.congApps m
+
+/-- The `j`-tree for `j = j' + 1`: the index-`(b+4+j')` item is `sawItem' b y₁`. -/
+theorem sawItem_chain_zero (j' b : Nat) :
+    HeadSteps (sawItem (j'+1) b S) (apps (sawR b (tower 1 (sawZ (j'+1) b)))
+      (sawItem' b (tower 1 (sawZ (j'+1) b)) :: replayItems (j'+1) b (tower 1 (sawZ (j'+1) b)) ++
+        [S, app (app (tower 1 (sawZ (j'+1) b)) (app (sawZ (j'+1) b) (tower 1 (sawZ (j'+1) b)))) S] ++
+        itemsB b (sawZ (j'+1) b) S)) := by
+  have h := ((sawItem_chain_start (j'+1) b S).trans ((sawA_chain (j'+1) b _).apps_mid _)).trans
+    ((sawA_zero_round b _).apps_mid (l := [_]) _)
+  simpa only [List.append_assoc, List.cons_append, List.singleton_append, List.nil_append] using h
+
+theorem sawItem_chain_zero_length (j' b : Nat) :
+    (sawItem' b (tower 1 (sawZ (j'+1) b)) :: replayItems (j'+1) b (tower 1 (sawZ (j'+1) b)) ++
+        [S, app (app (tower 1 (sawZ (j'+1) b)) (app (sawZ (j'+1) b) (tower 1 (sawZ (j'+1) b)))) S] ++
+        itemsB b (sawZ (j'+1) b) S).length = b + 5 + j' := by
+  simp [itemsB_length, replayItems_length]; omega
+
+/-- The `j`-tree for `j = j' + 2 + d`: the index-`(b+4+j')` item is `sawItem d b y₁`. -/
+theorem sawItem_chain_succ (j' d b : Nat) :
+    HeadSteps (sawItem (j'+2+d) b S) (apps (sawA d b (tower 1 (sawZ (j'+2+d) b)))
+      (sawItem d b (tower 1 (sawZ (j'+2+d) b)) ::
+        replayItemsFrom (d+1) (j'+1) b (tower 1 (sawZ (j'+2+d) b)) ++
+        [S, app (app (tower 1 (sawZ (j'+2+d) b)) (app (sawZ (j'+2+d) b) (tower 1 (sawZ (j'+2+d) b)))) S] ++
+        itemsB b (sawZ (j'+2+d) b) S)) := by
+  have h1 := sawA_chain_from (d+1) (j'+1) b (tower 1 (sawZ (j'+2+d) b))
+  rw [show d + 1 + (j' + 1) = j' + 2 + d by omega] at h1
+  have h := ((sawItem_chain_start (j'+2+d) b S).trans (h1.apps_mid _)).trans
+    ((sawA_succ_round d b _).apps_mid (l := [_]) _)
+  simpa only [List.append_assoc, List.cons_append, List.singleton_append, List.nil_append] using h
+
+theorem sawItem_chain_succ_length (j' d b : Nat) :
+    (sawItem d b (tower 1 (sawZ (j'+2+d) b)) ::
+        replayItemsFrom (d+1) (j'+1) b (tower 1 (sawZ (j'+2+d) b)) ++
+        [S, app (app (tower 1 (sawZ (j'+2+d) b)) (app (sawZ (j'+2+d) b) (tower 1 (sawZ (j'+2+d) b)))) S] ++
+        itemsB b (sawZ (j'+2+d) b) S).length = b + 5 + j' := by
+  simp [itemsB_length, replayItemsFrom_length]; omega
+
+/-- The `j'`-tree: the index-`(b+4+j')` item is `sawItem b (b+1) y₁'`, the first item of the
+next cycle. -/
+theorem sawItem_chain_lo (j' b : Nat) :
+    HeadSteps (sawItem j' b S) (apps (sawA b (b+1) (tower 1 (sawZ j' b)))
+      (sawItem b (b+1) (tower 1 (sawZ j' b)) :: sawItem' b (tower 1 (sawZ j' b)) ::
+        replayItems j' b (tower 1 (sawZ j' b)) ++
+        [S, app (app (tower 1 (sawZ j' b)) (app (sawZ j' b) (tower 1 (sawZ j' b)))) S] ++
+        itemsB b (sawZ j' b) S)) := by
+  have h := ((((sawItem_chain_start j' b S).trans ((sawA_chain j' b _).apps_mid _)).trans
+    ((sawA_zero_round b _).apps_mid (l := [_]) _)).trans
+    (((sawR_step b _).congArg _).apps_mid (l := [_]) _)).trans
+    ((sawA_succ_round b (b+1) _).apps_mid (l := [_]) _)
+  simpa only [List.append_assoc, List.cons_append, List.singleton_append, List.nil_append] using h
+
+theorem sawItem_chain_lo_length (j' b : Nat) :
+    (sawItem b (b+1) (tower 1 (sawZ j' b)) :: sawItem' b (tower 1 (sawZ j' b)) ::
+        replayItems j' b (tower 1 (sawZ j' b)) ++
+        [S, app (app (tower 1 (sawZ j' b)) (app (sawZ j' b) (tower 1 (sawZ j' b)))) S] ++
+        itemsB b (sawZ j' b) S).length = b + 5 + j' := by
+  simp [itemsB_length, replayItems_length]; omega
+
+/-- Second peel: a replay item `sawItem k b' y` exposes its trailing argument `y` at its own
+index `b' + 2`: the engine is `app (sawA …) y` above `b' + 2` items. -/
+theorem sawItem_exposes (k b' : Nat) (y : Term) :
+    HeadSteps (sawItem k b' y) (apps (app (sawA k b' (tower 1 (sawZ k b'))) y)
+      (app (app (tower 1 (sawZ k b')) (app (sawZ k b') (tower 1 (sawZ k b')))) y ::
+        itemsB b' (sawZ k b') y)) :=
+  sawItem_chain_start k b' y
+
+/-- Second peel for the refill item `sawItem' b' y`, with `Z' = w (T_{b'+1} w)`. -/
+theorem sawItem'_exposes (b' : Nat) (y : Term) :
+    HeadSteps (sawItem' b' y)
+      (apps (app (sawA (b'+1) (b'+1) (tower 1 (app sawW (tower (b'+1) sawW)))) y)
+        (app (app (tower 1 (app sawW (tower (b'+1) sawW)))
+          (app (app sawW (tower (b'+1) sawW)) (tower 1 (app sawW (tower (b'+1) sawW))))) y ::
+          itemsB b' (app sawW (tower (b'+1) sawW)) y)) := by
+  refine (sawB_chain b' _ y).trans ?_
+  refine ((sawW_chain _ y).congApps _).trans ?_
+  exact HeadSteps.tail
+    ((HeadStep.arg _ (HeadStep.arg y (sawW_step (tower (b'+1) sawW) _))).apps _)
+    (HeadSteps.refl _)
+
+theorem sawZ_kfree (j b : Nat) : KFree (sawZ j b) :=
+  KFree.app (KFree.app (KFree.app KFree.S (KFree.app KFree.S KFree.S))
+    (tower_kfree sawW_kfree j)) (tower_kfree sawW_kfree (b+1))
+
+/-- The index-`(b+2)` item of `sawItem b (b+1) y` is head-divergent: with
+`Z'' = sawZ b (b+1) = S (S S) X Y` (`X = T_b w`, `Y = T_{b+2} w`) and `P = Z'' (T_1 Z'')`, it
+head-reduces to `X Y P` under three arguments, and `X Y P` is `sawA (b-1) (b+1) P`
+(or `sawR 1 P` for `b = 0`). -/
+theorem tail_noHnf (b : Nat) {y : Term} (hy : KFree y) :
+    NoHnf (app (app (tower 1 (sawZ b (b+1))) (app (sawZ b (b+1)) (tower 1 (sawZ b (b+1))))) y) := by
+  have hZ := sawZ_kfree b (b+1)
+  have hT : KFree (tower 1 (sawZ b (b+1))) := tower_kfree hZ 1
+  have hP : KFree (app (sawZ b (b+1)) (tower 1 (sawZ b (b+1)))) := KFree.app hZ hT
+  have hK : KFree (app (app (tower 1 (sawZ b (b+1)))
+      (app (sawZ b (b+1)) (tower 1 (sawZ b (b+1))))) y) := KFree.app (KFree.app hT hP) hy
+  refine NoHnf.of_headSteps_to hK ?_ (?_ : NoHnf (apps
+    (app (app (tower b sawW) (tower (b+2) sawW)) (app (sawZ b (b+1)) (tower 1 (sawZ b (b+1)))))
+    [app (app (tower (b+2) sawW) (app (tower b sawW) (tower (b+2) sawW)))
+      (app (sawZ b (b+1)) (tower 1 (sawZ b (b+1)))), y,
+     app (app (app (sawZ b (b+1)) (tower 1 (sawZ b (b+1))))
+      (app (sawZ b (b+1)) (app (sawZ b (b+1)) (tower 1 (sawZ b (b+1)))))) y]))
+  · refine (sawG_round (sawZ b (b+1)) _ y).trans ?_
+    exact ((sawG_round (tower b sawW) (tower (b+2) sawW) _).congArg _).congArg _
+  · refine NoHnf.apps ?_ _
+    cases b with
+    | zero => exact sawR_noHnf 1 hP
+    | succ c => exact sawA_noHnf c (c+2) hP
+
+/-- One peel: two joinable terms head-reducing to head-divergent operators above equally long
+argument lists have joinable arguments, pairwise. -/
+theorem joinList_of_headSteps {T U E F : Term} {l₁ l₂ : List Term} (hE : NoHnf E) (hF : NoHnf F)
+    (hl : l₁.length = l₂.length) (hT : HeadSteps T (apps E l₁)) (hU : HeadSteps U (apps F l₂))
+    (h : Joinable T U) : JoinList l₁ l₂ :=
+  (joinable_apps_of_noHnf hE hF hl
+    (((Joinable.of_steps hT.steps).symm.trans h).trans (Joinable.of_steps hU.steps))).2
+
+theorem JoinList.head {a b : Term} {as bs : List Term} (h : JoinList (a :: as) (b :: bs)) :
+    Joinable a b := by
+  cases h with
+  | cons hab _ => exact hab
+
+/-- The second peel against the first item of the next cycle: an item exposing an hnf `y₁` at
+index `b + 2` is not convertible with `sawItem b (b+1) y₁'`, whose index-`(b+2)` item is
+head-divergent (`tail_noHnf`). -/
+theorem not_joinable_next_cycle {I E y₁ a c : Term} {L : List Term} (b j' : Nat) (hE : NoHnf E)
+    (hy₁ : KFree y₁) (hhnf : y₁ ⟶* app (app S a) c) (hI : HeadSteps I (apps (app E y₁) L))
+    (hL : L.length = b + 2) :
+    ¬ Joinable I (sawItem b (b+1) (tower 1 (sawZ j' b))) := by
+  intro h
+  have hy₁' : KFree (tower 1 (sawZ j' b)) := tower_kfree (sawZ_kfree j' b) 1
+  have hF : NoHnf (app (sawA b (b+1) (tower 1 (sawZ b (b+1)))) (tower 1 (sawZ j' b))) :=
+    (sawA_noHnf b (b+1) (tower_kfree (sawZ_kfree b (b+1)) 1)).app _
+  have hJ := joinList_of_headSteps (l₁ := y₁ :: L) hE hF (by simp [hL, itemsB_length]) hI
+    (sawItem_exposes b (b+1) (tower 1 (sawZ j' b))) h
+  exact not_joinable_of_noHnf_hnf2 hy₁ (tail_noHnf b hy₁') hhnf hJ.head.symm
+
+/-- **The counter reading**: two items of one sawtooth cycle with different counters are not
+convertible. (The bounds `j, j' < b` that make both of them items of cycle `b` are not needed: the
+reading works for any two distinct counters.) -/
+theorem sawItem_not_joinable (b j j' : Nat) (_hj : j < b) (_hj' : j' < b) (hne : j ≠ j') :
+    ¬ Joinable (sawItem j b S) (sawItem j' b S) := by
+  suffices key : ∀ j j', j' < j → ¬ Joinable (sawItem j b S) (sawItem j' b S) by
+    rcases Nat.lt_or_gt_of_ne hne with hlt | hgt
+    · exact fun h => key j' j hlt h.symm
+    · exact key j j' hgt
+  intro j j' hlt h
+  have hlo := sawItem_chain_lo j' b
+  have hF : NoHnf (sawA b (b+1) (tower 1 (sawZ j' b))) :=
+    sawA_noHnf b (b+1) (tower_kfree (sawZ_kfree j' b) 1)
+  obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_lt hlt
+  cases d with
+  | zero =>
+    obtain rfl : j = j' + 1 := by omega
+    have hy₁ : KFree (tower 1 (sawZ (j'+1) b)) := tower_kfree (sawZ_kfree (j'+1) b) 1
+    have hJ := joinList_of_headSteps (sawR_noHnf b hy₁) hF
+      ((sawItem_chain_zero_length j' b).trans (sawItem_chain_lo_length j' b).symm)
+      (sawItem_chain_zero j' b) hlo h
+    exact not_joinable_next_cycle b j'
+      (sawA_noHnf (b+1) (b+1) (tower_kfree (KFree.app sawW_kfree (tower_kfree sawW_kfree (b+1))) 1))
+      hy₁ (Steps.refl _) (sawItem'_exposes b (tower 1 (sawZ (j'+1) b)))
+      (by rw [List.length_cons, itemsB_length]) hJ.head
+  | succ d =>
+    obtain rfl : j = j' + 2 + d := by omega
+    have hy₁ : KFree (tower 1 (sawZ (j'+2+d) b)) := tower_kfree (sawZ_kfree (j'+2+d) b) 1
+    have hJ := joinList_of_headSteps (sawA_noHnf d b hy₁) hF
+      ((sawItem_chain_succ_length j' d b).trans (sawItem_chain_lo_length j' b).symm)
+      (sawItem_chain_succ j' d b) hlo h
+    exact not_joinable_next_cycle b j'
+      (sawA_noHnf d b (tower_kfree (sawZ_kfree d b) 1))
+      hy₁ (Steps.refl _) (sawItem_exposes d b (tower 1 (sawZ (j'+2+d) b)))
+      (by rw [List.length_cons, itemsB_length]) hJ.head
