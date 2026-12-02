@@ -9440,3 +9440,22 @@ incremental value.
 - 16-leaf row CLOSED; the row programme ends here (Stage 430 decision). Notes §25; the remaining 4M and within-cycle
   runs on lefford get an addendum when they finish. C30/C31 open; next: the 2-leaf-layer sawtooths as a Theorem-S
   instance.
+
+## 2026-12-02 — Stage 432 (reconnaissance): the 2-leaf-layer sawtooths run one engine
+
+- Prompted by the row-16 hold-out (`S (S (S (S S))) (S (S S)) (S S) (S (S (S (S S))) S)`, separated only at node
+  609,297) and the 14-leaf period-5 companion (`S (S (S S) (S S)) (S S S) (S (S S) (S S))`, §24 "unexplained").
+  `probes/stage432_layer2_engine.py` prints the head reduct at every new permanent item with the `S S`-towers symbolic
+  (`stage432_layer2_engine_hold.out`, `_comp.out`).
+- Both run the SAME engine: with `c = S (S S) (S S)` and `T'_n` the `S S`-tower over `c`,
+  `E(k, b, y) = S S (T'_k c) (T'_b c) y`; countdown round `E(k+1, b, y) → E(k, b, y)`, bottom
+  `E(0, b, y) → R(b, y) = c (T'_b c) y`, refill `R(b, y) → E(b-1, b+1, y)`. Cycle `b` has `b` rounds. The trailing
+  argument is `y = S (S (S (S S))) S` for the hold-out (3 items per round: period 3, cycles of 5, 6, 7, … blocks) and
+  `y = S S c` for the companion (5 items per round: period 5). The hold-out reaches `E(0, 2, y)` at head step 16, the
+  companion `R(2, y)` at step 19 (its initial term is `c (S S) c`-headed: it IS a refill state with `T'_1`).
+- Unlike Theorem S's engine (one item per 3-step round, independent of `y`), here the round hands the head to `y`
+  (`S S x z y → z y (x z y)`, then the tower layer `S S t y X → y X (t y X)`), so the item count per round and the
+  item shapes depend on `y` — but every item carries an engine state `E(k, b, y)` or `R(b, y)` as an argument: the
+  replay mechanism of §24 is literal here, at depth one.
+- Consequence: a single Theorem S′ for `E(·, ·, y)`, generic in `y` through the lemmas that do not touch `y` and
+  instantiated twice, covers both resisting terms. Next: design spec (brainstorm with the user).
