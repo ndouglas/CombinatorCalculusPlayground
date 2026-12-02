@@ -31,7 +31,7 @@ def saw2F (j b : Nat) (y : Term) : Term := app (app (tower2 j saw2c) (tower2 (b+
 def saw2W (b : Nat) (y Z : Term) : Term := app (app (tower2 b saw2c) y) Z
 
 /-- `y` has the round property with item list `l` of constant length `q ≥ 3`; slot `sW` of the list is `W`
-itself and slot `sH` is `Z` applied to a fixed list `g Z W` of length `r`. -/
+itself and slot `sH` head-reduces to `Z` applied to a fixed list `g Z W` of length `r`. -/
 structure Layer2Round (y : Term) (l : Term → Term → List Term) (q : Nat) where
   sW : Nat
   sH : Nat
@@ -44,7 +44,7 @@ structure Layer2Round (y : Term) (l : Term → Term → List Term) (q : Nat) whe
   sW_lt : sW < q
   wslot : ∀ Z W, (l Z W).getD sW S = W
   sH_lt : sH < q
-  hslot : ∀ Z W, (l Z W).getD sH S = apps Z (g Z W)
+  hslot : ∀ Z W, HeadSteps ((l Z W).getD sH S) (apps Z (g Z W))
   g_length : ∀ Z W, (g Z W).length = r
 
 /-- One more storey of the tower is one more `S S` on top. -/
@@ -325,18 +325,19 @@ end
 /-! ## The reading
 
 Compare the engine `Z` with `Z' · ds₁`, `1 ≤ |ds₁| = d ≤ q − 1`: one round each gives `Z₁ l₁` versus
-`Z₁' (l₁' ++ ds₁)`, and peeling `q` items pairs slot `0` of `l₁` with slot `d` of `l₁'` — two block
-slots that the reading hypothesis `Layer2Slots.mismatch` keeps apart (`saw2_shift`). Towers `m` and
+`Z₁' (l₁' ++ ds₁)`, and peeling `q` items pairs slot `s` of `l₁` with slot `s + d` of `l₁'` for every
+`s < q − d` — the reading hypothesis `Layer2Slots.mismatch` names one such pair it keeps apart (`saw2_shift`). Towers `m` and
 `m+1` descend `m` times through the `W`-slot; at the bottom `W(0, y, Z)` exposes two items where
 `W(1, y, Z')` exposes `q`, a shift by `q − 2` (`saw2_wreading`). Two states of one cycle with
 different counters reach the W-reading at the cycle index (`saw2_same_cycle`). -/
 
-/-- The reading hypothesis: slot `0` of a block never joins slot `d` (`1 ≤ d ≤ q − 1`) of another
-block, for head-divergent K-free engines and tower heights at least `1`. -/
+/-- The reading hypothesis: for each shift `d` (`1 ≤ d ≤ q − 1`) some slot `s` (`s + d < q`) of a
+block never joins slot `s + d` of another block, for head-divergent K-free engines and tower heights
+at least `1`. -/
 structure Layer2Slots (y : Term) (l : Term → Term → List Term) (q : Nat) : Prop where
-  mismatch : ∀ d, 1 ≤ d → d ≤ q - 1 → ∀ (b b' : Nat) (Z Z' : Term), 1 ≤ b → 1 ≤ b' →
+  mismatch : ∀ d, 1 ≤ d → d ≤ q - 1 → ∃ s, s + d < q ∧ ∀ (b b' : Nat) (Z Z' : Term), 1 ≤ b → 1 ≤ b' →
     NoHnf Z → KFree Z → NoHnf Z' → KFree Z' →
-    ¬ Joinable ((l Z (saw2W b y Z)).getD 0 S) ((l Z' (saw2W b' y Z')).getD d S)
+    ¬ Joinable ((l Z (saw2W b y Z)).getD s S) ((l Z' (saw2W b' y Z')).getD (s + d) S)
 
 /-- Item-wise joinable lists are joinable at every index in range. -/
 theorem JoinList.getD {as bs : List Term} (h : JoinList as bs) (i : Nat) (hi : i < as.length) :
@@ -348,10 +349,10 @@ theorem JoinList.getD {as bs : List Term} (h : JoinList as bs) (i : Nat) (hi : i
     | zero => simpa using hab
     | succ i => simpa using ih i (by simpa using hi)
 
-/-- Index `0` of `L.drop d ++ ds` is index `d` of `L`, for `d < |L|`. -/
-theorem saw2_getD_drop_append_zero {L ds : List Term} {d : Nat} (h : d < L.length) :
-    (L.drop d ++ ds).getD 0 S = L.getD d S := by
-  simp [List.getD_eq_getElem?_getD, List.getElem?_append_left (by simp; omega : 0 < (L.drop d).length)]
+/-- Index `s` of `L.drop d ++ ds` is index `d + s` of `L`, for `d + s < |L|`. -/
+theorem saw2_getD_drop_append {L ds : List Term} {d s : Nat} (h : d + s < L.length) :
+    (L.drop d ++ ds).getD s S = L.getD (d + s) S := by
+  simp [List.getD_eq_getElem?_getD, List.getElem?_append_left (by simp; omega : s < (L.drop d).length)]
 
 /-- The peel with a remainder: if `T ⟶h* E l₁` and `U ⟶h* F (ds₁ ++ ds₂)` with `|l₁| = |ds₂|` and
 head-divergent `E`, `F`, then `T ~ U` gives `E ~ F ds₁` and item-wise `l₁ ~ ds₂`. -/
@@ -378,7 +379,7 @@ variable (hS : Layer2Slots y l q)
 include hS
 
 /-- **The shift**: an engine is never convertible with another engine under `1 ≤ d ≤ q − 1` extra
-items — after one round each, the peel pairs slot `0` of one block with slot `d` of the other. -/
+items — after one round each, the peel pairs slot `s` of one block with slot `s + d` of the other. -/
 theorem saw2_shift (j b j' b' : Nat) (hb : 1 ≤ b) (hb' : 1 ≤ b') (ds₁ : List Term)
     (hd : 1 ≤ ds₁.length) (hd' : ds₁.length ≤ q - 1) : ¬ Joinable (saw2F j b y) (apps (saw2F j' b' y) ds₁) := by
   intro h
@@ -392,9 +393,10 @@ theorem saw2_shift (j b j' b' : Nat) (hb : 1 ≤ b) (hb' : 1 ≤ b') (ds₁ : Li
     List.append_assoc] at hU'
   have hJ := joinable_apps_of_headSteps (saw2F_noHnf hR j₁ b₁) (saw2F_noHnf hR j₁' b₁')
     (by simp only [List.length_append, List.length_drop, hL, hR.length]; omega) hT hU' h
-  have h0 := hJ.2.getD 0 (by rw [hR.length]; omega)
-  rw [saw2_getD_drop_append_zero (by omega)] at h0
-  exact hS.mismatch _ hd hd' b₁ b₁' _ _ hb₁ hb₁' (saw2F_noHnf hR _ _) (saw2F_kfree _ _ hR.kfree)
+  obtain ⟨s, hs, hmis⟩ := hS.mismatch ds₁.length hd hd'
+  have h0 := hJ.2.getD s (by rw [hR.length]; omega)
+  rw [saw2_getD_drop_append (by omega), Nat.add_comm ds₁.length s] at h0
+  exact hmis b₁ b₁' _ _ hb₁ hb₁' (saw2F_noHnf hR _ _) (saw2F_kfree _ _ hR.kfree)
     (saw2F_noHnf hR _ _) (saw2F_kfree _ _ hR.kfree) h0
 
 /-- **The W-reading**: towers of heights `m` and `m+1` over engines are never convertible — the
@@ -526,10 +528,11 @@ theorem saw2_blocks_nonperiodic (s₀) (n₀ p) (hp : 1 ≤ p) :
   intro hJ
   have h := hJ.getD hR.sH (by rw [saw2Block_length hR]; exact hR.sH_lt)
   dsimp only [saw2Block] at h
-  rw [hR.hslot, hR.hslot] at h
+  have h' := ((Joinable.of_steps (hR.hslot _ _).steps).symm.trans h).trans
+    (Joinable.of_steps (hR.hslot _ _).steps)
   exact saw2_same_cycle hR hS b b (b - p) (by omega) (by omega)
     (joinable_apps_of_noHnf (saw2F_noHnf hR _ _) (saw2F_noHnf hR _ _)
-      (by rw [hR.g_length, hR.g_length]) h).1
+      (by rw [hR.g_length, hR.g_length]) h').1
 
 -- the stream of a term T that head-reduces to the engine of s₀ above a prefix (latest first)
 variable {T : Term} {s₀ : Nat × Nat} {pre : List Term} (hT : HeadSteps T (apps (saw2E y s₀) pre))
@@ -591,11 +594,13 @@ theorem saw2_nonperiodic_mul (n₀ p : Nat) (hp : 1 ≤ p) :
     (by rw [hR.length]; exact hsH)
   have r2 := saw2_getD_reverse (l (saw2F (b - p) b y) (saw2W b y (saw2F (b - p) b y))) (i := hR.sH)
     (by rw [hR.length]; exact hsH)
-  rw [hR.length, hR.hslot] at r1 r2
+  rw [hR.length] at r1 r2
   rw [r1, r2] at hJ
+  have h' := ((Joinable.of_steps (hR.hslot _ _).steps).symm.trans hJ).trans
+    (Joinable.of_steps (hR.hslot _ _).steps)
   exact saw2_same_cycle hR hS b b (b - p) (by omega) (by omega)
     (joinable_apps_of_noHnf (saw2F_noHnf hR _ _) (saw2F_noHnf hR _ _)
-      (by rw [hR.g_length, hR.g_length]) hJ).1
+      (by rw [hR.g_length, hR.g_length]) h').1
 
 include hS in
 /-- **The item stream is not eventually periodic for any period `p`**: an eventual period `p`
@@ -641,7 +646,7 @@ def holdRound : Layer2Round holdY holdL 3 where
   sW_lt := by decide
   wslot := fun _ _ => rfl
   sH_lt := by decide
-  hslot := fun _ _ => rfl
+  hslot := fun _ _ => HeadSteps.refl _
   g_length := fun _ _ => rfl
 
 /-- The reading hypothesis for `holdY`: slot `0` (a tower `W` over the engine, three items under
@@ -649,7 +654,10 @@ def holdRound : Layer2Round holdY holdL 3 where
 `S Z'`) of another block. -/
 theorem holdSlots : Layer2Slots holdY holdL 3 where
   mismatch := by
-    intro d hd1 hd2 b b' Z Z' hb _ hZ hZk hZ' hZk'
+    intro d hd1 hd2
+    refine ⟨0, by omega, ?_⟩
+    rw [Nat.zero_add]
+    intro b b' Z Z' hb _ hZ hZk hZ' hZk'
     obtain ⟨b'', rfl⟩ : ∃ b'', b = b'' + 1 := ⟨b - 1, by omega⟩
     -- Slot `0` is `W(b''+1, y, Z) ⟶h* Z [W₀, e₂, e₃]` with `W₀ = W(b'', y, Z)`.
     have hU := saw2W_succ holdRound b'' Z
@@ -765,7 +773,7 @@ def compRound : Layer2Round compY compL 5 where
   sW_lt := by decide
   wslot := fun _ _ => rfl
   sH_lt := by decide
-  hslot := fun _ _ => rfl
+  hslot := fun _ _ => HeadSteps.refl _
   g_length := fun _ _ => rfl
 
 /-- The reading hypothesis for `compY`: slot `0` (`Z` under the two hnfs `S S Z`, `S c Z`) never
@@ -774,7 +782,10 @@ engine, `Z'` under five items) of another block — each peel pairs an hnf `S a 
 head-divergent term. -/
 theorem compSlots : Layer2Slots compY compL 5 where
   mismatch := by
-    intro d hd1 hd2 b b' Z Z' _ hb' hZ hZk hZ' hZk'
+    intro d hd1 hd2
+    refine ⟨0, by omega, ?_⟩
+    rw [Nat.zero_add]
+    intro b b' Z Z' _ hb' hZ hZk hZ' hZk'
     -- Slot `0` is `l₀ Z = Z [S S Z, S c Z]`; both items are hnfs `S a b`.
     let g₀ := [app (app S S) Z, app (app S saw2c) Z]
     have hT : HeadSteps (compL0 Z) (apps Z g₀) := HeadSteps.refl _

@@ -18,7 +18,7 @@ Plan: `docs/superpowers/plans/2026-12-02-symbolic-certificates.md`; design: `doc
 **Goal**: `Layer2Round.hslot` a head reduction; `Layer2Slots.mismatch` chooses its slot per `d`; generic proofs and hand instances adapted.
 **Success Criteria**: `lake build` clean, pins unchanged.
 **Tests**: `lake build`; `Audit.lean`.
-**Status**: Not Started
+**Status**: Complete
 
 ## Stage 4: Certificate checker + soundness
 **Goal**: `Universality/Certificates.lean` — `sKind`, `Cert`, `wAlts`, `checkCert`, `σc`, `checkCert_sound`.
