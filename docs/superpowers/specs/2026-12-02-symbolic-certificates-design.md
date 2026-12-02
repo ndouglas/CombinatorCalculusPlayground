@@ -154,6 +154,11 @@ Lean is formatted; the exact alignment lemma for `peel` (`drop`/`take` as in `sa
 - Reflection (a checker + soundness theorem) over generated tactic scripts.
 - Per-term theorems for all 1,097 certified terms, batched per row, with a build-time fallback.
 - The `q = 2` family stays open; the two depth-7 certificates are accepted as is.
+- Builder check (2026-12-02): the probe's certificate test must run at depth 7 with the per-`d` slot choice (a straight
+  port of `certs2.py` at depth 6 / slot 0 reports 37, not 39). Terms whose prefix check fails (the "nested" terms' `y` is
+  the classifier's most frequent key, a heuristic) are DROPPED and listed, the coverage count lowered accordingly, and
+  §27 states the exceptions — not a stop. The Stage 432 classification is corrected in notes §27 and the ledgers only;
+  `probes/stage432_classify.py`/`.out` stay as committed evidence.
 
 ## Risks
 
