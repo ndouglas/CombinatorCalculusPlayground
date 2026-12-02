@@ -230,11 +230,11 @@ git commit -m "Stage 431: head normalisation — argument steps commute with hea
 ```lean
 theorem Steps.hnf2_shape {a b v : Term} (h : app (app S a) b ⟶* v) :
     ∃ a' b', v = app (app S a') b' ∧ (a ⟶* a') ∧ (b ⟶* b')
-theorem Steps.spine_le_two {u v : Term} (h : u ⟶* v) (hu : spineLength u ≤ 2) : spineLength v ≤ 2
+theorem Steps.spine_le_two {u v : Term} (hK : KFree u) (h : u ⟶* v) (hu : spineLength u ≤ 2) : spineLength v ≤ 2   -- KFree needed: K a b → a
 theorem hnf2_of_joinable {t u a b : Term} (h : Joinable t u) (ht : t ⟶* app (app S a) b) :
     ∃ a' b', (u ⟶* app (app S a') b') ∧ Joinable a a' ∧ Joinable b b'
-theorem NoHnf.of_joinable {t u : Term} (ht : NoHnf t) (h : Joinable t u) : NoHnf u
-theorem not_joinable_of_noHnf_hnf2 {t u a b : Term} (ht : NoHnf t) (hu : u ⟶* app (app S a) b) :
+theorem NoHnf.of_joinable {t u : Term} (hK : KFree u) (ht : NoHnf t) (h : Joinable t u) : NoHnf u
+theorem not_joinable_of_noHnf_hnf2 {t u a b : Term} (hK : KFree u) (ht : NoHnf t) (hu : u ⟶* app (app S a) b) :
     ¬ Joinable t u
 ```
 
