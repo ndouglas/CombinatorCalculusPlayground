@@ -1,0 +1,9 @@
+window 40 horizon 400
+2 pairs, K=400, budget 4000000
+AGREE S (S (S S) (S S)) (S S S) (S (S S) (S S)) (26, 31) sizes 134/174: ('agree', 4000000) 18313s
+SEPARATED S (S (S S) (S S)) (S S S) (S (S S) (S S)) (25, 30) sizes 41/51: ('differs', 63251) 274s
+done
+window 100 horizon 1000
+2 pairs, K=400, budget 4000000
+poolguard: parent 2924534 received SIGTERM, terminating the pool
+exit 124
