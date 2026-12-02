@@ -1,0 +1,296 @@
+
+=== b=6 j=5 j'=4
+  depth 3 path (0, 6, 8) kinds HNF 2 args | no-hnf, 14 items
+  node 0: t: S[S[S], 6@S[S[S[S]], S[S[S]]], S[S[S], 5@S[S[S[S]], S[S[S]]], 7@S[S[S[S]], S[S[S]]]], S]
+          u: S[S[S], 6@S[S[S[S]], S[S[S]]], S[S[S], 4@S[S[S[S]], S[S[S]]], 7@S[S[S[S]], S[S[S]]]], S]
+  node 1: t: S[S[S], 5@S[S[S[S]], S[S[S]]], 7@S[S[S[S]], S[S[S]]], S[S[S], 5@S[S[S[S]], S[S[S]]], S[S[S], 5@S[S[<2>], S[<2>]], 7@S[S[<2>], S[<2>]]]], S]
+          u: S[S[S], 4@S[S[S[S]], S[S[S]]], 7@S[S[S[S]], S[S[S]]], S[S[S], 5@S[S[S[S]], S[S[S]]], S[S[S], 4@S[S[<2>], S[<2>]], 7@S[S[<2>], S[<2>]]]], S]
+  node 2: t: S[S[S], 6@S[S[S[S]], S[S[S]]], S[S[S[S]], S[S[S]], 7@S[S[S[S]], S[S[S]]]], S[S[S], 5@S[S[S[S]], S[S[S]]], S[S[S], 5@S[S[<2>], S[<2>]], 7@S[S[<2>], S[<2>]]]]]
+          u: S[S[S], 7@S[S[S[S]], S[S[S]]], S[S[S], 6@S[S[S[S]], S[S[S]]], 8@S[S[S[S]], S[S[S]]]], S[S[S], 5@S[S[S[S]], S[S[S]]], S[S[S], 4@S[S[<2>], S[<2>]], 7@S[S[<2>], S[<2>]]]]]
+  node 3: t: S[S[S], 5@S[S[S[S]], S[S[S]]], S[S[S], 5@S[S[S[S]], S[S[S]]], 7@S[S[S[S]], S[S[S]]]]]
+          u: S[S[S], S[S[S], 6@S[S[S[S]], S[S[S]]], 8@S[S[S[S]], S[S[S]]]], S[S[S], 6@S[S[S[S]], S[S[S]]], 8@S[S[S[S]], S[S[S]]], 1@S[S[S], 6@S[S[<2>], S[<2>]], 8@S[S[<2>], S[<2>]]]], S[S[S], 5@S[S[S[S]], S[S[S]]], S[S[S], 4@S[S[<2>], S[<2>]], 7@S[S[<2>], S[<2>]]]]]
+
+=== b=6 j=5 j'=0
+  depth 2 path (10, 8) kinds HNF 2 args | no-hnf, 14 items
+  node 0: t: S[S[S], 6@S[S[S[S]], S[S[S]]], S[S[S], 5@S[S[S[S]], S[S[S]]], 7@S[S[S[S]], S[S[S]]]], S]
+          u: S[S[S], 6@S[S[S[S]], S[S[S]]], S[S[S], S[S[S[S]], S[S[S]]], 7@S[S[S[S]], S[S[S]]]], S]
+  node 1: t: S[S[S], 6@S[S[S[S]], S[S[S]]], S[S[S], 3@S[S[S[S]], S[S[S]]], 7@S[S[S[S]], S[S[S]]]], 1@S[S[S], 5@S[S[S[S]], S[S[S]]], 7@S[S[S[S]], S[S[S]]]]]
+          u: S[S[S], 7@S[S[S[S]], S[S[S]]], S[S[S], 6@S[S[S[S]], S[S[S]]], 8@S[S[S[S]], S[S[S]]]], 1@S[S[S], S[S[S[S]], S[S[S]]], 7@S[S[S[S]], S[S[S]]]]]
+  node 2: t: 1@S[S[S], 5@S[S[S[S]], S[S[S]]], 7@S[S[S[S]], S[S[S]]]]
+          u: S[S[S], S[S[S], 6@S[S[S[S]], S[S[S]]], 8@S[S[S[S]], S[S[S]]]], S[S[S], 6@S[S[S[S]], S[S[S]]], 8@S[S[S[S]], S[S[S]]], 1@S[S[S], 6@S[S[<2>], S[<2>]], 8@S[S[<2>], S[<2>]]]], 1@S[S[S], S[S[S[S]], S[S[S]]], 7@S[S[S[S]], S[S[S]]]]]
+
+=== b=6 j=3 j'=2
+  depth 2 path (12, 8) kinds HNF 2 args | no-hnf, 14 items
+  node 0: t: S[S[S], 6@S[S[S[S]], S[S[S]]], S[S[S], 3@S[S[S[S]], S[S[S]]], 7@S[S[S[S]], S[S[S]]]], S]
+          u: S[S[S], 6@S[S[S[S]], S[S[S]]], S[S[S], 2@S[S[S[S]], S[S[S]]], 7@S[S[S[S]], S[S[S]]]], S]
+  node 1: t: S[S[S], 6@S[S[S[S]], S[S[S]]], S[S[S[S]], S[S[S]], 7@S[S[S[S]], S[S[S]]]], 1@S[S[S], 3@S[S[S[S]], S[S[S]]], 7@S[S[S[S]], S[S[S]]]]]
+          u: S[S[S], 7@S[S[S[S]], S[S[S]]], S[S[S], 6@S[S[S[S]], S[S[S]]], 8@S[S[S[S]], S[S[S]]]], 1@S[S[S], 2@S[S[S[S]], S[S[S]]], 7@S[S[S[S]], S[S[S]]]]]
+  node 2: t: 1@S[S[S], 3@S[S[S[S]], S[S[S]]], 7@S[S[S[S]], S[S[S]]]]
+          u: S[S[S], S[S[S], 6@S[S[S[S]], S[S[S]]], 8@S[S[S[S]], S[S[S]]]], S[S[S], 6@S[S[S[S]], S[S[S]]], 8@S[S[S[S]], S[S[S]]], 1@S[S[S], 6@S[S[<2>], S[<2>]], 8@S[S[<2>], S[<2>]]]], 1@S[S[S], 2@S[S[S[S]], S[S[S]]], 7@S[S[S[S]], S[S[S]]]]]
+
+=== b=6 j=1 j'=0
+  depth 2 path (10, 8) kinds HNF 2 args | no-hnf, 14 items
+  node 0: t: S[S[S], 6@S[S[S[S]], S[S[S]]], S[S[S], 1@S[S[S[S]], S[S[S]]], 7@S[S[S[S]], S[S[S]]]], S]
+          u: S[S[S], 6@S[S[S[S]], S[S[S]]], S[S[S], S[S[S[S]], S[S[S]]], 7@S[S[S[S]], S[S[S]]]], S]
+  node 1: t: S[S[S], 6@S[S[S[S]], S[S[S]]], S[S[S[S]], S[S[S]], 7@S[S[S[S]], S[S[S]]]], 1@S[S[S], 1@S[S[S[S]], S[S[S]]], 7@S[S[S[S]], S[S[S]]]]]
+          u: S[S[S], 7@S[S[S[S]], S[S[S]]], S[S[S], 6@S[S[S[S]], S[S[S]]], 8@S[S[S[S]], S[S[S]]]], 1@S[S[S], S[S[S[S]], S[S[S]]], 7@S[S[S[S]], S[S[S]]]]]
+  node 2: t: 1@S[S[S], 1@S[S[S[S]], S[S[S]]], 7@S[S[S[S]], S[S[S]]]]
+          u: S[S[S], S[S[S], 6@S[S[S[S]], S[S[S]]], 8@S[S[S[S]], S[S[S]]]], S[S[S], 6@S[S[S[S]], S[S[S]]], 8@S[S[S[S]], S[S[S]]], 1@S[S[S], 6@S[S[<2>], S[<2>]], 8@S[S[<2>], S[<2>]]]], 1@S[S[S], S[S[S[S]], S[S[S]]], 7@S[S[S[S]], S[S[S]]]]]
+
+=== b=8 j=7 j'=6
+  depth 3 path (0, 8, 10) kinds HNF 2 args | no-hnf, 16 items
+  node 0: t: S[S[S], 8@S[S[S[S]], S[S[S]]], S[S[S], 7@S[S[S[S]], S[S[S]]], 9@S[S[S[S]], S[S[S]]]], S]
+          u: S[S[S], 8@S[S[S[S]], S[S[S]]], S[S[S], 6@S[S[S[S]], S[S[S]]], 9@S[S[S[S]], S[S[S]]]], S]
+  node 1: t: S[S[S], 7@S[S[S[S]], S[S[S]]], 9@S[S[S[S]], S[S[S]]], S[S[S], 7@S[S[S[S]], S[S[S]]], S[S[S], 7@S[S[<2>], S[<2>]], 9@S[S[<2>], S[<2>]]]], S]
+          u: S[S[S], 6@S[S[S[S]], S[S[S]]], 9@S[S[S[S]], S[S[S]]], S[S[S], 7@S[S[S[S]], S[S[S]]], S[S[S], 6@S[S[<2>], S[<2>]], 9@S[S[<2>], S[<2>]]]], S]
+  node 2: t: S[S[S], 8@S[S[S[S]], S[S[S]]], S[S[S[S]], S[S[S]], 9@S[S[S[S]], S[S[S]]]], S[S[S], 7@S[S[S[S]], S[S[S]]], S[S[S], 7@S[S[<2>], S[<2>]], 9@S[S[<2>], S[<2>]]]]]
+          u: S[S[S], 9@S[S[S[S]], S[S[S]]], S[S[S], 8@S[S[S[S]], S[S[S]]], 10@S[S[S[S]], S[S[S]]]], S[S[S], 7@S[S[S[S]], S[S[S]]], S[S[S], 6@S[S[<2>], S[<2>]], 9@S[S[<2>], S[<2>]]]]]
+  node 3: t: S[S[S], 7@S[S[S[S]], S[S[S]]], S[S[S], 7@S[S[S[S]], S[S[S]]], 9@S[S[S[S]], S[S[S]]]]]
+          u: S[S[S], S[S[S], 8@S[S[S[S]], S[S[S]]], 10@S[S[S[S]], S[S[S]]]], S[S[S], 8@S[S[S[S]], S[S[S]]], 10@S[S[S[S]], S[S[S]]], 1@S[S[S], 8@S[S[<2>], S[<2>]], 10@S[S[<2>], S[<2>]]]], S[S[S], 7@S[S[S[S]], S[S[S]]], S[S[S], 6@S[S[<2>], S[<2>]], 9@S[S[<2>], S[<2>]]]]]
+
+=== b=8 j=7 j'=0
+  depth 2 path (12, 10) kinds HNF 2 args | no-hnf, 16 items
+  node 0: t: S[S[S], 8@S[S[S[S]], S[S[S]]], S[S[S], 7@S[S[S[S]], S[S[S]]], 9@S[S[S[S]], S[S[S]]]], S]
+          u: S[S[S], 8@S[S[S[S]], S[S[S]]], S[S[S], S[S[S[S]], S[S[S]]], 9@S[S[S[S]], S[S[S]]]], S]
+  node 1: t: S[S[S], 8@S[S[S[S]], S[S[S]]], S[S[S], 5@S[S[S[S]], S[S[S]]], 9@S[S[S[S]], S[S[S]]]], 1@S[S[S], 7@S[S[S[S]], S[S[S]]], 9@S[S[S[S]], S[S[S]]]]]
+          u: S[S[S], 9@S[S[S[S]], S[S[S]]], S[S[S], 8@S[S[S[S]], S[S[S]]], 10@S[S[S[S]], S[S[S]]]], 1@S[S[S], S[S[S[S]], S[S[S]]], 9@S[S[S[S]], S[S[S]]]]]
+  node 2: t: 1@S[S[S], 7@S[S[S[S]], S[S[S]]], 9@S[S[S[S]], S[S[S]]]]
+          u: S[S[S], S[S[S], 8@S[S[S[S]], S[S[S]]], 10@S[S[S[S]], S[S[S]]]], S[S[S], 8@S[S[S[S]], S[S[S]]], 10@S[S[S[S]], S[S[S]]], 1@S[S[S], 8@S[S[<2>], S[<2>]], 10@S[S[<2>], S[<2>]]]], 1@S[S[S], S[S[S[S]], S[S[S]]], 9@S[S[S[S]], S[S[S]]]]]
+
+=== b=8 j=3 j'=2
+  depth 2 path (14, 10) kinds HNF 2 args | no-hnf, 16 items
+  node 0: t: S[S[S], 8@S[S[S[S]], S[S[S]]], S[S[S], 3@S[S[S[S]], S[S[S]]], 9@S[S[S[S]], S[S[S]]]], S]
+          u: S[S[S], 8@S[S[S[S]], S[S[S]]], S[S[S], 2@S[S[S[S]], S[S[S]]], 9@S[S[S[S]], S[S[S]]]], S]
+  node 1: t: S[S[S], 8@S[S[S[S]], S[S[S]]], S[S[S[S]], S[S[S]], 9@S[S[S[S]], S[S[S]]]], 1@S[S[S], 3@S[S[S[S]], S[S[S]]], 9@S[S[S[S]], S[S[S]]]]]
+          u: S[S[S], 9@S[S[S[S]], S[S[S]]], S[S[S], 8@S[S[S[S]], S[S[S]]], 10@S[S[S[S]], S[S[S]]]], 1@S[S[S], 2@S[S[S[S]], S[S[S]]], 9@S[S[S[S]], S[S[S]]]]]
+  node 2: t: 1@S[S[S], 3@S[S[S[S]], S[S[S]]], 9@S[S[S[S]], S[S[S]]]]
+          u: S[S[S], S[S[S], 8@S[S[S[S]], S[S[S]]], 10@S[S[S[S]], S[S[S]]]], S[S[S], 8@S[S[S[S]], S[S[S]]], 10@S[S[S[S]], S[S[S]]], 1@S[S[S], 8@S[S[<2>], S[<2>]], 10@S[S[<2>], S[<2>]]]], 1@S[S[S], 2@S[S[S[S]], S[S[S]]], 9@S[S[S[S]], S[S[S]]]]]
+
+=== b=8 j=1 j'=0
+  depth 2 path (12, 10) kinds HNF 2 args | no-hnf, 16 items
+  node 0: t: S[S[S], 8@S[S[S[S]], S[S[S]]], S[S[S], 1@S[S[S[S]], S[S[S]]], 9@S[S[S[S]], S[S[S]]]], S]
+          u: S[S[S], 8@S[S[S[S]], S[S[S]]], S[S[S], S[S[S[S]], S[S[S]]], 9@S[S[S[S]], S[S[S]]]], S]
+  node 1: t: S[S[S], 8@S[S[S[S]], S[S[S]]], S[S[S[S]], S[S[S]], 9@S[S[S[S]], S[S[S]]]], 1@S[S[S], 1@S[S[S[S]], S[S[S]]], 9@S[S[S[S]], S[S[S]]]]]
+          u: S[S[S], 9@S[S[S[S]], S[S[S]]], S[S[S], 8@S[S[S[S]], S[S[S]]], 10@S[S[S[S]], S[S[S]]]], 1@S[S[S], S[S[S[S]], S[S[S]]], 9@S[S[S[S]], S[S[S]]]]]
+  node 2: t: 1@S[S[S], 1@S[S[S[S]], S[S[S]]], 9@S[S[S[S]], S[S[S]]]]
+          u: S[S[S], S[S[S], 8@S[S[S[S]], S[S[S]]], 10@S[S[S[S]], S[S[S]]]], S[S[S], 8@S[S[S[S]], S[S[S]]], 10@S[S[S[S]], S[S[S]]], 1@S[S[S], 8@S[S[<2>], S[<2>]], 10@S[S[<2>], S[<2>]]]], 1@S[S[S], S[S[S[S]], S[S[S]]], 9@S[S[S[S]], S[S[S]]]]]
+
+=== b=10 j=9 j'=8
+  depth 3 path (0, 10, 12) kinds HNF 2 args | no-hnf, 18 items
+  node 0: t: S[S[S], 10@S[S[S[S]], S[S[S]]], S[S[S], 9@S[S[S[S]], S[S[S]]], 11@S[S[S[S]], S[S[S]]]], S]
+          u: S[S[S], 10@S[S[S[S]], S[S[S]]], S[S[S], 8@S[S[S[S]], S[S[S]]], 11@S[S[S[S]], S[S[S]]]], S]
+  node 1: t: S[S[S], 9@S[S[S[S]], S[S[S]]], 11@S[S[S[S]], S[S[S]]], S[S[S], 9@S[S[S[S]], S[S[S]]], S[S[S], 9@S[S[<2>], S[<2>]], 11@S[S[<2>], S[<2>]]]], S]
+          u: S[S[S], 8@S[S[S[S]], S[S[S]]], 11@S[S[S[S]], S[S[S]]], S[S[S], 9@S[S[S[S]], S[S[S]]], S[S[S], 8@S[S[<2>], S[<2>]], 11@S[S[<2>], S[<2>]]]], S]
+  node 2: t: S[S[S], 10@S[S[S[S]], S[S[S]]], S[S[S[S]], S[S[S]], 11@S[S[S[S]], S[S[S]]]], S[S[S], 9@S[S[S[S]], S[S[S]]], S[S[S], 9@S[S[<2>], S[<2>]], 11@S[S[<2>], S[<2>]]]]]
+          u: S[S[S], 11@S[S[S[S]], S[S[S]]], S[S[S], 10@S[S[S[S]], S[S[S]]], 12@S[S[S[S]], S[S[S]]]], S[S[S], 9@S[S[S[S]], S[S[S]]], S[S[S], 8@S[S[<2>], S[<2>]], 11@S[S[<2>], S[<2>]]]]]
+  node 3: t: S[S[S], 9@S[S[S[S]], S[S[S]]], S[S[S], 9@S[S[S[S]], S[S[S]]], 11@S[S[S[S]], S[S[S]]]]]
+          u: S[S[S], S[S[S], 10@S[S[S[S]], S[S[S]]], 12@S[S[S[S]], S[S[S]]]], S[S[S], 10@S[S[S[S]], S[S[S]]], 12@S[S[S[S]], S[S[S]]], 1@S[S[S], 10@S[S[<2>], S[<2>]], 12@S[S[<2>], S[<2>]]]], S[S[S], 9@S[S[S[S]], S[S[S]]], S[S[S], 8@S[S[<2>], S[<2>]], 11@S[S[<2>], S[<2>]]]]]
+
+=== b=10 j=9 j'=0
+  depth 2 path (14, 12) kinds HNF 2 args | no-hnf, 18 items
+  node 0: t: S[S[S], 10@S[S[S[S]], S[S[S]]], S[S[S], 9@S[S[S[S]], S[S[S]]], 11@S[S[S[S]], S[S[S]]]], S]
+          u: S[S[S], 10@S[S[S[S]], S[S[S]]], S[S[S], S[S[S[S]], S[S[S]]], 11@S[S[S[S]], S[S[S]]]], S]
+  node 1: t: S[S[S], 10@S[S[S[S]], S[S[S]]], S[S[S], 7@S[S[S[S]], S[S[S]]], 11@S[S[S[S]], S[S[S]]]], 1@S[S[S], 9@S[S[S[S]], S[S[S]]], 11@S[S[S[S]], S[S[S]]]]]
+          u: S[S[S], 11@S[S[S[S]], S[S[S]]], S[S[S], 10@S[S[S[S]], S[S[S]]], 12@S[S[S[S]], S[S[S]]]], 1@S[S[S], S[S[S[S]], S[S[S]]], 11@S[S[S[S]], S[S[S]]]]]
+  node 2: t: 1@S[S[S], 9@S[S[S[S]], S[S[S]]], 11@S[S[S[S]], S[S[S]]]]
+          u: S[S[S], S[S[S], 10@S[S[S[S]], S[S[S]]], 12@S[S[S[S]], S[S[S]]]], S[S[S], 10@S[S[S[S]], S[S[S]]], 12@S[S[S[S]], S[S[S]]], 1@S[S[S], 10@S[S[<2>], S[<2>]], 12@S[S[<2>], S[<2>]]]], 1@S[S[S], S[S[S[S]], S[S[S]]], 11@S[S[S[S]], S[S[S]]]]]
+
+=== b=10 j=3 j'=2
+  depth 2 path (16, 12) kinds HNF 2 args | no-hnf, 18 items
+  node 0: t: S[S[S], 10@S[S[S[S]], S[S[S]]], S[S[S], 3@S[S[S[S]], S[S[S]]], 11@S[S[S[S]], S[S[S]]]], S]
+          u: S[S[S], 10@S[S[S[S]], S[S[S]]], S[S[S], 2@S[S[S[S]], S[S[S]]], 11@S[S[S[S]], S[S[S]]]], S]
+  node 1: t: S[S[S], 10@S[S[S[S]], S[S[S]]], S[S[S[S]], S[S[S]], 11@S[S[S[S]], S[S[S]]]], 1@S[S[S], 3@S[S[S[S]], S[S[S]]], 11@S[S[S[S]], S[S[S]]]]]
+          u: S[S[S], 11@S[S[S[S]], S[S[S]]], S[S[S], 10@S[S[S[S]], S[S[S]]], 12@S[S[S[S]], S[S[S]]]], 1@S[S[S], 2@S[S[S[S]], S[S[S]]], 11@S[S[S[S]], S[S[S]]]]]
+  node 2: t: 1@S[S[S], 3@S[S[S[S]], S[S[S]]], 11@S[S[S[S]], S[S[S]]]]
+          u: S[S[S], S[S[S], 10@S[S[S[S]], S[S[S]]], 12@S[S[S[S]], S[S[S]]]], S[S[S], 10@S[S[S[S]], S[S[S]]], 12@S[S[S[S]], S[S[S]]], 1@S[S[S], 10@S[S[<2>], S[<2>]], 12@S[S[<2>], S[<2>]]]], 1@S[S[S], 2@S[S[S[S]], S[S[S]]], 11@S[S[S[S]], S[S[S]]]]]
+
+=== b=10 j=1 j'=0
+  depth 2 path (14, 12) kinds HNF 2 args | no-hnf, 18 items
+  node 0: t: S[S[S], 10@S[S[S[S]], S[S[S]]], S[S[S], 1@S[S[S[S]], S[S[S]]], 11@S[S[S[S]], S[S[S]]]], S]
+          u: S[S[S], 10@S[S[S[S]], S[S[S]]], S[S[S], S[S[S[S]], S[S[S]]], 11@S[S[S[S]], S[S[S]]]], S]
+  node 1: t: S[S[S], 10@S[S[S[S]], S[S[S]]], S[S[S[S]], S[S[S]], 11@S[S[S[S]], S[S[S]]]], 1@S[S[S], 1@S[S[S[S]], S[S[S]]], 11@S[S[S[S]], S[S[S]]]]]
+          u: S[S[S], 11@S[S[S[S]], S[S[S]]], S[S[S], 10@S[S[S[S]], S[S[S]]], 12@S[S[S[S]], S[S[S]]]], 1@S[S[S], S[S[S[S]], S[S[S]]], 11@S[S[S[S]], S[S[S]]]]]
+  node 2: t: 1@S[S[S], 1@S[S[S[S]], S[S[S]]], 11@S[S[S[S]], S[S[S]]]]
+          u: S[S[S], S[S[S], 10@S[S[S[S]], S[S[S]]], 12@S[S[S[S]], S[S[S]]]], S[S[S], 10@S[S[S[S]], S[S[S]]], 12@S[S[S[S]], S[S[S]]], 1@S[S[S], 10@S[S[<2>], S[<2>]], 12@S[S[<2>], S[<2>]]]], 1@S[S[S], S[S[S[S]], S[S[S]]], 11@S[S[S[S]], S[S[S]]]]]
+
+=== b=12 j=11 j'=10
+  depth 3 path (0, 12, 14) kinds HNF 2 args | no-hnf, 20 items
+  node 0: t: S[S[S], 12@S[S[S[S]], S[S[S]]], S[S[S], 11@S[S[S[S]], S[S[S]]], 13@S[S[S[S]], S[S[S]]]], S]
+          u: S[S[S], 12@S[S[S[S]], S[S[S]]], S[S[S], 10@S[S[S[S]], S[S[S]]], 13@S[S[S[S]], S[S[S]]]], S]
+  node 1: t: S[S[S], 11@S[S[S[S]], S[S[S]]], 13@S[S[S[S]], S[S[S]]], S[S[S], 11@S[S[S[S]], S[S[S]]], S[S[S], 11@S[S[<2>], S[<2>]], 13@S[S[<2>], S[<2>]]]], S]
+          u: S[S[S], 10@S[S[S[S]], S[S[S]]], 13@S[S[S[S]], S[S[S]]], S[S[S], 11@S[S[S[S]], S[S[S]]], S[S[S], 10@S[S[<2>], S[<2>]], 13@S[S[<2>], S[<2>]]]], S]
+  node 2: t: S[S[S], 12@S[S[S[S]], S[S[S]]], S[S[S[S]], S[S[S]], 13@S[S[S[S]], S[S[S]]]], S[S[S], 11@S[S[S[S]], S[S[S]]], S[S[S], 11@S[S[<2>], S[<2>]], 13@S[S[<2>], S[<2>]]]]]
+          u: S[S[S], 13@S[S[S[S]], S[S[S]]], S[S[S], 12@S[S[S[S]], S[S[S]]], 14@S[S[S[S]], S[S[S]]]], S[S[S], 11@S[S[S[S]], S[S[S]]], S[S[S], 10@S[S[<2>], S[<2>]], 13@S[S[<2>], S[<2>]]]]]
+  node 3: t: S[S[S], 11@S[S[S[S]], S[S[S]]], S[S[S], 11@S[S[S[S]], S[S[S]]], 13@S[S[S[S]], S[S[S]]]]]
+          u: S[S[S], S[S[S], 12@S[S[S[S]], S[S[S]]], 14@S[S[S[S]], S[S[S]]]], S[S[S], 12@S[S[S[S]], S[S[S]]], 14@S[S[S[S]], S[S[S]]], 1@S[S[S], 12@S[S[<2>], S[<2>]], 14@S[S[<2>], S[<2>]]]], S[S[S], 11@S[S[S[S]], S[S[S]]], S[S[S], 10@S[S[<2>], S[<2>]], 13@S[S[<2>], S[<2>]]]]]
+
+=== b=12 j=11 j'=0
+  depth 2 path (16, 14) kinds HNF 2 args | no-hnf, 20 items
+  node 0: t: S[S[S], 12@S[S[S[S]], S[S[S]]], S[S[S], 11@S[S[S[S]], S[S[S]]], 13@S[S[S[S]], S[S[S]]]], S]
+          u: S[S[S], 12@S[S[S[S]], S[S[S]]], S[S[S], S[S[S[S]], S[S[S]]], 13@S[S[S[S]], S[S[S]]]], S]
+  node 1: t: S[S[S], 12@S[S[S[S]], S[S[S]]], S[S[S], 9@S[S[S[S]], S[S[S]]], 13@S[S[S[S]], S[S[S]]]], 1@S[S[S], 11@S[S[S[S]], S[S[S]]], 13@S[S[S[S]], S[S[S]]]]]
+          u: S[S[S], 13@S[S[S[S]], S[S[S]]], S[S[S], 12@S[S[S[S]], S[S[S]]], 14@S[S[S[S]], S[S[S]]]], 1@S[S[S], S[S[S[S]], S[S[S]]], 13@S[S[S[S]], S[S[S]]]]]
+  node 2: t: 1@S[S[S], 11@S[S[S[S]], S[S[S]]], 13@S[S[S[S]], S[S[S]]]]
+          u: S[S[S], S[S[S], 12@S[S[S[S]], S[S[S]]], 14@S[S[S[S]], S[S[S]]]], S[S[S], 12@S[S[S[S]], S[S[S]]], 14@S[S[S[S]], S[S[S]]], 1@S[S[S], 12@S[S[<2>], S[<2>]], 14@S[S[<2>], S[<2>]]]], 1@S[S[S], S[S[S[S]], S[S[S]]], 13@S[S[S[S]], S[S[S]]]]]
+
+=== b=12 j=3 j'=2
+  depth 2 path (18, 14) kinds HNF 2 args | no-hnf, 20 items
+  node 0: t: S[S[S], 12@S[S[S[S]], S[S[S]]], S[S[S], 3@S[S[S[S]], S[S[S]]], 13@S[S[S[S]], S[S[S]]]], S]
+          u: S[S[S], 12@S[S[S[S]], S[S[S]]], S[S[S], 2@S[S[S[S]], S[S[S]]], 13@S[S[S[S]], S[S[S]]]], S]
+  node 1: t: S[S[S], 12@S[S[S[S]], S[S[S]]], S[S[S[S]], S[S[S]], 13@S[S[S[S]], S[S[S]]]], 1@S[S[S], 3@S[S[S[S]], S[S[S]]], 13@S[S[S[S]], S[S[S]]]]]
+          u: S[S[S], 13@S[S[S[S]], S[S[S]]], S[S[S], 12@S[S[S[S]], S[S[S]]], 14@S[S[S[S]], S[S[S]]]], 1@S[S[S], 2@S[S[S[S]], S[S[S]]], 13@S[S[S[S]], S[S[S]]]]]
+  node 2: t: 1@S[S[S], 3@S[S[S[S]], S[S[S]]], 13@S[S[S[S]], S[S[S]]]]
+          u: S[S[S], S[S[S], 12@S[S[S[S]], S[S[S]]], 14@S[S[S[S]], S[S[S]]]], S[S[S], 12@S[S[S[S]], S[S[S]]], 14@S[S[S[S]], S[S[S]]], 1@S[S[S], 12@S[S[<2>], S[<2>]], 14@S[S[<2>], S[<2>]]]], 1@S[S[S], 2@S[S[S[S]], S[S[S]]], 13@S[S[S[S]], S[S[S]]]]]
+
+=== b=12 j=1 j'=0
+  depth 2 path (16, 14) kinds HNF 2 args | no-hnf, 20 items
+  node 0: t: S[S[S], 12@S[S[S[S]], S[S[S]]], S[S[S], 1@S[S[S[S]], S[S[S]]], 13@S[S[S[S]], S[S[S]]]], S]
+          u: S[S[S], 12@S[S[S[S]], S[S[S]]], S[S[S], S[S[S[S]], S[S[S]]], 13@S[S[S[S]], S[S[S]]]], S]
+  node 1: t: S[S[S], 12@S[S[S[S]], S[S[S]]], S[S[S[S]], S[S[S]], 13@S[S[S[S]], S[S[S]]]], 1@S[S[S], 1@S[S[S[S]], S[S[S]]], 13@S[S[S[S]], S[S[S]]]]]
+          u: S[S[S], 13@S[S[S[S]], S[S[S]]], S[S[S], 12@S[S[S[S]], S[S[S]]], 14@S[S[S[S]], S[S[S]]]], 1@S[S[S], S[S[S[S]], S[S[S]]], 13@S[S[S[S]], S[S[S]]]]]
+  node 2: t: 1@S[S[S], 1@S[S[S[S]], S[S[S]]], 13@S[S[S[S]], S[S[S]]]]
+          u: S[S[S], S[S[S], 12@S[S[S[S]], S[S[S]]], 14@S[S[S[S]], S[S[S]]]], S[S[S], 12@S[S[S[S]], S[S[S]]], 14@S[S[S[S]], S[S[S]]], 1@S[S[S], 12@S[S[<2>], S[<2>]], 14@S[S[<2>], S[<2>]]]], 1@S[S[S], S[S[S[S]], S[S[S]]], 13@S[S[S[S]], S[S[S]]]]]
+
+=== b=16 j=15 j'=14
+  depth 3 path (0, 16, 18) kinds HNF 2 args | no-hnf, 24 items
+  node 0: t: S[S[S], 16@S[S[S[S]], S[S[S]]], S[S[S], 15@S[S[S[S]], S[S[S]]], 17@S[S[S[S]], S[S[S]]]], S]
+          u: S[S[S], 16@S[S[S[S]], S[S[S]]], S[S[S], 14@S[S[S[S]], S[S[S]]], 17@S[S[S[S]], S[S[S]]]], S]
+  node 1: t: S[S[S], 15@S[S[S[S]], S[S[S]]], 17@S[S[S[S]], S[S[S]]], S[S[S], 15@S[S[S[S]], S[S[S]]], S[S[S], 15@S[S[<2>], S[<2>]], 17@S[S[<2>], S[<2>]]]], S]
+          u: S[S[S], 14@S[S[S[S]], S[S[S]]], 17@S[S[S[S]], S[S[S]]], S[S[S], 15@S[S[S[S]], S[S[S]]], S[S[S], 14@S[S[<2>], S[<2>]], 17@S[S[<2>], S[<2>]]]], S]
+  node 2: t: S[S[S], 16@S[S[S[S]], S[S[S]]], S[S[S[S]], S[S[S]], 17@S[S[S[S]], S[S[S]]]], S[S[S], 15@S[S[S[S]], S[S[S]]], S[S[S], 15@S[S[<2>], S[<2>]], 17@S[S[<2>], S[<2>]]]]]
+          u: S[S[S], 17@S[S[S[S]], S[S[S]]], S[S[S], 16@S[S[S[S]], S[S[S]]], 18@S[S[S[S]], S[S[S]]]], S[S[S], 15@S[S[S[S]], S[S[S]]], S[S[S], 14@S[S[<2>], S[<2>]], 17@S[S[<2>], S[<2>]]]]]
+  node 3: t: S[S[S], 15@S[S[S[S]], S[S[S]]], S[S[S], 15@S[S[S[S]], S[S[S]]], 17@S[S[S[S]], S[S[S]]]]]
+          u: S[S[S], S[S[S], 16@S[S[S[S]], S[S[S]]], 18@S[S[S[S]], S[S[S]]]], S[S[S], 16@S[S[S[S]], S[S[S]]], 18@S[S[S[S]], S[S[S]]], 1@S[S[S], 16@S[S[<2>], S[<2>]], 18@S[S[<2>], S[<2>]]]], S[S[S], 15@S[S[S[S]], S[S[S]]], S[S[S], 14@S[S[<2>], S[<2>]], 17@S[S[<2>], S[<2>]]]]]
+
+=== b=16 j=15 j'=0
+  depth 2 path (20, 18) kinds HNF 2 args | no-hnf, 24 items
+  node 0: t: S[S[S], 16@S[S[S[S]], S[S[S]]], S[S[S], 15@S[S[S[S]], S[S[S]]], 17@S[S[S[S]], S[S[S]]]], S]
+          u: S[S[S], 16@S[S[S[S]], S[S[S]]], S[S[S], S[S[S[S]], S[S[S]]], 17@S[S[S[S]], S[S[S]]]], S]
+  node 1: t: S[S[S], 16@S[S[S[S]], S[S[S]]], S[S[S], 13@S[S[S[S]], S[S[S]]], 17@S[S[S[S]], S[S[S]]]], 1@S[S[S], 15@S[S[S[S]], S[S[S]]], 17@S[S[S[S]], S[S[S]]]]]
+          u: S[S[S], 17@S[S[S[S]], S[S[S]]], S[S[S], 16@S[S[S[S]], S[S[S]]], 18@S[S[S[S]], S[S[S]]]], 1@S[S[S], S[S[S[S]], S[S[S]]], 17@S[S[S[S]], S[S[S]]]]]
+  node 2: t: 1@S[S[S], 15@S[S[S[S]], S[S[S]]], 17@S[S[S[S]], S[S[S]]]]
+          u: S[S[S], S[S[S], 16@S[S[S[S]], S[S[S]]], 18@S[S[S[S]], S[S[S]]]], S[S[S], 16@S[S[S[S]], S[S[S]]], 18@S[S[S[S]], S[S[S]]], 1@S[S[S], 16@S[S[<2>], S[<2>]], 18@S[S[<2>], S[<2>]]]], 1@S[S[S], S[S[S[S]], S[S[S]]], 17@S[S[S[S]], S[S[S]]]]]
+
+=== b=16 j=3 j'=2
+  depth 2 path (22, 18) kinds HNF 2 args | no-hnf, 24 items
+  node 0: t: S[S[S], 16@S[S[S[S]], S[S[S]]], S[S[S], 3@S[S[S[S]], S[S[S]]], 17@S[S[S[S]], S[S[S]]]], S]
+          u: S[S[S], 16@S[S[S[S]], S[S[S]]], S[S[S], 2@S[S[S[S]], S[S[S]]], 17@S[S[S[S]], S[S[S]]]], S]
+  node 1: t: S[S[S], 16@S[S[S[S]], S[S[S]]], S[S[S[S]], S[S[S]], 17@S[S[S[S]], S[S[S]]]], 1@S[S[S], 3@S[S[S[S]], S[S[S]]], 17@S[S[S[S]], S[S[S]]]]]
+          u: S[S[S], 17@S[S[S[S]], S[S[S]]], S[S[S], 16@S[S[S[S]], S[S[S]]], 18@S[S[S[S]], S[S[S]]]], 1@S[S[S], 2@S[S[S[S]], S[S[S]]], 17@S[S[S[S]], S[S[S]]]]]
+  node 2: t: 1@S[S[S], 3@S[S[S[S]], S[S[S]]], 17@S[S[S[S]], S[S[S]]]]
+          u: S[S[S], S[S[S], 16@S[S[S[S]], S[S[S]]], 18@S[S[S[S]], S[S[S]]]], S[S[S], 16@S[S[S[S]], S[S[S]]], 18@S[S[S[S]], S[S[S]]], 1@S[S[S], 16@S[S[<2>], S[<2>]], 18@S[S[<2>], S[<2>]]]], 1@S[S[S], 2@S[S[S[S]], S[S[S]]], 17@S[S[S[S]], S[S[S]]]]]
+
+=== b=16 j=1 j'=0
+  depth 2 path (20, 18) kinds HNF 2 args | no-hnf, 24 items
+  node 0: t: S[S[S], 16@S[S[S[S]], S[S[S]]], S[S[S], 1@S[S[S[S]], S[S[S]]], 17@S[S[S[S]], S[S[S]]]], S]
+          u: S[S[S], 16@S[S[S[S]], S[S[S]]], S[S[S], S[S[S[S]], S[S[S]]], 17@S[S[S[S]], S[S[S]]]], S]
+  node 1: t: S[S[S], 16@S[S[S[S]], S[S[S]]], S[S[S[S]], S[S[S]], 17@S[S[S[S]], S[S[S]]]], 1@S[S[S], 1@S[S[S[S]], S[S[S]]], 17@S[S[S[S]], S[S[S]]]]]
+          u: S[S[S], 17@S[S[S[S]], S[S[S]]], S[S[S], 16@S[S[S[S]], S[S[S]]], 18@S[S[S[S]], S[S[S]]]], 1@S[S[S], S[S[S[S]], S[S[S]]], 17@S[S[S[S]], S[S[S]]]]]
+  node 2: t: 1@S[S[S], 1@S[S[S[S]], S[S[S]]], 17@S[S[S[S]], S[S[S]]]]
+          u: S[S[S], S[S[S], 16@S[S[S[S]], S[S[S]]], 18@S[S[S[S]], S[S[S]]]], S[S[S], 16@S[S[S[S]], S[S[S]]], 18@S[S[S[S]], S[S[S]]], 1@S[S[S], 16@S[S[<2>], S[<2>]], 18@S[S[<2>], S[<2>]]]], 1@S[S[S], S[S[S[S]], S[S[S]]], 17@S[S[S[S]], S[S[S]]]]]
+
+=== b=20 j=19 j'=18
+  depth 3 path (0, 20, 22) kinds HNF 2 args | no-hnf, 28 items
+  node 0: t: S[S[S], 20@S[S[S[S]], S[S[S]]], S[S[S], 19@S[S[S[S]], S[S[S]]], 21@S[S[S[S]], S[S[S]]]], S]
+          u: S[S[S], 20@S[S[S[S]], S[S[S]]], S[S[S], 18@S[S[S[S]], S[S[S]]], 21@S[S[S[S]], S[S[S]]]], S]
+  node 1: t: S[S[S], 19@S[S[S[S]], S[S[S]]], 21@S[S[S[S]], S[S[S]]], S[S[S], 19@S[S[S[S]], S[S[S]]], S[S[S], 19@S[S[<2>], S[<2>]], 21@S[S[<2>], S[<2>]]]], S]
+          u: S[S[S], 18@S[S[S[S]], S[S[S]]], 21@S[S[S[S]], S[S[S]]], S[S[S], 19@S[S[S[S]], S[S[S]]], S[S[S], 18@S[S[<2>], S[<2>]], 21@S[S[<2>], S[<2>]]]], S]
+  node 2: t: S[S[S], 20@S[S[S[S]], S[S[S]]], S[S[S[S]], S[S[S]], 21@S[S[S[S]], S[S[S]]]], S[S[S], 19@S[S[S[S]], S[S[S]]], S[S[S], 19@S[S[<2>], S[<2>]], 21@S[S[<2>], S[<2>]]]]]
+          u: S[S[S], 21@S[S[S[S]], S[S[S]]], S[S[S], 20@S[S[S[S]], S[S[S]]], 22@S[S[S[S]], S[S[S]]]], S[S[S], 19@S[S[S[S]], S[S[S]]], S[S[S], 18@S[S[<2>], S[<2>]], 21@S[S[<2>], S[<2>]]]]]
+  node 3: t: S[S[S], 19@S[S[S[S]], S[S[S]]], S[S[S], 19@S[S[S[S]], S[S[S]]], 21@S[S[S[S]], S[S[S]]]]]
+          u: S[S[S], S[S[S], 20@S[S[S[S]], S[S[S]]], 22@S[S[S[S]], S[S[S]]]], S[S[S], 20@S[S[S[S]], S[S[S]]], 22@S[S[S[S]], S[S[S]]], 1@S[S[S], 20@S[S[<2>], S[<2>]], 22@S[S[<2>], S[<2>]]]], S[S[S], 19@S[S[S[S]], S[S[S]]], S[S[S], 18@S[S[<2>], S[<2>]], 21@S[S[<2>], S[<2>]]]]]
+
+=== b=20 j=19 j'=0
+  depth 2 path (24, 22) kinds HNF 2 args | no-hnf, 28 items
+  node 0: t: S[S[S], 20@S[S[S[S]], S[S[S]]], S[S[S], 19@S[S[S[S]], S[S[S]]], 21@S[S[S[S]], S[S[S]]]], S]
+          u: S[S[S], 20@S[S[S[S]], S[S[S]]], S[S[S], S[S[S[S]], S[S[S]]], 21@S[S[S[S]], S[S[S]]]], S]
+  node 1: t: S[S[S], 20@S[S[S[S]], S[S[S]]], S[S[S], 17@S[S[S[S]], S[S[S]]], 21@S[S[S[S]], S[S[S]]]], 1@S[S[S], 19@S[S[S[S]], S[S[S]]], 21@S[S[S[S]], S[S[S]]]]]
+          u: S[S[S], 21@S[S[S[S]], S[S[S]]], S[S[S], 20@S[S[S[S]], S[S[S]]], 22@S[S[S[S]], S[S[S]]]], 1@S[S[S], S[S[S[S]], S[S[S]]], 21@S[S[S[S]], S[S[S]]]]]
+  node 2: t: 1@S[S[S], 19@S[S[S[S]], S[S[S]]], 21@S[S[S[S]], S[S[S]]]]
+          u: S[S[S], S[S[S], 20@S[S[S[S]], S[S[S]]], 22@S[S[S[S]], S[S[S]]]], S[S[S], 20@S[S[S[S]], S[S[S]]], 22@S[S[S[S]], S[S[S]]], 1@S[S[S], 20@S[S[<2>], S[<2>]], 22@S[S[<2>], S[<2>]]]], 1@S[S[S], S[S[S[S]], S[S[S]]], 21@S[S[S[S]], S[S[S]]]]]
+
+=== b=20 j=3 j'=2
+  depth 2 path (26, 22) kinds HNF 2 args | no-hnf, 28 items
+  node 0: t: S[S[S], 20@S[S[S[S]], S[S[S]]], S[S[S], 3@S[S[S[S]], S[S[S]]], 21@S[S[S[S]], S[S[S]]]], S]
+          u: S[S[S], 20@S[S[S[S]], S[S[S]]], S[S[S], 2@S[S[S[S]], S[S[S]]], 21@S[S[S[S]], S[S[S]]]], S]
+  node 1: t: S[S[S], 20@S[S[S[S]], S[S[S]]], S[S[S[S]], S[S[S]], 21@S[S[S[S]], S[S[S]]]], 1@S[S[S], 3@S[S[S[S]], S[S[S]]], 21@S[S[S[S]], S[S[S]]]]]
+          u: S[S[S], 21@S[S[S[S]], S[S[S]]], S[S[S], 20@S[S[S[S]], S[S[S]]], 22@S[S[S[S]], S[S[S]]]], 1@S[S[S], 2@S[S[S[S]], S[S[S]]], 21@S[S[S[S]], S[S[S]]]]]
+  node 2: t: 1@S[S[S], 3@S[S[S[S]], S[S[S]]], 21@S[S[S[S]], S[S[S]]]]
+          u: S[S[S], S[S[S], 20@S[S[S[S]], S[S[S]]], 22@S[S[S[S]], S[S[S]]]], S[S[S], 20@S[S[S[S]], S[S[S]]], 22@S[S[S[S]], S[S[S]]], 1@S[S[S], 20@S[S[<2>], S[<2>]], 22@S[S[<2>], S[<2>]]]], 1@S[S[S], 2@S[S[S[S]], S[S[S]]], 21@S[S[S[S]], S[S[S]]]]]
+
+=== b=20 j=1 j'=0
+  depth 2 path (24, 22) kinds HNF 2 args | no-hnf, 28 items
+  node 0: t: S[S[S], 20@S[S[S[S]], S[S[S]]], S[S[S], 1@S[S[S[S]], S[S[S]]], 21@S[S[S[S]], S[S[S]]]], S]
+          u: S[S[S], 20@S[S[S[S]], S[S[S]]], S[S[S], S[S[S[S]], S[S[S]]], 21@S[S[S[S]], S[S[S]]]], S]
+  node 1: t: S[S[S], 20@S[S[S[S]], S[S[S]]], S[S[S[S]], S[S[S]], 21@S[S[S[S]], S[S[S]]]], 1@S[S[S], 1@S[S[S[S]], S[S[S]]], 21@S[S[S[S]], S[S[S]]]]]
+          u: S[S[S], 21@S[S[S[S]], S[S[S]]], S[S[S], 20@S[S[S[S]], S[S[S]]], 22@S[S[S[S]], S[S[S]]]], 1@S[S[S], S[S[S[S]], S[S[S]]], 21@S[S[S[S]], S[S[S]]]]]
+  node 2: t: 1@S[S[S], 1@S[S[S[S]], S[S[S]]], 21@S[S[S[S]], S[S[S]]]]
+          u: S[S[S], S[S[S], 20@S[S[S[S]], S[S[S]]], 22@S[S[S[S]], S[S[S]]]], S[S[S], 20@S[S[S[S]], S[S[S]]], 22@S[S[S[S]], S[S[S]]], 1@S[S[S], 20@S[S[<2>], S[<2>]], 22@S[S[<2>], S[<2>]]]], 1@S[S[S], S[S[S[S]], S[S[S]]], 21@S[S[S[S]], S[S[S]]]]]
+
+=== b=30 j=29 j'=28
+  depth 3 path (0, 30, 32) kinds HNF 2 args | no-hnf, 38 items
+  node 0: t: S[S[S], 30@S[S[S[S]], S[S[S]]], S[S[S], 29@S[S[S[S]], S[S[S]]], 31@S[S[S[S]], S[S[S]]]], S]
+          u: S[S[S], 30@S[S[S[S]], S[S[S]]], S[S[S], 28@S[S[S[S]], S[S[S]]], 31@S[S[S[S]], S[S[S]]]], S]
+  node 1: t: S[S[S], 29@S[S[S[S]], S[S[S]]], 31@S[S[S[S]], S[S[S]]], S[S[S], 29@S[S[S[S]], S[S[S]]], S[S[S], 29@S[S[<2>], S[<2>]], 31@S[S[<2>], S[<2>]]]], S]
+          u: S[S[S], 28@S[S[S[S]], S[S[S]]], 31@S[S[S[S]], S[S[S]]], S[S[S], 29@S[S[S[S]], S[S[S]]], S[S[S], 28@S[S[<2>], S[<2>]], 31@S[S[<2>], S[<2>]]]], S]
+  node 2: t: S[S[S], 30@S[S[S[S]], S[S[S]]], S[S[S[S]], S[S[S]], 31@S[S[S[S]], S[S[S]]]], S[S[S], 29@S[S[S[S]], S[S[S]]], S[S[S], 29@S[S[<2>], S[<2>]], 31@S[S[<2>], S[<2>]]]]]
+          u: S[S[S], 31@S[S[S[S]], S[S[S]]], S[S[S], 30@S[S[S[S]], S[S[S]]], 32@S[S[S[S]], S[S[S]]]], S[S[S], 29@S[S[S[S]], S[S[S]]], S[S[S], 28@S[S[<2>], S[<2>]], 31@S[S[<2>], S[<2>]]]]]
+  node 3: t: S[S[S], 29@S[S[S[S]], S[S[S]]], S[S[S], 29@S[S[S[S]], S[S[S]]], 31@S[S[S[S]], S[S[S]]]]]
+          u: S[S[S], S[S[S], 30@S[S[S[S]], S[S[S]]], 32@S[S[S[S]], S[S[S]]]], S[S[S], 30@S[S[S[S]], S[S[S]]], 32@S[S[S[S]], S[S[S]]], 1@S[S[S], 30@S[S[<2>], S[<2>]], 32@S[S[<2>], S[<2>]]]], S[S[S], 29@S[S[S[S]], S[S[S]]], S[S[S], 28@S[S[<2>], S[<2>]], 31@S[S[<2>], S[<2>]]]]]
+
+=== b=30 j=29 j'=0
+  depth 2 path (34, 32) kinds HNF 2 args | no-hnf, 38 items
+  node 0: t: S[S[S], 30@S[S[S[S]], S[S[S]]], S[S[S], 29@S[S[S[S]], S[S[S]]], 31@S[S[S[S]], S[S[S]]]], S]
+          u: S[S[S], 30@S[S[S[S]], S[S[S]]], S[S[S], S[S[S[S]], S[S[S]]], 31@S[S[S[S]], S[S[S]]]], S]
+  node 1: t: S[S[S], 30@S[S[S[S]], S[S[S]]], S[S[S], 27@S[S[S[S]], S[S[S]]], 31@S[S[S[S]], S[S[S]]]], 1@S[S[S], 29@S[S[S[S]], S[S[S]]], 31@S[S[S[S]], S[S[S]]]]]
+          u: S[S[S], 31@S[S[S[S]], S[S[S]]], S[S[S], 30@S[S[S[S]], S[S[S]]], 32@S[S[S[S]], S[S[S]]]], 1@S[S[S], S[S[S[S]], S[S[S]]], 31@S[S[S[S]], S[S[S]]]]]
+  node 2: t: 1@S[S[S], 29@S[S[S[S]], S[S[S]]], 31@S[S[S[S]], S[S[S]]]]
+          u: S[S[S], S[S[S], 30@S[S[S[S]], S[S[S]]], 32@S[S[S[S]], S[S[S]]]], S[S[S], 30@S[S[S[S]], S[S[S]]], 32@S[S[S[S]], S[S[S]]], 1@S[S[S], 30@S[S[<2>], S[<2>]], 32@S[S[<2>], S[<2>]]]], 1@S[S[S], S[S[S[S]], S[S[S]]], 31@S[S[S[S]], S[S[S]]]]]
+
+=== b=30 j=3 j'=2
+  depth 2 path (36, 32) kinds HNF 2 args | no-hnf, 38 items
+  node 0: t: S[S[S], 30@S[S[S[S]], S[S[S]]], S[S[S], 3@S[S[S[S]], S[S[S]]], 31@S[S[S[S]], S[S[S]]]], S]
+          u: S[S[S], 30@S[S[S[S]], S[S[S]]], S[S[S], 2@S[S[S[S]], S[S[S]]], 31@S[S[S[S]], S[S[S]]]], S]
+  node 1: t: S[S[S], 30@S[S[S[S]], S[S[S]]], S[S[S[S]], S[S[S]], 31@S[S[S[S]], S[S[S]]]], 1@S[S[S], 3@S[S[S[S]], S[S[S]]], 31@S[S[S[S]], S[S[S]]]]]
+          u: S[S[S], 31@S[S[S[S]], S[S[S]]], S[S[S], 30@S[S[S[S]], S[S[S]]], 32@S[S[S[S]], S[S[S]]]], 1@S[S[S], 2@S[S[S[S]], S[S[S]]], 31@S[S[S[S]], S[S[S]]]]]
+  node 2: t: 1@S[S[S], 3@S[S[S[S]], S[S[S]]], 31@S[S[S[S]], S[S[S]]]]
+          u: S[S[S], S[S[S], 30@S[S[S[S]], S[S[S]]], 32@S[S[S[S]], S[S[S]]]], S[S[S], 30@S[S[S[S]], S[S[S]]], 32@S[S[S[S]], S[S[S]]], 1@S[S[S], 30@S[S[<2>], S[<2>]], 32@S[S[<2>], S[<2>]]]], 1@S[S[S], 2@S[S[S[S]], S[S[S]]], 31@S[S[S[S]], S[S[S]]]]]
+
+=== b=30 j=1 j'=0
+  depth 2 path (34, 32) kinds HNF 2 args | no-hnf, 38 items
+  node 0: t: S[S[S], 30@S[S[S[S]], S[S[S]]], S[S[S], 1@S[S[S[S]], S[S[S]]], 31@S[S[S[S]], S[S[S]]]], S]
+          u: S[S[S], 30@S[S[S[S]], S[S[S]]], S[S[S], S[S[S[S]], S[S[S]]], 31@S[S[S[S]], S[S[S]]]], S]
+  node 1: t: S[S[S], 30@S[S[S[S]], S[S[S]]], S[S[S[S]], S[S[S]], 31@S[S[S[S]], S[S[S]]]], 1@S[S[S], 1@S[S[S[S]], S[S[S]]], 31@S[S[S[S]], S[S[S]]]]]
+          u: S[S[S], 31@S[S[S[S]], S[S[S]]], S[S[S], 30@S[S[S[S]], S[S[S]]], 32@S[S[S[S]], S[S[S]]]], 1@S[S[S], S[S[S[S]], S[S[S]]], 31@S[S[S[S]], S[S[S]]]]]
+  node 2: t: 1@S[S[S], 1@S[S[S[S]], S[S[S]]], 31@S[S[S[S]], S[S[S]]]]
+          u: S[S[S], S[S[S], 30@S[S[S[S]], S[S[S]]], 32@S[S[S[S]], S[S[S]]]], S[S[S], 30@S[S[S[S]], S[S[S]]], 32@S[S[S[S]], S[S[S]]], 1@S[S[S], 30@S[S[<2>], S[<2>]], 32@S[S[<2>], S[<2>]]]], 1@S[S[S], S[S[S[S]], S[S[S]]], 31@S[S[S[S]], S[S[S]]]]]
+
+PATH-SUMMARY
+b=6 j=5 j'=4 depth=3 path=(0, 6, 8) kinds=H2|L
+b=6 j=5 j'=0 depth=2 path=(10, 8) kinds=H2|L
+b=6 j=3 j'=2 depth=2 path=(12, 8) kinds=H2|L
+b=6 j=1 j'=0 depth=2 path=(10, 8) kinds=H2|L
+b=8 j=7 j'=6 depth=3 path=(0, 8, 10) kinds=H2|L
+b=8 j=7 j'=0 depth=2 path=(12, 10) kinds=H2|L
+b=8 j=3 j'=2 depth=2 path=(14, 10) kinds=H2|L
+b=8 j=1 j'=0 depth=2 path=(12, 10) kinds=H2|L
+b=10 j=9 j'=8 depth=3 path=(0, 10, 12) kinds=H2|L
+b=10 j=9 j'=0 depth=2 path=(14, 12) kinds=H2|L
+b=10 j=3 j'=2 depth=2 path=(16, 12) kinds=H2|L
+b=10 j=1 j'=0 depth=2 path=(14, 12) kinds=H2|L
+b=12 j=11 j'=10 depth=3 path=(0, 12, 14) kinds=H2|L
+b=12 j=11 j'=0 depth=2 path=(16, 14) kinds=H2|L
+b=12 j=3 j'=2 depth=2 path=(18, 14) kinds=H2|L
+b=12 j=1 j'=0 depth=2 path=(16, 14) kinds=H2|L
+b=16 j=15 j'=14 depth=3 path=(0, 16, 18) kinds=H2|L
+b=16 j=15 j'=0 depth=2 path=(20, 18) kinds=H2|L
+b=16 j=3 j'=2 depth=2 path=(22, 18) kinds=H2|L
+b=16 j=1 j'=0 depth=2 path=(20, 18) kinds=H2|L
+b=20 j=19 j'=18 depth=3 path=(0, 20, 22) kinds=H2|L
+b=20 j=19 j'=0 depth=2 path=(24, 22) kinds=H2|L
+b=20 j=3 j'=2 depth=2 path=(26, 22) kinds=H2|L
+b=20 j=1 j'=0 depth=2 path=(24, 22) kinds=H2|L
+b=30 j=29 j'=28 depth=3 path=(0, 30, 32) kinds=H2|L
+b=30 j=29 j'=0 depth=2 path=(34, 32) kinds=H2|L
+b=30 j=3 j'=2 depth=2 path=(36, 32) kinds=H2|L
+b=30 j=1 j'=0 depth=2 path=(34, 32) kinds=H2|L
