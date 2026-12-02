@@ -9422,3 +9422,21 @@ incremental value.
   engines; `792c868` explicit stream; `fa32370` canonicity; `b745995` counter reading; `7364466` Theorem S; `f1809f6`
   companion at window 40; plan/spec amendments `cda2d18`, `ea94007`, `7c57c9c`, `16218e2`, `22f7c4e`, `621dda0`. Write-up:
   notes §24, CONJECTURES, STATUS. C30, C31 open.
+
+## 2026-12-02 — Stage 429: the 16-leaf row closes
+
+- Over-budget side first: all 7,994 refuted for periods 1–8 (fast family 1,820, budget closer 6,174, period-1 pass
+  all 7,994). Deep examination (7,411 s): 7,501 of the 8,295 survivors separate at 10,000; 794 open — 611 period 4,
+  165 period 3, 11 period 5, 4 period 8, 3 period 2; no new period. Jump locator: size jumps in all 794, 5,948 pair
+  specs (every position of the first two jump blocks, the §22 rule).
+- Pairs run (`stage425_pairs_16.out`, 28 workers, ≈ 10 h wall, 276 CPU-hours): 1,779 separate, 4,169 agree to
+  400,000. 793 of 794 terms close; fastest pair median 24,496, max 273,155 (four terms at the §17 second-jump depth).
+  28 distinct depths, 15 old (774 terms), 13 new (19 terms); most of the new shallow ones are the 11-leaf sawtooth
+  core `w` applied to a 16-leaf argument.
+- One hold-out, `S (S (S (S S))) (S (S S)) (S S) (S (S (S (S S))) S)` (s=33, p=3, cycles of 5, 6, 7, … blocks): only
+  one jump block inside the locator's 60 items, three pairs, all agree to 400,000 at window 12. Window 40 at 400,000: still agree (≈ 1,000 s
+  each). Default window at 4,000,000: `(42, 45)` SEPARATES at node 609,297 (277 s) — the deepest separation of any
+  row. Not a window effect (2-leaf-layer towers of height 4–8, the 14-leaf companion's family); a depth effect.
+- 16-leaf row CLOSED; the row programme ends here (Stage 430 decision). Notes §25; the remaining 4M and within-cycle
+  runs on lefford get an addendum when they finish. C30/C31 open; next: the 2-leaf-layer sawtooths as a Theorem-S
+  instance.

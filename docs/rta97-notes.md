@@ -1023,3 +1023,62 @@ companion `S (S (S S) (S S)) (S S S) (S (S S) (S S))`: at window 40 / horizon 40
 timeout before reporting (`probes/stage430_comp14.out`). Its separation mechanism is not the window and is still
 unexplained; the invariant above is the tool to try. C31 (no reduct-spiral) and C30 (INF-completeness) are open in
 general; for `T₀` the recurrence route to a C30 counterexample — the only one known — is now closed.
+
+## 25. The 16-leaf row: 794 open sawtooths, the last census (Stage 429)
+
+**Census.** `stage416_verify.py 16 28 300 1000` on lefford, 983,082 s (11.4 days, one checkpoint-resume after the
+2026-11-08 kill): 3,574,352 head-divergent terms; 685,534 literal repeats; 158,455 coarse-periodic candidates;
+**8,295 lazy-periodic survivors** at budget 1,000; **7,994 over budget** (`stage416_verify_16.out`). Every column is
+≈ 3.8× the 15-leaf one. By the decision of §23 this is the last row census.
+
+**Over-budget terms.** All 7,994 fail Theorem C for periods 1–8: the fast-family pass refutes 1,820 outright, the
+budget closer the remaining 6,174 at i < 12, budget 2,000, and the period-1 pass refutes all 7,994 by an adjacent
+pair (`stage422_fastfamily_16.out`, `stage425_budget_16.out`, `stage423_period1_16.out`).
+
+**Deep examination.** Of the 8,295 survivors, 7,501 separate at budget 10,000 and **794 stay open**
+(`stage422_deep_16.out`, 7,411 s): 611 of period 4, 165 of period 3, 11 of period 5, 4 of period 8 and 3 of period 2 —
+the five periods of §22 and no new one. The jump locator finds size jumps in every one of the 794
+(`stage425_jumps_16.out`): all are sawtooth countdowns refilling larger each cycle, and with the corrected rule of §22
+it emits every position of the first two jump blocks, 5,948 pairs in all.
+
+**The pairs.** `stage423_pairs.py 16 28 400 400000` over the 5,948 pairs (`stage425_pairs_16.out`; 276 CPU-hours,
+≈ 10 h on 28 workers): 1,779 separate and 4,169 agree to 400,000 nodes. **793 of the 794 terms have a separated pair
+`(i, i+p)` with `i ≥ s`.** Their fastest pair separates at a median of 24,496 nodes and at most 273,155 — four terms,
+the §17 second-jump depth — and the position that separates fastest is stream-specific exactly as in §22:
+
+| fastest pair's size rank within its block | period 2 | period 3 | period 4 | period 5 | period 8 |
+|---|---|---|---|---|---|
+| smallest | 3 | 85 | 8 | 10 | — |
+| second | — | 79 | 11 | — | — |
+| third | — | — | 592 | 1 | 4 |
+
+**Re-wrapping, again.** 410 terms separate at node 24,496, 167 at 24,003, 71 at 24,363, 57 at 25,183, 18 at 2,315, 11
+at 26,091, 10 at 18,351, 5 at 18,632, 4 each at 25,731, 2,022, 19,023, 144 and 273,155, 3 each at 43,361, 21,921 and
+20,511, and twelve depths carried by one or two terms. Twenty-eight distinct depths for 793 terms, of which fifteen
+appeared in rows 13–15 (they account for 774 terms) and thirteen are new (19 terms): 688, 749, 1,163, 1,166, 1,198,
+1,199, 2,022, 3,910, 19,515, 20,531, 27,309, 44,205 and 46,107. Ten of the twelve terms at the new shallow depths
+(688–3,910) have the form `S (S (S S)) (S (S S)) (S S) (·)` or `S (S (S (S S)) (S (S S))) (·) (S S)` — the 11-leaf
+sawtooth's core `w = S (S (S S)) (S (S S))` of §24 applied to a 16-leaf argument — and their countdowns separate at
+the first jump block in a few hundred nodes. At most thirteen new streams; the window-12 depth is a property of the
+stream, not of the wrapper (§23).
+
+**The one hold-out.** `S (S (S (S S))) (S (S S)) (S S) (S (S (S (S S))) S)` (s = 33, p = 3) is a period-3 countdown
+with cycles of 5, 6, 7, 8, … blocks, block sizes `178, 98, 45 | 252, 136, 59 | …` refilling +26 on the large item.
+Its first jump block after `s` is the only one inside the locator's 60 items, so it received three pairs,
+`(40, 43)`, `(41, 44)`, `(42, 45)`, and all three agree to 400,000 nodes under the default 12-item window
+(142–223 s each). At window 40 / horizon
+400 they agree too (`stage425_pairs16w.out`, ≈ 1,000 s each). Its items are 2-leaf-layer towers,
+`S S (S S (… (S (S S) (S S))))` of heights 4–8 — the family of the 14-leaf period-5 companion of §21 and §24, whose
+refill pair also resisted 4,000,000 nodes at window 40 — so the window is not the obstacle for this family. The budget
+is: at the default window with budget 4,000,000 the pair `(42, 45)` — the smallest item of the last block of the
+5-block cycle against the smallest of the first block of the 6-block cycle, the §21 position — **separates at node
+609,297** (`stage425_pairs16w12_4m.out`, 277 s), the deepest separation of any row and 2.2× the §17 second-jump
+depth. (The remaining jump pairs at 4,000,000 under both windows and six within-cycle pairs at window 40 were still
+running when this was written; see the addendum.)
+
+**Verdict.** By Theorem C (`IsStream.no_recurrence_of_not_joinable`) every lazy-periodic candidate `(s, p)` at 16
+leaves is refuted by a separated pair `(i, i+p)` with `i ≥ s`: **the 16-leaf row is closed with no engine
+recurrence**, and with it the row programme ends (decision of §23). The recurrence route to a C30 counterexample has
+now been tested on every candidate through 16 leaves and found nothing; C30 and C31 remain open, and Theorem S (§24)
+is the shape of what replaces the censuses: the 2-leaf-layer family that produced this row's hold-out and the 14-leaf
+companion is its next instance.

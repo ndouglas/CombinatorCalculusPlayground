@@ -10869,3 +10869,20 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    The §23 coverage gap is closed for `T₀`.
  · Open: the 2-leaf-layer sawtooths (the 14-leaf period-5 companion `(26,31)` agrees to 4M at window 40; the window-100
    pass timed out at 20,000 s); C31 and C30 open in general — for `T₀` the recurrence route is closed. Notes §24.
+
+### Stage 429 (closure): THE 16-LEAF ROW IS CLOSED — THE LAST ROW
+
+ · Over budget: all 7,994 refuted for periods 1–8 (`stage422_fastfamily_16.out` 1,820; `stage425_budget_16.out`
+   6,174; `stage423_period1_16.out` all 7,994 by an adjacent pair).
+ · Survivors: 7,501 of 8,295 separate at budget 10,000; 794 open sawtooths (periods 4/3/5/8/2: 611/165/11/4/3), jumps
+   in every one (`stage422_deep_16.out`, `stage425_jumps_16.out`). All-positions comparison of the first two jump
+   blocks, 5,948 pairs at 400,000 nodes (`stage425_pairs_16.out`): 1,779 separate, 4,169 agree; 793 terms close
+   (fastest pair median 24,496, max 273,155), the separating position stream-specific as in Stage 428 (period 4: the
+   third item in 592 of 611; period 3: smallest 85 / second 79). 28 distinct depths; 15 seen in rows 13–15 (774 terms),
+   13 new (19 terms, mostly `w (S S) (·)` and `S w (·) (S S)` with `w` the 11-leaf sawtooth core of Stage 431).
+ · The hold-out `S (S (S (S S))) (S (S S)) (S S) (S (S (S (S S))) S)` (s=33, p=3): three pairs agree to 400,000 at
+   window 12. Window 40 at 400,000: still agree. Default window at 4,000,000: `(42, 45)` separates at node **609,297**
+   (`stage425_pairs16w12_4m.out`) — a depth effect, not a window effect (2-leaf-layer towers of height 4–8, the
+   14-leaf period-5 companion's family).
+ · By Theorem C every lazy-periodic candidate at 16 leaves is refuted: **the 16-leaf row is closed with no engine
+   recurrence**; the recurrence route is exhausted through 16 leaves. Notes §25. C30, C31 open; no row census follows (decision of Stage 430).

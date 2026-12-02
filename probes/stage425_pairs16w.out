@@ -1,0 +1,6 @@
+3 pairs, K=400, budget 400000
+AGREE S (S (S (S S))) (S (S S)) (S S) (S (S (S (S S))) S) (41, 44) sizes 98/136: ('agree', 400000) 979s
+AGREE S (S (S (S S))) (S (S S)) (S S) (S (S (S (S S))) S) (40, 43) sizes 178/252: ('agree', 400000) 980s
+AGREE S (S (S (S S))) (S (S S)) (S S) (S (S (S (S S))) S) (42, 45) sizes 45/59: ('agree', 400000) 1005s
+done
+exit 0
