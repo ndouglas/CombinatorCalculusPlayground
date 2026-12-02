@@ -6,7 +6,7 @@ Detailed plan: `docs/superpowers/plans/2026-12-01-sawtooth-theorem.md`; design: 
 **Goal**: Tested parametric dynamics of the `T₀` engine; the first-difference path for same-cycle items.
 **Success Criteria**: `test_stage431_engine.py` (6 tests) and `test_stage431_reading.py` pass; `stage431_reading.out` has a `PATH-SUMMARY`.
 **Tests**: as listed in the plan.
-**Status**: Not Started
+**Status**: Complete
 
 ## Stage 2: Head normalisation and kind invariants (Tasks 3–4)
 **Goal**: `Universality/HeadNorm.lean`: `headSteps_of_hnf`, `NoHnf.of_headInvariant`, `hnf2_of_joinable`, `NoHnf.of_joinable`, `not_joinable_of_noHnf_hnf2`, audit-pinned.
