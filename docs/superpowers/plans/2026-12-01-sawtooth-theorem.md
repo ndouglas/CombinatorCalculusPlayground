@@ -41,7 +41,7 @@
 
 **Interfaces:**
 - Consumes: `stage416_hc.app, S, head_step, spine, show`; `stage417_decreasing.parse`.
-- Produces: `W`, `tower(n, x)`, `sawA(k, b)`, `sawR(b)`, `sawItem(j, b)`, `sawItemR(b)` (all hash-consed terms, `b`-indexing as in Global Constraints); `head_steps(t, n) -> term` (n head steps, raises if an hnf is hit); `predicted_stream(n_items) -> list[term]` (bottom first: six prefix items then cycles `b = 0, 1, 2, …` each contributing `sawItem (b-1) b … sawItem 0 b, sawItemR b` — cycle `b` has `b+1` items; cycle 0 is just `sawItemR 0`); `PREFIX_ITEMS` (the six concrete prefix items, bottom first); `lean_literal(t) -> str` (renders a term as Lean, `app (app S S) S` style, using `S`/`app`).
+- Produces: `W`, `tower(n, x)`, `sawA(k, b)`, `sawR(b)`, `sawItem(j, b)`, `sawItemR(b)` (all hash-consed terms, `b`-indexing as in Global Constraints); `head_steps(t, n) -> term` (n head steps, raises if an hnf is hit); `predicted_stream(n_items) -> list[term]` (bottom first: six prefix items then cycles `b = 1, 2, …` each contributing `sawItem (b-1) b … sawItem 0 b, sawItemR b` — cycle `b` has `b+1` items; there is no cycle 0: `sawR 0` steps straight to `sawA 1 1` without emitting an item); `PREFIX_ITEMS` (the six concrete prefix items, bottom first); `lean_literal(t) -> str` (renders a term as Lean, `app (app S S) S` style, using `S`/`app`).
 
 - [ ] **Step 1: Write the failing tests**
 
