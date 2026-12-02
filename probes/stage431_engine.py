@@ -42,6 +42,20 @@ def head_steps(t, n):
 
 PREFIX_ITEMS = H.spine(head_steps(T0, 26))[-6:][::-1]   # bottom first
 
+def prefix_engines():
+    """[(s_m, engine_m) for m = 0..5]: s_m is the first head step of T0 at which the bottom m spine arguments are
+    PREFIX_ITEMS[:m] (bottom first); engine_m is that reduct with those m arguments removed (engine_0 = T0)."""
+    out = []
+    for m in range(6):
+        for s in range(0, 28):
+            sp = H.spine(head_steps(T0, s))
+            if m == 0 or (len(sp) >= m and sp[-m:][::-1] == PREFIX_ITEMS[:m]):
+                out.append((s, H.unspine(sp[:-m]) if m else head_steps(T0, s)))
+                break
+        else:
+            raise ValueError(f"no step puts item {m} in place")
+    return out
+
 def predicted_stream(n_items):
     # the prefix ends at sawR(0), whose refill goes straight to sawA(1, 1): cycle 0 emits no items, so cycles start at b = 1
     out = list(PREFIX_ITEMS)
@@ -70,3 +84,6 @@ if __name__ == '__main__':
     print("PREFIX_ITEMS (Lean, bottom first):")
     for i, t in enumerate(PREFIX_ITEMS):
         print(f"  {i}: {lean_literal(t)}")
+    print("PREFIX_ENGINES (Lean; m, s_m, engine above item m):")
+    for m, (s_m, e) in enumerate(prefix_engines()):
+        print(f"  {m}: s_{m} = {s_m}: {lean_literal(e)}")

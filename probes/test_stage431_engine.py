@@ -41,3 +41,15 @@ def test_predicted_stream_matches_concrete_stream():
 
 def test_lean_literal_round_trip():
     assert E.lean_literal(H.app(H.S, H.app(H.S, H.S))) == "app S (app S S)"
+
+def test_prefix_engines_chain():
+    eng = E.prefix_engines()
+    assert eng[0] == (0, T0)
+    for m in range(6):   # at step s_m the reduct is engine_m over the first m items
+        s_m, e = eng[m]
+        assert E.head_steps(T0, s_m) == H.unspine([*H.spine(e), *E.PREFIX_ITEMS[:m][::-1]])
+    for m in range(5):
+        (s0, e0), (s1, e1) = eng[m], eng[m + 1]
+        assert E.head_steps(e0, s1 - s0) == H.app(e1, E.PREFIX_ITEMS[m])
+    s5, e5 = eng[5]
+    assert E.head_steps(e5, 27 - s5) == H.app(E.sawA(1, 1), E.PREFIX_ITEMS[5])
