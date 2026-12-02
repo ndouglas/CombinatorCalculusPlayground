@@ -24,7 +24,7 @@ Plan: `docs/superpowers/plans/2026-12-02-symbolic-certificates.md`; design: `doc
 **Goal**: `Universality/Certificates.lean` — `sKind`, `Cert`, `wAlts`, `checkCert`, `σc`, `checkCert_sound`.
 **Success Criteria**: `checkCert_sound`, `not_joinable_hnf_arity`, `joinable_hnf_args` proved and pinned.
 **Tests**: `lake build`; `Audit.lean`.
-**Status**: Not Started
+**Status**: Complete
 
 ## Stage 5: y-instances
 **Goal**: `Universality/Sawtooth2Y.lean` (generated) — `Layer2Round`/`Layer2Slots` for the 39 certified `y` by `decide`.

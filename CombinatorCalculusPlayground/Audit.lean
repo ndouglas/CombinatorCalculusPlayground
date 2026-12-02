@@ -23,6 +23,7 @@ import CombinatorCalculusPlayground.Universality.HeadNorm
 import CombinatorCalculusPlayground.Universality.Sawtooth
 import CombinatorCalculusPlayground.Universality.Sawtooth2
 import CombinatorCalculusPlayground.Universality.Symbolic
+import CombinatorCalculusPlayground.Universality.Certificates
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -1834,3 +1835,10 @@ import CombinatorCalculusPlayground.Universality.Symbolic
 #guard_msgs in #print axioms subst_sapps
 /-- info: 'subst_srename' depends on axioms: [propext] -/
 #guard_msgs in #print axioms subst_srename
+-- Stage 434: the six-rule mismatch certificate checker is sound — a checked certificate refutes convertibility for every admissible valuation of the atoms; hnf arity and hnf arguments are conversion invariants (`Universality/Certificates.lean`).
+/-- info: 'checkCert_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms checkCert_sound
+/-- info: 'not_joinable_hnf_arity' depends on axioms: [propext] -/
+#guard_msgs in #print axioms not_joinable_hnf_arity
+/-- info: 'joinable_hnf_args' depends on axioms: [propext] -/
+#guard_msgs in #print axioms joinable_hnf_args

@@ -226,7 +226,7 @@ private theorem Step.app_app_S {a b v : Term} (h : app (app S a) b ⟶ v) :
   | appR s => exact ⟨a, _, rfl, Steps.refl _, Steps.tail s (Steps.refl _)⟩
 
 /-- Reducts of `S` are `S`. -/
-private theorem Steps.S_shape {v : Term} (h : S ⟶* v) : v = S := by
+theorem Steps.S_shape {v : Term} (h : S ⟶* v) : v = S := by
   cases h with
   | refl => rfl
   | tail s _ => exact (Step.not_S s).elim

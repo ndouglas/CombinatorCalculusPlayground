@@ -1,0 +1,562 @@
+--! # Stage 434: mismatch certificates and their soundness
+-- A mismatch certificate refutes the convertibility of two symbolic terms for EVERY admissible
+-- valuation of their atoms. Atoms `var 0` (`Z`) and `var 1` (`Z'`) stand for head-divergent
+-- K-free terms; a `W`-atom `var v` (`v ≥ 2`) stands for `saw2W (b − k) y Z` (`v = 2 + 2k`) or
+-- `saw2W (b' − k) y Z'` (`v = 3 + 2k`), the certificate valuation `σc`. The checker `checkCert`
+-- head-normalises both sides symbolically (`sKind`, a symbolic head step is a head step of every
+-- instance) and applies one of six rules:
+-- * `arity`: both sides head-normalise to `S` with different numbers of arguments;
+-- * `hnfVsDiv`: one side is an `S`-hnf, the other has an atom at its head (every atom is head-divergent);
+-- * `hnfArg i c`: both are `S`-hnfs of one arity; `c` refutes the `i`-th arguments;
+-- * `peel i c`: both have atoms at the head; aligning the shorter argument list with the tail of
+--   the longer, `c` refutes the `i`-th aligned arguments (block peeling under head-divergent heads);
+-- * `unfoldL cs` / `unfoldR cs`: the head atom of one side is a `W`-atom; its value head-reduces to
+--   the engine atom applied to one of the alternatives (`wAlts`: the successor round, and for
+--   `k ≥ 1` also the zero tower `saw2W_zero`), and `cs` refutes every alternative.
+-- `checkCert_sound` turns a checked certificate into non-convertibility. The Python twin is
+-- `check_cert` of `probes/stage434_certs.py`.
+import CombinatorCalculusPlayground.Universality.Symbolic
+
+open Term
+
+/-- The symbolic head normal form of a term: `hnf k args` is `S` applied to `k ≤ 2` arguments,
+`div h args` is the atom `var h` applied to `args`. -/
+inductive SKind
+  | hnf (k : Nat) (args : List STerm)
+  | div (h : Nat) (args : List STerm)
+  deriving DecidableEq, Repr
+
+/-- Symbolic head normalisation with fuel: fuel `n` allows up to `n − 1` head steps (fuel `0` gives
+`none`). An atom at the spine head gives `div`, `S` with at most two arguments gives `hnf`,
+otherwise one symbolic head step. -/
+def sKind : Nat → STerm → Option SKind
+  | 0, _ => none
+  | n + 1, t =>
+    match sspine t with
+    | (.var h, args) => some (.div h args)
+    | (.S, args) =>
+      if args.length ≤ 2 then some (.hnf args.length args)
+      else match sHeadStep? t with
+        | some u => sKind n u
+        | none => none
+    | (.app _ _, _) => none
+
+/-- A mismatch certificate (six rules, see the file header). -/
+inductive Cert
+  | arity
+  | hnfVsDiv
+  | hnfArg (i : Nat) (c : Cert)
+  | peel (i : Nat) (c : Cert)
+  | unfoldL (cs : List Cert)
+  | unfoldR (cs : List Cert)
+  deriving Repr
+
+/-- The unfolding alternatives of the `W`-atom `var v` (`v ≥ 2`, `k = (v − 2) / 2`): its engine
+atom `v % 2` and the argument lists it may head-reduce to under the engine atom — the successor
+round `succ` (`lsym` with `0 ↦ v % 2`, `1 ↦ v + 2`) and, for `k ≥ 1`, the zero tower
+`[A₁, A₂]` (`saw2W_zero`). `none` for a non-`W` atom. -/
+def wAlts (ysym : STerm) (lsym : List STerm) (v : Nat) : Option (Nat × List (List STerm)) :=
+  if v < 2 then none else
+    let succ := lsym.map (srename (fun n => if n = 0 then v % 2 else if n = 1 then v + 2 else n))
+    let A₁ : STerm := .app (.app ysym (.app (.app .S .S) ysym)) (.var (v % 2))
+    let A₂ : STerm := .app (.app ysym (.var (v % 2))) A₁
+    if (v - 2) / 2 = 0 then some (v % 2, [succ]) else some (v % 2, [[A₁, A₂], succ])
+
+mutual
+/-- The certificate checker: does `c` refute the convertibility of `x` and `x'`? The fuel bounds
+the number of `peel`/`unfold` steps along a branch (fuel `0` forbids them); `sKind` runs with
+fuel `200`. -/
+def checkCert (ysym : STerm) (lsym : List STerm) (fuel : Nat) (x x' : STerm) : Cert → Bool
+  | .arity =>
+    match sKind 200 x, sKind 200 x' with
+    | some (.hnf k _), some (.hnf k' _) => k != k'
+    | _, _ => false
+  | .hnfVsDiv =>
+    match sKind 200 x, sKind 200 x' with
+    | some (.hnf _ _), some (.div _ _) => true
+    | some (.div _ _), some (.hnf _ _) => true
+    | _, _ => false
+  | .hnfArg i c =>
+    match sKind 200 x, sKind 200 x' with
+    | some (.hnf k as), some (.hnf k' as') =>
+      k == k' && decide (i < k) && checkCert ysym lsym fuel (as.getD i .S) (as'.getD i .S) c
+    | _, _ => false
+  | .peel i c =>
+    match fuel, sKind 200 x, sKind 200 x' with
+    | f + 1, some (.div _ as), some (.div _ as') =>
+      decide (i < min as.length as'.length) &&
+        checkCert ysym lsym f ((as.drop (as.length - min as.length as'.length)).getD i .S)
+          ((as'.drop (as'.length - min as.length as'.length)).getD i .S) c
+    | _, _, _ => false
+  | .unfoldL cs =>
+    match fuel, sKind 200 x, sKind 200 x' with
+    | f + 1, some (.div v as), some _ =>
+      match wAlts ysym lsym v with
+      | some (e, alts) => checkAlts ysym lsym f true e as x' alts cs
+      | none => false
+    | _, _, _ => false
+  | .unfoldR cs =>
+    match fuel, sKind 200 x, sKind 200 x' with
+    | f + 1, some _, some (.div v as) =>
+      match wAlts ysym lsym v with
+      | some (e, alts) => checkAlts ysym lsym f false e as x alts cs
+      | none => false
+    | _, _, _ => false
+
+/-- Every alternative `alt` is refuted by its certificate: `sapps (var e) (alt ++ args)` against
+the other side `other` (on the right if `left`, else on the left); the lists have equal length. -/
+def checkAlts (ysym : STerm) (lsym : List STerm) (fuel : Nat) (left : Bool) (e : Nat)
+    (args : List STerm) (other : STerm) : List (List STerm) → List Cert → Bool
+  | [], [] => true
+  | alt :: alts, c :: cs =>
+    (if left then checkCert ysym lsym fuel (sapps (.var e) (alt ++ args)) other c
+      else checkCert ysym lsym fuel other (sapps (.var e) (alt ++ args)) c) &&
+      checkAlts ysym lsym fuel left e args other alts cs
+  | _, _ => false
+end
+
+/-- The certificate valuation: `0 ↦ Z`, `1 ↦ Z'`, `2 + 2k ↦ saw2W (b − k) y Z`,
+`3 + 2k ↦ saw2W (b' − k) y Z'`. -/
+def σc (y : Term) (b b' : Nat) (Z Z' : Term) : Nat → Term
+  | 0 => Z
+  | 1 => Z'
+  | n + 2 => if n % 2 = 0 then saw2W (b - n / 2) y Z else saw2W (b' - n / 2) y Z'
+
+-- Smoke tests: the hold-out's `d = 1` certificate is accepted at fuel 7, rejected at fuel 1 (one
+-- unfold leaves no fuel for the peel), and a wrong leaf rule is rejected.
+section
+private def holdSym : STerm := .app (.app .S (.app .S (.app .S (.app .S .S)))) .S
+private def holdLsym : List STerm := [(.var 1), (.app (.app (.var 0) (.app .S (.var 0))) (.var 1)), (.app (.app (.app (.var 0) (.app .S (.var 0))) (.app (.app .S (.var 0)) (.app (.var 0) (.app .S (.var 0))))) (.var 1))]
+example : checkCert holdSym holdLsym 7 (.var 2) (.app (.app (.var 1) (.app .S (.var 1))) (.var 3))
+    (.unfoldL [(.peel 0 .hnfVsDiv)]) = true := by decide
+example : checkCert holdSym holdLsym 1 (.var 2) (.app (.app (.var 1) (.app .S (.var 1))) (.var 3))
+    (.unfoldL [(.peel 0 .hnfVsDiv)]) = false := by decide
+example : checkCert holdSym holdLsym 7 (.var 2) (.app (.app (.var 1) (.app .S (.var 1))) (.var 3))
+    (.unfoldL [(.peel 0 .arity)]) = false := by decide
+end
+
+/-! ## Symbolic head normalisation is sound -/
+
+/-- An `hnf` kind is a head reduction of every instance to `S` under the instantiated arguments. -/
+theorem sKind_hnf_sound {σ : Nat → Term} {fuel : Nat} {t : STerm} {k : Nat} {args : List STerm}
+    (h : sKind fuel t = some (.hnf k args)) :
+    k ≤ 2 ∧ args.length = k ∧ HeadSteps (subst σ t) (apps S (args.map (subst σ))) := by
+  induction fuel generalizing t with
+  | zero => simp [sKind] at h
+  | succ n ih =>
+    rcases hs : sspine t with ⟨_ | hd | _, as⟩
+    · simp only [sKind, hs] at h
+      split at h
+      · simp only [Option.some.injEq, SKind.hnf.injEq] at h
+        obtain ⟨rfl, rfl⟩ := h
+        refine ⟨by omega, rfl, ?_⟩
+        rw [subst_sspine σ t, hs]
+        exact HeadSteps.refl _
+      · split at h
+        · rename_i u hu
+          obtain ⟨h1, h2, h3⟩ := ih h
+          exact ⟨h1, h2, HeadSteps.tail (sHeadStep?_sound hu) h3⟩
+        · simp at h
+    · simp [sKind, hs] at h
+    · simp [sKind, hs] at h
+
+/-- A `div` kind is a head reduction of every instance to the atom's value under the instantiated
+arguments. -/
+theorem sKind_div_sound {σ : Nat → Term} {fuel : Nat} {t : STerm} {h : Nat} {args : List STerm}
+    (hk : sKind fuel t = some (.div h args)) :
+    HeadSteps (subst σ t) (apps (σ h) (args.map (subst σ))) := by
+  induction fuel generalizing t with
+  | zero => simp [sKind] at hk
+  | succ n ih =>
+    rcases hs : sspine t with ⟨_ | hd | _, as⟩
+    · simp only [sKind, hs] at hk
+      split at hk
+      · simp at hk
+      · split at hk
+        · rename_i u hu
+          exact HeadSteps.tail (sHeadStep?_sound hu) (ih hk)
+        · simp at hk
+    · simp only [sKind, hs, Option.some.injEq, SKind.div.injEq] at hk
+      obtain ⟨rfl, rfl⟩ := hk
+      rw [subst_sspine σ t, hs]
+      exact HeadSteps.refl _
+    · simp [sKind, hs] at hk
+
+/-! ## Convertibility of `S`-head normal forms -/
+
+/-- The reducts of an `S`-hnf `S a₁ ⋯ a_k` (`k ≤ 2`) are `S a₁' ⋯ a_k'` with `aᵢ ⟶* aᵢ'`. -/
+theorem Steps.apps_S_shape {as : List Term} {w : Term} (ha : as.length ≤ 2) (h : apps S as ⟶* w) :
+    ∃ cs, w = apps S cs ∧ StepsList as cs := by
+  match as, ha with
+  | [], _ => exact ⟨[], Steps.S_shape h, StepsList.nil⟩
+  | [a], _ =>
+    obtain ⟨a', rfl, ha'⟩ := Steps.app_S_shape h
+    exact ⟨[a'], rfl, StepsList.cons ha' StepsList.nil⟩
+  | [a, b], _ =>
+    obtain ⟨a', b', rfl, ha', hb'⟩ := Steps.hnf2_shape h
+    exact ⟨[a', b'], rfl, StepsList.cons ha' (StepsList.cons hb' StepsList.nil)⟩
+  | _ :: _ :: _ :: _, ha => simp at ha
+
+/-- `S`-hnfs are determined by their arguments. -/
+theorem apps_S_inj {cs ds : List Term} (hc : cs.length ≤ 2) (hd : ds.length ≤ 2)
+    (h : apps S cs = apps S ds) : cs = ds := by
+  rcases cs with _ | ⟨a, _ | ⟨a₂, _ | ⟨_, _⟩⟩⟩ <;> rcases ds with _ | ⟨d, _ | ⟨d₂, _ | ⟨_, _⟩⟩⟩ <;>
+    simp_all [apps]
+
+/-- Two argument lists reducing item-wise to one list are item-wise convertible. -/
+theorem JoinList.of_stepsList {as bs cs : List Term} (h₁ : StepsList as cs) (h₂ : StepsList bs cs) :
+    JoinList as bs := by
+  induction h₁ generalizing bs with
+  | nil => cases h₂; exact JoinList.nil
+  | cons ha _ ih =>
+    cases h₂ with
+    | cons hb h₂' => exact JoinList.cons ⟨_, ha, hb⟩ (ih h₂')
+
+/-- **Hnf arity is a conversion invariant**: `S`-hnfs with different numbers of arguments are not
+convertible. -/
+theorem not_joinable_hnf_arity {as bs : List Term} (ha : as.length ≤ 2) (hb : bs.length ≤ 2)
+    (hne : as.length ≠ bs.length) : ¬ Joinable (apps S as) (apps S bs) := by
+  rintro ⟨w, h₁, h₂⟩
+  obtain ⟨cs, rfl, hcs⟩ := Steps.apps_S_shape ha h₁
+  obtain ⟨ds, hw, hds⟩ := Steps.apps_S_shape hb h₂
+  have := apps_S_inj (hcs.length_eq ▸ ha) (hds.length_eq ▸ hb) hw
+  exact hne (by rw [hcs.length_eq, hds.length_eq, this])
+
+/-- Convertible `S`-hnfs of one arity have convertible arguments. -/
+theorem joinable_hnf_args {as bs : List Term} (ha : as.length ≤ 2) (hl : as.length = bs.length)
+    (h : Joinable (apps S as) (apps S bs)) : JoinList as bs := by
+  obtain ⟨w, h₁, h₂⟩ := h
+  obtain ⟨cs, rfl, hcs⟩ := Steps.apps_S_shape ha h₁
+  obtain ⟨ds, hw, hds⟩ := Steps.apps_S_shape (hl ▸ ha) h₂
+  have := apps_S_inj (hcs.length_eq ▸ ha) (hds.length_eq ▸ hl ▸ ha) hw
+  subst this
+  exact JoinList.of_stepsList hcs hds
+
+/-- A head-divergent term is not convertible with a K-free `S`-hnf. -/
+theorem not_joinable_of_noHnf_hnf {t : Term} {as : List Term} (hK : KFree (apps S as)) (ht : NoHnf t)
+    (ha : as.length ≤ 2) : ¬ Joinable t (apps S as) := by
+  intro h
+  have := (NoHnf.of_joinable hK ht h).self
+  rw [spineLength_apps] at this
+  simp only [_root_.spineLength] at this
+  omega
+
+/-! ## The certificate valuation -/
+
+section
+variable {y : Term} {l : Term → Term → List Term} {q : Nat} {b b' : Nat} {Z Z' : Term}
+
+/-- Every atom's value is head-divergent. -/
+theorem σc_noHnf (hR : Layer2Round y l q) (hZ : NoHnf Z) (hZ' : NoHnf Z') (hZk : KFree Z)
+    (hZk' : KFree Z') (n : Nat) : NoHnf (σc y b b' Z Z' n) := by
+  rcases n with _ | _ | n
+  · exact hZ
+  · exact hZ'
+  · simp only [σc]
+    split
+    · exact saw2W_noHnf hR _ hZ hZk
+    · exact saw2W_noHnf hR _ hZ' hZk'
+
+/-- Every atom's value is K-free. -/
+theorem σc_kfree (hR : Layer2Round y l q) (hZk : KFree Z) (hZk' : KFree Z') (n : Nat) :
+    KFree (σc y b b' Z Z' n) := by
+  rcases n with _ | _ | n
+  · exact hZk
+  · exact hZk'
+  · simp only [σc]
+    split
+    · exact saw2W_kfree _ hR.kfree hZk
+    · exact saw2W_kfree _ hR.kfree hZk'
+
+end
+
+/-! ## The rules, for any valuation of head-divergent K-free atoms -/
+
+/-- Convertibility transfers along head reductions of both sides. -/
+theorem Joinable.of_headSteps {t t' u u' : Term} (h : Joinable t t') (ht : HeadSteps t u)
+    (ht' : HeadSteps t' u') : Joinable u u' :=
+  ((Joinable.of_steps ht.steps).symm.trans h).trans (Joinable.of_steps ht'.steps)
+
+/-- `getD` commutes with instantiation (`subst σ .S = S`). -/
+theorem getD_map_subst (σ : Nat → Term) (as : List STerm) (i : Nat) :
+    (as.map (subst σ)).getD i S = subst σ (as.getD i .S) := by
+  simp only [List.getD_eq_getElem?_getD, List.getElem?_map]
+  cases as[i]? <;> rfl
+
+/-- Block peeling with alignment: under head-divergent heads, convertible spines have convertible
+arguments when the shorter argument list is aligned with the tail of the longer. -/
+theorem joinable_aligned {E F : Term} (hE : NoHnf E) (hF : NoHnf F) {as bs : List Term}
+    (h : Joinable (apps E as) (apps F bs)) {i : Nat} (hi : i < min as.length bs.length) :
+    Joinable ((as.drop (as.length - min as.length bs.length)).getD i S)
+      ((bs.drop (bs.length - min as.length bs.length)).getD i S) := by
+  have h' : Joinable (apps (apps E (as.take (as.length - min as.length bs.length)))
+      (as.drop (as.length - min as.length bs.length)))
+      (apps (apps F (bs.take (bs.length - min as.length bs.length)))
+      (bs.drop (bs.length - min as.length bs.length))) := by
+    rw [← apps_append, ← apps_append, List.take_append_drop, List.take_append_drop]
+    exact h
+  have hj := (joinable_apps_of_noHnf (hE.apps _) (hF.apps _) (by simp only [List.length_drop]; omega) h').2
+  exact hj.getD i (by simp only [List.length_drop]; omega)
+
+/-- The alternatives' certificates: every alternative has a certificate in `cs` that checks. -/
+theorem checkAlts_mem {ysym : STerm} {lsym : List STerm} {fuel : Nat} {left : Bool} {e : Nat}
+    {args : List STerm} {other : STerm} : ∀ {alts : List (List STerm)} {cs : List Cert},
+    checkAlts ysym lsym fuel left e args other alts cs = true → ∀ alt ∈ alts, ∃ c ∈ cs,
+      (if left then checkCert ysym lsym fuel (sapps (.var e) (alt ++ args)) other c
+        else checkCert ysym lsym fuel other (sapps (.var e) (alt ++ args)) c) = true
+  | [], _, _, _, ha => by simp at ha
+  | _ :: _, [], h, _, _ => by simp [checkAlts] at h
+  | a :: alts, c :: cs, h, alt, ha => by
+    simp only [checkAlts, Bool.and_eq_true] at h
+    rcases List.mem_cons.mp ha with rfl | ha
+    · exact ⟨c, List.mem_cons_self, h.1⟩
+    · obtain ⟨c', hc', h'⟩ := checkAlts_mem h.2 alt ha
+      exact ⟨c', List.mem_cons_of_mem _ hc', h'⟩
+
+section
+variable {ysym : STerm} {lsym : List STerm} {σ : Nat → Term} {fuel : Nat} {x x' : STerm}
+
+/-- The `arity` rule is sound. -/
+theorem cert_arity_sound (hc : checkCert ysym lsym fuel x x' .arity = true) :
+    ¬ Joinable (subst σ x) (subst σ x') := by
+  rcases hx : sKind 200 x with _ | ⟨k, as⟩ | ⟨v, as⟩ <;>
+    rcases hx' : sKind 200 x' with _ | ⟨k', as'⟩ | ⟨v', as'⟩ <;>
+    simp [checkCert, hx, hx'] at hc
+  obtain ⟨hk, hl, hs⟩ := sKind_hnf_sound (σ := σ) hx
+  obtain ⟨hk', hl', hs'⟩ := sKind_hnf_sound (σ := σ) hx'
+  intro h
+  exact not_joinable_hnf_arity (by simp only [List.length_map]; omega)
+    (by simp only [List.length_map]; omega) (by simp only [List.length_map]; omega)
+    (h.of_headSteps hs hs')
+
+/-- The `hnfVsDiv` rule is sound. -/
+theorem cert_hnfVsDiv_sound (hσN : ∀ n, NoHnf (σ n)) (hσK : ∀ n, KFree (σ n))
+    (hc : checkCert ysym lsym fuel x x' .hnfVsDiv = true) : ¬ Joinable (subst σ x) (subst σ x') := by
+  rcases hx : sKind 200 x with _ | ⟨k, as⟩ | ⟨v, as⟩ <;>
+    rcases hx' : sKind 200 x' with _ | ⟨k', as'⟩ | ⟨v', as'⟩ <;>
+    simp [checkCert, hx, hx'] at hc
+  · obtain ⟨hk, hl, hs⟩ := sKind_hnf_sound (σ := σ) hx
+    have hs' := sKind_div_sound (σ := σ) hx'
+    intro h
+    exact not_joinable_of_noHnf_hnf ((subst_kfree hσK x).of_steps hs.steps) ((hσN v').apps _)
+      (by simp only [List.length_map]; omega) (h.of_headSteps hs hs').symm
+  · have hs := sKind_div_sound (σ := σ) hx
+    obtain ⟨hk', hl', hs'⟩ := sKind_hnf_sound (σ := σ) hx'
+    intro h
+    exact not_joinable_of_noHnf_hnf ((subst_kfree hσK x').of_steps hs'.steps) ((hσN v).apps _)
+      (by simp only [List.length_map]; omega) (h.of_headSteps hs hs')
+
+/-- The `hnfArg` rule is sound, given its sub-certificate. -/
+theorem cert_hnfArg_sound {i : Nat} {c : Cert}
+    (ih : ∀ x x', checkCert ysym lsym fuel x x' c = true → ¬ Joinable (subst σ x) (subst σ x'))
+    (hc : checkCert ysym lsym fuel x x' (.hnfArg i c) = true) :
+    ¬ Joinable (subst σ x) (subst σ x') := by
+  rcases hx : sKind 200 x with _ | ⟨k, as⟩ | ⟨v, as⟩ <;>
+    rcases hx' : sKind 200 x' with _ | ⟨k', as'⟩ | ⟨v', as'⟩ <;>
+    simp [checkCert, hx, hx'] at hc
+  obtain ⟨⟨rfl, hi⟩, hc⟩ := hc
+  obtain ⟨hk, hl, hs⟩ := sKind_hnf_sound (σ := σ) hx
+  obtain ⟨-, hl', hs'⟩ := sKind_hnf_sound (σ := σ) hx'
+  intro h
+  have hj := joinable_hnf_args (by simp only [List.length_map]; omega)
+    (by simp only [List.length_map]; omega) (h.of_headSteps hs hs')
+  have := hj.getD i (by simp only [List.length_map]; omega)
+  rw [getD_map_subst, getD_map_subst] at this
+  exact ih _ _ hc this
+
+/-- The `peel` rule is sound, given its sub-certificate. -/
+theorem cert_peel_sound (hσN : ∀ n, NoHnf (σ n)) {f i : Nat} {c : Cert}
+    (ih : ∀ x x', checkCert ysym lsym f x x' c = true → ¬ Joinable (subst σ x) (subst σ x'))
+    (hc : checkCert ysym lsym (f + 1) x x' (.peel i c) = true) :
+    ¬ Joinable (subst σ x) (subst σ x') := by
+  rcases hx : sKind 200 x with _ | ⟨k, as⟩ | ⟨v, as⟩ <;>
+    rcases hx' : sKind 200 x' with _ | ⟨k', as'⟩ | ⟨v', as'⟩ <;>
+    simp [checkCert, hx, hx'] at hc
+  obtain ⟨hi, hc⟩ := hc
+  have hs := sKind_div_sound (σ := σ) hx
+  have hs' := sKind_div_sound (σ := σ) hx'
+  intro h
+  have := joinable_aligned (hσN v) (hσN v') (h.of_headSteps hs hs') (i := i)
+    (by simp only [List.length_map]; omega)
+  simp only [List.length_map, ← List.map_drop, getD_map_subst] at this
+  simp only [List.getD_eq_getElem?_getD, List.getElem?_drop] at this
+  exact ih _ _ hc this
+
+/-- The `unfoldL` rule is sound, given the unfolding property of the valuation (`hU`) and the
+alternatives' certificates. -/
+theorem cert_unfoldL_sound {f : Nat} {cs : List Cert}
+    (hU : ∀ v e alts, wAlts ysym lsym v = some (e, alts) →
+      ∃ alt ∈ alts, HeadSteps (σ v) (apps (σ e) (alt.map (subst σ))))
+    (ih : ∀ c ∈ cs, ∀ x x', checkCert ysym lsym f x x' c = true → ¬ Joinable (subst σ x) (subst σ x'))
+    (hc : checkCert ysym lsym (f + 1) x x' (.unfoldL cs) = true) :
+    ¬ Joinable (subst σ x) (subst σ x') := by
+  rcases hx : sKind 200 x with _ | ⟨k, as⟩ | ⟨v, as⟩ <;>
+    rcases hx' : sKind 200 x' with _ | ⟨k', as'⟩ | ⟨v', as'⟩ <;>
+    simp [checkCert, hx, hx'] at hc
+  all_goals
+    rcases hw : wAlts ysym lsym v with _ | ⟨e, alts⟩ <;> simp [hw] at hc
+    obtain ⟨alt, halt, hsteps⟩ := hU v e alts hw
+    obtain ⟨c, hcm, hcc⟩ := checkAlts_mem hc alt halt
+    simp only [if_true] at hcc
+    intro h
+    refine ih c hcm _ _ hcc (h.of_headSteps ?_ (HeadSteps.refl _))
+    rw [subst_sapps, List.map_append, apps_append]
+    exact (sKind_div_sound hx).trans (hsteps.congApps _)
+
+/-- The `unfoldR` rule is sound (the mirror image of `unfoldL`). -/
+theorem cert_unfoldR_sound {f : Nat} {cs : List Cert}
+    (hU : ∀ v e alts, wAlts ysym lsym v = some (e, alts) →
+      ∃ alt ∈ alts, HeadSteps (σ v) (apps (σ e) (alt.map (subst σ))))
+    (ih : ∀ c ∈ cs, ∀ x x', checkCert ysym lsym f x x' c = true → ¬ Joinable (subst σ x) (subst σ x'))
+    (hc : checkCert ysym lsym (f + 1) x x' (.unfoldR cs) = true) :
+    ¬ Joinable (subst σ x) (subst σ x') := by
+  rcases hx : sKind 200 x with _ | ⟨k, as⟩ | ⟨v, as⟩ <;>
+    rcases hx' : sKind 200 x' with _ | ⟨k', as'⟩ | ⟨v', as'⟩ <;>
+    simp [checkCert, hx, hx'] at hc
+  all_goals
+    rcases hw : wAlts ysym lsym v' with _ | ⟨e, alts⟩ <;> simp [hw] at hc
+    obtain ⟨alt, halt, hsteps⟩ := hU v' e alts hw
+    obtain ⟨c, hcm, hcc⟩ := checkAlts_mem hc alt halt
+    simp only [Bool.false_eq_true, if_false] at hcc
+    intro h
+    refine ih c hcm _ _ hcc (h.of_headSteps (HeadSteps.refl _) ?_)
+    rw [subst_sapps, List.map_append, apps_append]
+    exact (sKind_div_sound hx').trans (hsteps.congApps _)
+
+/-- **The checker is sound for any valuation** of head-divergent K-free atoms with the unfolding
+property: by strong induction on the size of the certificate. -/
+theorem checkCert_sound_gen (hσN : ∀ n, NoHnf (σ n)) (hσK : ∀ n, KFree (σ n))
+    (hU : ∀ v e alts, wAlts ysym lsym v = some (e, alts) →
+      ∃ alt ∈ alts, HeadSteps (σ v) (apps (σ e) (alt.map (subst σ)))) :
+    ∀ (N : Nat) (c : Cert), sizeOf c < N → ∀ fuel x x', checkCert ysym lsym fuel x x' c = true →
+      ¬ Joinable (subst σ x) (subst σ x') := by
+  intro N
+  induction N with
+  | zero => intro c h; omega
+  | succ N ih =>
+    intro c hN fuel x x' hc
+    cases c with
+    | arity => exact cert_arity_sound hc
+    | hnfVsDiv => exact cert_hnfVsDiv_sound hσN hσK hc
+    | hnfArg i c => exact cert_hnfArg_sound (ih c (by simp at hN; omega) fuel) hc
+    | peel i c =>
+      cases fuel with
+      | zero => simp [checkCert] at hc
+      | succ f => exact cert_peel_sound hσN (ih c (by simp at hN; omega) f) hc
+    | unfoldL cs =>
+      cases fuel with
+      | zero => simp [checkCert] at hc
+      | succ f =>
+        exact cert_unfoldL_sound hU
+          (fun c hm => ih c (by have := List.sizeOf_lt_of_mem hm; simp at hN; omega) f) hc
+    | unfoldR cs =>
+      cases fuel with
+      | zero => simp [checkCert] at hc
+      | succ f =>
+        exact cert_unfoldR_sound hU
+          (fun c hm => ih c (by have := List.sizeOf_lt_of_mem hm; simp at hN; omega) f) hc
+
+end
+
+/-! ## The unfolding property of the certificate valuation -/
+
+section
+variable {y : Term} {l : Term → Term → List Term} {q : Nat}
+
+/-- The unfolding of one `W`-atom `var v` whose value is `saw2W (B − k) y Zx` (`k = (v − 2) / 2`),
+whose successor atom's value is `saw2W (B − (k + 1)) y Zx` and whose engine atom's value is
+`Zx`: the value head-reduces to `Zx` under one of the alternatives — the successor round
+(`saw2W_succ`, while `B − k ≥ 1`) or the zero tower (`saw2W_zero`, when `B − k = 0`, so `k ≥ 1`). -/
+theorem unfold_core (hR : Layer2Round y l q) {ysym : STerm} (hy : ysym.maxVar = 0)
+    (hy' : subst (fun _ => S) ysym = y) {lsym : List STerm} (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2)
+    (hl : ∀ Z W, l Z W = lsym.map (subst (σ₂ Z W))) {σ : Nat → Term} {v B : Nat} {Zx : Term}
+    (hv : 2 ≤ v) (hB : 1 ≤ B) (hσv : σ v = saw2W (B - (v - 2) / 2) y Zx)
+    (hσv2 : σ (v + 2) = saw2W (B - ((v - 2) / 2 + 1)) y Zx) (hσe : σ (v % 2) = Zx)
+    {e : Nat} {alts : List (List STerm)} (hw : wAlts ysym lsym v = some (e, alts)) :
+    ∃ alt ∈ alts, HeadSteps (σ v) (apps (σ e) (alt.map (subst σ))) := by
+  have hys : subst σ ysym = y := (subst_closed hy σ (fun _ => S)).trans hy'
+  have hsucc : ∀ m, B - (v - 2) / 2 = m + 1 → HeadSteps (σ v) (apps (σ (v % 2))
+      ((lsym.map (srename (fun n => if n = 0 then v % 2 else if n = 1 then v + 2 else n))).map
+        (subst σ))) := by
+    intro m hm
+    have heq : (lsym.map (srename (fun n => if n = 0 then v % 2 else if n = 1 then v + 2 else n))).map
+        (subst σ) = l Zx (saw2W m y Zx) := by
+      rw [hl, List.map_map]
+      apply List.map_congr_left
+      intro t ht
+      simp only [Function.comp_apply, subst_srename]
+      apply subst_eq_of_agree
+      intro n hn
+      have := hlv t ht
+      rcases n with _ | _ | n
+      · simp [σ₂, hσe]
+      · have hm' : B - ((v - 2) / 2 + 1) = m := by omega
+        simp [σ₂, hσv2, hm']
+      · omega
+    rw [hσv, hm, hσe, heq]
+    exact saw2W_succ hR m Zx
+  have hzero : B - (v - 2) / 2 = 0 → HeadSteps (σ v) (apps (σ (v % 2))
+      ([STerm.app (.app ysym (.app (.app .S .S) ysym)) (.var (v % 2)),
+        .app (.app ysym (.var (v % 2))) (.app (.app ysym (.app (.app .S .S) ysym)) (.var (v % 2)))].map
+        (subst σ))) := by
+    intro h0
+    rw [hσv, h0, hσe]
+    simp only [List.map_cons, List.map_nil, subst, hys, hσe]
+    exact saw2W_zero y Zx
+  simp only [wAlts, show ¬ v < 2 by omega, if_false] at hw
+  split at hw
+  · simp only [Option.some.injEq, Prod.mk.injEq] at hw
+    obtain ⟨rfl, rfl⟩ := hw
+    exact ⟨_, List.mem_singleton_self _, hsucc (B - 1) (by omega)⟩
+  · simp only [Option.some.injEq, Prod.mk.injEq] at hw
+    obtain ⟨rfl, rfl⟩ := hw
+    rcases hk : B - (v - 2) / 2 with _ | m
+    · exact ⟨_, List.mem_cons_self, hzero hk⟩
+    · exact ⟨_, List.mem_cons_of_mem _ List.mem_cons_self, hsucc m hk⟩
+
+/-- **The unfolding property of `σc`**: every `W`-atom's value head-reduces to its engine atom's
+value under one of its alternatives (`wAlts`), for tower heights `b, b' ≥ 1`. -/
+theorem σc_unfold (hR : Layer2Round y l q) {ysym : STerm} (hy : ysym.maxVar = 0)
+    (hy' : subst (fun _ => S) ysym = y) {lsym : List STerm} (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2)
+    (hl : ∀ Z W, l Z W = lsym.map (subst (σ₂ Z W))) {b b' : Nat} {Z Z' : Term} (hb : 1 ≤ b)
+    (hb' : 1 ≤ b') (v e : Nat) (alts : List (List STerm)) (hw : wAlts ysym lsym v = some (e, alts)) :
+    ∃ alt ∈ alts, HeadSteps (σc y b b' Z Z' v) (apps (σc y b b' Z Z' e) (alt.map (subst (σc y b b' Z Z')))) := by
+  have hv : 2 ≤ v := by
+    apply Nat.le_of_not_lt
+    intro hlt
+    simp [wAlts, hlt] at hw
+  obtain ⟨n, rfl⟩ : ∃ n, v = n + 2 := ⟨v - 2, by omega⟩
+  have hn2 : n + 2 - 2 = n := by omega
+  rcases Nat.mod_two_eq_zero_or_one n with hn | hn
+  · refine unfold_core hR hy hy' hlv hl (B := b) (Zx := Z) hv hb ?_ ?_ ?_ hw
+    · simp only [σc, hn, if_true, hn2]
+    · have h2 : (n + 2) % 2 = 0 := by omega
+      have h3 : (n + 2) / 2 = n / 2 + 1 := by omega
+      simp only [σc, h2, if_true, h3, hn2]
+    · have h2 : (n + 2) % 2 = 0 := by omega
+      rw [h2]; rfl
+  · refine unfold_core hR hy hy' hlv hl (B := b') (Zx := Z') hv hb' ?_ ?_ ?_ hw
+    · simp only [σc, hn, hn2]; simp
+    · have h2 : (n + 2) % 2 = 1 := by omega
+      have h3 : (n + 2) / 2 = n / 2 + 1 := by omega
+      simp only [σc, h2, h3, hn2]; simp
+    · have h2 : (n + 2) % 2 = 1 := by omega
+      rw [h2]; rfl
+
+end
+
+/-! ## Soundness of the checker -/
+
+/-- **The certificate checker is sound**: a checked certificate refutes the convertibility of the
+two instances, for every admissible valuation `σc y b b' Z Z'` (tower heights `b, b' ≥ 1`,
+head-divergent K-free `Z`, `Z'`), when `ysym` is a closed symbolic `y` and the round list of `y`
+is the instance of `lsym` (in `var 0`, `var 1` only). -/
+theorem checkCert_sound {y : Term} {l : Term → Term → List Term} {q : Nat} (hR : Layer2Round y l q)
+    {ysym : STerm} (hy : ysym.maxVar = 0) (hy' : subst (fun _ => S) ysym = y)
+    {lsym : List STerm} (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2) (hl : ∀ Z W, l Z W = lsym.map (subst (σ₂ Z W)))
+    (fuel : Nat) (c : Cert) (x x' : STerm) (hc : checkCert ysym lsym fuel x x' c = true)
+    (b b' : Nat) (Z Z' : Term) (hb : 1 ≤ b) (hb' : 1 ≤ b') (hZ : NoHnf Z) (hZk : KFree Z)
+    (hZ' : NoHnf Z') (hZk' : KFree Z') :
+    ¬ Joinable (subst (σc y b b' Z Z') x) (subst (σc y b b' Z Z') x') :=
+  checkCert_sound_gen (σc_noHnf hR hZ hZ' hZk hZk') (σc_kfree hR hZk hZk')
+    (σc_unfold hR hy hy' hlv hl hb hb') _ c (Nat.lt_succ_self _) fuel x x' hc
