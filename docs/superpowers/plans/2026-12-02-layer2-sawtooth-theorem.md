@@ -182,12 +182,12 @@ theorem not_joinable_of_noHnf_hnf1 {t u a : Term} (hK : KFree u) (ht : NoHnf t) 
 theorem not_joinable_hnf1_hnf2 {a b c : Term} : ¬ Joinable (app S a) (app (app S b) c)
 
 -- Sawtooth2.lean
-def c2 : Term := app (app S (app S S)) (app S S)
+def saw2c : Term := app (app S (app S S)) (app S S)
 def tower2 : Nat → Term → Term
   | 0, x => x
   | n + 1, x => app (app S S) (tower2 n x)
-def saw2F (j b : Nat) (y : Term) : Term := app (app (tower2 j c2) (tower2 (b+1) c2)) y
-def saw2W (b : Nat) (y Z : Term) : Term := app (app (tower2 b c2) y) Z
+def saw2F (j b : Nat) (y : Term) : Term := app (app (tower2 j saw2c) (tower2 (b+1) saw2c)) y
+def saw2W (b : Nat) (y Z : Term) : Term := app (app (tower2 b saw2c) y) Z
 /-- `y` has the round property with item list `l` of constant length `q ≥ 3`; slot `sW` of the list is `W`
 itself and slot `sH` is `Z` applied to a fixed list `g Z W` of length `r`. -/
 structure Layer2Round (y : Term) (l : Term → Term → List Term) (q : Nat) where
@@ -206,11 +206,11 @@ structure Layer2Round (y : Term) (l : Term → Term → List Term) (q : Nat) whe
   g_length : ∀ Z W, (g Z W).length = r
 theorem tower2_succ (n : Nat) (x : Term) : tower2 (n+1) x = app (app S S) (tower2 n x)   -- rfl
 theorem saw2F_step (j b : Nat) (y : Term) :
-    HeadStep (saw2F (j+1) b y) (app (app (app S (tower2 (b+1) c2)) (app (tower2 j c2) (tower2 (b+1) c2))) y)
+    HeadStep (saw2F (j+1) b y) (app (app (app S (tower2 (b+1) saw2c)) (app (tower2 j saw2c) (tower2 (b+1) saw2c))) y)
 theorem saw2F_round_eng (j b : Nat) (y : Term) :
     HeadSteps (saw2F (j+1) b y) (app (app y (saw2F j b y)) (saw2W b y (saw2F j b y)))      -- 4 head steps
 theorem saw2F_reset (b : Nat) (y : Term) : HeadStep (saw2F 0 b y) (saw2F (b+2) (b+1) y)
-theorem c2_kfree : KFree c2
+theorem saw2c_kfree : KFree saw2c
 theorem tower2_kfree {x : Term} (hx : KFree x) (n : Nat) : KFree (tower2 n x)
 theorem saw2F_kfree (j b : Nat) {y : Term} (hy : KFree y) : KFree (saw2F j b y)
 theorem saw2W_kfree (b : Nat) {y Z : Term} (hy : KFree y) (hZ : KFree Z) : KFree (saw2W b y Z)
@@ -398,14 +398,14 @@ theorem holdout_items_canonical {F : Term} {ds₁ ds₂ : List Term} (n : Nat) (
 - Produces:
 
 ```lean
-def compY : Term := app (app (app S S) S) c2
-/-- `l₀ Z = Z (S S Z) (c₂ Z)`; the five items are `l₀, l₁, l₂, l₃, W` (apps order, from the probe) -/
+def compY : Term := app (app (app S S) S) saw2c
+/-- `l₀ Z = Z (S S Z) (S c₂ Z)`; the five items are `l₀, l₁, l₂, l₃, W` (apps order, from the probe; note `S c₂ Z`, an hnf with two arguments, NOT `c₂ Z`) -/
 def compL (Z W : Term) : List Term := [l₀ Z, l₁ Z, l₂ Z, l₃ Z, W]   -- literals from stage433_engine2.out
 def compRound : Layer2Round compY compL 5 where
-  sW := 4; sH := 0; g := fun Z _ => [app (app S S) Z, app c2 Z]; r := 2
+  sW := 4; sH := 0; g := fun Z _ => [app (app S S) Z, app (app S saw2c) Z]; r := 2
   round := fun Z W => headStepsN_sound (n := 13) rfl; …
 theorem compSlots : Layer2Slots compY compL 5
-def compT : Term := app (app (app S c2) (app (app S S) S)) c2
+def compT : Term := app (app (app S saw2c) (app (app S S) S)) saw2c
 theorem compT_prefix : HeadSteps compT (apps (saw2E compY (1, 1)) (saw2Block compY compL (0, 0)))
 theorem companion_no_recurrence (n p : Nat) (hp : 1 ≤ p) :
     ¬ Joinable (saw2E compY (saw2St (1, 1) n)) (saw2E compY (saw2St (1, 1) (n + p)))
@@ -416,7 +416,7 @@ theorem companion_items_canonical … (as Task 6 with compT, (1, 1), saw2Block c
 ```
 
 - [ ] **Step 1: Statements with `sorry`; build.**
-- [ ] **Step 2: Prove.** `compT_prefix`: `(headStepsN_sound (by decide : headStepsN 2 compT = some (saw2E compY (0, 0)))).trans (saw2E_round compRound (0, 0))` (the stream starts at `(1, 1)` with the five items of state `(0, 0)` as prefix, so `hs₀ : 1 ≤ 1` holds). `compSlots.mismatch` for `d ∈ {1, 2, 3, 4}`: slot `0` of the left is `l₀ Z = apps Z [app (app S S) Z, app c2 Z]`; `app c2 Z ⟶* app (app S (app (app S S) Z)) (app Z (app (app S S) Z))` (two `Step`s) and `app (app S S) Z` is an hnf with two arguments. `d = 1`: right slot is `apps Z' [S S Z', c₂ Z', S S (l₀ Z'), Z' (l₀ Z')]`; peel with `ds₁ := [S S Z', c₂ Z']`, `ds₂ := [S S (l₀ Z'), Z' (l₀ Z')]`: `Joinable (app c2 Z) (app Z' (l₀ Z'))` — `not_joinable_of_noHnf_hnf2 … (hZ'.app _) (the two steps)`. `d = 2`: `ds₂ := [Z' (l₀ Z'), l₁ Z']`: `Joinable (app (app S S) Z) (app Z' (l₀ Z'))` — `not_joinable_of_noHnf_hnf2` with `Steps.refl`. `d = 3`: right slot `apps Z' [c₂ Z', l₀ Z']`, equal lengths; `JoinList.getD … 1`: `Joinable (app c2 Z) (l₀ Z')` — `not_joinable_of_noHnf_hnf2 … (hZ'.apps _)`. `d = 4`: right slot is `saw2W b' compY Z' ⟶h* apps Z' (compL Z' (saw2W b'' compY Z'))` (`b' = b'' + 1`, `saw2W_succ compRound`), peel with `ds₂ :=` the last two `[l₃ Z', saw2W b'' compY Z']`: `Joinable (app (app S S) Z) (l₃ Z')` — `not_joinable_of_noHnf_hnf2` (`l₃ Z' = apps Z' [c₂ Z', l₀ Z']` is `NoHnf`).
+- [ ] **Step 2: Prove.** `compT_prefix`: `(headStepsN_sound (by decide : headStepsN 2 compT = some (saw2E compY (0, 0)))).trans (saw2E_round compRound (0, 0))` (the stream starts at `(1, 1)` with the five items of state `(0, 0)` as prefix, so `hs₀ : 1 ≤ 1` holds). `compSlots.mismatch` for `d ∈ {1, 2, 3, 4}`: slot `0` of the left is `l₀ Z = apps Z [app (app S S) Z, app (app S saw2c) Z]`; both `app (app S S) Z` and `app (app S saw2c) Z` are syntactically `app (app S a) b`, hnfs with two arguments (so every `not_joinable_of_noHnf_hnf2` below takes `Steps.refl`). `d = 1`: right slot is `apps Z' [S S Z', S c₂ Z', S S (l₀ Z'), Z' (l₀ Z')]`; peel with `ds₁ := [S S Z', S c₂ Z']`, `ds₂ := [S S (l₀ Z'), Z' (l₀ Z')]`: `Joinable (app (app S saw2c) Z) (app Z' (l₀ Z'))` — `not_joinable_of_noHnf_hnf2 … (hZ'.app _) (Steps.refl _)`. `d = 2`: `ds₂ := [Z' (l₀ Z'), l₁ Z']`: `Joinable (app (app S S) Z) (app Z' (l₀ Z'))` — `not_joinable_of_noHnf_hnf2` with `Steps.refl`. `d = 3`: right slot `apps Z' [S c₂ Z', l₀ Z']`, equal lengths; `JoinList.getD … 1`: `Joinable (app (app S saw2c) Z) (l₀ Z')` — `not_joinable_of_noHnf_hnf2 … (hZ'.apps _) (Steps.refl _)`. `d = 4`: right slot is `saw2W b' compY Z' ⟶h* apps Z' (compL Z' (saw2W b'' compY Z'))` (`b' = b'' + 1`, `saw2W_succ compRound`), peel with `ds₂ :=` the last two `[l₃ Z', saw2W b'' compY Z']`: `Joinable (app (app S S) Z) (l₃ Z')` — `not_joinable_of_noHnf_hnf2` (`l₃ Z' = apps Z' [c₂ Z', l₀ Z']` is `NoHnf`).
 - [ ] **Step 3: Build, pin `companion_no_recurrence`, `companion_nonperiodic`, `companion_items_canonical`, run the full test suite, commit** `"Stage 433: Theorem S′ for the 14-leaf period-5 companion — five items per round; both 2-leaf-layer instances machine-checked"`. Update `IMPLEMENTATION_PLAN.md`.
 
 ### Task 8: Write-up and close-out
