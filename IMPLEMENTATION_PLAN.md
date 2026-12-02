@@ -31,7 +31,7 @@ Two instances: hold-out `y = S (S (S (S S))) S` and companion `y = S S S (S (S S
 **Goal**: Prove generically that the engine stream never recurs.
 **Success Criteria**: theorem S' proved from the round property and reading hypotheses.
 **Tests**: Lean theorem; no `sorry`.
-**Status**: Not Started
+**Status**: Complete
 
 ## Stage 6: Instance hold-out
 **Goal**: Discharge the hypotheses for `y = S (S (S (S S))) S` (ry = 6, q = 3).

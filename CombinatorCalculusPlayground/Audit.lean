@@ -1795,3 +1795,12 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2
 #guard_msgs in #print axioms saw2_wreading
 /-- info: 'saw2_same_cycle' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms saw2_same_cycle
+-- Stage 433: Theorem S′ generic in y — the 2-leaf-layer engine never recurs, its block and item streams are non-periodic from every start and for every period; canonicity (`Universality/Sawtooth2.lean`).
+/-- info: 'saw2_no_recurrence' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms saw2_no_recurrence
+/-- info: 'saw2_blocks_nonperiodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms saw2_blocks_nonperiodic
+/-- info: 'saw2T_items_canonical' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms saw2T_items_canonical
+/-- info: 'saw2_nonperiodic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms saw2_nonperiodic

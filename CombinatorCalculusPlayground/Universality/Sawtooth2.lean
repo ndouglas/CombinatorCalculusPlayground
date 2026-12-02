@@ -455,3 +455,158 @@ theorem saw2_same_cycle (b k k' : Nat) (hb : 1 ≤ b) (hk : k' < k) : ¬ Joinabl
   exact saw2_wreading hR hS b d b (b+1) (b+1) hb (by omega) hw
 
 end
+
+/-! ## Theorem S′, generic in `y`
+
+For every `y` with the round property and the reading hypothesis, the explicit stream never
+recurs: in cycle `b` the state `(b, b)` and the state `(b - p, b)` `p` rounds later have different
+counters (`saw2_engines_nonperiodic`), so no engine recurrence holds (`saw2_no_recurrence`, via
+Theorem C `saw2_recurrence_periodic`), and the block and item streams are non-periodic. -/
+
+/-- Index `|xs| + t` of `xs ++ (ys ++ zs)` is index `t` of `ys`, for `t < |ys|`. -/
+theorem getD_append_middle (xs ys zs : List Term) {t : Nat} (ht : t < ys.length) :
+    (xs ++ (ys ++ zs)).getD (xs.length + t) S = ys.getD t S := by
+  rw [List.getD_eq_getElem?_getD, List.getElem?_append_right (by omega), Nat.add_sub_cancel_left,
+    List.getElem?_append_left ht, ← List.getD_eq_getElem?_getD]
+
+/-- Index `|L| - 1 - i` of the reverse of `L` is index `i` of `L`, for `i < |L|`. -/
+theorem getD_reverse (L : List Term) {i : Nat} (hi : i < L.length) :
+    L.reverse.getD (L.length - 1 - i) S = L.getD i S := by
+  rw [List.getD_eq_getElem?_getD, List.getElem?_reverse (by omega), ← List.getD_eq_getElem?_getD]
+  congr 1
+  omega
+
+/-- The items of rounds `0, …, n-1` from start `s₀`, latest first, above a prefix `pre`. -/
+def saw2Items (y : Term) (l : Term → Term → List Term) (s₀ : Nat × Nat) (pre : List Term) (n : Nat) :
+    List Term :=
+  saw2Flat y l s₀ 0 n ++ pre
+
+/-- Item `i` (1-based, earliest first): `saw2Items i` holds at least `i` items since `q ≥ 1`. -/
+def saw2C (y : Term) (l : Term → Term → List Term) (s₀ : Nat × Nat) (pre : List Term) (i : Nat) :
+    Term :=
+  (saw2Items y l s₀ pre i).reverse.getD (i - 1) S
+
+section
+variable {y : Term} {l : Term → Term → List Term} {q : Nat} (hR : Layer2Round y l q)
+include hR
+variable (hS : Layer2Slots y l q)
+
+include hS in
+/-- **The engine stream is non-periodic**: past any round `n₀` and for every period `p ≥ 1`, some
+engine is not convertible with the engine `p` rounds later — at the start `(b, b)` of a late cycle
+`b > p`, the state `p` rounds later is `(b - p, b)`, a different counter in the same cycle. -/
+theorem saw2_engines_nonperiodic (s₀ : Nat × Nat) (hs₀ : 1 ≤ s₀.2) (n₀ p : Nat) (hp : 1 ≤ p) :
+    ∃ i, n₀ ≤ i ∧ ¬ Joinable (saw2E y (saw2St s₀ i)) (saw2E y (saw2St s₀ (i + p))) := by
+  have h1 := saw2St_cycleStart s₀ (n₀ + p)
+  generalize hb : s₀.2 + (n₀ + p) + 1 = b at h1
+  have h2 := saw2St_countdown s₀ _ _ _ p h1 (by omega)
+  refine ⟨saw2CycleStart s₀ (n₀ + p), Nat.le_trans (Nat.le_add_right n₀ p) (saw2CycleStart_ge s₀ _), ?_⟩
+  rw [h1, h2]
+  exact saw2_same_cycle hR hS b (b + 1) (b - p + 1) (by omega) (by omega)
+
+include hS in
+/-- **Theorem S′ (generic in `y`)**: the 2-leaf-layer engine never recurs — no engine of the
+stream is convertible with a later one. -/
+theorem saw2_no_recurrence (s₀ : Nat × Nat) (hs₀ : 1 ≤ s₀.2) (n p : Nat) (hp : 1 ≤ p) :
+    ¬ Joinable (saw2E y (saw2St s₀ n)) (saw2E y (saw2St s₀ (n + p))) := by
+  intro h
+  obtain ⟨i, hi, hn⟩ := saw2_engines_nonperiodic hR hS s₀ hs₀ n p hp
+  exact hn (saw2_recurrence_periodic hR h i hi).1
+
+include hS in
+/-- **The block stream is non-periodic**: past any round `n₀` and for every period `p ≥ 1`, some
+block is not item-wise convertible with the block `p` rounds later — slot `sH` carries the engine. -/
+theorem saw2_blocks_nonperiodic (s₀) (hs₀ : 1 ≤ s₀.2) (n₀ p) (hp : 1 ≤ p) :
+    ∃ i, n₀ ≤ i ∧ ¬ JoinList (saw2Block y l (saw2St s₀ i)) (saw2Block y l (saw2St s₀ (i + p))) := by
+  have h1 := saw2St_cycleStart s₀ (n₀ + p)
+  generalize hb : s₀.2 + (n₀ + p) + 1 = b at h1
+  have h2 := saw2St_countdown s₀ _ _ _ p h1 (by omega)
+  refine ⟨saw2CycleStart s₀ (n₀ + p), Nat.le_trans (Nat.le_add_right n₀ p) (saw2CycleStart_ge s₀ _), ?_⟩
+  rw [h1, h2]
+  intro hJ
+  have h := hJ.getD hR.sH (by rw [saw2Block_length hR]; exact hR.sH_lt)
+  dsimp only [saw2Block] at h
+  rw [hR.hslot, hR.hslot] at h
+  exact saw2_same_cycle hR hS b b (b - p) (by omega) (by omega)
+    (joinable_apps_of_noHnf (saw2F_noHnf hR _ _) (saw2F_noHnf hR _ _)
+      (by rw [hR.g_length, hR.g_length]) h).1
+
+-- the stream of a term T that head-reduces to the engine of s₀ above a prefix (latest first)
+variable {T : Term} {s₀ : Nat × Nat} {pre : List Term} (hT : HeadSteps T (apps (saw2E y s₀) pre))
+
+include hT in
+/-- A term that head-reduces to the engine of `s₀` above `pre` head-reduces, for every `n`, to the
+engine of round `n` above the items of rounds `0, …, n-1` and `pre`. -/
+theorem saw2T_chain (n : Nat) : HeadSteps T (apps (saw2E y (saw2St s₀ n)) (saw2Items y l s₀ pre n)) := by
+  have h := (saw2Chain hR s₀ 0 n).congApps pre
+  rw [← apps_append, Nat.zero_add] at h
+  exact hT.trans h
+
+include hT in
+/-- **Canonicity**: every reduct `F ds₁ ds₂` of `T` with head-divergent `F` and `|ds₂|` the number
+of items after `n` rounds has `E(s_n) ~ F ds₁` and item-wise `saw2Items n ~ ds₂`. -/
+theorem saw2T_items_canonical {F : Term} {ds₁ ds₂ : List Term} (n : Nat) (hF : NoHnf F)
+    (hl : (saw2Items y l s₀ pre n).length = ds₂.length) (h2 : T ⟶* apps F (ds₁ ++ ds₂)) :
+    Joinable (saw2E y (saw2St s₀ n)) (apps F ds₁) ∧ JoinList (saw2Items y l s₀ pre n) ds₂ := by
+  exact items_canonical (saw2E_noHnf hR _) hF hl (saw2T_chain hR hT n).steps h2
+
+/-- Item `|pre| + q n + t + 1` of the stream is item `t` (earliest first) of the block of round `n`. -/
+theorem saw2C_block (n t : Nat) (ht : t < q) :
+    saw2C y l s₀ pre (pre.length + q * n + t + 1) = (saw2Block y l (saw2St s₀ n)).reverse.getD t S := by
+  have hq := hR.q3
+  have hle : n ≤ q * n := Nat.le_mul_of_pos_left n (by omega)
+  unfold saw2C saw2Items
+  rw [Nat.add_sub_cancel]
+  obtain ⟨k, hk⟩ : ∃ k, pre.length + q * n + t + 1 = n + 1 + k := ⟨pre.length + q * n + t - n, by omega⟩
+  rw [hk, saw2Flat_split s₀ 0 (n + 1) k]
+  simp only [saw2Flat, Nat.zero_add, List.reverse_append, List.append_assoc]
+  rw [← List.append_assoc pre.reverse,
+    show pre.length + q * n + t = (pre.reverse ++ (saw2Flat y l s₀ 0 n).reverse).length + t by
+      simp [saw2Flat_length hR]]
+  exact getD_append_middle _ _ _ (by simp [saw2Block_length hR, ht])
+
+-- `hT` is part of the statement (the items are those of `T`'s stream) though the proof only needs
+-- the explicit stream, so the unused-section-variable linter is silenced here.
+set_option linter.unusedSectionVars false in
+include hS hT in
+/-- **The item stream is non-periodic**: past any item `n₀` and for every period `p ≥ 1`, some item
+is not convertible with the item `p` later — slot `sH` of a late block carries the engine `F(b, b, y)`,
+slot `sH` of the block `p` rounds later the engine `F(b - p, b, y)` of the same cycle. -/
+theorem saw2_nonperiodic (hs₀ : 1 ≤ s₀.2) (n₀ p : Nat) (hp : 1 ≤ p) :
+    ∃ i, n₀ ≤ i ∧ ¬ Joinable (saw2C y l s₀ pre i) (saw2C y l s₀ pre (i + p)) := by
+  refine Classical.byContradiction fun hne => ?_
+  have hall : ∀ i, n₀ ≤ i → Joinable (saw2C y l s₀ pre i) (saw2C y l s₀ pre (i + p)) :=
+    fun i hi => Classical.byContradiction fun hj => hne ⟨i, hi, hj⟩
+  -- Joinability is transitive, so the period `p` gives every multiple `m * p`.
+  have hmul : ∀ i, n₀ ≤ i → ∀ m, Joinable (saw2C y l s₀ pre i) (saw2C y l s₀ pre (i + m * p)) := by
+    intro i hi m
+    induction m with
+    | zero => rw [Nat.zero_mul, Nat.add_zero]; exact ⟨_, Steps.refl _, Steps.refl _⟩
+    | succ m ih => rw [Nat.succ_mul, ← Nat.add_assoc]; exact ih.trans (hall _ (by omega))
+  have hq := hR.q3
+  have hsH := hR.sH_lt
+  -- A late cycle `b > p`: its start `(b, b)` at round `N`, and `(b - p, b)` at round `N + p`.
+  have h1 := saw2St_cycleStart s₀ (n₀ + p + pre.length + 1)
+  have hge := saw2CycleStart_ge s₀ (n₀ + p + pre.length + 1)
+  generalize saw2CycleStart s₀ (n₀ + p + pre.length + 1) = N at h1 hge
+  generalize hb : s₀.2 + (n₀ + p + pre.length + 1) + 1 = b at h1
+  have h2 := saw2St_countdown s₀ N b b p h1 (by omega)
+  have hle : N ≤ q * N := Nat.le_mul_of_pos_left N (by omega)
+  -- Item `q - 1 - sH` of a block (earliest first) is slot `sH`; `q` periods later is the same slot
+  -- of the block `p` rounds later.
+  have hJ := hmul (pre.length + q * N + (q - 1 - hR.sH) + 1) (by omega) q
+  rw [show pre.length + q * N + (q - 1 - hR.sH) + 1 + q * p
+      = pre.length + q * (N + p) + (q - 1 - hR.sH) + 1 by rw [Nat.mul_add]; omega,
+    saw2C_block hR _ _ (by omega), saw2C_block hR _ _ (by omega), h1, h2] at hJ
+  dsimp only [saw2Block] at hJ
+  have r1 := getD_reverse (l (saw2F b b y) (saw2W b y (saw2F b b y))) (i := hR.sH)
+    (by rw [hR.length]; exact hsH)
+  have r2 := getD_reverse (l (saw2F (b - p) b y) (saw2W b y (saw2F (b - p) b y))) (i := hR.sH)
+    (by rw [hR.length]; exact hsH)
+  rw [hR.length, hR.hslot] at r1 r2
+  rw [r1, r2] at hJ
+  exact saw2_same_cycle hR hS b b (b - p) (by omega) (by omega)
+    (joinable_apps_of_noHnf (saw2F_noHnf hR _ _) (saw2F_noHnf hR _ _)
+      (by rw [hR.g_length, hR.g_length]) hJ).1
+
+end
