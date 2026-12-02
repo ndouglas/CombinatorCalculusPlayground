@@ -230,7 +230,7 @@ private theorem Steps.S_shape {v : Term} (h : S ⟶* v) : v = S := by
   | tail s _ => exact (Step.not_S s).elim
 
 /-- Reducts of `S a` are `S a'` with `a ⟶* a'`. -/
-private theorem Steps.app_S_shape {a v : Term} (h : app S a ⟶* v) :
+theorem Steps.app_S_shape {a v : Term} (h : app S a ⟶* v) :
     ∃ a', v = app S a' ∧ (a ⟶* a') := by
   generalize hx : app S a = x at h
   induction h generalizing a with
@@ -331,3 +331,45 @@ theorem NoHnf.of_headSteps_to {t u : Term} (hK : KFree t) (h : HeadSteps t u) (h
   · cases hwu with
     | refl => exact hu.self
     | tail s _ => exact s.spine_ge_three
+
+/-! ## Head divergence by a head cycle; hnf arity one against divergence and arity two -/
+
+/-- A K-free term all of whose head reducts lie on a head path between `P`-states is head-divergent:
+every `P`-state takes at least one head step and reaches a `P`-state again. -/
+theorem NoHnf.of_headCycle {t : Term} (hK : KFree t) (P : Term → Prop)
+    (hnext : ∀ s, P s → ∃ s₁ s', HeadStep s s₁ ∧ HeadSteps s₁ s' ∧ P s') (ht : P t) : NoHnf t := by
+  -- Having a `P`-state ahead on the head path survives each head step.
+  have ahead : ∀ {u w : Term}, HeadSteps u w → (∃ s', P s' ∧ HeadSteps u s') →
+      ∃ s', P s' ∧ HeadSteps w s' := by
+    intro u w huw
+    induction huw with
+    | refl => exact id
+    | tail st _ ih =>
+      rintro ⟨s', hs', hus'⟩
+      apply ih
+      cases hus' with
+      | refl =>
+        obtain ⟨s₁, s'', h1, h1s'', hs''⟩ := hnext _ hs'
+        exact ⟨s'', hs'', HeadStep.det h1 st ▸ h1s''⟩
+      | tail st' rest => exact ⟨s', hs', HeadStep.det st' st ▸ rest⟩
+  refine NoHnf.of_headSeq hK fun w hw => ?_
+  obtain ⟨s', hs', hws'⟩ := ahead hw ⟨t, ht, HeadSteps.refl t⟩
+  cases hws' with
+  | refl =>
+    obtain ⟨_, _, h1, _, _⟩ := hnext _ hs'
+    exact h1.spine_ge_three
+  | tail st _ => exact st.spine_ge_three
+
+/-- A head-divergent term is not convertible with a K-free term reducing to an `S a`. -/
+theorem not_joinable_of_noHnf_hnf1 {t u a : Term} (hK : KFree u) (ht : NoHnf t) (hu : u ⟶* app S a) :
+    ¬ Joinable t u := by
+  intro h
+  have := ((NoHnf.of_joinable hK ht h).of_steps hu).self
+  simp [_root_.spineLength] at this
+
+/-- An `S a` is never convertible with an `S b c`: hnf arity is a conversion invariant. -/
+theorem not_joinable_hnf1_hnf2 {a b c : Term} : ¬ Joinable (app S a) (app (app S b) c) := by
+  intro h
+  obtain ⟨a', b', hred, -, -⟩ := hnf2_of_joinable h.symm (Steps.refl _)
+  obtain ⟨_, heq, -⟩ := Steps.app_S_shape hred
+  cases heq

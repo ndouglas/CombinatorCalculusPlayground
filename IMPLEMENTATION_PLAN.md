@@ -13,7 +13,7 @@ Two instances: hold-out `y = S (S (S (S S))) S` and companion `y = S S S (S (S S
 **Goal**: Define `F`, `W`, the tower and the engine round/reset as Lean head-reduction lemmas, generic in `y`.
 **Success Criteria**: lake build passes; round lemma (4 head steps) and reset lemma (1 head step) proved.
 **Tests**: the Lean lemmas themselves; no `sorry`.
-**Status**: Not Started
+**Status**: Complete
 
 ## Stage 3: Explicit stream
 **Goal**: Define the explicit stream of states `(j, b)` and the block each emits, generic in the round property of `y`.
