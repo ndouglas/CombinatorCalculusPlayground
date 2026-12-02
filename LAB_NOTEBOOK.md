@@ -9479,5 +9479,6 @@ For the companion's `y = S S S c` (the draft had said `S S c`; corrected): `y Z 
 no tower unfolding. With `F(j, b, y) = T'_j c (T'_b c) y` the engine is two rules:
 `F(j+1, b, y) ⟶h⁴ y · F(j, b, y) · (T'_{b-1} c y F(j, b, y))` and `F(0, b, y) ⟶h F(b+1, b+1, y)`. The
 companion enters at `F(0, 0, y)` after one head step; the hold-out at `F(0, 1, y)` after five, with one
-prefix item. The window-40 4M run of the hold-out's twelve jump pairs all agree (default-window
+prefix item. All 29 distinct fixed `y` of the classification have the round property with opaque `Z`, `W`
+(2–18 head steps, 2–8 items, `W` always among them). The window-40 4M run of the hold-out's twelve jump pairs all agree (default-window
 separation stands; `stage425_pairs16w40_4m.out`).

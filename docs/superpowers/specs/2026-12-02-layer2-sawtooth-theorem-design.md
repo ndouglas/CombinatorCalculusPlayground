@@ -50,7 +50,10 @@ second, and every item of both lists contains `Z` (the engine state replays at d
 
 **Secondary target.** The other 179 fixed-`y` instances follow from the generic theorem by verifying
 their `y`'s round property and reading; the plan includes a batch of them only if the per-`y` cost is
-a few lines (Stage 1 measures it). The nested variant is a non-goal of this plan (see below).
+a few lines (Stage 1 measures it). **Checked after the draft:** every one of the 29 distinct `y` has the
+round property with `Z`, `W` opaque — the head becomes `Z` within 2–18 head steps with 2–8 items, `W`
+always among them — so the generic theorem applies to all 181 fixed-`y` instances; what remains per `y`
+is the reading. The nested variant is a non-goal of this plan (see below).
 
 ## Why this and why now
 
