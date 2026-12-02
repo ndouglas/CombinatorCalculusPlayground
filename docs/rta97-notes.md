@@ -1234,7 +1234,7 @@ steps, 2–8 items, `W` always among them; Stage 432 addendum). The largest clas
 `S S S S (S S)` 19, `S (S S) S S` 18, `S (S S (S S c)) (S S c (S S (S S c)))` 16, `S S S c` 14 (the companion's), and
 the hold-out's `y` with 1. Theorem S′ covers every class with `q ≥ 3` once its `y` also exhibits an `sH` slot
 `apps Z (g Z W)` with constant `|g Z W|` (`Layer2Round.hslot`, `g_length`; the Stage 432 addendum established only the
-round property with `W` among the items), its `Layer2Slots` peel (which may fail for some `y`) and its own prefix lemma (`T ⟶h* apps (saw2E y s₀) pre`) are proved — done here for the two instances only. NOT covered: the `q = 2` class `y = S S (S S c)` (4 terms), whose shift
+round property with `W` among the items), its `Layer2Slots` peel (which may fail for some `y`) and its own prefix lemma (`T ⟶h* apps (saw2E y s₀) pre`) are proved — done here for the two instances only. NOT covered: the `q = 2` class `y = S S (S S c)` (4 terms) (4 lines; 3 distinct terms — see Stage 434), whose shift
 `q − 2 = 0` is a multiple of `q`, so this reading says nothing about it; the 919 nested terms, whose trailing argument
 alternates between a fixed `y₀` and an engine state; and the period-8 outlier. C30 and C31 remain open in general.
 
@@ -1283,9 +1283,9 @@ W))` is the round list (Stage 433 did this with `headStepsN_sound` and free vari
 
 **The hypotheses, weakened** (`Universality/Sawtooth2.lean`; every Theorem S′ statement unchanged, so the theorem is
 stronger). (1) `Layer2Round.hslot` is now `HeadSteps ((l Z W).getD sH S) (apps Z (g Z W))` instead of an equality: 17 of
-the 39 certified `y` — among them all 11 that occur only on Stage 432's `MIXED` lines — have no slot that is
-syntactically `apps Z (g Z W)`; their engine slot reaches that form in `rH` = 2–7 head steps
-(`probes/stage434_certs.out`, column `rH`). (2) `Layer2Slots.mismatch` chooses, for each `d`, a left slot `s` with
+the 39 certified `y` use, as emitted, a slot that needs `rH` = 2–7 head steps to reach `apps Z (g Z W)`
+(`probes/stage434_certs.out`, column `rH`; the probe's `slots()` picks the first slot that head-reduces to a Z-headed
+term); 14 of the 39 have no syntactically Z-headed slot at all (10 of the 11 that occur only on Stage 432's `MIXED` lines). (2) `Layer2Slots.mismatch` chooses, for each `d`, a left slot `s` with
 `s + d < q` and refutes slot `s` against slot `s + d` (was: slot 0 against slot `d`); one `y`, `S (S (S S S)) S (S S)`
 (`y20`, `q = 5`), has no slot-0 certificate of depth ≤ 7 at `d = 3` and is certified at `s = 1`. `saw2_shift` and the hand instances
 (`holdSlots`, `compSlots` with `s = 0`; `hslot` by `HeadSteps.refl`) were adapted.
@@ -1333,7 +1333,7 @@ compL (0, 0)`) and `t0258` = the hold-out (`pre = holdPrefix`).
 | uncertified `y` | `S S (S S c)` = `S S (S S (S (S S) (S S)))`, `q = 2` |
 | distinct open terms, rows 12–16 | 794 = 791 certified (each prefix by `decide`) + 3 with the `q = 2` `y` |
 | start states | `s₀ ∈ {(0, 1), (1, 1), (2, 2)}`, always `s₀.2 ≥ 1`; ≤ 57 head steps to the start; no prefix check failed |
-| build (laptop, incremental) | `Sawtooth2Y.lean` 1.39 s; rows and summary 19.5 s (`Row16`, 568 terms, 15 s) |
+| build (laptop, incremental) | `Sawtooth2Y.lean` 1.39 s; incremental build 19.5 s (`Row16`, 568 terms, 15 s) |
 
 The two `rfl` list theorems need `set_option maxRecDepth 8000` (the default 512 overflows on 791 elements), an
 elaboration option, not a trust change. The probe verifies every kept term's prefix against its concrete stream and
@@ -1346,7 +1346,7 @@ distinct terms, by leaf count 4 / 11 / 49 / 160 / 570), so a `k`-leaf term occur
 twice, 49 three times, 11 four times, 4 five times: 1,101 lines, **794 distinct terms**. The 181 / 919 / 1 split of §26
 is a line count too. (By the same reading the row totals of §22 and §25, 224 and 794, are the open terms of at most 15
 and 16 leaves.) Second, **the "nested" class of Stage 432 does not exist**: those terms are fixed-`y` instances whose `y`
-(e.g. `S (S S) c (S S c)`, 152 lines; `S S (S S c) (c (S S c))`, 414 lines) reaches its engine slot only after `rH` = 4–5
+(e.g. `S (S S) c (S S c)`, 152 lines; `S S (S S c) (c (S S c))`, 414 lines) has an emitted engine slot that needs `rH` = 4–5
 head steps; mid-round states carry other trailing arguments, and the classifier's dominant-key rule (≥ 90 % of the
 matched states) failed on them. Their prefixes verify like every other term's. Third, the **period-8 "outlier"**
 `S (S (S S)) S c c` is `t0074`, an ordinary instance with the `q = 8` `y` `S S (S c) c` (`y08`, seven certificates, all

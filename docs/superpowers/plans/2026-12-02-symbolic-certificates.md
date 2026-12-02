@@ -10,13 +10,15 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-02-symbolic-certificates-design.md`
 
+> **As built:** 9 tests (not 10); the full-stream sample is 183 lines (`[::6]`); 794 distinct terms from 1,101 lines, 791 certified and emitted; 39 `y` certified; build times 1.39 s (`Sawtooth2Y`) / 19.5 s (incremental). The emitter has extras beyond the plan (cross-checks against the Stage 433 instances, `allTerms_terms`); `maxRecDepth 8000` on the two list `rfl`s; the probe's `slots()` picks the first slot that head-reduces to a Z-headed term. Pytest totals are now 41.
+
 ## Global Constraints
 
 - Lean axioms `[propext, Quot.sound]` only (a pin may report fewer); no `sorry`, `native_decide`, new axioms, `Classical`; every theorem the per-term results depend on is pinned in `CombinatorCalculusPlayground/Audit.lean` (Stage 434 block); `lake build` clean at every commit; new files imported from `CombinatorCalculusPlayground.lean` and `Audit.lean` after the `Universality.Sawtooth2` import. `python3 -m pytest probes/ -q` green (32 now). Probes single-process.
 - Build-time budget: generated instance files build in under ten minutes total; otherwise batch smaller or use the fallbacks named in the tasks.
 - Symbolic terms: `STerm` with `S`, `var n`, `app`. Two valuations: the round valuation `σ₂ Z W : Nat → Term` (`0 ↦ Z`, `1 ↦ W`, else `S`) and the certificate valuation `σc y b b' Z Z'` (`0 ↦ Z`, `1 ↦ Z'`, `2 + 2k ↦ saw2W (b - k) y Z`, `3 + 2k ↦ saw2W (b' - k) y Z'`). A `W`-atom is `var v` with `v ≥ 2`; its engine atom is `var (v % 2)` and its successor atom `var (v + 2)`. The symbolic round list `lsym` of a `y` uses only `var 0` (`Z`) and `var 1` (`W`); `l Z W := lsym.map (subst (σ₂ Z W))` by definition for every instance made by computation. Python atoms are the strings `'v0'`, `'v1'`, `'v2'`, … (the Lean `var` index) throughout the probe, and `'S'`.
 - Certificate rules (exactly these, design §3): `arity`, `hnfVsDiv`, `hnfArg i c`, `peel i c`, `unfoldL cs`, `unfoldR cs`. Symbolic head reduction stops at a var-headed term (`div`) or at `S` with at most two arguments (`hnf k`). `peel` aligns the shorter argument list with the tail of the longer (`drop (|long| − n)`). Unfolding `var v` (a `W`-atom with `k = (v − 2) / 2`): alternatives `[succ]` for `k = 0`, `[zero, succ]` for `k ≥ 1`, where `succ = lsym` renamed by `0 ↦ v % 2, 1 ↦ v + 2` and `zero = [A₁, A₂]` with `A₁ = app (app ysym (app (app S S) ysym)) (var (v % 2))`, `A₂ = app (app ysym (var (v % 2))) A₁`; the unfolded term is `sapps (var (v % 2)) (alt ++ args)`.
-- The certified set: the 40 distinct `y` of `probes/stage432_classify.out` (29 `INSTANCE` keys + the most frequent key of each `MIXED` line); certification requires `q ≥ 3` and, for every `1 ≤ d ≤ q − 1`, a slot `s < q − d` and a certificate at depth ≤ 7. Expected: 39 of 40 (the `q = 2` `y = S S (S S c)` fails), 1,097 of 1,101 terms before the prefix check. Terms whose prefix check fails are dropped and listed, never a stop.
+- The certified set: the 40 distinct `y` of `probes/stage432_classify.out` (29 `INSTANCE` keys + the most frequent key of each `MIXED` line); certification requires `q ≥ 3` and, for every `1 ≤ d ≤ q − 1`, a slot `s < q − d` and a certificate at depth ≤ 7. Expected: 39 of 40 (the `q = 2` `y = S S (S S c)` fails), 791 of 794 distinct terms before the prefix check. Terms whose prefix check fails are dropped and listed, never a stop.
 - Commits small, each compiles, messages say why; never `--no-verify`. `IMPLEMENTATION_PLAN.md` (created in Task 1) tracks stage status and is deleted in the last task.
 
 ## Review Focus
@@ -128,7 +130,7 @@ def test_lean_renderers():
 
 - [ ] **Step 2: Run the tests to verify they fail** — `python3 -m pytest probes/test_stage434_certs.py -q` → ImportError.
 - [ ] **Step 3: Implement `probes/stage434_certs.py`.** Port the scratch checker `/private/tmp/claude-502/-Users-nathan-Projects-CombinatorCalculusPlayground/275420a7-9609-450d-887c-4841de8d7503/scratchpad/certs2.py` (read it; it is the validated algorithm) onto the `'vN'` atoms and the Global Constraints' unfolding convention; `check_cert` must be a faithful twin of the Lean `checkCert` of Task 4 (same rule order, same alignment, same alternative order `[zero, succ]`). `term_table` reuses `E.F`, `E.head_steps`, `E.predicted_stream`.
-- [ ] **Step 4: Run the tests** → 10 passed (the term-table test takes a few minutes; if over five, lower the sample to 100).
+- [ ] **Step 4: Run the tests** → 9 passed (the term-table test takes a few minutes; if over five, lower the sample to 100).
 - [ ] **Step 5: Run the probe, create `IMPLEMENTATION_PLAN.md` (stages = Tasks 1–7), commit** `"Stage 434: certificate probe — symbolic rounds, slots and six-rule mismatch certificates for 39 of 40 trailing arguments; term table with verified prefixes"`.
 
 ### Task 2: Symbolic terms and the substitution lemma — `Universality/Symbolic.lean`

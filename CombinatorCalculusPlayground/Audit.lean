@@ -1858,5 +1858,9 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2Terms
 #guard_msgs in #print axioms Saw2Term.no_recurrence
 /-- info: 'Saw2Term.nonperiodic' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Saw2Term.nonperiodic
+/-- info: 'Saw2Term.nonperiodic_mul' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Saw2Term.nonperiodic_mul
+/-- info: 'Saw2Term.items_canonical' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Saw2Term.items_canonical
 /-- info: 'rows12_16_no_recurrence' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms rows12_16_no_recurrence

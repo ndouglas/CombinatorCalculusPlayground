@@ -9531,12 +9531,12 @@ separation stands; `stage425_pairs16w40_4m.out`).
   `Sawtooth2Y.lean` (39 `y`, cross-checks `y19` = hold-out, `y04` = companion) and `Sawtooth2Terms/Row12…Row16.lean` +
   `Sawtooth2Terms.lean` (`allTerms`, `allTerms_length = 791`, `allTerms_terms`, `rows12_16_no_recurrence`;
   `t0018` = companion, `t0258` = hold-out). 13 pins in `Audit.lean`, all `[propext, Quot.sound]` or `[propext]`.
-- Numbers: 40 distinct `y`, 39 certified (`q` = 3: 15, 4: 21, 5: 2, 8: 1), 108 certificates, depth ≤ 7; 17 `y` need the
-  weakened `hslot` (`rH` = 2–7), one (`y20`) a slot `s = 1`; 791 of 794 distinct terms kept (4 / 11 / 49 / 159 / 568),
-  start states `(0, 1)`, `(1, 1)`, `(2, 2)`, no prefix check failed; build 1.39 s (`Sawtooth2Y`), 19.5 s (rows +
-  summary, `Row16` 15 s).
+- Numbers: 40 distinct `y`, 39 certified (`q` = 3: 15, 4: 21, 5: 2, 8: 1), 108 certificates, depth ≤ 7; 17 `y` use, as emitted, a slot needing
+  the weakened `hslot` (`rH` = 2–7; 14 `y`, 10 of the 11 MIXED-only, have no syntactically Z-headed slot), one (`y20`) a slot `s = 1`; 791 of 794 distinct terms kept (4 / 11 / 49 / 159 / 568),
+  start states `(0, 1)`, `(1, 1)`, `(2, 2)`, no prefix check failed; build 1.39 s (`Sawtooth2Y`), 19.5 s (incremental build,
+  `Row16` 15 s).
 - ERRATUM: the 1,101 of Stages 432–433 is a line count (the `stage422_deep_n.out` files are cumulative, ≤ n leaves):
-  794 distinct terms. No "nested" class (fixed-`y` instances with `rH` = 4–5 that the dominant-key rule missed); the
+  794 distinct terms. No "nested" class (fixed-`y` instances whose emitted slot has `rH` = 4–5, that the dominant-key rule missed); the
   period-8 outlier is `t0074` with the `q = 8` `y` `S S (S c) c`. Marked in notes §26, CONJECTURES, STATUS and the Stage
   432 entry above.
 - Remains: the `q = 2` family (`y = S S (S S c)`, 3 terms; scratch: W-reading separates at `b = 0, 1`, ×23 per level,
