@@ -12,7 +12,7 @@ Detailed plan: `docs/superpowers/plans/2026-12-01-sawtooth-theorem.md`; design: 
 **Goal**: `Universality/HeadNorm.lean`: `headSteps_of_hnf`, `NoHnf.of_headInvariant`, `hnf2_of_joinable`, `NoHnf.of_joinable`, `not_joinable_of_noHnf_hnf2`, audit-pinned.
 **Success Criteria**: `lake build` clean; pins `[propext, Quot.sound]`.
 **Tests**: the pins.
-**Status**: Not Started
+**Status**: Complete
 
 ## Stage 3: The engine in Lean (Tasks 5a–5c, 6)
 **Goal**: `Universality/Sawtooth.lean`: towers, four transitions, explicit stream, `sawEng_noHnf`, `sawChain`, cycle indices; canonicity lemma.
