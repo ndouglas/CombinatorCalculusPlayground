@@ -9471,3 +9471,13 @@ incremental value.
   FIRST ARGUMENT handed to `y`, and the items of the round are whatever `y` pushes before it puts that argument back
   in head position. So a round lemma is a property of `y` with the next state opaque: `y Z W ⟶h* apps Z (l y Z W)`
   for a fixed list `l`; Stage 1 of the plan verifies it per `y`.
+
+**Round properties pinned (later the same day, scratch reducer with opaque `Z`, `W`).** For the hold-out's
+`y = S (S (S (S S))) S`: `y Z W ⟶h⁶ Z W (Z (S Z) W) (Z (S Z) (S Z (Z (S Z))) W)` — three items, `W` first.
+For the companion's `y = S S S c` (the draft had said `S S c`; corrected): `y Z W ⟶h¹³ Z · ⟨four items in
+`Z`⟩ · W` — five items, `W` last. Neither depends on the tower height `b`, so the generic engine lemma needs
+no tower unfolding. With `F(j, b, y) = T'_j c (T'_b c) y` the engine is two rules:
+`F(j+1, b, y) ⟶h⁴ y · F(j, b, y) · (T'_{b-1} c y F(j, b, y))` and `F(0, b, y) ⟶h F(b+1, b+1, y)`. The
+companion enters at `F(0, 0, y)` after one head step; the hold-out at `F(0, 1, y)` after five, with one
+prefix item. The window-40 4M run of the hold-out's twelve jump pairs all agree (default-window
+separation stands; `stage425_pairs16w40_4m.out`).

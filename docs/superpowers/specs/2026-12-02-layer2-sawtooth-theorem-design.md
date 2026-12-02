@@ -16,7 +16,7 @@ Two terms of the rows are instances of this engine (Stage 432):
 
 | term | leaves | `y` | items per round | period | row status |
 |---|---|---|---|---|---|
-| `S (S (S S) (S S)) (S S S) (S (S S) (S S))` | 14 | `S S c` | 5 | 5 | closed by one pair; refill pair `(26, 31)` agrees to 4M at window 40 (§21, §24) |
+| `S (S (S S) (S S)) (S S S) (S (S S) (S S))` | 14 | `S S S c` | 5 | 5 | closed by one pair; refill pair `(26, 31)` agrees to 4M at window 40 (§21, §24) |
 | `S (S (S (S S))) (S (S S)) (S S) (S (S (S (S S))) S)` | 16 | `S (S (S (S S))) S` | 3 | 3 | closed only at node 609,297 with budget 4M (§25) |
 
 **Theorem S′ (2-leaf-layer sawtooth non-periodicity).** For each of the two terms, with permanent
@@ -33,12 +33,20 @@ terms above among them), 919 in a nested variant whose trailing argument alterna
 instance occurs among the open terms.
 
 **Shape of the theorem.** The round is `E(k+1, b, y) ⟶h⁴ y · E(k, b, y) · (T'_{b-1} c y E(k, b, y))`:
-the next state is the first argument handed to `y`. So the engine lemmas are generic in `y` given a
+the engine hands `y` the next state `Z` and one item `W`. So the engine lemmas are generic in `y` given a
 *round property* of `y` — `y Z W ⟶h* apps Z (l Z W)` for a fixed list-valued `l` and all `Z`, `W` —
 and Theorem S′ is stated for every `y` with that property (plus `KFree y` and whatever the reading
 needs), then instantiated for the two terms by verifying the round property of their `y` (concrete
-reductions, `Z` and `W` opaque). Stage 1 tests this shape on the probe before any Lean statement:
-if the round of some `y` unfolds the tower (depends on `b`), the hypothesis changes accordingly.
+reductions, `Z` and `W` opaque). **Verified after the draft (scratch reducer, `Z`, `W` opaque atoms,
+2026-12-02):** both `y` have the property and it does not depend on `b` (no tower unfolding):
+
+| `y` | head steps | `l Z W` (the items appended to `Z`, in order) |
+|---|---|---|
+| `S (S (S (S S))) S` | 6 | `W`, `Z (S Z) W`, `Z (S Z) (S Z (Z (S Z))) W` |
+| `S S S c` | 13 | `Z (S S Z) (c Z)`, `Z (S S Z) (c Z) (S S (Z (S S Z) (c Z))) (Z (Z (S S Z) (c Z)))`, `Z (S S Z) (c Z) (Z (Z (S S Z) (c Z))) (Z (S S Z) (c Z) (S S (Z (S S Z) (c Z))) (Z (Z (S S Z) (c Z))))`, `Z (c Z) (Z (S S Z) (c Z))`, `W` |
+
+So the list length is the period (3 and 5), `W` is the first item for the first `y` and the last for the
+second, and every item of both lists contains `Z` (the engine state replays at depth one).
 
 **Secondary target.** The other 179 fixed-`y` instances follow from the generic theorem by verifying
 their `y`'s round property and reading; the plan includes a batch of them only if the per-`y` cost is
@@ -104,13 +112,26 @@ E(k+1, b, y)   ⟶h*  E(k, b, y) · ⟨items⟩              (the countdown roun
 E(0, b, y)     ⟶h*  R(b, y)    · ⟨items⟩              (the bottom round)
 ```
 
+**Uniform form (verified with `y` opaque after the draft; my call for the Lean layer).** Since
+`T'_{k+1} c = S S (T'_k c)`, put `F(j, b, y) = T'_j c (T'_b c) y`; then `E(k, b, y) = F(k+1, b, y)` and
+`R(b, y) = F(0, b, y)`, and the three transitions are two:
+
+```
+F(j+1, b, y)   ⟶h⁴  y · F(j, b, y) · (T'_{b-1} c y F(j, b, y))     (b ≥ 1; countdown and bottom rounds alike)
+F(0, b, y)     ⟶h   F(b+1, b+1, y)                                 (the reset: no items)
+```
+
+Cycle `b` runs `j = b+1, …, 1` (`b+1` rounds), each round emitting `l Z W` with `Z = F(j, b, y)`,
+`W = T'_{b-1} c y Z`. One round lemma with `j`, `b`, `y` variables replaces the countdown/bottom pair.
+
 The round hands the head to `y`: `S S x z y → z y (x z y)`, then `T'_b c = S S (T'_{b-1} c)` gives
 `S S t y X → y X (t y X)`. So the number of items per round, the round's head-step count and the
 item shapes depend on `y` — but every item is `apps E′ l` or `apps (S S (T'_1 c) y) [E′]` for the
 engine state `E′` the round ends in (observed for both `y`; Stage 1 pins the lists). For
 `y = q = S (S (S (S S))) S`: three items per round, every round; the 16-leaf term reaches `E(0, 2, q)`
-after 16 head steps over four prefix items. For `y = S S c`: five items per round; the 14-leaf term is
-`R(1, S S c)` itself (0 prefix steps). Cycle `b` (fixed tower `T'_b`) has `b` rounds.
+after 16 head steps over four prefix items (it is `R(1, q)` with one prefix item after 5 head steps).
+For `y = S S S c`: five items per round; the 14-leaf term head-reduces in one step to `R(0, S S S c) = c c y`
+with no prefix item. Cycle `b` (fixed tower `T'_b`) has `b` countdown rounds and the bottom round.
 
 ### 2. Head divergence of the engines
 
@@ -141,8 +162,9 @@ enough that both lie in it and the reading applies; `saw_recurrence_periodic` an
 
 ## Staging (for the plan)
 
-1. Probe: engine table with tests (both `y`), the round property of each `y` with `Z`, `W` opaque, and
-   the reading search for both `y` (lefford if slow). Outputs committed.
+1. Probe: engine table with tests (both `y`), the round property of each `y` with `Z`, `W` opaque (now
+   known, see "Shape of the theorem"; the probe pins the lists under test), and the reading search for
+   both `y` (lefford if slow). Outputs committed.
 2. Lean: 2-leaf tower (or the tower parameterised by its layer), `E`, `R`, generic transitions, the
    per-`y` round lemmas by `decide`/`rfl` through `headStep?` where concrete and by induction where
    `k`, `b` vary; engines `NoHnf`.
@@ -162,7 +184,9 @@ enough that both lie in it and the reading applies; `saw_recurrence_periodic` an
 - Target both instances in one plan, sharing the engine layer; the classification probe is in
   scope, the abstract layer theorem is not.
 - The explicit-stream formulation again (no oracle).
-- Stage 1 before any Lean statement about the round.
+- Stage 1 before any Lean statement about the round (its open question — does the round depend on `b`? —
+  is answered: it does not, for both `y`).
+- The uniform `F(j, b, y)` form for the Lean engine layer (§1).
 - Lean deliverable; paper residue only where disproportionate (as before).
 
 ## Risks
