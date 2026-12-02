@@ -1802,5 +1802,7 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2
 #guard_msgs in #print axioms saw2_blocks_nonperiodic
 /-- info: 'saw2T_items_canonical' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms saw2T_items_canonical
-/-- info: 'saw2_nonperiodic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'saw2_nonperiodic_mul' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms saw2_nonperiodic_mul
+/-- info: 'saw2_nonperiodic' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms saw2_nonperiodic
