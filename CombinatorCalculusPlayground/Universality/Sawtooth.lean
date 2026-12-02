@@ -450,3 +450,26 @@ theorem cycleStart_ge (b : Nat) : b ≤ cycleStart b := by
     cases b with
     | zero => simp [cycleStart]
     | succ b => simp only [cycleStart] at ih ⊢; omega
+
+/-- Canonicity of items: if `T` reduces both to a head-divergent operator `E` applied to
+`cs` and to a head-divergent `F` applied to `ds₁ ++ ds₂` (with `|cs| = |ds₂|`), then `E`
+is joinable with `F ds₁` and the trailing arguments are joinable item by item.  By
+confluence the two reducts have a common reduct, and head-divergence rules out any
+interaction between operator and arguments. -/
+theorem items_canonical {T E F : Term} {cs ds₁ ds₂ : List Term} (hE : NoHnf E) (hF : NoHnf F)
+    (hl : cs.length = ds₂.length) (h1 : T ⟶* apps E cs) (h2 : T ⟶* apps F (ds₁ ++ ds₂)) :
+    Joinable E (apps F ds₁) ∧ JoinList cs ds₂ := by
+  obtain ⟨w, hw1, hw2⟩ := confluence h1 h2
+  rw [apps_append] at hw2
+  exact joinable_apps_of_noHnf hE (hF.apps ds₁) hl ⟨w, hw1, hw2⟩
+
+/-- The explicit stream is THE stream of `sawT0`: any decomposition of a reduct of `sawT0`
+into a head-divergent operator `F` and arguments `ds₁ ++ ds₂` agrees with our engine
+`sawEng n` and its items `blk sawC 0 n` up to convertibility, item by item. -/
+theorem saw_items_canonical {F : Term} {ds₁ ds₂ : List Term} (n : Nat) (hF : NoHnf F)
+    (hl : (blk sawC 0 n).length = ds₂.length) (h2 : sawT0 ⟶* apps F (ds₁ ++ ds₂)) :
+    Joinable (sawEng n) (apps F ds₁) ∧ JoinList (blk sawC 0 n) ds₂ := by
+  have h1 : sawT0 ⟶* apps (sawEng n) (blk sawC 0 n) := by
+    have := (sawChain 0 n).steps
+    rwa [sawEng_zero, Nat.zero_add] at this
+  exact items_canonical (sawEng_noHnf n) hF hl h1 h2

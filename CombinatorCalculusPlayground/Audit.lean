@@ -1759,3 +1759,6 @@ import CombinatorCalculusPlayground.Universality.Sawtooth
 #guard_msgs in #print axioms sawChain
 /-- info: 'sawEng_noHnf' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms sawEng_noHnf
+-- Stage 431: canonicity of items (`Universality/Sawtooth.lean`).
+/-- info: 'items_canonical' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms items_canonical
