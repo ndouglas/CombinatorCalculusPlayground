@@ -10826,3 +10826,20 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
  · Fifteen distinct separation depths for 224 terms (117 at 24,496; 50 at 24,003; 20 at 24,363; …): at most fifteen
    streams, two new. THE 15-LEAF ROW IS CLOSED (no engine recurrence at any examined start and period). Notes §22.
    C30, C31 open. Next affordable step: a 16-leaf census (≈ 10 days).
+
+### Stage 429/430: THE 16-LEAF CENSUS LANDS (LAST ROW); THE SAWTOOTH COUNT IS INVISIBLE TO THE 12-ITEM LAZY WINDOW
+
+ · Census ≤ 16 leaves (lefford, 983,082 s, resumable after the 2026-11-08 kill): 3,574,352 no-hnf; 685,534 literal
+   repeats; 158,455 coarse-periodic; 8,295 lazy-periodic survivors at budget 1,000; 7,994 over budget (≈ 3.8× row 15).
+   Deep examination and fast-family chain running (Stage 429 pipeline). DECISION: this is the last row census.
+ · Stage 430: a countdown item of `S S S (S (S S)) (S (S S)) S` is `S (S S) (T_34 c) (S (S S) (T_k u) (T_35 v)) S`
+   (`T_n x = S (S S) (T_{n-1} x)`), `k` falling one per item, the fixed towers rising one per refill. The count is the
+   NUMBER OF PERMANENT ITEMS of a tower-headed sub-descent: a 12-item lazy window cannot see it (all countdown pairs
+   agree to 4M nodes), a 40-item window separates them at ≈ 2,900 nodes, depth 4, hnf-2-args vs no-hnf. The rows'
+   separation depths (§§17–22) are window properties, not stream properties; the verdicts stand.
+ · Coverage gap: a separated pair `(i, i+p)` refutes `E_j ~ E_{j+p}` only for `j < i`; recurrences starting inside a
+   late countdown are untested by any census. The 14-leaf period-5 companion `(26,31)` agrees to 4M at window 40 too
+   (2-leaf layers, counts 1–4): not a window artefact, unexplained.
+ · NEXT: Theorem S (machine-checked sawtooth non-periodicity for every start and period), design in
+   `docs/superpowers/specs/2026-12-01-sawtooth-theorem-design.md`; needs a head-normalisation lemma (first concrete
+   `NoHnf` proof in the repo). Notes §23. C30, C31 open.

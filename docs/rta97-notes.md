@@ -858,3 +858,51 @@ leaves is refuted by a separated pair `(i, i+p)` with `i ≥ s`: **the 15-leaf r
 C30 and C31 remain open; the recurrence route has now been tested on every candidate through 15 leaves. Each row costs
 ≈ 4× the previous one (58 h for the census alone), so a 16-leaf census (≈ 10 days) is the next affordable step, and
 the only one that this pipeline offers.
+
+## 23. Sawtooth towers, the lazy window, and the coverage gap (Stage 430)
+
+**Decision (2026-12-01, with the user).** The 16-leaf row (Stage 429, census of 983,082 s: 3,574,352 head-divergent
+terms, 8,295 lazy-periodic survivors, 7,994 over budget) is the LAST row census: each row costs ≈ 4× the last and a
+closed row leaves C30/C31 where they were. After it the work is a formal non-periodicity theorem for the sawtooth
+class (`docs/superpowers/specs/2026-12-01-sawtooth-theorem-design.md`). This section records what the tower probe
+found while the census finished, because it changes how the earlier rows should be read.
+
+**Anatomy of a countdown item** (`stage430_towers.py`, 4,000 head steps of `S S S (S (S S)) (S (S S)) S`). With
+`T_n x = S (S S) (T_{n-1} x)`, `T_0 x = x`, item 601 is `S (S S) (T_34 c) (S (S S) (T_32 u) (T_35 v)) S` with
+`c = u = v = S (S (S S)) (S (S S))`; item 602 has `T_31`, item 603 `T_30`, and so on: the count `k` falls by one per
+item, the two fixed towers rise by one at each refill, the cores never change. The 2-leaf-layer families
+(`S S (·)`, period-4 blocks) have the same shape with much smaller counts (1–4).
+
+**The count is a number of permanent items.** `T_k u a w` head-reduces by pushing one permanent item per layer —
+`k` items before the core `u` acts — so the count of an item is the LENGTH of a sub-descent inside its INF tree. The
+lazy comparison of every row so far exposes only the first 12 permanent items of each divergent node (window 12,
+horizon 120): it CANNOT see a count ≥ 12, and in practice it saw none. Measured (`stage430_window.py`,
+`stage430_pairs_saw.out`): every pair of countdown items at distance 1–4, including pairs straddling a refill, agrees
+through 20,000 nodes at window 12 and through 4,000,000 nodes in the 4M baseline; the same pairs separate at ≈ 2,900
+nodes with a 40-item window and 400-step horizon. The varying parts separate at depth 4 on a path through permanent
+item ≈ count (`stage430_zcompare.out`: `Z_32` vs `Z_31` at node 1,418, path `(1, 1, 31, 36)`, "hnf with 2 args" vs
+"no-hnf"; `T_32 u a` vs `T_31 u a` at 1,378; `T_1 u a` vs `u a` at 1,579; the fixed towers `T_35 v (y a)` vs
+`T_34 v (y a)` at 1,499). The window is now settable (`HC_LZ_ITEMS`, `HC_LZ_HORIZON`; defaults unchanged).
+
+**What the rows' separations were, then.** The ×11-per-jump separation depths of §§17–22 are depths at which a
+12-item window happens to catch a DIFFERENT, shallower disagreement, not the count. The verdicts stand — a separated
+pair is a separated pair, whatever the window — but the depths are not a property of the streams; they are a property
+of the window. The 14-leaf period-5 companion `(26, 31)` is the exception that proves it is not only the window: it
+agrees through 4,000,000 nodes at window 40 as well (`stage430_comp14.out`), its layers are 2-leaf and its counts are
+1–4, so its depth comes from something else, still unexplained.
+
+**The coverage gap.** By Theorem C a separated pair `(i, i+p)` refutes an engine recurrence `E_j ~ E_{j+p}` only for
+`j < i`. Every row census separates the earliest pair it can, so the 11-leaf sawtooth is refuted through its chaotic
+first items and nothing is known about a recurrence that starts inside a late countdown (item 300+). Closing that gap
+for every `j` and `p` at once is what the theorem of §24 (to come) must do; no census can.
+
+**Dead end.** Finite models of the S equation as a cheap conversion invariant: all 108 nondegenerate models of size
+3 give every countdown item the same value (`smodels.py`, scratch); nothing in the literature.
+
+**Theorem shape.** Iterated peeling (`joinable_apps_of_noHnf`) makes the permanent stream a conversion invariant item
+by item; hnf arity and head divergence are conversion invariants by confluence; so "the number of leading items of
+one kind in the sub-stream at a fixed path" is a conversion invariant, and for a tower it is the count. What remains
+is finite and symbolic: the engine of `S S S (S (S S)) (S (S S)) S` as a counter machine (state, item, refill, by
+induction on the cycle), and the core of a tower yielding an item of a different kind from a layer. The design
+document above stages it; the repo also needs its first concrete head-divergence proof (a head-normalisation lemma),
+which nothing so far has required.
