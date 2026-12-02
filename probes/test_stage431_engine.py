@@ -9,11 +9,10 @@ T0 = parse("S S S (S (S S)) (S (S S)) S")
 
 @pytest.fixture(autouse=True)
 def unfrozen():
-    # other tests call H.init/freeze, which puts a scratch-node budget on every later app(); the engine terms are permanent
-    saved = H.BASE[0]
+    # test_poolguard::test_stage416_classify_resets calls H.init, which freezes the term table (BASE > 0); every later
+    # app() then counts scratch nodes against a 20M budget and the 20000-step stream test raised BudgetExceeded.
+    # The engine terms are permanent, so intern them in the unfrozen table.
     H.BASE[0] = 0
-    yield
-    H.BASE[0] = saved
 
 def test_refill_is_one_head_step():
     for b in range(0, 60):

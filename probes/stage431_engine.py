@@ -1,6 +1,9 @@
-# Stage 431: the sawtooth engine as a two-parameter family. T0 = S S S (S (S S)) (S (S S)) S is head-divergent; its
-# permanent stream is a 26-step prefix (six items) followed by cycles b = 1, 2, 3, ... (cycle b has b+1 items; the brief expected b = 0, but sawR(0) refills straight into cycle 1)  Each countdown round is 3 head
-# steps, each refill 1 head step. Tower index convention: the fixed tower is tower(b+1, W), so b starts at 0.
+# Stage 431: the sawtooth engine as a two-parameter family. T0 = S S S (S (S S)) (S (S S)) S is head-divergent.
+# Its permanent stream is a 26-step prefix (six items, ending at sawR(0)) followed by cycles b = 1, 2, 3, ...
+# Cycle b starts at sawA(b, b): countdown rounds j = b-1..0 (3 head steps each, emitting sawItem(j, b)), the bottom
+# round sawA(0, b) -> sawR(b) . sawItemR(b) (3 head steps), then the refill sawR(b) -> sawA(b+1, b+1) (1 head step).
+# So cycle b has b+1 items; sawR(0) refills straight into cycle 1, so there is no cycle 0.
+# Tower index convention: the fixed tower is tower(b+1, W), so b starts at 0 and no subtraction appears.
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import stage416_hc as H
@@ -56,16 +59,14 @@ def lean_literal(t):
         return "S" if u == H.S else "(" + lean_literal(u) + ")"
     return "app " + arg(H.L[t]) + " " + arg(H.R[t])
 
-def tower_notation(t):
-    return H.show(t)
-
 if __name__ == '__main__':
-    for b in range(0, 11):
-        print(f"b={b}")
-        print(f"  refill   R({b}) -> A({b+1},{b+1})")
-        print(f"  countdown A(k+1,{b}) -> A(k,{b}) . item(k,{b}) for k = 0..{b+1} (3 head steps each)")
-        print(f"  bottom   A(0,{b}) -> R({b}) . itemR({b}) (3 head steps)")
-        print(f"  items of cycle {b}: " + ", ".join([f"item({j},{b})" for j in range(b - 1, -1, -1)] + [f"itemR({b})"]))
+    print("prefix: T0 -> (26 head steps) -> R(0) . six items; then R(0) -> A(1,1) (1 head step)")
+    for b in range(1, 11):
+        print(f"cycle b={b}: starts at A({b},{b})")
+        for j in range(b - 1, -1, -1):
+            print(f"  countdown A({j+1},{b}) -> A({j},{b}) . item({j},{b})   (3 head steps)")
+        print(f"  bottom    A(0,{b}) -> R({b}) . itemR({b})   (3 head steps)")
+        print(f"  refill    R({b}) -> A({b+1},{b+1})   (1 head step)")
     print("PREFIX_ITEMS (Lean, bottom first):")
     for i, t in enumerate(PREFIX_ITEMS):
         print(f"  {i}: {lean_literal(t)}")
