@@ -345,8 +345,11 @@ theorem saw2T_items_canonical {F : Term} {ds₁ ds₂ : List Term} (n : Nat) (hF
 def saw2C (y l s₀ pre) (i : Nat) : Term := (saw2Items y l s₀ pre i).reverse.getD (i - 1) S
 theorem saw2C_block (n t : Nat) (ht : t < q) :
     saw2C y l s₀ pre (pre.length + q * n + t + 1) = (saw2Block y l (saw2St s₀ n)).reverse.getD t S
-theorem saw2_nonperiodic (hs₀ : 1 ≤ s₀.2) (n₀ p : Nat) (hp : 1 ≤ p) :
-    ∃ i, n₀ ≤ i ∧ ¬ Joinable (saw2C y l s₀ pre i) (saw2C y l s₀ pre (i + p))
+theorem saw2_nonperiodic (n₀ p : Nat) (hp : 1 ≤ p) :
+    ¬ (∀ i, n₀ ≤ i → Joinable (saw2C y l s₀ pre i) (saw2C y l s₀ pre (i + p)))
+/-- the same-slot witness at distance `q * p` (constructive) -/
+theorem saw2_nonperiodic_mul (n₀ p : Nat) (hp : 1 ≤ p) :
+    ∃ i, n₀ ≤ i ∧ ¬ Joinable (saw2C y l s₀ pre i) (saw2C y l s₀ pre (i + q * p))
 ```
 
 - [ ] **Step 1: Statements with `sorry`; build.**
@@ -379,15 +382,17 @@ theorem holdT_prefix : HeadSteps holdT (apps (saw2E holdY (1, 1)) holdPrefix)   
 theorem holdout_no_recurrence (n p : Nat) (hp : 1 ≤ p) :
     ¬ Joinable (saw2E holdY (saw2St (1, 1) n)) (saw2E holdY (saw2St (1, 1) (n + p)))
 theorem holdout_nonperiodic (n₀ p : Nat) (hp : 1 ≤ p) :
-    ∃ i, n₀ ≤ i ∧ ¬ Joinable (saw2C holdY holdL (1, 1) holdPrefix i) (saw2C holdY holdL (1, 1) holdPrefix (i + p))
+    ¬ (∀ i, n₀ ≤ i → Joinable (saw2C holdY holdL (1, 1) holdPrefix i) (saw2C holdY holdL (1, 1) holdPrefix (i + p)))
+theorem holdout_nonperiodic_mul (n₀ p : Nat) (hp : 1 ≤ p) :
+    ∃ i, n₀ ≤ i ∧ ¬ Joinable (saw2C holdY holdL (1, 1) holdPrefix i) (saw2C holdY holdL (1, 1) holdPrefix (i + 3 * p))
 theorem holdout_items_canonical {F : Term} {ds₁ ds₂ : List Term} (n : Nat) (hF : NoHnf F)
     (hl : (saw2Items holdY holdL (1, 1) holdPrefix n).length = ds₂.length) (h2 : holdT ⟶* apps F (ds₁ ++ ds₂)) :
     Joinable (saw2E holdY (saw2St (1, 1) n)) (apps F ds₁) ∧ JoinList (saw2Items holdY holdL (1, 1) holdPrefix n) ds₂
 ```
 
 - [ ] **Step 1: Statements with `sorry`; build.** Check `example : saw2St (1,1) 2 = (2, 2) := by decide` (Review Focus 4).
-- [ ] **Step 2: Prove.** `round`: `rfl` must evaluate `headStepsN 6 (app (app holdY Z) W)` with free `Z`, `W` — every intermediate head is `S`, so the match reduces; if `rfl` fails try `by simp [headStepsN, headStep?, apps, holdL]`, else six explicit `HeadStep.root`/`arg` steps (the printout in `stage433_engine2.out`). `holdSlots.mismatch`: `d ∈ {1, 2}` (`omega` on `1 ≤ d ≤ 2`); `b ≥ 1` so `(holdL Z (saw2W b holdY Z)).getD 0 S = saw2W b holdY Z ⟶h* apps Z [saw2W (b-1) holdY Z, e₂, e₃]` (`saw2W_succ holdRound` after writing `b = b'' + 1`). `d = 1`: the other side is `apps Z' [app S Z', W']`; `joinable_apps_of_headSteps` with `T := apps Z' [app S Z', W']` (`HeadSteps.refl`), `U := saw2W b holdY Z`, `ds₁ := [saw2W b'' holdY Z]`, `ds₂ := [e₂, e₃]`: `JoinList [app S Z', W'] [e₂, e₃]` gives `Joinable (app S Z') (apps Z [app S Z, W₀])` — `not_joinable_of_noHnf_hnf1 (KFree.app KFree.S hZ') ((hZ.apps _)) (Steps.refl _)` (symmetry). `d = 2`: the other side is `apps Z' [app S Z', app (app S Z') (app Z' (app S Z')), W']`, equal lengths 3, `ds₁ := []`; `JoinList.getD … 0` gives `Joinable (saw2W b'' holdY Z) (app S Z')`; `not_joinable_of_noHnf_hnf1 _ (saw2W_noHnf holdRound b'' hZ hZk) (Steps.refl _)`. `holdT_prefix`: `headStepsN_sound (by decide : headStepsN 6 holdT = some _)` (the target unfolds `saw2E`, `saw2F`, `tower2`, `apps`; if `decide` times out use `rfl` after `show`). Theorems: `saw2_no_recurrence holdRound holdSlots (1,1) (by decide) n p hp`, `saw2_nonperiodic holdRound holdSlots holdT_prefix (by decide) n₀ p hp`, `saw2T_items_canonical holdRound holdT_prefix n hF hl h2`.
-- [ ] **Step 3: Build, pin `holdout_no_recurrence`, `holdout_nonperiodic`, `holdout_items_canonical`, commit** `"Stage 433: Theorem S′ for the 16-leaf hold-out — its y has the round property with three items per round; the hold-out's engines never recur"`. Update `IMPLEMENTATION_PLAN.md`.
+- [ ] **Step 2: Prove.** `round`: `rfl` must evaluate `headStepsN 6 (app (app holdY Z) W)` with free `Z`, `W` — every intermediate head is `S`, so the match reduces; if `rfl` fails try `by simp [headStepsN, headStep?, apps, holdL]`, else six explicit `HeadStep.root`/`arg` steps (the printout in `stage433_engine2.out`). `holdSlots.mismatch`: `d ∈ {1, 2}` (`omega` on `1 ≤ d ≤ 2`); `b ≥ 1` so `(holdL Z (saw2W b holdY Z)).getD 0 S = saw2W b holdY Z ⟶h* apps Z [saw2W (b-1) holdY Z, e₂, e₃]` (`saw2W_succ holdRound` after writing `b = b'' + 1`). `d = 1`: the other side is `apps Z' [app S Z', W']`; `joinable_apps_of_headSteps` with `T := apps Z' [app S Z', W']` (`HeadSteps.refl`), `U := saw2W b holdY Z`, `ds₁ := [saw2W b'' holdY Z]`, `ds₂ := [e₂, e₃]`: `JoinList [app S Z', W'] [e₂, e₃]` gives `Joinable (app S Z') (apps Z [app S Z, W₀])` — `not_joinable_of_noHnf_hnf1 (KFree.app KFree.S hZ') ((hZ.apps _)) (Steps.refl _)` (symmetry). `d = 2`: the other side is `apps Z' [app S Z', app (app S Z') (app Z' (app S Z')), W']`, equal lengths 3, `ds₁ := []`; `JoinList.getD … 0` gives `Joinable (saw2W b'' holdY Z) (app S Z')`; `not_joinable_of_noHnf_hnf1 _ (saw2W_noHnf holdRound b'' hZ hZk) (Steps.refl _)`. `holdT_prefix`: `headStepsN_sound (by decide : headStepsN 6 holdT = some _)` (the target unfolds `saw2E`, `saw2F`, `tower2`, `apps`; if `decide` times out use `rfl` after `show`). Theorems: `saw2_no_recurrence holdRound holdSlots (1,1) n p hp`, `saw2_nonperiodic holdRound holdSlots (s₀ := (1,1)) (pre := holdPrefix) n₀ p hp` and `saw2_nonperiodic_mul …` likewise (`s₀`, `pre` are implicit in the item theorems; pass them when the goal does not fix them), `saw2T_items_canonical holdRound holdT_prefix n hF hl h2`.
+- [ ] **Step 3: Build, pin `holdout_no_recurrence`, `holdout_nonperiodic`, `holdout_nonperiodic_mul`, `holdout_items_canonical`, commit** `"Stage 433: Theorem S′ for the 16-leaf hold-out — its y has the round property with three items per round; the hold-out's engines never recur"`. Update `IMPLEMENTATION_PLAN.md`.
 
 ### Task 7: Instance 2 — the 14-leaf companion
 
@@ -410,14 +415,17 @@ theorem compT_prefix : HeadSteps compT (apps (saw2E compY (1, 1)) (saw2Block com
 theorem companion_no_recurrence (n p : Nat) (hp : 1 ≤ p) :
     ¬ Joinable (saw2E compY (saw2St (1, 1) n)) (saw2E compY (saw2St (1, 1) (n + p)))
 theorem companion_nonperiodic (n₀ p : Nat) (hp : 1 ≤ p) :
+    ¬ (∀ i, n₀ ≤ i → Joinable (saw2C compY compL (1, 1) (saw2Block compY compL (0, 0)) i)
+                              (saw2C compY compL (1, 1) (saw2Block compY compL (0, 0)) (i + p)))
+theorem companion_nonperiodic_mul (n₀ p : Nat) (hp : 1 ≤ p) :
     ∃ i, n₀ ≤ i ∧ ¬ Joinable (saw2C compY compL (1, 1) (saw2Block compY compL (0, 0)) i)
-                             (saw2C compY compL (1, 1) (saw2Block compY compL (0, 0)) (i + p))
+                             (saw2C compY compL (1, 1) (saw2Block compY compL (0, 0)) (i + 5 * p))
 theorem companion_items_canonical … (as Task 6 with compT, (1, 1), saw2Block compY compL (0, 0))
 ```
 
 - [ ] **Step 1: Statements with `sorry`; build.**
-- [ ] **Step 2: Prove.** `compT_prefix`: `(headStepsN_sound (by decide : headStepsN 2 compT = some (saw2E compY (0, 0)))).trans (saw2E_round compRound (0, 0))` (the stream starts at `(1, 1)` with the five items of state `(0, 0)` as prefix, so `hs₀ : 1 ≤ 1` holds). `compSlots.mismatch` for `d ∈ {1, 2, 3, 4}`: slot `0` of the left is `l₀ Z = apps Z [app (app S S) Z, app (app S saw2c) Z]`; both `app (app S S) Z` and `app (app S saw2c) Z` are syntactically `app (app S a) b`, hnfs with two arguments (so every `not_joinable_of_noHnf_hnf2` below takes `Steps.refl`). `d = 1`: right slot is `apps Z' [S S Z', S c₂ Z', S S (l₀ Z'), Z' (l₀ Z')]`; peel with `ds₁ := [S S Z', S c₂ Z']`, `ds₂ := [S S (l₀ Z'), Z' (l₀ Z')]`: `Joinable (app (app S saw2c) Z) (app Z' (l₀ Z'))` — `not_joinable_of_noHnf_hnf2 … (hZ'.app _) (Steps.refl _)`. `d = 2`: `ds₂ := [Z' (l₀ Z'), l₁ Z']`: `Joinable (app (app S S) Z) (app Z' (l₀ Z'))` — `not_joinable_of_noHnf_hnf2` with `Steps.refl`. `d = 3`: right slot `apps Z' [S c₂ Z', l₀ Z']`, equal lengths; `JoinList.getD … 1`: `Joinable (app (app S saw2c) Z) (l₀ Z')` — `not_joinable_of_noHnf_hnf2 … (hZ'.apps _) (Steps.refl _)`. `d = 4`: right slot is `saw2W b' compY Z' ⟶h* apps Z' (compL Z' (saw2W b'' compY Z'))` (`b' = b'' + 1`, `saw2W_succ compRound`), peel with `ds₂ :=` the last two `[l₃ Z', saw2W b'' compY Z']`: `Joinable (app (app S S) Z) (l₃ Z')` — `not_joinable_of_noHnf_hnf2` (`l₃ Z' = apps Z' [c₂ Z', l₀ Z']` is `NoHnf`).
-- [ ] **Step 3: Build, pin `companion_no_recurrence`, `companion_nonperiodic`, `companion_items_canonical`, run the full test suite, commit** `"Stage 433: Theorem S′ for the 14-leaf period-5 companion — five items per round; both 2-leaf-layer instances machine-checked"`. Update `IMPLEMENTATION_PLAN.md`.
+- [ ] **Step 2: Prove.** `compT_prefix`: `(headStepsN_sound (by decide : headStepsN 2 compT = some (saw2E compY (0, 0)))).trans (saw2E_round compRound (0, 0))` (the stream starts at `(1, 1)` with the five items of state `(0, 0)` as prefix). `compSlots.mismatch` for `d ∈ {1, 2, 3, 4}`: slot `0` of the left is `l₀ Z = apps Z [app (app S S) Z, app (app S saw2c) Z]`; both `app (app S S) Z` and `app (app S saw2c) Z` are syntactically `app (app S a) b`, hnfs with two arguments (so every `not_joinable_of_noHnf_hnf2` below takes `Steps.refl`). `d = 1`: right slot is `apps Z' [S S Z', S c₂ Z', S S (l₀ Z'), Z' (l₀ Z')]`; peel with `ds₁ := [S S Z', S c₂ Z']`, `ds₂ := [S S (l₀ Z'), Z' (l₀ Z')]`: `Joinable (app (app S saw2c) Z) (app Z' (l₀ Z'))` — `not_joinable_of_noHnf_hnf2 … (hZ'.app _) (Steps.refl _)`. `d = 2`: `ds₂ := [Z' (l₀ Z'), l₁ Z']`: `Joinable (app (app S S) Z) (app Z' (l₀ Z'))` — `not_joinable_of_noHnf_hnf2` with `Steps.refl`. `d = 3`: right slot `apps Z' [S c₂ Z', l₀ Z']`, equal lengths; `JoinList.getD … 1`: `Joinable (app (app S saw2c) Z) (l₀ Z')` — `not_joinable_of_noHnf_hnf2 … (hZ'.apps _) (Steps.refl _)`. `d = 4`: right slot is `saw2W b' compY Z' ⟶h* apps Z' (compL Z' (saw2W b'' compY Z'))` (`b' = b'' + 1`, `saw2W_succ compRound`), peel with `ds₂ :=` the last two `[l₃ Z', saw2W b'' compY Z']`: `Joinable (app (app S S) Z) (l₃ Z')` — `not_joinable_of_noHnf_hnf2` (`l₃ Z' = apps Z' [c₂ Z', l₀ Z']` is `NoHnf`).
+- [ ] **Step 3: Build, pin `companion_no_recurrence`, `companion_nonperiodic`, `companion_nonperiodic_mul`, `companion_items_canonical`, run the full test suite, commit** `"Stage 433: Theorem S′ for the 14-leaf period-5 companion — five items per round; both 2-leaf-layer instances machine-checked"`. Update `IMPLEMENTATION_PLAN.md`.
 
 ### Task 8: Write-up and close-out
 
