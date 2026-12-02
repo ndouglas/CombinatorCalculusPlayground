@@ -24,10 +24,10 @@ Detailed plan: `docs/superpowers/plans/2026-12-01-sawtooth-theorem.md`; design: 
 **Goal**: `sawItem_not_joinable`.
 **Success Criteria**: pinned, no hypotheses.
 **Tests**: pin.
-**Status**: In Progress
+**Status**: Complete
 
 ## Stage 5: Assembly and write-up (Tasks 8–9)
 **Goal**: `sawtooth_nonperiodic`, `sawtooth_no_recurrence`; notes §24, ledgers, memory.
 **Success Criteria**: pins; ledgers updated; this file deleted.
 **Tests**: pins, pytest green.
-**Status**: Not Started
+**Status**: In Progress
