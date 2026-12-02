@@ -1082,3 +1082,12 @@ recurrence**, and with it the row programme ends (decision of §23). The recurre
 now been tested on every candidate through 16 leaves and found nothing; C30 and C31 remain open, and Theorem S (§24)
 is the shape of what replaces the censuses: the 2-leaf-layer family that produced this row's hold-out and the 14-leaf
 companion is its next instance.
+
+**Addendum (the hold-out at 4,000,000).** At the default window all three pairs of the first refill separate —
+`(42, 45)` at 609,297, `(41, 44)` at 2,645,478, `(40, 43)` at 2,494,443 — while the nine pairs of the next three
+refills (`(58, 61)` … `(105, 108)`) agree to 4,000,000 (`stage425_pairs16w12_4m.out`): the depth grows with the
+cycle, as the ×11 law of §19 predicts for a deeper jump. Six within-cycle pairs `(34, 37)` … `(45, 48)` at window 40
+agree to 400,000 (`stage425_pairs16wc.out`): the tower heights 4–8 differ by one across them and the 40-item window
+does not see it here, unlike §23's countdown — for this family the count is not where §23 found it. Stage 432
+(`stage432_classify.out`) then showed that every open sawtooth of rows 12–16 runs this family's engine, so the
+reading of its counter is the next theorem's content (design `docs/superpowers/specs/2026-12-02-layer2-sawtooth-theorem-design.md`).
