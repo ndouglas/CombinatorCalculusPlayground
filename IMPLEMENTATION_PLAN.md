@@ -12,7 +12,7 @@ Plan: `docs/superpowers/plans/2026-12-02-symbolic-certificates.md`; design: `doc
 **Goal**: `Universality/Symbolic.lean` — `STerm`, `subst`, `sHeadStep?`, the substitution lemma.
 **Success Criteria**: `sHeadStepsN_sound`, `subst_sapps`, `subst_srename` proved and pinned; `lake build` clean.
 **Tests**: `lake build`; `#print axioms` pins in `Audit.lean`.
-**Status**: Not Started
+**Status**: Complete
 
 ## Stage 3: hslot / mismatch generalisation
 **Goal**: `Layer2Round.hslot` a head reduction; `Layer2Slots.mismatch` chooses its slot per `d`; generic proofs and hand instances adapted.

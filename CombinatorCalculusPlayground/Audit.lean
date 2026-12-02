@@ -22,6 +22,7 @@ import CombinatorCalculusPlayground.Universality.Descent
 import CombinatorCalculusPlayground.Universality.HeadNorm
 import CombinatorCalculusPlayground.Universality.Sawtooth
 import CombinatorCalculusPlayground.Universality.Sawtooth2
+import CombinatorCalculusPlayground.Universality.Symbolic
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -1826,3 +1827,10 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2
 #guard_msgs in #print axioms companion_nonperiodic_mul
 /-- info: 'companion_items_canonical' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms companion_items_canonical
+-- Stage 434: symbolic terms with holes — a symbolic head step is a head step of every instance (the substitution lemma); `subst` commutes with `sapps` and renaming (`Universality/Symbolic.lean`).
+/-- info: 'sHeadStepsN_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sHeadStepsN_sound
+/-- info: 'subst_sapps' depends on axioms: [propext] -/
+#guard_msgs in #print axioms subst_sapps
+/-- info: 'subst_srename' depends on axioms: [propext] -/
+#guard_msgs in #print axioms subst_srename

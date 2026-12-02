@@ -43,3 +43,4 @@ import CombinatorCalculusPlayground.Universality.Descent
 import CombinatorCalculusPlayground.Universality.HeadNorm
 import CombinatorCalculusPlayground.Universality.Sawtooth
 import CombinatorCalculusPlayground.Universality.Sawtooth2
+import CombinatorCalculusPlayground.Universality.Symbolic
