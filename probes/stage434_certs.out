@@ -1,0 +1,51 @@
+40 distinct trailing arguments over 1101 open terms
+y00   63 terms q=3 ry=  7 sW=0 sH=1 rH=0 OK   S S S (S S)  d1:s0/depth2 d2:s0/depth3
+y01   19 terms q=3 ry=  7 sW=0 sH=2 rH=0 OK   S S S S (S S)  d1:s0/depth0 d2:s0/depth2
+y02   18 terms q=3 ry=  8 sW=0 sH=1 rH=0 OK   S (S S) S S  d1:s0/depth2 d2:s0/depth3
+y03   16 terms q=3 ry=  3 sW=2 sH=0 rH=4 OK   S (S S (S S (S (S S) (S S)))) (S S (S (S S) (S S)) (S S (S S (S (S S) (S S)))))  d1:s0/depth3 d2:s0/depth5
+y04   14 terms q=5 ry= 13 sW=4 sH=0 rH=0 OK   S S S (S (S S) (S S))  d1:s0/depth1 d2:s0/depth1 d3:s0/depth1 d4:s0/depth2
+y05    5 terms q=3 ry=  8 sW=0 sH=2 rH=0 OK   S (S S S) S S  d1:s0/depth0 d2:s0/depth2
+y06    5 terms q=3 ry=  8 sW=2 sH=0 rH=0 OK   S S S (S S) S  d1:s0/depth1 d2:s0/depth2
+y07    5 terms q=3 ry=  7 sW=1 sH=2 rH=2 OK   S (S (S S)) S S  d1:s0/depth0 d2:s0/depth0
+y08    5 terms q=8 ry= 18 sW=7 sH=2 rH=0 OK   S S (S (S (S S) (S S))) (S (S S) (S S))  d1:s0/depth0 d2:s0/depth0 d3:s0/depth0 d4:s0/depth0 d5:s0/depth0 d6:s0/depth0 d7:s0/depth0
+y09    4 terms q=2 ry=  2 sW=0 sH=1 rH=2 FAIL S S (S S (S (S S) (S S)))  d1:s0/depth5
+y10    4 terms q=4 ry=  9 sW=3 sH=0 rH=5 OK   S (S S) S (S (S S) (S S))  d1:s0/depth1 d2:s0/depth2 d3:s0/depth4
+y11    4 terms q=4 ry= 10 sW=3 sH=0 rH=0 OK   S S S S (S (S S) (S S))  d1:s0/depth1 d2:s0/depth1 d3:s0/depth2
+y12    4 terms q=3 ry=  6 sW=0 sH=2 rH=0 OK   S S (S S) (S S)  d1:s0/depth0 d2:s0/depth2
+y13    1 terms q=3 ry=  7 sW=2 sH=0 rH=0 OK   S (S (S (S S) S)) S  d1:s0/depth1 d2:s0/depth2
+y14    1 terms q=4 ry=  9 sW=3 sH=1 rH=0 OK   S (S (S S) S S) S  d1:s0/depth0 d2:s0/depth0 d3:s0/depth0
+y15    1 terms q=4 ry=  9 sW=0 sH=2 rH=0 OK   S (S (S S S (S S)))  d1:s0/depth4 d2:s0/depth2 d3:s0/depth3
+y16    1 terms q=3 ry=  7 sW=2 sH=0 rH=0 OK   S (S S) (S (S S)) S  d1:s0/depth1 d2:s0/depth2
+y17    1 terms q=3 ry=  7 sW=2 sH=0 rH=0 OK   S (S (S S) (S S)) S  d1:s0/depth2 d2:s0/depth2
+y18    1 terms q=4 ry= 10 sW=0 sH=2 rH=0 OK   S (S (S (S S) S S))  d1:s0/depth4 d2:s0/depth2 d3:s0/depth3
+y19    1 terms q=3 ry=  6 sW=0 sH=1 rH=0 OK   S (S (S (S S))) S  d1:s0/depth2 d2:s0/depth2
+y20    1 terms q=5 ry= 13 sW=4 sH=2 rH=2 OK   S (S (S S S)) S (S S)  d1:s0/depth0 d2:s0/depth0 d3:s1/depth0 d4:s0/depth0
+y21    1 terms q=4 ry= 10 sW=3 sH=1 rH=0 OK   S (S S) (S S S) (S S)  d1:s0/depth0 d2:s0/depth0 d3:s0/depth0
+y22    1 terms q=4 ry=  9 sW=3 sH=1 rH=0 OK   S (S (S S) S S) (S S)  d1:s0/depth0 d2:s0/depth0 d3:s0/depth0
+y23    1 terms q=4 ry= 10 sW=3 sH=2 rH=0 OK   S S (S S) (S S) (S S)  d1:s0/depth0 d2:s0/depth0 d3:s0/depth0
+y24    1 terms q=4 ry= 10 sW=0 sH=2 rH=0 OK   S S (S S (S S)) (S S)  d1:s0/depth0 d2:s0/depth2 d3:s0/depth2
+y25    1 terms q=4 ry= 10 sW=3 sH=0 rH=7 OK   S (S S S) (S S) (S S)  d1:s0/depth0 d2:s0/depth1 d3:s0/depth2
+y26    1 terms q=4 ry= 10 sW=3 sH=0 rH=7 OK   S (S (S (S S))) S (S S)  d1:s0/depth0 d2:s0/depth1 d3:s0/depth2
+y27    1 terms q=4 ry= 13 sW=0 sH=1 rH=0 OK   S S S S S (S S)  d1:s0/depth2 d2:s0/depth3 d3:s0/depth2
+y28    1 terms q=4 ry= 10 sW=3 sH=0 rH=0 OK   S (S S) (S (S S)) (S S)  d1:s0/depth1 d2:s0/depth1 d3:s0/depth2
+y29  414 terms q=4 ry=  7 sW=3 sH=0 rH=4 OK   S S (S S (S (S S) (S S))) (S (S S) (S S) (S S (S (S S) (S S))))  d1:s0/depth3 d2:s0/depth4 d3:s0/depth6
+y30  237 terms q=4 ry=  7 sW=3 sH=0 rH=4 OK   S S (S (S S (S (S S) (S S)))) (S (S S) (S S) (S S (S (S S) (S S))))  d1:s0/depth3 d2:s0/depth3 d3:s0/depth5
+y31  152 terms q=4 ry=  8 sW=3 sH=0 rH=4 OK   S (S S) (S (S S) (S S)) (S S (S (S S) (S S)))  d1:s0/depth3 d2:s0/depth4 d3:s0/depth6
+y32   51 terms q=3 ry=  5 sW=2 sH=0 rH=4 OK   S (S S) (S S) (S S (S (S S) (S S)))  d1:s0/depth3 d2:s0/depth5
+y33   31 terms q=3 ry=  4 sW=2 sH=0 rH=4 OK   S S (S S (S (S S) (S S))) (S S (S S (S (S S) (S S))))  d1:s0/depth3 d2:s0/depth5
+y34    9 terms q=4 ry=  6 sW=3 sH=0 rH=5 OK   S S (S S (S (S S) (S S))) (S S (S (S S) (S S)) (S S (S S (S (S S) (S S)))))  d1:s0/depth3 d2:s0/depth4 d3:s0/depth6
+y35    8 terms q=4 ry=  6 sW=3 sH=0 rH=5 OK   S S (S S (S S (S (S S) (S S)))) (S S (S (S S) (S S)) (S S (S S (S (S S) (S S)))))  d1:s0/depth3 d2:s0/depth4 d3:s0/depth6
+y36    6 terms q=4 ry=  7 sW=3 sH=0 rH=5 OK   S (S S) (S S (S (S S) (S S))) (S S (S S (S (S S) (S S))))  d1:s0/depth3 d2:s0/depth4 d3:s0/depth6
+y37    5 terms q=4 ry=  6 sW=3 sH=0 rH=5 OK   S S (S (S S (S S (S (S S) (S S))))) (S S (S (S S) (S S)) (S S (S S (S (S S) (S S)))))  d1:s0/depth3 d2:s0/depth4 d3:s0/depth6
+y38    4 terms q=3 ry=  4 sW=2 sH=0 rH=5 OK   S S (S (S S) (S S)) (S S (S S (S (S S) (S S))))  d1:s0/depth3 d2:s0/depth5
+y39    2 terms q=4 ry=  8 sW=2 sH=0 rH=4 OK   S (S S) (S (S S) (S S) (S S (S (S S) (S S))))  d1:s0/depth3 d2:s0/depth7 d3:s0/depth5
+CERTIFIED y: 39/40
+  failing y: S S (S S (S (S S) (S S))) (q = 2)
+terms with a certified y: 1097/1101
+TERMS: kept 1097, dropped 4 (of 1101 lines, 794 distinct terms; kept distinct 791)
+start states: {(0, 1): 79, (1, 1): 1014, (2, 2): 4}
+head steps to the start state: max 57; prefix lengths: {0: 28, 1: 148, 2: 236, 3: 196, 4: 138, 5: 67, 6: 19, 7: 22, 8: 34, 9: 67, 10: 70, 11: 40, 12: 18, 13: 6, 14: 3, 15: 1, 16: 2, 17: 1, 18: 1}
+  dropped: S (S (S S) (S S)) (S S) (S S (S (S S) (S S)))  y = S S (S S (S (S S) (S S)))  (uncertified y)
+  dropped: S (S (S S) (S S)) (S S) (S S (S (S S) (S S)))  y = S S (S S (S (S S) (S S)))  (uncertified y)
+  dropped: S (S (S (S (S (S S) (S S)) (S S)))) (S (S S)) (S S)  y = S S (S S (S (S S) (S S)))  (uncertified y)
+  dropped: S (S (S S) (S S)) (S S) (S S (S (S S) (S S))) S  y = S S (S S (S (S S) (S S)))  (uncertified y)
