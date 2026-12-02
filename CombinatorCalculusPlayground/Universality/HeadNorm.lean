@@ -18,7 +18,9 @@
 --
 -- The file also proves that hnf arity (with convertible arguments) and head divergence are
 -- invariants of `Joinable` (`hnf2_of_joinable`, `NoHnf.of_joinable`,
--- `not_joinable_of_noHnf_hnf2`), and `NoHnf.of_headSteps_to`.
+-- `not_joinable_of_noHnf_hnf2`), `NoHnf.of_headSteps_to`, head divergence by a head cycle
+-- (`NoHnf.of_headCycle`), and the hnf1 separations `not_joinable_of_noHnf_hnf1` and
+-- `not_joinable_hnf1_hnf2`.
 import CombinatorCalculusPlayground.Universality.ItemGrowth
 
 open Term

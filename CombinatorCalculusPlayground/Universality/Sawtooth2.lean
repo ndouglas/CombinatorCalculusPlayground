@@ -349,7 +349,7 @@ theorem JoinList.getD {as bs : List Term} (h : JoinList as bs) (i : Nat) (hi : i
     | succ i => simpa using ih i (by simpa using hi)
 
 /-- Index `0` of `L.drop d ++ ds` is index `d` of `L`, for `d < |L|`. -/
-theorem getD_drop_append_zero {L ds : List Term} {d : Nat} (h : d < L.length) :
+theorem saw2_getD_drop_append_zero {L ds : List Term} {d : Nat} (h : d < L.length) :
     (L.drop d ++ ds).getD 0 S = L.getD d S := by
   simp [List.getD_eq_getElem?_getD, List.getElem?_append_left (by simp; omega : 0 < (L.drop d).length)]
 
@@ -393,7 +393,7 @@ theorem saw2_shift (j b j' b' : Nat) (hb : 1 ≤ b) (hb' : 1 ≤ b') (ds₁ : Li
   have hJ := joinable_apps_of_headSteps (saw2F_noHnf hR j₁ b₁) (saw2F_noHnf hR j₁' b₁')
     (by simp only [List.length_append, List.length_drop, hL, hR.length]; omega) hT hU' h
   have h0 := hJ.2.getD 0 (by rw [hR.length]; omega)
-  rw [getD_drop_append_zero (by omega)] at h0
+  rw [saw2_getD_drop_append_zero (by omega)] at h0
   exact hS.mismatch _ hd hd' b₁ b₁' _ _ hb₁ hb₁' (saw2F_noHnf hR _ _) (saw2F_kfree _ _ hR.kfree)
     (saw2F_noHnf hR _ _) (saw2F_kfree _ _ hR.kfree) h0
 
@@ -464,13 +464,13 @@ counters (`saw2_engines_nonperiodic`), so no engine recurrence holds (`saw2_no_r
 Theorem C `saw2_recurrence_periodic`), and the block and item streams are non-periodic. -/
 
 /-- Index `|xs| + t` of `xs ++ (ys ++ zs)` is index `t` of `ys`, for `t < |ys|`. -/
-theorem getD_append_middle (xs ys zs : List Term) {t : Nat} (ht : t < ys.length) :
+theorem saw2_getD_append_middle (xs ys zs : List Term) {t : Nat} (ht : t < ys.length) :
     (xs ++ (ys ++ zs)).getD (xs.length + t) S = ys.getD t S := by
   rw [List.getD_eq_getElem?_getD, List.getElem?_append_right (by omega), Nat.add_sub_cancel_left,
     List.getElem?_append_left ht, ← List.getD_eq_getElem?_getD]
 
 /-- Index `|L| - 1 - i` of the reverse of `L` is index `i` of `L`, for `i < |L|`. -/
-theorem getD_reverse (L : List Term) {i : Nat} (hi : i < L.length) :
+theorem saw2_getD_reverse (L : List Term) {i : Nat} (hi : i < L.length) :
     L.reverse.getD (L.length - 1 - i) S = L.getD i S := by
   rw [List.getD_eq_getElem?_getD, List.getElem?_reverse (by omega), ← List.getD_eq_getElem?_getD]
   congr 1
@@ -563,7 +563,7 @@ theorem saw2C_block (n t : Nat) (ht : t < q) :
   rw [← List.append_assoc pre.reverse,
     show pre.length + q * n + t = (pre.reverse ++ (saw2Flat y l s₀ 0 n).reverse).length + t by
       simp [saw2Flat_length hR]]
-  exact getD_append_middle _ _ _ (by simp [saw2Block_length hR, ht])
+  exact saw2_getD_append_middle _ _ _ (by simp [saw2Block_length hR, ht])
 
 include hS in
 /-- the same-slot witness at distance `q * p` (constructive): the `hR.sH` slot of the first round of a late
@@ -587,9 +587,9 @@ theorem saw2_nonperiodic_mul (n₀ p : Nat) (hp : 1 ≤ p) :
       = pre.length + q * (N + p) + (q - 1 - hR.sH) + 1 by rw [Nat.mul_add]; omega,
     saw2C_block hR _ _ (by omega), saw2C_block hR _ _ (by omega), h1, h2] at hJ
   dsimp only [saw2Block] at hJ
-  have r1 := getD_reverse (l (saw2F b b y) (saw2W b y (saw2F b b y))) (i := hR.sH)
+  have r1 := saw2_getD_reverse (l (saw2F b b y) (saw2W b y (saw2F b b y))) (i := hR.sH)
     (by rw [hR.length]; exact hsH)
-  have r2 := getD_reverse (l (saw2F (b - p) b y) (saw2W b y (saw2F (b - p) b y))) (i := hR.sH)
+  have r2 := saw2_getD_reverse (l (saw2F (b - p) b y) (saw2W b y (saw2F (b - p) b y))) (i := hR.sH)
     (by rw [hR.length]; exact hsH)
   rw [hR.length, hR.hslot] at r1 r2
   rw [r1, r2] at hJ

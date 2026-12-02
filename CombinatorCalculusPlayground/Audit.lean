@@ -1779,6 +1779,8 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2
 -- Stage 433: head divergence by a head cycle (`Universality/HeadNorm.lean`); every 2-leaf-layer sawtooth engine is head-divergent, generic in the trailing argument (`Universality/Sawtooth2.lean`).
 /-- info: 'NoHnf.of_headCycle' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms NoHnf.of_headCycle
+/-- info: 'not_joinable_hnf1_hnf2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms not_joinable_hnf1_hnf2
 /-- info: 'saw2F_noHnf' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms saw2F_noHnf
 /-- info: 'saw2W_noHnf' depends on axioms: [propext, Quot.sound] -/

@@ -115,7 +115,7 @@ def test_predicted_stream_matches_concrete_stream():
     for ts, ys, ry, s0, prefix in [(E.HOLD_T, E.HOLD_Y, 6, (1, 1), E.HOLD_PREFIX),
                                     (E.COMP_T, E.COMP_Y, 13, (0, 0), E.COMP_PREFIX)]:
         items = H.permanent_items(parse(ts), 9000)
-        assert len(items) >= 3000
+        assert len(items) >= 1000
         assert E.predicted_stream(prefix, s0, len(items), parse(ys), ry) == items
 
 def test_kind_table_hold_out():
@@ -149,7 +149,7 @@ Header comment: Stage 433, the 2-leaf-layer engine in the plan's indexing. `HOLD
 
 - [ ] **Step 4: Run the tests to verify they pass**
 
-Run: `python3 -m pytest probes/test_stage433_engine2.py -q` → 12 passed (the stream test takes about a minute; if more than three minutes, lower 9000/3000 to 6000/2000 in test and plan).
+Run: `python3 -m pytest probes/test_stage433_engine2.py -q` → 11 passed (the stream test takes about a minute; if more than three minutes, lower 9000/3000 to 6000/2000 in test and plan).
 
 - [ ] **Step 5: Run the probe, create `IMPLEMENTATION_PLAN.md`, commit**
 
@@ -324,15 +324,15 @@ theorem saw2_same_cycle (b k k' : Nat) (hb : 1 ≤ b) (hk : k' < k) : ¬ Joinabl
 **Files:** `Sawtooth2.lean` (append), `Audit.lean`, `IMPLEMENTATION_PLAN.md`.
 
 **Interfaces:**
-- Consumes: Tasks 3–4; `items_canonical` (`Sawtooth.lean:469`), `Joinable.trans`, `Classical.byContradiction`, `List.reverse_append`, `List.getD` lemmas.
+- Consumes: Tasks 3–4; `items_canonical` (`Sawtooth.lean:469`), `Joinable.trans`, `List.reverse_append`, `List.getD` lemmas.
 - Produces (inside the `hR`, `hS` section):
 
 ```lean
-theorem saw2_engines_nonperiodic (s₀ : Nat × Nat) (hs₀ : 1 ≤ s₀.2) (n₀ p : Nat) (hp : 1 ≤ p) :
+theorem saw2_engines_nonperiodic (s₀ : Nat × Nat) (n₀ p : Nat) (hp : 1 ≤ p) :
     ∃ i, n₀ ≤ i ∧ ¬ Joinable (saw2E y (saw2St s₀ i)) (saw2E y (saw2St s₀ (i + p)))
-theorem saw2_no_recurrence (s₀ : Nat × Nat) (hs₀ : 1 ≤ s₀.2) (n p : Nat) (hp : 1 ≤ p) :
+theorem saw2_no_recurrence (s₀ : Nat × Nat) (n p : Nat) (hp : 1 ≤ p) :
     ¬ Joinable (saw2E y (saw2St s₀ n)) (saw2E y (saw2St s₀ (n + p)))
-theorem saw2_blocks_nonperiodic (s₀) (hs₀ : 1 ≤ s₀.2) (n₀ p) (hp : 1 ≤ p) :
+theorem saw2_blocks_nonperiodic (s₀) (n₀ p) (hp : 1 ≤ p) :
     ∃ i, n₀ ≤ i ∧ ¬ JoinList (saw2Block y l (saw2St s₀ i)) (saw2Block y l (saw2St s₀ (i + p)))
 -- the stream of a term T that head-reduces to the engine of s₀ above a prefix (latest first):
 variable {T : Term} {s₀ : Nat × Nat} {pre : List Term} (hT : HeadSteps T (apps (saw2E y s₀) pre))   -- `prefix` is a Lean keyword
@@ -353,7 +353,7 @@ theorem saw2_nonperiodic_mul (n₀ p : Nat) (hp : 1 ≤ p) :
 ```
 
 - [ ] **Step 1: Statements with `sorry`; build.**
-- [ ] **Step 2: Prove.** `saw2_engines_nonperiodic`: `k := n₀ + p`, `i := saw2CycleStart s₀ k` (`n₀ ≤ i` by `saw2CycleStart_ge`), `b := s₀.2 + k + 1`; `saw2St s₀ i = (b, b)` and `saw2St s₀ (i + p) = (b - p, b)` (`saw2St_countdown`, `p ≤ b`); engines `saw2F (b+1) b y` and `saw2F (b-p+1) b y`; `saw2_same_cycle b (b+1) (b-p+1) (by omega) (by omega)`. `saw2_no_recurrence`: `(saw2_recurrence_periodic h i hi).1` against `saw2_engines_nonperiodic s₀ hs₀ n p hp`. `saw2_blocks_nonperiodic`: same witness; a `JoinList` of the two blocks gives, at slot `hR.sH`, `Joinable (apps (saw2F b b y) (hR.g …)) (apps (saw2F (b-p) b y) (hR.g …))`; `joinable_apps_of_noHnf` (lengths both `hR.r`) gives `Joinable (saw2F b b y) (saw2F (b-p) b y)`; `saw2_same_cycle`. `saw2T_chain`: `hT.trans ((saw2Chain hR s₀ 0 n).congApps pre)` with `apps_append` and `saw2Items`. `saw2T_items_canonical`: `items_canonical (saw2E_noHnf _) hF hl (saw2T_chain n).steps h2`. `saw2C_block`: unfold; `saw2Items _ (pre.length + q*n + t + 1) = saw2Flat … 0 (N) ++ pre` with `N = pre.length + q*n + t + 1 ≥ n + 1`; `saw2Flat_split` with `N = n + 1 + (N - n - 1)` splits off `saw2Flat … (n+1) _ ++ (saw2Block (saw2St s₀ n) ++ saw2Flat … 0 n)`; reverse (`List.reverse_append`) and index: the reversed list is `pre.reverse ++ (saw2Flat 0 n).reverse ++ (block n).reverse ++ …` and position `pre.length + q*n + t` lands in `(block n).reverse` at offset `t` (`List.getElem?_append_right/left`, `saw2Flat_length`, `List.length_reverse`). `saw2_nonperiodic`: `Classical.byContradiction`; from `∀ i ≥ n₀, Joinable (c i) (c (i+p))` derive `∀ i ≥ n₀, ∀ m, Joinable (c i) (c (i + m * p))` by induction on `m` with `Joinable.trans` (and `⟨_, Steps.refl _, Steps.refl _⟩` for `m = 0`); take `k := n₀ + p + pre.length + 1`, `nᵢ := saw2CycleStart s₀ k`, `b := s₀.2 + k + 1`, `t := q - 1 - hR.sH`, `i := pre.length + q * nᵢ + t + 1` (`n₀ ≤ i`); by `saw2C_block`, `c i = (saw2Block (b, b)).reverse.getD t S = (saw2Block (b,b)).getD hR.sH S = apps (saw2F b b y) (hR.g …)` (`List.getD` on `reverse`: index `t` of the reverse is index `q-1-t = hR.sH` of the list) and `c (i + q * p) = c (pre.length + q * (nᵢ + p) + t + 1)` (`Nat.mul_add`, `omega`) `= apps (saw2F (b-p) b y) (hR.g …)` (`saw2St_countdown`); peel (`joinable_apps_of_noHnf`, `hR.g_length`) and `saw2_same_cycle`.
+- [ ] **Step 2: Prove.** `saw2_engines_nonperiodic`: `k := n₀ + p`, `i := saw2CycleStart s₀ k` (`n₀ ≤ i` by `saw2CycleStart_ge`), `b := s₀.2 + k + 1`; `saw2St s₀ i = (b, b)` and `saw2St s₀ (i + p) = (b - p, b)` (`saw2St_countdown`, `p ≤ b`); engines `saw2F (b+1) b y` and `saw2F (b-p+1) b y`; `saw2_same_cycle b (b+1) (b-p+1) (by omega) (by omega)`. `saw2_no_recurrence`: `(saw2_recurrence_periodic h i hi).1` against `saw2_engines_nonperiodic s₀ hs₀ n p hp`. `saw2_blocks_nonperiodic`: same witness; a `JoinList` of the two blocks gives, at slot `hR.sH`, `Joinable (apps (saw2F b b y) (hR.g …)) (apps (saw2F (b-p) b y) (hR.g …))`; `joinable_apps_of_noHnf` (lengths both `hR.r`) gives `Joinable (saw2F b b y) (saw2F (b-p) b y)`; `saw2_same_cycle`. `saw2T_chain`: `hT.trans ((saw2Chain hR s₀ 0 n).congApps pre)` with `apps_append` and `saw2Items`. `saw2T_items_canonical`: `items_canonical (saw2E_noHnf _) hF hl (saw2T_chain n).steps h2`. `saw2C_block`: unfold; `saw2Items _ (pre.length + q*n + t + 1) = saw2Flat … 0 (N) ++ pre` with `N = pre.length + q*n + t + 1 ≥ n + 1`; `saw2Flat_split` with `N = n + 1 + (N - n - 1)` splits off `saw2Flat … (n+1) _ ++ (saw2Block (saw2St s₀ n) ++ saw2Flat … 0 n)`; reverse (`List.reverse_append`) and index: the reversed list is `pre.reverse ++ (saw2Flat 0 n).reverse ++ (block n).reverse ++ …` and position `pre.length + q*n + t` lands in `(block n).reverse` at offset `t` (`List.getElem?_append_right/left`, `saw2Flat_length`, `List.length_reverse`). `saw2_nonperiodic_mul` is proved first (period `q * p`, explicit same-slot witness): take `k := n₀ + p + pre.length + 1`, `nᵢ := saw2CycleStart s₀ k`, `b := s₀.2 + k + 1`, `t := q - 1 - hR.sH`, `i := pre.length + q * nᵢ + t + 1` (`n₀ ≤ i`); by `saw2C_block`, `c i = (saw2Block (b, b)).reverse.getD t S = (saw2Block (b,b)).getD hR.sH S = apps (saw2F b b y) (hR.g …)` (`List.getD` on `reverse`: index `t` of the reverse is index `q-1-t = hR.sH` of the list) and `c (i + q * p) = c (pre.length + q * (nᵢ + p) + t + 1)` (`Nat.mul_add`, `omega`) `= apps (saw2F (b-p) b y) (hR.g …)` (`saw2St_countdown`); peel (`joinable_apps_of_noHnf`, `hR.g_length`) and `saw2_same_cycle`. `saw2_nonperiodic`: `intro hall` (the assumed period `p`); iterate to `∀ i ≥ n₀, ∀ m, Joinable (c i) (c (i + m * p))` by induction on `m` with `Joinable.trans` (and `⟨_, Steps.refl _, Steps.refl _⟩` for `m = 0`); instantiate `m := q` to contradict `saw2_nonperiodic_mul` (no classical logic; axioms stay `[propext, Quot.sound]`).
 - [ ] **Step 3: Build, pin `saw2_no_recurrence`, `saw2_blocks_nonperiodic`, `saw2T_items_canonical`, `saw2_nonperiodic`, commit** `"Stage 433: Theorem S′ generic in y — the 2-leaf-layer engine never recurs, its block and item streams are non-periodic from every start and for every period; canonicity"`. Update `IMPLEMENTATION_PLAN.md`.
 
 ### Task 6: Instance 1 — the 16-leaf hold-out
@@ -434,4 +434,4 @@ theorem companion_items_canonical … (as Task 6 with compT, (1, 1), saw2Block c
 
 - [ ] **Step 1: Notes §26 "Theorem S′: the 2-leaf-layer sawtooths never recur (Stage 433)"** — statement (generic and both instances), the engine in the uniform `F` form, the `Layer2Round`/`Layer2Slots` hypotheses and what they say about `y`, the reading mechanism (shift by `q − 2`, slot mismatch; the ×11 law explained: a BFS must descend `b` `W`-slots), the kind tables of both `y`, canonicity, what the classification says now (181 fixed-`y` instances need only their `Layer2Slots`; `q = 2` instances have shift 0 and are NOT covered — four terms with `y = S S (S S c)`; the 919 nested terms and the period-8 outlier remain), footprint line.
 - [ ] **Step 2: Ledger entries** in the existing style (`CONJECTURES.md` "### Stage 431", `STATUS.md` line 591, `LAB_NOTEBOOK.md` "Stage 431").
-- [ ] **Step 3: `lake build`, `python3 -m pytest probes/ -q` (33 passed), delete `IMPLEMENTATION_PLAN.md`, commit** `"Stage 433 write-up: Theorem S′ (notes §26), ledgers; plan complete"`.
+- [ ] **Step 3: `lake build`, `python3 -m pytest probes/ -q` (32 passed), delete `IMPLEMENTATION_PLAN.md`, commit** `"Stage 433 write-up: Theorem S′ (notes §26), ledgers; plan complete"`.

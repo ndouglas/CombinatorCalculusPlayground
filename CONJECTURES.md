@@ -10906,5 +10906,5 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
  · Instances: the 16-leaf hold-out (`holdY = S (S (S (S S))) S`, q = 3; `holdout_*`) and the 14-leaf period-5
    companion (`compY = S S S c`, q = 5; `companion_*`), each `Layer2Slots` one peel plus an hnf-arity mismatch.
  · Coverage: the 181 fixed-`y` terms of the Stage 432 classification (29 distinct `y`, all with the round property)
-   follow once each `y` exhibits an `sH` slot (`Layer2Round.hslot`, `g_length`) and its `Layer2Slots` peel is proved, EXCEPT the `q = 2` class `y = S S (S S c)` (4 terms; shift 0). Not
+   would follow from the generic theorem once each `y` exhibits an `sH` slot (`Layer2Round.hslot`, `g_length`), its `Layer2Slots` peel is proved (it may fail for some `y`) and its own prefix lemma (`T ⟶h* apps (saw2E y s₀) pre`) is proved, EXCEPT the `q = 2` class `y = S S (S S c)` (4 terms; shift 0). Not
    covered: the 919 nested terms and the period-8 outlier. C30, C31 open in general. Notes §26.

@@ -1166,7 +1166,7 @@ as prefix).
    `1 ≤ |ds₁| ≤ q−1` (`b, b' ≥ 1`). One round each (`saw2F_round_any`, with the reset first if `j = 0`) and one peel
    of `q` items (`joinable_apps_of_headSteps`) pair slot 0 of the left block with slot `|ds₁|` of the right one —
    `Layer2Slots.mismatch`.
-2. *W-reading* (`saw2_wreading`): `W(m, y, F(j, b, y))` and `W(m+1, y, F(j', b', y))` are never convertible, by
+2. *W-reading* (`saw2_wreading`, `b, b' ≥ 1`): `W(m, y, F(j, b, y))` and `W(m+1, y, F(j', b', y))` are never convertible, by
    induction on `m`. Base: `W(0, y, Z) = c y Z ⟶h⁵ apps Z [y (S S y) Z, y Z (y (S S y) Z)]` (`saw2W_zero`) — TWO items,
    generic in `y` — while `W(1, y, Z') ⟶h* apps Z' (l Z' (c y Z'))` has `q`; peeling two leaves
    `Joinable Z (apps Z' (take (q−2) …))`, a shift by `q − 2`, which is not a multiple of `q` because `q ≥ 3`. Step: both
@@ -1234,7 +1234,7 @@ steps, 2–8 items, `W` always among them; Stage 432 addendum). The largest clas
 `S S S S (S S)` 19, `S (S S) S S` 18, `S (S S (S S c)) (S S c (S S (S S c)))` 16, `S S S c` 14 (the companion's), and
 the hold-out's `y` with 1. Theorem S′ covers every class with `q ≥ 3` once its `y` also exhibits an `sH` slot
 `apps Z (g Z W)` with constant `|g Z W|` (`Layer2Round.hslot`, `g_length`; the Stage 432 addendum established only the
-round property with `W` among the items) and its `Layer2Slots` peel is proved — done here for the two instances only. NOT covered: the `q = 2` class `y = S S (S S c)` (4 terms), whose shift
+round property with `W` among the items), its `Layer2Slots` peel (which may fail for some `y`) and its own prefix lemma (`T ⟶h* apps (saw2E y s₀) pre`) are proved — done here for the two instances only. NOT covered: the `q = 2` class `y = S S (S S c)` (4 terms), whose shift
 `q − 2 = 0` is a multiple of `q`, so this reading says nothing about it; the 919 nested terms, whose trailing argument
 alternates between a fixed `y₀` and an engine state; and the period-8 outlier. C30 and C31 remain open in general.
 
@@ -1243,8 +1243,9 @@ symbolically (`Z`, `W` opaque; 6 and 13 steps, 3 and 5 items, the literals of `h
 round for `b < 30`, the reset for `b < 60`, the prefixes, the predicted stream against the concrete one (at least 1,000
 permanent items per term), the kind tables and the reading at small budgets. Further first differences
 (`lazy_compare`, budget 300,000): the same-cycle engines `F(2, b, y)` and `F(1, b, y)` separate at 9,333 (hold-out) /
-8,553 (companion) for `b = 1` and at 104,344 / 91,267 for `b = 2`; in scratch runs the slot pairs of `mismatch` differ
-at node 2–3 and the engine shift at 15 / 27 — the W-reading base, as the proof says.
+8,553 (companion) for `b = 1` and at 104,344 / 91,267 for `b = 2`; `test_reading_sanity` (`probes/test_stage433_engine2.py`) asserts `differs` within a 1,000-node budget for every slot pair of
+`mismatch` and for the engine shift, and within 20,000 nodes for the W-reading and same-cycle pairs at small `b`; the
+node counts above are those printed in `probes/stage433_engine2.out`.
 
 **Footprint.** Theorem S′ `saw2_no_recurrence`, `saw2_blocks_nonperiodic`, `saw2_nonperiodic`, `saw2_nonperiodic_mul`,
 `saw2T_items_canonical`; reading `saw2_shift`, `saw2_wreading`, `saw2_same_cycle`; stream `saw2_recurrence_periodic`,
