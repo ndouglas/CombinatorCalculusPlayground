@@ -20,6 +20,7 @@ import CombinatorCalculusPlayground.Universality.InfSpine
 import CombinatorCalculusPlayground.Universality.ItemGrowth
 import CombinatorCalculusPlayground.Universality.Descent
 import CombinatorCalculusPlayground.Universality.HeadNorm
+import CombinatorCalculusPlayground.Universality.Sawtooth
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
