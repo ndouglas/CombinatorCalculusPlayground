@@ -43,7 +43,7 @@ Two instances: hold-out `y = S (S (S (S S))) S` and companion `y = S S S (S (S S
 **Goal**: Discharge the hypotheses for `y = S S S (S (S S) (S S))` (ry = 13, q = 5).
 **Success Criteria**: companion term never recurs, machine-checked.
 **Tests**: Lean instance theorem; literals from `stage433_engine2.out`.
-**Status**: Not Started
+**Status**: Complete
 
 ## Stage 8: Write-up
 **Goal**: Record Theorem S' and its two instances in the project notes.

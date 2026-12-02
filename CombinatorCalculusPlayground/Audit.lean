@@ -1815,3 +1815,12 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2
 #guard_msgs in #print axioms holdout_nonperiodic_mul
 /-- info: 'holdout_items_canonical' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms holdout_items_canonical
+-- Stage 433: Theorem S′ for the 14-leaf period-5 companion — five items per round; both 2-leaf-layer instances machine-checked (`Universality/Sawtooth2.lean`).
+/-- info: 'companion_no_recurrence' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms companion_no_recurrence
+/-- info: 'companion_nonperiodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms companion_nonperiodic
+/-- info: 'companion_nonperiodic_mul' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms companion_nonperiodic_mul
+/-- info: 'companion_items_canonical' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms companion_items_canonical

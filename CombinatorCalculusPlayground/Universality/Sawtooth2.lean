@@ -715,3 +715,137 @@ theorem holdout_items_canonical {F : Term} {ds₁ ds₂ : List Term} (n : Nat) (
     Joinable (saw2E holdY (saw2St (1, 1) n)) (apps F ds₁) ∧
       JoinList (saw2Items holdY holdL (1, 1) holdPrefix n) ds₂ :=
   saw2T_items_canonical holdRound holdT_prefix n hF hl h2
+
+/-! ## Instance 2: the 14-leaf companion
+
+The companion `S (S (S S) (S S)) (S S S) (S (S S) (S S))` runs the 2-leaf-layer engine with
+`y = S S S c` (`c = saw2c`), whose round `y Z W ⟶h¹³ Z l₀ l₁ l₂ l₃ W` has five items: `l₀ = Z (S S Z)
+(S c Z)` (slot `0`, `Z` under two items), `l₁ = l₀ (S S l₀) (Z l₀)`, `l₂ = l₀ (Z l₀) l₁`,
+`l₃ = Z (S c Z) l₀` and `W` itself (slot `4`). Every argument `S S Z`, `S c Z` is an hnf with two
+arguments. The literals are those of `probes/stage433_engine2.out`. -/
+
+/-- The trailing argument of the companion, `y = S S S c`. -/
+def compY : Term := app (app (app S S) S) saw2c
+
+/-- Item `l₀ Z = Z (S S Z) (S c Z)` of the companion's round. -/
+def compL0 (Z : Term) : Term := app (app Z (app (app S S) Z)) (app (app S saw2c) Z)
+
+/-- Item `l₁ Z = l₀ Z (S S (l₀ Z)) (Z (l₀ Z))` of the companion's round. -/
+def compL1 (Z : Term) : Term := app (app (compL0 Z) (app (app S S) (compL0 Z))) (app Z (compL0 Z))
+
+/-- Item `l₂ Z = l₀ Z (Z (l₀ Z)) (l₁ Z)` of the companion's round. -/
+def compL2 (Z : Term) : Term := app (app (compL0 Z) (app Z (compL0 Z))) (compL1 Z)
+
+/-- Item `l₃ Z = Z (S c Z) (l₀ Z)` of the companion's round. -/
+def compL3 (Z : Term) : Term := app (app Z (app (app S saw2c) Z)) (compL0 Z)
+
+/-- The round items of `compY` in `apps` order: `[l₀, l₁, l₂, l₃, W]` (from the probe; note the
+second argument of `l₀` is `S c Z`, an hnf with two arguments, not `c Z`). -/
+def compL (Z W : Term) : List Term := [compL0 Z, compL1 Z, compL2 Z, compL3 Z, W]
+
+/-- `compL` is literally the probe's item list (`probes/stage433_engine2.out`, `comp l`). -/
+example (Z W : Term) : compL Z W =
+    [app (app Z (app (app S S) Z)) (app (app S (app (app S (app S S)) (app S S))) Z),
+     app (app (app (app Z (app (app S S) Z)) (app (app S (app (app S (app S S)) (app S S))) Z)) (app (app S S) (app (app Z (app (app S S) Z)) (app (app S (app (app S (app S S)) (app S S))) Z)))) (app Z (app (app Z (app (app S S) Z)) (app (app S (app (app S (app S S)) (app S S))) Z))),
+     app (app (app (app Z (app (app S S) Z)) (app (app S (app (app S (app S S)) (app S S))) Z)) (app Z (app (app Z (app (app S S) Z)) (app (app S (app (app S (app S S)) (app S S))) Z)))) (app (app (app (app Z (app (app S S) Z)) (app (app S (app (app S (app S S)) (app S S))) Z)) (app (app S S) (app (app Z (app (app S S) Z)) (app (app S (app (app S (app S S)) (app S S))) Z)))) (app Z (app (app Z (app (app S S) Z)) (app (app S (app (app S (app S S)) (app S S))) Z)))),
+     app (app Z (app (app S (app (app S (app S S)) (app S S))) Z)) (app (app Z (app (app S S) Z)) (app (app S (app (app S (app S S)) (app S S))) Z)),
+     W] := rfl
+
+/-- `compY` has the round property with five items: `y Z W ⟶h¹³ Z l₀ l₁ l₂ l₃ W`; slot `4` is `W`,
+slot `0` is `Z [S S Z, S c Z]`. -/
+def compRound : Layer2Round compY compL 5 where
+  sW := 4
+  sH := 0
+  g := fun Z _ => [app (app S S) Z, app (app S saw2c) Z]
+  r := 2
+  kfree := by repeat constructor
+  q3 := by decide
+  length := fun _ _ => rfl
+  round := fun _ _ => headStepsN_sound (n := 13) rfl
+  sW_lt := by decide
+  wslot := fun _ _ => rfl
+  sH_lt := by decide
+  hslot := fun _ _ => rfl
+  g_length := fun _ _ => rfl
+
+/-- The reading hypothesis for `compY`: slot `0` (`Z` under the two hnfs `S S Z`, `S c Z`) never
+joins slot `1`, `2`, `3` (`Z'` under four, four, two items) or slot `4` (a tower `W` over the
+engine, `Z'` under five items) of another block — each peel pairs an hnf `S a b` with a
+head-divergent term. -/
+theorem compSlots : Layer2Slots compY compL 5 where
+  mismatch := by
+    intro d hd1 hd2 b b' Z Z' _ hb' hZ hZk hZ' hZk'
+    -- Slot `0` is `l₀ Z = Z [S S Z, S c Z]`; both items are hnfs `S a b`.
+    let g₀ := [app (app S S) Z, app (app S saw2c) Z]
+    have hT : HeadSteps (compL0 Z) (apps Z g₀) := HeadSteps.refl _
+    have hSS : KFree (app (app S S) Z) := KFree.app (KFree.app KFree.S KFree.S) hZk
+    have hSc : KFree (app (app S saw2c) Z) := KFree.app (KFree.app KFree.S saw2c_kfree) hZk
+    obtain rfl | rfl | rfl | rfl : d = 1 ∨ d = 2 ∨ d = 3 ∨ d = 4 := by omega
+    · -- Slot `1` is `Z' [S S Z', S c Z', S S l₀', Z' l₀']`: peeling pairs `S c Z` with `Z' l₀'`.
+      intro h
+      have h' : Joinable (compL0 Z) (compL1 Z') := h
+      have hJ := (joinable_apps_of_headSteps (l₁ := g₀) (ds₁ := [app (app S S) Z', app (app S saw2c) Z'])
+        (ds₂ := [app (app S S) (compL0 Z'), app Z' (compL0 Z')]) hZ hZ' rfl hT
+        (HeadSteps.refl _) h').2
+      have h1 : Joinable (app Z' (compL0 Z')) (app (app S saw2c) Z) := (hJ.getD 1 (Nat.succ_lt_succ (Nat.zero_lt_succ _))).symm
+      exact not_joinable_of_noHnf_hnf2 hSc (hZ'.app _) (Steps.refl _) h1
+    · -- Slot `2` is `Z' [S S Z', S c Z', Z' l₀', l₁']`: peeling pairs `S S Z` with `Z' l₀'`.
+      intro h
+      have h' : Joinable (compL0 Z) (compL2 Z') := h
+      have hJ := (joinable_apps_of_headSteps (l₁ := g₀) (ds₁ := [app (app S S) Z', app (app S saw2c) Z'])
+        (ds₂ := [app Z' (compL0 Z'), compL1 Z']) hZ hZ' rfl hT (HeadSteps.refl _) h').2
+      have h0 : Joinable (app Z' (compL0 Z')) (app (app S S) Z) := (hJ.getD 0 (Nat.zero_lt_succ _)).symm
+      exact not_joinable_of_noHnf_hnf2 hSS (hZ'.app _) (Steps.refl _) h0
+    · -- Slot `3` is `Z' [S c Z', l₀']`: equal lengths pair `S c Z` with `l₀'`.
+      intro h
+      have h' : Joinable (compL0 Z) (compL3 Z') := h
+      have hJ := (joinable_apps_of_headSteps (l₁ := g₀) (ds₁ := [])
+        (ds₂ := [app (app S saw2c) Z', compL0 Z']) hZ hZ' rfl hT (HeadSteps.refl _) h').2
+      have h1 : Joinable (compL0 Z') (app (app S saw2c) Z) := (hJ.getD 1 (Nat.succ_lt_succ (Nat.zero_lt_succ _))).symm
+      exact not_joinable_of_noHnf_hnf2 hSc (hZ'.apps [app (app S S) Z', app (app S saw2c) Z']) (Steps.refl _) h1
+    · -- Slot `4` is `W(b''+1, y, Z') ⟶h* Z' [l₀', l₁', l₂', l₃', W₀']`: peeling pairs `S S Z` with `l₃'`.
+      obtain ⟨b'', rfl⟩ : ∃ b'', b' = b'' + 1 := ⟨b' - 1, by omega⟩
+      intro h
+      have h' : Joinable (compL0 Z) (saw2W (b'' + 1) compY Z') := h
+      have hJ := (joinable_apps_of_headSteps (l₁ := g₀) (ds₁ := [compL0 Z', compL1 Z', compL2 Z'])
+        (ds₂ := [compL3 Z', saw2W b'' compY Z']) hZ hZ' rfl hT (saw2W_succ compRound b'' Z') h').2
+      have h0 : Joinable (compL3 Z') (app (app S S) Z) := (hJ.getD 0 (Nat.zero_lt_succ _)).symm
+      exact not_joinable_of_noHnf_hnf2 hSS (hZ'.apps [app (app S saw2c) Z', compL0 Z']) (Steps.refl _) h0
+
+/-- The 14-leaf companion `S (S (S S) (S S)) (S S S) (S (S S) (S S))`. -/
+def compT : Term := app (app (app S saw2c) (app (app S S) S)) saw2c
+
+/-- The companion reaches the engine `F(1, 0, compY)` of state `(0, 0)` in 2 head steps, and after
+one round the engine of state `(1, 1)` above the five items of state `(0, 0)`. -/
+theorem compT_prefix : HeadSteps compT (apps (saw2E compY (1, 1)) (saw2Block compY compL (0, 0))) :=
+  (headStepsN_sound (n := 2) (by decide : headStepsN 2 compT = some (saw2E compY (0, 0)))).trans
+    (saw2E_round compRound (0, 0))
+
+/-- **Theorem S′ for the companion**: no engine of the companion's stream is convertible with a
+later one. -/
+theorem companion_no_recurrence (n p : Nat) (hp : 1 ≤ p) :
+    ¬ Joinable (saw2E compY (saw2St (1, 1) n)) (saw2E compY (saw2St (1, 1) (n + p))) :=
+  saw2_no_recurrence compRound compSlots (1, 1) n p hp
+
+/-- The companion's item stream is not eventually periodic for any period `p ≥ 1`. -/
+theorem companion_nonperiodic (n₀ p : Nat) (hp : 1 ≤ p) :
+    ¬ (∀ i, n₀ ≤ i → Joinable (saw2C compY compL (1, 1) (saw2Block compY compL (0, 0)) i)
+                              (saw2C compY compL (1, 1) (saw2Block compY compL (0, 0)) (i + p))) :=
+  saw2_nonperiodic compRound compSlots (s₀ := (1, 1)) (pre := saw2Block compY compL (0, 0)) n₀ p hp
+
+/-- Past any item `n₀` and for every `p ≥ 1`, some item of the companion's stream is not
+convertible with the item `5 p` later (the same slot of the block `p` rounds later). -/
+theorem companion_nonperiodic_mul (n₀ p : Nat) (hp : 1 ≤ p) :
+    ∃ i, n₀ ≤ i ∧ ¬ Joinable (saw2C compY compL (1, 1) (saw2Block compY compL (0, 0)) i)
+                             (saw2C compY compL (1, 1) (saw2Block compY compL (0, 0)) (i + 5 * p)) :=
+  saw2_nonperiodic_mul compRound compSlots (s₀ := (1, 1)) (pre := saw2Block compY compL (0, 0)) n₀ p hp
+
+/-- **Canonicity for the companion**: every reduct `F ds₁ ds₂` of the companion with head-divergent
+`F` and `|ds₂|` the number of items after `n` rounds has `E(s_n) ~ F ds₁` and item-wise
+`saw2Items n ~ ds₂`. -/
+theorem companion_items_canonical {F : Term} {ds₁ ds₂ : List Term} (n : Nat) (hF : NoHnf F)
+    (hl : (saw2Items compY compL (1, 1) (saw2Block compY compL (0, 0)) n).length = ds₂.length)
+    (h2 : compT ⟶* apps F (ds₁ ++ ds₂)) :
+    Joinable (saw2E compY (saw2St (1, 1) n)) (apps F ds₁) ∧
+      JoinList (saw2Items compY compL (1, 1) (saw2Block compY compL (0, 0)) n) ds₂ :=
+  saw2T_items_canonical compRound compT_prefix n hF hl h2
