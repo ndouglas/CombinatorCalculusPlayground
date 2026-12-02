@@ -19,6 +19,7 @@ import CombinatorCalculusPlayground.Universality.PureSVerdict
 import CombinatorCalculusPlayground.Universality.InfSpine
 import CombinatorCalculusPlayground.Universality.ItemGrowth
 import CombinatorCalculusPlayground.Universality.Descent
+import CombinatorCalculusPlayground.Universality.HeadNorm
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -1732,3 +1733,9 @@ import CombinatorCalculusPlayground.Universality.Descent
 
 /-- info: 'item_periodic_of_noHnf' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms item_periodic_of_noHnf
+
+-- Stage 431: head normalisation — an infinite head sequence proves head divergence (`Universality/HeadNorm.lean`).
+/-- info: 'headSteps_of_hnf' depends on axioms: [propext] -/
+#guard_msgs in #print axioms headSteps_of_hnf
+/-- info: 'NoHnf.of_headInvariant' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoHnf.of_headInvariant

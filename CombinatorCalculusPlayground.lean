@@ -40,3 +40,4 @@ import CombinatorCalculusPlayground.Universality.InfSpine
 import CombinatorCalculusPlayground.Universality.SelfPrefix
 import CombinatorCalculusPlayground.Universality.ItemGrowth
 import CombinatorCalculusPlayground.Universality.Descent
+import CombinatorCalculusPlayground.Universality.HeadNorm
