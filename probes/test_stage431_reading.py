@@ -15,3 +15,9 @@ def test_consecutive_items_of_cycle_8_separate_within_budget():
     assert r["depth"] is not None and r["depth"] <= 6
     assert r["kinds"][0] != r["kinds"][1]
     assert len(r["nodes_t"]) == r["depth"] + 1
+
+def test_kinds_differ_soundness_rule():
+    assert not R.kinds_differ(('L', 3), ('L', 5))
+    assert R.kinds_differ(('H', 2), ('H', 3))
+    assert R.kinds_differ(('H', 2), ('L', 1))
+    assert R.kinds_differ(('N', 1), ('N', 2))

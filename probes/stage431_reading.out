@@ -265,6 +265,12 @@
   node 2: t: 1@S[S[S], 1@S[S[S[S]], S[S[S]]], 31@S[S[S[S]], S[S[S]]]]
           u: S[S[S], S[S[S], 30@S[S[S[S]], S[S[S]]], 32@S[S[S[S]], S[S[S]]]], S[S[S], 30@S[S[S[S]], S[S[S]]], 32@S[S[S[S]], S[S[S]]], 1@S[S[S], 30@S[S[<2>], S[<2>]], 32@S[S[<2>], S[<2>]]]], 1@S[S[S], S[S[S[S]], S[S[S]]], 31@S[S[S[S]], S[S[S]]]]]
 
+NOTE: b = 40 skipped (b = 30 already costs about a minute and 9 GB per pair; the full table would exceed ten minutes locally)
+
+WINDOW-CHECK b=8 (j, j')=(3, 2): window 28 items / 280 horizon instead of 16 / 160; expected depth=2 path=(14, 10) kinds=H2|L
+depth=2 path=(14, 10) kinds=H2|L
+WINDOW-CHECK agrees
+
 PATH-SUMMARY
 b=6 j=5 j'=4 depth=3 path=(0, 6, 8) kinds=H2|L
 b=6 j=5 j'=0 depth=2 path=(10, 8) kinds=H2|L

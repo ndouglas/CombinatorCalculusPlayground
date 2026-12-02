@@ -8,6 +8,7 @@ os.environ.setdefault("HC_LZ_ITEMS", "20"); os.environ.setdefault("HC_LZ_HORIZON
 from collections import deque
 import stage416_hc as H
 import stage431_engine as E
+# stage430_towers reads sys.argv at import (its own K, D, BUDGET); hide ours while importing
 _argv = sys.argv; sys.argv = [sys.argv[0]]
 from stage430_towers import describe, layers3, label
 sys.argv = _argv
@@ -15,8 +16,8 @@ sys.argv = _argv
 BUDGET = 200_000
 BS = [6, 8, 10, 12, 16, 20, 30]   # b = 40 dropped: far over the ten-minute limit (b = 30 is already ~1 min per pair)
 
-def set_window(b):
-    H.LZ_ITEMS = b + 8; H.LZ_HORIZON = 10 * (b + 8)
+def set_window(b, slack=8):
+    H.LZ_ITEMS = b + slack; H.LZ_HORIZON = 10 * (b + slack)
 
 def kinds_differ(kx, ky):
     if kx[0] == 'L' and ky[0] == 'L': return False
@@ -38,8 +39,8 @@ def walk(t, path):
         t = H.node(t)[1][i]; nodes.append(t)
     return nodes
 
-def reading_table(b, j, j2):
-    set_window(b)
+def reading_table(b, j, j2, slack=8):
+    set_window(b, slack)
     t, u = E.sawItem(j, b), E.sawItem(j2, b)
     depth, path, kinds = sound_first_difference(t, u, BUDGET)
     if depth is None:
@@ -69,6 +70,10 @@ def run_pair(b, j, j2):
 
 if __name__ == '__main__':
     # one pair per process: the hash-consed term tables of the lazy comparison grow to ~10 GB within one b = 30 run
+    if len(_argv) == 5 and _argv[1] == 'wide':
+        r = reading_table(*map(int, _argv[2:5]), slack=20)
+        print(f"depth={r['depth']} path={r['path']} kinds={short(r['kindtuples'][0])}|{short(r['kindtuples'][1])}")
+        sys.exit(0)
     if len(_argv) > 1:
         line = run_pair(*map(int, _argv[1:4]))
         print("SUMMARY-LINE"); print(line)
@@ -81,5 +86,10 @@ if __name__ == '__main__':
             body, line = out.split("SUMMARY-LINE\n")
             print(body, end="", flush=True)
             summary.append(line.strip())
+    print("\nNOTE: b = 40 skipped (b = 30 already costs about a minute and 9 GB per pair; the full table would exceed ten minutes locally)")
+    print("\nWINDOW-CHECK b=8 (j, j')=(3, 2): window 28 items / 280 horizon instead of 16 / 160; expected depth=2 path=(14, 10) kinds=H2|L")
+    out = subprocess.run([sys.executable, __file__, "wide", "8", "3", "2"], capture_output=True, text=True, check=True).stdout.strip()
+    print(out)
+    print("WINDOW-CHECK " + ("agrees" if out == "depth=2 path=(14, 10) kinds=H2|L" else "DIFFERS from the narrow window"))
     print("\nPATH-SUMMARY")
     for s in summary: print(s)
