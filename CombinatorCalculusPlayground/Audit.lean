@@ -1783,3 +1783,8 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2
 #guard_msgs in #print axioms saw2F_noHnf
 /-- info: 'saw2W_noHnf' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms saw2W_noHnf
+-- Stage 433: the explicit stream of the 2-leaf-layer engine from any start state; an engine recurrence makes the block stream periodic (`Universality/Sawtooth2.lean`).
+/-- info: 'saw2Chain' depends on axioms: [propext] -/
+#guard_msgs in #print axioms saw2Chain
+/-- info: 'saw2_recurrence_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms saw2_recurrence_periodic

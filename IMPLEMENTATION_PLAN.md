@@ -19,7 +19,7 @@ Two instances: hold-out `y = S (S (S (S S))) S` and companion `y = S S S (S (S S
 **Goal**: Define the explicit stream of states `(j, b)` and the block each emits, generic in the round property of `y`.
 **Success Criteria**: the stream of the engine term equals the explicit stream (machine-checked).
 **Tests**: Lean theorem stating stream equality; instances check the round-property hypotheses.
-**Status**: Not Started
+**Status**: Complete
 
 ## Stage 4: The reading
 **Goal**: Derive the reading (shift by q-2, slot mismatch) that distinguishes later positions from earlier ones.

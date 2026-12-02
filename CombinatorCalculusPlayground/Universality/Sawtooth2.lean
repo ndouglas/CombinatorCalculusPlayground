@@ -158,3 +158,166 @@ theorem saw2W_noHnf (m : Nat) {Z : Term} (hZ : NoHnf Z) (hZk : KFree Z) : NoHnf 
   | zero => exact NoHnf.of_headSteps_to (saw2W_kfree _ hR.kfree hZk) (saw2W_zero y Z) (hZ.apps _)
 
 end
+
+/-! ## The explicit stream
+
+The states are pairs `(j, b)` with engine `F(j+1, b, y)` (`saw2E`), so every state has a round.
+A round lowers the countdown `j`; from `(0, b)` the round reaches `F(0, b, y)` and the reset
+continues to `F(b+2, b+1, y)`, the engine of state `(b+1, b+1)`. Cycle `b` has `b + 1` rounds. -/
+
+/-- The next state: `(j+1, b) ↦ (j, b)`; the reset `(0, b) ↦ (b+1, b+1)`. -/
+def saw2Next : Nat × Nat → Nat × Nat
+  | (j+1, b) => (j, b)
+  | (0, b) => (b+1, b+1)
+
+/-- The engine of state `(j, b)`: `F(j+1, b, y)`. -/
+def saw2E (y : Term) : Nat × Nat → Term | (j, b) => saw2F (j+1) b y
+
+/-- The block the round of state `(j, b)` pushes: `l(F(j, b, y), W(b, y, F(j, b, y)))`, built
+from the engine after the round. -/
+def saw2Block (y : Term) (l : Term → Term → List Term) : Nat × Nat → List Term
+  | (j, b) => l (saw2F j b y) (saw2W b y (saw2F j b y))
+
+/-- The state of round `n` from the start state `s₀`: `saw2Next` iterated `n` times. -/
+def saw2St (s₀ : Nat × Nat) : Nat → Nat × Nat
+  | 0 => s₀
+  | n + 1 => saw2Next (saw2St s₀ n)
+
+/-- The items of rounds `n+m-1, …, n`, latest first -/
+def saw2Flat (y : Term) (l : Term → Term → List Term) (s₀ : Nat × Nat) (n : Nat) : Nat → List Term
+  | 0 => []
+  | m + 1 => saw2Block y l (saw2St s₀ (n + m)) ++ saw2Flat y l s₀ n m
+
+/-- Index of the first state `(b₀+k+1, b₀+k+1)` of cycle `b₀+k+1`, from start `(j₀, b₀)` -/
+def saw2CycleStart (s₀ : Nat × Nat) : Nat → Nat
+  | 0 => s₀.1 + 1
+  | k + 1 => saw2CycleStart s₀ k + (s₀.2 + k + 2)
+
+section
+variable {y : Term} {l : Term → Term → List Term}
+
+/-- Flattened blocks split at any round: the later rounds come first. -/
+theorem saw2Flat_split (s₀ : Nat × Nat) (n m k : Nat) :
+    saw2Flat y l s₀ n (m + k) = saw2Flat y l s₀ (n + m) k ++ saw2Flat y l s₀ n m := by
+  induction k with
+  | zero => simp [saw2Flat]
+  | succ k ih =>
+    show saw2Flat y l s₀ n ((m + k) + 1) = saw2Flat y l s₀ (n + m) (k + 1) ++ saw2Flat y l s₀ n m
+    simp only [saw2Flat, ih, Nat.add_assoc, List.append_assoc]
+
+end
+
+/-- The cycle number never decreases along the stream. -/
+theorem saw2St_snd_mono (s₀ : Nat × Nat) (n : Nat) : s₀.2 ≤ (saw2St s₀ n).2 := by
+  induction n with
+  | zero => exact Nat.le_refl _
+  | succ n ih =>
+    show s₀.2 ≤ (saw2Next (saw2St s₀ n)).2
+    revert ih
+    rcases saw2St s₀ n with ⟨_ | j, b⟩ <;> intro ih <;> dsimp only [saw2Next] at ih ⊢ <;> omega
+
+/-- Inside a countdown, `m` rounds lower the counter by `m`. -/
+theorem saw2St_countdown (s₀ : Nat × Nat) (n j b m : Nat) (h : saw2St s₀ n = (j, b)) (hm : m ≤ j) :
+    saw2St s₀ (n + m) = (j - m, b) := by
+  induction m with
+  | zero => simpa using h
+  | succ m ih =>
+    show saw2Next (saw2St s₀ (n + m)) = _
+    rw [ih (by omega)]
+    obtain ⟨i, hi⟩ : ∃ i, j - m = i + 1 := ⟨j - m - 1, by omega⟩
+    rw [hi, show j - (m + 1) = i by omega]
+    rfl
+
+/-- Cycle `b₀+k+1` starts with the state `(b₀+k+1, b₀+k+1)` at index `saw2CycleStart s₀ k`. -/
+theorem saw2St_cycleStart (s₀ : Nat × Nat) (k : Nat) :
+    saw2St s₀ (saw2CycleStart s₀ k) = (s₀.2 + k + 1, s₀.2 + k + 1) := by
+  induction k with
+  | zero =>
+    have h := saw2St_countdown s₀ 0 s₀.1 s₀.2 s₀.1 rfl (Nat.le_refl _)
+    rw [Nat.zero_add, Nat.sub_self] at h
+    show saw2Next (saw2St s₀ s₀.1) = _
+    rw [h]
+    rfl
+  | succ k ih =>
+    have h := saw2St_countdown s₀ _ _ _ (s₀.2 + k + 1) ih (Nat.le_refl _)
+    rw [Nat.sub_self] at h
+    rw [show saw2CycleStart s₀ (k + 1) = saw2CycleStart s₀ k + (s₀.2 + k + 1) + 1 by
+      simp only [saw2CycleStart]; omega]
+    show saw2Next (saw2St s₀ (saw2CycleStart s₀ k + (s₀.2 + k + 1))) = _
+    rw [h]
+    rfl
+
+/-- The cycle index dominates the cycle count. -/
+theorem saw2CycleStart_ge (s₀ : Nat × Nat) (k : Nat) : k ≤ saw2CycleStart s₀ k := by
+  induction k with
+  | zero => exact Nat.zero_le _
+  | succ k ih => simp only [saw2CycleStart]; omega
+
+section
+variable {y : Term} {l : Term → Term → List Term} {q : Nat} (hR : Layer2Round y l q)
+include hR
+
+/-- **The round of a state**: `E(s) ⟶h* E(next s) · block(s)`; for `(0, b)` the round is
+followed by the reset. -/
+theorem saw2E_round (s : Nat × Nat) :
+    HeadSteps (saw2E y s) (apps (saw2E y (saw2Next s)) (saw2Block y l s)) := by
+  rcases s with ⟨_ | j, b⟩
+  · exact (saw2F_round hR 0 b).trans (HeadSteps.tail ((saw2F_reset b y).apps _) (HeadSteps.refl _))
+  · exact saw2F_round hR (j+1) b
+
+/-- Every state's engine is head-divergent. -/
+theorem saw2E_noHnf (s : Nat × Nat) : NoHnf (saw2E y s) := by
+  rcases s with ⟨j, b⟩
+  exact saw2F_noHnf hR (j+1) b
+
+/-- Every block has `q` items. -/
+theorem saw2Block_length (s : Nat × Nat) : (saw2Block y l s).length = q := by
+  rcases s with ⟨j, b⟩
+  exact hR.length _ _
+
+/-- `m` rounds push `q * m` items. -/
+theorem saw2Flat_length (s₀ : Nat × Nat) (n m : Nat) : (saw2Flat y l s₀ n m).length = q * m := by
+  induction m with
+  | zero => rfl
+  | succ m ih =>
+    rw [saw2Flat, List.length_append, saw2Block_length hR, ih, Nat.mul_succ, Nat.add_comm]
+
+/-- **The chain**: `E(s_n) ⟶h* E(s_{n+m}) · block(s_n) ⋯ block(s_{n+m-1})`. -/
+theorem saw2Chain (s₀ : Nat × Nat) (n m : Nat) :
+    HeadSteps (saw2E y (saw2St s₀ n)) (apps (saw2E y (saw2St s₀ (n+m))) (saw2Flat y l s₀ n m)) := by
+  induction m with
+  | zero => exact HeadSteps.refl _
+  | succ m ih =>
+    have hr := (saw2E_round hR (saw2St s₀ (n + m))).congApps (saw2Flat y l s₀ n m)
+    rw [← apps_append] at hr
+    exact ih.trans hr
+
+/-- One round of a recurrence: joinable engines have joinable next engines and item-wise
+joinable blocks. -/
+theorem saw2_block_shift {s s' : Nat × Nat} (h : Joinable (saw2E y s) (saw2E y s')) :
+    Joinable (saw2E y (saw2Next s)) (saw2E y (saw2Next s')) ∧
+      JoinList (saw2Block y l s) (saw2Block y l s') := by
+  have hAB : Joinable (apps (saw2E y (saw2Next s)) (saw2Block y l s))
+      (apps (saw2E y (saw2Next s')) (saw2Block y l s')) :=
+    (Joinable.of_steps (saw2E_round hR s).steps).symm.trans
+      (h.trans (Joinable.of_steps (saw2E_round hR s').steps))
+  exact joinable_apps_of_noHnf (saw2E_noHnf hR _) (saw2E_noHnf hR _)
+    (by rw [saw2Block_length hR, saw2Block_length hR]) hAB
+
+/-- An engine recurrence `E(s_n) ~ E(s_{n+p})` makes the engine and block streams periodic up to
+convertibility from round `n` on (Theorem C for the explicit stream). -/
+theorem saw2_recurrence_periodic {s₀ : Nat × Nat} {n p : Nat}
+    (h : Joinable (saw2E y (saw2St s₀ n)) (saw2E y (saw2St s₀ (n + p)))) :
+    ∀ i, n ≤ i → Joinable (saw2E y (saw2St s₀ i)) (saw2E y (saw2St s₀ (i + p))) ∧
+      JoinList (saw2Block y l (saw2St s₀ i)) (saw2Block y l (saw2St s₀ (i + p))) := by
+  intro i hi
+  obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hi
+  clear hi
+  induction d with
+  | zero => exact ⟨h, (saw2_block_shift hR h).2⟩
+  | succ d ih =>
+    have r := (saw2_block_shift hR ih.1).1
+    rw [show n + (d + 1) + p = n + d + p + 1 by omega]
+    exact ⟨r, (saw2_block_shift hR r).2⟩
+
+end
