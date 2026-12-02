@@ -1,4 +1,4 @@
-# Theorem S′: the 2-leaf-layer sawtooth engine — design (DRAFT, awaiting the user's review)
+# Theorem S′: the 2-leaf-layer sawtooth engine — design (implemented by plan docs/superpowers/plans/2026-12-02-layer2-sawtooth-theorem.md; the reading was derived, not searched)
 
 Written 2026-12-02 after the 16-leaf row closed (notes §25) and the Stage 432 reconnaissance
 (`probes/stage432_layer2_engine.py`). The user has not yet seen this document; the calls in it are

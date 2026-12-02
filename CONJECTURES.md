@@ -10886,3 +10886,25 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    14-leaf period-5 companion's family).
  · By Theorem C every lazy-periodic candidate at 16 leaves is refuted: **the 16-leaf row is closed with no engine
    recurrence**; the recurrence route is exhausted through 16 leaves. Notes §25. C30, C31 open; no row census follows (decision of Stage 430).
+
+### Stage 433: THEOREM S′ — THE 2-LEAF-LAYER SAWTOOTHS NEVER RECUR; THE 16-LEAF HOLD-OUT AND THE 14-LEAF COMPANION CLOSED (MACHINE-CHECKED, GENERIC IN y)
+
+ · **Theorem S′** (`Universality/Sawtooth2.lean`, `[propext, Quot.sound]`, pinned in `Audit.lean`): for every trailing
+   argument `y` with the round property `Layer2Round y l q` (`y Z W ⟶h* Z · l Z W` for all `Z`, `W`, `q ≥ 3` items, a
+   `W`-slot and an engine slot) and the reading property `Layer2Slots y l q` (slot 0 of a block never joins slot `d`,
+   `1 ≤ d ≤ q−1`, of another), from every start and for every period `p ≥ 1`: the engine never recurs
+   (`saw2_no_recurrence`), the blocks are non-periodic (`saw2_blocks_nonperiodic`), the items are not eventually
+   periodic (`saw2_nonperiodic`, the constructive `¬ ∀` form; `∃`-witness at distance `q·p`, `saw2_nonperiodic_mul`);
+   canonicity `saw2T_items_canonical`. The programme's first theorem generic in a parameter rather than about one term.
+ · Engine: `F(j, b, y) = T'_j c (T'_{b+1} c) y` with `c = S (S S) (S S)`, `T'_n` the `S S`-tower;
+   `F(j+1, b, y) ⟶h⁴ y F(j, b, y) (T'_b c y F(j, b, y))`, reset `F(0, b, y) ⟶h F(b+2, b+1, y)`. Head divergence by a
+   head cycle (`NoHnf.of_headCycle`).
+ · The reading: the counter is the phase of the reset — two states of one cycle differ in tower height `b` vs `b+1`
+   (`saw2_same_cycle`), which descends `b` `W`-storeys (`saw2_wreading`) to `W(0, ·)` exposing 2 items against `q`, a
+   shift by `q − 2` that `Layer2Slots` refutes (`saw2_shift`). The descent is the ×11-per-level law of the lazy BFS
+   (W-reading depths 15, 415, 4,874, 54,609 hold-out; 27, 171, 1,729, 18,351 companion).
+ · Instances: the 16-leaf hold-out (`holdY = S (S (S (S S))) S`, q = 3; `holdout_*`) and the 14-leaf period-5
+   companion (`compY = S S S c`, q = 5; `companion_*`), each `Layer2Slots` one peel plus an hnf-arity mismatch.
+ · Coverage: the 181 fixed-`y` terms of the Stage 432 classification (29 distinct `y`, all with the round property)
+   follow once each `y`'s `Layer2Slots` is proved, EXCEPT the `q = 2` class `y = S S (S S c)` (4 terms; shift 0). Not
+   covered: the 919 nested terms and the period-8 outlier. C30, C31 open in general. Notes §26.

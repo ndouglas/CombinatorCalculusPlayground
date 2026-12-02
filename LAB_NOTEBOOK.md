@@ -9482,3 +9482,35 @@ companion enters at `F(0, 0, y)` after one head step; the hold-out at `F(0, 1, y
 prefix item. All 29 distinct fixed `y` of the classification have the round property with opaque `Z`, `W`
 (2–18 head steps, 2–8 items, `W` always among them). The window-40 4M run of the hold-out's twelve jump pairs all agree (default-window
 separation stands; `stage425_pairs16w40_4m.out`).
+
+## 2026-12-02 — Stage 433: Theorem S′ (the 2-leaf-layer sawtooths never recur)
+
+- Design (`docs/superpowers/specs/2026-12-02-layer2-sawtooth-theorem-design.md`): Theorem S′ generic in the trailing
+  argument `y`, instantiated for the 16-leaf hold-out and the 14-leaf period-5 companion. Engine in the uniform form
+  `F(j, b, y) = T'_j c (T'_{b+1} c) y` (`saw2F`, `c = S (S S) (S S)` = `saw2c`; `c2` was taken): round
+  `F(j+1, b, y) ⟶h⁴ y F(j, b, y) W(b, y, F(j, b, y))`, reset `F(0, b, y) ⟶h F(b+2, b+1, y)`. The reading was derived
+  from the engine, not searched for.
+- Task 1 (`probes/stage433_engine2.py`, 11 tests): round properties pinned symbolically (hold-out 6 steps / 3 items,
+  companion 13 / 5), transitions for `b < 30` / `b < 60`, prefixes, predicted vs concrete stream, kind tables at
+  `(3, 2)`. Correction recorded in the plan (`a4e3f12`): the companion's items contain `S c Z`, not `c Z` (the
+  design table's `c Z` was wrong).
+- Tasks 2–4: engine and head divergence by a head cycle (`NoHnf.of_headCycle`, new in `HeadNorm.lean`); the explicit
+  stream from any start (`saw2St`, `saw2Block`, `saw2Chain`, `saw2_recurrence_periodic`); the reading — `saw2_shift`
+  (slot 0 vs slot `d`, hypothesis `Layer2Slots`), `saw2_wreading` (towers `m` vs `m+1` descend the `W`-slot to a shift
+  by `q − 2`), `saw2_same_cycle` (the counter is the phase of the reset).
+- Task 5: Theorem S′ generic — `saw2_no_recurrence`, `saw2_blocks_nonperiodic`, `saw2T_items_canonical`. Task 5
+  amendment: the item statement first used the `∃`-form for arbitrary `p`, which needs excluded middle over `Joinable`
+  (`Classical.choice`); restated constructively as `saw2_nonperiodic` (`¬` eventually periodic for any `p`) with the
+  `∃`-witness at distance `q·p` (`saw2_nonperiodic_mul`); axioms back to `[propext, Quot.sound]`.
+- Tasks 6–7: instances — hold-out (`holdRound`, `holdSlots`, `holdT_prefix` 6 steps, one prefix item; `holdout_*`) and
+  companion (`compRound`, `compSlots`, `compT_prefix` 2 steps + one round; `companion_*`). Each `Layer2Slots` is one peel
+  plus `not_joinable_of_noHnf_hnf1` (hold-out) or `not_joinable_of_noHnf_hnf2` (companion). 21 pins in `Audit.lean`.
+- Numbers (`stage433_engine2.out`): W-reading first differences `b = 0…3` hold-out 15, 415, 4,874, 54,609; companion
+  27, 171, 1,729, 18,351 (≈ ×11 per storey from `b = 1`: the ×11 law, explained; 1,729 and 18,351 are exactly the §21
+  lead-pair depths); same-cycle engines `b = 1` 9,333 / 8,553, `b = 2` 104,344 / 91,267.
+- Coverage: all 29 fixed `y` of the Stage 432 classification (181 terms; the earlier "30 distinct" was a miscount) have
+  the round property; each needs only its `Layer2Slots` peel, except the `q = 2` class `S S (S S c)` (4 terms, shift 0).
+  Open: the 919 nested terms, the period-8 outlier, C30, C31.
+- Commits (`layer2-sawtooth`): `e0190ce` probe; `d62c0c7` engine; `952786e` stream; `9d6b3f2` reading; `371d278`
+  Theorem S′; `168f20a` constructive restatement; `c4ff9ea` hold-out; `62de20c` companion; plan amendments `a4e3f12`,
+  `a08b455`. Write-up: notes §26, CONJECTURES, STATUS.

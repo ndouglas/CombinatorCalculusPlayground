@@ -1094,3 +1094,156 @@ including the three the default window separates: a difference found is a differ
 stands on the default-window run, and the wider window only reaches less depth per node here. Stage 432
 (`stage432_classify.out`) then showed that every open sawtooth of rows 12–16 runs this family's engine, so the
 reading of its counter is the next theorem's content (design `docs/superpowers/specs/2026-12-02-layer2-sawtooth-theorem-design.md`).
+
+## 26. Theorem S′: the 2-leaf-layer sawtooths never recur (Stage 433)
+
+**Theorem S′** (`Universality/Sawtooth2.lean`, `[propext, Quot.sound]`, pinned in `Audit.lean`). Let `y` be a
+trailing argument with the round property `Layer2Round y l q` and the reading property `Layer2Slots y l q` (below).
+Then for every start state `s₀`, from every round and for every period `p ≥ 1`, the 2-leaf-layer engine never recurs
+and its block and item streams are not periodic up to convertibility:
+
+| statement | Lean |
+|---|---|
+| `¬ Joinable (saw2E y (saw2St s₀ n)) (saw2E y (saw2St s₀ (n+p)))` for all `n` | `saw2_no_recurrence` |
+| `∃ i ≥ n₀, ¬ JoinList (block i) (block (i+p))` | `saw2_blocks_nonperiodic` |
+| `¬ (∀ i ≥ n₀, Joinable (saw2C … i) (saw2C … (i+p)))` — the items are not eventually periodic, for ANY `p` | `saw2_nonperiodic` |
+| `∃ i ≥ n₀, ¬ Joinable (saw2C … i) (saw2C … (i + q·p))` — the same-slot witness | `saw2_nonperiodic_mul` |
+
+with canonicity `saw2T_items_canonical` for any term `T ⟶h* apps (saw2E y s₀) pre`. Two instances close the two terms
+that resisted every census: the **16-leaf hold-out** of §25, `holdT = S (S (S (S S))) (S (S S)) (S S) (S (S (S (S S))) S)`
+(`holdY = S (S (S (S S))) S`, `q = 3`; `holdout_no_recurrence`, `holdout_nonperiodic`, `holdout_nonperiodic_mul` at
+distance `3p`, `holdout_items_canonical`), and the **14-leaf period-5 companion** of §21 and §24,
+`compT = S (S (S S) (S S)) (S S S) (S (S S) (S S))` (`compY = S S S c`, `q = 5`; `companion_no_recurrence`,
+`companion_nonperiodic`, `companion_nonperiodic_mul` at distance `5p`, `companion_items_canonical`). There are no
+hypotheses beyond the two structures, which each instance discharges (`holdRound`, `holdSlots`, `compRound`,
+`compSlots`). It is the first theorem of the programme that is generic in a parameter — the trailing argument `y` —
+rather than about one term: Theorem S (§24) stated its engine lemmas for every `y` but read the counter of `y = S` only.
+
+**The engine** (the uniform `F` form of the design, which merges Stage 432's `E` and `R`). With `c = S (S S) (S S)`
+(`saw2c`), `tower2 0 x = x`, `tower2 (n+1) x = S S (tower2 n x)` (`T'_n`), the engine is
+`F(j, b, y) = T'_j c (T'_{b+1} c) y` (`saw2F`) and the second item source is `W(b, y, Z) = T'_b c y Z` (`saw2W`). Two
+transitions, both generic in `y`:
+
+| transition | head steps | Lean |
+|---|---|---|
+| `F(j+1, b, y) ⟶h y F(j, b, y) W(b, y, F(j, b, y))` | 4 | `saw2F_round_eng` |
+| `F(0, b, y) ⟶h F(b+2, b+1, y)` (reset, no items) | 1 | `saw2F_reset` |
+
+`F(0, b, y) = c (T'_{b+1} c) y` is Stage 432's refill state. The round hands the head to `y` with the next engine as
+its first argument; what `y` does with `Z`, `W` is the round property. Composed, `F(j+1, b, y) ⟶h* F(j, b, y) ·
+l(F(j, b, y), W(b, y, F(j, b, y)))` (`saw2F_round`), and `W(m+1, y, Z) ⟶h* Z · l(Z, W(m, y, Z))` (`saw2W_succ`): one
+storey of the `W`-tower is one round of `y`. The stream: states `(j, b)` with engine `saw2E y (j, b) = F(j+1, b, y)`;
+`saw2Next (j+1, b) = (j, b)`, `saw2Next (0, b) = (b+1, b+1)` (the round to `F(0, b, y)`, then the reset); the block of
+`(j, b)` is `saw2Block = l(F(j, b, y), W(b, y, F(j, b, y)))`, `q` items; cycle `b` has `b+1` rounds;
+`saw2CycleStart s₀ k` is the round of the state `(b₀+k+1, b₀+k+1)`; `saw2Chain` is the chain of rounds; the items are
+`saw2Items y l s₀ pre n = saw2Flat … 0 n ++ pre`, and `saw2C … i` is item `i` (1-based, earliest first). Every engine
+is head-divergent (`saw2F_noHnf`) by a new generic route, `NoHnf.of_headCycle` (`HeadNorm.lean`): every engine state
+takes at least one head step to another engine state under more items — no six-shape invariant this time.
+
+**The two hypotheses on `y`.** `Layer2Round y l q`: `KFree y`, `3 ≤ q`, `|l Z W| = q`, and the round property
+`y Z W ⟶h* apps Z (l Z W)` for ALL `Z`, `W` (independent of the tower height `b`: no tower unfolding); a slot `sW` with
+`l Z W [sW] = W`, and a slot `sH` with `l Z W [sH] = apps Z (g Z W)`, `|g Z W| = r` (the slot that carries the engine
+under a fixed number of arguments). `Layer2Slots y l q` (`mismatch`): for `1 ≤ d ≤ q−1`, `b, b' ≥ 1` and head-divergent
+K-free `Z`, `Z'`, `¬ Joinable (l Z (W(b, y, Z)) [0]) (l Z' (W(b', y, Z')) [d])` — slot 0 of one block is never
+convertible with slot `d` of another. For the instances:
+
+| `y` | `q` | head steps | `l Z W` (apps order) | `sW` | `sH` |
+|---|---|---|---|---|---|
+| `holdY = S (S (S (S S))) S` | 3 | 6 | `[W, Z (S Z) W, Z (S Z) (S Z (Z (S Z))) W]` (`holdL`) | 0 | 1 |
+| `compY = S S S c` | 5 | 13 | `[l₀, l₁, l₂, l₃, W]` (`compL`) | 4 | 0 |
+
+with `l₀ = Z (S S Z) (S c Z)`, `l₁ = l₀ (S S l₀) (Z l₀)`, `l₂ = l₀ (Z l₀) l₁`, `l₃ = Z (S c Z) l₀` (`compL0` …
+`compL3`). The round properties are proved by `headStepsN_sound` with `Z`, `W` free variables (`rfl` after 6 and 13
+steps); `holdT ⟶h⁶ apps (saw2E holdY (1, 1)) [c₁]` with one prefix item (`holdT_prefix`), and
+`compT ⟶h² saw2E compY (0, 0)` (`compT_prefix`; the companion's theorems start at `(1, 1)` with the block of `(0, 0)`
+as prefix).
+
+**The reading** (three lemmas, all generic in `y`).
+
+1. *Shift* (`saw2_shift`): an engine `F(j, b, y)` is never convertible with `apps (F(j', b', y)) ds₁` when
+   `1 ≤ |ds₁| ≤ q−1` (`b, b' ≥ 1`). One round each (`saw2F_round_any`, with the reset first if `j = 0`) and one peel
+   of `q` items (`joinable_apps_of_headSteps`) pair slot 0 of the left block with slot `|ds₁|` of the right one —
+   `Layer2Slots.mismatch`.
+2. *W-reading* (`saw2_wreading`): `W(m, y, F(j, b, y))` and `W(m+1, y, F(j', b', y))` are never convertible, by
+   induction on `m`. Base: `W(0, y, Z) = c y Z ⟶h⁵ apps Z [y (S S y) Z, y Z (y (S S y) Z)]` (`saw2W_zero`) — TWO items,
+   generic in `y` — while `W(1, y, Z') ⟶h* apps Z' (l Z' (c y Z'))` has `q`; peeling two leaves
+   `Joinable Z (apps Z' (take (q−2) …))`, a shift by `q − 2`, which is not a multiple of `q` because `q ≥ 3`. Step: both
+   sides unfold one storey (`saw2W_succ`) to equal lengths, and slot `sW` carries the induction.
+3. *Same cycle* (`saw2_same_cycle`): `F(k, b, y)` and `F(k', b, y)` with `k > k'`, `b ≥ 1`, are never convertible.
+   After `k'` rounds the first is `F(k−k', b, y)` and the second has RESET to `F(b+2, b+1, y)`; one more round each
+   hands slot `sW` the items `W(b, y, Z₁)` and `W(b+1, y, Z₂)` — towers `b` and `b+1` — and the W-reading applies.
+
+So the counter is read, as in §24, as a PHASE — here the phase of the reset: two states of one cycle with different
+counters differ in whether the reset has already happened, the reset raises the tower height from `b` to `b+1`, and
+that mismatch propagates down the `W`-chain for `b` levels until `W(0, ·)` and `W(1, ·)` expose 2 against `q` items — a
+stream shifted by `q − 2`, where two block slots of different hnf arity meet. Theorem S′ then takes, past `n₀`, the
+start `(b, b)` of a late cycle `b > p` and the state `(b − p, b)` `p` rounds later (`saw2_engines_nonperiodic`); the
+engine statement goes through Theorem C for this stream (`saw2_recurrence_periodic`), the block statement through slot
+`sH`, which carries the engine under `r` arguments, and one more peel.
+
+**The ×11 law, with a mechanism.** A lazy BFS comparison of two towers of heights `b` and `b+1` must descend `b`
+`W`-slots before it reaches the shift. The measured first differences (`probes/stage433_engine2.out`, `lazy_compare`,
+default window) of `W(b, y, F(1, b, y))` against `W(b+1, y, F(1, b+1, y))` for `b = 0, 1, 2, 3`: hold-out 15, 415,
+4,874, 54,609; companion 27, 171, 1,729, 18,351 — from `b = 1` on a factor of 10–12 per level, the ×11-per-jump law of
+§17 and §19 and the growth with the cycle of the §25 addendum. The companion's last two numbers are exactly the depths
+at which its lead pairs `(25, 30)` and `(45, 50)` separated in §21 (1,729 and 18,351; 18,351 is also one of row 16's
+recorded depths, §25). The question §23 and §24 left open for this family — window or depth — is answered: depth, `b`
+storeys of `W`-tower.
+
+**Kind tables** (`probes/stage433_engine2.out`, the block of `(j, b) = (3, 2)`, window 12; the first six children of
+each slot's permanent stream, indexed from the outermost argument as in §24; `L` no hnf within the window, `Hk` an hnf
+with `k` arguments):
+
+| `y` | slot | item | children 0–5 |
+|---|---|---|---|
+| hold-out | 0 | `W` | `L L L L L L` |
+| hold-out | 1 | `Z (S Z) W` | `L H1 L L L L` |
+| hold-out | 2 | `Z (S Z) (S Z (Z (S Z))) W` | `L H2 H1 L L L` |
+| companion | 0 | `l₀` | `H2 H2 L L L L` |
+| companion | 1 | `l₁` | `L H2 H2 H2 L L` |
+| companion | 2 | `l₂` | `L L H2 H2 L L` |
+| companion | 3 | `l₃` | `L H2 L L L L` |
+| companion | 4 | `W` | `L L L L L L` |
+
+Each `mismatch` proof (`holdSlots`, `compSlots`) is one peel to an index where the two rows disagree, then an hnf-arity
+mismatch: `not_joinable_of_noHnf_hnf1` for the hold-out (`S Z'` against `e₂ = Z (S Z) W(b−1, y, Z)`, or against
+`W(b−1, y, Z)`), `not_joinable_of_noHnf_hnf2` for the companion (`S S Z` or `S c Z` against a head-divergent item). The
+round property, the slot peels and the prefix are all that is per-`y`; the engine, the stream, the three reading
+lemmas, the assembly and canonicity are shared verbatim by the two instances.
+
+**The constructive statement.** `saw2_nonperiodic` is stated as `¬ ∀`: the items are not eventually periodic for any
+`p`. The `∃`-form for arbitrary `p` (some `i ≥ n₀` with `¬ Joinable (c i) (c (i+p))`) is classically equivalent, but it
+needs excluded middle over `Joinable`, which is not decidable, and the project's axiom budget excludes
+`Classical.choice`. The constructive `∃`-witness exists at distance `q·p` (`saw2_nonperiodic_mul`): slot `sH` of the
+first round of a late cycle and of the round `p` later; an eventual period `p` iterates by transitivity to `q·p`, which
+gives `saw2_nonperiodic`. Theorem S had `q = 1` — one item per round — so its `∃`-form was constructive as it stood.
+
+**Canonicity** (`saw2T_items_canonical`, reusing `items_canonical` of §24): if `T ⟶h* apps (saw2E y s₀) pre` and
+`T ⟶* apps F (ds₁ ++ ds₂)` with `F` head-divergent and `|ds₂|` the number of items after `n` rounds, then
+`saw2E y (saw2St s₀ n) ~ F ds₁` and the items are joinable one by one. As for `T₀`, the theorem is about `holdT` and
+`compT` themselves, every head-divergent decomposition of their reducts included (the transfer to the oracle descent is
+again one line on paper).
+
+**What the Stage 432 classification now says** (`probes/stage432_classify.out`, rows 12–16, 1,101 open sawtooths). 181
+are fixed-`y` instances of this engine with 29 distinct `y` (the Stage 432 notebook entry and the design draft said 30;
+the classifier's summary lists 29), and all 29 have the `b`-independent round property with `Z`, `W` opaque (2–18 head
+steps, 2–8 items, `W` always among them; Stage 432 addendum). The largest classes: `S S S (S S)` 63 terms,
+`S S S S (S S)` 19, `S (S S) S S` 18, `S (S S (S S c)) (S S c (S S (S S c)))` 16, `S S S c` 14 (the companion's), and
+the hold-out's `y` with 1. Theorem S′ covers every class with `q ≥ 3` once its `Layer2Slots` is proved — a per-`y` peel,
+done here for the two instances only. NOT covered: the `q = 2` class `y = S S (S S c)` (4 terms), whose shift
+`q − 2 = 0` is a multiple of `q`, so this reading says nothing about it; the 919 nested terms, whose trailing argument
+alternates between a fixed `y₀` and an engine state; and the period-8 outlier. C30 and C31 remain open in general.
+
+**The probe.** `probes/stage433_engine2.py` (11 tests, `probes/test_stage433_engine2.py`) pins both round properties
+symbolically (`Z`, `W` opaque; 6 and 13 steps, 3 and 5 items, the literals of `holdL` and `compL`), and checks the 4-step
+round for `b < 30`, the reset for `b < 60`, the prefixes, the predicted stream against the concrete one (at least 1,000
+permanent items per term), the kind tables and the reading at small budgets. Further first differences
+(`lazy_compare`, budget 300,000): the same-cycle engines `F(2, b, y)` and `F(1, b, y)` separate at 9,333 (hold-out) /
+8,553 (companion) for `b = 1` and at 104,344 / 91,267 for `b = 2`; in scratch runs the slot pairs of `mismatch` differ
+at node 2–3 and the engine shift at 15 / 27 — the W-reading base, as the proof says.
+
+**Footprint.** Theorem S′ `saw2_no_recurrence`, `saw2_blocks_nonperiodic`, `saw2_nonperiodic`, `saw2_nonperiodic_mul`,
+`saw2T_items_canonical`; reading `saw2_shift`, `saw2_wreading`, `saw2_same_cycle`; stream `saw2_recurrence_periodic`,
+`saw2Chain` (`[propext]`); head divergence `NoHnf.of_headCycle`, `saw2F_noHnf`, `saw2W_noHnf`; instances `holdout_*`,
+`companion_*` (four each). All `[propext, Quot.sound]` unless noted; 21 pins in `Audit.lean` (Stage 433 block); file
+`Universality/Sawtooth2.lean`, no `sorry`.
