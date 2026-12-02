@@ -1765,3 +1765,10 @@ import CombinatorCalculusPlayground.Universality.Sawtooth
 -- Stage 431: the counter reading — items of one sawtooth cycle are pairwise non-convertible (`Universality/Sawtooth.lean`).
 /-- info: 'sawItem_not_joinable' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms sawItem_not_joinable
+-- Stage 431: Theorem S — the sawtooth stream is non-periodic; its engines never recur (`Universality/Sawtooth.lean`).
+/-- info: 'sawtooth_nonperiodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sawtooth_nonperiodic
+/-- info: 'saw_recurrence_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms saw_recurrence_periodic
+/-- info: 'sawtooth_no_recurrence' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sawtooth_no_recurrence

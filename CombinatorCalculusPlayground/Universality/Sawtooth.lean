@@ -724,3 +724,71 @@ theorem sawItem_not_joinable (b j j' : Nat) (_hj : j < b) (_hj' : j' < b) (hne :
       (sawA_noHnf d b (tower_kfree (sawZ_kfree d b) 1))
       hy₁ (Steps.refl _) (sawItem_exposes d b (tower 1 (sawZ (j'+2+d) b)))
       (by rw [List.length_cons, itemsB_length]) hJ.head
+
+/-! ## Theorem S: the sawtooth stream is non-periodic; its engines never recur -/
+
+/-- **Theorem S.** The permanent stream of `sawT0` is non-periodic up to convertibility: from
+every start `j₀` and for every period `p ≥ 1` some item `sawC i` (`i ≥ j₀`) is not convertible
+with the item `p` places later. Since the items of any head-divergent decomposition of a reduct
+of `sawT0` agree with `sawC` up to convertibility (`saw_items_canonical`), this is a statement
+about `sawT0` itself, not about our choice of stream. -/
+theorem sawtooth_nonperiodic (j₀ p : Nat) (hp : 1 ≤ p) :
+    ∃ i, j₀ ≤ i ∧ ¬ Joinable (sawC i) (sawC (i + p)) := by
+  have hb : 1 ≤ max j₀ (p + 1) := by omega
+  have hpb : p ≤ max j₀ (p + 1) := by omega
+  refine ⟨cycleStart (max j₀ (p + 1)) + 1, ?_, ?_⟩
+  · have := cycleStart_ge (max j₀ (p + 1)); omega
+  · have h1 : sawSt (cycleStart (max j₀ (p + 1))) = .countdown ((max j₀ (p + 1) - 1) + 1) (max j₀ (p + 1)) := by
+      rw [sawSt_cycleStart _ hb]; congr 1; omega
+    have h2 : sawSt (cycleStart (max j₀ (p + 1)) + p) =
+        .countdown ((max j₀ (p + 1) - p - 1) + 1) (max j₀ (p + 1)) := by
+      rw [sawSt_countdown_shift _ p hb hpb]; congr 1; omega
+    have e : cycleStart (max j₀ (p + 1)) + 1 + p = cycleStart (max j₀ (p + 1)) + p + 1 := by omega
+    rw [e, sawC_of_countdown h1, sawC_of_countdown h2]
+    exact sawItem_not_joinable _ _ _ (by omega) (by omega) (by omega)
+
+/-- One block of a sawtooth engine recurrence: `E_j ~ E_{j+m}` gives `E_{j+m} ~ E_{j+2m}` and
+item-wise joinability of the two blocks. -/
+theorem saw_block_shift {j m : Nat} (hrec : Joinable (sawEng j) (sawEng (j + m))) :
+    Joinable (sawEng (j + m)) (sawEng (j + m + m)) ∧
+      ∀ i, i < m → Joinable (sawC (j + i + 1)) (sawC (j + m + i + 1)) := by
+  have hA := (sawChain j m).steps
+  have hB := (sawChain (j + m) m).steps
+  have hAB : Joinable (apps (sawEng (j + m)) (blk sawC j m))
+      (apps (sawEng (j + m + m)) (blk sawC (j + m) m)) :=
+    (Joinable.of_steps hA).symm.trans (hrec.trans (Joinable.of_steps hB))
+  have hl : (blk sawC j m).length = (blk sawC (j + m) m).length := by rw [blk_length, blk_length]
+  obtain ⟨hE, hitems⟩ := joinable_apps_of_noHnf (sawEng_noHnf _) (sawEng_noHnf _) hl hAB
+  exact ⟨hE, JoinList.blk hitems⟩
+
+/-- An engine recurrence `E_j ~ E_{j+p}` would make the sawtooth stream periodic up to
+convertibility after `j` (Theorem C for the explicit stream). -/
+theorem saw_recurrence_periodic {j p : Nat} (hp : 1 ≤ p) (hrec : Joinable (sawEng j) (sawEng (j + p))) :
+    ∀ i, j < i → Joinable (sawC i) (sawC (i + p)) := by
+  have blocks : ∀ n, Joinable (sawEng (j + n * p)) (sawEng (j + n * p + p)) ∧
+      ∀ r, r < p → Joinable (sawC (j + n * p + r + 1)) (sawC (j + n * p + p + r + 1)) := by
+    intro n
+    induction n with
+    | zero =>
+      have h0 : Joinable (sawEng (j + 0 * p)) (sawEng (j + 0 * p + p)) := by
+        simpa using hrec
+      exact ⟨h0, (saw_block_shift h0).2⟩
+    | succ n ih =>
+      have e : j + (n + 1) * p = j + n * p + p := by rw [Nat.succ_mul]; omega
+      rw [e]
+      have r := saw_block_shift ih.1
+      exact ⟨r.1, (saw_block_shift r.1).2⟩
+  intro i hi
+  have hdm := Nat.div_add_mod (i - j - 1) p
+  have hr : (i - j - 1) % p < p := Nat.mod_lt _ (by omega)
+  have h := (blocks ((i - j - 1) / p)).2 _ hr
+  rw [Nat.mul_comm] at h
+  have e1 : j + p * ((i - j - 1) / p) + (i - j - 1) % p + 1 = i := by omega
+  have e2 : j + p * ((i - j - 1) / p) + p + (i - j - 1) % p + 1 = i + p := by omega
+  rwa [e1, e2] at h
+
+/-- **Corollary**: no sawtooth engine recurs up to convertibility. -/
+theorem sawtooth_no_recurrence (j p : Nat) (hp : 1 ≤ p) : ¬ Joinable (sawEng j) (sawEng (j + p)) := by
+  intro hrec
+  obtain ⟨i, hi, hne⟩ := sawtooth_nonperiodic (j + 1) p hp
+  exact hne (saw_recurrence_periodic hp hrec i (by omega))
