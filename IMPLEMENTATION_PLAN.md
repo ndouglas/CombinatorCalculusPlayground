@@ -36,7 +36,7 @@ Plan: `docs/superpowers/plans/2026-12-02-symbolic-certificates.md`; design: `doc
 **Goal**: `Universality/Sawtooth2Terms/RowNN.lean` (generated) and the summary `rows12_16_no_recurrence`.
 **Success Criteria**: every certified, verified term instantiated; build within budget; pins; Python suite green.
 **Tests**: `lake build`; `python3 -m pytest probes/ -q`.
-**Status**: Not Started
+**Status**: Complete
 
 ## Stage 7: Write-up
 **Goal**: notes §27, `CONJECTURES.md`, `STATUS.md`, `LAB_NOTEBOOK.md`, design status line; delete this file.

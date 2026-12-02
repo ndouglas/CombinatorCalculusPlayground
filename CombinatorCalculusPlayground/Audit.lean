@@ -25,6 +25,7 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2
 import CombinatorCalculusPlayground.Universality.Symbolic
 import CombinatorCalculusPlayground.Universality.Certificates
 import CombinatorCalculusPlayground.Universality.Sawtooth2Y
+import CombinatorCalculusPlayground.Universality.Sawtooth2Terms
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -1852,3 +1853,10 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2Y
 #guard_msgs in #print axioms y19S
 /-- info: 'y04S' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms y04S
+-- Stage 434: every certified open sawtooth of rows 12–16 never recurs — 791 per-term instances by computation; t0258 is the hold-out, t0018 the companion (`Universality/Certificates.lean`, `Universality/Sawtooth2Terms.lean`).
+/-- info: 'Saw2Term.no_recurrence' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Saw2Term.no_recurrence
+/-- info: 'Saw2Term.nonperiodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Saw2Term.nonperiodic
+/-- info: 'rows12_16_no_recurrence' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms rows12_16_no_recurrence

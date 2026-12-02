@@ -685,3 +685,46 @@ theorem Layer2Slots.ofCerts {y : Term} {lsym : List STerm} {q : Nat} (hR : Layer
     have h := checkCert_sound hR hy hy' hlv (fun _ _ => rfl) 7 _ _ _ hcd b b' Z Z' hb hb' hZ hZk
       hZ' hZk'
     rwa [leftSlot_subst hlv, rightSlot_subst hlv] at h
+
+/-! ## Per-term instances
+
+A `Saw2Term` packages an open term `T` of the 2-leaf-layer sawtooth: its trailing argument `y` with
+the round `hR` and the slot mismatches `hS`, and the head reduction `hT` of `T` to the engine of a
+start state `s₀` above a prefix `pre` (latest first). The four theorems are Theorem S′, the two
+non-periodicity statements and canonicity, specialised to the term (as the Stage 433 instances). -/
+
+/-- An open term of the 2-leaf-layer sawtooth with its certified round, slots and start. -/
+structure Saw2Term where
+  T : Term
+  y : Term
+  l : Term → Term → List Term
+  q : Nat
+  hR : Layer2Round y l q
+  hS : Layer2Slots y l q
+  s₀ : Nat × Nat
+  pre : List Term
+  hT : HeadSteps T (apps (saw2E y s₀) pre)
+
+/-- **Theorem S′ for a term**: no engine of the term's stream is convertible with a later one. -/
+theorem Saw2Term.no_recurrence (t : Saw2Term) (n p : Nat) (hp : 1 ≤ p) :
+    ¬ Joinable (saw2E t.y (saw2St t.s₀ n)) (saw2E t.y (saw2St t.s₀ (n + p))) :=
+  saw2_no_recurrence t.hR t.hS t.s₀ n p hp
+
+/-- The term's item stream is not eventually periodic for any period `p ≥ 1`. -/
+theorem Saw2Term.nonperiodic (t : Saw2Term) (n₀ p : Nat) (hp : 1 ≤ p) :
+    ¬ (∀ i, n₀ ≤ i → Joinable (saw2C t.y t.l t.s₀ t.pre i) (saw2C t.y t.l t.s₀ t.pre (i + p))) :=
+  saw2_nonperiodic t.hR t.hS (s₀ := t.s₀) (pre := t.pre) n₀ p hp
+
+/-- Past any item `n₀` and for every `p ≥ 1`, some item of the term's stream is not convertible
+with the item `q p` later (the same slot of the block `p` rounds later). -/
+theorem Saw2Term.nonperiodic_mul (t : Saw2Term) (n₀ p : Nat) (hp : 1 ≤ p) :
+    ∃ i, n₀ ≤ i ∧ ¬ Joinable (saw2C t.y t.l t.s₀ t.pre i) (saw2C t.y t.l t.s₀ t.pre (i + t.q * p)) :=
+  saw2_nonperiodic_mul t.hR t.hS (s₀ := t.s₀) (pre := t.pre) n₀ p hp
+
+/-- **Canonicity for a term**: every reduct `F ds₁ ds₂` of `T` with head-divergent `F` and `|ds₂|`
+the number of items after `n` rounds has `E(s_n) ~ F ds₁` and item-wise `saw2Items n ~ ds₂`. -/
+theorem Saw2Term.items_canonical (t : Saw2Term) {F : Term} {ds₁ ds₂ : List Term} (n : Nat)
+    (hF : NoHnf F) (hl : (saw2Items t.y t.l t.s₀ t.pre n).length = ds₂.length)
+    (h2 : t.T ⟶* apps F (ds₁ ++ ds₂)) :
+    Joinable (saw2E t.y (saw2St t.s₀ n)) (apps F ds₁) ∧ JoinList (saw2Items t.y t.l t.s₀ t.pre n) ds₂ :=
+  saw2T_items_canonical t.hR t.hT n hF hl h2
