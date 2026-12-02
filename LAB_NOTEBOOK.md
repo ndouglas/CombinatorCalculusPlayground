@@ -9391,12 +9391,13 @@ incremental value.
   hypotheses only in the `h14` style (none were needed); the general INF-path invariant on paper only. A scratch run had
   already shown the engine to be parametric: a two-parameter family `A(k, b)` / `R(b)`, a 3-step countdown round, a
   1-step refill, a short prefix.
-- Task 1 (`stage431_engine.py`, six tests): the transitions hold for `b < 60` and every `k`; the predicted stream matches
+- Task 1 (`stage431_engine.py`, six tests): the transitions hold for `b < 60` and `k ≤ b+1`; the predicted stream matches
   3,304 concrete items (20,000 head steps). Corrections forced by the data: towers are layers of `S (S S)`, and cycles
   start at `b = 1` (`R(0)` refills straight to `A(1, 1)` without emitting an item).
 - Task 2 (`stage431_reading.py`): same-cycle items separate at depth 2 on the path `(b+4+j', b+2)`, kinds "hnf with two
-  arguments" vs "no-hnf", for `b = 6 … 30` (adjacent pairs first at depth 3 on `(0, b, b+2)`; `b = 40` skipped, ~9 GB
-  per pair at `b = 30`; a wider window gives the same path). Anatomy: an item's stream REPLAYS the engine from its own
+  arguments" vs "no-hnf", for `b = 6 … 30` (the top pair `(b−1, b−2)`, whose depth-2 index `2b+2` lies outside the `b+8`
+  window, first at depth 3 on `(0, b, b+2)`; `b = 40` skipped, ~9 GB per pair at `b = 30`; one wider-window check,
+  `b = 8`, `(3, 2)` at window 28, gives the same path). Anatomy: an item's stream REPLAYS the engine from its own
   counter with trailing argument `y₁ = S (S S) Z_j`, and a replay item exposes `y₁` at index `b+2` — the counter is read
   as the phase of the replay. Every engine lemma was restated generic in the trailing argument.
 - Task 3: the planned commutation lemma (argument step, then head step ⟹ head step, then argument steps) is FALSE —

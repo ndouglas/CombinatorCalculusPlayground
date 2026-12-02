@@ -894,7 +894,7 @@ agrees through 4,000,000 nodes at window 40 as well (`stage430_comp14.out`), its
 **The coverage gap.** By Theorem C a separated pair `(i, i+p)` refutes an engine recurrence `E_j ~ E_{j+p}` only for
 `j < i`. Every row census separates the earliest pair it can, so the 11-leaf sawtooth is refuted through its chaotic
 first items and nothing is known about a recurrence that starts inside a late countdown (item 300+). Closing that gap
-for every `j` and `p` at once is what the theorem of §24 (to come) must do; no census can.
+for every `j` and `p` at once is what the theorem of §24 must do; no census can.
 
 **Dead end.** Finite models of the S equation as a cheap conversion invariant: all 108 nondegenerate models of size
 3 give every countdown item the same value (`smodels.py`, scratch); nothing in the literature.
@@ -933,21 +933,21 @@ because `y` always sits below the head redex; `T₀`'s stream is the case `y = S
 | `A(0, b) ⟶h* R(b) · sawItem' b` | 3 | `sawA_zero_round` |
 | `T₀ ⟶h* A(1, 1) · c₆ ⋯ c₁` | 27 | `sawT0_prefix` (`decide` on `headStepsN 27`) |
 
-The prefix items appear after `s_m = 0, 8, 17, 17, 26, 26` head steps (two pairs land in one step each; 26 steps reach
-`R(0)`, one more reaches `A(1, 1)`); the six prefix engines and items are literals copied from
+The prefix engines (the engine above item `m`) are reached after `s_m = 0, 8, 17, 17, 26, 26` head steps (two rounds
+take zero head steps; 26 steps reach `R(0)`, one more reaches `A(1, 1)`); the six prefix engines and items are literals copied from
 `probes/stage431_engine.out`, every prefix round checked by `decide` (`sawRoundOf`). The stream `sawEng`/`sawC` is
 driven by a state machine `SawSt`: `prefix 0 … prefix 5`, then `countdown k b`, with `countdown (k+1) b ↦ countdown k b`
 and the refill folded into `countdown 0 b ↦ countdown (b+1) (b+1)`. Cycle `b ≥ 1` pushes `sawItem (b-1) b, …,
 sawItem 0 b, sawItem' b` — `b+1` items — and starts at index `cycleStart b` (`cycleStart 1 = 6`, `cycleStart (b+1) =
 cycleStart b + b + 1`; `sawSt_cycleStart`, `sawSt_countdown_shift`). `sawChain` is `E_j ⟶h* E_{j+n} c_{j+n} ⋯ c_{j+1}`.
-The Python twin (`stage431_engine.py`, six tests) checks the transitions for `b < 60` and every `k`, and the predicted
+The Python twin (`stage431_engine.py`, six tests) checks the transitions for `b < 60` and `k ≤ b+1`, and the predicted
 stream against 3,304 concrete items (20,000 head steps).
 
 **Head divergence.** Until Stage 431 the repo had no proof that any concrete term is `NoHnf`: head divergence was always
 a hypothesis, and `NoHnf` quantifies over every reduct. `Universality/HeadNorm.lean` reduces it to the head sequence,
 for K-free terms. The planned route — an argument step commutes with a following head step — is FALSE: in
 `S (S S S S) S S` the step `S S S S ⟶ S S (S S)` inside `f` becomes a head step once `S f g x` fires, and argument steps
-cannot change the spine length (6 against 4); the counterexample is kept as an `example` in the file. The proof follows
+cannot change the spine length (5 against 4); the counterexample is kept as an `example` in the file. The proof follows
 Takahashi instead: internal parallel reduction `ParI` (head atom fixed, arguments by the `Par` of `Confluence.lean`)
 keeps the spine length; a `Par` step out of a K-free term factors as head steps then `ParI` (`Par.headSteps_parI`); a
 `ParI` step followed by a head step swaps (`ParI.headStep`). Hence **head normalisation** (`headSteps_of_hnf`,
@@ -981,9 +981,10 @@ lists of equal length (`b+5+j'`, then `b+3`; `joinList_of_headSteps`, `not_joina
 `not_joinable_of_noHnf_hnf2` to finish. The counter bounds `j, j' < b` that make both terms items of cycle `b` turned
 out unnecessary: they stay in the statement as unused hypotheses (`_hj`, `_hj'`), and the reading holds for every
 `j ≠ j'`. The path was found before it was proved (`probes/stage431_reading.out`: BFS first differences for the pairs
-`(b−1, b−2)`, `(b−1, 0)`, `(3, 2)`, `(1, 0)` at `b = 6, 8, 10, 12, 16, 20, 30`; non-adjacent pairs separate at depth 2
-on the path `(b+4+j', b+2)`, adjacent ones first at depth 3 on `(0, b, b+2)`; the kinds are `H2|L` in every row; a
-wider window at `b = 8` finds the same path, so the indices track `b`, not the window edge). Theorem S then compares
+`(b−1, b−2)`, `(b−1, 0)`, `(3, 2)`, `(1, 0)` at `b = 6, 8, 10, 12, 16, 20, 30`; the pairs separate at depth 2
+on the path `(b+4+j', b+2)`, except the top pair `(b−1, b−2)`, whose depth-2 index `2b+2` lies outside the probe's
+`b+8`-item window and which shows first at depth 3 on `(0, b, b+2)`; the kinds are `H2|L` in every row; one wider-window
+check, `b = 8`, pair `(3, 2)` at window 28, finds the same path). Theorem S then compares
 `c_i = sawItem (B−1) B S` with `c_{i+p} = sawItem (B−1−p) B S`, `B = max j₀ (p+1)`, `i = cycleStart B + 1 ≥ j₀`
 (`cycleStart_ge`): two items of one cycle with different counters.
 
@@ -1008,12 +1009,12 @@ way, as the PHASE of a replay: in the stream of `sawItem j b S` the nodes `(b+3+
 `m = 0 … j` and the node `(b+4+j, b+2)` is head-divergent — a run of `j+1` H2 nodes. Lean formalises the instance only
 (one fixed chain of peels and kind observations), not INF-tree paths.
 
-**The Stage 430 question.** The separating observation is not a property of any finite reduct of the two items — both
-are head-divergent, there is no normal form or hnf to compare — but the kind of a depth-two node of their infinitary
+**The Stage 430 question.** The separating observation is not a comparison of normal forms or hnfs of reducts — both
+items are head-divergent and have neither — but the kind of a depth-two node of their infinitary
 normal forms, on a path whose first index `b+4+j'` moves with the counter. A comparison with a fixed window of items
-can see it only while `b` is small: this is the §23 window effect, now explained. The abstraction jump is real: a
-decision procedure for no-hnf terms would have to use invariants of this type, read off the INF tree below depth one,
-not off reducts. And the coverage gap of §23 is closed for this term: no recurrence starts anywhere, inside a late
+can see it only while `b` is small: this is the §23 window effect, now explained. This separation is of the abstract
+type the Stage 430 question asked about — an invariant read off the INF tree below depth one — which suggests that a
+decision procedure for no-hnf terms would need invariants of this kind (nothing here proves that it must). And the coverage gap of §23 is closed for this term: no recurrence starts anywhere, inside a late
 countdown or not.
 
 **What remains.** The 2-leaf-layer sawtooths (period-4/5 blocks, counts 1–4), first of all the 14-leaf period-5

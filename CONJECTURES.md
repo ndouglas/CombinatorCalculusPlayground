@@ -10865,7 +10865,7 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    index-`(b+2)` item is head-divergent. Two peels (`joinable_apps_of_noHnf`) and `not_joinable_of_noHnf_hnf2`. Kind
    invariants: `hnf2_of_joinable`, `NoHnf.of_joinable`. Path found first by `probes/stage431_reading.out` (b = 6…30).
  · Paper (notes §24): the number of leading nodes of one kind along a fixed direction of the INF tree is a conversion
-   invariant; the sawtooth reads its counter as the phase of a replay, at depth two — invisible to any fixed window.
+   invariant; the sawtooth reads its counter as the phase of a replay, at depth two — visible only while `b+4+j'` lies inside the window.
    The §23 coverage gap is closed for `T₀`.
  · Open: the 2-leaf-layer sawtooths (the 14-leaf period-5 companion `(26,31)` agrees to 4M at window 40; the window-100
    pass timed out at 20,000 s); C31 and C30 open in general — for `T₀` the recurrence route is closed. Notes §24.
