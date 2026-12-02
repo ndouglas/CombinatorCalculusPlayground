@@ -560,3 +560,128 @@ theorem checkCert_sound {y : Term} {l : Term → Term → List Term} {q : Nat} (
     ¬ Joinable (subst (σc y b b' Z Z') x) (subst (σc y b b' Z Z') x') :=
   checkCert_sound_gen (σc_noHnf hR hZ hZ' hZk hZk') (σc_kfree hR hZk hZk')
     (σc_unfold hR hy hy' hlv hl hb hb') _ c (Nat.lt_succ_self _) fuel x x' hc
+
+/-! ## Instances by computation
+
+A trailing argument `y` with a symbolic round `lsym` (in `var 0 = Z`, `var 1 = W`) gets its
+`Layer2Round` from decidable side conditions (`Layer2Round.ofSym`) and its `Layer2Slots` from one
+checked certificate per slot distance `d` (`Layer2Slots.ofCerts`). The generated instances are in
+`Universality/Sawtooth2Y.lean`. -/
+
+/-- The round list of a symbolic round: the instances of `lsym` at `Z`, `W`. -/
+def lOf (lsym : List STerm) : Term → Term → List Term := fun Z W => lsym.map (subst (σ₂ Z W))
+
+/-- **`Layer2Round` from a symbolic round**: `ysym` is a closed symbolic `y`, `ysym Z W`
+head-reduces symbolically to `Z` under `lsym` in `ry` steps, slot `sW` is `W` and slot `sH`
+head-reduces symbolically to `Z` under `gsym` in `rH` steps. -/
+def Layer2Round.ofSym (y : Term) (ysym : STerm) (lsym gsym : List STerm) (ry rH q sW sH : Nat)
+    (hy : ysym.maxVar = 0) (hy' : subst (fun _ => S) ysym = y) (_hlv : ∀ t ∈ lsym, t.maxVar ≤ 2)
+    (hk : KFree y) (hq : 3 ≤ q) (hlen : lsym.length = q)
+    (hround : sHeadStepsN ry (.app (.app ysym (.var 0)) (.var 1)) = some (sapps (.var 0) lsym))
+    (hsW : sW < q) (hw : lsym.getD sW .S = .var 1)
+    (hsH : sH < q) (hh : sHeadStepsN rH (lsym.getD sH .S) = some (sapps (.var 0) gsym)) :
+    Layer2Round y (lOf lsym) q where
+  sW := sW
+  sH := sH
+  g := lOf gsym
+  r := gsym.length
+  kfree := hk
+  q3 := hq
+  length Z W := by simp only [lOf, List.length_map, hlen]
+  round Z W := by
+    have h := sHeadStepsN_sound (σ := σ₂ Z W) hround
+    rw [subst_sapps] at h
+    simp only [subst, (subst_closed hy (σ₂ Z W) (fun _ => S)).trans hy'] at h
+    exact h
+  sW_lt := hsW
+  wslot Z W := by
+    show (lsym.map (subst (σ₂ Z W))).getD sW S = W
+    rw [getD_map_subst, hw]
+    rfl
+  sH_lt := hsH
+  hslot Z W := by
+    show HeadSteps ((lsym.map (subst (σ₂ Z W))).getD sH S) (apps Z (gsym.map (subst (σ₂ Z W))))
+    rw [getD_map_subst]
+    have h := sHeadStepsN_sound (σ := σ₂ Z W) hh
+    rw [subst_sapps] at h
+    exact h
+  g_length Z W := List.length_map _
+
+/-- The left slot term: `lsym`'s slot `s` at `Z = var 0`, `W = var 2` (`saw2W b y Z`). -/
+def leftSlot (lsym : List STerm) (s : Nat) : STerm :=
+  srename (fun n => if n = 1 then 2 else n) (lsym.getD s .S)
+
+/-- The right slot term: `lsym`'s slot `t` at `Z' = var 1`, `W' = var 3` (`saw2W b' y Z'`). -/
+def rightSlot (lsym : List STerm) (t : Nat) : STerm :=
+  srename (fun n => if n = 0 then 1 else if n = 1 then 3 else n) (lsym.getD t .S)
+
+/-- The slot certificates check: one `(s, c)` per distance `d = 1 … q − 1` (at index `d − 1`),
+with `s + d < q` and `c` refuting slot `s` against slot `s + d` at fuel `7`. -/
+def checkSlots (ysym : STerm) (lsym : List STerm) (q : Nat) (certs : List (Nat × Cert)) : Bool :=
+  certs.length == q - 1 && (List.range (q - 1)).all fun i =>
+    decide ((certs.getD i (0, .arity)).1 + (i + 1) < q) &&
+      checkCert ysym lsym 7 (leftSlot lsym (certs.getD i (0, .arity)).1)
+        (rightSlot lsym ((certs.getD i (0, .arity)).1 + (i + 1))) (certs.getD i (0, .arity)).2
+
+/-- The per-distance content of `checkSlots`. -/
+theorem checkSlots_spec {ysym : STerm} {lsym : List STerm} {q : Nat} {certs : List (Nat × Cert)}
+    (h : checkSlots ysym lsym q certs = true) (d : Nat) (hd : 1 ≤ d) (hd' : d ≤ q - 1) :
+    (certs.getD (d - 1) (0, .arity)).1 + d < q ∧
+      checkCert ysym lsym 7 (leftSlot lsym (certs.getD (d - 1) (0, .arity)).1)
+        (rightSlot lsym ((certs.getD (d - 1) (0, .arity)).1 + d)) (certs.getD (d - 1) (0, .arity)).2
+        = true := by
+  simp only [checkSlots, Bool.and_eq_true, List.all_eq_true, List.mem_range,
+    decide_eq_true_eq] at h
+  have := h.2 (d - 1) (by omega)
+  rw [show d - 1 + 1 = d by omega] at this
+  exact this
+
+/-- A slot of `lsym` has its holes among `var 0`, `var 1`. -/
+theorem maxVar_getD {lsym : List STerm} (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2) (s : Nat) :
+    (lsym.getD s .S).maxVar ≤ 2 := by
+  rw [List.getD_eq_getElem?_getD]
+  cases h : lsym[s]? with
+  | none => simp [STerm.maxVar]
+  | some t => exact hlv t (List.mem_of_getElem? h)
+
+/-- The left slot term instantiates under `σc` to slot `s` of the round of `Z`, `saw2W b y Z`. -/
+theorem leftSlot_subst {lsym : List STerm} (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2) (y : Term)
+    (b b' : Nat) (Z Z' : Term) (s : Nat) :
+    subst (σc y b b' Z Z') (leftSlot lsym s) = (lOf lsym Z (saw2W b y Z)).getD s S := by
+  rw [leftSlot, subst_srename]
+  show _ = (lsym.map (subst (σ₂ Z (saw2W b y Z)))).getD s S
+  rw [getD_map_subst]
+  apply subst_eq_of_agree
+  intro n hn
+  have := maxVar_getD hlv s
+  rcases n with _ | _ | n
+  · simp [σc, σ₂]
+  · simp [σc, σ₂]
+  · omega
+
+/-- The right slot term instantiates under `σc` to slot `t` of the round of `Z'`, `saw2W b' y Z'`. -/
+theorem rightSlot_subst {lsym : List STerm} (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2) (y : Term)
+    (b b' : Nat) (Z Z' : Term) (t : Nat) :
+    subst (σc y b b' Z Z') (rightSlot lsym t) = (lOf lsym Z' (saw2W b' y Z')).getD t S := by
+  rw [rightSlot, subst_srename]
+  show _ = (lsym.map (subst (σ₂ Z' (saw2W b' y Z')))).getD t S
+  rw [getD_map_subst]
+  apply subst_eq_of_agree
+  intro n hn
+  have := maxVar_getD hlv t
+  rcases n with _ | _ | n
+  · simp [σc, σ₂]
+  · simp [σc, σ₂]
+  · omega
+
+/-- **`Layer2Slots` from slot certificates**: checked certificates refute every slot pair. -/
+theorem Layer2Slots.ofCerts {y : Term} {lsym : List STerm} {q : Nat} (hR : Layer2Round y (lOf lsym) q)
+    (ysym : STerm) (hy : ysym.maxVar = 0) (hy' : subst (fun _ => S) ysym = y)
+    (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2) (certs : List (Nat × Cert))
+    (hc : checkSlots ysym lsym q certs = true) : Layer2Slots y (lOf lsym) q where
+  mismatch d hd hd' := by
+    obtain ⟨hs, hcd⟩ := checkSlots_spec hc d hd hd'
+    refine ⟨_, hs, fun b b' Z Z' hb hb' hZ hZk hZ' hZk' => ?_⟩
+    have h := checkCert_sound hR hy hy' hlv (fun _ _ => rfl) 7 _ _ _ hcd b b' Z Z' hb hb' hZ hZk
+      hZ' hZk'
+    rwa [leftSlot_subst hlv, rightSlot_subst hlv] at h

@@ -24,6 +24,7 @@ import CombinatorCalculusPlayground.Universality.Sawtooth
 import CombinatorCalculusPlayground.Universality.Sawtooth2
 import CombinatorCalculusPlayground.Universality.Symbolic
 import CombinatorCalculusPlayground.Universality.Certificates
+import CombinatorCalculusPlayground.Universality.Sawtooth2Y
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -1842,3 +1843,12 @@ import CombinatorCalculusPlayground.Universality.Certificates
 #guard_msgs in #print axioms not_joinable_hnf_arity
 /-- info: 'joinable_hnf_args' depends on axioms: [propext] -/
 #guard_msgs in #print axioms joinable_hnf_args
+-- Stage 434: Layer2Round and Layer2Slots for 39 trailing arguments by computation — symbolic round, slots and certificates checked by `decide`; y19 is the hold-out's `y`, y04 the companion's (`Universality/Sawtooth2Y.lean`).
+/-- info: 'Layer2Round.ofSym' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Layer2Round.ofSym
+/-- info: 'Layer2Slots.ofCerts' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Layer2Slots.ofCerts
+/-- info: 'y19S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms y19S
+/-- info: 'y04S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms y04S

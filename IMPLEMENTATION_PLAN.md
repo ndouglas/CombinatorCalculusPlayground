@@ -30,7 +30,7 @@ Plan: `docs/superpowers/plans/2026-12-02-symbolic-certificates.md`; design: `doc
 **Goal**: `Universality/Sawtooth2Y.lean` (generated) — `Layer2Round`/`Layer2Slots` for the 39 certified `y` by `decide`.
 **Success Criteria**: builds within budget; cross-checks against `holdY`/`compY`; pins.
 **Tests**: `lake build` (timed).
-**Status**: Not Started
+**Status**: Complete
 
 ## Stage 6: Per-term theorems
 **Goal**: `Universality/Sawtooth2Terms/RowNN.lean` (generated) and the summary `rows12_16_no_recurrence`.
