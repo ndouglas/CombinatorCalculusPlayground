@@ -321,3 +321,137 @@ theorem saw2_recurrence_periodic {s₀ : Nat × Nat} {n p : Nat}
     exact ⟨r, (saw2_block_shift hR r).2⟩
 
 end
+
+/-! ## The reading
+
+Compare the engine `Z` with `Z' · ds₁`, `1 ≤ |ds₁| = d ≤ q − 1`: one round each gives `Z₁ l₁` versus
+`Z₁' (l₁' ++ ds₁)`, and peeling `q` items pairs slot `0` of `l₁` with slot `d` of `l₁'` — two block
+slots that the reading hypothesis `Layer2Slots.mismatch` keeps apart (`saw2_shift`). Towers `m` and
+`m+1` descend `m` times through the `W`-slot; at the bottom `W(0, y, Z)` exposes two items where
+`W(1, y, Z')` exposes `q`, a shift by `q − 2` (`saw2_wreading`). Two states of one cycle with
+different counters reach the W-reading at the cycle index (`saw2_same_cycle`). -/
+
+/-- The reading hypothesis: slot `0` of a block never joins slot `d` (`1 ≤ d ≤ q − 1`) of another
+block, for head-divergent K-free engines and tower heights at least `1`. -/
+structure Layer2Slots (y : Term) (l : Term → Term → List Term) (q : Nat) : Prop where
+  mismatch : ∀ d, 1 ≤ d → d ≤ q - 1 → ∀ (b b' : Nat) (Z Z' : Term), 1 ≤ b → 1 ≤ b' →
+    NoHnf Z → KFree Z → NoHnf Z' → KFree Z' →
+    ¬ Joinable ((l Z (saw2W b y Z)).getD 0 S) ((l Z' (saw2W b' y Z')).getD d S)
+
+/-- Item-wise joinable lists are joinable at every index in range. -/
+theorem JoinList.getD {as bs : List Term} (h : JoinList as bs) (i : Nat) (hi : i < as.length) :
+    Joinable (as.getD i S) (bs.getD i S) := by
+  induction h generalizing i with
+  | nil => simp at hi
+  | cons hab _ ih =>
+    cases i with
+    | zero => simpa using hab
+    | succ i => simpa using ih i (by simpa using hi)
+
+/-- Index `0` of `L.drop d ++ ds` is index `d` of `L`, for `d < |L|`. -/
+theorem getD_drop_append_zero {L ds : List Term} {d : Nat} (h : d < L.length) :
+    (L.drop d ++ ds).getD 0 S = L.getD d S := by
+  simp [List.getD_eq_getElem?_getD, List.getElem?_append_left (by simp; omega : 0 < (L.drop d).length)]
+
+/-- The peel with a remainder: if `T ⟶h* E l₁` and `U ⟶h* F (ds₁ ++ ds₂)` with `|l₁| = |ds₂|` and
+head-divergent `E`, `F`, then `T ~ U` gives `E ~ F ds₁` and item-wise `l₁ ~ ds₂`. -/
+theorem joinable_apps_of_headSteps {T U E F : Term} {l₁ ds₁ ds₂ : List Term} (hE : NoHnf E) (hF : NoHnf F)
+    (hl : l₁.length = ds₂.length) (hT : HeadSteps T (apps E l₁)) (hU : HeadSteps U (apps F (ds₁ ++ ds₂)))
+    (h : Joinable T U) : Joinable E (apps F ds₁) ∧ JoinList l₁ ds₂ := by
+  have h' := ((Joinable.of_steps hT.steps).symm.trans h).trans (Joinable.of_steps hU.steps)
+  rw [apps_append] at h'
+  exact joinable_apps_of_noHnf hE (hF.apps ds₁) hl h'
+
+section
+variable {y : Term} {l : Term → Term → List Term} {q : Nat} (hR : Layer2Round y l q)
+include hR
+
+/-- **A round from any engine** of cycle index `b ≥ 1`: `F(j+1, b, y)` rounds directly, `F(0, b, y)`
+resets to `F(b+2, b+1, y)` first; either way the engine after the round has cycle index `≥ 1`. -/
+theorem saw2F_round_any (j b : Nat) (hb : 1 ≤ b) :
+    ∃ j₁ b₁, 1 ≤ b₁ ∧ HeadSteps (saw2F j b y) (apps (saw2F j₁ b₁ y) (l (saw2F j₁ b₁ y) (saw2W b₁ y (saw2F j₁ b₁ y)))) := by
+  cases j with
+  | succ j => exact ⟨j, b, hb, saw2F_round hR j b⟩
+  | zero => exact ⟨b+1, b+1, by omega, HeadSteps.tail (saw2F_reset b y) (saw2F_round hR (b+1) (b+1))⟩
+
+variable (hS : Layer2Slots y l q)
+include hS
+
+/-- **The shift**: an engine is never convertible with another engine under `1 ≤ d ≤ q − 1` extra
+items — after one round each, the peel pairs slot `0` of one block with slot `d` of the other. -/
+theorem saw2_shift (j b j' b' : Nat) (hb : 1 ≤ b) (hb' : 1 ≤ b') (ds₁ : List Term)
+    (hd : 1 ≤ ds₁.length) (hd' : ds₁.length ≤ q - 1) : ¬ Joinable (saw2F j b y) (apps (saw2F j' b' y) ds₁) := by
+  intro h
+  obtain ⟨j₁, b₁, hb₁, hT⟩ := saw2F_round_any hR j b hb
+  obtain ⟨j₁', b₁', hb₁', hU⟩ := saw2F_round_any hR j' b' hb'
+  have hq := hR.q3
+  have hL := hR.length (saw2F j₁' b₁' y) (saw2W b₁' y (saw2F j₁' b₁' y))
+  -- `l₁' ++ ds₁ = take d l₁' ++ (drop d l₁' ++ ds₁)`
+  have hU' := hU.congApps ds₁
+  rw [← apps_append, ← List.take_append_drop ds₁.length (l (saw2F j₁' b₁' y) _),
+    List.append_assoc] at hU'
+  have hJ := joinable_apps_of_headSteps (saw2F_noHnf hR j₁ b₁) (saw2F_noHnf hR j₁' b₁')
+    (by simp only [List.length_append, List.length_drop, hL, hR.length]; omega) hT hU' h
+  have h0 := hJ.2.getD 0 (by rw [hR.length]; omega)
+  rw [getD_drop_append_zero (by omega)] at h0
+  exact hS.mismatch _ hd hd' b₁ b₁' _ _ hb₁ hb₁' (saw2F_noHnf hR _ _) (saw2F_kfree _ _ hR.kfree)
+    (saw2F_noHnf hR _ _) (saw2F_kfree _ _ hR.kfree) h0
+
+/-- **The W-reading**: towers of heights `m` and `m+1` over engines are never convertible — the
+comparison descends through the `W`-slot to `W(0, y, Z)` versus `W(1, y, Z')`, a shift by `q − 2`. -/
+theorem saw2_wreading (m j b j' b' : Nat) (hb : 1 ≤ b) (hb' : 1 ≤ b') :
+    ¬ Joinable (saw2W m y (saw2F j b y)) (saw2W (m+1) y (saw2F j' b' y)) := by
+  induction m with
+  | zero =>
+    intro h
+    have hq := hR.q3
+    have hL := hR.length (saw2F j' b' y) (saw2W 0 y (saw2F j' b' y))
+    have hU := saw2W_succ hR 0 (saw2F j' b' y)
+    rw [← List.take_append_drop (q - 2) (l (saw2F j' b' y) _)] at hU
+    have hJ := joinable_apps_of_headSteps (saw2F_noHnf hR j b) (saw2F_noHnf hR j' b')
+      (by simp only [List.length_cons, List.length_nil, List.length_drop, hL]; omega)
+      (saw2W_zero y _) hU h
+    exact saw2_shift hR hS j b j' b' hb hb' _ (by simp only [List.length_take, hL]; omega)
+      (by simp only [List.length_take, hL]; omega) hJ.1
+  | succ m ih =>
+    intro h
+    have hJ := joinable_apps_of_headSteps (ds₁ := []) (saw2F_noHnf hR j b) (saw2F_noHnf hR j' b')
+      (by simp only [hR.length]) (saw2W_succ hR m _) (saw2W_succ hR (m+1) _) h
+    have hw := hJ.2.getD hR.sW (by rw [hR.length]; exact hR.sW_lt)
+    rw [hR.wslot, hR.wslot] at hw
+    exact ih hw
+
+/-- **One cycle, different counters**: `F(k, b, y)` and `F(k', b, y)` with `k' < k` are not
+convertible — after `k'` rounds the second has reset to cycle `b+1`, and one more round each hands
+the W-slot `W(b, y, Z₁)` versus `W(b+1, y, Z₂)`. -/
+theorem saw2_same_cycle (b k k' : Nat) (hb : 1 ≤ b) (hk : k' < k) : ¬ Joinable (saw2F k b y) (saw2F k' b y) := by
+  intro h
+  obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_lt hk
+  -- After `k'` rounds (and the reset of the second): `F(d+1, b, y) ~ F(b+2, b+1, y)`.
+  have hmid : Joinable (saw2F (d+1) b y) (saw2F (b+2) (b+1) y) := by
+    cases k' with
+    | zero =>
+      rw [Nat.zero_add] at h
+      exact h.trans (Joinable.of_steps (HeadSteps.tail (saw2F_reset b y) (HeadSteps.refl _)).steps)
+    | succ k'' =>
+      have c₁ := saw2Chain hR (k'' + 1 + d, b) 0 (k'' + 1)
+      have c₂ := saw2Chain hR (k'', b) 0 (k'' + 1)
+      have e₁ := saw2St_countdown (k'' + 1 + d, b) 0 _ _ (k'' + 1) rfl (by omega)
+      have e₂ := saw2St_countdown (k'', b) 0 _ _ k'' rfl (Nat.le_refl _)
+      rw [show k'' + 1 + d - (k'' + 1) = d by omega] at e₁
+      rw [Nat.sub_self] at e₂
+      have e₂' : saw2St (k'', b) (0 + (k'' + 1)) = (b+1, b+1) := by
+        show saw2Next (saw2St (k'', b) (0 + k'')) = _
+        rw [e₂]; rfl
+      rw [e₁] at c₁
+      rw [e₂'] at c₂
+      exact (joinable_apps_of_noHnf (saw2E_noHnf hR _) (saw2E_noHnf hR _)
+        (by rw [saw2Flat_length hR, saw2Flat_length hR])
+        (((Joinable.of_steps c₁.steps).symm.trans h).trans (Joinable.of_steps c₂.steps))).1
+  have hJ := joinable_apps_of_headSteps (ds₁ := []) (saw2F_noHnf hR d b) (saw2F_noHnf hR (b+1) (b+1))
+    (by simp only [hR.length]) (saw2F_round hR d b) (saw2F_round hR (b+1) (b+1)) hmid
+  have hw := hJ.2.getD hR.sW (by rw [hR.length]; exact hR.sW_lt)
+  rw [hR.wslot, hR.wslot] at hw
+  exact saw2_wreading hR hS b d b (b+1) (b+1) hb (by omega) hw
+
+end

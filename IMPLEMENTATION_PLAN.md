@@ -25,7 +25,7 @@ Two instances: hold-out `y = S (S (S (S S))) S` and companion `y = S S S (S (S S
 **Goal**: Derive the reading (shift by q-2, slot mismatch) that distinguishes later positions from earlier ones.
 **Success Criteria**: reading lemmas proved for kinds of the block slots.
 **Tests**: Lean lemmas; kind tables from the probe as reference.
-**Status**: Not Started
+**Status**: Complete
 
 ## Stage 5: Theorem S' generic
 **Goal**: Prove generically that the engine stream never recurs.

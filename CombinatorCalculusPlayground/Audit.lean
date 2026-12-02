@@ -1788,3 +1788,10 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2
 #guard_msgs in #print axioms saw2Chain
 /-- info: 'saw2_recurrence_periodic' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms saw2_recurrence_periodic
+-- Stage 433: the reading — a tower mismatch shifts the item stream by q-2, a shifted block pairs two slots of different hnf arity; states of one cycle with different counters are not convertible (`Universality/Sawtooth2.lean`).
+/-- info: 'saw2_shift' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms saw2_shift
+/-- info: 'saw2_wreading' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms saw2_wreading
+/-- info: 'saw2_same_cycle' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms saw2_same_cycle
