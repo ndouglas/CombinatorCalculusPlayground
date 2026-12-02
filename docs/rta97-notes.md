@@ -1088,6 +1088,9 @@ companion is its next instance.
 refills (`(58, 61)` … `(105, 108)`) agree to 4,000,000 (`stage425_pairs16w12_4m.out`): the depth grows with the
 cycle, as the ×11 law of §19 predicts for a deeper jump. Six within-cycle pairs `(34, 37)` … `(45, 48)` at window 40
 agree to 400,000 (`stage425_pairs16wc.out`): the tower heights 4–8 differ by one across them and the 40-item window
-does not see it here, unlike §23's countdown — for this family the count is not where §23 found it. Stage 432
+does not see it here, unlike §23's countdown — for this family the count is not where §23 found it. The same twelve
+jump pairs at window 40 with budget 4,000,000 (`stage425_pairs16w40_4m.out`, about 11,500 s per pair) all agree,
+including the three the default window separates: a difference found is a difference, so the hold-out's separation
+stands on the default-window run, and the wider window only reaches less depth per node here. Stage 432
 (`stage432_classify.out`) then showed that every open sawtooth of rows 12–16 runs this family's engine, so the
 reading of its counter is the next theorem's content (design `docs/superpowers/specs/2026-12-02-layer2-sawtooth-theorem-design.md`).
