@@ -1879,3 +1879,12 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2Terms
 #guard_msgs in #print axioms y09S
 /-- info: 'allTerms_length' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms allTerms_length
+-- Stage 436: ShiftAt y d (no engine of cycle index ≥ 1 joins another under exactly d extra items) — closed under d + q and, for 0 < d < q, under q − d; one engine slot pair at distance d gives it; ShiftAt y (q − 2) is the W-reading's base case (`Universality/Sawtooth2.lean`).
+/-- info: 'shiftAt_add_q' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms shiftAt_add_q
+/-- info: 'shiftAt_symm' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms shiftAt_symm
+/-- info: 'shiftAt_of_mismatch' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms shiftAt_of_mismatch
+/-- info: 'Layer2Slots.ofShiftAt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Layer2Slots.ofShiftAt

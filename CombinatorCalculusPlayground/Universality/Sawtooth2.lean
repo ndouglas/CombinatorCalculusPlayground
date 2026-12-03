@@ -326,10 +326,12 @@ end
 
 Compare the engine `Z` with `Z' · ds₁`, where `|ds₁| = q − 2`: one round each gives `Z₁ l₁` versus
 `Z₁' (l₁' ++ ds₁)`, and peeling `q` items pairs slot `s` of `l₁` with slot `s + (q − 2)` of `l₁'` for
-every `s < 2` — one such pair kept apart refutes the comparison (`saw2_shift`). Towers `m` and
+every `s < 2` — one such pair kept apart refutes the comparison (`saw2_shift`; for any distance `d`,
+`shiftAt_of_mismatch` gives `ShiftAt y d`, a theory closed under `d + q` and `q − d`). Towers `m` and
 `m+1` descend `m` times through the `W`-slot; at the bottom `W(0, y, Z)` exposes two items where
 `W(1, y, Z')` exposes `q`, a shift by `q − 2` — the base case `Layer2Slots.wbase` of `saw2_wreading`.
-For `q ≥ 3` it is proved by the shift (`Layer2Slots.ofShift`), the one distance `q − 2` that remains; for
+For `q ≥ 3` it is proved by the shift (`Layer2Slots.ofShiftAt` from `ShiftAt y (q − 2)`, or
+`Layer2Slots.ofShift` from one slot pair), the one distance `q − 2` that remains; for
 `q = 2` the shift is empty and `wbase` is a hypothesis, proved directly (`Layer2Slots.ofWCert`). Two states of one cycle with
 different counters reach the W-reading at the cycle index (`saw2_same_cycle`). -/
 
@@ -373,8 +375,16 @@ theorem joinable_apps_of_headSteps {T U E F : Term} {l₁ ds₁ ds₂ : List Ter
   rw [apps_append] at h'
   exact joinable_apps_of_noHnf hE (hF.apps ds₁) hl h'
 
+/-- **The shift at distance `d`**: no engine of cycle index `≥ 1` is convertible with another engine
+of cycle index `≥ 1` under exactly `d` extra items. The base case of the W-reading is `ShiftAt y (q − 2)`
+(`Layer2Slots.ofShiftAt`); the set of such `d` is closed under `d + q` (`shiftAt_add_q`) and, for
+`0 < d < q`, under `q − d` (`shiftAt_symm`). -/
+def ShiftAt (y : Term) (d : Nat) : Prop :=
+  ∀ j b j' b' (ds : List Term), 1 ≤ b → 1 ≤ b' → ds.length = d →
+    ¬ Joinable (saw2F j b y) (apps (saw2F j' b' y) ds)
+
 section
-variable {y : Term} {l : Term → Term → List Term} {q : Nat} (hR : Layer2Round y l q)
+variable {y : Term} {l : Term → Term → List Term} {q : Nat} {d : Nat} (hR : Layer2Round y l q)
 include hR
 
 /-- **A round from any engine** of cycle index `b ≥ 1`: `F(j+1, b, y)` rounds directly, `F(0, b, y)`
@@ -385,15 +395,14 @@ theorem saw2F_round_any (j b : Nat) (hb : 1 ≤ b) :
   | succ j => exact ⟨j, b, hb, saw2F_round hR j b⟩
   | zero => exact ⟨b+1, b+1, by omega, HeadSteps.tail (saw2F_reset b y) (saw2F_round hR (b+1) (b+1))⟩
 
-/-- **The shift** (at distance `q − 2`): an engine is never convertible with another engine under
-`q − 2` extra items when slot `s` of a block never joins slot `s + (q − 2)` of another — after one
-round each, the peel pairs exactly those two slots. -/
-theorem saw2_shift (s : Nat) (hs : s + (q - 2) < q)
-    (hmis : ∀ (b b' : Nat) (Z Z' : Term), 1 ≤ b → 1 ≤ b' → NoHnf Z → KFree Z → NoHnf Z' → KFree Z' →
-      ¬ Joinable ((l Z (saw2W b y Z)).getD s S) ((l Z' (saw2W b' y Z')).getD (s + (q - 2)) S))
-    (j b j' b' : Nat) (hb : 1 ≤ b) (hb' : 1 ≤ b') (ds₁ : List Term) (hd : ds₁.length = q - 2) :
-    ¬ Joinable (saw2F j b y) (apps (saw2F j' b' y) ds₁) := by
-  intro h
+/-- **The shift from one slot pair** (at any distance `d`): an engine is never convertible with
+another engine under `d` extra items when slot `s` of a block never joins slot `s + d` of another
+block (both over engines of cycle index `≥ 1`) — after one round each, the peel pairs exactly those
+two slots. -/
+theorem shiftAt_of_mismatch (s d : Nat) (hs : s + d < q) (hmis : ∀ j b j' b', 1 ≤ b → 1 ≤ b' →
+    ¬ Joinable ((l (saw2F j b y) (saw2W b y (saw2F j b y))).getD s S)
+    ((l (saw2F j' b' y) (saw2W b' y (saw2F j' b' y))).getD (s + d) S)) : ShiftAt y d := by
+  intro j b j' b' ds₁ hb hb' hd h
   obtain ⟨j₁, b₁, hb₁, hT⟩ := saw2F_round_any hR j b hb
   obtain ⟨j₁', b₁', hb₁', hU⟩ := saw2F_round_any hR j' b' hb'
   have hL := hR.length (saw2F j₁' b₁' y) (saw2W b₁' y (saw2F j₁' b₁' y))
@@ -405,25 +414,64 @@ theorem saw2_shift (s : Nat) (hs : s + (q - 2) < q)
     (by simp only [List.length_append, List.length_drop, hL, hR.length]; omega) hT hU' h
   have h0 := hJ.2.getD s (by rw [hR.length]; omega)
   rw [saw2_getD_drop_append (by omega), Nat.add_comm ds₁.length s, hd] at h0
-  exact hmis b₁ b₁' _ _ hb₁ hb₁' (saw2F_noHnf hR _ _) (saw2F_kfree _ _ hR.kfree)
-    (saw2F_noHnf hR _ _) (saw2F_kfree _ _ hR.kfree) h0
+  exact hmis j₁ b₁ j₁' b₁' hb₁ hb₁' h0
 
-/-- **The base case by the shift** (`q ≥ 3`): `W(0, y, Z) ⟶h⁵ Z [a, b]` against
-`W(1, y, Z') ⟶h* Z' l(Z', W(0, y, Z'))` peels the last two items and leaves `Z ~ Z' · take (q − 2) l'`,
-which `saw2_shift` refutes with the one slot pair at distance `q − 2`. -/
-theorem Layer2Slots.ofShift (hq : 3 ≤ q) (s : Nat) (hs : s + (q - 2) < q)
+/-- **Closure under `+ q`**: one round of the bare engine `Z ⟶h* Z₁ l₁` against `Z' · ds` with
+`|ds| = d + q` peels the `q` items of `l₁` against the last `q` of `ds`, leaving `Z₁ ~ Z' · take d ds`. -/
+theorem shiftAt_add_q (hd : ShiftAt y d) : ShiftAt y (d + q) := by
+  intro j b j' b' ds hb hb' hl h
+  obtain ⟨j₁, b₁, hb₁, hT⟩ := saw2F_round_any hR j b hb
+  have hU : HeadSteps (apps (saw2F j' b' y) ds) (apps (saw2F j' b' y) (ds.take d ++ ds.drop d)) := by
+    rw [List.take_append_drop]; exact HeadSteps.refl _
+  have hJ := joinable_apps_of_headSteps (saw2F_noHnf hR j₁ b₁) (saw2F_noHnf hR j' b')
+    (by rw [List.length_drop, hR.length, hl]; omega) hT hU h
+  exact hd j₁ b₁ j' b' _ hb₁ hb' (by simp only [List.length_take, hl]; omega) hJ.1
+
+/-- **Closure under `q − ·`** (`0 < d < q`): from `Z ~ Z' · ds` with `|ds| = q − d`, one round of
+`Z ⟶h* Z₁ l₁` peels the last `q − d` items of `l₁` against `ds`, leaving `Z' ~ Z₁ · take d l₁` —
+a shift by `d`. (The hypothesis `0 < d` is not needed by the proof — `d = 0` gives `ShiftAt y q`,
+also `shiftAt_add_q` — and is kept for the stated interface.) -/
+theorem shiftAt_symm (hd : ShiftAt y d) (_h0 : 0 < d) (hdq : d < q) : ShiftAt y (q - d) := by
+  intro j b j' b' ds hb hb' hl h
+  obtain ⟨j₁, b₁, hb₁, hU⟩ := saw2F_round_any hR j b hb
+  have hL := hR.length (saw2F j₁ b₁ y) (saw2W b₁ y (saw2F j₁ b₁ y))
+  rw [← List.take_append_drop d (l (saw2F j₁ b₁ y) _)] at hU
+  have hJ := joinable_apps_of_headSteps (saw2F_noHnf hR j' b') (saw2F_noHnf hR j₁ b₁)
+    (by rw [List.length_drop, hL, hl]) (HeadSteps.refl _) hU h.symm
+  exact hd j' b' j₁ b₁ _ hb' hb₁ (by simp only [List.length_take, hL]; omega) hJ.1
+
+/-- **The shift** (at distance `q − 2`; the Stage 435 statement, now `shiftAt_of_mismatch` at
+`d = q − 2` with the mismatch over arbitrary head-divergent K-free `Z`, `Z'`). -/
+theorem saw2_shift (s : Nat) (hs : s + (q - 2) < q)
     (hmis : ∀ (b b' : Nat) (Z Z' : Term), 1 ≤ b → 1 ≤ b' → NoHnf Z → KFree Z → NoHnf Z' → KFree Z' →
-      ¬ Joinable ((l Z (saw2W b y Z)).getD s S) ((l Z' (saw2W b' y Z')).getD (s + (q - 2)) S)) :
-    Layer2Slots y l q where
+      ¬ Joinable ((l Z (saw2W b y Z)).getD s S) ((l Z' (saw2W b' y Z')).getD (s + (q - 2)) S))
+    (j b j' b' : Nat) (hb : 1 ≤ b) (hb' : 1 ≤ b') (ds₁ : List Term) (hd : ds₁.length = q - 2) :
+    ¬ Joinable (saw2F j b y) (apps (saw2F j' b' y) ds₁) :=
+  shiftAt_of_mismatch hR s (q - 2) hs (fun _ _ _ _ hb hb' => hmis _ _ _ _ hb hb' (saw2F_noHnf hR _ _)
+    (saw2F_kfree _ _ hR.kfree) (saw2F_noHnf hR _ _) (saw2F_kfree _ _ hR.kfree)) j b j' b' ds₁ hb hb' hd
+
+/-- **The base case from the shift theory** (`q ≥ 3`): `W(0, y, Z) ⟶h⁵ Z [a, b]` against
+`W(1, y, Z') ⟶h* Z' l(Z', W(0, y, Z'))` peels the last two items and leaves `Z ~ Z' · take (q − 2) l'`,
+which `ShiftAt y (q − 2)` refutes. -/
+theorem Layer2Slots.ofShiftAt (hq : 3 ≤ q) (h : ShiftAt y (q - 2)) : Layer2Slots y l q where
   wbase := by
-    intro j b j' b' hb hb' h
+    intro j b j' b' hb hb' hj
     have hL := hR.length (saw2F j' b' y) (saw2W 0 y (saw2F j' b' y))
     have hU := saw2W_succ hR 0 (saw2F j' b' y)
     rw [← List.take_append_drop (q - 2) (l (saw2F j' b' y) _)] at hU
     have hJ := joinable_apps_of_headSteps (saw2F_noHnf hR j b) (saw2F_noHnf hR j' b')
       (by simp only [List.length_cons, List.length_nil, List.length_drop, hL]; omega)
-      (saw2W_zero y _) hU h
-    exact saw2_shift hR s hs hmis j b j' b' hb hb' _ (by simp only [List.length_take, hL]; omega) hJ.1
+      (saw2W_zero y _) hU hj
+    exact h j b j' b' _ hb hb' (by simp only [List.length_take, hL]; omega) hJ.1
+
+/-- **The base case by the shift** (`q ≥ 3`): one slot pair at distance `q − 2`, for head-divergent
+K-free blocks (`Layer2Slots.ofShiftAt` through `shiftAt_of_mismatch`). -/
+theorem Layer2Slots.ofShift (hq : 3 ≤ q) (s : Nat) (hs : s + (q - 2) < q)
+    (hmis : ∀ (b b' : Nat) (Z Z' : Term), 1 ≤ b → 1 ≤ b' → NoHnf Z → KFree Z → NoHnf Z' → KFree Z' →
+      ¬ Joinable ((l Z (saw2W b y Z)).getD s S) ((l Z' (saw2W b' y Z')).getD (s + (q - 2)) S)) :
+    Layer2Slots y l q :=
+  Layer2Slots.ofShiftAt hR hq (shiftAt_of_mismatch hR s (q - 2) hs (fun _ _ _ _ hb hb' => hmis _ _ _ _ hb hb'
+    (saw2F_noHnf hR _ _) (saw2F_kfree _ _ hR.kfree) (saw2F_noHnf hR _ _) (saw2F_kfree _ _ hR.kfree)))
 
 /-- **The base case by the all-distance mismatch** (`q ≥ 3`): the mismatch at `d = q − 2`. -/
 theorem Layer2Slots.ofMismatch (hq : 3 ≤ q) (hM : Layer2Mismatch y l q) : Layer2Slots y l q := by
