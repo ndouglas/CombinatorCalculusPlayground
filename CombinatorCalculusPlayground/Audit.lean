@@ -1842,16 +1842,14 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2Terms
 #guard_msgs in #print axioms not_joinable_hnf_arity
 /-- info: 'joinable_hnf_args' depends on axioms: [propext] -/
 #guard_msgs in #print axioms joinable_hnf_args
--- Stage 434: Layer2Round and Layer2Slots for 39 trailing arguments by computation — symbolic round, slots and certificates checked by `decide`; y19 is the hold-out's `y`, y04 the companion's (`Universality/Sawtooth2Y.lean`).
+-- Stage 434/435: Layer2Round for 40 trailing arguments by computation — symbolic round checked by `decide`; y19 is the hold-out's `y`, y04 the companion's (`Universality/Sawtooth2Y.lean`).
 /-- info: 'Layer2Round.ofSym' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Layer2Round.ofSym
-/-- info: 'Layer2Slots.ofCerts' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms Layer2Slots.ofCerts
 /-- info: 'y19S' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms y19S
 /-- info: 'y04S' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms y04S
--- Stage 434: every certified open sawtooth of rows 12–16 never recurs — 791 per-term instances by computation; t0258 is the hold-out, t0018 the companion (`Universality/Certificates.lean`, `Universality/Sawtooth2Terms.lean`).
+-- Stage 434/435: every certified open sawtooth of rows 12–16 never recurs — 794 per-term instances by computation; t0259 is the hold-out, t0018 the companion (`Universality/Certificates.lean`, `Universality/Sawtooth2Terms.lean`).
 /-- info: 'Saw2Term.no_recurrence' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Saw2Term.no_recurrence
 /-- info: 'Saw2Term.nonperiodic' depends on axioms: [propext, Quot.sound] -/
@@ -1876,3 +1874,8 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2Terms
 #guard_msgs in #print axioms Layer2Slots.ofShiftCert
 /-- info: 'Layer2Slots.ofWCert' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Layer2Slots.ofWCert
+-- Stage 435: the 40 `y` and the 794 terms — y09 is the `q = 2` `y` (direct W-base certificate); every other `y` uses one shift certificate (`Universality/Sawtooth2Y.lean`, `Universality/Sawtooth2Terms.lean`).
+/-- info: 'y09S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms y09S
+/-- info: 'allTerms_length' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms allTerms_length

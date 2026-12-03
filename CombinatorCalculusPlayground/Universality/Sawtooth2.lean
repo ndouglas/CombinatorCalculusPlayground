@@ -324,16 +324,17 @@ end
 
 /-! ## The reading
 
-Compare the engine `Z` with `Z' · ds₁`, `1 ≤ |ds₁| = d ≤ q − 1`: one round each gives `Z₁ l₁` versus
-`Z₁' (l₁' ++ ds₁)`, and peeling `q` items pairs slot `s` of `l₁` with slot `s + d` of `l₁'` for every
-`s < q − d` — at `d = q − 2` one such pair kept apart refutes the comparison (`saw2_shift`). Towers `m` and
+Compare the engine `Z` with `Z' · ds₁`, where `|ds₁| = q − 2`: one round each gives `Z₁ l₁` versus
+`Z₁' (l₁' ++ ds₁)`, and peeling `q` items pairs slot `s` of `l₁` with slot `s + (q − 2)` of `l₁'` for
+every `s < 2` — one such pair kept apart refutes the comparison (`saw2_shift`). Towers `m` and
 `m+1` descend `m` times through the `W`-slot; at the bottom `W(0, y, Z)` exposes two items where
-`W(1, y, Z')` exposes `q`, a shift by `q − 2` — the base case `Layer2Slots.wbase` of `saw2_wreading`,
-proved by the shift (`Layer2Slots.ofShift`) or by a direct certificate. Two states of one cycle with
+`W(1, y, Z')` exposes `q`, a shift by `q − 2` — the base case `Layer2Slots.wbase` of `saw2_wreading`.
+For `q ≥ 3` it is proved by the shift (`Layer2Slots.ofShift`), the one distance `q − 2` that remains; for
+`q = 2` the shift is empty and `wbase` is a hypothesis, proved directly (`Layer2Slots.ofWCert`). Two states of one cycle with
 different counters reach the W-reading at the cycle index (`saw2_same_cycle`). -/
 
 /-- The reading hypothesis, the base case of the W-reading: the bottom tower `W(0, y, Z)` over an
-engine never joins `W(1, y, Z')` over another engine, for tower heights at least `1`. It is proved by
+engine never joins `W(1, y, Z')` over another engine, for engines of cycle index at least `1`. It is proved by
 the shift (`Layer2Slots.ofShift`, `q ≥ 3`), by the old all-distance mismatch (`Layer2Slots.ofMismatch`),
 or by a direct certificate (`Layer2Slots.ofWCert` in `Certificates.lean`, any `q`). -/
 structure Layer2Slots (y : Term) (l : Term → Term → List Term) (q : Nat) : Prop where
@@ -386,9 +387,8 @@ theorem saw2F_round_any (j b : Nat) (hb : 1 ≤ b) :
 
 /-- **The shift** (at distance `q − 2`): an engine is never convertible with another engine under
 `q − 2` extra items when slot `s` of a block never joins slot `s + (q − 2)` of another — after one
-round each, the peel pairs exactly those two slots. The proof does not use `q ≥ 3` (`_hq`); it is kept so
-that the statement matches its only use, `Layer2Slots.ofShift`. -/
-theorem saw2_shift (_hq : 3 ≤ q) (s : Nat) (hs : s + (q - 2) < q)
+round each, the peel pairs exactly those two slots. -/
+theorem saw2_shift (s : Nat) (hs : s + (q - 2) < q)
     (hmis : ∀ (b b' : Nat) (Z Z' : Term), 1 ≤ b → 1 ≤ b' → NoHnf Z → KFree Z → NoHnf Z' → KFree Z' →
       ¬ Joinable ((l Z (saw2W b y Z)).getD s S) ((l Z' (saw2W b' y Z')).getD (s + (q - 2)) S))
     (j b j' b' : Nat) (hb : 1 ≤ b) (hb' : 1 ≤ b') (ds₁ : List Term) (hd : ds₁.length = q - 2) :
@@ -423,7 +423,7 @@ theorem Layer2Slots.ofShift (hq : 3 ≤ q) (s : Nat) (hs : s + (q - 2) < q)
     have hJ := joinable_apps_of_headSteps (saw2F_noHnf hR j b) (saw2F_noHnf hR j' b')
       (by simp only [List.length_cons, List.length_nil, List.length_drop, hL]; omega)
       (saw2W_zero y _) hU h
-    exact saw2_shift hR hq s hs hmis j b j' b' hb hb' _ (by simp only [List.length_take, hL]; omega) hJ.1
+    exact saw2_shift hR s hs hmis j b j' b' hb hb' _ (by simp only [List.length_take, hL]; omega) hJ.1
 
 /-- **The base case by the all-distance mismatch** (`q ≥ 3`): the mismatch at `d = q − 2`. -/
 theorem Layer2Slots.ofMismatch (hq : 3 ≤ q) (hM : Layer2Mismatch y l q) : Layer2Slots y l q := by
