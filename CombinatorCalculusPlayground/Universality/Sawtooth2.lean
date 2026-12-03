@@ -7,7 +7,7 @@
 -- `F(0, b, y) ⟶h F(b+2, b+1, y)` (`saw2F_reset`).
 --
 -- The engine lemmas are generic in `y`; the rest only needs the ROUND PROPERTY of `y`
--- (`Layer2Round`): `y Z W ⟶h* Z l₁ ⋯ l_q` with an item list `l Z W` of constant length `q ≥ 3`.
+-- (`Layer2Round`): `y Z W ⟶h* Z l₁ ⋯ l_q` with an item list `l Z W` of constant length `q ≥ 2`.
 -- Then the engine round continues as `F(j+1, b, y) ⟶h* F(j, b, y) l(F(j, b, y), W(b, y, F(j, b, y)))`
 -- (`saw2F_round`), and every engine is head-divergent (`saw2F_noHnf`) by a head cycle
 -- (`NoHnf.of_headCycle`): each engine state reaches another engine state under more items.
@@ -30,7 +30,7 @@ def saw2F (j b : Nat) (y : Term) : Term := app (app (tower2 j saw2c) (tower2 (b+
 /-- The second item source `W(b, y, Z) = T'_b c y Z`. -/
 def saw2W (b : Nat) (y Z : Term) : Term := app (app (tower2 b saw2c) y) Z
 
-/-- `y` has the round property with item list `l` of constant length `q ≥ 3`; slot `sW` of the list is `W`
+/-- `y` has the round property with item list `l` of constant length `q ≥ 2`; slot `sW` of the list is `W`
 itself and slot `sH` head-reduces to `Z` applied to a fixed list `g Z W` of length `r`. -/
 structure Layer2Round (y : Term) (l : Term → Term → List Term) (q : Nat) where
   sW : Nat
@@ -38,7 +38,7 @@ structure Layer2Round (y : Term) (l : Term → Term → List Term) (q : Nat) whe
   g : Term → Term → List Term
   r : Nat
   kfree : KFree y
-  q3 : 3 ≤ q
+  q2 : 2 ≤ q
   length : ∀ Z W, (l Z W).length = q
   round : ∀ Z W, HeadSteps (app (app y Z) W) (apps Z (l Z W))
   sW_lt : sW < q
@@ -138,14 +138,14 @@ theorem saw2F_noHnf (j b : Nat) : NoHnf (saw2F j b y) := by
   rintro _ ⟨j, b, as, rfl⟩
   cases j with
   | succ j =>
-    -- The round is not empty (it adds `q ≥ 3` items), so it continues from `saw2F_step`.
+    -- The round is not empty (it adds `q ≥ 2` items), so it continues from `saw2F_step`.
     refine ⟨_, apps (saw2F j b y) (l (saw2F j b y) (saw2W b y (saw2F j b y)) ++ as),
       (saw2F_step j b y).apps as, rest ((saw2F_step j b y).apps as) ?_ ?_, j, b, _, rfl⟩
     · rw [apps_append]; exact (saw2F_round hR j b).congApps as
     · intro heq
       have := congrArg spineLength heq
       simp only [spineLength_apps, spine, List.length_append, hR.length] at this
-      have := hR.q3
+      have := hR.q2
       omega
   | zero => exact ⟨_, _, (saw2F_reset b y).apps as, HeadSteps.refl _, b+2, b+1, as, rfl⟩
 
@@ -326,15 +326,24 @@ end
 
 Compare the engine `Z` with `Z' · ds₁`, `1 ≤ |ds₁| = d ≤ q − 1`: one round each gives `Z₁ l₁` versus
 `Z₁' (l₁' ++ ds₁)`, and peeling `q` items pairs slot `s` of `l₁` with slot `s + d` of `l₁'` for every
-`s < q − d` — the reading hypothesis `Layer2Slots.mismatch` names one such pair it keeps apart (`saw2_shift`). Towers `m` and
+`s < q − d` — at `d = q − 2` one such pair kept apart refutes the comparison (`saw2_shift`). Towers `m` and
 `m+1` descend `m` times through the `W`-slot; at the bottom `W(0, y, Z)` exposes two items where
-`W(1, y, Z')` exposes `q`, a shift by `q − 2` (`saw2_wreading`). Two states of one cycle with
+`W(1, y, Z')` exposes `q`, a shift by `q − 2` — the base case `Layer2Slots.wbase` of `saw2_wreading`,
+proved by the shift (`Layer2Slots.ofShift`) or by a direct certificate. Two states of one cycle with
 different counters reach the W-reading at the cycle index (`saw2_same_cycle`). -/
 
-/-- The reading hypothesis: for each shift `d` (`1 ≤ d ≤ q − 1`) some slot `s` (`s + d < q`) of a
-block never joins slot `s + d` of another block, for head-divergent K-free engines and tower heights
-at least `1`. -/
+/-- The reading hypothesis, the base case of the W-reading: the bottom tower `W(0, y, Z)` over an
+engine never joins `W(1, y, Z')` over another engine, for tower heights at least `1`. It is proved by
+the shift (`Layer2Slots.ofShift`, `q ≥ 3`), by the old all-distance mismatch (`Layer2Slots.ofMismatch`),
+or by a direct certificate (`Layer2Slots.ofWCert` in `Certificates.lean`, any `q`). -/
 structure Layer2Slots (y : Term) (l : Term → Term → List Term) (q : Nat) : Prop where
+  wbase : ∀ (j b j' b' : Nat), 1 ≤ b → 1 ≤ b' →
+    ¬ Joinable (saw2W 0 y (saw2F j b y)) (saw2W 1 y (saw2F j' b' y))
+
+/-- The all-distance mismatch (the Stage 433 reading hypothesis): for each shift `d`
+(`1 ≤ d ≤ q − 1`) some slot `s` (`s + d < q`) of a block never joins slot `s + d` of another block,
+for head-divergent K-free engines and tower heights at least `1`. -/
+structure Layer2Mismatch (y : Term) (l : Term → Term → List Term) (q : Nat) : Prop where
   mismatch : ∀ d, 1 ≤ d → d ≤ q - 1 → ∃ s, s + d < q ∧ ∀ (b b' : Nat) (Z Z' : Term), 1 ≤ b → 1 ≤ b' →
     NoHnf Z → KFree Z → NoHnf Z' → KFree Z' →
     ¬ Joinable ((l Z (saw2W b y Z)).getD s S) ((l Z' (saw2W b' y Z')).getD (s + d) S)
@@ -375,17 +384,18 @@ theorem saw2F_round_any (j b : Nat) (hb : 1 ≤ b) :
   | succ j => exact ⟨j, b, hb, saw2F_round hR j b⟩
   | zero => exact ⟨b+1, b+1, by omega, HeadSteps.tail (saw2F_reset b y) (saw2F_round hR (b+1) (b+1))⟩
 
-variable (hS : Layer2Slots y l q)
-include hS
-
-/-- **The shift**: an engine is never convertible with another engine under `1 ≤ d ≤ q − 1` extra
-items — after one round each, the peel pairs slot `s` of one block with slot `s + d` of the other. -/
-theorem saw2_shift (j b j' b' : Nat) (hb : 1 ≤ b) (hb' : 1 ≤ b') (ds₁ : List Term)
-    (hd : 1 ≤ ds₁.length) (hd' : ds₁.length ≤ q - 1) : ¬ Joinable (saw2F j b y) (apps (saw2F j' b' y) ds₁) := by
+/-- **The shift** (at distance `q − 2`): an engine is never convertible with another engine under
+`q − 2` extra items when slot `s` of a block never joins slot `s + (q − 2)` of another — after one
+round each, the peel pairs exactly those two slots. The proof does not use `q ≥ 3` (`_hq`); it is kept so
+that the statement matches its only use, `Layer2Slots.ofShift`. -/
+theorem saw2_shift (_hq : 3 ≤ q) (s : Nat) (hs : s + (q - 2) < q)
+    (hmis : ∀ (b b' : Nat) (Z Z' : Term), 1 ≤ b → 1 ≤ b' → NoHnf Z → KFree Z → NoHnf Z' → KFree Z' →
+      ¬ Joinable ((l Z (saw2W b y Z)).getD s S) ((l Z' (saw2W b' y Z')).getD (s + (q - 2)) S))
+    (j b j' b' : Nat) (hb : 1 ≤ b) (hb' : 1 ≤ b') (ds₁ : List Term) (hd : ds₁.length = q - 2) :
+    ¬ Joinable (saw2F j b y) (apps (saw2F j' b' y) ds₁) := by
   intro h
   obtain ⟨j₁, b₁, hb₁, hT⟩ := saw2F_round_any hR j b hb
   obtain ⟨j₁', b₁', hb₁', hU⟩ := saw2F_round_any hR j' b' hb'
-  have hq := hR.q3
   have hL := hR.length (saw2F j₁' b₁' y) (saw2W b₁' y (saw2F j₁' b₁' y))
   -- `l₁' ++ ds₁ = take d l₁' ++ (drop d l₁' ++ ds₁)`
   have hU' := hU.congApps ds₁
@@ -393,28 +403,43 @@ theorem saw2_shift (j b j' b' : Nat) (hb : 1 ≤ b) (hb' : 1 ≤ b') (ds₁ : Li
     List.append_assoc] at hU'
   have hJ := joinable_apps_of_headSteps (saw2F_noHnf hR j₁ b₁) (saw2F_noHnf hR j₁' b₁')
     (by simp only [List.length_append, List.length_drop, hL, hR.length]; omega) hT hU' h
-  obtain ⟨s, hs, hmis⟩ := hS.mismatch ds₁.length hd hd'
   have h0 := hJ.2.getD s (by rw [hR.length]; omega)
-  rw [saw2_getD_drop_append (by omega), Nat.add_comm ds₁.length s] at h0
+  rw [saw2_getD_drop_append (by omega), Nat.add_comm ds₁.length s, hd] at h0
   exact hmis b₁ b₁' _ _ hb₁ hb₁' (saw2F_noHnf hR _ _) (saw2F_kfree _ _ hR.kfree)
     (saw2F_noHnf hR _ _) (saw2F_kfree _ _ hR.kfree) h0
 
-/-- **The W-reading**: towers of heights `m` and `m+1` over engines are never convertible — the
-comparison descends through the `W`-slot to `W(0, y, Z)` versus `W(1, y, Z')`, a shift by `q − 2`. -/
-theorem saw2_wreading (m j b j' b' : Nat) (hb : 1 ≤ b) (hb' : 1 ≤ b') :
-    ¬ Joinable (saw2W m y (saw2F j b y)) (saw2W (m+1) y (saw2F j' b' y)) := by
-  induction m with
-  | zero =>
-    intro h
-    have hq := hR.q3
+/-- **The base case by the shift** (`q ≥ 3`): `W(0, y, Z) ⟶h⁵ Z [a, b]` against
+`W(1, y, Z') ⟶h* Z' l(Z', W(0, y, Z'))` peels the last two items and leaves `Z ~ Z' · take (q − 2) l'`,
+which `saw2_shift` refutes with the one slot pair at distance `q − 2`. -/
+theorem Layer2Slots.ofShift (hq : 3 ≤ q) (s : Nat) (hs : s + (q - 2) < q)
+    (hmis : ∀ (b b' : Nat) (Z Z' : Term), 1 ≤ b → 1 ≤ b' → NoHnf Z → KFree Z → NoHnf Z' → KFree Z' →
+      ¬ Joinable ((l Z (saw2W b y Z)).getD s S) ((l Z' (saw2W b' y Z')).getD (s + (q - 2)) S)) :
+    Layer2Slots y l q where
+  wbase := by
+    intro j b j' b' hb hb' h
     have hL := hR.length (saw2F j' b' y) (saw2W 0 y (saw2F j' b' y))
     have hU := saw2W_succ hR 0 (saw2F j' b' y)
     rw [← List.take_append_drop (q - 2) (l (saw2F j' b' y) _)] at hU
     have hJ := joinable_apps_of_headSteps (saw2F_noHnf hR j b) (saw2F_noHnf hR j' b')
       (by simp only [List.length_cons, List.length_nil, List.length_drop, hL]; omega)
       (saw2W_zero y _) hU h
-    exact saw2_shift hR hS j b j' b' hb hb' _ (by simp only [List.length_take, hL]; omega)
-      (by simp only [List.length_take, hL]; omega) hJ.1
+    exact saw2_shift hR hq s hs hmis j b j' b' hb hb' _ (by simp only [List.length_take, hL]; omega) hJ.1
+
+/-- **The base case by the all-distance mismatch** (`q ≥ 3`): the mismatch at `d = q − 2`. -/
+theorem Layer2Slots.ofMismatch (hq : 3 ≤ q) (hM : Layer2Mismatch y l q) : Layer2Slots y l q := by
+  obtain ⟨s, hs, hmis⟩ := hM.mismatch (q - 2) (by omega) (by omega)
+  exact Layer2Slots.ofShift hR hq s hs hmis
+
+variable (hS : Layer2Slots y l q)
+include hS
+
+/-- **The W-reading**: towers of heights `m` and `m+1` over engines are never convertible — the
+comparison descends through the `W`-slot to `W(0, y, Z)` versus `W(1, y, Z')`, the base case
+`Layer2Slots.wbase`. -/
+theorem saw2_wreading (m j b j' b' : Nat) (hb : 1 ≤ b) (hb' : 1 ≤ b') :
+    ¬ Joinable (saw2W m y (saw2F j b y)) (saw2W (m+1) y (saw2F j' b' y)) := by
+  induction m with
+  | zero => exact hS.wbase j b j' b' hb hb'
   | succ m ih =>
     intro h
     have hJ := joinable_apps_of_headSteps (ds₁ := []) (saw2F_noHnf hR j b) (saw2F_noHnf hR j' b')
@@ -556,7 +581,7 @@ theorem saw2T_items_canonical {F : Term} {ds₁ ds₂ : List Term} (n : Nat) (hF
 /-- Item `|pre| + q n + t + 1` of the stream is item `t` (earliest first) of the block of round `n`. -/
 theorem saw2C_block (n t : Nat) (ht : t < q) :
     saw2C y l s₀ pre (pre.length + q * n + t + 1) = (saw2Block y l (saw2St s₀ n)).reverse.getD t S := by
-  have hq := hR.q3
+  have hq := hR.q2
   have hle : n ≤ q * n := Nat.le_mul_of_pos_left n (by omega)
   unfold saw2C saw2Items
   rw [Nat.add_sub_cancel]
@@ -573,7 +598,7 @@ include hS in
 cycle `b` and of the round `p` later in the same cycle -/
 theorem saw2_nonperiodic_mul (n₀ p : Nat) (hp : 1 ≤ p) :
     ∃ i, n₀ ≤ i ∧ ¬ Joinable (saw2C y l s₀ pre i) (saw2C y l s₀ pre (i + q * p)) := by
-  have hq := hR.q3
+  have hq := hR.q2
   have hsH := hR.sH_lt
   -- A late cycle `b > p`: its start `(b, b)` at round `N`, and `(b - p, b)` at round `N + p`.
   have h1 := saw2St_cycleStart s₀ (n₀ + p + pre.length + 1)
@@ -640,7 +665,7 @@ def holdRound : Layer2Round holdY holdL 3 where
   g := fun Z W => [app S Z, W]
   r := 2
   kfree := by repeat constructor
-  q3 := by decide
+  q2 := by decide
   length := fun _ _ => rfl
   round := fun _ _ => headStepsN_sound (n := 6) rfl
   sW_lt := by decide
@@ -649,10 +674,10 @@ def holdRound : Layer2Round holdY holdL 3 where
   hslot := fun _ _ => HeadSteps.refl _
   g_length := fun _ _ => rfl
 
-/-- The reading hypothesis for `holdY`: slot `0` (a tower `W` over the engine, three items under
+/-- The all-distance mismatch for `holdY`: slot `0` (a tower `W` over the engine, three items under
 `Z`) never joins slot `1` (`Z'` under two items) or slot `2` (`Z'` under three items whose first is
 `S Z'`) of another block. -/
-theorem holdSlots : Layer2Slots holdY holdL 3 where
+theorem holdMismatch : Layer2Mismatch holdY holdL 3 where
   mismatch := by
     intro d hd1 hd2
     refine ⟨0, by omega, ?_⟩
@@ -681,6 +706,9 @@ theorem holdSlots : Layer2Slots holdY holdL 3 where
       have h0 : Joinable (saw2W b'' holdY Z) (app S Z') := hJ.getD 0 (Nat.zero_lt_succ _)
       exact not_joinable_of_noHnf_hnf1 (KFree.app KFree.S hZk') (saw2W_noHnf holdRound b'' hZ hZk)
         (Steps.refl _) h0
+
+/-- The reading hypothesis for `holdY`, by the mismatch at distance `1`. -/
+theorem holdSlots : Layer2Slots holdY holdL 3 := Layer2Slots.ofMismatch holdRound (by decide) holdMismatch
 
 /-- The 16-leaf hold-out `S (S (S (S S))) (S (S S)) (S S) (S (S (S (S S))) S)`. -/
 def holdT : Term := app (app (app (app S (app S (app S (app S S)))) (app S (app S S))) (app S S)) holdY
@@ -767,7 +795,7 @@ def compRound : Layer2Round compY compL 5 where
   g := fun Z _ => [app (app S S) Z, app (app S saw2c) Z]
   r := 2
   kfree := by repeat constructor
-  q3 := by decide
+  q2 := by decide
   length := fun _ _ => rfl
   round := fun _ _ => headStepsN_sound (n := 13) rfl
   sW_lt := by decide
@@ -776,11 +804,11 @@ def compRound : Layer2Round compY compL 5 where
   hslot := fun _ _ => HeadSteps.refl _
   g_length := fun _ _ => rfl
 
-/-- The reading hypothesis for `compY`: slot `0` (`Z` under the two hnfs `S S Z`, `S c Z`) never
+/-- The all-distance mismatch for `compY`: slot `0` (`Z` under the two hnfs `S S Z`, `S c Z`) never
 joins slot `1`, `2`, `3` (`Z'` under four, four, two items) or slot `4` (a tower `W` over the
 engine, `Z'` under five items) of another block — each peel pairs an hnf `S a b` with a
 head-divergent term. -/
-theorem compSlots : Layer2Slots compY compL 5 where
+theorem compMismatch : Layer2Mismatch compY compL 5 where
   mismatch := by
     intro d hd1 hd2
     refine ⟨0, by omega, ?_⟩
@@ -822,6 +850,9 @@ theorem compSlots : Layer2Slots compY compL 5 where
         (ds₂ := [compL3 Z', saw2W b'' compY Z']) hZ hZ' rfl hT (saw2W_succ compRound b'' Z') h').2
       have h0 : Joinable (compL3 Z') (app (app S S) Z) := (hJ.getD 0 (Nat.zero_lt_succ _)).symm
       exact not_joinable_of_noHnf_hnf2 hSS (hZ'.apps [app (app S saw2c) Z', compL0 Z']) (Steps.refl _) h0
+
+/-- The reading hypothesis for `compY`, by the mismatch at distance `3`. -/
+theorem compSlots : Layer2Slots compY compL 5 := Layer2Slots.ofMismatch compRound (by decide) compMismatch
 
 /-- The 14-leaf companion `S (S (S S) (S S)) (S S S) (S (S S) (S S))`. -/
 def compT : Term := app (app (app S saw2c) (app (app S S) S)) saw2c

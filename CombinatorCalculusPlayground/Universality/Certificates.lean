@@ -565,8 +565,9 @@ theorem checkCert_sound {y : Term} {l : Term → Term → List Term} {q : Nat} (
 
 A trailing argument `y` with a symbolic round `lsym` (in `var 0 = Z`, `var 1 = W`) gets its
 `Layer2Round` from decidable side conditions (`Layer2Round.ofSym`) and its `Layer2Slots` from one
-checked certificate per slot distance `d` (`Layer2Slots.ofCerts`). The generated instances are in
-`Universality/Sawtooth2Y.lean`. -/
+checked certificate: a slot pair at distance `q − 2` (`Layer2Slots.ofShiftCert`, `q ≥ 3`) or the W-base
+pair directly (`Layer2Slots.ofWCert`); the transitional `Layer2Slots.ofCerts` takes one certificate per
+slot distance `d`. The generated instances are in `Universality/Sawtooth2Y.lean`. -/
 
 /-- The round list of a symbolic round: the instances of `lsym` at `Z`, `W`. -/
 def lOf (lsym : List STerm) : Term → Term → List Term := fun Z W => lsym.map (subst (σ₂ Z W))
@@ -576,7 +577,7 @@ head-reduces symbolically to `Z` under `lsym` in `ry` steps, slot `sW` is `W` an
 head-reduces symbolically to `Z` under `gsym` in `rH` steps. -/
 def Layer2Round.ofSym (y : Term) (ysym : STerm) (lsym gsym : List STerm) (ry rH q sW sH : Nat)
     (hy : ysym.maxVar = 0) (hy' : subst (fun _ => S) ysym = y) (_hlv : ∀ t ∈ lsym, t.maxVar ≤ 2)
-    (hk : KFree y) (hq : 3 ≤ q) (hlen : lsym.length = q)
+    (hk : KFree y) (hq : 2 ≤ q) (hlen : lsym.length = q)
     (hround : sHeadStepsN ry (.app (.app ysym (.var 0)) (.var 1)) = some (sapps (.var 0) lsym))
     (hsW : sW < q) (hw : lsym.getD sW .S = .var 1)
     (hsH : sH < q) (hh : sHeadStepsN rH (lsym.getD sH .S) = some (sapps (.var 0) gsym)) :
@@ -586,7 +587,7 @@ def Layer2Round.ofSym (y : Term) (ysym : STerm) (lsym gsym : List STerm) (ry rH 
   g := lOf gsym
   r := gsym.length
   kfree := hk
-  q3 := hq
+  q2 := hq
   length Z W := by simp only [lOf, List.length_map, hlen]
   round Z W := by
     have h := sHeadStepsN_sound (σ := σ₂ Z W) hround
@@ -615,24 +616,27 @@ def leftSlot (lsym : List STerm) (s : Nat) : STerm :=
 def rightSlot (lsym : List STerm) (t : Nat) : STerm :=
   srename (fun n => if n = 0 then 1 else if n = 1 then 3 else n) (lsym.getD t .S)
 
-/-- The slot certificates check: one `(s, c)` per distance `d = 1 … q − 1` (at index `d − 1`),
-with `s + d < q` and `c` refuting slot `s` against slot `s + d` at fuel `7`. -/
+/-- The slot certificates check: `q ≥ 3` and one `(s, c)` per distance `d = 1 … q − 1` (at index
+`d − 1`), with `s + d < q` and `c` refuting slot `s` against slot `s + d` at fuel `7`. (Transitional:
+the `3 ≤ q` conjunct keeps the Stage 434 instances on `Layer2Slots.ofMismatch`.) -/
 def checkSlots (ysym : STerm) (lsym : List STerm) (q : Nat) (certs : List (Nat × Cert)) : Bool :=
-  certs.length == q - 1 && (List.range (q - 1)).all fun i =>
+  decide (3 ≤ q) && (certs.length == q - 1 && (List.range (q - 1)).all fun i =>
     decide ((certs.getD i (0, .arity)).1 + (i + 1) < q) &&
       checkCert ysym lsym 7 (leftSlot lsym (certs.getD i (0, .arity)).1)
-        (rightSlot lsym ((certs.getD i (0, .arity)).1 + (i + 1))) (certs.getD i (0, .arity)).2
+        (rightSlot lsym ((certs.getD i (0, .arity)).1 + (i + 1))) (certs.getD i (0, .arity)).2)
 
-/-- The per-distance content of `checkSlots`. -/
+/-- The content of `checkSlots`: `q ≥ 3`, and the check at each distance `d`. -/
 theorem checkSlots_spec {ysym : STerm} {lsym : List STerm} {q : Nat} {certs : List (Nat × Cert)}
-    (h : checkSlots ysym lsym q certs = true) (d : Nat) (hd : 1 ≤ d) (hd' : d ≤ q - 1) :
-    (certs.getD (d - 1) (0, .arity)).1 + d < q ∧
-      checkCert ysym lsym 7 (leftSlot lsym (certs.getD (d - 1) (0, .arity)).1)
-        (rightSlot lsym ((certs.getD (d - 1) (0, .arity)).1 + d)) (certs.getD (d - 1) (0, .arity)).2
-        = true := by
+    (h : checkSlots ysym lsym q certs = true) :
+    3 ≤ q ∧ ∀ d, 1 ≤ d → d ≤ q - 1 →
+      (certs.getD (d - 1) (0, .arity)).1 + d < q ∧
+        checkCert ysym lsym 7 (leftSlot lsym (certs.getD (d - 1) (0, .arity)).1)
+          (rightSlot lsym ((certs.getD (d - 1) (0, .arity)).1 + d)) (certs.getD (d - 1) (0, .arity)).2
+          = true := by
   simp only [checkSlots, Bool.and_eq_true, List.all_eq_true, List.mem_range,
     decide_eq_true_eq] at h
-  have := h.2 (d - 1) (by omega)
+  refine ⟨h.1, fun d hd hd' => ?_⟩
+  have := h.2.2 (d - 1) (by omega)
   rw [show d - 1 + 1 = d by omega] at this
   exact this
 
@@ -674,17 +678,59 @@ theorem rightSlot_subst {lsym : List STerm} (hlv : ∀ t ∈ lsym, t.maxVar ≤ 
   · simp [σc, σ₂]
   · omega
 
-/-- **`Layer2Slots` from slot certificates**: checked certificates refute every slot pair. -/
+/-- **`Layer2Slots` from slot certificates**: checked certificates refute every slot pair, and the
+mismatch at `d = q − 2` gives the base case (`Layer2Slots.ofMismatch`). (Transitional.) -/
 theorem Layer2Slots.ofCerts {y : Term} {lsym : List STerm} {q : Nat} (hR : Layer2Round y (lOf lsym) q)
     (ysym : STerm) (hy : ysym.maxVar = 0) (hy' : subst (fun _ => S) ysym = y)
     (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2) (certs : List (Nat × Cert))
-    (hc : checkSlots ysym lsym q certs = true) : Layer2Slots y (lOf lsym) q where
-  mismatch d hd hd' := by
-    obtain ⟨hs, hcd⟩ := checkSlots_spec hc d hd hd'
+    (hc : checkSlots ysym lsym q certs = true) : Layer2Slots y (lOf lsym) q :=
+  Layer2Slots.ofMismatch hR (checkSlots_spec hc).1 ⟨fun d hd hd' => by
+    obtain ⟨hs, hcd⟩ := (checkSlots_spec hc).2 d hd hd'
     refine ⟨_, hs, fun b b' Z Z' hb hb' hZ hZk hZ' hZk' => ?_⟩
     have h := checkCert_sound hR hy hy' hlv (fun _ _ => rfl) 7 _ _ _ hcd b b' Z Z' hb hb' hZ hZk
       hZ' hZk'
-    rwa [leftSlot_subst hlv, rightSlot_subst hlv] at h
+    rwa [leftSlot_subst hlv, rightSlot_subst hlv] at h⟩
+
+/-- **`Layer2Slots` from one shift certificate** (`q ≥ 3`): `c` refutes slot `s` against slot
+`s + (q − 2)` at fuel `7`, which is the hypothesis of `Layer2Slots.ofShift`. -/
+theorem Layer2Slots.ofShiftCert {y : Term} {lsym : List STerm} {q : Nat} (hR : Layer2Round y (lOf lsym) q)
+    (ysym : STerm) (hy : ysym.maxVar = 0) (hy' : subst (fun _ => S) ysym = y)
+    (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2) (hq : 3 ≤ q) (s : Nat) (c : Cert)
+    (hc : (decide (s + (q - 2) < q) &&
+      checkCert ysym lsym 7 (leftSlot lsym s) (rightSlot lsym (s + (q - 2))) c) = true) :
+    Layer2Slots y (lOf lsym) q := by
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at hc
+  refine Layer2Slots.ofShift hR hq s hc.1 fun b b' Z Z' hb hb' hZ hZk hZ' hZk' => ?_
+  have h := checkCert_sound hR hy hy' hlv (fun _ _ => rfl) 7 _ _ _ hc.2 b b' Z Z' hb hb' hZ hZk
+    hZ' hZk'
+  rwa [leftSlot_subst hlv, rightSlot_subst hlv] at h
+
+/-- The W-base left term `Z [y (S S y) Z, y Z (y (S S y) Z)]` at `Z = var 0`: the head reduct of
+`W(0, y, Z)` (`saw2W_zero`). -/
+def wbaseLeft (ysym : STerm) : STerm :=
+  sapps (.var 0) [.app (.app ysym (.app (.app .S .S) ysym)) (.var 0),
+    .app (.app ysym (.var 0)) (.app (.app ysym (.app (.app .S .S) ysym)) (.var 0))]
+
+/-- The W-base left term instantiates under `σc` to the right-hand side of `saw2W_zero` at `Z`. -/
+theorem wbaseLeft_subst {y : Term} {ysym : STerm} (hy : ysym.maxVar = 0)
+    (hy' : subst (fun _ => S) ysym = y) (b b' : Nat) (Z Z' : Term) :
+    subst (σc y b b' Z Z') (wbaseLeft ysym) =
+      apps Z [app (app y (app (app S S) y)) Z, app (app y Z) (app (app y (app (app S S) y)) Z)] := by
+  have hc : subst (σc y b b' Z Z') ysym = y := (subst_closed hy _ _).trans hy'
+  simp only [wbaseLeft, subst_sapps, List.map_cons, List.map_nil, subst, hc, σc]
+
+/-- **`Layer2Slots` from a direct W-base certificate** (any `q`): `c` refutes `wbaseLeft ysym`, the
+head reduct of `W(0, y, Z)`, against the W-atom `var 3 ↦ W(1, y, Z')` (`σc` with `b = b' = 1`). -/
+theorem Layer2Slots.ofWCert {y : Term} {lsym : List STerm} {q : Nat} (hR : Layer2Round y (lOf lsym) q)
+    (ysym : STerm) (hy : ysym.maxVar = 0) (hy' : subst (fun _ => S) ysym = y)
+    (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2) (c : Cert)
+    (hc : checkCert ysym lsym 7 (wbaseLeft ysym) (.var 3) c = true) : Layer2Slots y (lOf lsym) q where
+  wbase j b j' b' _ _ h := by
+    have hn := checkCert_sound hR hy hy' hlv (fun _ _ => rfl) 7 _ _ _ hc 1 1 (saw2F j b y)
+      (saw2F j' b' y) (Nat.le_refl 1) (Nat.le_refl 1) (saw2F_noHnf hR j b) (saw2F_kfree j b hR.kfree)
+      (saw2F_noHnf hR j' b') (saw2F_kfree j' b' hR.kfree)
+    rw [wbaseLeft_subst hy hy'] at hn
+    exact hn ((Joinable.of_steps (saw2W_zero y _).steps).symm.trans h)
 
 /-! ## Per-term instances
 

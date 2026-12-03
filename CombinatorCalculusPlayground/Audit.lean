@@ -1795,8 +1795,6 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2Terms
 /-- info: 'saw2_recurrence_periodic' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms saw2_recurrence_periodic
 -- Stage 433: the reading — a tower mismatch shifts the item stream by q-2, a shifted block pairs two slots of different hnf arity; states of one cycle with different counters are not convertible (`Universality/Sawtooth2.lean`).
-/-- info: 'saw2_shift' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms saw2_shift
 /-- info: 'saw2_wreading' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms saw2_wreading
 /-- info: 'saw2_same_cycle' depends on axioms: [propext, Quot.sound] -/
@@ -1864,3 +1862,17 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2Terms
 #guard_msgs in #print axioms Saw2Term.items_canonical
 /-- info: 'rows12_16_no_recurrence' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms rows12_16_no_recurrence
+-- Stage 435: Layer2Slots is the base case of the W-reading (W(0, y, Z) never joins W(1, y, Z')), so q ≥ 2 suffices; for q ≥ 3 it follows from one slot pair at distance q − 2 (the shift) or from the old all-distance mismatch (`Universality/Sawtooth2.lean`).
+/-- info: 'saw2_shift' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms saw2_shift
+/-- info: 'Layer2Slots.ofShift' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Layer2Slots.ofShift
+/-- info: 'Layer2Slots.ofMismatch' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Layer2Slots.ofMismatch
+-- Stage 435: the two certified routes to the base case — one shift certificate at distance q − 2, or one direct certificate on the W-base pair (wbaseLeft against the W-atom), both through the unchanged checker (`Universality/Certificates.lean`).
+/-- info: 'wbaseLeft_subst' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms wbaseLeft_subst
+/-- info: 'Layer2Slots.ofShiftCert' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Layer2Slots.ofShiftCert
+/-- info: 'Layer2Slots.ofWCert' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Layer2Slots.ofWCert
