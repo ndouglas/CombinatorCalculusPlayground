@@ -25,9 +25,11 @@ what Stage 434 did for slot mismatches, and the same mechanism `saw2F_noHnf` use
 
 1. **Template language** (`Universality/Templates.lean`). A template is an `STerm` core `S p₁ … pₘ` over two kinds of
    holes — *shape holes* (any term; the engine atoms count as shape holes) and *tower holes* — with a side table
-   `tows : List (Nat × STerm × STerm)` (hole, layer `f`, base `b`), acyclic (a tower's `f`, `b` mention only earlier
-   holes). The valuation of a tower hole `h` with parameter `κ h ≥ 2` is `(app (subst ρ f))^[κ h] (subst ρ b)`.
-   `instances Ts := { apps (inst ρ κ core) as | ρ, κ ≥ 2, as }`; `KFree` is preserved by `subst_kfree`.
+   `tows : List (Nat × STerm × STerm)` (hole, layer `f`, base `b`). Instances are defined by **coherence**, not by an
+   order on holes: `instances Ts := { apps (subst ρ core) as | ρ : Nat → Term coherent, as }` where `ρ` is coherent
+   when for every tower entry `(h, f, b)` there is `κ ≥ 2` with `ρ h = (app (subst ρ f))^[κ] (subst ρ b)`. (A cyclic
+   table simply has no coherent valuation; no acyclicity condition is needed, and a split's fresh hole — which the
+   layers of other holes may then mention — is covered.) `KFree` is preserved by `subst_kfree`.
 2. **Checker** `checkTemplates (Ts : List Template) (N : Nat) : Bool`. For each template a fuel-bounded work-list of
    symbolic states `(STerm, hole table, steps)`, starting from the template with every tower a fresh hole:
    - head `S` with ≥ 3 spine arguments → one `sHeadStep?`, `steps + 1`;
@@ -42,7 +44,11 @@ what Stage 434 did for slot mismatches, and the same mechanism `saw2F_noHnf` use
    needs syntactic equality afterwards (holes compared by identity); `app` structurally; a tower `tow f b` matches by
    peeling `n ≥ 0` layers that each match `f` down to a rest `r`: either `r` is a source tower hole `h'` with the same
    `f` and `b` (parameter `κ h' + n`) or `n ≥ 2` and `r` matches `b` (constant `n`). The witness is a substitution of
-   shape holes and tower parameters (offsets `κ h + n` or constants).
+   shape holes and tower parameters (offsets `κ h + n` or constants). **Every hole, tower holes included, is bound
+   once per match**: a repeated occurrence of a tower hole must match the same source subterm (the same height
+   expression); the spike's Python matcher did not enforce this for towers nested inside another tower's layer, which
+   is unsound under these semantics — the Lean matcher is the authority, the Python twin copies it, and the gain is
+   re-measured (it may drop).
 3. **Soundness** `checkTemplates_sound : checkTemplates Ts N = true → ∀ t ∈ instances Ts, KFree t → NoHnf t`, by
    `NoHnf.of_headCycle` with `P := instances Ts` (every `P`-term takes ≥ 1 head step to a `P`-term). Lemmas:
    `sHeadStepsN_sound` (exists) for the step segments; `inst_split` (`cases κ`: the instance equals the `κ = 2`
@@ -65,9 +71,14 @@ what Stage 434 did for slot mismatches, and the same mechanism `saw2F_noHnf` use
      `NoHnf (σ h)` from the valuation hypothesis for var heads). The witnesses travel inside the certificate so the
      checker is self-contained (no global table); `checkCert` keeps its `D q` parameters and all existing rules.
    - `checkCert_sound_gen` gains the two cases; `checkCert_sound`/`_eng`/`_eng_gen` are unchanged in statement.
-   - Optional, builder's call after measuring: an `engine` witness kind for sub-engines that are literally `saw2F j b y'`
-     with `y'` having a symbolic round (`saw2F_noHnf` needs only `kfree`, `round`, `length`, `q ≥ 1`); the spike's
-     search used such a shortcut in a minority of cases — if the probe shows every `y` is certifiable without it, omit.
+   - **The unfold rules' guard is relaxed:** today `checkCert` computes `sKind` of BOTH sides before any rule and
+     fails when either is `none`; `unfoldL`/`unfoldR` need only the W-atom side's kind (the other side is handed to
+     the sub-certificate unchanged), so the guard becomes per-rule. This accepts strictly more (existing certificates
+     and all `(by decide)` instances unchanged) and is what the spike's search assumed when the other side is
+     template-divergent.
+   - NOT included: the spike's shortcuts for sub-engines that are literally `saw2F`/`sawA`/`sawR` shapes or a
+     head-reduction that reaches an atom between 200 and 400 steps. (`saw2F_noHnf` needs `q ≥ 2`.) Every witness is
+     a template certificate; the gain is re-measured under exactly the Lean rules.
 5. **Probe `probes/stage437_templates.py`** (imports `stage434_certs`, `stage435_wbase`, `stage436_shiftat`): the
    template extractor (the survey's tower abstraction of a trace: shapes with towers `f^k b`, `k ≥ 2`, minimised to the
    templates the closure actually visits), the Python twin of `checkTemplates`, `eKind` and the two rules (COPIES of
@@ -104,8 +115,11 @@ the template search) runs once for the write-up, never in tests. Expected Lean s
 
 ### 1. `instances Ts` is a head-cycle invariant
 
-`NoHnf.of_headCycle` (`Universality/HeadNorm.lean`) needs: `KFree t`, `P t`, and for every `P`-term a non-empty
-`HeadSteps` run to a `P`-term. The checker's accepted run for template `Tᵢ` is a tree: symbolic head steps
+`NoHnf.of_headCycle` (`Universality/HeadNorm.lean`) needs: `KFree t`, `P t`, and for every `P`-term a `HeadStep`
+followed by `HeadSteps` to a `P`-term (read its exact statement). The checker's tree of splits yields that run for
+each INSTANCE: the instance fixes every `κ`, so at each split exactly one branch applies (`inst_split`), and the
+branch's steps form the run; the soundness proof is a fuel induction over the work-list that, for a given coherent
+valuation, follows the applicable branch. The checker's accepted run for template `Tᵢ` is a tree: symbolic head steps
 (`sHeadStep?`, sound under every valuation by `sHeadStepsN_sound`) interleaved with splits (`cases κ h`, sound by
 `inst_split`: the two substitutions cover every `κ ≥ 2`), ending in matches (`match_sound`: the matched state's
 instance is an instance of the matched template with the witness parameters). Every root-to-leaf branch has ≥ 1 step.
