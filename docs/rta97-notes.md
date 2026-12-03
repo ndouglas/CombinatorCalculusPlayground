@@ -1376,6 +1376,15 @@ holes, valid for every instantiation; adding a `y` costs a probe run and a `deci
   brainstorm: every sawtooth engine, at any size, admits such a certificate — i.e. a single theorem about the symbolic
   engine (quantifying over `y`) replaces the census. Starts with a design brainstorm, not code; the first concrete
   question is what property of `y` makes `checkSlots` succeed, and whether it is implied by the round property alone.
+  *Reconnaissance 2026-12-03 (scratch; LAB_NOTEBOOK):* over every `y` ≤ 12 leaves, 26,584 `y` with the round property
+  are certified, 5,938 have `q = 2`, and 579 have the round property, both slots and `q ≥ 3` but no certificate. The
+  failures have three sources, none of them a recurrence: 563 `y` need to compare a symbolically head-divergent slot
+  (a closed `X` with `X Z` diverging without exposing `Z` — a sub-sawtooth carrying `Z`), which no rule covers; 12 `y`
+  reduce to `Z` vs `Z' a⃗`, the engine's self-prefixing, which the ∀ `Z Z'` semantics cannot refute; 4 `y` have
+  identical closed slots at distance `d`. All 2,648 failing slot pairs separate concretely (≤ 65,683 nodes, sound
+  item-aligned comparison). So the general theorem needs two more rules — a stream comparison of divergent slots
+  (Theorem C's alignment) and non-self-prefixing of the engine proved together with non-recurrence — and the `q = 2`
+  family is 18 % of all round `y`.
 - **(B) The `q = 2` family — fallback if (A) stalls.** `y = S S (S S c)`, 3 distinct terms. Theorem S′'s reading fails
   (shift `q − 2 = 0`), so it needs a different reading. Scratch evidence above: the W-reading separates at `b = 0, 1`
   with a factor ≈ 23 per level; a `d = 1` certificate exists (depth 5) and is rejected only by the `q < 3` guard. Modest

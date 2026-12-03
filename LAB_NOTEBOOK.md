@@ -9544,3 +9544,39 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Commits (`layer2-certificates`, on `layer2-sawtooth`): `aade470`, `8822945` design; `b3a6ad1` plan; `efbbea1` probe;
   `c334245` symbolic terms; `13e2b15` weakened hypotheses; `fedf9c0` checker + soundness; `a052164`, `be93975`
   `y`-instances; `cc6109c`, `9db69ed` per-term instances. Write-up: notes §27, CONJECTURES, STATUS.
+
+## 2026-12-03 — Reconnaissance for next stage (A): a census over the trailing argument `y` (scratch, not a committed probe)
+
+- Question (notes §27 "Next stages"): which property of `y` makes `checkSlots` succeed, and is it implied by the round
+  property? Method: every closed S-term `y` with ≤ 12 leaves (82,500 terms) classified by the Stage 434 probe's own
+  functions (`sym_round`, `slots`, `certify`: symbolic round within 400 steps, slots, certificate search depth ≤ 7).
+- Classes: `round:hnf` 12 (`y Z W` reaches an S-hnf); `round:Whead` 13,449 (control passes to `W`); `round:limit`
+  28,353 (no `Z` head within 400 steps — through 9 leaves none resolves by 3,000 steps either: `y Z W` itself diverges,
+  so `F(j, b, y)` is not an S′-shaped engine); `slots:noH` 7,582 (round, no Z-headed slot); `slots:noW` 3; `q = 2`
+  5,938; certified 26,584; round property with both slots and `q ≥ 3` but NO certificate: 579. Among the 33,101 `y`
+  with the round property and both slots: 80.3 % certified, 17.9 % `q = 2`, 1.7 % uncertified. Certified `q`: 3 → 6,271,
+  4 → 6,222, 5 → 6,991, 6 → 3,763, 7 → 1,196, 8 → 786, 9 → 675, 10 → 417, up to 19.
+- Why the 579 fail (instrumented search): for 563 `y` every failing pair's search meets a symbolically divergent
+  subterm — a closed `X` applied to `Z` with `X Z` head-divergent without ever exposing `Z` (`sKind` fuel exhausted;
+  spine growing ≈ 0.37 arguments per step: a sub-sawtooth with `Z` as inert payload); depth 10–12 does not help. The
+  other 16 `y` have one failing pair that never meets a divergent subterm: 12 reduce to `Z` vs `Z' a⃗` (an engine
+  against a later engine applied to arguments — Stage 416's self-prefixing, which the ∀ `Z Z'` certificate semantics
+  cannot refute), 4 have syntactically identical closed slots `S X` at distance `d` (mismatch genuinely false at
+  `s = 0`; the other `s` fall in the divergent class). Among the certified `y`, 1,975 have a divergent slot the
+  certificates route around (the `y20` pattern).
+- Concrete test, states `(1, 1)` vs `(0, 1)`: all 2,648 failing slot pairs of the 579 `y` separate — 2,643 within
+  50,000 nodes (slowest 12,844), the remaining 5 (3 `y`) within 65,683 nodes or at another `s`. No recurrence
+  candidate: the certificate language is what is too weak. CAVEAT found on the way: `H.lazy_compare` keys a no-hnf node
+  by its permanent-item count within the horizon, which is not a convertibility invariant — its `'differs'` at a node
+  with fewer items than the window is NOT a separation (the failing pairs "separate at node 1" under it, spuriously).
+  The test above uses a sound variant (no-hnf node keyed `'L'` alone, permanent items aligned bottom-first — the Lean
+  peel alignment). Whether any row-closure separation of Stages 422–429 rested on a count difference is unchecked;
+  Stages 431–434 supersede them for every term ≤ 16 leaves except the three `q = 2` terms.
+- What a general theorem must add: (i) a rule comparing two no-hnf terms without a variable head — their permanent-item
+  streams under Theorem C's alignment, i.e. the symbolic descent of `X Z`; (ii) a rule for `Z` vs `Z' a⃗` — the engine's
+  non-self-prefixing, to be proved together with non-recurrence (a strengthened S′); (iii) the `q = 2` family is 18 %
+  of all round `y`, not 3 terms: fallback (B) is larger than it looked.
+- Scratch (session scratchpad, not in the repo): `recon_a.py`, `ycensus.py` (+ `ycensus12.out`), `certfail.py`,
+  `divslots.py`, `concrete_fail.py`, `nodekeys.py`, `sound_compare.py`, `sound_all.py`, `failreason.py`, `identical.py`,
+  `classII.py`, `okdiv.py`, `roundlimit.py`, `unresolved.py`. A committed probe (`stage435_ycensus.py`) is the first
+  task if (A) proceeds.

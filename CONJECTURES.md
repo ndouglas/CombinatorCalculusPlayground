@@ -10938,3 +10938,9 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    census (brainstorm first; first question: which property of `y` makes `checkSlots` succeed); (B) FALLBACK if (A)
    stalls — the `q = 2` family's own reading (3 terms; W-reading separates at `b = 0, 1`, ×23 per level; a `d = 1`
    certificate exists, rejected only by the `q < 3` guard). Notes §27 "Next stages".
+ · Reconnaissance for (A), 2026-12-03 (scratch `y`-census ≤ 12 leaves; LAB_NOTEBOOK): of the 33,101 `y` with the round
+   property and both slots, 26,584 are certified, 5,938 have `q = 2`, 579 fail — 563 by a symbolically divergent slot
+   (`X Z` diverging without exposing `Z`), 12 by `Z` vs `Z' a⃗` (self-prefixing), 4 by identical closed slots; all
+   2,648 failing slot pairs separate concretely. No recurrence candidate; two rules missing (divergent-stream
+   comparison, non-self-prefixing). Caveat: `lazy_compare`'s item-count key is horizon-dependent — a count difference
+   is not a separation.
