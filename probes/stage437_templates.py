@@ -1,0 +1,1145 @@
+# Stage 437: head-cycle template certificates -- a generic, decidable NoHnf rule (the Python twin and the search).
+# A template is (core, tows): core an S-headed symbolic term (nested tuples ('app', f, x)) over the atom 'S', shape
+# holes 'x<n>' and tower holes 't<n>' (one index space: the number is the Lean var index); tows maps each tower hole to
+# its (layer f, base b), which may mention other holes.  Instances are by COHERENCE: a valuation rho is coherent when
+# rho h = (app (rho f))^[k] (rho b) for some k >= 2 for every tower entry; instances Ts = { apps (rho core) as }.
+# check_templates (twin of Lean checkTemplates) runs, for each template, a work-list of symbolic states (term, hole
+# table): head S with >= 3 args -> one head step; head a tower hole -> the split k = 2 (h := f (f b)) / k = k' + 1
+# (h := f h', h' fresh over (f, b)); after >= 1 step the state is matched against every template (prefix form).  The
+# matcher binds EVERY hole once per match (a repeated tower hole must match the same source subterm, also inside the
+# layers of another tower) -- the spike's matcher did not, which is unsound.  witness(t) is eKind's data
+# {Ts, N, n0, i, m}: t head-reduces in n0 steps to a spine whose m-argument prefix is an instance of Ts[i].
+# check_cert / search are COPIES of Stage 436's check_cert / _search with the per-rule kind guard (the unfold rules
+# need only the W-atom side's sKind) and the rules ('ehnfVsDiv', w), ('epeel', i, c, wl, wr).  No engine-shape or
+# atom shortcuts: every NoHnf witness is a template certificate.  Ported from the 2026-12-03 scratch spike
+# (tmpl_lib.py extractor / checker / matcher, tmpl2_run.py search, survey family_key as the tower-regularity filter).
+# Usage: python3 probes/stage437_templates.py                    -> summary (committed as probes/stage437_templates.out)
+#        python3 probes/stage437_templates.py census N           -> y-census through N leaves (class ok:templates)
+#        python3 probes/stage437_templates.py rerun567 START [LIST]
+#              -> one chunk of <= 50 of the 567 y uncovered by Stage 436, appended to probes/stage437_rerun567.jsonl
+#                 (LIST: lines 'kind n q y' or one y per line; default: recomputed with certify2 over terms(n), n <= 12)
+#        python3 probes/stage437_templates.py emit-examples PATH YS...   -> the Lean instance file (Task 3)
+import os, sys, collections, json, random, signal, time, resource
+os.environ.setdefault("HC_LZ_ITEMS", "12"); os.environ.setdefault("HC_LZ_HORIZON", "120")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import stage434_certs as C
+import stage435_wbase as W
+import stage436_shiftat as S6
+
+sys.setrecursionlimit(max(sys.getrecursionlimit(), 100000))
+
+A = C.sym_app
+CERT_FUEL = C.CERT_FUEL     # Lean checkCert depth (7)
+TMPL_N = 80                 # step bound of the extraction-time closure check
+MAX_BRANCH = 256            # Lean checkTemplates branch cap
+EXTRACT_STEPS = 1200        # trace length of the extractor (window [steps/2, 3 steps/4], lookahead steps/4)
+ENTRY_LIMIT = 900           # symbolic head steps searched for the entry state n0
+MAX_TEMPLATES = 80          # candidate sets larger than this are skipped
+TEMPLATE_CAP = 20000        # nodes of one named template (guards DAG blow-up)
+REG_STEPS = 1200            # tower-regularity filter (the survey's family_key)
+LIVE_CAP = 200_000          # live DAG nodes of a trace
+STORE_CAP = 1_000_000       # hash-cons store nodes of a trace
+HERE = os.path.dirname(os.path.abspath(__file__))
+RERUN = os.path.join(HERE, 'stage437_rerun567.jsonl')
+CHUNK = 50
+Y_TIMEOUT = 60
+
+# Step 4's scan: the first three y (terms(n) order, n <= 10) with certify2 not ok and certify3 route 'templates'
+# (all q = 2, via the direct W-base pair; the first uncovered 10-leaf y, 'S S (S (S S S) S (S (S S)))', fails:
+# its divergent subterms have no closed template set)
+Y_TEMPLATES = ['S S (S (S (S S S)) S (S S))', 'S S (S (S (S S)) S (S S) S)', 'S S (S (S (S (S S S))) S S)']
+
+# ---- a local hash-consed store (one per trace; dropped afterwards, so nothing global grows) ----
+class Store:
+    def __init__(self):
+        self.tab, self.node = {}, []
+
+    def atom(self, a):
+        k = ('atom', a)
+        i = self.tab.get(k)
+        if i is None:
+            i = self.tab[k] = len(self.node); self.node.append(a)
+        return i
+
+    def app(self, f, x):
+        k = (f, x)
+        i = self.tab.get(k)
+        if i is None:
+            i = self.tab[k] = len(self.node); self.node.append(k)
+        return i
+
+    def apps(self, h, args):
+        for a in args:
+            h = self.app(h, a)
+        return h
+
+    def spine(self, t):
+        args = []
+        while isinstance(self.node[t], tuple):
+            f, x = self.node[t]; args.append(x); t = f
+        return t, args[::-1]
+
+    def from_sym(self, t):
+        memo, stack = {}, [t]
+        while stack:
+            u = stack[-1]
+            if id(u) in memo:
+                stack.pop(); continue
+            if not isinstance(u, tuple):
+                memo[id(u)] = self.atom(u); stack.pop(); continue
+            need = [v for v in (u[1], u[2]) if id(v) not in memo]
+            if need:
+                stack.extend(need); continue
+            memo[id(u)] = self.app(memo[id(u[1])], memo[id(u[2])]); stack.pop()
+        return memo[id(t)]
+
+    def live_size(self, t, cap):
+        seen, stack = set(), [t]
+        while stack:
+            u = stack.pop()
+            if u in seen:
+                continue
+            seen.add(u)
+            if len(seen) > cap:
+                return cap + 1
+            nd = self.node[u]
+            if isinstance(nd, tuple):
+                stack.append(nd[0]); stack.append(nd[1])
+        return len(seen)
+
+def st_head_step(st, S, t):
+    h, a = st.spine(t)
+    if h != S or len(a) < 3:
+        return None
+    x, y, z = a[0], a[1], a[2]
+    return st.apps(st.app(st.app(x, z), st.app(y, z)), a[3:])
+
+# ---- hole names ----
+def is_hole(a):
+    return isinstance(a, str) and len(a) > 1 and a[0] in 'xt' and a[1:].isdigit()
+
+def hole_index(a):
+    return int(a[1:])
+
+def atoms_of(t, acc):
+    seen, stack = set(), [t]
+    while stack:
+        u = stack.pop()
+        if isinstance(u, tuple):
+            if id(u) in seen:
+                continue
+            seen.add(id(u)); stack.append(u[1]); stack.append(u[2])
+        else:
+            acc.add(u)
+    return acc
+
+def template_holes(T):
+    core, tows = T
+    acc = atoms_of(core, set())
+    for h, (f, b) in tows.items():
+        acc.add(h); atoms_of(f, acc); atoms_of(b, acc)
+    return {a for a in acc if is_hole(a)}
+
+def next_index(T):
+    hs = template_holes(T)
+    return 1 + max((hole_index(h) for h in hs), default=-1)
+
+def subst_atom(t, h, r):
+    """t with every atom h replaced by r"""
+    memo = {}
+    def go(u):
+        if not isinstance(u, tuple):
+            return r if u == h else u
+        k = id(u)
+        v = memo.get(k)
+        if v is None:
+            v = memo[k] = ('app', go(u[1]), go(u[2]))
+        return v
+    return go(t)
+
+def tsize(t):
+    n, stack = 0, [t]
+    while stack:
+        u = stack.pop(); n += 1
+        if isinstance(u, tuple):
+            stack.append(u[1]); stack.append(u[2])
+    return n
+
+# ---- the matcher (prefix form; every hole bound once per match) ----
+def _m(p, s, th, tab, tows):
+    if not isinstance(p, tuple):
+        if p in tows:                                   # template tower hole
+            if p in th:
+                if th[p] == s:
+                    yield th
+                return
+            f, b = tows[p]
+            for th1 in _mtow(f, b, s, th, tab, tows, 0):
+                if p in th1:                            # the hole occurs in its own layer / base (no coherent rho)
+                    if th1[p] == s:
+                        yield th1
+                else:
+                    th2 = dict(th1); th2[p] = s
+                    yield th2
+            return
+        if is_hole(p):                                  # shape hole
+            if p in th:
+                if th[p] == s:
+                    yield th
+                return
+            th2 = dict(th); th2[p] = s
+            yield th2
+            return
+        if p == s:                                      # the literal S
+            yield th
+        return
+    if isinstance(s, tuple):
+        for th1 in _m(p[1], s[1], th, tab, tows):
+            yield from _m(p[2], s[2], th1, tab, tows)
+
+def _mtow(f, b, s, th, tab, tows, n):
+    """peel n >= 0 layers matching f, then: a source tower hole over (f, b) (parameter k h' + n) or, for n >= 2,
+    a rest matching b (constant n)"""
+    if isinstance(s, tuple):
+        for th1 in _m(f, s[1], th, tab, tows):
+            yield from _mtow(f, b, s[2], th1, tab, tows, n + 1)
+    elif s in tab:
+        fh, bh = tab[s]
+        for th1 in _m(f, fh, th, tab, tows):
+            yield from _m(b, bh, th1, tab, tows)
+    if n >= 2:
+        yield from _m(b, s, th, tab, tows)
+
+def match_template(T, state, theta=None):
+    """(theta', trailing as) when the state (term, hole table) is apps (instance of T's core) as, else None"""
+    core, tows = T
+    t, tab = state
+    ch, cargs = C.sym_spine(core)
+    h, a = C.sym_spine(t)
+    if ch != 'S' or h != 'S' or len(a) < len(cargs):
+        return None
+    def go(i, th):
+        if i == len(cargs):
+            yield th
+            return
+        for th1 in _m(cargs[i], a[i], th, tab, tows):
+            yield from go(i + 1, th1)
+    for th in go(0, dict(theta or {})):
+        return th, a[len(cargs):]
+    return None
+
+# ---- the checker (twin of Lean checkTemplates) ----
+def _split(t, tab, nxt, h):
+    """k = 2: h := f (f b);  k = k' + 1, k' >= 2: h := f h' with h' fresh over (f, b)"""
+    f, b = tab[h]
+    out = []
+    for r, fresh in ((A(f, A(f, b)), None), (A(f, 't%d' % nxt), 't%d' % nxt)):
+        tab2 = {k: (subst_atom(ff, h, r), subst_atom(bb, h, r)) for k, (ff, bb) in tab.items() if k != h}
+        if fresh:
+            tab2[fresh] = (f, b)
+        out.append((subst_atom(t, h, r), tab2, nxt + 1 if fresh else nxt))
+    return out
+
+def _match_any(Ts, allowed, t, tab):
+    for j in allowed:
+        if match_template(Ts[j], (t, tab)) is not None:
+            return j
+    return None
+
+def closure(Ts, i, N, allowed=None):
+    """(ok, info): ok when every instance of Ts[i] reaches (>= 1 step, <= N steps per branch) an instance of
+    Ts[allowed]; info = (max steps, targets, branches) or the failure reason"""
+    allowed = range(len(Ts)) if allowed is None else allowed
+    core, tows = Ts[i]
+    if C.sym_spine(core)[0] != 'S' or any(not (is_hole(h) and h[0] == 't') for h in tows):
+        return False, 'malformed'
+    work = [(core, dict(tows), next_index(Ts[i]), 0)]
+    maxn, targets, branches = 0, set(), 1
+    while work:
+        t, tab, nxt, n = work.pop()
+        h, a = C.sym_spine(t)
+        if h in tab:
+            branches += 1
+            if branches > MAX_BRANCH:
+                return False, 'branches'
+            for t2, tab2, nxt2 in _split(t, tab, nxt, h):
+                if n >= 1:
+                    j = _match_any(Ts, allowed, t2, tab2)
+                    if j is not None:
+                        maxn = max(maxn, n); targets.add(j)
+                        continue
+                work.append((t2, tab2, nxt2, n))
+            continue
+        if h != 'S':
+            return False, 'var-head'
+        if len(a) < 3:
+            return False, 'underflow'
+        t2 = C.sym_head_step(t)
+        n += 1
+        j = _match_any(Ts, allowed, t2, tab)
+        if j is not None:
+            maxn = max(maxn, n); targets.add(j)
+            continue
+        if n >= N:
+            return False, 'fuel'
+        work.append((t2, tab, nxt, n))
+    return True, (maxn, targets, branches)
+
+_CHECKED = {}
+
+def check_templates(Ts, N):
+    """Lean checkTemplates Ts N: every template's closure into Ts within N steps"""
+    if not Ts or N < 1:
+        return False
+    key = repr((Ts, N))
+    r = _CHECKED.get(key)
+    if r is None:
+        r = all(closure(Ts, i, N)[0] for i in range(len(Ts)))
+        if len(_CHECKED) > 20000:
+            _CHECKED.clear()
+        _CHECKED[key] = r
+    return r
+
+def _check_all(Ts, allowed, N):
+    res = {}
+    for i in allowed:
+        res[i] = closure(Ts, i, N, allowed)
+        if not res[i][0]:
+            return None
+    return res
+
+def _reachable(res, start):
+    seen, stack = {start}, [start]
+    while stack:
+        for j in res[stack.pop()][1][1]:
+            if j not in seen:
+                seen.add(j); stack.append(j)
+    return seen
+
+def minimise(Ts, N, start=0):
+    """(Ts', N'): a closed subset of Ts reachable from Ts[start], greedily minimised (largest templates dropped
+    first), start template first, N' the largest step count any branch needs"""
+    res = _check_all(Ts, list(range(len(Ts))), N)
+    if res is None:
+        raise ValueError("minimise: the template set is not closed")
+    K = sorted(_reachable(res, start))
+    res = _check_all(Ts, K, N)
+    for i in sorted(K, key=lambda i: -tsize(Ts[i][0])):
+        if i == start or i not in K:
+            continue
+        K2 = [j for j in K if j != i]
+        r2 = _check_all(Ts, K2, N)
+        if r2 is not None:
+            K, res = sorted(_reachable(r2, start)), r2
+            res = _check_all(Ts, K, N)
+    order = [start] + [j for j in K if j != start]
+    Tm = [Ts[j] for j in order]
+    Nm = max(res[j][1][0] for j in K)
+    return Tm, Nm
+
+# ---- the extractor (the survey's tower abstraction of a trace) ----
+def _trace(st, S, t, END):
+    states, lens = [], []
+    for n in range(END + 1):
+        h, a = st.spine(t)
+        if h != S or len(a) < 3:
+            return states, lens, 'hnf'
+        if n % 100 == 0 and (len(st.node) > STORE_CAP or st.live_size(t, LIVE_CAP) > LIVE_CAP):
+            return states, lens, 'large'
+        states.append(t); lens.append(len(a))
+        t = st_head_step(st, S, t)
+    return states, lens, None
+
+def _chain(st, u):
+    f, _ = st.node[u]
+    k, b = 0, u
+    while isinstance(st.node[b], tuple) and st.node[b][0] == f:
+        b = st.node[b][1]; k += 1
+    return f, k, b
+
+def _tower_heights(st, roots):
+    acc = collections.defaultdict(set)
+    seen, stack = set(), list(roots)
+    while stack:
+        u = stack.pop()
+        if u in seen:
+            continue
+        seen.add(u)
+        nd = st.node[u]
+        if not isinstance(nd, tuple):
+            continue
+        f, k, b = _chain(st, u)
+        if k >= 2:
+            acc[(f, b)].add(k); stack.append(f); stack.append(b)
+        else:
+            stack.append(nd[0]); stack.append(nd[1])
+    return acc
+
+def _atom_pat(a):
+    return 'S' if a == 'S' else 'x' + a[1:] if a[0] == 'v' and a[1:].isdigit() else a
+
+def _to_pat(st, u, params, memo):
+    """pattern: 'S' | shape atom | ('app', f, x) | ('tow', f, b) (a tower f^k b, k >= 2)"""
+    r = memo.get(u)
+    if r is None:
+        nd = st.node[u]
+        if not isinstance(nd, tuple):
+            r = _atom_pat(nd)
+        else:
+            f, k, b = _chain(st, u)
+            if k >= 2 and (f, b) in params:
+                r = ('tow', _to_pat(st, f, params, memo), _to_pat(st, b, params, memo))
+            else:
+                r = ('app', _to_pat(st, nd[0], params, memo), _to_pat(st, nd[1], params, memo))
+        memo[u] = r
+    return r
+
+def _to_pat_h(st, u, params, memo):
+    """(pattern, heights of its tower occurrences in DFS order: tower, then layer, then base)"""
+    r = memo.get(u)
+    if r is None:
+        nd = st.node[u]
+        if not isinstance(nd, tuple):
+            r = _atom_pat(nd), ()
+        else:
+            f, k, b = _chain(st, u)
+            if k >= 2 and (f, b) in params:
+                pf, hf = _to_pat_h(st, f, params, memo)
+                pb, hb = _to_pat_h(st, b, params, memo)
+                r = ('tow', pf, pb), (k,) + hf + hb
+            else:
+                pf, hf = _to_pat_h(st, nd[0], params, memo)
+                px, hx = _to_pat_h(st, nd[1], params, memo)
+                r = ('app', pf, px), hf + hx
+        memo[u] = r
+    return r
+
+def _concretise(p, hs, mask):
+    """the tower occurrences i with mask[i] replaced by their concrete chain of height hs[i]"""
+    it = [0]
+    def go(p):
+        if not isinstance(p, tuple):
+            return p
+        if p[0] == 'app':
+            f = go(p[1]); return ('app', f, go(p[2]))
+        i = it[0]; it[0] += 1
+        f = go(p[1]); b = go(p[2])
+        if mask[i]:
+            for _ in range(hs[i]):
+                b = ('app', f, b)
+            return b
+        return ('tow', f, b)
+    return go(p)
+
+class _TooBig(Exception):
+    pass
+
+def name_towers(p):
+    """pattern -> Template: every ('tow', f, b) occurrence a fresh tower hole t<n> (n above the shape indices); the
+    layer of a tower is named once, so an inner tower is ONE hole shared by all layers"""
+    shapes = [hole_index(a) for a in atoms_of(p, set()) if is_hole(a)]
+    nxt, tows, size = [1 + max(shapes, default=-1)], {}, [0]
+    def go(u):
+        size[0] += 1
+        if size[0] > TEMPLATE_CAP:
+            raise _TooBig()
+        if not isinstance(u, tuple):
+            return u
+        if u[0] == 'app':
+            return ('app', go(u[1]), go(u[2]))
+        f, b = go(u[1]), go(u[2])
+        h = 't%d' % nxt[0]; nxt[0] += 1
+        tows[h] = (f, b)
+        return h
+    return go(p), tows
+
+MODES = [('d2', lambda v: len(v) >= 2), ('d3m5', lambda v: len(v) >= 3 and max(v) >= 5),
+         ('m8', lambda v: len(v) >= 3 and max(v) >= 8)]
+
+def candidate_sets(trace_term, steps=EXTRACT_STEPS):
+    """[(mode, templates)]: the window's distinct cores, tower-abstracted, for each parametrisation mode (pos first,
+    as the spike ran them), or None when the trace stops (hnf) or grows too large"""
+    LO, HI, H = steps // 2, 3 * steps // 4, steps // 4
+    st = Store(); S = st.atom('S')
+    states, lens, why = _trace(st, S, st.from_sym(trace_term), steps)
+    if why:
+        return None
+    cs = {}
+    for n in range(0, HI + 1):
+        u = min(lens[n:n + H + 1]) - 3
+        h, a = st.spine(states[n])
+        cs[n] = st.apps(h, a[:len(a) - u])
+    acc = _tower_heights(st, [x for n in range(LO, HI + 1) for x in st.spine(cs[n])[1]])
+    out, seen = [], set()
+    # pos: parametrise a tower position only when its height varies across the window states of one skeleton
+    params = {k for k, v in acc.items() if len(v) >= 2}
+    memo = {}
+    th = {n: [_to_pat_h(st, x, params, memo) for x in st.spine(cs[n])[1]] for n in range(LO, HI + 1)}
+    hs = {n: sum((h for _, h in th[n]), ()) for n in th}
+    sk = {n: A('S', *[p for p, _ in th[n]]) for n in th}
+    var = collections.defaultdict(lambda: collections.defaultdict(set))
+    for n in th:
+        for i, h in enumerate(hs[n]):
+            var[repr(sk[n])][i].add(h)
+    win = []
+    for n in th:
+        v = var[repr(sk[n])]
+        p = _concretise(sk[n], hs[n], [len(v[i]) == 1 for i in range(len(hs[n]))])
+        if p not in win:
+            win.append(p)
+    out.append(('pos', win))
+    for mode, pred in MODES:
+        params = frozenset(k for k, v in acc.items() if pred(v))
+        if params in seen:
+            continue
+        seen.add(params)
+        memo = {}
+        win = []
+        for n in range(LO, HI + 1):
+            p = A('S', *[_to_pat(st, x, params, memo) for x in st.spine(cs[n])[1]])
+            if p not in win:
+                win.append(p)
+        out.append((mode, win))
+    return out
+
+def extract_templates(trace_term, steps=EXTRACT_STEPS):
+    """the first candidate set (modes pos, d2, d3m5, m8) whose templates check_templates accepts at N = TMPL_N"""
+    cands = candidate_sets(trace_term, steps)
+    if cands is None:
+        return None
+    for mode, win in cands:
+        if len(win) > MAX_TEMPLATES:
+            continue
+        try:
+            Ts = [name_towers(p) for p in win]
+        except _TooBig:
+            continue
+        if check_templates(Ts, TMPL_N):
+            return Ts
+    return None
+
+# ---- the tower-regularity filter (the survey's family_key: the tower-abstracted phase set settles) ----
+def tower_regular(t, ysym=None, N=REG_STEPS):
+    st = Store(); S = st.atom('S')
+    yid = st.from_sym(ysym) if ysym is not None else None
+    u = st.from_sym(t)
+    tab, memo = {}, {}
+    def mk(k):
+        i = tab.get(k)
+        if i is None:
+            i = tab[k] = len(tab)
+        return i
+    def ab(t0):
+        stack = [t0]
+        while stack:
+            v = stack[-1]
+            if v in memo:
+                stack.pop(); continue
+            nd = st.node[v]
+            if v == yid:
+                memo[v] = mk(('Y',)); stack.pop(); continue
+            if not isinstance(nd, tuple):
+                memo[v] = mk(('S',) if nd == 'S' else ('V',)); stack.pop(); continue
+            f, k, b = _chain(st, v)
+            kids = (f, b) if k >= 2 else nd
+            need = [w for w in kids if w not in memo]
+            if need:
+                stack.extend(need); continue
+            memo[v] = mk(('T' if k >= 2 else 'A', memo[kids[0]], memo[kids[1]])); stack.pop()
+        return memo[t0]
+    q1, q2 = set(), set()
+    for n in range(N + 1):
+        h, a = st.spine(u)
+        if h != S or len(a) < 3:
+            return False
+        if n % 100 == 0 and (len(st.node) > STORE_CAP or st.live_size(u, LIVE_CAP) > LIVE_CAP):
+            return False
+        if n >= N // 2:
+            sig = tuple(ab(x) for x in a[:3])
+            (q1 if n < 3 * N // 4 else q2).add(sig)
+            if len(q1) > 60:
+                return False
+        u = st_head_step(st, S, u)
+    return q2 <= q1
+
+# ---- witnesses (eKind's data) ----
+def e_kind(t, w):
+    """twin of Lean eKind t w: ('ediv', eng, items, w) when t head-reduces in n0 steps to a spine h a_1 .. a_M with
+    M >= m, m = the arity of Ts[i]'s core, and h a_1 .. a_m an instance of Ts[i]; else None"""
+    Ts, N, n0, i, m = w['Ts'], w['N'], w['n0'], w['i'], w['m']
+    if not (0 <= i < len(Ts)) or len(C.sym_spine(Ts[i][0])[1]) != m or not check_templates(Ts, N):
+        return None
+    u = t
+    for _ in range(n0):
+        u = C.sym_head_step(u)
+        if u is None:
+            return None
+    h, a = C.sym_spine(u)
+    if len(a) < m:
+        return None
+    eng = A(h, *a[:m])
+    if match_template(Ts[i], (eng, {})) is None:
+        return None
+    return ('ediv', eng, a[m:], w)
+
+def _entry(Ts, t, limit=ENTRY_LIMIT):
+    u = t
+    for n in range(limit + 1):
+        h, a = C.sym_spine(u)
+        if h != 'S':
+            return None
+        for j, T in enumerate(Ts):
+            m = len(C.sym_spine(T[0])[1])
+            if len(a) >= m and match_template(T, (A(h, *a[:m]), {})) is not None:
+                return n, j
+        u = C.sym_head_step(u)
+        if u is None:
+            return None
+    return None
+
+STATS = collections.Counter()
+
+def raw_witness(t, ysym=None):
+    """{Ts, N, n0, i, m} with Ts the whole closed candidate set and N = TMPL_N (re-checked by e_kind), or None; the
+    search uses these (the items depend only on n0 and Ts[i]) and minimises only the witnesses a certificate uses"""
+    if not tower_regular(t, ysym):
+        STATS['not-tower-regular'] += 1
+        return None
+    Ts = extract_templates(t)
+    if Ts is None:
+        STATS['extract-fail'] += 1
+        return None
+    e = _entry(Ts, t)
+    if e is None:
+        STATS['no-entry'] += 1
+        return None
+    n0, j = e
+    w = {'Ts': Ts, 'N': TMPL_N, 'n0': n0, 'i': j, 'm': len(C.sym_spine(Ts[j][0])[1])}
+    if e_kind(t, w) is None:
+        raise AssertionError(f"witness re-check failed: {t}")
+    STATS['witness'] += 1
+    return w
+
+def minimise_witness(w):
+    """the same entry (n0, the template Ts[i], m) over the minimised set (start template first, i = 0)"""
+    Tm, N = minimise(w['Ts'], w['N'], w['i'])
+    return {'Ts': Tm, 'N': N, 'n0': w['n0'], 'i': 0, 'm': w['m']}
+
+def witness(t, ysym=None):
+    """{Ts, N, n0, i, m} (minimised, re-checked by e_kind) for a tower-regular head-divergent t, else None"""
+    w = raw_witness(t, ysym)
+    if w is None:
+        return None
+    wm = minimise_witness(w)
+    if e_kind(t, wm) is None:
+        raise AssertionError(f"minimised witness re-check failed: {t}")
+    return wm
+
+_WIT = {}
+
+def reset_caches():
+    _WIT.clear(); _CHECKED.clear(); STATS.clear()
+
+def ekind(t, ysym):
+    """the search's oracle: e_kind(t, witness(t)) (cached per y), None without a witness"""
+    k = _WIT.get(t, 0)
+    if k == 0:
+        w = raw_witness(t, ysym)
+        k = _WIT[t] = e_kind(t, w) if w is not None else None
+    return k
+
+# ---- the certificate twin (COPY of Stage 436's check_cert, extended) ----
+def _div_items(t, w):
+    """the items of a divergent side: .div h as (sKind, w = None) or .ediv eng as w (eKind)"""
+    if w is None:
+        k = C.skind(t)
+        return k[2] if k is not None and k[0] == 'div' else None
+    e = e_kind(t, w)
+    return e[2] if e is not None else None
+
+def check_cert(D, q, ysym, lsym, fuel, x, xp, cert):
+    """Python twin of Lean checkCert D q with the template rules: does cert refute the joinability of x and xp?"""
+    tag = cert[0]
+    if tag in ('unfoldL', 'unfoldR'):                   # per-rule guard: only the W-atom side's sKind
+        if fuel == 0:
+            return False
+        _, cs = cert
+        k, other = (C.skind(x), xp) if tag == 'unfoldL' else (C.skind(xp), x)
+        if k is None or k[0] != 'div':
+            return False
+        wa = C.w_alts(ysym, lsym, k[1])
+        if wa is None:
+            return False
+        e, alts = wa
+        if len(cs) != len(alts):
+            return False
+        for alt, c in zip(alts, cs):
+            t = C.unfolded(e, alt, k[2])
+            if not (check_cert(D, q, ysym, lsym, fuel - 1, t, other, c) if tag == 'unfoldL'
+                    else check_cert(D, q, ysym, lsym, fuel - 1, other, t, c)):
+                return False
+        return True
+    if tag == 'ehnfVsDiv':
+        _, w = cert
+        kx, ky = C.skind(x), C.skind(xp)
+        return ((kx is not None and kx[0] == 'hnf' and e_kind(xp, w) is not None)
+                or (ky is not None and ky[0] == 'hnf' and e_kind(x, w) is not None))
+    if tag == 'epeel':
+        if fuel == 0:
+            return False
+        _, i, c, wl, wr = cert
+        ix, iy = _div_items(x, wl), _div_items(xp, wr)
+        if ix is None or iy is None:
+            return False
+        ax, ay = C.aligned(ix, iy)
+        return i < len(ax) and check_cert(D, q, ysym, lsym, fuel - 1, ax[i], ay[i], c)
+    kx, ky = C.skind(x), C.skind(xp)
+    if kx is None or ky is None:
+        return False
+    if tag == 'arity':
+        return kx[0] == 'hnf' and ky[0] == 'hnf' and kx[1] != ky[1]
+    if tag == 'hnfVsDiv':
+        return {kx[0], ky[0]} == {'hnf', 'div'}
+    if tag == 'engShift':
+        return S6.eng_shift_ok(D, q, kx, ky)
+    if tag == 'hnfArg':
+        _, i, c = cert
+        return (kx[0] == 'hnf' and ky[0] == 'hnf' and kx[1] == ky[1] and i < kx[1]
+                and check_cert(D, q, ysym, lsym, fuel, kx[2][i], ky[2][i], c))
+    if fuel == 0:
+        return False
+    if tag == 'peel':
+        _, i, c = cert
+        if kx[0] != 'div' or ky[0] != 'div':
+            return False
+        ax, ay = C.aligned(kx[2], ky[2])
+        return i < len(ax) and check_cert(D, q, ysym, lsym, fuel - 1, ax[i], ay[i], c)
+    return False
+
+# ---- the search (COPY of Stage 436's _search plus the spike's ediv branch) ----
+def _unfolds(D, q, ysym, lsym, x, xp, kx, ky, depth):
+    for tag, k, other in (('unfoldL', kx, xp), ('unfoldR', ky, x)):
+        if k is None or k[0] != 'div':
+            continue
+        wa = C.w_alts(ysym, lsym, k[1])
+        if wa is None:
+            continue
+        e, alts = wa
+        cs = []
+        for alt in alts:
+            t = C.unfolded(e, alt, k[2])
+            c = (search(D, q, ysym, lsym, t, other, depth - 1) if tag == 'unfoldL'
+                 else search(D, q, ysym, lsym, other, t, depth - 1))
+            if not c:
+                cs = None
+                break
+            cs.append(c)
+        if cs:
+            return (tag, cs)
+    return None
+
+def search(D, q, ysym, lsym, x, xp, depth):
+    """depth-bounded search: a certificate (with template witnesses for divergent sides) or None"""
+    kx, ky = C.skind(x), C.skind(xp)
+    if kx is None or ky is None:
+        ex = kx if kx is not None else ekind(x, ysym)
+        ey = ky if ky is not None else ekind(xp, ysym)
+        if ex is None or ey is None:
+            return None
+        if ex[0] == 'hnf' or ey[0] == 'hnf':
+            return ('ehnfVsDiv', ex[3] if ex[0] == 'ediv' else ey[3])
+        if depth == 0:
+            return None
+        ax, ay = C.aligned(ex[2], ey[2])
+        for i, (a, b) in enumerate(zip(ax, ay)):
+            c = search(D, q, ysym, lsym, a, b, depth - 1)
+            if c:
+                return ('epeel', i, c, ex[3] if ex[0] == 'ediv' else None, ey[3] if ey[0] == 'ediv' else None)
+        return _unfolds(D, q, ysym, lsym, x, xp, kx, ky, depth)
+    if kx[0] == 'hnf' and ky[0] == 'hnf':
+        if kx[1] != ky[1]:
+            return ('arity',)
+        for i, (a, b) in enumerate(zip(kx[2], ky[2])):
+            c = search(D, q, ysym, lsym, a, b, depth)
+            if c:
+                return ('hnfArg', i, c)
+        return None
+    if kx[0] == 'hnf' or ky[0] == 'hnf':
+        return ('hnfVsDiv',)
+    if S6.eng_shift_ok(D, q, kx, ky):
+        return ('engShift',)
+    if depth == 0:
+        return None
+    ax, ay = C.aligned(kx[2], ky[2])
+    for i, (a, b) in enumerate(zip(ax, ay)):
+        c = search(D, q, ysym, lsym, a, b, depth - 1)
+        if c:
+            return ('peel', i, c)
+    return _unfolds(D, q, ysym, lsym, x, xp, kx, ky, depth)
+
+def find_cert(D, q, ysym, lsym, x, xp, maxdepth=CERT_FUEL):
+    for depth in range(maxdepth + 1):
+        c = search(D, q, ysym, lsym, x, xp, depth)
+        if c:
+            if not check_cert(D, q, ysym, lsym, maxdepth, x, xp, c):
+                raise AssertionError(f"search produced a certificate the checker rejects: {c}")
+            return c
+    return None
+
+def witnesses_of(c, acc=None):
+    """the distinct witnesses a certificate carries (first-occurrence order)"""
+    acc = [] if acc is None else acc
+    tag = c[0]
+    ws = []
+    if tag == 'ehnfVsDiv':
+        ws = [c[1]]
+    elif tag == 'epeel':
+        ws = [w for w in (c[3], c[4]) if w is not None]
+    for w in ws:
+        if all(w is not v and w != v for v in acc):
+            acc.append(w)
+    if tag in ('hnfArg', 'peel', 'epeel'):
+        witnesses_of(c[2], acc)
+    elif tag in ('unfoldL', 'unfoldR'):
+        for k in c[1]:
+            witnesses_of(k, acc)
+    return acc
+
+def minimise_cert(c, mp):
+    """c with every (raw) witness replaced by its minimised version (mp: id -> minimised, shared per y)"""
+    def mw(w):
+        if w is None:
+            return None
+        if id(w) not in mp:
+            mp[id(w)] = (w, minimise_witness(w))       # keep w alive so its id is not reused
+        return mp[id(w)][1]
+    tag = c[0]
+    if tag == 'ehnfVsDiv':
+        return ('ehnfVsDiv', mw(c[1]))
+    if tag == 'epeel':
+        return ('epeel', c[1], minimise_cert(c[2], mp), mw(c[3]), mw(c[4]))
+    if tag in ('hnfArg', 'peel'):
+        return (tag, c[1], minimise_cert(c[2], mp))
+    if tag in ('unfoldL', 'unfoldR'):
+        return (tag, [minimise_cert(k, mp) for k in c[1]])
+    return c
+
+# ---- routes ----
+def check_layers3(ysym, lsym, q, certs, D=None):
+    D = [] if D is None else D
+    for d, s, c in certs:
+        if not (1 <= d <= q - 1 and s + d < q
+                and check_cert(D, q, ysym, lsym, CERT_FUEL, C.left_slot(lsym, s), C.right_slot(lsym, s + d), c)):
+            return False, D
+        D = S6.close_d(q, D, d)
+    return True, D
+
+def check_route(ystr, r):
+    """re-check a certify3 result with the twin (every route)"""
+    ry, lsym = C.sym_round(ystr)
+    q, ysym = len(lsym), C.sym_parse(ystr)
+    via = r['via'] if r['route'] == 'templates' else r['route']
+    if via == 'shift':
+        s, c = r['cert']
+        return q >= 3 and s in (0, 1) and check_cert([], q, ysym, lsym, CERT_FUEL, C.left_slot(lsym, s),
+                                                     C.right_slot(lsym, s + q - 2), c)
+    if via == 'direct':
+        return q >= 2 and check_cert([], q, ysym, lsym, CERT_FUEL, W.wbase_left(ysym), 'v3', r['cert'])
+    ok, D = check_layers3(ysym, lsym, q, r['layers'])
+    if via == 'layers':
+        return ok and q >= 3 and (q - 2) in D
+    if via == 'wlayers':
+        return ok and q >= 2 and check_cert(D, q, ysym, lsym, CERT_FUEL, W.wbase_left(ysym), 'v3', r['cert'])
+    return False
+
+def certify_templates(ystr):
+    """Stage 436's route chain (shift, direct, layers, wlayers) with the template-witnessed search"""
+    _WIT.clear(); STATS.clear()
+    ry, lsym = C.sym_round(ystr)
+    q, ysym = len(lsym), C.sym_parse(ystr)
+    out = {'q': q, 'ry': ry, 'lsym': lsym, 'via': None, 'cert': None, 'layers': [], 'D': []}
+    if q >= 3:
+        for s in (0, 1):
+            c = find_cert([], q, ysym, lsym, C.left_slot(lsym, s), C.right_slot(lsym, s + q - 2))
+            if c:
+                out.update(via='shift', cert=(s, c))
+                return out
+    if q >= 2:
+        c = find_cert([], q, ysym, lsym, W.wbase_left(ysym), 'v3')
+        if c:
+            out.update(via='direct', cert=c)
+            return out
+    D, layers = [], []
+    changed = q >= 2
+    while changed and (q - 2) not in D:
+        changed = False
+        for d in range(1, q):
+            if d in D:
+                continue
+            for s in range(q - d):
+                c = find_cert(D, q, ysym, lsym, C.left_slot(lsym, s), C.right_slot(lsym, s + d))
+                if c:
+                    layers.append((d, s, c))
+                    D = S6.close_d(q, D, d)
+                    changed = True
+                    break
+            if (q - 2) in D:
+                break
+    out.update(layers=layers, D=D)
+    if q >= 3 and (q - 2) in D:
+        out.update(via='layers')
+    elif q >= 2 and D:
+        c = find_cert(D, q, ysym, lsym, W.wbase_left(ysym), 'v3')
+        if c:
+            out.update(via='wlayers', cert=c)
+    return out
+
+def certify3(ystr):
+    """certify2 (routes shift / direct / layers / wlayers), then the template-witnessed chain (route 'templates');
+    ok, route, via, cert, layers, witnesses (distinct, first-occurrence order)"""
+    r = S6.certify2(ystr)
+    if r['ok']:
+        out = dict(r)
+        out.update(via=None, witnesses=[])
+        return out
+    rt = certify_templates(ystr)
+    out = dict(r)
+    out.update(rt, route='templates' if rt['via'] else None, ok=rt['via'] is not None, witnesses=[])
+    if out['ok']:
+        mp = {}
+        mc = lambda c: minimise_cert(c, mp)
+        out['layers'] = [(d, s, mc(c)) for d, s, c in rt['layers']]
+        if rt['via'] == 'shift':
+            out['cert'] = (rt['cert'][0], mc(rt['cert'][1]))
+        elif rt['cert'] is not None:
+            out['cert'] = mc(rt['cert'])
+        certs = [c for _, _, c in out['layers']] + ([out['cert'][1]] if rt['via'] == 'shift' else
+                                                     [out['cert']] if out['cert'] is not None else [])
+        ws = []
+        for c in certs:
+            witnesses_of(c, ws)
+        out['witnesses'] = ws
+        if not check_route(ystr, out):
+            raise AssertionError(f"template route rejected by the twin: {ystr}")
+    return out
+
+def classify3(ystr):
+    """Stage 436's classes, with ok:templates tried when certify2 leaves y uncertified"""
+    k = S6.classify2(ystr)
+    if k == 'uncertified' and certify_templates(ystr)['via'] is not None:
+        return 'ok:templates'
+    return k
+
+def census(N, report=None):
+    t = collections.Counter()
+    for n in range(1, N + 1):
+        for y in W.terms(n):
+            t[(n, classify3(y))] += 1
+        if report:
+            report(n, t)
+    return t
+
+# ---- concrete validation (the spike's sanity check: random instances reach a template within N steps) ----
+def instance(T, rnd, heights=(2, 2, 3, 4, 5, 9)):
+    """a random coherent instance of T's core: fresh atoms for the shape holes, one random height per tower hole"""
+    core, tows = T
+    val = {}
+    def sub(t):
+        if isinstance(t, tuple):
+            return ('app', sub(t[1]), sub(t[2]))
+        if t in tows:
+            if t not in val:
+                f, b = tows[t]
+                fv, v = sub(f), sub(b)
+                for _ in range(rnd.choice(heights)):
+                    v = ('app', fv, v)
+                val[t] = v
+            return val[t]
+        return 'a' + t[1:] if is_hole(t) else t
+    return sub(core)
+
+def validate_concrete(Ts, N, trials, rnd):
+    """failures: random instances (2 trailing atoms) of each template that do not reach an instance of Ts in 1..N
+    concrete head steps"""
+    fails = 0
+    for T in Ts:
+        for _ in range(trials):
+            u = A(instance(T, rnd), 'b0', 'b1')
+            good = False
+            for _n in range(N):
+                u = C.sym_head_step(u)
+                if u is None:
+                    break
+                if any(match_template(T2, (u, {})) is not None for T2 in Ts):
+                    good = True
+                    break
+            fails += not good
+    return fails
+
+def offset_mutants(Ts):
+    """the template sets with one tower occurrence of one template wrapped in one more layer (offset + 1)"""
+    out = []
+    for i, (core, tows) in enumerate(Ts):
+        for h, (f, b) in tows.items():
+            out.append(Ts[:i] + [(subst_atom(core, h, A(f, h)), tows)] + Ts[i + 1:])
+    return out
+
+# ---- Lean emission (the shapes Task 3 fixes; pinned in the tests) ----
+def lean_template(T):
+    core, tows = T
+    return (f"⟨{C.lean_sterm(core)}, [" + ", ".join(
+        f"({hole_index(h)}, {C.lean_sterm(f)}, {C.lean_sterm(b)})" for h, (f, b) in tows.items()) + "]⟩")
+
+def lean_witness(w):
+    return (f"⟨{C.lean_list(w['Ts'], lean_template)}, {w['N']}, {w['n0']}, ⟨{w['i']}, by decide⟩, {w['m']}⟩")
+
+def lean_cert(c):
+    tag = c[0]
+    if tag in ('arity', 'hnfVsDiv', 'engShift'):
+        return '.' + tag
+    if tag in ('hnfArg', 'peel'):
+        return f"(.{tag} {c[1]} {lean_cert(c[2])})"
+    if tag == 'ehnfVsDiv':
+        return f"(.ehnfVsDiv {lean_witness(c[1])})"
+    if tag == 'epeel':
+        opt = lambda w: 'none' if w is None else f"(some {lean_witness(w)})"
+        return f"(.epeel {c[1]} {lean_cert(c[2])} {opt(c[3])} {opt(c[4])})"
+    return f"(.{tag} [{', '.join(lean_cert(k) for k in c[1])}])"
+
+def emit_examples(path, ys):
+    raise NotImplementedError("the Lean instance shape of the template route is fixed by Stage 437 Task 3")
+
+# ---- the 567 y uncovered by Stage 436 ----
+def leaves(ystr):
+    return ystr.replace('(', ' ').replace(')', ' ').split().count('S')
+
+def uncovered(N=12):
+    """[(n, y)] with Stage 436's class 'uncertified', terms(n) order, n <= N (slow: the full certify2 census)"""
+    return [(n, y) for n in range(1, N + 1) for y in W.terms(n) if S6.classify2(y) == 'uncertified']
+
+def read_list(path):
+    out = []
+    for line in open(path):
+        line = line.strip()
+        if not line:
+            continue
+        parts = line.split(None, 3)
+        y = parts[3] if len(parts) == 4 and parts[0] in ('A', 'B') else line
+        out.append((leaves(y), y))
+    return out
+
+class Timeout(Exception):
+    pass
+
+def _alarm(sig, frm):
+    raise Timeout()
+
+def wit_summary(w):
+    return {'nT': len(w['Ts']), 'N': w['N'], 'n0': w['n0'], 'm': w['m'],
+            'size': sum(tsize(T[0]) + sum(tsize(f) + tsize(b) for f, b in T[1].values()) for T in w['Ts'])}
+
+def rerun567(start, listpath=None):
+    ys = read_list(listpath) if listpath else uncovered(12)
+    done = set()
+    if os.path.exists(RERUN):
+        for line in open(RERUN):
+            done.add(json.loads(line)['i'])
+    signal.signal(signal.SIGALRM, _alarm)
+    with open(RERUN, 'a') as f:
+        for i in range(start, min(start + CHUNK, len(ys))):
+            if i in done:
+                continue
+            n, y = ys[i]
+            reset_caches()
+            rec = {'i': i, 'y': y, 'n': n}
+            t0 = time.time()
+            signal.alarm(Y_TIMEOUT)
+            try:
+                r = certify3(y)
+                signal.alarm(0)
+                rec.update(q=r['q'], status='ok' if r['ok'] else 'fail', route=r['route'], via=r.get('via'),
+                           witnesses=[wit_summary(w) for w in r['witnesses']])
+            except Timeout:
+                rec.update(status='timeout')
+            except Exception as e:
+                signal.alarm(0)
+                rec.update(status='error', err=repr(e)[:200])
+            signal.alarm(0)
+            rec.update(stats=dict(STATS), sec=round(time.time() - t0, 2),
+                       rss=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20))
+            f.write(json.dumps(rec) + '\n'); f.flush()
+            print(i, rec['status'], rec.get('route'), rec.get('via'), len(rec.get('witnesses', [])), rec['sec'],
+                  rec['rss'], flush=True)
+
+# ---- summary ----
+def dist(xs):
+    xs = sorted(xs)
+    if not xs:
+        return "-"
+    return f"min {xs[0]}, median {xs[len(xs) // 2]}, max {xs[-1]} (n = {len(xs)})"
+
+def summarise_rerun(path=RERUN):
+    recs = {}
+    for line in open(path):
+        r = json.loads(line)
+        recs[r['i']] = r
+    rs = [recs[i] for i in sorted(recs)]
+    print(f"RE-MEASUREMENT of the 567 y uncovered by Stage 436 ({os.path.basename(path)}: {len(rs)} y)")
+    print("  (Stage 436's class 'uncertified' through 12 leaves; certify3 re-runs certify2 first on every y; 12 sequential")
+    print("  chunk processes of 50 y, 60 s per y; strict tower binding, no engine / atom shortcuts, witnesses minimised")
+    print("  and every certificate re-checked by the twin; 'witnesses' = distinct minimised witnesses per y)")
+    st = collections.Counter(r['status'] for r in rs)
+    print(f"  status: {dict(sorted(st.items()))}")
+    anomalies = [r for r in rs if r.get('route') not in (None, 'templates')]
+    print(f"  certified by certify2 already (should be 0): {len(anomalies)}")
+    ok = [r for r in rs if r['status'] == 'ok']
+    for label, sel in (('q = 2', lambda r: r.get('q') == 2), ('q >= 3', lambda r: (r.get('q') or 0) >= 3)):
+        tot = [r for r in rs if sel(r)]
+        print(f"  {label}: certified {sum(1 for r in tot if r['status'] == 'ok')} of {len(tot)}")
+    print(f"  by route (via): {dict(sorted(collections.Counter(r['via'] for r in ok).items()))}")
+    print(f"  by leaves: " + ", ".join(f"{n}: {sum(1 for r in ok if r['n'] == n)} of {sum(1 for r in rs if r['n'] == n)}"
+                                       for n in sorted(set(r['n'] for r in rs))))
+    print(f"  witnesses per certified y: {dict(sorted(collections.Counter(len(r['witnesses']) for r in ok).items()))}")
+    ws = [w for r in ok for w in r['witnesses']]
+    print(f"  template-set sizes |Ts| per witness use: {dict(sorted(collections.Counter(w['nT'] for w in ws).items()))}")
+    print(f"  N per witness use: {dist([w['N'] for w in ws])}")
+    print(f"  |Ts| x N per witness use: {dist([w['nT'] * w['N'] for w in ws])}")
+    print(f"  entry n0 per witness use: {dist([w['n0'] for w in ws])}")
+    print(f"  sum |Ts| x N per certified y: {dist([sum(w['nT'] * w['N'] for w in r['witnesses']) for r in ok])}")
+    stats = collections.Counter()
+    for r in rs:
+        stats.update(r.get('stats', {}))
+    print(f"  oracle activity (summed): {dict(sorted(stats.items()))}")
+    print(f"  seconds per y: {dist([r['sec'] for r in rs])}; peak RSS (MB) per chunk process: max {max(r['rss'] for r in rs)}")
+    gain = len(ok)
+    print(f"CENSUS (<= 12 leaves): Stage 436 32,534 + templates {gain} = {32534 + gain:,} of 33,101 "
+          f"({100 * (32534 + gain) / 33101:.2f} %); uncovered {33101 - 32534 - gain}")
+
+def main():
+    yt = C.ys_table()
+    print(f"{len(yt)} distinct trailing arguments over {sum(n for _, n in yt)} open terms (certify3 routes)")
+    routes = collections.Counter()
+    for i, (ystr, n) in enumerate(yt):
+        r = certify3(ystr)
+        routes[r['route']] += 1
+    print(f"routes: {dict(sorted(routes.items(), key=lambda kv: str(kv[0])))}")
+    print("template-route examples (certify2 fails; certify3 succeeds):")
+    for ystr in Y_TEMPLATES:
+        reset_caches()
+        r = certify3(ystr)
+        print(f"  q={r['q']} route {r['route']} via {r['via']} witnesses {len(r['witnesses'])} {ystr}")
+        for w in r['witnesses']:
+            print(f"    witness |Ts| = {len(w['Ts'])} N = {w['N']} n0 = {w['n0']} m = {w['m']}")
+    if os.path.exists(RERUN):
+        summarise_rerun()
+
+if __name__ == '__main__':
+    if len(sys.argv) >= 3 and sys.argv[1] == 'census':
+        census(int(sys.argv[2]), lambda n, t: print(
+            f"n={n:2d} {dict(sorted((k, v) for (m, k), v in t.items() if m == n))}", flush=True))
+    elif len(sys.argv) >= 3 and sys.argv[1] == 'rerun567':
+        rerun567(int(sys.argv[2]), sys.argv[3] if len(sys.argv) >= 4 else None)
+    elif len(sys.argv) >= 3 and sys.argv[1] == 'emit-examples':
+        emit_examples(sys.argv[2], sys.argv[3:])
+    else:
+        main()
