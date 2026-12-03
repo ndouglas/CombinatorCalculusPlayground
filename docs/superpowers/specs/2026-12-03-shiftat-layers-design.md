@@ -136,7 +136,7 @@ for the write-up, never in tests. The generated instance files build in the Stag
 `saw2_shift` (Stage 435) is `ShiftAt y (q − 2)` proved from one slot certificate; `saw2_wreading`'s base case needs
 exactly `ShiftAt y (q − 2)`. The two closure lemmas are the two sound rules: `shiftAt_add_q` is the "count modulo
 `q`" of engShift, `shiftAt_symm` is R2 (a distance-`2` certificate gives `ShiftAt 2`, hence `ShiftAt (q − 2)`). The
-residue `0` is genuinely false (`saw2F_round`: `F(j+1, b, y) ~ F(j, b, y) · l`), so `closeD` never inserts `0` or
+residue `0` is genuinely false (`ShiftAt y 0` fails by reflexivity, `j = j'`, `b = b'`, `ds = []`; and `saw2F_round`, `F(j+1, b, y) ~ F(j, b, y) · l`, refutes `ShiftAt y q`), so `closeD` never inserts `0` or
 `q`, and `engShift` requires the residue to be in `D`.
 
 ### 2. Soundness of `engShift` under `σc`

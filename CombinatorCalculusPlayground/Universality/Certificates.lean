@@ -885,7 +885,8 @@ theorem layer_sound {y : Term} {lsym : List STerm} {q : Nat} (hR : Layer2Round y
 
 /-- **The layered checker is sound**: from proved distances `D`, a checked list of layers proves
 `ShiftAt y (q − 2)` (induction on the layers; each layer by `layer_sound` at the current `D`, then
-`closeD_sound`). -/
+`closeD_sound`). The `1 ≤ d` / `d ≤ q − 1` guards in `checkLayers` are search hygiene (kept to match the Python twin), not
+soundness conditions. -/
 theorem checkLayers_sound {y : Term} {lsym : List STerm} {q : Nat} (hR : Layer2Round y (lOf lsym) q)
     (ysym : STerm) (hy : ysym.maxVar = 0) (hy' : subst (fun _ => S) ysym = y)
     (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2) :
@@ -935,7 +936,8 @@ def checkLayersW (ysym : STerm) (lsym : List STerm) (q : Nat) :
 
 /-- **The layered W-base checker is sound**: from proved distances `D`, the layers prove their
 distances (`layer_sound`, `closeD_sound`) and the final certificate gives `Layer2Slots`
-(`Layer2Slots.ofWCertD` under the final `D`). -/
+(`Layer2Slots.ofWCertD` under the final `D`). The `1 ≤ d` / `d ≤ q − 1` guards are search hygiene (kept to match
+the Python twin), not soundness conditions. -/
 theorem checkLayersW_sound {y : Term} {lsym : List STerm} {q : Nat} (hR : Layer2Round y (lOf lsym) q)
     (ysym : STerm) (hy : ysym.maxVar = 0) (hy' : subst (fun _ => S) ysym = y)
     (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2) (c : Cert) :
@@ -983,6 +985,9 @@ example : checkLayersW q2Sym q2Lsym 2 [] [(1, 0, q2Layer)] q2Cert = true := by d
 example : checkLayersW q2Sym q2Lsym 2 [] [] q2Cert = false := by decide
 example : checkLayersW q2Sym q2Lsym 2 [] [(0, 0, q2Layer)] q2Cert = false := by decide
 example : checkLayersW q2Sym q2Lsym 2 [] [(2, 0, q2Layer)] q2Cert = false := by decide
+-- mutant: the final engShift leaf replaced by hnfVsDiv must be rejected
+private def q2CertBad : Cert := .unfoldR [(.peel 1 (.peel 0 (.peel 1 (.peel 1 .hnfVsDiv))))]
+example : checkLayersW q2Sym q2Lsym 2 [] [(1, 0, q2Layer)] q2CertBad = false := by decide
 end
 
 /-! ## Per-term instances

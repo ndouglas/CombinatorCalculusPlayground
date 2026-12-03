@@ -184,7 +184,7 @@ def check_layers_w(ysym, lsym, q, certs, c, D=None):
     return check_cert(D, q, ysym, lsym, CERT_FUEL, W.wbase_left(ysym), 'v3', c)
 
 def certify_layers(ystr, max_q=None):
-    """the layered fixpoint search (any q >= 2): grow D one distance at a time until a full pass adds nothing.
+    """the layered fixpoint search (any q >= 2): grow D one distance at a time until a full pass adds nothing or `q - 2 in D`.
     route 'layers' iff q - 2 in D (q >= 3); otherwise route 'wlayers' iff the direct W-base pair has a certificate
     under the final D (Lean checkLayersW; the only route for q = 2).  ok iff a route was found.
     max_q (optional) skips the search for q > max_q (ok False, 'skipped' True)."""
@@ -252,24 +252,25 @@ def census(N, report=None):
     return t
 
 def scan_examples(nmin=5, nmax=10, max_q=12):
-    """(y_sym, [y_eng ...]): the first layers-only y via closure alone, the first two via engShift (q <= max_q;
-    route layers only — Task 3's three examples; the wlayers example Y_Q2 was found by a separate scan)"""
-    ysym_, yeng = None, []
+    """(y_sym, [y_eng ...], y_w): the first layers-only y via closure alone, the first two via engShift, and the
+    first y of route wlayers (q <= max_q) -- Task 3's three examples and Y_Q2"""
+    ysym_, yeng, yw = None, [], None
     for n in range(nmin, nmax + 1):
         for y in W.terms(n):
             if W.classify(y) != 'uncertified':
                 continue
             r = certify_layers(y, max_q=max_q)
-            if r['route'] != 'layers':
-                continue
-            eng = any(has_engshift(c) for _, _, c in r['layers'])
-            if eng and len(yeng) < 2:
-                yeng.append(y)
-            elif not eng and ysym_ is None:
-                ysym_ = y
-            if ysym_ is not None and len(yeng) == 2:
-                return ysym_, yeng
-    return ysym_, yeng
+            if r['route'] == 'wlayers':
+                yw = yw or y
+            elif r['route'] == 'layers':
+                eng = any(has_engshift(c) for _, _, c in r['layers'])
+                if eng and len(yeng) < 2:
+                    yeng.append(y)
+                elif not eng and ysym_ is None:
+                    ysym_ = y
+            if ysym_ is not None and len(yeng) == 2 and yw is not None:
+                return ysym_, yeng, yw
+    return ysym_, yeng, yw
 
 # ---- Lean emission ----
 def lean_cert(c):

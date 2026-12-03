@@ -1547,12 +1547,12 @@ round-property `y` are covered (98.3 %, was 97.6 %), 567 remain. No term of rows
 
 | Lean | what it is |
 |---|---|
-| `ShiftAt y d` | the shift property above; `0` is never a shift (`saw2F_round`: an engine is convertible with the previous engine applied to its block) |
+| `ShiftAt y d` | the shift property above; `ShiftAt y 0` is false by reflexivity (`j = j'`, `b = b'`, `ds = []`), and `saw2F_round` (an engine is convertible with the previous engine applied to its block) refutes `ShiftAt y q`; together they are why residue `0` never enters `D` |
 | `shiftAt_of_mismatch` | one slot pair at `s`, `s + d` (`s + d < q`) that never joins **on engines** gives `ShiftAt y d` — Stage 435's `saw2_shift` argument for any `d`; `hmis` is stated over engines only (the old ∀ `Z Z'` form implies it), because `engShift` is sound only under the engine valuation |
 | `shiftAt_add_q` | `ShiftAt y d → ShiftAt y (d + q)`: round `Z` once and peel, leaving `Z₁ ~ Z' · take d ds` |
 | `shiftAt_symm` (R2) | `ShiftAt y d → 0 < d → d < q → ShiftAt y (q − d)`, by ONE round (not the two of the design): from `Z ~ Z' · ds'` with `|ds'| = q − d`, round `Z` once and peel, leaving `Z' ~ Z₁ · take d l₁`, refuted by `ShiftAt y d` (the `0 < d` hypothesis is unused) |
 | `shiftAt_add_mul`, `shiftAt_of_mod` | iterated `shiftAt_add_q`: `ShiftAt y d` and `k % q = d` give `ShiftAt y k` |
-| `Layer2Slots.ofShiftAt` (`3 ≤ q`) | the Stage 435 base-case argument up to `Z ~ Z' · take (q − 2) l'`, ending in `ShiftAt y (q − 2)`; `saw2_shift` and `Layer2Slots.ofShift` are restated through it (signatures unchanged, `saw2_shift` an alias) |
+| `Layer2Slots.ofShiftAt` (`3 ≤ q`) | the Stage 435 base-case argument up to `Z ~ Z' · take (q − 2) l'`, ending in `ShiftAt y (q − 2)`; `saw2_shift` and `Layer2Slots.ofShift` are restated through it (signatures unchanged, `saw2_shift` a wrapper: a theorem with its own statement, proved by `shiftAt_of_mismatch`) |
 
 R2 is `shiftAt_symm`: a distance-`2` certificate gives `ShiftAt y 2`, hence `ShiftAt y (q − 2)`.
 
