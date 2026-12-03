@@ -792,12 +792,34 @@ theorem not_joinable_engines (hd : ShiftAt y d) {j b j' b' : Nat} (hb : 1 ≤ b)
 
 end
 
-/-- Under the engine valuation, the engine atoms `var 0`, `var 1` are engines of cycle index `≥ 1`. -/
-theorem σc_engine {y : Term} {j b j' b' : Nat} (hb : 1 ≤ b) (hb' : 1 ≤ b') (h : Nat) (hh : h < 2) :
-    ∃ j₀ b₀, 1 ≤ b₀ ∧ σc y b b' (saw2F j b y) (saw2F j' b' y) h = saw2F j₀ b₀ y := by
+/-- Under the engine valuation, the engine atoms `var 0`, `var 1` are engines of cycle index `≥ 1`
+(the W-atom tower heights `B`, `B'` are independent of the engines'). -/
+theorem σc_engine {y : Term} {B B' j b j' b' : Nat} (hb : 1 ≤ b) (hb' : 1 ≤ b') (h : Nat) (hh : h < 2) :
+    ∃ j₀ b₀, 1 ≤ b₀ ∧ σc y B B' (saw2F j b y) (saw2F j' b' y) h = saw2F j₀ b₀ y := by
   match h, hh with
   | 0, _ => exact ⟨j, b, hb, rfl⟩
   | 1, _ => exact ⟨j', b', hb', rfl⟩
+
+/-- **The checker is sound under an engine valuation** `σc y B B' (saw2F j b y) (saw2F j' b' y)` with
+W-atom tower heights `B, B' ≥ 1` independent of the engines' cycle indices `b, b' ≥ 1`, for any list
+`D` of proved shift distances: `engShift` is discharged by `not_joinable_engines`. -/
+theorem checkCert_sound_eng_gen {y : Term} {lsym : List STerm} {q : Nat} (hR : Layer2Round y (lOf lsym) q)
+    (ysym : STerm) (hy : ysym.maxVar = 0) (hy' : subst (fun _ => S) ysym = y)
+    (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2) (D : List Nat) (hD : ∀ d ∈ D, ShiftAt y d)
+    (fuel : Nat) (c : Cert) (x x' : STerm) (hc : checkCert D q ysym lsym fuel x x' c = true)
+    (B B' : Nat) (hB : 1 ≤ B) (hB' : 1 ≤ B') (j b j' b' : Nat) (hb : 1 ≤ b) (hb' : 1 ≤ b') :
+    ¬ Joinable (subst (σc y B B' (saw2F j b y) (saw2F j' b' y)) x)
+      (subst (σc y B B' (saw2F j b y) (saw2F j' b' y)) x') := by
+  refine checkCert_sound_gen
+    (σc_noHnf hR (saw2F_noHnf hR j b) (saw2F_noHnf hR j' b') (saw2F_kfree j b hR.kfree)
+      (saw2F_kfree j' b' hR.kfree))
+    (σc_kfree hR (saw2F_kfree j b hR.kfree) (saw2F_kfree j' b' hR.kfree))
+    (σc_unfold hR hy hy' hlv (fun _ _ => rfl) hB hB') ?_ _ c (Nat.lt_succ_self _) fuel x x' hc
+  intro d hd h h' as as' hh hh' hk
+  obtain ⟨j₀, b₀, hb₀, e₀⟩ := σc_engine (y := y) (B := B) (B' := B') (j := j) (j' := j') hb hb' h hh
+  obtain ⟨j₁, b₁, hb₁, e₁⟩ := σc_engine (y := y) (B := B) (B' := B') (j := j) (j' := j') hb hb' h' hh'
+  rw [e₀, e₁]
+  exact not_joinable_engines hR (hD d hd) hb₀ hb₁ as as' hk
 
 /-- **The checker is sound under the engine valuation** for any list `D` of proved shift distances:
 `engShift` is discharged by `not_joinable_engines` (`σc` maps `var 0`, `var 1` to the engines). -/
@@ -807,17 +829,8 @@ theorem checkCert_sound_eng {y : Term} {lsym : List STerm} {q : Nat} (hR : Layer
     (fuel : Nat) (c : Cert) (x x' : STerm) (hc : checkCert D q ysym lsym fuel x x' c = true)
     (j b j' b' : Nat) (hb : 1 ≤ b) (hb' : 1 ≤ b') :
     ¬ Joinable (subst (σc y b b' (saw2F j b y) (saw2F j' b' y)) x)
-      (subst (σc y b b' (saw2F j b y) (saw2F j' b' y)) x') := by
-  refine checkCert_sound_gen
-    (σc_noHnf hR (saw2F_noHnf hR j b) (saw2F_noHnf hR j' b') (saw2F_kfree j b hR.kfree)
-      (saw2F_kfree j' b' hR.kfree))
-    (σc_kfree hR (saw2F_kfree j b hR.kfree) (saw2F_kfree j' b' hR.kfree))
-    (σc_unfold hR hy hy' hlv (fun _ _ => rfl) hb hb') ?_ _ c (Nat.lt_succ_self _) fuel x x' hc
-  intro d hd h h' as as' hh hh' hk
-  obtain ⟨j₀, b₀, hb₀, e₀⟩ := σc_engine (y := y) (j := j) (j' := j') hb hb' h hh
-  obtain ⟨j₁, b₁, hb₁, e₁⟩ := σc_engine (y := y) (j := j) (j' := j') hb hb' h' hh'
-  rw [e₀, e₁]
-  exact not_joinable_engines hR (hD d hd) hb₀ hb₁ as as' hk
+      (subst (σc y b b' (saw2F j b y) (saw2F j' b' y)) x') :=
+  checkCert_sound_eng_gen hR ysym hy hy' hlv D hD fuel c x x' hc b b' hb hb' j b j' b' hb hb'
 
 /-- Insert a distance `e` into `D` when `1 ≤ e < q` and `e ∉ D`. -/
 def insD (q : Nat) (D : List Nat) (e : Nat) : List Nat :=
@@ -859,9 +872,20 @@ def checkLayers (ysym : STerm) (lsym : List STerm) (q : Nat) : List Nat → List
       checkCert D q ysym lsym 7 (leftSlot lsym s) (rightSlot lsym (s + d)) c) &&
       checkLayers ysym lsym q (closeD q D d) rest
 
+/-- **One layer is sound**: with proved distances `D`, a certificate refuting slot `s` against slot
+`s + d` (`s + d < q`) proves `ShiftAt y d` (`shiftAt_of_mismatch`, `checkCert_sound_eng` at `D`). -/
+theorem layer_sound {y : Term} {lsym : List STerm} {q : Nat} (hR : Layer2Round y (lOf lsym) q)
+    (ysym : STerm) (hy : ysym.maxVar = 0) (hy' : subst (fun _ => S) ysym = y)
+    (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2) {D : List Nat} (hD : ∀ e ∈ D, ShiftAt y e) {d s : Nat} {c : Cert}
+    (hs : s + d < q) (hc : checkCert D q ysym lsym 7 (leftSlot lsym s) (rightSlot lsym (s + d)) c = true) :
+    ShiftAt y d :=
+  shiftAt_of_mismatch hR s d hs fun j b j' b' hb hb' => by
+    have h := checkCert_sound_eng hR ysym hy hy' hlv D hD 7 c _ _ hc j b j' b' hb hb'
+    rwa [leftSlot_subst hlv, rightSlot_subst hlv] at h
+
 /-- **The layered checker is sound**: from proved distances `D`, a checked list of layers proves
-`ShiftAt y (q − 2)` (induction on the layers; each layer by `shiftAt_of_mismatch` and
-`checkCert_sound_eng` at the current `D`, then `closeD_sound`). -/
+`ShiftAt y (q − 2)` (induction on the layers; each layer by `layer_sound` at the current `D`, then
+`closeD_sound`). -/
 theorem checkLayers_sound {y : Term} {lsym : List STerm} {q : Nat} (hR : Layer2Round y (lOf lsym) q)
     (ysym : STerm) (hy : ysym.maxVar = 0) (hy' : subst (fun _ => S) ysym = y)
     (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2) :
@@ -873,9 +897,7 @@ theorem checkLayers_sound {y : Term} {lsym : List STerm} {q : Nat} (hR : Layer2R
   | (d, s, c) :: rest, D, hD, hc => by
     simp only [checkLayers, Bool.and_eq_true, decide_eq_true_eq] at hc
     obtain ⟨⟨⟨⟨-, -⟩, hs⟩, hcc⟩, hrest⟩ := hc
-    have hd : ShiftAt y d := shiftAt_of_mismatch hR s d hs fun j b j' b' hb hb' => by
-      have h := checkCert_sound_eng hR ysym hy hy' hlv D hD 7 c _ _ hcc j b j' b' hb hb'
-      rwa [leftSlot_subst hlv, rightSlot_subst hlv] at h
+    have hd : ShiftAt y d := layer_sound hR ysym hy hy' hlv hD hs hcc
     exact checkLayers_sound hR ysym hy hy' hlv rest _ (closeD_sound hR hD hd) hrest
 
 /-- **`Layer2Slots` from layered certificates** (`q ≥ 3`): the layers prove `ShiftAt y (q − 2)`
@@ -887,6 +909,55 @@ theorem Layer2Slots.ofLayers {y : Term} {lsym : List STerm} {q : Nat} (hR : Laye
   Layer2Slots.ofShiftAt hR hq
     (checkLayers_sound hR ysym hy hy' hlv certs [] (fun _ h => absurd h List.not_mem_nil) hc)
 
+/-- **`Layer2Slots` from a direct W-base certificate under proved distances `D`** (any `q`): as
+`Layer2Slots.ofWCert`, with `engShift` available. The valuation is the engine valuation with
+W-atom heights `B = B' = 1` (`var 3 ↦ W(1, y, Z')`) and engines `Z = saw2F j b y`, `Z' = saw2F j' b' y`
+of any cycle indices `b, b' ≥ 1` (`checkCert_sound_eng_gen`). -/
+theorem Layer2Slots.ofWCertD {y : Term} {lsym : List STerm} {q : Nat} (hR : Layer2Round y (lOf lsym) q)
+    (ysym : STerm) (hy : ysym.maxVar = 0) (hy' : subst (fun _ => S) ysym = y)
+    (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2) {D : List Nat} (hD : ∀ e ∈ D, ShiftAt y e) (c : Cert)
+    (hc : checkCert D q ysym lsym 7 (wbaseLeft ysym) (.var 3) c = true) : Layer2Slots y (lOf lsym) q where
+  wbase j b j' b' hb hb' h := by
+    have hn := checkCert_sound_eng_gen hR ysym hy hy' hlv D hD 7 c _ _ hc 1 1 (Nat.le_refl 1)
+      (Nat.le_refl 1) j b j' b' hb hb'
+    rw [wbaseLeft_subst hy hy'] at hn
+    exact hn ((Joinable.of_steps (saw2W_zero y _).steps).symm.trans h)
+
+/-- **The layered W-base checker**: the layers `(d, s, c')` as in `checkLayers` (each grows `D` by
+`closeD`), then the direct W-base pair `(wbaseLeft ysym, var 3)` refuted by `c` under the final `D`. -/
+def checkLayersW (ysym : STerm) (lsym : List STerm) (q : Nat) :
+    List Nat → List (Nat × Nat × Cert) → Cert → Bool
+  | D, [], c => checkCert D q ysym lsym 7 (wbaseLeft ysym) (.var 3) c
+  | D, (d, s, c') :: rest, c =>
+    (decide (1 ≤ d) && decide (d ≤ q - 1) && decide (s + d < q) &&
+      checkCert D q ysym lsym 7 (leftSlot lsym s) (rightSlot lsym (s + d)) c') &&
+      checkLayersW ysym lsym q (closeD q D d) rest c
+
+/-- **The layered W-base checker is sound**: from proved distances `D`, the layers prove their
+distances (`layer_sound`, `closeD_sound`) and the final certificate gives `Layer2Slots`
+(`Layer2Slots.ofWCertD` under the final `D`). -/
+theorem checkLayersW_sound {y : Term} {lsym : List STerm} {q : Nat} (hR : Layer2Round y (lOf lsym) q)
+    (ysym : STerm) (hy : ysym.maxVar = 0) (hy' : subst (fun _ => S) ysym = y)
+    (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2) (c : Cert) :
+    ∀ (certs : List (Nat × Nat × Cert)) (D : List Nat), (∀ e ∈ D, ShiftAt y e) →
+      checkLayersW ysym lsym q D certs c = true → Layer2Slots y (lOf lsym) q
+  | [], D, hD, hc => by
+    simp only [checkLayersW] at hc
+    exact Layer2Slots.ofWCertD hR ysym hy hy' hlv hD c hc
+  | (d, s, c') :: rest, D, hD, hc => by
+    simp only [checkLayersW, Bool.and_eq_true, decide_eq_true_eq] at hc
+    obtain ⟨⟨⟨⟨-, -⟩, hs⟩, hcc⟩, hrest⟩ := hc
+    have hd : ShiftAt y d := layer_sound hR ysym hy hy' hlv hD hs hcc
+    exact checkLayersW_sound hR ysym hy hy' hlv c rest _ (closeD_sound hR hD hd) hrest
+
+/-- **`Layer2Slots` from layered W-base certificates** (any `q`, in particular `q = 2`, whose only
+distance is `1`): `checkLayersW` from no distances (`checkLayersW_sound`). -/
+theorem Layer2Slots.ofWLayers {y : Term} {lsym : List STerm} {q : Nat} (hR : Layer2Round y (lOf lsym) q)
+    (ysym : STerm) (hy : ysym.maxVar = 0) (hy' : subst (fun _ => S) ysym = y)
+    (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2) (certs : List (Nat × Nat × Cert)) (c : Cert)
+    (hc : checkLayersW ysym lsym q [] certs c = true) : Layer2Slots y (lOf lsym) q :=
+  checkLayersW_sound hR ysym hy hy' hlv c certs [] (fun _ h => absurd h List.not_mem_nil) hc
+
 -- Smoke tests (the hold-out round `holdSym`/`holdLsym` above): its `d = 1` shift certificate (slot 0
 -- against slot 1) as a one-layer certificate proves `q − 2 = 1`; no layers, or a layer at distance
 -- `0`, prove nothing; `closeD` adds `d` and `q − d` once each.
@@ -897,6 +968,21 @@ example : checkLayers holdSym holdLsym 3 [] [(0, 0, .unfoldL [(.peel 0 .hnfVsDiv
 example : closeD 5 [] 2 = [2, 3] := by decide
 example : closeD 5 [3] 2 = [3, 2] := by decide
 example : closeD 4 [] 2 = [2] := by decide
+end
+
+-- Smoke tests (Task 3b, the `q = 2` round of `S S (S S S (S (S S)) S)`, `yL03` of
+-- `Universality/Sawtooth2Layers.lean`): its `d = 1` layer gives `D = [1]`, under which the direct W-base
+-- certificate (an `engShift` leaf) is accepted; without the layer (`D = []`), or with the layer at
+-- distance `0` or `2 = q`, it is rejected.
+section
+private def q2Sym : STerm := .app (.app .S .S) (.app (.app (.app (.app .S .S) .S) (.app .S (.app .S .S))) .S)
+private def q2Lsym : List STerm := [(.var 1), (.app (.app (.app (.app (.app (.app .S .S) .S) (.app .S (.app .S .S))) .S) (.var 0)) (.var 1))]
+private def q2Layer : Cert := .unfoldL [(.peel 0 (.unfoldL [(.peel 1 (.peel 0 .hnfVsDiv)), (.peel 1 (.peel 0 .hnfVsDiv))]))]
+private def q2Cert : Cert := .unfoldR [(.peel 1 (.peel 0 (.peel 1 (.peel 1 .engShift))))]
+example : checkLayersW q2Sym q2Lsym 2 [] [(1, 0, q2Layer)] q2Cert = true := by decide
+example : checkLayersW q2Sym q2Lsym 2 [] [] q2Cert = false := by decide
+example : checkLayersW q2Sym q2Lsym 2 [] [(0, 0, q2Layer)] q2Cert = false := by decide
+example : checkLayersW q2Sym q2Lsym 2 [] [(2, 0, q2Layer)] q2Cert = false := by decide
 end
 
 /-! ## Per-term instances

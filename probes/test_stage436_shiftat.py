@@ -17,6 +17,9 @@ def unfrozen():
 Y_SYM = 'S (S S S) (S (S S)) (S (S S))'      # q = 6: layers d = 1, 2 close D to [1, 5, 2, 4] (q - 2 = 4)
 Y_ENG1 = 'S S (S S) (S S) (S (S S) S)'       # q = 4: d = 1, then d = 2 using engShift at residues in [1, 3]
 Y_ENG2 = 'S S S S (S S) (S (S S) S)'
+# the first q = 2 y (terms(n) order, n = 5 .. 10) certified by the wlayers route only: the layer d = 1 gives D = [1],
+# then the direct W-base pair is refuted with engShift
+Y_Q2 = 'S S (S S S (S (S S)) S)'
 
 def has_engshift(c):
     if c == ('engShift',):
@@ -38,7 +41,7 @@ def test_forty_census_y_unchanged():
         assert r2['ok'] and r2['route'] in ('shift', 'direct') and r2['route'] == r1['route']
 
 def test_symmetry_only_y():
-    assert T.EXAMPLES == [Y_SYM, Y_ENG1, Y_ENG2]
+    assert T.EXAMPLES == [Y_SYM, Y_ENG1, Y_ENG2, Y_Q2]
     assert not W.certify1(Y_SYM)['ok']
     r = T.certify2(Y_SYM)
     assert r['ok'] and r['route'] == 'layers'
@@ -91,3 +94,27 @@ def test_census_classes_small():
     unc2 = sum(v for (n, k), v in t2.items() if k == 'uncertified')
     assert unc1 == unc2 + layers
     assert layers == 0 and unc1 == 0          # every y <= 7 leaves is already decided by Stage 435's classes
+
+def test_wlayers_q2_y():
+    assert not W.certify1(Y_Q2)["ok"]
+    r = T.certify2(Y_Q2)
+    assert r["ok"] and r["route"] == "wlayers" and r["q"] == 2
+    assert [(d, s) for d, s, _ in r["layers"]] == [(1, 0)] and r["D"] == [1]
+    assert has_engshift(r["cert"])
+
+def test_wlayers_twin_rejects():
+    r = T.certify2(Y_Q2)
+    ysym, lsym, q, layers, c = C.sym_parse(Y_Q2), r["lsym"], r["q"], r["layers"], r["cert"]
+    assert T.check_layers_w(ysym, lsym, q, layers, c)
+    # the direct certificate needs D = [1]: rejected under D = [] (no layers, or checkCert directly)
+    assert not T.check_layers_w(ysym, lsym, q, [], c)
+    assert not T.check_cert([], q, ysym, lsym, T.CERT_FUEL, W.wbase_left(ysym), "v3", c)
+    d, s, c1 = layers[0]
+    assert not T.check_layers_w(ysym, lsym, q, [(d + 1, s, c1)], c)     # d > q - 1
+    assert not T.check_layers_w(ysym, lsym, q, [(0, s, c1)], c)         # d = 0
+    assert not T.check_layers_w(ysym, lsym, q, [(d, s + 1, c1)], c)     # s + d = q
+
+def test_wlayers_classify():
+    assert T.classify2(Y_Q2) == "ok:wlayers"
+    for y in (Y_SYM, Y_ENG1, Y_ENG2):                  # q >= 3 with q - 2 in D: the layers route is unchanged
+        assert T.classify2(y) == "ok:layers" and T.certify2(y)["route"] == "layers"

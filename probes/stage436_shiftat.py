@@ -5,10 +5,11 @@
 # when q - 2 ends up in D.  check_cert / _search / find_cert are COPIES of probes/stage434_certs.py's with the D, q
 # parameters and the engShift clause (checked before the fuel == 0 return, as in Lean); check_layers / close_d are the
 # twins of Lean checkLayers / closeD (Universality/Certificates.lean).  certify2: Stage 435's certify1 first (routes
-# shift / direct), then certify_layers (route layers).
+# shift / direct), then certify_layers (route layers; else route wlayers: the direct W-base pair under the final D,
+# check_layers_w = Lean checkLayersW — the q = 2 route, Task 3b).
 # Usage: python3 probes/stage436_shiftat.py                     -> summary on stdout (committed as probes/stage436_shiftat.out)
-#        python3 probes/stage436_shiftat.py census N            -> y-census through N leaves (classes incl. ok:layers)
-#        python3 probes/stage436_shiftat.py emit-examples PATH  -> the Lean file of the three layered examples
+#        python3 probes/stage436_shiftat.py census N            -> y-census through N leaves (classes incl. ok:layers, ok:wlayers)
+#        python3 probes/stage436_shiftat.py emit-examples PATH  -> the Lean file of the four layered examples
 import os, sys, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import stage434_certs as C
@@ -23,7 +24,10 @@ CERT_FUEL = C.CERT_FUEL     # Lean checkLayers checks every layer at fuel 7
 Y_SYM = 'S (S S S) (S (S S)) (S (S S))'
 Y_ENG1 = 'S S (S S) (S S) (S (S S) S)'
 Y_ENG2 = 'S S S S (S S) (S (S S) S)'
-EXAMPLES = [Y_SYM, Y_ENG1, Y_ENG2]
+# Task 3b: the first q = 2 y (terms(n) order, n = 5 ..) with certify1 failing and route wlayers (layer d = 1 gives
+# D = [1]; the direct W-base certificate uses engShift)
+Y_Q2 = 'S S (S S S (S (S S)) S)'
+EXAMPLES = [Y_SYM, Y_ENG1, Y_ENG2, Y_Q2]
 
 def residue(n, q):
     """Lean n % q (n % 0 = n)"""
@@ -168,15 +172,28 @@ def check_layers(ysym, lsym, q, certs, D=None):
         D = close_d(q, D, d)
     return (q - 2) in D
 
+def check_layers_w(ysym, lsym, q, certs, c, D=None):
+    """Python twin of Lean checkLayersW ysym lsym q D certs c (D = [] by default): the layers as in check_layers,
+    then the direct W-base pair (wbase_left(ysym), v3) refuted by c under the final D"""
+    D = [] if D is None else D
+    for d, s, c1 in certs:
+        if not (1 <= d <= q - 1 and s + d < q
+                and check_cert(D, q, ysym, lsym, CERT_FUEL, C.left_slot(lsym, s), C.right_slot(lsym, s + d), c1)):
+            return False
+        D = close_d(q, D, d)
+    return check_cert(D, q, ysym, lsym, CERT_FUEL, W.wbase_left(ysym), 'v3', c)
+
 def certify_layers(ystr, max_q=None):
-    """the layered fixpoint search: grow D one distance at a time until a full pass adds nothing; ok iff q - 2 in D.
+    """the layered fixpoint search (any q >= 2): grow D one distance at a time until a full pass adds nothing.
+    route 'layers' iff q - 2 in D (q >= 3); otherwise route 'wlayers' iff the direct W-base pair has a certificate
+    under the final D (Lean checkLayersW; the only route for q = 2).  ok iff a route was found.
     max_q (optional) skips the search for q > max_q (ok False, 'skipped' True)."""
     ry, lsym = C.sym_round(ystr)
     q = len(lsym)
     ysym = C.sym_parse(ystr)
     D, layers = [], []
     skipped = max_q is not None and q > max_q
-    if q >= 3 and not skipped:
+    if q >= 2 and not skipped:
         changed = True
         while changed and (q - 2) not in D:
             changed = False
@@ -192,26 +209,37 @@ def certify_layers(ystr, max_q=None):
                         break
                 if (q - 2) in D:
                     break
-    ok = q >= 3 and (q - 2) in D
-    if ok and not check_layers(ysym, lsym, q, layers):
-        raise AssertionError(f"layered search produced layers the checker rejects: {ystr} {layers}")
-    return {'q': q, 'ry': ry, 'lsym': lsym, 'layers': layers, 'D': D, 'ok': ok, 'skipped': skipped}
+    route, cert = None, None
+    if q >= 3 and (q - 2) in D:
+        route = 'layers'
+        if not check_layers(ysym, lsym, q, layers):
+            raise AssertionError(f"layered search produced layers the checker rejects: {ystr} {layers}")
+    elif q >= 2 and not skipped and D:      # with D = [] this is certify1's direct search, which already failed
+        cert = find_cert(D, q, ysym, lsym, W.wbase_left(ysym), 'v3')
+        if cert:
+            route = 'wlayers'
+            if not check_layers_w(ysym, lsym, q, layers, cert):
+                raise AssertionError(f"wlayers search produced a certificate the checker rejects: {ystr} {layers} {cert}")
+    return {'q': q, 'ry': ry, 'lsym': lsym, 'layers': layers, 'D': D, 'route': route, 'cert': cert,
+            'ok': route is not None, 'skipped': skipped}
 
 def certify2(ystr):
-    """certify1 (routes shift / direct), then the layered search (route layers)"""
+    """certify1 (routes shift / direct), then the layered search (routes layers / wlayers)"""
     r = W.certify1(ystr)
     if r['ok']:
         return dict(r)
     rl = certify_layers(ystr)
     out = dict(r)
-    out.update(layers=rl['layers'], D=rl['D'], ok=rl['ok'], route='layers' if rl['ok'] else None)
+    out.update(layers=rl['layers'], D=rl['D'], ok=rl['ok'], route=rl['route'], cert=rl['cert'])
     return out
 
 def classify2(ystr):
-    """Stage 435's classes, with ok:layers tried when certify1 leaves y uncertified"""
+    """Stage 435's classes, with ok:layers / ok:wlayers tried when certify1 leaves y uncertified"""
     k = W.classify(ystr)
-    if k == 'uncertified' and certify_layers(ystr)['ok']:
-        return 'ok:layers'
+    if k == 'uncertified':
+        r = certify_layers(ystr)
+        if r['ok']:
+            return f"ok:{r['route']}"
     return k
 
 def census(N, report=None):
@@ -224,14 +252,15 @@ def census(N, report=None):
     return t
 
 def scan_examples(nmin=5, nmax=10, max_q=12):
-    """(y_sym, [y_eng ...]): the first layers-only y via closure alone, the first two via engShift (q <= max_q)"""
+    """(y_sym, [y_eng ...]): the first layers-only y via closure alone, the first two via engShift (q <= max_q;
+    route layers only — Task 3's three examples; the wlayers example Y_Q2 was found by a separate scan)"""
     ysym_, yeng = None, []
     for n in range(nmin, nmax + 1):
         for y in W.terms(n):
             if W.classify(y) != 'uncertified':
                 continue
             r = certify_layers(y, max_q=max_q)
-            if not r['ok']:
+            if r['route'] != 'layers':
                 continue
             eng = any(has_engshift(c) for _, _, c in r['layers'])
             if eng and len(yeng) < 2:
@@ -270,19 +299,26 @@ def example_decls(i, ystr, r):
         f"{r['ry']} {r['rH']} {r['q']} {r['sW']} {r['sH']} (by decide) rfl (by decide) (by decide) (by decide) rfl "
         f"(by decide) (by decide) rfl (by decide) (by decide)",
         f"def {n}certs : List (Nat × Nat × Cert) := {lean_layers(r['layers'])}",
+    ] + ([
         f"theorem {n}S : Layer2Slots {n} (lOf {n}l) {r['q']} := "
         f"Layer2Slots.ofLayers {n}R {n}sym (by decide) rfl (by decide) (by decide) {n}certs (by decide)",
-        ""])
+    ] if r['route'] == 'layers' else [
+        f"def {n}cert : Cert := {lean_cert(r['cert'])}",
+        f"theorem {n}S : Layer2Slots {n} (lOf {n}l) {r['q']} := "
+        f"Layer2Slots.ofWLayers {n}R {n}sym (by decide) rfl (by decide) {n}certs {n}cert (by decide)",
+    ]) + [""])
 
 def emit_examples(path, ys=None):
     ys = EXAMPLES if ys is None else ys
-    parts = ["-- Generated by probes/stage436_shiftat.py emit-examples: three trailing arguments y certified by layered",
-             "-- certificates only (Stage 436): yL00 by the q - d closure alone, yL01 and yL02 with the engShift rule.",
+    parts = ["-- Generated by probes/stage436_shiftat.py emit-examples: four trailing arguments y certified by layered",
+             "-- certificates only (Stage 436): yL00 by the q - d closure alone, yL01 and yL02 with the engShift rule",
+             "-- (Layer2Slots.ofLayers), yL03 (q = 2) by a layer d = 1 and the direct W-base pair under D = [1]",
+             "-- (Layer2Slots.ofWLayers).",
              "import CombinatorCalculusPlayground.Universality.Certificates", "", "open Term", ""]
     for i, ystr in enumerate(ys):
         r = certify2(ystr)
-        if r['route'] != 'layers':
-            raise ValueError(f"{ystr}: route {r['route']}, not layers")
+        if r['route'] not in ('layers', 'wlayers'):
+            raise ValueError(f"{ystr}: route {r['route']}, not layers / wlayers")
         parts.append(example_decls(i, ystr, r))
     with open(path, 'w') as f:
         f.write("\n".join(parts))
@@ -300,9 +336,12 @@ def main():
     print("layered examples (certify1 fails; certify_layers succeeds):")
     for i, ystr in enumerate(EXAMPLES):
         r = certify2(ystr)
-        print(f"  {example_name(i)} q={r['q']} D={r['D']} {ystr}")
+        print(f"  {example_name(i)} q={r['q']} route {r['route']} D={r['D']} {ystr}")
         for d, s, c in r['layers']:
             print(f"    layer d={d} s={s} depth {cert_depth(c)}{' engShift' if has_engshift(c) else ''}: {c}")
+        if r['route'] == 'wlayers':
+            c = r['cert']
+            print(f"    W-base pair depth {cert_depth(c)}{' engShift' if has_engshift(c) else ''}: {c}")
 
 if __name__ == '__main__':
     if len(sys.argv) >= 3 and sys.argv[1] == 'census':

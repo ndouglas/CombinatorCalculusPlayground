@@ -41,16 +41,20 @@ y38    4 terms q=3 ry=  4 shift  S S (S (S S) (S S)) (S S (S S (S (S S) (S S))))
 y39    2 terms q=4 ry=  8 shift  S (S S) (S (S S) (S S) (S S (S (S S) (S S))))
 routes: {'direct': 1, 'shift': 39}
 layered examples (certify1 fails; certify_layers succeeds):
-  yL00 q=6 D=[1, 5, 2, 4] S (S S S) (S (S S)) (S (S S))
+  yL00 q=6 route layers D=[1, 5, 2, 4] S (S S S) (S (S S)) (S (S S))
     layer d=1 s=2 depth 1: ('peel', 0, ('hnfVsDiv',))
     layer d=2 s=0 depth 0: ('hnfVsDiv',)
-  yL01 q=4 D=[1, 3, 2] S S (S S) (S S) (S (S S) S)
+  yL01 q=4 route layers D=[1, 3, 2] S S (S S) (S S) (S (S S) S)
     layer d=1 s=0 depth 1: ('peel', 0, ('hnfVsDiv',))
     layer d=2 s=1 depth 5 engShift: ('unfoldR', [('peel', 1, ('unfoldR', [('peel', 1, ('engShift',)), ('peel', 1, ('unfoldR', [('engShift',), ('engShift',)]))]))])
-  yL02 q=4 D=[1, 3, 2] S S S S (S S) (S (S S) S)
+  yL02 q=4 route layers D=[1, 3, 2] S S S S (S S) (S (S S) S)
     layer d=1 s=0 depth 1: ('peel', 0, ('hnfVsDiv',))
     layer d=2 s=1 depth 5 engShift: ('unfoldR', [('peel', 1, ('unfoldR', [('peel', 1, ('engShift',)), ('peel', 1, ('unfoldR', [('engShift',), ('engShift',)]))]))])
+  yL03 q=2 route wlayers D=[1] S S (S S S (S (S S)) S)
+    layer d=1 s=0 depth 5: ('unfoldL', [('peel', 0, ('unfoldL', [('peel', 1, ('peel', 0, ('hnfVsDiv',))), ('peel', 1, ('peel', 0, ('hnfVsDiv',)))]))])
+    W-base pair depth 5 engShift: ('unfoldR', [('peel', 1, ('peel', 0, ('peel', 1, ('peel', 1, ('engShift',)))))])
 
+BEFORE TASK 3b (Task 3's census: classes ok:layers only, no ok:wlayers route; Task 4 reruns census 12 with the wlayers route):
 python3 probes/stage436_shiftat.py census 12   (run once, appended by hand; < 10 min, single process)
 n= 1 {'round:hnf': 1}
 n= 2 {'round:hnf': 1}

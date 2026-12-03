@@ -1903,3 +1903,10 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2Terms
 #guard_msgs in #print axioms yL01S
 /-- info: 'yL02S' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms yL02S
+-- Stage 436 (Task 3b): the q = 2 layered route — checkLayersW runs the layers (growing D) and then checks the direct W-base pair under the final D (engine valuation with W-atom heights 1, decoupled from the engines' cycle indices: checkCert_sound_eng_gen); Layer2Slots.ofWLayers needs no 3 ≤ q; yL03 (q = 2) by a d = 1 layer and an engShift W-base certificate under D = [1] (`Universality/Certificates.lean`, `Universality/Sawtooth2Layers.lean`).
+/-- info: 'checkLayersW_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms checkLayersW_sound
+/-- info: 'Layer2Slots.ofWLayers' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Layer2Slots.ofWLayers
+/-- info: 'yL03S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yL03S
