@@ -225,3 +225,46 @@ the 567 → stage (A2) (one sentence pointing at the divergent sub-engines; no n
 git add docs/rta97-notes.md CONJECTURES.md STATUS.md LAB_NOTEBOOK.md docs/superpowers/specs/2026-12-03-shiftat-layers-design.md probes/stage436_shiftat.out
 git commit -m "Stage 436 write-up: ShiftAt (notes §29), ledgers, census through 12 leaves"
 ```
+
+### Task 3b (plan amendment, ruled 2026-12-03): the `q = 2` layered route
+
+**Why:** Task 3's census gained 69 `y`, not the expected 234: the 165 `q = 2` gains of the rules research need the
+direct W-base pair checked with `D = {1}` (`ShiftAt y 1` from a `d = 1` slot certificate), and no constructor covered
+that (`ofLayers` ends with `q − 2 ∈ D`, `ofWCert` uses `D = []`). The spec omitted this route.
+
+**Files:**
+- Modify: `CombinatorCalculusPlayground/Universality/Certificates.lean` (after `Layer2Slots.ofLayers`),
+  `probes/stage436_shiftat.py`, `probes/test_stage436_shiftat.py`, `probes/stage436_shiftat.out`,
+  `CombinatorCalculusPlayground/Universality/Sawtooth2Layers.lean` (re-emitted with a fourth example `yL03`),
+  `CombinatorCalculusPlayground/Audit.lean` (pins `checkLayersW_sound`/`Layer2Slots.ofWLayers`, `yL03S`).
+
+**Interfaces:**
+- Consumes: Task 2's `checkCert D q …`, `closeD`, `checkLayers_sound`'s per-layer argument, `checkCert_sound_eng`,
+  `wbaseLeft`, `wbaseLeft_subst`, `Layer2Slots.ofWCert`'s proof (the `b = b' = 1` instance).
+- Produces:
+  - `def checkLayersW (ysym) (lsym) (q : Nat) : List Nat → List (Nat × Nat × Cert) → Cert → Bool`
+    `| D, [], c => checkCert D q ysym lsym 7 (wbaseLeft ysym) (.var 3) c`
+    `| D, (d, s, c') :: rest, c => (1 ≤ d && d ≤ q - 1 && s + d < q && checkCert D q ysym lsym 7 (leftSlot lsym s)
+    (rightSlot lsym (s + d)) c') && checkLayersW (closeD q D d) rest c`
+  - `theorem checkLayersW_sound (hR) … (hD : ∀ e ∈ D, ShiftAt y e) (hc : checkLayersW ysym lsym q D certs c = true) :
+    Layer2Slots y (lOf lsym) q` (or directly the `wbase` field) — the layers as in `checkLayers_sound` (share the
+    per-layer lemma), then `ofWCert`'s argument with `checkCert_sound_eng` at `b = b' = 1` under the final `D`.
+  - `theorem Layer2Slots.ofWLayers (hR) (ysym) (hy) (hy') (hlv) (certs : List (Nat × Nat × Cert)) (c : Cert)
+    (hc : checkLayersW ysym lsym q [] certs c = true) : Layer2Slots y (lOf lsym) q` — no `3 ≤ q`.
+  - Probe: `check_layers_w(ysym, lsym, q, certs, c)` twin; `certify_layers` extended: after the layer fixpoint, if
+    `q − 2 ∉ D` (always for `q = 2`), search the direct pair `(wbase_left(ysym), 'v3')` with the final `D`; result
+    `route = 'wlayers'`, `cert = c`; `certify2`/`classify2` gain `ok:wlayers`; `emit_examples` emits
+    `theorem yLNNS : … := Layer2Slots.ofWLayers yLNNR yLNNsym (by decide) rfl (by decide) yLNNcerts yLNNcert (by decide)`
+    for that route (`def yLNNcert : Cert`).
+
+- [ ] **Step 1: Tests first** (3 new in `test_stage436_shiftat.py`, suite 61): `test_wlayers_q2_y` (the first `q = 2` `y`
+at ≤ 10 leaves with `certify1` not ok and `certify2` route `'wlayers'`; its layers are `[(1, 0, c)]`-shaped and the
+direct certificate contains `('engShift',)`); `test_wlayers_twin_rejects` (the direct certificate under `D = []` is
+rejected; a wrong layer `d` is rejected); `test_census_classes_small` updated if `census(7)` changes (pin the new
+counts). Run → fail.
+- [ ] **Step 2: Lean** (`checkLayersW`, soundness, `ofWLayers`; smoke `example`s as Task 2's style). `lake build` → clean.
+- [ ] **Step 3: Probe** (twin, search, emitter). Tests → 61 passed.
+- [ ] **Step 4: Re-emit** `Sawtooth2Layers.lean` with `yL03` (the `q = 2` `y`); Audit pins; `lake build` → clean;
+by-hand mutant of `yL03cert` rejected (report the line; revert by re-emitting).
+- [ ] **Step 5: `.out`** regenerated; `census 12` rerun by Task 4 (not here).
+- [ ] **Step 6: Commit** `"Stage 436: the q = 2 layered route — checkLayersW / Layer2Slots.ofWLayers, wlayers search, fourth decide-checked example"`.
