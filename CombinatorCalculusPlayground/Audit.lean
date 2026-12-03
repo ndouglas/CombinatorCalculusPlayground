@@ -27,6 +27,7 @@ import CombinatorCalculusPlayground.Universality.Certificates
 import CombinatorCalculusPlayground.Universality.Sawtooth2Y
 import CombinatorCalculusPlayground.Universality.Sawtooth2Layers
 import CombinatorCalculusPlayground.Universality.Sawtooth2Terms
+import CombinatorCalculusPlayground.Universality.Templates
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -1910,3 +1911,10 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2Terms
 #guard_msgs in #print axioms Layer2Slots.ofWLayers
 /-- info: 'yL03S' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms yL03S
+-- Stage 437: head-cycle template certificates — checkTemplates (symbolic head steps, one-layer splits of a tower hole at the head, prefix matches with every hole bound once) is sound: every K-free instance of a checked template set has no hnf (NoHnf.of_headCycle); a match is a coherent instance; the split covers every height κ ≥ 2 by cases (`Universality/Templates.lean`).
+/-- info: 'checkTemplates_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms checkTemplates_sound
+/-- info: 'match_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms match_sound
+/-- info: 'inst_split' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms inst_split
