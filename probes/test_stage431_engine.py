@@ -34,10 +34,17 @@ def test_prefix_is_26_head_steps_over_six_items():
     assert sp[-6:][::-1] == E.PREFIX_ITEMS   # bottom first
 
 def test_predicted_stream_matches_concrete_stream():
-    items = H.permanent_items(T0, 20000)
-    pred = E.predicted_stream(len(items))
-    assert len(items) >= 3000
-    assert pred == items
+    H.freeze()   # 2026-12-03: scratch reduct nodes are dropped by reset(), not interned permanently
+    old_budget = H.NODE_BUDGET
+    H.NODE_BUDGET = 10**9
+    try:
+        items = H.permanent_items(T0, 5000)   # 2026-12-03: was 20000 (13.8 GB peak); now 1.08 GB (2.5 GB at 8000)
+        pred = E.predicted_stream(len(items))
+        assert len(items) >= 600  # 2026-12-03: was 3000 at 20000 head items
+        assert pred == items
+    finally:
+        H.reset()
+        H.NODE_BUDGET = old_budget
 
 def test_lean_literal_round_trip():
     assert E.lean_literal(H.app(H.S, H.app(H.S, H.S))) == "app S (app S S)"

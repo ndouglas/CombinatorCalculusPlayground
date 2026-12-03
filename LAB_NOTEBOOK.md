@@ -9652,3 +9652,14 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Fix (tests only): `H.freeze()` after the term table is built, `H.reset()` after each sampled term — peak 1.26 GB,
   9 passed. No probe output changes. Rule for future tests: any loop over many terms that head-reduces deep must freeze
   before and reset after each item (as the census probes already do with `poolguard`).
+
+## 2026-12-03 — Test-suite memory: Stage 431/433 stream tests peaked at 13.8 GB / 6.9 GB (fixed)
+
+- Profiling per file: `probes/test_stage431_engine.py` 13.8 GB, `probes/test_stage433_engine2.py` 6.9 GB; both from
+  `test_predicted_stream_matches_concrete_stream` (`H.permanent_items` over 20,000 / 9,000 head items, interned
+  permanently because the fixtures set `H.BASE[0] = 0`). Freeze/reset alone was not enough: one reduction still peaked at
+  about 4 GB (431, and it exceeded `NODE_BUDGET`) and 3.3 GB (433).
+- Fix (tests only): `H.freeze()` before and `H.reset()` after the reduction; 431 also raises `NODE_BUDGET` for that test
+  (restored in `finally`). Head-item counts reduced: 431 20000 -> 5000 (assert >= 3000 -> >= 600), 433 9000 -> 5000
+  (assert >= 1000 -> >= 600). Every equality assertion (`pred == items`, `'differs'`) is unchanged. New peaks: 1.08 GB
+  (7 passed) and 1.22 GB (11 passed).

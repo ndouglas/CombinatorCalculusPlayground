@@ -66,9 +66,14 @@ def test_prefixes():
 def test_predicted_stream_matches_concrete_stream():
     for ts, ys, ry, s0, prefix in [(E.HOLD_T, E.HOLD_Y, 6, (1, 1), E.HOLD_PREFIX),
                                     (E.COMP_T, E.COMP_Y, 13, (0, 0), E.COMP_PREFIX)]:
-        items = H.permanent_items(parse(ts), 9000)
-        assert len(items) >= 1000   # 9000 head items give ~1300 permanent items; 3000 needs ~22000 (80 s per term)
-        assert E.predicted_stream(prefix, s0, len(items), parse(ys), ry) == items
+        t0, y0 = parse(ts), parse(ys)
+        H.freeze()   # 2026-12-03: scratch reduct nodes are dropped by reset() after each item (6.9 GB peak before)
+        try:
+            items = H.permanent_items(t0, 5000)   # 2026-12-03: was 9000 (6.9 GB file peak; 3.3 GB even with freeze/reset); now 1.22 GB
+            assert len(items) >= 600   # 2026-12-03: was 1000 at 9000 head items (~1300 items); 5000 head items give ~700
+            assert E.predicted_stream(prefix, s0, len(items), y0, ry) == items
+        finally:
+            H.reset()
 
 def test_kind_table_hold_out():
     y = parse(E.HOLD_Y); k = E.kinds_table(y, 6, 3, 2)
