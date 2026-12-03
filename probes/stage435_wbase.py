@@ -49,6 +49,7 @@ def classify(ystr):
             if fragment in str(e):
                 return name
         raise
+    # unreachable: C.slots raises first for q <= 1 (q = 0 has no v1; q = 1's only slot is v1, which has no S head)
     if r['q'] < 2:
         return 'q<2'
     return f"ok:{r['route']}" if r['ok'] else 'uncertified'

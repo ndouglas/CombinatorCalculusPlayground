@@ -10967,7 +10967,7 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    uncertified (178 with `q ≥ 3`, 623 with `q = 2`); the other classes equal the reconnaissance census exactly.
  · The `q = 2` scratch note "same-cycle engines do not separate within 300,000 nodes" was a breadth-first budget (the
    separation lies `b` tower storeys plus one reset deep), not a recurrence signal.
- · The 801 uncovered `y` (scratch rules research, depth 7): 174 / 178 and 622 / 623 meet a symbolically divergent
+ · The 801 uncovered `y` (scratch rules research, depth 7; all rules-research numbers below — 51, 183 = 18 + 165, 567, 644 of 750, 174 / 178, 622 / 623, the 1 `y` of sound rule (i), ×23 per storey — are "(scratch research of 2026-12-03, not reproducible from the repo)"): 174 / 178 and 622 / 623 meet a symbolically divergent
    subterm on every needed pair, 4 identical closed slots, 1 a `W`-unfolding regress; `Z` vs `Z' a⃗` never alone.
    Rule (i) (finite prefix of divergent streams) is UNSOUND as named (needs `NoHnf` of the head part; with today's
    witnesses it certifies 1 `y`, with a free `NoHnf` 644 of 750); rule (ii) (refute `Z` vs `Z' a⃗`) is UNSOUND

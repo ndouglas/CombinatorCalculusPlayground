@@ -1392,9 +1392,9 @@ holes, valid for every instantiation; adding a `y` costs a probe run and a `deci
 
 **Footprint.** Symbolic layer `sHeadStepsN_sound`, `subst_sapps` (`[propext]`), `subst_srename` (`[propext]`); checker
 `checkCert_sound`, `not_joinable_hnf_arity` (`[propext]`), `joinable_hnf_args` (`[propext]`); instances by computation
-`Layer2Round.ofSym`, `Layer2Slots.ofCerts`, `y19S` (hold-out), `y04S` (companion); per term `Saw2Term.no_recurrence`,
-`Saw2Term.nonperiodic`, `rows12_16_no_recurrence`. All `[propext, Quot.sound]` unless noted; 13 pins in `Audit.lean`
-(Stage 434 block); files `Universality/Symbolic.lean`, `Universality/Certificates.lean`, `Universality/Sawtooth2Y.lean`,
+`Layer2Round.ofSym`, `Layer2Slots.ofCerts` (removed by Stage 435, §28), `y19S` (hold-out), `y04S` (companion); per term `Saw2Term.no_recurrence`,
+`Saw2Term.nonperiodic`, `rows12_16_no_recurrence`. All `[propext, Quot.sound]` unless noted; the Stage 434 block of `Audit.lean` had 15 pins at the
+end of Stage 434 and has 14 now (counted: 3 + 3 + 3 + 5 `#print axioms` lines); files `Universality/Symbolic.lean`, `Universality/Certificates.lean`, `Universality/Sawtooth2Y.lean`,
 `Universality/Sawtooth2Terms.lean`, `Universality/Sawtooth2Terms/Row12.lean` … `Row16.lean`; no `sorry`, no
 `native_decide`.
 
@@ -1403,7 +1403,9 @@ holes, valid for every instantiation; adding a `y` costs a probe run and a `deci
 **Result** (`Universality/Sawtooth2.lean`, `Universality/Certificates.lean`, regenerated `Universality/Sawtooth2Y.lean`
 and `Universality/Sawtooth2Terms.lean`, `[propext, Quot.sound]`, pinned in `Audit.lean`). Theorem S′ (§26) holds for
 every trailing argument `y` with the round property and **`q ≥ 2`** items per round, under ONE reading hypothesis — the
-base case of the W-reading. Every statement of §26 and §27 is unchanged; the hypotheses are weaker, so the theorems are
+base case of the W-reading. Every theorem statement of Theorem S′ (`saw2_no_recurrence`, `saw2_nonperiodic`, `saw2_nonperiodic_mul`,
+`saw2_blocks_nonperiodic`, `saw2T_items_canonical`, the four `Saw2Term.*`) and of `rows12_16_no_recurrence` is
+unchanged; the hypotheses are weaker, so the theorems are
 stronger. With it **all 794 distinct open sawtooths of rows 12–16 are machine-checked non-recurrent**, the three `q = 2`
 terms included: `rows12_16_no_recurrence` now ranges over `allTerms` with `allTerms_length = 794`.
 
@@ -1433,6 +1435,8 @@ looking inside the items.
 `Layer2Round.ofSym` takes `hq : 2 ≤ q`. `checkSlots`, `checkSlots_spec` and `Layer2Slots.ofCerts` are removed, the
 checker itself is unchanged: the direct pair is one the Stage 434 checker already speaks (the W-atom `var 3` unfolds
 by `wAlts` exactly as `W(1, y, Z') ⟶h* Z' (l Z' (W(0, y, Z')))`).
+The round property with distinct slot heads `sW ≠ sH` already forces `q ≥ 2` (`C.slots` raises for `q ≤ 1`: for `q = 0` there is
+no `v1`, for `q = 1` the only slot is `v1`, which has no S head), so the weakening to `q ≥ 2` costs nothing.
 
 **The `q = 2` family's reading.** `y = S S (S S c)` (`y09`; `l Z W = [W, S S c Z W]`) is certified directly, depth 5:
 
@@ -1459,8 +1463,8 @@ the analogue of the ×11 law of §26). The theorem now says the engines never re
 |---|---|
 | distinct `y` of rows 12–16 | 40 / 40 certified: 39 by `ofShiftCert` (`d = q − 2`), 1 by `ofWCert` (`y09`, `q = 2`, depth 5); hold-out (`y19`) and companion (`y04`) by the shift at `d = 1` and `d = 3`, `s = 0` |
 | distinct open terms, rows 12–16 | 794 / 794 (by leaf count 4 / 11 / 49 / 160 / 570; the three `q = 2` terms are `t0070`, `t0410`, `t0559`); hold-out `t0259` (was `t0258`), companion `t0018`; every prefix verified, no term dropped |
-| `y`-census ≤ 12 leaves (82,500 closed `y`; `census 12`, `probes/stage435_wbase.out`) | round property, both slots, `q ≥ 2`: 33,101; certified by the shift 26,985, by the direct certificate 5,315 (32,300 covered, 97.6 %), uncertified 801 |
-| not of S′ shape | `round:hnf` 12, `round:Whead` 13,449, `round:limit` 28,353, `slots:noH` 7,582, `slots:noW` 3 — identical to the 2026-12-03 scratch census |
+| `y`-census ≤ 12 leaves (82,500 closed `y`; `census 12`, `probes/stage435_wbase.out`) | round property (found within 400 symbolic head steps), both slots, `q ≥ 2`: 33,101; certified by the shift 26,985, by the direct certificate 5,315 (32,300 covered, 97.6 %), uncertified 801 |
+| not of S′ shape (`round:limit` = no round found within 400 symbolic head steps, `ROUND_LIMIT`) | `round:hnf` 12, `round:Whead` 13,449, `round:limit` 28,353, `slots:noH` 7,582, `slots:noW` 3 — identical to the 2026-12-03 scratch census |
 
 By `q` (from the rules research, `rules_report.md` §1, consistent with the census): `q ≥ 3` 27,163 `y`, 26,985 covered
 (26,584 by Stage 434's all-distance criterion, plus 401 of its 579 failures that have the `d = q − 2` certificate), 178
@@ -1492,7 +1496,7 @@ closed slots at `s = 0` (the mismatch is genuinely false there); 1 is a self-sim
 | after Stage 435 | 178 | 623 | 801 |
 | after R2 | 127 | 623 | 750 |
 | after layered `ShiftAt` | 109 | 458 | 567 |
-| after sound rule (i) | 109 | 458 | 567 |
+| after sound rule (i) (its one `y` is already in the layered `engShift` set) | 109 | 458 | 567 |
 
 R2 and the layered shift are cheap and sound (97.6 % → 98.3 %). Rule (i) is not a checker extension but a
 head-divergence (`NoHnf`) theory for the divergent sub-engines — a Theorem-S-sized task per family; a survey of how

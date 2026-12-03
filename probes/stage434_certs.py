@@ -8,8 +8,8 @@
 # check_cert is the Python twin of the Lean checkCert (Universality/Certificates.lean): same rule order, alignment by drop,
 # alternative order [zero, succ].  term_table() gives every open term's y, start state (j, b), b >= 1, and prefix.
 # Usage: python3 probes/stage434_certs.py                  -> summary on stdout (committed as probes/stage434_certs.out)
-#        python3 probes/stage434_certs.py emit-y PATH      -> the per-y Lean file (Task 5)
-#        python3 probes/stage434_certs.py emit-terms DIR   -> DIR/RowNN.lean and DIR.lean (Task 6)
+#        python3 probes/stage434_certs.py emit-y PATH      -> the per-y Lean file (Task 5)  (retired by Stage 435: use probes/stage435_wbase.py)
+#        python3 probes/stage434_certs.py emit-terms DIR   -> DIR/RowNN.lean and DIR.lean (Task 6)  (retired by Stage 435: use probes/stage435_wbase.py)
 import os, sys, re, ast, collections
 os.environ.setdefault("HC_LZ_ITEMS", "12"); os.environ.setdefault("HC_LZ_HORIZON", "120")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

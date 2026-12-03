@@ -30,6 +30,37 @@ def test_altered_certificates_rejected():
     assert not C.check_cert(ysym, r['lsym'], C.CERT_FUEL, C.left_slot(r['lsym'], s), C.right_slot(r['lsym'], s + r['q'] - 2), bad)
     r2 = W.certify1(Q2); ysym2 = C.sym_parse(Q2)
     assert not C.check_cert(ysym2, r2['lsym'], C.CERT_FUEL, W.wbase_left(ysym2), 'v3', ('hnfVsDiv',))
+    real = r2['cert']
+    def peel_bumped(c):
+        # bump the first peel index found, anywhere in the nested certificate
+        if isinstance(c, tuple):
+            if c and c[0] == 'peel':
+                return (c[0], c[1] + 1) + c[2:], True
+            out, done = [], False
+            for x in c:
+                if not done:
+                    x, done = peel_bumped(x)
+                out.append(x)
+            return tuple(out), done
+        if isinstance(c, list):
+            out, done = [], False
+            for x in c:
+                if not done:
+                    x, done = peel_bumped(x)
+                out.append(x)
+            return out, done
+        return c, False
+    def leaf_swapped(c):
+        if isinstance(c, tuple):
+            return ('arity',) if c == ('hnfVsDiv',) else tuple(leaf_swapped(x) for x in c)
+        if isinstance(c, list):
+            return [leaf_swapped(x) for x in c]
+        return c
+    bumped, done = peel_bumped(real)
+    swapped = leaf_swapped(real)
+    assert done and bumped != real and swapped != real
+    for mutant in (bumped, swapped):
+        assert not C.check_cert(ysym2, r2['lsym'], C.CERT_FUEL, W.wbase_left(ysym2), 'v3', mutant)
 
 def test_q2_without_direct_certificate_is_uncertified():
     # the first q = 2 y of the 9-leaf row (in terms(9) order) with no direct certificate
@@ -38,6 +69,7 @@ def test_q2_without_direct_certificate_is_uncertified():
 def test_census_classes_small():
     t = W.census(7)
     assert sum(t.values()) == 1 + 1 + 2 + 5 + 14 + 42 + 132
+    # q<2 is unreachable: C.slots raises first for q <= 1 (q = 0 has no v1; q = 1's only slot is v1, which has no S head)
     assert t[(1, 'round:hnf')] == 1 and t[(4, 'round:Whead')] == 1 and t[(5, 'q<2')] == 0
     assert sum(v for (n, k), v in t.items() if k.startswith('ok')) >= 69   # 69 certified by Stage 434's criterion <= 7
 
