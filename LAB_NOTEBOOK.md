@@ -9610,3 +9610,34 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Commits (`layer2-q2`, on `layer2-certificates`): `8dc98ac`, `6772d62` design; `29195b6` plan; `7d00115` probe;
   `208b0ca` Lean base case and routes; `e6bb092` regenerated instances. Write-up: notes §28 (markers in §26, §27),
   CONJECTURES, STATUS.
+
+## 2026-12-03 — Stage 436: `ShiftAt` (the shift theory, the `engShift` rule, layered certificates)
+
+- Design `docs/superpowers/specs/2026-12-03-shiftat-layers-design.md`, plan
+  `docs/superpowers/plans/2026-12-03-shiftat-layers.md` (next-stage (A1) of notes §28: the sound forms of rules
+  (i)/(ii) — R2 and the layered shift). Branch `layer2-rules`.
+- Lean, `Sawtooth2.lean`: `ShiftAt y d`; `shiftAt_of_mismatch` (engine-only `hmis`), `shiftAt_add_q`, `shiftAt_symm`
+  (R2; one round, not the design's two), `Layer2Slots.ofShiftAt`; `saw2_shift`, `ofShift` restated through them.
+  `Certificates.lean`: `Cert.engShift`, `checkCert D q …`, `checkCert_sound_gen` with `hE`, `checkCert_sound` at
+  `D = []`, `checkCert_sound_eng_gen` (W-atom heights decoupled from the engines' cycle indices) and its instance
+  `checkCert_sound_eng`, `shiftAt_add_mul`/`shiftAt_of_mod`, `insD`/`closeD`/`closeD_sound`, `checkLayers`,
+  `layer_sound`, `checkLayers_sound`, `Layer2Slots.ofLayers` (`q ≥ 3`); Task 3b (plan amendment): `checkLayersW`,
+  `checkLayersW_sound`, `Layer2Slots.ofWCertD`, `Layer2Slots.ofWLayers` (any `q`). Generated
+  `Sawtooth2Layers.lean`: `yL00S`–`yL02S` (`ofLayers`), `yL03S` (`q = 2`, `ofWLayers`). `Audit.lean`: Stage 436 block of
+  13 pins, all `[propext, Quot.sound]`.
+- Probe `probes/stage436_shiftat.py` (11 tests; suite 61; copies the checker, `stage434_certs.py` unchanged): `engShift`
+  twin, `close_d`, `check_layers`/`check_layers_w`, the layered fixpoint search `certify_layers`, `census`, the emitter.
+  Tampered `yL00certs` / `yL03cert` are rejected by `decide`.
+- Census through 12 leaves (`census 12`, run once after Task 3b, appended to `stage436_shiftat.out`): `ok:shift`
+  26,985, `ok:direct` 5,315, `ok:layers` 69 (n = 10 / 11 / 12: 6 / 24 / 39), `ok:wlayers` 165 (n = 9 / 10 / 11 / 12:
+  10 / 30 / 42 / 83), `uncertified` 567 (11 / 88 / 468); covered 32,534 of 33,101 (98.3 %); `round:hnf` 12,
+  `round:Whead` 13,449, `round:limit` 28,353, `slots:noH` 7,582, `slots:noW` 3 — unchanged. Task 3's run (before the
+  `q = 2` route) had gained 69.
+- Scratch rerun by `q` (not committed): `layers` all `q ≥ 3` (38 without `engShift`, 31 with); `wlayers` all `q = 2`,
+  all with `engShift`; uncovered 109 (`q ≥ 3`) + 458 (`q = 2`). Gain 234 and remainder 567 equal the rules research
+  exactly; its 51 (R2) / 18 (`engShift`) split of the `q ≥ 3` gain is not reproduced — the attribution depends on the
+  search order (first `d`, first `s`, early stop at `q − 2 ∈ D`; slot positions beyond Stage 435's `s ∈ {0, 1}`).
+- No term of rows 12–16 changes status. Queue: (A2) only. RTA #97, C30, C31 open.
+- Commits (`layer2-rules`): `c47ecac`, `2fda1ed` design; `a68811a` plan; `5897d78` `ShiftAt`; `1b9901c` `engShift` and
+  layers; `eabbe3a` probe and examples; `93e29ca` plan amendment (Task 3b); `60628e4` the `q = 2` route. Write-up: notes
+  §29 (markers in §27, §28), CONJECTURES, STATUS.

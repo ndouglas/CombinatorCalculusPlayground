@@ -1,6 +1,7 @@
 # Stage 436: `ShiftAt` — the layered shift theory and the engine-shift certificate rule (design)
 
-Status: design. Stage (A1) of the next-stage queue (notes §27/§28; the user's "Let's do B, then check those two rules",
+Status: implemented by plan docs/superpowers/plans/2026-12-03-shiftat-layers.md (with its Task 3b amendment, the
+`q = 2` layered route `checkLayersW` / `Layer2Slots.ofWLayers`, which this design omitted; write-up: notes §29). Stage (A1) of the next-stage queue (notes §27/§28; the user's "Let's do B, then check those two rules",
 2026-12-03). Written by the controller under the Stage 433 autonomy ruling; branch `layer2-rules` on `main` (fbc06f6,
 Stages 433–435 merged). Builds on Theorem S″ (`Universality/Sawtooth2.lean`, notes §28) and the certificate checker
 (`Universality/Certificates.lean`, notes §27). Source of the analysis: the rules research of 2026-12-03 (scratch

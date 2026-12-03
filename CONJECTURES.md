@@ -10978,3 +10978,30 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
  · Next-stage queue (2026-12-03, replaces Stage 434's): (B) DONE. (A1) R2 + layered `ShiftAt` — sound, small;
    (A2) a survey of the divergent sub-engines (how many parametric families) and a parametric `NoHnf` theory for them —
    the real content, and the level-of-abstraction question. The general C30/C31 remain open. Notes §28 "Next stages".
+   (SUPERSEDED by Stage 436: (A1) done; the queue is (A2) only.)
+
+### Stage 436: `ShiftAt` — THE SHIFT THEORY AND THE ENGINE-SHIFT CERTIFICATE RULE; y-CENSUS ≤ 12 LEAVES 97.6 % → 98.3 %
+
+ · **Statement** (`Universality/Sawtooth2.lean`, `Universality/Certificates.lean`, new `Universality/Sawtooth2Layers.lean`;
+   `[propext, Quot.sound]`, 13 pins in the Stage 436 block of `Audit.lean`): `ShiftAt y d` (no engine of cycle index
+   ≥ 1 joins another under exactly `d` extra items) is closed under `d + q` (`shiftAt_add_q`) and, for `0 < d < q`,
+   under `q − d` (`shiftAt_symm` = R2, one round); one engine slot pair at distance `d` gives it
+   (`shiftAt_of_mismatch`, engine-only `hmis`); `ShiftAt y (q − 2)` is the W-reading's base case
+   (`Layer2Slots.ofShiftAt`, `3 ≤ q`; `saw2_shift`, `ofShift` restated through it, signatures unchanged).
+ · The checker's seventh rule `engShift` (two engine-headed spines whose argument counts differ, mod `q`, by a proved
+   distance in `D`; never residue `0`), with `D` and `q` threaded through `checkCert`; `checkCert_sound` is the
+   `D = []` case (all earlier certificates unchanged); `checkCert_sound_eng_gen` / `checkCert_sound_eng` under the
+   engine valuation. Layered certificates (`checkLayers`, `closeD`; acyclic: `D` grows left to right) prove
+   `ShiftAt y (q − 2)` (`checkLayers_sound`, `Layer2Slots.ofLayers`, `q ≥ 3`); the `q = 2` route `checkLayersW` runs
+   the layers and then the direct W-base pair under the final `D` (`checkLayersW_sound`, `Layer2Slots.ofWLayers`, any
+   `q`; plan amendment Task 3b — the design had omitted it). Instances by `decide`: `yL00S` (`q = 6`, closure only),
+   `yL01S`, `yL02S` (`q = 4`, `engShift`), `yL03S` (`q = 2`, layer `d = 1` then an `engShift` W-base certificate).
+ · Numbers (`probes/stage436_shiftat.py census 12`, appended to `stage436_shiftat.out`): of the 33,101 round-property
+   `y` ≤ 12 leaves, `ok:shift` 26,985, `ok:direct` 5,315, `ok:layers` 69, `ok:wlayers` 165 — 32,534 covered (98.3 %),
+   567 uncertified (was 801); the other classes unchanged (12 / 13,449 / 28,353 / 7,582 / 3). By `q` (scratch rerun):
+   `layers` all `q ≥ 3` (38 without `engShift`, 31 with), `wlayers` all `q = 2`; uncovered 109 (`q ≥ 3`) + 458
+   (`q = 2`). The design's 234 and 567 hold exactly; its 51 / 18 split of the `q ≥ 3` gain is search-dependent.
+ · Scope: no term of rows 12–16 changes status (all 40 census `y` were already covered); a theory and census coverage,
+   nothing more. Open: the 567 uncovered `y` (divergent sub-engines); 3-leaf-layer engines; RTA #97, C30, C31.
+ · Next-stage queue (2026-12-03, replaces Stage 435's): **(A2) only** — a survey of the divergent sub-engines and a
+   parametric head-divergence (`NoHnf`) theory for them. The general C30/C31 remain open. Notes §29.

@@ -1369,7 +1369,7 @@ holes, valid for every instantiation; adding a `y` costs a probe run and a `deci
 **What remains.** The `q = 2` family (3 terms) (the `q = 2` family: §28; only the `d = q − 2` certificate was ever used — §28); whether the certificate language also covers 3-leaf-layer engines
 (Theorem S's family, §24) — not attempted; C30 and C31 in general.
 
-**Next stages (recorded 2026-12-03; both persisted so that either can be resumed).** Two candidates, in the order chosen (superseded: (B) is done by Stage 435, and the queue is replaced in §28 "Next stages"):
+**Next stages (recorded 2026-12-03; both persisted so that either can be resumed).** Two candidates, in the order chosen (superseded: (B) is done by Stage 435, and the queue is replaced in §28 "Next stages"; (A1) is done by Stage 436, §29, and the queue is now (A2) only):
 
 - **(A) The general question — primary.** C30/C31 beyond 16 leaves. §27 shows that every open sawtooth through 16 leaves
   is an instance of ONE symbolic engine whose slot mismatch is decided by a finite certificate. The conjecture to
@@ -1508,10 +1508,10 @@ stream non-periodic, items not eventually periodic for any period, canonicity) �
 exception. The reading of §26 needed one hypothesis, not `q − 1`, and the `q = 2` family needed no new reading, only
 the base case taken literally. Nothing is claimed beyond 16 leaves; C30 and C31 remain open in general.
 
-**What remains.** The 801 uncovered `y` ≤ 12 leaves (none occurs in rows 12–16); whether the certificates cover
+**What remains.** The 801 uncovered `y` ≤ 12 leaves (none occurs in rows 12–16) (the sound variants of rules (i)/(ii): §29; 567 remain); whether the certificates cover
 3-leaf-layer engines (Theorem S's family, §24) — not attempted; C30 and C31 in general.
 
-**Next stages (recorded 2026-12-03; replaces the queue of §27).** (B) is done (this stage). (A1) R2 and the layered
+**Next stages (recorded 2026-12-03; replaces the queue of §27; (A1) done by Stage 436, §29 — the queue is (A2) only).** (B) is done (this stage). (A1) R2 and the layered
 `ShiftAt` — sound, small. (A2) A survey of the divergent sub-engines and a parametric `NoHnf` theory for them — the real
 content, and the level-of-abstraction question. The general C30/C31 remain open.
 
@@ -1522,3 +1522,139 @@ from the Stage 433 block, the `Layer2Slots.ofCerts` pin removed from the Stage 4
 `probes/stage435_wbase.py` (9 tests, `probes/test_stage435_wbase.py`; suite 50; `stage435_wbase.out` with the
 `census 12` lines appended); `stage434_certs.py`'s emit modes retired (they exit with a pointer to the new probe).
 Build (laptop): ≈ 41 s for the regenerated files (`Row16` 17 s, `Sawtooth2Y` ≈ 1.1 s). No `sorry`, no `native_decide`.
+
+## 29. `ShiftAt`: the shift theory and the engine-shift rule (Stage 436)
+
+**Result** (`Universality/Sawtooth2.lean`, `Universality/Certificates.lean`, new generated
+`Universality/Sawtooth2Layers.lean`; `[propext, Quot.sound]`, pinned in `Audit.lean`). The two sound substitutes for the
+naive rules (i)/(ii) of §28 — R2 and the layered shift — are one theory, **`ShiftAt y d`**: no engine of cycle index
+≥ 1 is convertible with another engine under exactly `d` extra items,
+
+```
+def ShiftAt (y : Term) (d : Nat) : Prop :=
+  ∀ j b j' b' (ds : List Term), 1 ≤ b → 1 ≤ b' → ds.length = d →
+    ¬ Joinable (saw2F j b y) (apps (saw2F j' b' y) ds)
+```
+
+Stage 435's `saw2_shift` is `ShiftAt y (q − 2)` proved from one slot pair, and the base case of the W-reading needs
+exactly `ShiftAt y (q − 2)` (`Layer2Slots.ofShiftAt`, `3 ≤ q`). The certificate checker gains a seventh rule,
+`engShift`, that uses proved distances, and certificates are checked in layers, each layer allowed to use the
+distances the earlier ones proved. With both, the `y`-census through 12 leaves gains **234** `y`: 32,534 of the 33,101
+round-property `y` are covered (98.3 %, was 97.6 %), 567 remain. No term of rows 12–16 changes status (all 40 census
+`y` were already covered, §28): this stage adds a theory and census coverage, not new per-term instances.
+
+**The theory and its two closures.**
+
+| Lean | what it is |
+|---|---|
+| `ShiftAt y d` | the shift property above; `0` is never a shift (`saw2F_round`: an engine is convertible with the previous engine applied to its block) |
+| `shiftAt_of_mismatch` | one slot pair at `s`, `s + d` (`s + d < q`) that never joins **on engines** gives `ShiftAt y d` — Stage 435's `saw2_shift` argument for any `d`; `hmis` is stated over engines only (the old ∀ `Z Z'` form implies it), because `engShift` is sound only under the engine valuation |
+| `shiftAt_add_q` | `ShiftAt y d → ShiftAt y (d + q)`: round `Z` once and peel, leaving `Z₁ ~ Z' · take d ds` |
+| `shiftAt_symm` (R2) | `ShiftAt y d → 0 < d → d < q → ShiftAt y (q − d)`, by ONE round (not the two of the design): from `Z ~ Z' · ds'` with `|ds'| = q − d`, round `Z` once and peel, leaving `Z' ~ Z₁ · take d l₁`, refuted by `ShiftAt y d` (the `0 < d` hypothesis is unused) |
+| `shiftAt_add_mul`, `shiftAt_of_mod` | iterated `shiftAt_add_q`: `ShiftAt y d` and `k % q = d` give `ShiftAt y k` |
+| `Layer2Slots.ofShiftAt` (`3 ≤ q`) | the Stage 435 base-case argument up to `Z ~ Z' · take (q − 2) l'`, ending in `ShiftAt y (q − 2)`; `saw2_shift` and `Layer2Slots.ofShift` are restated through it (signatures unchanged, `saw2_shift` an alias) |
+
+R2 is `shiftAt_symm`: a distance-`2` certificate gives `ShiftAt y 2`, hence `ShiftAt y (q − 2)`.
+
+**The rule `engShift`.** `Cert` gains `| engShift`, and `checkCert` gains two parameters, the proved distances
+`D : List Nat` and the round length `q`, threaded unchanged through every recursive call:
+
+```
+| .engShift => match sKind 200 x, sKind 200 x' with
+  | some (.div h as), some (.div h' as') =>
+      h < 2 && h' < 2 && D.contains ((max as.length as'.length - min as.length as'.length) % q)
+  | _, _ => false
+```
+
+— two spines headed by the engine atoms (`var 0`, `var 1`) whose argument counts differ by a residue mod `q` with a
+proved shift. It is a leaf rule (no fuel). Soundness: `checkCert_sound_gen` gains the hypothesis `hE` (every `d ∈ D`
+refutes engine-headed spines with that residue; `cert_engShift_sound`); `checkCert_sound` is now the `D = []` instance
+(`hE` vacuous; `ofShiftCert`, `ofWCert` and every generated file unchanged); `checkCert_sound_eng_gen` discharges `hE`
+under the engine valuation `σc y B B' (saw2F j b y) (saw2F j' b' y)` from `∀ d ∈ D, ShiftAt y d`
+(`not_joinable_engines`: `joinable_apps_of_noHnf` on the two `NoHnf` engines, then `shiftAt_of_mod`). The W-atom tower
+heights `B`, `B'` are decoupled from the engines' cycle indices `b`, `b'`; `checkCert_sound_eng` (`B = b`, `B' = b'`)
+is its instance. The residue `0` is never in `D` (`insD` admits `1 ≤ e < q` only), as it must not be.
+
+**Layered checking, and why it is acyclic.**
+
+```
+def checkLayers (ysym) (lsym) (q : Nat) : List Nat → List (Nat × Nat × Cert) → Bool
+  | D, [] => D.contains (q - 2)
+  | D, (d, s, c) :: rest => (1 ≤ d && d ≤ q - 1 && s + d < q &&
+        checkCert D q ysym lsym 7 (leftSlot lsym s) (rightSlot lsym (s + d)) c) && checkLayers (closeD q D d) rest
+```
+
+`closeD q D d` inserts `d` and `q − d` (`closeD_sound`, by `shiftAt_symm`). `D` is threaded left to right: a layer's
+certificate may use only the distances of earlier layers, so no distance is used to prove itself. The invariant
+`∀ e ∈ D, ShiftAt y e` holds at `D = []` and is kept by each layer (`layer_sound`: `shiftAt_of_mismatch` +
+`checkCert_sound_eng`) and by `closeD`; `checkLayers_sound` ends in `ShiftAt y (q − 2)` and `Layer2Slots.ofLayers`
+(`3 ≤ q`) in the base case.
+
+*The `q = 2` route (plan amendment, Task 3b).* For `q = 2`, `q − 2 = 0` is never a shift, so `checkLayers` cannot
+finish; the design omitted this. `checkLayersW` runs the same layers and then checks the direct W-base pair of §28
+(`wbaseLeft ysym` vs `var 3`) under the final `D`; `checkLayersW_sound` and `Layer2Slots.ofWLayers` (no `3 ≤ q`) follow
+`ofWCert`'s proof with `checkCert_sound_eng_gen` at W-atom heights `B = B' = 1` — the reason the heights had to be
+decoupled from the cycle indices (`Layer2Slots.ofWCertD` is the layer-free form with a given `D`).
+
+**The four examples** (`Universality/Sawtooth2Layers.lean`, emitted by `probes/stage436_shiftat.py emit-examples`,
+each `(by decide)`; none is certified by Stage 435's routes):
+
+| | `y` | `q` | layers `(d, s, cert)` | final `D` | constructor |
+|---|---|---|---|---|---|
+| `yL00` | `S (S S S) (S (S S)) (S (S S))` | 6 | `(1, 2, peel 0 hnfVsDiv)`, `(2, 0, hnfVsDiv)` | `[1, 5, 2, 4]` | `ofLayers` — closure alone: `4 = 6 − 2` |
+| `yL01` | `S S (S S) (S S) (S (S S) S)` | 4 | `(1, 0, peel 0 hnfVsDiv)`, `(2, 1, unfoldR [peel 1 (unfoldR [peel 1 engShift, peel 1 (unfoldR [engShift, engShift])])])` | `[1, 3, 2]` | `ofLayers` — `engShift` on residues in `[1, 3]` |
+| `yL02` | `S S S S (S S) (S (S S) S)` | 4 | as `yL01` | `[1, 3, 2]` | `ofLayers` |
+| `yL03` | `S S (S S S (S (S S)) S)` | 2 | `(1, 0, unfoldL [peel 0 (unfoldL [peel 1 (peel 0 hnfVsDiv), peel 1 (peel 0 hnfVsDiv)])])`, then W-base `unfoldR [peel 1 (peel 0 (peel 1 (peel 1 engShift)))]` | `[1]` | `ofWLayers` |
+
+`yL00`–`yL02` have 10 leaves, `yL03` 9. Tampered certificates are rejected by `decide` (a wrong layer `d` in `yL00`,
+`hnfVsDiv` for the last `engShift` of `yL03cert`).
+
+**Coverage** (`census 12`, run once, appended to `probes/stage436_shiftat.out`):
+
+| class | n = 9 | n = 10 | n = 11 | n = 12 | total |
+|---|---|---|---|---|---|
+| `ok:shift` (Stage 435, `d = q − 2`) | | | | | 26,985 |
+| `ok:direct` (Stage 435, W-base) | | | | | 5,315 |
+| `ok:layers` (`q ≥ 3`, `ofLayers`) | 0 | 6 | 24 | 39 | 69 |
+| `ok:wlayers` (`ofWLayers`) | 10 | 30 | 42 | 83 | 165 |
+| uncertified | 0 | 11 | 88 | 468 | 567 |
+
+Covered 32,534 of 33,101 (98.3 %). The five other classes are unchanged: `round:hnf` 12, `round:Whead` 13,449,
+`round:limit` 28,353, `slots:noH` 7,582, `slots:noW` 3. By `q` (one scratch rerun of the same classification,
+2026-12-03, not committed): the 69 `layers` all have `q ≥ 3` (38 with no `engShift` in any layer, 31 with); the 165
+`wlayers` all have `q = 2` and all use `engShift` (no `q ≥ 3` `y` took the `wlayers` route); uncovered 109 with
+`q ≥ 3`, 458 with `q = 2`.
+
+*Against the design.* The total gain 234 and the remainder 567 = 109 + 458 equal the rules research of §28 exactly;
+the `q = 2` gain 165 also agrees. The split of the 69 `q ≥ 3` gains differs (38 / 31 here, 51 by R2 / 18 by `engShift`
+there): the attribution depends on the search. The probe adds distances in the order `d = 1, 2, …` at the first slot
+position `s` that works, and stops as soon as `q − 2 ∈ D`; once `D` is non-empty a later layer may close with
+`engShift` where a closure-only route also existed, and the probe's layers range over every `s < q − d`, where
+Stage 435's shift route tried `s ∈ {0, 1}` only. Task 3's census, before the `q = 2` route existed, gained 69.
+
+**What this means.** The engine's own rounds give a small, sound algebra of shifts — closed under `+ q` and `q − ·`,
+generated by slot pairs, usable inside certificates — and it accounts for every gain the rules research predicted from
+rules (i)/(ii)'s sound forms. The certificate method is unchanged in kind: a `y` costs a probe run and a `decide`.
+Nothing is claimed beyond the `y`-census and the theorems; no new term ≤ 16 leaves is affected; RTA #97, C30 and C31
+remain open.
+
+**What remains.** The 567 uncovered `y` ≤ 12 leaves (109 with `q ≥ 3`, 458 with `q = 2`; none in rows 12–16): by §28
+their needed pairs meet symbolically divergent sub-engines, which no rule of the checker refutes; they are stage (A2) —
+the survey of those sub-engines and a head-divergence (`NoHnf`) theory for them. Whether the certificates cover
+3-leaf-layer engines (§24) — not attempted; C30 and C31 in general.
+
+**Next stages (recorded 2026-12-03; replaces the queue of §28).** (A1) is done (this stage). The queue is **(A2) only**:
+a survey of the divergent sub-engines and a parametric head-divergence (`NoHnf`) theory for them — the real content,
+and the level-of-abstraction question. The general C30/C31 remain open.
+
+**Footprint.** Theory `shiftAt_add_q`, `shiftAt_symm`, `shiftAt_of_mismatch`, `Layer2Slots.ofShiftAt`
+(`Universality/Sawtooth2.lean`); rule and layers `checkCert_sound_eng`, `checkLayers_sound`, `Layer2Slots.ofLayers`,
+`checkLayersW_sound`, `Layer2Slots.ofWLayers` (`Universality/Certificates.lean`); instances `yL00S`, `yL01S`, `yL02S`,
+`yL03S` (`Universality/Sawtooth2Layers.lean`). All `[propext, Quot.sound]`; 13 pins in the Stage 436 block of
+`Audit.lean` (4 + 3 + 3 + 3; `checkCert_sound`, pinned at Stage 434, now states `D = []`). Unpinned helpers
+`ShiftAt`, `shiftAt_add_mul`, `shiftAt_of_mod`, `not_joinable_engines`, `σc_engine`, `checkCert_sound_eng_gen`,
+`cert_engShift_sound`, `insD`, `closeD`, `closeD_sound`, `layer_sound`, `checkLayers`, `checkLayersW`,
+`Layer2Slots.ofWCertD`. Probe `probes/stage436_shiftat.py` (11 tests, `probes/test_stage436_shiftat.py`; suite 61;
+`stage436_shiftat.out` with both `census 12` runs, before and after the `q = 2` route); `stage434_certs.py` unchanged
+(the probe copies the checker). Build (laptop): `Certificates` and `Sawtooth2Layers` ≈ 1–2 s each. No `sorry`, no
+`native_decide`.
