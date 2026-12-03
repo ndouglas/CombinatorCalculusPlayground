@@ -1,0 +1,69 @@
+40 distinct trailing arguments over 1101 open terms (certify2 routes)
+y00   63 terms q=3 ry=  7 shift  S S S (S S)
+y01   19 terms q=3 ry=  7 shift  S S S S (S S)
+y02   18 terms q=3 ry=  8 shift  S (S S) S S
+y03   16 terms q=3 ry=  3 shift  S (S S (S S (S (S S) (S S)))) (S S (S (S S) (S S)) (S S (S S (S (S S) (S S)))))
+y04   14 terms q=5 ry= 13 shift  S S S (S (S S) (S S))
+y05    5 terms q=3 ry=  8 shift  S (S S S) S S
+y06    5 terms q=3 ry=  8 shift  S S S (S S) S
+y07    5 terms q=3 ry=  7 shift  S (S (S S)) S S
+y08    5 terms q=8 ry= 18 shift  S S (S (S (S S) (S S))) (S (S S) (S S))
+y09    4 terms q=2 ry=  2 direct S S (S S (S (S S) (S S)))
+y10    4 terms q=4 ry=  9 shift  S (S S) S (S (S S) (S S))
+y11    4 terms q=4 ry= 10 shift  S S S S (S (S S) (S S))
+y12    4 terms q=3 ry=  6 shift  S S (S S) (S S)
+y13    1 terms q=3 ry=  7 shift  S (S (S (S S) S)) S
+y14    1 terms q=4 ry=  9 shift  S (S (S S) S S) S
+y15    1 terms q=4 ry=  9 shift  S (S (S S S (S S)))
+y16    1 terms q=3 ry=  7 shift  S (S S) (S (S S)) S
+y17    1 terms q=3 ry=  7 shift  S (S (S S) (S S)) S
+y18    1 terms q=4 ry= 10 shift  S (S (S (S S) S S))
+y19    1 terms q=3 ry=  6 shift  S (S (S (S S))) S
+y20    1 terms q=5 ry= 13 shift  S (S (S S S)) S (S S)
+y21    1 terms q=4 ry= 10 shift  S (S S) (S S S) (S S)
+y22    1 terms q=4 ry=  9 shift  S (S (S S) S S) (S S)
+y23    1 terms q=4 ry= 10 shift  S S (S S) (S S) (S S)
+y24    1 terms q=4 ry= 10 shift  S S (S S (S S)) (S S)
+y25    1 terms q=4 ry= 10 shift  S (S S S) (S S) (S S)
+y26    1 terms q=4 ry= 10 shift  S (S (S (S S))) S (S S)
+y27    1 terms q=4 ry= 13 shift  S S S S S (S S)
+y28    1 terms q=4 ry= 10 shift  S (S S) (S (S S)) (S S)
+y29  414 terms q=4 ry=  7 shift  S S (S S (S (S S) (S S))) (S (S S) (S S) (S S (S (S S) (S S))))
+y30  237 terms q=4 ry=  7 shift  S S (S (S S (S (S S) (S S)))) (S (S S) (S S) (S S (S (S S) (S S))))
+y31  152 terms q=4 ry=  8 shift  S (S S) (S (S S) (S S)) (S S (S (S S) (S S)))
+y32   51 terms q=3 ry=  5 shift  S (S S) (S S) (S S (S (S S) (S S)))
+y33   31 terms q=3 ry=  4 shift  S S (S S (S (S S) (S S))) (S S (S S (S (S S) (S S))))
+y34    9 terms q=4 ry=  6 shift  S S (S S (S (S S) (S S))) (S S (S (S S) (S S)) (S S (S S (S (S S) (S S)))))
+y35    8 terms q=4 ry=  6 shift  S S (S S (S S (S (S S) (S S)))) (S S (S (S S) (S S)) (S S (S S (S (S S) (S S)))))
+y36    6 terms q=4 ry=  7 shift  S (S S) (S S (S (S S) (S S))) (S S (S S (S (S S) (S S))))
+y37    5 terms q=4 ry=  6 shift  S S (S (S S (S S (S (S S) (S S))))) (S S (S (S S) (S S)) (S S (S S (S (S S) (S S)))))
+y38    4 terms q=3 ry=  4 shift  S S (S (S S) (S S)) (S S (S S (S (S S) (S S))))
+y39    2 terms q=4 ry=  8 shift  S (S S) (S (S S) (S S) (S S (S (S S) (S S))))
+routes: {'direct': 1, 'shift': 39}
+layered examples (certify1 fails; certify_layers succeeds):
+  yL00 q=6 D=[1, 5, 2, 4] S (S S S) (S (S S)) (S (S S))
+    layer d=1 s=2 depth 1: ('peel', 0, ('hnfVsDiv',))
+    layer d=2 s=0 depth 0: ('hnfVsDiv',)
+  yL01 q=4 D=[1, 3, 2] S S (S S) (S S) (S (S S) S)
+    layer d=1 s=0 depth 1: ('peel', 0, ('hnfVsDiv',))
+    layer d=2 s=1 depth 5 engShift: ('unfoldR', [('peel', 1, ('unfoldR', [('peel', 1, ('engShift',)), ('peel', 1, ('unfoldR', [('engShift',), ('engShift',)]))]))])
+  yL02 q=4 D=[1, 3, 2] S S S S (S S) (S (S S) S)
+    layer d=1 s=0 depth 1: ('peel', 0, ('hnfVsDiv',))
+    layer d=2 s=1 depth 5 engShift: ('unfoldR', [('peel', 1, ('unfoldR', [('peel', 1, ('engShift',)), ('peel', 1, ('unfoldR', [('engShift',), ('engShift',)]))]))])
+
+python3 probes/stage436_shiftat.py census 12   (run once, appended by hand; < 10 min, single process)
+n= 1 {'round:hnf': 1}
+n= 2 {'round:hnf': 1}
+n= 3 {'round:hnf': 1, 'slots:noH': 1}
+n= 4 {'round:Whead': 1, 'round:hnf': 1, 'slots:noH': 2, 'slots:noW': 1}
+n= 5 {'ok:direct': 3, 'ok:shift': 3, 'round:Whead': 4, 'round:hnf': 1, 'slots:noH': 3}
+n= 6 {'ok:direct': 7, 'ok:shift': 15, 'round:Whead': 9, 'round:hnf': 1, 'slots:noH': 10}
+n= 7 {'ok:direct': 18, 'ok:shift': 51, 'round:Whead': 35, 'round:hnf': 1, 'slots:noH': 26, 'slots:noW': 1}
+n= 8 {'ok:direct': 55, 'ok:shift': 199, 'round:Whead': 100, 'round:hnf': 1, 'round:limit': 20, 'slots:noH': 54}
+n= 9 {'ok:direct': 151, 'ok:shift': 598, 'round:Whead': 319, 'round:hnf': 1, 'round:limit': 185, 'slots:noH': 166, 'uncertified': 10}
+n=10 {'ok:direct': 429, 'ok:layers': 6, 'ok:shift': 1926, 'round:Whead': 960, 'round:hnf': 1, 'round:limit': 1069, 'slots:noH': 429, 'slots:noW': 1, 'uncertified': 41}
+n=11 {'ok:direct': 1209, 'ok:layers': 24, 'ok:shift': 5858, 'round:Whead': 2934, 'round:hnf': 1, 'round:limit': 5093, 'slots:noH': 1547, 'uncertified': 130}
+n=12 {'ok:direct': 3443, 'ok:layers': 39, 'ok:shift': 18335, 'round:Whead': 9087, 'round:hnf': 1, 'round:limit': 21986, 'slots:noH': 5344, 'uncertified': 551}
+TOTAL <= 12 leaves: ok:shift 26,985 + ok:direct 5,315 = 32,300 (Stage 435) + ok:layers 69 = 32,369 of 33,101; uncertified 732 (was 801).
+All 69 have q >= 3 (ofLayers needs q - 2 in D); the rules research's 234 also counted 165 q = 2 y whose DIRECT W-base
+certificate uses engShift with D = {1}, a route this stage's Lean (checkLayers ends in q - 2 in D) does not provide.

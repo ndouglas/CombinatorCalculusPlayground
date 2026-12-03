@@ -25,6 +25,7 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2
 import CombinatorCalculusPlayground.Universality.Symbolic
 import CombinatorCalculusPlayground.Universality.Certificates
 import CombinatorCalculusPlayground.Universality.Sawtooth2Y
+import CombinatorCalculusPlayground.Universality.Sawtooth2Layers
 import CombinatorCalculusPlayground.Universality.Sawtooth2Terms
 
 /-- info: 'confluence' depends on axioms: [propext] -/
@@ -1888,12 +1889,17 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2Terms
 #guard_msgs in #print axioms shiftAt_of_mismatch
 /-- info: 'Layer2Slots.ofShiftAt' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Layer2Slots.ofShiftAt
--- Stage 436: the seventh rule engShift (engine-headed spines whose argument counts differ, mod q, by a proved distance d ∈ D) with D and q threaded through checkCert; checkCert_sound (D = []) for any head-divergent Z, Z'; checkCert_sound_eng for engines and any proved D; layered certificates prove ShiftAt y (q − 2) one distance at a time (`Universality/Certificates.lean`).
-/-- info: 'checkCert_sound' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms checkCert_sound
+-- Stage 436: the seventh rule engShift (engine-headed spines whose argument counts differ, mod q, by a proved distance d ∈ D) with D and q threaded through checkCert; checkCert_sound (pinned at Stage 434) now states D = [] for any head-divergent Z, Z'; checkCert_sound_eng for engines and any proved D; layered certificates prove ShiftAt y (q − 2) one distance at a time (`Universality/Certificates.lean`).
 /-- info: 'checkCert_sound_eng' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms checkCert_sound_eng
 /-- info: 'checkLayers_sound' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms checkLayers_sound
 /-- info: 'Layer2Slots.ofLayers' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Layer2Slots.ofLayers
+-- Stage 436: three trailing arguments certified by layered certificates only — yL00 by the q − d closure alone (q = 6: d = 1, 2 give D ∋ 4), yL01 and yL02 with engShift (q = 4: d = 2 uses residues in D = [1, 3]) (`Universality/Sawtooth2Layers.lean`).
+/-- info: 'yL00S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yL00S
+/-- info: 'yL01S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yL01S
+/-- info: 'yL02S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yL02S
