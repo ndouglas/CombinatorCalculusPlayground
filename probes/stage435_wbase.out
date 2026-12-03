@@ -1,0 +1,45 @@
+40 distinct trailing arguments over 1101 open terms
+y00   63 terms q=3 ry=  7 sW=0 sH=1 rH=0 shift  depth 2 S S S (S S)
+y01   19 terms q=3 ry=  7 sW=0 sH=2 rH=0 shift  depth 0 S S S S (S S)
+y02   18 terms q=3 ry=  8 sW=0 sH=1 rH=0 shift  depth 2 S (S S) S S
+y03   16 terms q=3 ry=  3 sW=2 sH=0 rH=4 shift  depth 3 S (S S (S S (S (S S) (S S)))) (S S (S (S S) (S S)) (S S (S S (S (S S) (S S)))))
+y04   14 terms q=5 ry= 13 sW=4 sH=0 rH=0 shift  depth 1 S S S (S (S S) (S S))
+y05    5 terms q=3 ry=  8 sW=0 sH=2 rH=0 shift  depth 0 S (S S S) S S
+y06    5 terms q=3 ry=  8 sW=2 sH=0 rH=0 shift  depth 1 S S S (S S) S
+y07    5 terms q=3 ry=  7 sW=1 sH=2 rH=2 shift  depth 0 S (S (S S)) S S
+y08    5 terms q=8 ry= 18 sW=7 sH=2 rH=0 shift  depth 0 S S (S (S (S S) (S S))) (S (S S) (S S))
+y09    4 terms q=2 ry=  2 sW=0 sH=1 rH=2 direct depth 5 S S (S S (S (S S) (S S)))
+y10    4 terms q=4 ry=  9 sW=3 sH=0 rH=5 shift  depth 2 S (S S) S (S (S S) (S S))
+y11    4 terms q=4 ry= 10 sW=3 sH=0 rH=0 shift  depth 1 S S S S (S (S S) (S S))
+y12    4 terms q=3 ry=  6 sW=0 sH=2 rH=0 shift  depth 0 S S (S S) (S S)
+y13    1 terms q=3 ry=  7 sW=2 sH=0 rH=0 shift  depth 1 S (S (S (S S) S)) S
+y14    1 terms q=4 ry=  9 sW=3 sH=1 rH=0 shift  depth 0 S (S (S S) S S) S
+y15    1 terms q=4 ry=  9 sW=0 sH=2 rH=0 shift  depth 2 S (S (S S S (S S)))
+y16    1 terms q=3 ry=  7 sW=2 sH=0 rH=0 shift  depth 1 S (S S) (S (S S)) S
+y17    1 terms q=3 ry=  7 sW=2 sH=0 rH=0 shift  depth 2 S (S (S S) (S S)) S
+y18    1 terms q=4 ry= 10 sW=0 sH=2 rH=0 shift  depth 2 S (S (S (S S) S S))
+y19    1 terms q=3 ry=  6 sW=0 sH=1 rH=0 shift  depth 2 S (S (S (S S))) S
+y20    1 terms q=5 ry= 13 sW=4 sH=2 rH=2 shift  depth 0 S (S (S S S)) S (S S)
+y21    1 terms q=4 ry= 10 sW=3 sH=1 rH=0 shift  depth 0 S (S S) (S S S) (S S)
+y22    1 terms q=4 ry=  9 sW=3 sH=1 rH=0 shift  depth 0 S (S (S S) S S) (S S)
+y23    1 terms q=4 ry= 10 sW=3 sH=2 rH=0 shift  depth 0 S S (S S) (S S) (S S)
+y24    1 terms q=4 ry= 10 sW=0 sH=2 rH=0 shift  depth 2 S S (S S (S S)) (S S)
+y25    1 terms q=4 ry= 10 sW=3 sH=0 rH=7 shift  depth 1 S (S S S) (S S) (S S)
+y26    1 terms q=4 ry= 10 sW=3 sH=0 rH=7 shift  depth 1 S (S (S (S S))) S (S S)
+y27    1 terms q=4 ry= 13 sW=0 sH=1 rH=0 shift  depth 3 S S S S S (S S)
+y28    1 terms q=4 ry= 10 sW=3 sH=0 rH=0 shift  depth 1 S (S S) (S (S S)) (S S)
+y29  414 terms q=4 ry=  7 sW=3 sH=0 rH=4 shift  depth 4 S S (S S (S (S S) (S S))) (S (S S) (S S) (S S (S (S S) (S S))))
+y30  237 terms q=4 ry=  7 sW=3 sH=0 rH=4 shift  depth 3 S S (S (S S (S (S S) (S S)))) (S (S S) (S S) (S S (S (S S) (S S))))
+y31  152 terms q=4 ry=  8 sW=3 sH=0 rH=4 shift  depth 4 S (S S) (S (S S) (S S)) (S S (S (S S) (S S)))
+y32   51 terms q=3 ry=  5 sW=2 sH=0 rH=4 shift  depth 3 S (S S) (S S) (S S (S (S S) (S S)))
+y33   31 terms q=3 ry=  4 sW=2 sH=0 rH=4 shift  depth 3 S S (S S (S (S S) (S S))) (S S (S S (S (S S) (S S))))
+y34    9 terms q=4 ry=  6 sW=3 sH=0 rH=5 shift  depth 4 S S (S S (S (S S) (S S))) (S S (S (S S) (S S)) (S S (S S (S (S S) (S S)))))
+y35    8 terms q=4 ry=  6 sW=3 sH=0 rH=5 shift  depth 4 S S (S S (S S (S (S S) (S S)))) (S S (S (S S) (S S)) (S S (S S (S (S S) (S S)))))
+y36    6 terms q=4 ry=  7 sW=3 sH=0 rH=5 shift  depth 4 S (S S) (S S (S (S S) (S S))) (S S (S S (S (S S) (S S))))
+y37    5 terms q=4 ry=  6 sW=3 sH=0 rH=5 shift  depth 4 S S (S (S S (S S (S (S S) (S S))))) (S S (S (S S) (S S)) (S S (S S (S (S S) (S S)))))
+y38    4 terms q=3 ry=  4 sW=2 sH=0 rH=5 shift  depth 3 S S (S (S S) (S S)) (S S (S S (S (S S) (S S))))
+y39    2 terms q=4 ry=  8 sW=2 sH=0 rH=4 shift  depth 7 S (S S) (S (S S) (S S) (S S (S (S S) (S S))))
+CERTIFIED y: 40/40
+TERMS: kept 794, dropped 0 (1101 lines, 794 distinct terms)
+start states: {(0, 1): 61, (1, 1): 729, (2, 2): 4}
+head steps to the start state: max 57; prefix lengths: {0: 12, 1: 92, 2: 164, 3: 152, 4: 105, 5: 58, 6: 18, 7: 17, 8: 21, 9: 43, 10: 52, 11: 31, 12: 16, 13: 6, 14: 3, 15: 1, 16: 1, 17: 1, 18: 1}

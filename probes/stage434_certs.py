@@ -501,9 +501,8 @@ def main():
         print(f"  dropped: {r['term']}  y = {r['y']}  ({why})")
 
 if __name__ == '__main__':
-    if len(sys.argv) >= 3 and sys.argv[1] == 'emit-y':
-        emit_y_file(sys.argv[2])
-    elif len(sys.argv) >= 3 and sys.argv[1] == 'emit-terms':
-        emit_term_files(sys.argv[2])
+    if len(sys.argv) >= 2 and sys.argv[1] in ('emit-y', 'emit-terms'):
+        print("retired by Stage 435: use probes/stage435_wbase.py emit-y / emit-terms")
+        sys.exit(2)
     else:
         main()
