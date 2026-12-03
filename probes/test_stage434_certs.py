@@ -58,11 +58,15 @@ def test_term_table_prefixes_verify():
     assert len(t) == 1101
     kept = [r for r in t if r['ok']]
     assert len(kept) >= 1050
+    assert all(r['s0'][1] >= 1 for r in kept)
+    # The 3000-step reductions below intern tens of millions of nodes if kept; freeze the table's terms and
+    # drop each sample's scratch nodes afterwards (peak was 6.9 GB for this test alone, 2026-12-03).
+    H.freeze()
     for r in kept[::6][:200]:   # a 200-term sample, full stream comparison
         items = H.permanent_items(parse(r['term']), 3000)
         y = parse(r['y']); ry = C.sym_round(r['y'])[0]
         assert E.predicted_stream(r['pre'], r['s0'], len(items), y, ry) == items
-    assert all(r['s0'][1] >= 1 for r in kept)
+        H.reset()
 
 def test_lean_renderers():
     assert C.lean_sterm(C.sym_parse('S v0')) == "(.app .S (.var 0))"

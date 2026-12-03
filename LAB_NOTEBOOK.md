@@ -9641,3 +9641,14 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Commits (`layer2-rules`): `c47ecac`, `2fda1ed` design; `a68811a` plan; `5897d78` `ShiftAt`; `1b9901c` `engShift` and
   layers; `eabbe3a` probe and examples; `93e29ca` plan amendment (Task 3b); `60628e4` the `q = 2` route. Write-up: notes
   §29 (markers in §27, §28), CONJECTURES, STATUS.
+
+## 2026-12-03 — Test-suite memory: `test_term_table_prefixes_verify` peaked at 6.9 GB (fixed)
+
+- The user reported intermittent memory pressure; profiling the probe test files one at a time (`/usr/bin/time -l`)
+  found `probes/test_stage434_certs.py` peaking at 6.9 GB resident (the full suite in one process reached 7.2 GB and
+  pushed swap past 16 GB on a 36 GB machine). Cause: the 200-term full-stream sample interns every reduct of 3,000
+  head steps per term in the hash-cons tables (`stage416_hc`'s `L`/`R`/`APP` are unbounded until `reset`).
+  `test_stage435_wbase.py` peaks at 0.84 GB, `test_stage436_shiftat.py` is negligible.
+- Fix (tests only): `H.freeze()` after the term table is built, `H.reset()` after each sampled term — peak 1.26 GB,
+  9 passed. No probe output changes. Rule for future tests: any loop over many terms that head-reduces deep must freeze
+  before and reset after each item (as the census probes already do with `poolguard`).
