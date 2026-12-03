@@ -35,10 +35,15 @@ already covered, so this stage changes the theory and the census, not the per-te
    theorem shiftAt_add_q (hR) (hd : ShiftAt y d) : ShiftAt y (d + q)          -- one round of the shorter side
    theorem shiftAt_symm  (hR) (hd : ShiftAt y d) (h0 : 0 < d) (hdq : d < q) : ShiftAt y (q - d)
                                                                            -- two rounds of the shorter side against one
-   theorem shiftAt_of_mismatch (hR) (s d) (hs : s + d < q) (hmis : ∀ b b' Z Z', 1 ≤ b → 1 ≤ b' →
-       NoHnf Z → KFree Z → NoHnf Z' → KFree Z' →
-       ¬ Joinable ((l Z (saw2W b y Z)).getD s S) ((l Z' (saw2W b' y Z')).getD (s + d) S)) : ShiftAt y d
+   theorem shiftAt_of_mismatch (hR) (s d) (hs : s + d < q) (hmis : ∀ j b j' b', 1 ≤ b → 1 ≤ b' →
+       ¬ Joinable ((l (saw2F j b y) (saw2W b y (saw2F j b y))).getD s S)
+                  ((l (saw2F j' b' y) (saw2W b' y (saw2F j' b' y))).getD (s + d) S)) : ShiftAt y d
                                                                            -- saw2_shift, for any d (1 ≤ d ≤ q − 1)
+   ```
+   `hmis` is stated over **engines only** (`saw2_shift` only ever uses it there; the old ∀ `Z Z'` form implies it, so
+   `ofShift`/`ofMismatch`/the hand instances are unchanged). This matters because `engShift` is sound only under the
+   engine valuation, so a layer whose certificate uses `engShift` can discharge the engine form and nothing stronger.
+   ```
    theorem Layer2Slots.ofShiftAt (hR) (hq : 3 ≤ q) (h : ShiftAt y (q - 2)) : Layer2Slots y l q
    ```
    `saw2_shift` and `Layer2Slots.ofShift` are restated through these (`ofShift = ofShiftAt ∘ shiftAt_of_mismatch` at
@@ -63,10 +68,14 @@ already covered, so this stage changes the theory and the census, not the per-te
    - `checkCert_sound_gen` gains the hypothesis
      `hE : ∀ d ∈ D, ∀ (h h' : Nat) (as as' : List Term), h < 2 → h' < 2 → (max as.length as'.length - min as.length
      as'.length) % q = d → ¬ Joinable (apps (σ h) as) (apps (σ h') as')` and the one new case.
-   - `checkCert_sound` (the `σc` instance) takes `hD : ∀ d ∈ D, ShiftAt y d` and discharges `hE` by
+   - A new instance `checkCert_sound_eng (hR) (hy) (hy') (hlv) (hl) (hD : ∀ d ∈ D, ShiftAt y d) (fuel) (c) (x x')
+     (hc : checkCert D q ysym lsym fuel x x' c = true) (j b j' b') (hb : 1 ≤ b) (hb' : 1 ≤ b') :
+     ¬ Joinable (subst (σc y b b' (saw2F j b y) (saw2F j' b' y)) x) (subst (σc y b b' (saw2F j b y) (saw2F j' b' y)) x')`
+     — the `σc` valuation specialised to engines, with `q = lsym.length` tied to the round — discharges `hE` by
      `joinable_apps_of_noHnf` (both engines `NoHnf`), `shiftAt_add_q` iterated (the gap is `d + m q`), symmetry for
-     the order of the two sides, and `hD`. The valuation's engines are `saw2F j b y`, `saw2F j' b' y`, `1 ≤ b`,
-     `1 ≤ b'`, as in Stage 435.
+     the order of the two sides, and `hD`. The existing `checkCert_sound` (arbitrary `Z Z'`) stays for `D = []`
+     (`hE` is vacuous), so `ofShiftCert`/`ofWCert` keep their proofs; the layered constructor uses `_eng`.
+     `engShift` is a leaf rule (no fuel, no recursion): the soundness induction takes it as a new base case.
    - All existing certificates stay valid with `D = []` (the new clause is the only use of `D`); the existing
      constructors `ofShiftCert`, `ofWCert` pass `D := []` and keep their call shapes (the `(by decide)` proofs in the
      generated files are regenerated only if a signature changes — the builder keeps the emitted call shapes stable
@@ -87,7 +96,9 @@ already covered, so this stage changes the theory and the census, not the per-te
    that `D`; the end gives `ofShiftAt`. `ofShiftCert` becomes the one-layer case (kept as a thin wrapper or replaced
    in the emitter — builder's choice, with the generated file regenerated once if replaced).
 4. **Probe `probes/stage436_shiftat.py`** (imports `stage434_certs`, `stage435_wbase`): the Python twin of the new
-   `checkCert` clause and of `checkLayers`/`closeD`; a layered search `certify_layers(ystr)`: `D := ∅`; repeat — for
+   `checkCert` (a COPY of Stage 434's `check_cert`/`_search` with the `D`, `q` parameters and the `engShift` clause —
+   checked before the `fuel == 0` early return, as in Lean — rather than an edit of the shared `stage434_certs.py`,
+   whose tests pin the old behaviour) and of `checkLayers`/`closeD`; a layered search `certify_layers(ystr)`: `D := ∅`; repeat — for
    each `d ∈ 1 … q − 1` not yet in `D`, search a certificate (depth ≤ 7) for some `s < q − d` with the current `D`
    (the search gains the `engShift` move); add every `d` found, close under `q − d`; until no change; success iff
    `q − 2 ∈ D`; the emitted certificate list is the layers in the order found. `certify2(ystr)`: Stage 435's
