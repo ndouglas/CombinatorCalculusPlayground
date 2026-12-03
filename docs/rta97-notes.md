@@ -1369,6 +1369,18 @@ holes, valid for every instantiation; adding a `y` costs a probe run and a `deci
 **What remains.** The `q = 2` family (3 terms); whether the certificate language also covers 3-leaf-layer engines
 (Theorem S's family, §24) — not attempted; C30 and C31 in general.
 
+**Next stages (recorded 2026-12-03; both persisted so that either can be resumed).** Two candidates, in the order chosen:
+
+- **(A) The general question — primary.** C30/C31 beyond 16 leaves. §27 shows that every open sawtooth through 16 leaves
+  is an instance of ONE symbolic engine whose slot mismatch is decided by a finite certificate. The conjecture to
+  brainstorm: every sawtooth engine, at any size, admits such a certificate — i.e. a single theorem about the symbolic
+  engine (quantifying over `y`) replaces the census. Starts with a design brainstorm, not code; the first concrete
+  question is what property of `y` makes `checkSlots` succeed, and whether it is implied by the round property alone.
+- **(B) The `q = 2` family — fallback if (A) stalls.** `y = S S (S S c)`, 3 distinct terms. Theorem S′'s reading fails
+  (shift `q − 2 = 0`), so it needs a different reading. Scratch evidence above: the W-reading separates at `b = 0, 1`
+  with a factor ≈ 23 per level; a `d = 1` certificate exists (depth 5) and is rejected only by the `q < 3` guard. Modest
+  effort; closes rows 12–16 completely.
+
 **Footprint.** Symbolic layer `sHeadStepsN_sound`, `subst_sapps` (`[propext]`), `subst_srename` (`[propext]`); checker
 `checkCert_sound`, `not_joinable_hnf_arity` (`[propext]`), `joinable_hnf_args` (`[propext]`); instances by computation
 `Layer2Round.ofSym`, `Layer2Slots.ofCerts`, `y19S` (hold-out), `y04S` (companion); per term `Saw2Term.no_recurrence`,

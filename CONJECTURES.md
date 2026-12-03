@@ -10933,3 +10933,8 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
  · Open: the `q = 2` family (`y = S S (S S c)`, 3 distinct terms; `Layer2Round.q3` fails, shift 0); whether the
    certificates also cover 3-leaf-layer engines (not attempted); C30, C31 in general — nothing claimed beyond 16 leaves.
    Notes §27.
+ · Next-stage queue (recorded 2026-12-03, both persisted): (A) PRIMARY — the general question: does every sawtooth
+   engine, at any size, admit a slot-mismatch certificate, so that one theorem about the symbolic engine replaces the
+   census (brainstorm first; first question: which property of `y` makes `checkSlots` succeed); (B) FALLBACK if (A)
+   stalls — the `q = 2` family's own reading (3 terms; W-reading separates at `b = 0, 1`, ×23 per level; a `d = 1`
+   certificate exists, rejected only by the `q < 3` guard). Notes §27 "Next stages".
