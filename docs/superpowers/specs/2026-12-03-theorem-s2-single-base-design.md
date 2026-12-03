@@ -27,8 +27,11 @@ sawtooths of rows 12–16.
 
 ## Goals
 
-1. **`Layer2Round.q3` becomes `q2 : 2 ≤ q`.** The four `omega` uses of `q3` in `Sawtooth2.lean` (`saw2F_noHnf`,
-   `saw2_shift`, `saw2C_block`, `saw2_nonperiodic_mul`) need only `q ≥ 1` or `q ≥ 2`; adapt them.
+1. **`Layer2Round.q3` becomes `q2 : 2 ≤ q`.** Of the five uses of `hR.q3` in `Sawtooth2.lean` (`saw2F_noHnf`,
+   `saw2_shift`, the `saw2_wreading` base case, `saw2C_block`, `saw2_nonperiodic_mul`), four need only `q ≥ 1` or
+   `q ≥ 2` and the fifth is the base case this design replaces; adapt them. The three places that set the field
+   change too: `holdRound`, `compRound` (`by decide`) and `Layer2Round.ofSym` in `Certificates.lean`, whose
+   hypothesis `hq : 3 ≤ q` becomes `hq : 2 ≤ q` (without this the `q = 2` `y` gets no `Layer2Round`).
 2. **`Layer2Slots` becomes the base case.** The single field
    `wbase : ∀ j b j' b', 1 ≤ b → 1 ≤ b' → ¬ Joinable (saw2W 0 y (saw2F j b y)) (saw2W 1 y (saw2F j' b' y))`.
    `saw2_wreading`'s base case is `hS.wbase`; the old base-case argument becomes a constructor
@@ -65,12 +68,25 @@ sawtooths of rows 12–16.
    and `Sawtooth2Terms.lean` (794 terms; `allTerms_length = 794`; `rows12_16_no_recurrence` now literally every open
    sawtooth of rows 12–16); the hand instances in `Sawtooth2.lean` adapted (`holdSlots`, `compSlots` via `ofMismatch`
    or restricted to `d = q − 2`); `Audit.lean` pins updated (new: `Layer2Slots.ofShiftCert`, `Layer2Slots.ofWCert`,
-   `Layer2Slots.ofMismatch`, `wbaseLeft_subst`; removed: `Layer2Slots.ofCerts`); every axiom print
-   `[propext, Quot.sound]` or `[propext]`.
+   `Layer2Slots.ofMismatch`, `wbaseLeft_subst`; removed: `Layer2Slots.ofCerts`; `saw2_shift` stays pinned if it stays
+   a lemma, else its pin goes); every axiom print `[propext, Quot.sound]` or `[propext]`. The three new terms
+   renumber the later `tNNNN` (the emitter sorts by leaf count): the emitted cross-checks (hold-out, companion) and the
+   `Audit.lean` comments naming them are regenerated/updated, not assumed.
+7. **The Stage 434 emitters are retired:** once `checkSlots`/`Layer2Slots.ofCerts` are gone, `stage434_certs.py`'s
+   `emit-y`/`emit-terms` would write Lean that does not compile. Its CLI modes `emit-y`/`emit-terms` exit with a
+   message pointing to `stage435_wbase.py`; the functions stay (the Stage 434 tests that use them keep passing);
+   `stage434_certs.out` is unchanged committed evidence.
 6. **Write-up:** notes §28 (Theorem S″: the single base case; the `q = 2` reading as the direct certificate; the
    coverage numbers of the `y`-census under the new criterion through 12 leaves; what remains: the `y` without either
    certificate — rules (i) and (ii) of the 2026-12-03 reconnaissance), CONJECTURES, STATUS, LAB_NOTEBOOK, memory;
-   the Stage 434 notes get a one-line marker ("only `d = q − 2` is used — see §28").
+   the Stage 434 notes get a one-line marker ("only `d = q − 2` is used — see §28"). The write-up squares the old
+   scratch note that the `q = 2` family's "same-cycle engines do not separate within 300,000 nodes" with the theorem:
+   that was a breadth-first budget (the separation lies `b` tower storeys plus one reset deep), not evidence of a
+   recurrence. The `census` mode's numbers through 12 leaves are run once for the write-up (they use the new
+   criterion, so they differ from the scratch census by design: shift-only and direct certificates now count); the
+   `census 7` test pins the probe's own counts after a one-time sanity check against the scratch census classes
+   (`round:hnf`, `round:Whead`, `round:limit`, `slots:noH`, `slots:noW` must agree exactly, the certified/uncertified
+   split may not).
 
 ## Non-goals / anti-goals
 
