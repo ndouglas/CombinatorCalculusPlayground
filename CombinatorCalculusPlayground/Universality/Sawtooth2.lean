@@ -337,8 +337,10 @@ different counters reach the W-reading at the cycle index (`saw2_same_cycle`). -
 
 /-- The reading hypothesis, the base case of the W-reading: the bottom tower `W(0, y, Z)` over an
 engine never joins `W(1, y, Z')` over another engine, for engines of cycle index at least `1`. It is proved by
-the shift (`Layer2Slots.ofShift`, `q ≥ 3`), by the old all-distance mismatch (`Layer2Slots.ofMismatch`),
-or by a direct certificate (`Layer2Slots.ofWCert` in `Certificates.lean`, any `q`). -/
+the shift theory (`Layer2Slots.ofShiftAt` from `ShiftAt y (q − 2)`, `q ≥ 3`; one slot pair:
+`Layer2Slots.ofShift`; layered certificates: `Layer2Slots.ofLayers` in `Certificates.lean`), by the old
+all-distance mismatch (`Layer2Slots.ofMismatch`), or by a direct certificate (`Layer2Slots.ofWCert` in
+`Certificates.lean`, any `q`). -/
 structure Layer2Slots (y : Term) (l : Term → Term → List Term) (q : Nat) : Prop where
   wbase : ∀ (j b j' b' : Nat), 1 ≤ b → 1 ≤ b' →
     ¬ Joinable (saw2W 0 y (saw2F j b y)) (saw2W 1 y (saw2F j' b' y))
@@ -465,13 +467,12 @@ theorem Layer2Slots.ofShiftAt (hq : 3 ≤ q) (h : ShiftAt y (q - 2)) : Layer2Slo
     exact h j b j' b' _ hb hb' (by simp only [List.length_take, hL]; omega) hJ.1
 
 /-- **The base case by the shift** (`q ≥ 3`): one slot pair at distance `q − 2`, for head-divergent
-K-free blocks (`Layer2Slots.ofShiftAt` through `shiftAt_of_mismatch`). -/
+K-free blocks (`Layer2Slots.ofShiftAt` through `saw2_shift`). -/
 theorem Layer2Slots.ofShift (hq : 3 ≤ q) (s : Nat) (hs : s + (q - 2) < q)
     (hmis : ∀ (b b' : Nat) (Z Z' : Term), 1 ≤ b → 1 ≤ b' → NoHnf Z → KFree Z → NoHnf Z' → KFree Z' →
       ¬ Joinable ((l Z (saw2W b y Z)).getD s S) ((l Z' (saw2W b' y Z')).getD (s + (q - 2)) S)) :
     Layer2Slots y l q :=
-  Layer2Slots.ofShiftAt hR hq (shiftAt_of_mismatch hR s (q - 2) hs (fun _ _ _ _ hb hb' => hmis _ _ _ _ hb hb'
-    (saw2F_noHnf hR _ _) (saw2F_kfree _ _ hR.kfree) (saw2F_noHnf hR _ _) (saw2F_kfree _ _ hR.kfree)))
+  Layer2Slots.ofShiftAt hR hq fun j b j' b' ds hb hb' hd => saw2_shift hR s hs hmis j b j' b' hb hb' ds hd
 
 /-- **The base case by the all-distance mismatch** (`q ≥ 3`): the mismatch at `d = q − 2`. -/
 theorem Layer2Slots.ofMismatch (hq : 3 ≤ q) (hM : Layer2Mismatch y l q) : Layer2Slots y l q := by

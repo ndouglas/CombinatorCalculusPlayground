@@ -13,8 +13,14 @@
 -- * `unfoldL cs` / `unfoldR cs`: the head atom of one side is a `W`-atom; its value head-reduces to
 --   the engine atom applied to one of the alternatives (`wAlts`: the successor round, and for
 --   `k ≥ 1` also the zero tower `saw2W_zero`), and `cs` refutes every alternative.
--- `checkCert_sound` turns a checked certificate into non-convertibility. The Python twin is
--- `check_cert` of `probes/stage434_certs.py`.
+-- Stage 436 adds a seventh, leaf rule:
+-- * `engShift`: both sides have an ENGINE atom (`var 0`/`var 1`) at the head and the difference of
+--   their argument counts is, modulo the round length `q`, a distance `d ∈ D` already proved to be
+--   a shift (`ShiftAt y d`); sound only under the engine valuation (`checkCert_sound_eng`).
+-- `checkCert_sound` turns a checked certificate (with `D = []`) into non-convertibility for any
+-- head-divergent `Z`, `Z'`; `checkCert_sound_eng` does so for engines and any proved `D`. Layered
+-- certificates (`checkLayers`) grow `D` one distance at a time (`Layer2Slots.ofLayers`). The Python
+-- twin is `check_cert` of `probes/stage434_certs.py` (Stage 436: `probes/stage436_shiftat.py`).
 import CombinatorCalculusPlayground.Universality.Symbolic
 
 open Term
@@ -41,10 +47,11 @@ def sKind : Nat → STerm → Option SKind
         | none => none
     | (.app _ _, _) => none
 
-/-- A mismatch certificate (six rules, see the file header). -/
+/-- A mismatch certificate (seven rules, see the file header). -/
 inductive Cert
   | arity
   | hnfVsDiv
+  | engShift
   | hnfArg (i : Nat) (c : Cert)
   | peel (i : Nat) (c : Cert)
   | unfoldL (cs : List Cert)
@@ -65,8 +72,10 @@ def wAlts (ysym : STerm) (lsym : List STerm) (v : Nat) : Option (Nat × List (Li
 mutual
 /-- The certificate checker: does `c` refute the convertibility of `x` and `x'`? The fuel bounds
 the number of `peel`/`unfold` steps along a branch (fuel `0` forbids them); `sKind` runs with
-fuel `200`. -/
-def checkCert (ysym : STerm) (lsym : List STerm) (fuel : Nat) (x x' : STerm) : Cert → Bool
+fuel `200`. `D` is the list of proved shift distances and `q` the round length, both used only by
+the leaf rule `engShift` and threaded unchanged through the recursion. -/
+def checkCert (D : List Nat) (q : Nat) (ysym : STerm) (lsym : List STerm) (fuel : Nat) (x x' : STerm) :
+    Cert → Bool
   | .arity =>
     match sKind 200 x, sKind 200 x' with
     | some (.hnf k _), some (.hnf k' _) => k != k'
@@ -76,42 +85,47 @@ def checkCert (ysym : STerm) (lsym : List STerm) (fuel : Nat) (x x' : STerm) : C
     | some (.hnf _ _), some (.div _ _) => true
     | some (.div _ _), some (.hnf _ _) => true
     | _, _ => false
+  | .engShift =>
+    match sKind 200 x, sKind 200 x' with
+    | some (.div h as), some (.div h' as') =>
+      h < 2 && h' < 2 && D.contains ((max as.length as'.length - min as.length as'.length) % q)
+    | _, _ => false
   | .hnfArg i c =>
     match sKind 200 x, sKind 200 x' with
     | some (.hnf k as), some (.hnf k' as') =>
-      k == k' && decide (i < k) && checkCert ysym lsym fuel (as.getD i .S) (as'.getD i .S) c
+      k == k' && decide (i < k) && checkCert D q ysym lsym fuel (as.getD i .S) (as'.getD i .S) c
     | _, _ => false
   | .peel i c =>
     match fuel, sKind 200 x, sKind 200 x' with
     | f + 1, some (.div _ as), some (.div _ as') =>
       decide (i < min as.length as'.length) &&
-        checkCert ysym lsym f ((as.drop (as.length - min as.length as'.length)).getD i .S)
+        checkCert D q ysym lsym f ((as.drop (as.length - min as.length as'.length)).getD i .S)
           ((as'.drop (as'.length - min as.length as'.length)).getD i .S) c
     | _, _, _ => false
   | .unfoldL cs =>
     match fuel, sKind 200 x, sKind 200 x' with
     | f + 1, some (.div v as), some _ =>
       match wAlts ysym lsym v with
-      | some (e, alts) => checkAlts ysym lsym f true e as x' alts cs
+      | some (e, alts) => checkAlts D q ysym lsym f true e as x' alts cs
       | none => false
     | _, _, _ => false
   | .unfoldR cs =>
     match fuel, sKind 200 x, sKind 200 x' with
     | f + 1, some _, some (.div v as) =>
       match wAlts ysym lsym v with
-      | some (e, alts) => checkAlts ysym lsym f false e as x alts cs
+      | some (e, alts) => checkAlts D q ysym lsym f false e as x alts cs
       | none => false
     | _, _, _ => false
 
 /-- Every alternative `alt` is refuted by its certificate: `sapps (var e) (alt ++ args)` against
 the other side `other` (on the right if `left`, else on the left); the lists have equal length. -/
-def checkAlts (ysym : STerm) (lsym : List STerm) (fuel : Nat) (left : Bool) (e : Nat)
+def checkAlts (D : List Nat) (q : Nat) (ysym : STerm) (lsym : List STerm) (fuel : Nat) (left : Bool) (e : Nat)
     (args : List STerm) (other : STerm) : List (List STerm) → List Cert → Bool
   | [], [] => true
   | alt :: alts, c :: cs =>
-    (if left then checkCert ysym lsym fuel (sapps (.var e) (alt ++ args)) other c
-      else checkCert ysym lsym fuel other (sapps (.var e) (alt ++ args)) c) &&
-      checkAlts ysym lsym fuel left e args other alts cs
+    (if left then checkCert D q ysym lsym fuel (sapps (.var e) (alt ++ args)) other c
+      else checkCert D q ysym lsym fuel other (sapps (.var e) (alt ++ args)) c) &&
+      checkAlts D q ysym lsym fuel left e args other alts cs
   | _, _ => false
 end
 
@@ -123,16 +137,25 @@ def σc (y : Term) (b b' : Nat) (Z Z' : Term) : Nat → Term
   | n + 2 => if n % 2 = 0 then saw2W (b - n / 2) y Z else saw2W (b' - n / 2) y Z'
 
 -- Smoke tests: the hold-out's `d = 1` certificate is accepted at fuel 7, rejected at fuel 1 (one
--- unfold leaves no fuel for the peel), and a wrong leaf rule is rejected.
+-- unfold leaves no fuel for the peel), and a wrong leaf rule is rejected. `engShift` (fuel-free)
+-- accepts engine heads whose count difference mod `q` is in `D`, and rejects a residue not in `D`,
+-- residue `0`, and a `W`-atom head.
 section
 private def holdSym : STerm := .app (.app .S (.app .S (.app .S (.app .S .S)))) .S
 private def holdLsym : List STerm := [(.var 1), (.app (.app (.var 0) (.app .S (.var 0))) (.var 1)), (.app (.app (.app (.var 0) (.app .S (.var 0))) (.app (.app .S (.var 0)) (.app (.var 0) (.app .S (.var 0))))) (.var 1))]
-example : checkCert holdSym holdLsym 7 (.var 2) (.app (.app (.var 1) (.app .S (.var 1))) (.var 3))
+example : checkCert [] 3 holdSym holdLsym 7 (.var 2) (.app (.app (.var 1) (.app .S (.var 1))) (.var 3))
     (.unfoldL [(.peel 0 .hnfVsDiv)]) = true := by decide
-example : checkCert holdSym holdLsym 1 (.var 2) (.app (.app (.var 1) (.app .S (.var 1))) (.var 3))
+example : checkCert [] 3 holdSym holdLsym 1 (.var 2) (.app (.app (.var 1) (.app .S (.var 1))) (.var 3))
     (.unfoldL [(.peel 0 .hnfVsDiv)]) = false := by decide
-example : checkCert holdSym holdLsym 7 (.var 2) (.app (.app (.var 1) (.app .S (.var 1))) (.var 3))
+example : checkCert [] 3 holdSym holdLsym 7 (.var 2) (.app (.app (.var 1) (.app .S (.var 1))) (.var 3))
     (.unfoldL [(.peel 0 .arity)]) = false := by decide
+example : checkCert [1] 3 holdSym holdLsym 0 (.var 0) (.app (.app (.app (.app (.var 1) .S) .S) .S) .S)
+    .engShift = true := by decide
+example : checkCert [2] 3 holdSym holdLsym 0 (.var 0) (.app (.app (.app (.app (.var 1) .S) .S) .S) .S)
+    .engShift = false := by decide
+example : checkCert [1, 2] 3 holdSym holdLsym 0 (.var 0) (.app (.app (.app (.var 0) .S) .S) .S)
+    .engShift = false := by decide
+example : checkCert [1] 3 holdSym holdLsym 0 (.var 2) (.app (.var 1) .S) .engShift = false := by decide
 end
 
 /-! ## Symbolic head normalisation is sound -/
@@ -299,11 +322,11 @@ theorem joinable_aligned {E F : Term} (hE : NoHnf E) (hF : NoHnf F) {as bs : Lis
   exact hj.getD i (by simp only [List.length_drop]; omega)
 
 /-- The alternatives' certificates: every alternative has a certificate in `cs` that checks. -/
-theorem checkAlts_mem {ysym : STerm} {lsym : List STerm} {fuel : Nat} {left : Bool} {e : Nat}
+theorem checkAlts_mem {D : List Nat} {q : Nat} {ysym : STerm} {lsym : List STerm} {fuel : Nat} {left : Bool} {e : Nat}
     {args : List STerm} {other : STerm} : ∀ {alts : List (List STerm)} {cs : List Cert},
-    checkAlts ysym lsym fuel left e args other alts cs = true → ∀ alt ∈ alts, ∃ c ∈ cs,
-      (if left then checkCert ysym lsym fuel (sapps (.var e) (alt ++ args)) other c
-        else checkCert ysym lsym fuel other (sapps (.var e) (alt ++ args)) c) = true
+    checkAlts D q ysym lsym fuel left e args other alts cs = true → ∀ alt ∈ alts, ∃ c ∈ cs,
+      (if left then checkCert D q ysym lsym fuel (sapps (.var e) (alt ++ args)) other c
+        else checkCert D q ysym lsym fuel other (sapps (.var e) (alt ++ args)) c) = true
   | [], _, _, _, ha => by simp at ha
   | _ :: _, [], h, _, _ => by simp [checkAlts] at h
   | a :: alts, c :: cs, h, alt, ha => by
@@ -314,10 +337,11 @@ theorem checkAlts_mem {ysym : STerm} {lsym : List STerm} {fuel : Nat} {left : Bo
       exact ⟨c', List.mem_cons_of_mem _ hc', h'⟩
 
 section
-variable {ysym : STerm} {lsym : List STerm} {σ : Nat → Term} {fuel : Nat} {x x' : STerm}
+variable {D : List Nat} {q : Nat} {ysym : STerm} {lsym : List STerm} {σ : Nat → Term} {fuel : Nat}
+  {x x' : STerm}
 
 /-- The `arity` rule is sound. -/
-theorem cert_arity_sound (hc : checkCert ysym lsym fuel x x' .arity = true) :
+theorem cert_arity_sound (hc : checkCert D q ysym lsym fuel x x' .arity = true) :
     ¬ Joinable (subst σ x) (subst σ x') := by
   rcases hx : sKind 200 x with _ | ⟨k, as⟩ | ⟨v, as⟩ <;>
     rcases hx' : sKind 200 x' with _ | ⟨k', as'⟩ | ⟨v', as'⟩ <;>
@@ -331,7 +355,7 @@ theorem cert_arity_sound (hc : checkCert ysym lsym fuel x x' .arity = true) :
 
 /-- The `hnfVsDiv` rule is sound. -/
 theorem cert_hnfVsDiv_sound (hσN : ∀ n, NoHnf (σ n)) (hσK : ∀ n, KFree (σ n))
-    (hc : checkCert ysym lsym fuel x x' .hnfVsDiv = true) : ¬ Joinable (subst σ x) (subst σ x') := by
+    (hc : checkCert D q ysym lsym fuel x x' .hnfVsDiv = true) : ¬ Joinable (subst σ x) (subst σ x') := by
   rcases hx : sKind 200 x with _ | ⟨k, as⟩ | ⟨v, as⟩ <;>
     rcases hx' : sKind 200 x' with _ | ⟨k', as'⟩ | ⟨v', as'⟩ <;>
     simp [checkCert, hx, hx'] at hc
@@ -346,10 +370,26 @@ theorem cert_hnfVsDiv_sound (hσN : ∀ n, NoHnf (σ n)) (hσK : ∀ n, KFree (�
     exact not_joinable_of_noHnf_hnf ((subst_kfree hσK x').of_steps hs'.steps) ((hσN v).apps _)
       (by simp only [List.length_map]; omega) (h.of_headSteps hs hs')
 
+/-- The `engShift` rule is sound, given the shift property of the valuation (`hE`): engine-atom
+heads whose argument counts differ, modulo `q`, by a distance in `D` are never convertible. -/
+theorem cert_engShift_sound
+    (hE : ∀ d ∈ D, ∀ (h h' : Nat) (as as' : List Term), h < 2 → h' < 2 →
+      (max as.length as'.length - min as.length as'.length) % q = d →
+      ¬ Joinable (apps (σ h) as) (apps (σ h') as'))
+    (hc : checkCert D q ysym lsym fuel x x' .engShift = true) : ¬ Joinable (subst σ x) (subst σ x') := by
+  rcases hx : sKind 200 x with _ | ⟨k, as⟩ | ⟨v, as⟩ <;>
+    rcases hx' : sKind 200 x' with _ | ⟨k', as'⟩ | ⟨v', as'⟩ <;>
+    simp [checkCert, hx, hx'] at hc
+  obtain ⟨⟨hv, hv'⟩, hd⟩ := hc
+  have hs := sKind_div_sound (σ := σ) hx
+  have hs' := sKind_div_sound (σ := σ) hx'
+  intro h
+  exact hE _ hd v v' _ _ hv hv' (by simp only [List.length_map]) (h.of_headSteps hs hs')
+
 /-- The `hnfArg` rule is sound, given its sub-certificate. -/
 theorem cert_hnfArg_sound {i : Nat} {c : Cert}
-    (ih : ∀ x x', checkCert ysym lsym fuel x x' c = true → ¬ Joinable (subst σ x) (subst σ x'))
-    (hc : checkCert ysym lsym fuel x x' (.hnfArg i c) = true) :
+    (ih : ∀ x x', checkCert D q ysym lsym fuel x x' c = true → ¬ Joinable (subst σ x) (subst σ x'))
+    (hc : checkCert D q ysym lsym fuel x x' (.hnfArg i c) = true) :
     ¬ Joinable (subst σ x) (subst σ x') := by
   rcases hx : sKind 200 x with _ | ⟨k, as⟩ | ⟨v, as⟩ <;>
     rcases hx' : sKind 200 x' with _ | ⟨k', as'⟩ | ⟨v', as'⟩ <;>
@@ -366,8 +406,8 @@ theorem cert_hnfArg_sound {i : Nat} {c : Cert}
 
 /-- The `peel` rule is sound, given its sub-certificate. -/
 theorem cert_peel_sound (hσN : ∀ n, NoHnf (σ n)) {f i : Nat} {c : Cert}
-    (ih : ∀ x x', checkCert ysym lsym f x x' c = true → ¬ Joinable (subst σ x) (subst σ x'))
-    (hc : checkCert ysym lsym (f + 1) x x' (.peel i c) = true) :
+    (ih : ∀ x x', checkCert D q ysym lsym f x x' c = true → ¬ Joinable (subst σ x) (subst σ x'))
+    (hc : checkCert D q ysym lsym (f + 1) x x' (.peel i c) = true) :
     ¬ Joinable (subst σ x) (subst σ x') := by
   rcases hx : sKind 200 x with _ | ⟨k, as⟩ | ⟨v, as⟩ <;>
     rcases hx' : sKind 200 x' with _ | ⟨k', as'⟩ | ⟨v', as'⟩ <;>
@@ -387,8 +427,8 @@ alternatives' certificates. -/
 theorem cert_unfoldL_sound {f : Nat} {cs : List Cert}
     (hU : ∀ v e alts, wAlts ysym lsym v = some (e, alts) →
       ∃ alt ∈ alts, HeadSteps (σ v) (apps (σ e) (alt.map (subst σ))))
-    (ih : ∀ c ∈ cs, ∀ x x', checkCert ysym lsym f x x' c = true → ¬ Joinable (subst σ x) (subst σ x'))
-    (hc : checkCert ysym lsym (f + 1) x x' (.unfoldL cs) = true) :
+    (ih : ∀ c ∈ cs, ∀ x x', checkCert D q ysym lsym f x x' c = true → ¬ Joinable (subst σ x) (subst σ x'))
+    (hc : checkCert D q ysym lsym (f + 1) x x' (.unfoldL cs) = true) :
     ¬ Joinable (subst σ x) (subst σ x') := by
   rcases hx : sKind 200 x with _ | ⟨k, as⟩ | ⟨v, as⟩ <;>
     rcases hx' : sKind 200 x' with _ | ⟨k', as'⟩ | ⟨v', as'⟩ <;>
@@ -407,8 +447,8 @@ theorem cert_unfoldL_sound {f : Nat} {cs : List Cert}
 theorem cert_unfoldR_sound {f : Nat} {cs : List Cert}
     (hU : ∀ v e alts, wAlts ysym lsym v = some (e, alts) →
       ∃ alt ∈ alts, HeadSteps (σ v) (apps (σ e) (alt.map (subst σ))))
-    (ih : ∀ c ∈ cs, ∀ x x', checkCert ysym lsym f x x' c = true → ¬ Joinable (subst σ x) (subst σ x'))
-    (hc : checkCert ysym lsym (f + 1) x x' (.unfoldR cs) = true) :
+    (ih : ∀ c ∈ cs, ∀ x x', checkCert D q ysym lsym f x x' c = true → ¬ Joinable (subst σ x) (subst σ x'))
+    (hc : checkCert D q ysym lsym (f + 1) x x' (.unfoldR cs) = true) :
     ¬ Joinable (subst σ x) (subst σ x') := by
   rcases hx : sKind 200 x with _ | ⟨k, as⟩ | ⟨v, as⟩ <;>
     rcases hx' : sKind 200 x' with _ | ⟨k', as'⟩ | ⟨v', as'⟩ <;>
@@ -424,11 +464,15 @@ theorem cert_unfoldR_sound {f : Nat} {cs : List Cert}
     exact (sKind_div_sound hx').trans (hsteps.congApps _)
 
 /-- **The checker is sound for any valuation** of head-divergent K-free atoms with the unfolding
-property: by strong induction on the size of the certificate. -/
+property and the shift property for the distances in `D` (`hE`, vacuous for `D = []`): by strong
+induction on the size of the certificate. -/
 theorem checkCert_sound_gen (hσN : ∀ n, NoHnf (σ n)) (hσK : ∀ n, KFree (σ n))
     (hU : ∀ v e alts, wAlts ysym lsym v = some (e, alts) →
-      ∃ alt ∈ alts, HeadSteps (σ v) (apps (σ e) (alt.map (subst σ)))) :
-    ∀ (N : Nat) (c : Cert), sizeOf c < N → ∀ fuel x x', checkCert ysym lsym fuel x x' c = true →
+      ∃ alt ∈ alts, HeadSteps (σ v) (apps (σ e) (alt.map (subst σ))))
+    (hE : ∀ d ∈ D, ∀ (h h' : Nat) (as as' : List Term), h < 2 → h' < 2 →
+      (max as.length as'.length - min as.length as'.length) % q = d →
+      ¬ Joinable (apps (σ h) as) (apps (σ h') as')) :
+    ∀ (N : Nat) (c : Cert), sizeOf c < N → ∀ fuel x x', checkCert D q ysym lsym fuel x x' c = true →
       ¬ Joinable (subst σ x) (subst σ x') := by
   intro N
   induction N with
@@ -438,6 +482,7 @@ theorem checkCert_sound_gen (hσN : ∀ n, NoHnf (σ n)) (hσK : ∀ n, KFree (�
     cases c with
     | arity => exact cert_arity_sound hc
     | hnfVsDiv => exact cert_hnfVsDiv_sound hσN hσK hc
+    | engShift => exact cert_engShift_sound hE hc
     | hnfArg i c => exact cert_hnfArg_sound (ih c (by simp at hN; omega) fuel) hc
     | peel i c =>
       cases fuel with
@@ -550,23 +595,26 @@ end
 /-- **The certificate checker is sound**: a checked certificate refutes the convertibility of the
 two instances, for every admissible valuation `σc y b b' Z Z'` (tower heights `b, b' ≥ 1`,
 head-divergent K-free `Z`, `Z'`), when `ysym` is a closed symbolic `y` and the round list of `y`
-is the instance of `lsym` (in `var 0`, `var 1` only). -/
+is the instance of `lsym` (in `var 0`, `var 1` only). The certificate is checked with no proved
+distances (`D = []`, so `engShift` never fires and the round length `qc` is irrelevant). -/
 theorem checkCert_sound {y : Term} {l : Term → Term → List Term} {q : Nat} (hR : Layer2Round y l q)
     {ysym : STerm} (hy : ysym.maxVar = 0) (hy' : subst (fun _ => S) ysym = y)
     {lsym : List STerm} (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2) (hl : ∀ Z W, l Z W = lsym.map (subst (σ₂ Z W)))
-    (fuel : Nat) (c : Cert) (x x' : STerm) (hc : checkCert ysym lsym fuel x x' c = true)
+    {qc : Nat} (fuel : Nat) (c : Cert) (x x' : STerm) (hc : checkCert [] qc ysym lsym fuel x x' c = true)
     (b b' : Nat) (Z Z' : Term) (hb : 1 ≤ b) (hb' : 1 ≤ b') (hZ : NoHnf Z) (hZk : KFree Z)
     (hZ' : NoHnf Z') (hZk' : KFree Z') :
     ¬ Joinable (subst (σc y b b' Z Z') x) (subst (σc y b b' Z Z') x') :=
   checkCert_sound_gen (σc_noHnf hR hZ hZ' hZk hZk') (σc_kfree hR hZk hZk')
-    (σc_unfold hR hy hy' hlv hl hb hb') _ c (Nat.lt_succ_self _) fuel x x' hc
+    (σc_unfold hR hy hy' hlv hl hb hb') (fun _ hd => absurd hd List.not_mem_nil) _ c
+    (Nat.lt_succ_self _) fuel x x' hc
 
 /-! ## Instances by computation
 
 A trailing argument `y` with a symbolic round `lsym` (in `var 0 = Z`, `var 1 = W`) gets its
 `Layer2Round` from decidable side conditions (`Layer2Round.ofSym`) and its `Layer2Slots` from one
 checked certificate: a slot pair at distance `q − 2` (`Layer2Slots.ofShiftCert`, `q ≥ 3`) or the W-base
-pair directly (`Layer2Slots.ofWCert`). The generated instances are in `Universality/Sawtooth2Y.lean`. -/
+pair directly (`Layer2Slots.ofWCert`), or from layered certificates (`Layer2Slots.ofLayers`, Stage 436,
+below). The generated instances are in `Universality/Sawtooth2Y.lean`. -/
 
 /-- The round list of a symbolic round: the instances of `lsym` at `Z`, `W`. -/
 def lOf (lsym : List STerm) : Term → Term → List Term := fun Z W => lsym.map (subst (σ₂ Z W))
@@ -659,7 +707,7 @@ theorem Layer2Slots.ofShiftCert {y : Term} {lsym : List STerm} {q : Nat} (hR : L
     (ysym : STerm) (hy : ysym.maxVar = 0) (hy' : subst (fun _ => S) ysym = y)
     (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2) (hq : 3 ≤ q) (s : Nat) (c : Cert)
     (hc : (decide (s + (q - 2) < q) &&
-      checkCert ysym lsym 7 (leftSlot lsym s) (rightSlot lsym (s + (q - 2))) c) = true) :
+      checkCert [] q ysym lsym 7 (leftSlot lsym s) (rightSlot lsym (s + (q - 2))) c) = true) :
     Layer2Slots y (lOf lsym) q := by
   simp only [Bool.and_eq_true, decide_eq_true_eq] at hc
   refine Layer2Slots.ofShift hR hq s hc.1 fun b b' Z Z' hb hb' hZ hZk hZ' hZk' => ?_
@@ -686,13 +734,170 @@ head reduct of `W(0, y, Z)`, against the W-atom `var 3 ↦ W(1, y, Z')` (`σc` w
 theorem Layer2Slots.ofWCert {y : Term} {lsym : List STerm} {q : Nat} (hR : Layer2Round y (lOf lsym) q)
     (ysym : STerm) (hy : ysym.maxVar = 0) (hy' : subst (fun _ => S) ysym = y)
     (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2) (c : Cert)
-    (hc : checkCert ysym lsym 7 (wbaseLeft ysym) (.var 3) c = true) : Layer2Slots y (lOf lsym) q where
+    (hc : checkCert [] q ysym lsym 7 (wbaseLeft ysym) (.var 3) c = true) : Layer2Slots y (lOf lsym) q where
   wbase j b j' b' _ _ h := by
     have hn := checkCert_sound hR hy hy' hlv (fun _ _ => rfl) 7 _ _ _ hc 1 1 (saw2F j b y)
       (saw2F j' b' y) (Nat.le_refl 1) (Nat.le_refl 1) (saw2F_noHnf hR j b) (saw2F_kfree j b hR.kfree)
       (saw2F_noHnf hR j' b') (saw2F_kfree j' b' hR.kfree)
     rw [wbaseLeft_subst hy hy'] at hn
     exact hn ((Joinable.of_steps (saw2W_zero y _).steps).symm.trans h)
+
+/-! ## The `engShift` rule under the engine valuation; layered certificates (Stage 436)
+
+Under `σc y b b' Z Z'` with ENGINES `Z = saw2F j b y`, `Z' = saw2F j' b' y` (`b, b' ≥ 1`), the engine
+atoms `var 0`, `var 1` are engines of cycle index `≥ 1`, so two engine-headed spines whose argument
+counts differ by `k` are refuted by `ShiftAt y (k % q)` (`shiftAt_add_q` iterated). A layered
+certificate proves one distance per layer, each layer's certificate using the distances of the
+earlier layers (`checkLayers`, sound by `checkLayers_sound`). -/
+
+section
+variable {y : Term} {l : Term → Term → List Term} {q d : Nat} (hR : Layer2Round y l q)
+include hR
+
+/-- `ShiftAt` is closed under adding multiples of `q`. -/
+theorem shiftAt_add_mul (hd : ShiftAt y d) (m : Nat) : ShiftAt y (d + m * q) := by
+  induction m with
+  | zero => simpa using hd
+  | succ m ih => rw [Nat.succ_mul, ← Nat.add_assoc]; exact shiftAt_add_q hR ih
+
+/-- `ShiftAt y k` from `ShiftAt y (k % q)`. -/
+theorem shiftAt_of_mod (hd : ShiftAt y d) {k : Nat} (hk : k % q = d) : ShiftAt y k := by
+  have h := shiftAt_add_mul hR hd (k / q)
+  rwa [← hk, Nat.mul_comm, Nat.mod_add_div] at h
+
+/-- Engine-headed spines with `|as| ≤ |as'|` and `(|as'| − |as|) % q = d` are not convertible: the
+peel aligns `as` with the tail of `as'`, leaving `Z ~ Z' · take (|as'| − |as|) as'`. -/
+theorem not_joinable_engines_le (hd : ShiftAt y d) {j b j' b' : Nat} (hb : 1 ≤ b) (hb' : 1 ≤ b')
+    {as as' : List Term} (hle : as.length ≤ as'.length) (hk : (as'.length - as.length) % q = d) :
+    ¬ Joinable (apps (saw2F j b y) as) (apps (saw2F j' b' y) as') := by
+  intro h
+  rw [← List.take_append_drop (as'.length - as.length) as', apps_append] at h
+  have hJ := joinable_apps_of_noHnf (saw2F_noHnf hR j b) ((saw2F_noHnf hR j' b').apps _)
+    (by simp only [List.length_drop]; omega) h
+  exact shiftAt_of_mod hR hd hk j b j' b' _ hb hb' (by simp only [List.length_take]; omega) hJ.1
+
+/-- **Engine-headed spines** whose argument counts differ, modulo `q`, by a shift distance `d` are not
+convertible (either side may be the longer). -/
+theorem not_joinable_engines (hd : ShiftAt y d) {j b j' b' : Nat} (hb : 1 ≤ b) (hb' : 1 ≤ b')
+    (as as' : List Term) (hk : (max as.length as'.length - min as.length as'.length) % q = d) :
+    ¬ Joinable (apps (saw2F j b y) as) (apps (saw2F j' b' y) as') := by
+  rcases Nat.le_total as.length as'.length with hle | hle
+  · exact not_joinable_engines_le hR hd hb hb' hle
+      (by rwa [show max as.length as'.length - min as.length as'.length = as'.length - as.length by
+        omega] at hk)
+  · intro h
+    exact not_joinable_engines_le hR hd hb' hb hle
+      (by rwa [show max as.length as'.length - min as.length as'.length = as.length - as'.length by
+        omega] at hk) h.symm
+
+end
+
+/-- Under the engine valuation, the engine atoms `var 0`, `var 1` are engines of cycle index `≥ 1`. -/
+theorem σc_engine {y : Term} {j b j' b' : Nat} (hb : 1 ≤ b) (hb' : 1 ≤ b') (h : Nat) (hh : h < 2) :
+    ∃ j₀ b₀, 1 ≤ b₀ ∧ σc y b b' (saw2F j b y) (saw2F j' b' y) h = saw2F j₀ b₀ y := by
+  match h, hh with
+  | 0, _ => exact ⟨j, b, hb, rfl⟩
+  | 1, _ => exact ⟨j', b', hb', rfl⟩
+
+/-- **The checker is sound under the engine valuation** for any list `D` of proved shift distances:
+`engShift` is discharged by `not_joinable_engines` (`σc` maps `var 0`, `var 1` to the engines). -/
+theorem checkCert_sound_eng {y : Term} {lsym : List STerm} {q : Nat} (hR : Layer2Round y (lOf lsym) q)
+    (ysym : STerm) (hy : ysym.maxVar = 0) (hy' : subst (fun _ => S) ysym = y)
+    (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2) (D : List Nat) (hD : ∀ d ∈ D, ShiftAt y d)
+    (fuel : Nat) (c : Cert) (x x' : STerm) (hc : checkCert D q ysym lsym fuel x x' c = true)
+    (j b j' b' : Nat) (hb : 1 ≤ b) (hb' : 1 ≤ b') :
+    ¬ Joinable (subst (σc y b b' (saw2F j b y) (saw2F j' b' y)) x)
+      (subst (σc y b b' (saw2F j b y) (saw2F j' b' y)) x') := by
+  refine checkCert_sound_gen
+    (σc_noHnf hR (saw2F_noHnf hR j b) (saw2F_noHnf hR j' b') (saw2F_kfree j b hR.kfree)
+      (saw2F_kfree j' b' hR.kfree))
+    (σc_kfree hR (saw2F_kfree j b hR.kfree) (saw2F_kfree j' b' hR.kfree))
+    (σc_unfold hR hy hy' hlv (fun _ _ => rfl) hb hb') ?_ _ c (Nat.lt_succ_self _) fuel x x' hc
+  intro d hd h h' as as' hh hh' hk
+  obtain ⟨j₀, b₀, hb₀, e₀⟩ := σc_engine (y := y) (j := j) (j' := j') hb hb' h hh
+  obtain ⟨j₁, b₁, hb₁, e₁⟩ := σc_engine (y := y) (j := j) (j' := j') hb hb' h' hh'
+  rw [e₀, e₁]
+  exact not_joinable_engines hR (hD d hd) hb₀ hb₁ as as' hk
+
+/-- Insert a distance `e` into `D` when `1 ≤ e < q` and `e ∉ D`. -/
+def insD (q : Nat) (D : List Nat) (e : Nat) : List Nat :=
+  if 1 ≤ e ∧ e < q ∧ e ∉ D then D ++ [e] else D
+
+/-- Close `D` after proving the distance `d`: insert `d` and `q − d` (each only in `1 … q − 1`). -/
+def closeD (q : Nat) (D : List Nat) (d : Nat) : List Nat :=
+  insD q (insD q D d) (q - d)
+
+/-- A member of `insD q D e` is in `D` or is `e` with `1 ≤ e < q`. -/
+theorem mem_insD {q : Nat} {D : List Nat} {e e' : Nat} (h : e' ∈ insD q D e) :
+    e' ∈ D ∨ (e' = e ∧ 1 ≤ e ∧ e < q) := by
+  unfold insD at h
+  split at h
+  · rename_i hc
+    rcases List.mem_append.mp h with h | h
+    · exact .inl h
+    · exact .inr ⟨List.mem_singleton.mp h, hc.1, hc.2.1⟩
+  · exact .inl h
+
+/-- `closeD` preserves the invariant: with `ShiftAt y d`, every distance of `closeD q D d` is a
+shift (`q − d` by `shiftAt_symm`). -/
+theorem closeD_sound {y : Term} {l : Term → Term → List Term} {q d : Nat} (hR : Layer2Round y l q)
+    {D : List Nat} (hD : ∀ e ∈ D, ShiftAt y e) (hd : ShiftAt y d) : ∀ e ∈ closeD q D d, ShiftAt y e := by
+  intro e he
+  rcases mem_insD he with he | ⟨rfl, h1, h2⟩
+  · rcases mem_insD he with he | ⟨rfl, -, -⟩
+    · exact hD e he
+    · exact hd
+  · exact shiftAt_symm hR hd (by omega) (by omega)
+
+/-- **The layered checker**: each layer `(d, s, c)` proves the distance `d` (`1 ≤ d ≤ q − 1`) by a
+certificate `c` refuting slot `s` against slot `s + d`, checked with the distances `D` of the earlier
+layers (closed under `q − ·`); the layers succeed when `q − 2` is proved. -/
+def checkLayers (ysym : STerm) (lsym : List STerm) (q : Nat) : List Nat → List (Nat × Nat × Cert) → Bool
+  | D, [] => D.contains (q - 2)
+  | D, (d, s, c) :: rest =>
+    (decide (1 ≤ d) && decide (d ≤ q - 1) && decide (s + d < q) &&
+      checkCert D q ysym lsym 7 (leftSlot lsym s) (rightSlot lsym (s + d)) c) &&
+      checkLayers ysym lsym q (closeD q D d) rest
+
+/-- **The layered checker is sound**: from proved distances `D`, a checked list of layers proves
+`ShiftAt y (q − 2)` (induction on the layers; each layer by `shiftAt_of_mismatch` and
+`checkCert_sound_eng` at the current `D`, then `closeD_sound`). -/
+theorem checkLayers_sound {y : Term} {lsym : List STerm} {q : Nat} (hR : Layer2Round y (lOf lsym) q)
+    (ysym : STerm) (hy : ysym.maxVar = 0) (hy' : subst (fun _ => S) ysym = y)
+    (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2) :
+    ∀ (certs : List (Nat × Nat × Cert)) (D : List Nat), (∀ e ∈ D, ShiftAt y e) →
+      checkLayers ysym lsym q D certs = true → ShiftAt y (q - 2)
+  | [], D, hD, hc => by
+    simp only [checkLayers] at hc
+    exact hD _ (by simpa using hc)
+  | (d, s, c) :: rest, D, hD, hc => by
+    simp only [checkLayers, Bool.and_eq_true, decide_eq_true_eq] at hc
+    obtain ⟨⟨⟨⟨-, -⟩, hs⟩, hcc⟩, hrest⟩ := hc
+    have hd : ShiftAt y d := shiftAt_of_mismatch hR s d hs fun j b j' b' hb hb' => by
+      have h := checkCert_sound_eng hR ysym hy hy' hlv D hD 7 c _ _ hcc j b j' b' hb hb'
+      rwa [leftSlot_subst hlv, rightSlot_subst hlv] at h
+    exact checkLayers_sound hR ysym hy hy' hlv rest _ (closeD_sound hR hD hd) hrest
+
+/-- **`Layer2Slots` from layered certificates** (`q ≥ 3`): the layers prove `ShiftAt y (q − 2)`
+from no distances (`checkLayers_sound`), the hypothesis of `Layer2Slots.ofShiftAt`. -/
+theorem Layer2Slots.ofLayers {y : Term} {lsym : List STerm} {q : Nat} (hR : Layer2Round y (lOf lsym) q)
+    (ysym : STerm) (hy : ysym.maxVar = 0) (hy' : subst (fun _ => S) ysym = y)
+    (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2) (hq : 3 ≤ q) (certs : List (Nat × Nat × Cert))
+    (hc : checkLayers ysym lsym q [] certs = true) : Layer2Slots y (lOf lsym) q :=
+  Layer2Slots.ofShiftAt hR hq
+    (checkLayers_sound hR ysym hy hy' hlv certs [] (fun _ h => absurd h List.not_mem_nil) hc)
+
+-- Smoke tests (the hold-out round `holdSym`/`holdLsym` above): its `d = 1` shift certificate (slot 0
+-- against slot 1) as a one-layer certificate proves `q − 2 = 1`; no layers, or a layer at distance
+-- `0`, prove nothing; `closeD` adds `d` and `q − d` once each.
+section
+example : checkLayers holdSym holdLsym 3 [] [(1, 0, .unfoldL [(.peel 0 .hnfVsDiv)])] = true := by decide
+example : checkLayers holdSym holdLsym 3 [] [] = false := by decide
+example : checkLayers holdSym holdLsym 3 [] [(0, 0, .unfoldL [(.peel 0 .hnfVsDiv)])] = false := by decide
+example : closeD 5 [] 2 = [2, 3] := by decide
+example : closeD 5 [3] 2 = [3, 2] := by decide
+example : closeD 4 [] 2 = [2] := by decide
+end
 
 /-! ## Per-term instances
 

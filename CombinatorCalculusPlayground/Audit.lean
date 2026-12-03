@@ -1888,3 +1888,12 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2Terms
 #guard_msgs in #print axioms shiftAt_of_mismatch
 /-- info: 'Layer2Slots.ofShiftAt' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Layer2Slots.ofShiftAt
+-- Stage 436: the seventh rule engShift (engine-headed spines whose argument counts differ, mod q, by a proved distance d ∈ D) with D and q threaded through checkCert; checkCert_sound (D = []) for any head-divergent Z, Z'; checkCert_sound_eng for engines and any proved D; layered certificates prove ShiftAt y (q − 2) one distance at a time (`Universality/Certificates.lean`).
+/-- info: 'checkCert_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms checkCert_sound
+/-- info: 'checkCert_sound_eng' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms checkCert_sound_eng
+/-- info: 'checkLayers_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms checkLayers_sound
+/-- info: 'Layer2Slots.ofLayers' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Layer2Slots.ofLayers
