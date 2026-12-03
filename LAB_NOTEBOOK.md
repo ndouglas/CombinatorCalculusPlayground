@@ -9580,3 +9580,33 @@ separation stands; `stage425_pairs16w40_4m.out`).
   `divslots.py`, `concrete_fail.py`, `nodekeys.py`, `sound_compare.py`, `sound_all.py`, `failreason.py`, `identical.py`,
   `classII.py`, `okdiv.py`, `roundlimit.py`, `unresolved.py`. A committed probe (`stage435_ycensus.py`) is the first
   task if (A) proceeds.
+
+## 2026-12-03 — Stage 435: Theorem S″ (the single base case; all 794 open sawtooths of rows 12–16)
+
+- Design `docs/superpowers/specs/2026-12-03-theorem-s2-single-base-design.md`, plan
+  `docs/superpowers/plans/2026-12-03-theorem-s2-single-base.md` (next-stage (B), chosen by the user: "Let's do B, then
+  check those two rules"). Reading the Lean proof again: the slot mismatch, and `q ≥ 3`, were used in ONE place — the
+  base case of `saw2_wreading`, through `saw2_shift` at distance `q − 2`.
+- Probe `probes/stage435_wbase.py` (9 tests; suite 50; `stage435_wbase.out`): one certificate per `y` (shift at
+  `d = q − 2`, `s ∈ {0, 1}`, else direct on `(wbase_left(y), v3)`), the `y`-census, the emitters; `stage434_certs.py`'s
+  `emit-y`/`emit-terms` modes retired.
+- Lean: `Layer2Round.q2 : 2 ≤ q`; `Layer2Slots` = the single field `wbase`; old structure `Layer2Mismatch`;
+  `saw2_shift` for the one distance (no `Layer2Slots`, no `3 ≤ q`); `Layer2Slots.ofShift`, `Layer2Slots.ofMismatch`
+  (`holdSlots`/`compSlots` via `holdMismatch`/`compMismatch`); `Certificates.lean`: `Layer2Round.ofSym` with
+  `hq : 2 ≤ q`, `wbaseLeft`, `wbaseLeft_subst`, `Layer2Slots.ofShiftCert`, `Layer2Slots.ofWCert`; `checkSlots`,
+  `checkSlots_spec`, `Layer2Slots.ofCerts` removed. Regenerated `Sawtooth2Y.lean` (39 `ofShiftCert`, 1 `ofWCert`) and
+  `Sawtooth2Terms/Row12…Row16.lean` (794; `allTerms_length = 794`). `Audit.lean`: Stage 435 block of 8 pins
+  (`saw2_shift` moved there; `Layer2Slots.ofCerts` pin removed), all `[propext, Quot.sound]`.
+- Numbers: 40 / 40 `y` (39 shift; `y09 = S S (S S c)`, `q = 2`, direct, depth 5); 794 / 794 terms
+  (4 / 11 / 49 / 160 / 570; `q = 2` terms `t0070`, `t0410`, `t0559`; hold-out now `t0259`, companion `t0018`); build ≈ 41 s
+  after regeneration (`Row16` 17 s, `Sawtooth2Y` ≈ 1.1 s). A tampered `y09cert := .hnfVsDiv` is rejected by `decide`.
+- Census through 12 leaves (`census 12`, run once, appended to `stage435_wbase.out`): `round:hnf` 12, `round:Whead`
+  13,449, `round:limit` 28,353, `slots:noH` 7,582, `slots:noW` 3 — **identical to the 2026-12-03 scratch census**;
+  `ok:shift` 26,985, `ok:direct` 5,315, `uncertified` 801 (of 33,101; 97.6 % covered, was 80.3 %) — exactly the
+  numbers of the scratch rules research (26,584 + 401 shift-only for `q ≥ 3`, 5,315 of 5,938 `q = 2`).
+- Rules research (scratch, parallel, depth 7; notes §28): the 801 uncovered `y` meet symbolically divergent subterms
+  (174 / 178, 622 / 623); naive rules (i) and (ii) are both UNSOUND; sound substitutes R2 (51) and layered `ShiftAt`
+  (183) leave 567; the rest needs a `NoHnf` theory of the divergent sub-engines (chiefly `S (S S) S y'`).
+- Commits (`layer2-q2`, on `layer2-certificates`): `8dc98ac`, `6772d62` design; `29195b6` plan; `7d00115` probe;
+  `208b0ca` Lean base case and routes; `e6bb092` regenerated instances. Write-up: notes §28 (markers in §26, §27),
+  CONJECTURES, STATUS.

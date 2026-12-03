@@ -1234,7 +1234,7 @@ steps, 2–8 items, `W` always among them; Stage 432 addendum). The largest clas
 `S S S S (S S)` 19, `S (S S) S S` 18, `S (S S (S S c)) (S S c (S S (S S c)))` 16, `S S S c` 14 (the companion's), and
 the hold-out's `y` with 1. Theorem S′ covers every class with `q ≥ 3` once its `y` also exhibits an `sH` slot
 `apps Z (g Z W)` with constant `|g Z W|` (`Layer2Round.hslot`, `g_length`; the Stage 432 addendum established only the
-round property with `W` among the items), its `Layer2Slots` peel (which may fail for some `y`) and its own prefix lemma (`T ⟶h* apps (saw2E y s₀) pre`) are proved — done here for the two instances only. NOT covered: the `q = 2` class `y = S S (S S c)` (4 terms) (4 lines; 3 distinct terms — see Stage 434), whose shift
+round property with `W` among the items), its `Layer2Slots` peel (which may fail for some `y`) and its own prefix lemma (`T ⟶h* apps (saw2E y s₀) pre`) are proved — done here for the two instances only. NOT covered: the `q = 2` class `y = S S (S S c)` (4 terms) (4 lines; 3 distinct terms — see Stage 434) (covered by Stage 435, §28), whose shift
 `q − 2 = 0` is a multiple of `q`, so this reading says nothing about it; the 919 nested terms, whose trailing argument
 alternates between a fixed `y₀` and an engine state; and the period-8 outlier. C30 and C31 remain open in general.
 
@@ -1366,10 +1366,10 @@ evidence base for C30/C31; nothing is claimed beyond 16 leaves, and C30 and C31 
 the level-up the programme needed: Lean checks not a proof about one term but a certificate about a symbolic term with
 holes, valid for every instantiation; adding a `y` costs a probe run and a `decide`.
 
-**What remains.** The `q = 2` family (3 terms); whether the certificate language also covers 3-leaf-layer engines
+**What remains.** The `q = 2` family (3 terms) (the `q = 2` family: §28; only the `d = q − 2` certificate was ever used — §28); whether the certificate language also covers 3-leaf-layer engines
 (Theorem S's family, §24) — not attempted; C30 and C31 in general.
 
-**Next stages (recorded 2026-12-03; both persisted so that either can be resumed).** Two candidates, in the order chosen:
+**Next stages (recorded 2026-12-03; both persisted so that either can be resumed).** Two candidates, in the order chosen (superseded: (B) is done by Stage 435, and the queue is replaced in §28 "Next stages"):
 
 - **(A) The general question — primary.** C30/C31 beyond 16 leaves. §27 shows that every open sawtooth through 16 leaves
   is an instance of ONE symbolic engine whose slot mismatch is decided by a finite certificate. The conjecture to
@@ -1397,3 +1397,124 @@ holes, valid for every instantiation; adding a `y` costs a probe run and a `deci
 (Stage 434 block); files `Universality/Symbolic.lean`, `Universality/Certificates.lean`, `Universality/Sawtooth2Y.lean`,
 `Universality/Sawtooth2Terms.lean`, `Universality/Sawtooth2Terms/Row12.lean` … `Row16.lean`; no `sorry`, no
 `native_decide`.
+
+## 28. Theorem S″: the single base case (Stage 435)
+
+**Result** (`Universality/Sawtooth2.lean`, `Universality/Certificates.lean`, regenerated `Universality/Sawtooth2Y.lean`
+and `Universality/Sawtooth2Terms.lean`, `[propext, Quot.sound]`, pinned in `Audit.lean`). Theorem S′ (§26) holds for
+every trailing argument `y` with the round property and **`q ≥ 2`** items per round, under ONE reading hypothesis — the
+base case of the W-reading. Every statement of §26 and §27 is unchanged; the hypotheses are weaker, so the theorems are
+stronger. With it **all 794 distinct open sawtooths of rows 12–16 are machine-checked non-recurrent**, the three `q = 2`
+terms included: `rows12_16_no_recurrence` now ranges over `allTerms` with `allTerms_length = 794`.
+
+**Where `q ≥ 3` was used — one place.** `Layer2Round.q3` had five uses in `Sawtooth2.lean`. Three (`saw2F_noHnf`,
+`saw2C_block`, `saw2_nonperiodic_mul`) need only a non-empty round, and now read `Layer2Round.q2 : 2 ≤ q`. The other two
+are one argument: the old `Layer2Slots.mismatch` entered only through `saw2_shift`, and `saw2_shift` was called only
+from the base case of `saw2_wreading` (`m = 0`). There `W(0, y, Z) ⟶h⁵ Z [a, b]` (`saw2W_zero`) is compared with
+`W(1, y, Z') ⟶h* Z' (l Z' (W(0, y, Z')))` (`saw2W_succ`); peeling the last two items leaves
+`Z ~ Z' · take (q − 2) l'`, and `saw2_shift` rounds both engines once more and pairs slot `s` with slot `s + (q − 2)`.
+So of the `q − 1` slot certificates Stage 434 checked per `y` (108 in all), only the one at distance `d = q − 2` was
+ever used; and for `q = 2` the surplus is empty and the pair is `Z ~ Z'` with two aligned item pairs — refutable only by
+looking inside the items.
+
+**The new hypothesis and its two routes.**
+
+| Lean | what it is |
+|---|---|
+| `Layer2Slots.wbase` | the single field: `∀ j b j' b', 1 ≤ b → 1 ≤ b' → ¬ Joinable (saw2W 0 y (saw2F j b y)) (saw2W 1 y (saw2F j' b' y))`; `saw2_wreading`'s base case is `hS.wbase` |
+| `Layer2Mismatch` | the old `Layer2Slots` (slot mismatch for every `d`), verbatim |
+| `saw2_shift` | restated for the one distance: `hmis` at `s`, `s + (q − 2)`, and `ds₁.length = q − 2`; it no longer needs `Layer2Slots` (or `3 ≤ q`) |
+| `Layer2Slots.ofShift` (`3 ≤ q`) | the old base-case argument, ending in `saw2_shift` |
+| `Layer2Slots.ofMismatch` (`3 ≤ q`) | `ofShift` at `d = q − 2` of a `Layer2Mismatch`; the hand instances `holdSlots`, `compSlots` go through it with `holdMismatch`, `compMismatch` (the Stage 433 proofs verbatim) |
+| `Layer2Slots.ofShiftCert` (`3 ≤ q`) | route 1: one checked slot certificate at distance `q − 2` (`s + (q − 2) < q` and `checkCert … 7 (leftSlot lsym s) (rightSlot lsym (s + (q − 2))) c`, by `decide`) |
+| `wbaseLeft`, `wbaseLeft_subst` | the symbolic `saw2W_zero` reduct `sapps (var 0) [a, ysym (var 0) a]`, `a = ysym (S S ysym) (var 0)`, and its substitution lemma (the right side is syntactically that of `saw2W_zero`) |
+| `Layer2Slots.ofWCert` (any `q`) | route 2: one checked certificate on `(wbaseLeft ysym, var 3)` — `checkCert_sound` at `b = b' = 1` (so `var 3 ↦ saw2W 1 y Z'`), `Z := saw2F j b y`, `Z' := saw2F j' b' y`, then `Joinable.of_steps (saw2W_zero …)` moves the refutation to `saw2W 0 y Z` |
+
+`Layer2Round.ofSym` takes `hq : 2 ≤ q`. `checkSlots`, `checkSlots_spec` and `Layer2Slots.ofCerts` are removed, the
+checker itself is unchanged: the direct pair is one the Stage 434 checker already speaks (the W-atom `var 3` unfolds
+by `wAlts` exactly as `W(1, y, Z') ⟶h* Z' (l Z' (W(0, y, Z')))`).
+
+**The `q = 2` family's reading.** `y = S S (S S c)` (`y09`; `l Z W = [W, S S c Z W]`) is certified directly, depth 5:
+
+```
+y09cert = .unfoldR [.peel 1 (.peel 1 (.peel 0 (.peel 0 .hnfVsDiv)))]
+```
+
+— unfold the W-atom once, then four peels into the items until an `S`-hnf meets an atom-headed term. So the reading
+of the `q = 2` family is not a shift at all: the base pair `W(0, ·)` / `W(1, ·)` has two items on each side, and the
+mismatch sits inside them. For `q ≥ 3` the direct route adds nothing in the census: the probe tries it for every `y`
+without a shift certificate, and its 5,315 successes are exactly the covered `q = 2` `y` of the rules research (none
+of the 178 uncovered `q ≥ 3` `y` has a direct one). The shift route rounds the engines once more, which the checker
+cannot do for an opaque engine atom.
+
+*Reconciliation.* The Stage 434 scratch note (§27) that this family's "same-cycle engines do not separate within
+300,000 nodes" recorded a breadth-first budget, not a recurrence signal. `saw2_same_cycle` reads two states of one
+cycle through the reset and then `b` storeys of `W`-tower down to the base pair: the separation lies `b` storeys plus
+one reset deep, and the lazy BFS pays a constant factor per storey (≈ 23 for this family in the scratch W-reading,
+the analogue of the ×11 law of §26). The theorem now says the engines never recur; the budget was too small.
+
+**Coverage.**
+
+| | |
+|---|---|
+| distinct `y` of rows 12–16 | 40 / 40 certified: 39 by `ofShiftCert` (`d = q − 2`), 1 by `ofWCert` (`y09`, `q = 2`, depth 5); hold-out (`y19`) and companion (`y04`) by the shift at `d = 1` and `d = 3`, `s = 0` |
+| distinct open terms, rows 12–16 | 794 / 794 (by leaf count 4 / 11 / 49 / 160 / 570; the three `q = 2` terms are `t0070`, `t0410`, `t0559`); hold-out `t0259` (was `t0258`), companion `t0018`; every prefix verified, no term dropped |
+| `y`-census ≤ 12 leaves (82,500 closed `y`; `census 12`, `probes/stage435_wbase.out`) | round property, both slots, `q ≥ 2`: 33,101; certified by the shift 26,985, by the direct certificate 5,315 (32,300 covered, 97.6 %), uncertified 801 |
+| not of S′ shape | `round:hnf` 12, `round:Whead` 13,449, `round:limit` 28,353, `slots:noH` 7,582, `slots:noW` 3 — identical to the 2026-12-03 scratch census |
+
+By `q` (from the rules research, `rules_report.md` §1, consistent with the census): `q ≥ 3` 27,163 `y`, 26,985 covered
+(26,584 by Stage 434's all-distance criterion, plus 401 of its 579 failures that have the `d = q − 2` certificate), 178
+uncovered; `q = 2` 5,938 `y`, 5,315 covered by the direct certificate, 623 uncovered (by leaves 9 → 10, 10 → 41,
+11 → 124, 12 → 448). Coverage of the round-property `y` through 12 leaves: 97.6 %, against 80.3 % in Stage 434's
+criterion.
+
+**The 801 uncovered `y` — the input of rules (i) and (ii).** Instrumented search on the needed pairs (the shift pairs
+at `s = 0, 1` for `q ≥ 3`, the direct pair for `q = 2`): on 174 of the 178 and 622 of the 623 every needed pair meets
+a *symbolically divergent subterm* (a closed `X` with `X Z` head-diverging without exposing `Z`); 4 have identical
+closed slots at `s = 0` (the mismatch is genuinely false there); 1 is a self-similar regress of `W`-unfoldings; `Z` vs
+`Z' a⃗` is never the only obstacle. The two candidate rules of the reconnaissance, assessed:
+
+- **Rule (i)** (compare a finite prefix of the permanent items of two divergent terms) is UNSOUND as named: peeling the
+  bottom items of `P a⃗` needs `NoHnf P`, which no finite reduction prefix shows. Its sound form carries a
+  head-divergence witness for `P`; with today's witnesses (atoms, `sawA`/`sawR`, `saw2F` shapes) it certifies 1 `y`,
+  with a free `NoHnf` (an unsound upper bound) 644 of 750. The divergent subterms are new non-periodic sawtooths —
+  chiefly the generic round engine `S (S S) S y'`, `y' = S S (S S) (S (S S) S)` — not known engines and not exact loops.
+- **Rule (ii)** (refute `Z` vs `Z' a⃗` outright) is UNSOUND: an engine is convertible with the previous engine applied
+  to its block (`saw2F_round`). The strengthened theorem (no engine joins itself under extra items) is provable but
+  only FROM the base case, so circular as a certificate rule. Its sound form is a layered `ShiftAt y d` (an
+  argument-count gap whose residue mod `q` has an already-proved shift; engine-restricted valuation): 18 (`q ≥ 3`) +
+  165 (`q = 2`).
+- A route needing no checker change, **R2** — two rounds in the base case and a swapped `d = 2` slot certificate —
+  covers 51 of the 178.
+
+| step | `q ≥ 3` uncovered | `q = 2` uncovered | total |
+|---|---|---|---|
+| after Stage 435 | 178 | 623 | 801 |
+| after R2 | 127 | 623 | 750 |
+| after layered `ShiftAt` | 109 | 458 | 567 |
+| after sound rule (i) | 109 | 458 | 567 |
+
+R2 and the layered shift are cheap and sound (97.6 % → 98.3 %). Rule (i) is not a checker extension but a
+head-divergence (`NoHnf`) theory for the divergent sub-engines — a Theorem-S-sized task per family; a survey of how
+many parametric families the divergent subterms form is its prerequisite. (Scratch research, 2026-12-03, certificate
+depth 7; not committed probes.)
+
+**What this means.** Every open sawtooth through 16 leaves is now machine-checked non-recurrent (engine level, block
+stream non-periodic, items not eventually periodic for any period, canonicity) — rows 12–16 are closed with no
+exception. The reading of §26 needed one hypothesis, not `q − 1`, and the `q = 2` family needed no new reading, only
+the base case taken literally. Nothing is claimed beyond 16 leaves; C30 and C31 remain open in general.
+
+**What remains.** The 801 uncovered `y` ≤ 12 leaves (none occurs in rows 12–16); whether the certificates cover
+3-leaf-layer engines (Theorem S's family, §24) — not attempted; C30 and C31 in general.
+
+**Next stages (recorded 2026-12-03; replaces the queue of §27).** (B) is done (this stage). (A1) R2 and the layered
+`ShiftAt` — sound, small. (A2) A survey of the divergent sub-engines and a parametric `NoHnf` theory for them — the real
+content, and the level-of-abstraction question. The general C30/C31 remain open.
+
+**Footprint.** Reading `saw2_shift` (one distance), `Layer2Slots.ofShift`, `Layer2Slots.ofMismatch`; routes
+`wbaseLeft_subst`, `Layer2Slots.ofShiftCert`, `Layer2Slots.ofWCert`; instances `y09S` (the `q = 2` `y`),
+`allTerms_length` (794). All `[propext, Quot.sound]`; 8 pins in `Audit.lean` (Stage 435 block; `saw2_shift` moved there
+from the Stage 433 block, the `Layer2Slots.ofCerts` pin removed from the Stage 434 block). Probe
+`probes/stage435_wbase.py` (9 tests, `probes/test_stage435_wbase.py`; suite 50; `stage435_wbase.out` with the
+`census 12` lines appended); `stage434_certs.py`'s emit modes retired (they exit with a pointer to the new probe).
+Build (laptop): ≈ 41 s for the regenerated files (`Row16` 17 s, `Sawtooth2Y` ≈ 1.1 s). No `sorry`, no `native_decide`.

@@ -1,6 +1,6 @@
 # Stage 435: Theorem S″ — Theorem S′ for `q ≥ 2` with a single base-case hypothesis (design)
 
-Status: design. Chosen by the user on 2026-12-03 ("Let's do B, then check those two rules"); written by the controller
+Status: implemented by plan docs/superpowers/plans/2026-12-03-theorem-s2-single-base.md (write-up: notes §28). Chosen by the user on 2026-12-03 ("Let's do B, then check those two rules"); written by the controller
 under the Stage 433 autonomy ruling (built on the unmerged branches `layer2-sawtooth` → `layer2-certificates`; this
 stage on `layer2-q2`). Builds on Theorem S′ (`Universality/Sawtooth2.lean`, notes §26) and the symbolic certificates
 (`Universality/Certificates.lean`, notes §27).

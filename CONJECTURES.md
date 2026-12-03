@@ -10933,7 +10933,7 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
  · Open: the `q = 2` family (`y = S S (S S c)`, 3 distinct terms; `Layer2Round.q3` fails, shift 0); whether the
    certificates also cover 3-leaf-layer engines (not attempted); C30, C31 in general — nothing claimed beyond 16 leaves.
    Notes §27.
- · Next-stage queue (recorded 2026-12-03, both persisted): (A) PRIMARY — the general question: does every sawtooth
+ · Next-stage queue (recorded 2026-12-03, both persisted; SUPERSEDED by Stage 435 — (B) done, queue replaced there): (A) PRIMARY — the general question: does every sawtooth
    engine, at any size, admit a slot-mismatch certificate, so that one theorem about the symbolic engine replaces the
    census (brainstorm first; first question: which property of `y` makes `checkSlots` succeed); (B) FALLBACK if (A)
    stalls — the `q = 2` family's own reading (3 terms; W-reading separates at `b = 0, 1`, ×23 per level; a `d = 1`
@@ -10944,3 +10944,37 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    2,648 failing slot pairs separate concretely. No recurrence candidate; two rules missing (divergent-stream
    comparison, non-self-prefixing). Caveat: `lazy_compare`'s item-count key is horizon-dependent — a count difference
    is not a separation.
+
+### Stage 435: THEOREM S″ — THEOREM S′ FOR q ≥ 2 WITH A SINGLE BASE-CASE HYPOTHESIS; ALL 794 OPEN SAWTOOTHS OF ROWS 12–16 MACHINE-CHECKED NON-RECURRENT
+
+ · **Statement** (`Universality/Sawtooth2.lean`, `Universality/Certificates.lean`, regenerated `Sawtooth2Y.lean`,
+   `Sawtooth2Terms.lean`; `[propext, Quot.sound]`, pinned in `Audit.lean`): every statement of Theorem S′ (Stage 433)
+   and of the per-term instances (Stage 434) holds under weaker hypotheses — `Layer2Round` with `q2 : 2 ≤ q` (was
+   `q3 : 3 ≤ q`) and `Layer2Slots` reduced to the single field `wbase` (`W(0, y, F(j, b, y))` never joins
+   `W(1, y, F(j', b', y))`, `b, b' ≥ 1`), the base case of `saw2_wreading` and the ONLY place the old slot mismatch
+   (and `q ≥ 3`) was used. `rows12_16_no_recurrence` now covers `allTerms_length = 794`: every open sawtooth of rows
+   12–16, the three `q = 2` terms (`t0070`, `t0410`, `t0559`) included.
+ · Two certified routes to `wbase`: `Layer2Slots.ofShiftCert` (`q ≥ 3`; one slot certificate at distance `q − 2`
+   through `Layer2Slots.ofShift` and the one-distance `saw2_shift`) and `Layer2Slots.ofWCert` (any `q`; one certificate
+   on `(wbaseLeft ysym, var 3)`, the `saw2W_zero` reduct against the W-atom, `wbaseLeft_subst`); the old structure is
+   `Layer2Mismatch` (`Layer2Slots.ofMismatch`; hand instances `holdSlots`/`compSlots` via `holdMismatch`/`compMismatch`).
+   `checkSlots`, `checkSlots_spec`, `Layer2Slots.ofCerts` removed; the checker is unchanged. Stage 434's per-`d`
+   certificate lists were overkill: only `d = q − 2` was ever used.
+ · Numbers: 40 / 40 `y` (39 shift, 1 direct = `y09 = S S (S S c)`, `q = 2`, depth 5,
+   `.unfoldR [.peel 1 (.peel 1 (.peel 0 (.peel 0 .hnfVsDiv)))]`); 794 / 794 terms (4 / 11 / 49 / 160 / 570), hold-out
+   `t0259`, companion `t0018`. `y`-census ≤ 12 leaves (`probes/stage435_wbase.py census 12`): of the 33,101 `y` with
+   the round property, both slots and `q ≥ 2`, 26,985 certified by the shift, 5,315 directly (32,300, 97.6 %), 801
+   uncertified (178 with `q ≥ 3`, 623 with `q = 2`); the other classes equal the reconnaissance census exactly.
+ · The `q = 2` scratch note "same-cycle engines do not separate within 300,000 nodes" was a breadth-first budget (the
+   separation lies `b` tower storeys plus one reset deep), not a recurrence signal.
+ · The 801 uncovered `y` (scratch rules research, depth 7): 174 / 178 and 622 / 623 meet a symbolically divergent
+   subterm on every needed pair, 4 identical closed slots, 1 a `W`-unfolding regress; `Z` vs `Z' a⃗` never alone.
+   Rule (i) (finite prefix of divergent streams) is UNSOUND as named (needs `NoHnf` of the head part; with today's
+   witnesses it certifies 1 `y`, with a free `NoHnf` 644 of 750); rule (ii) (refute `Z` vs `Z' a⃗`) is UNSOUND
+   (`saw2F_round`), its strengthened theorem circular as a rule; sound substitutes R2 (two rounds, swapped `d = 2`
+   certificate: 51) and a layered `ShiftAt` (183) leave 567 (98.3 % covered). Notes §28.
+ · Open: the 567–801 uncovered `y` (none in rows 12–16); 3-leaf-layer engines (not attempted); C30, C31 in general —
+   nothing claimed beyond 16 leaves.
+ · Next-stage queue (2026-12-03, replaces Stage 434's): (B) DONE. (A1) R2 + layered `ShiftAt` — sound, small;
+   (A2) a survey of the divergent sub-engines (how many parametric families) and a parametric `NoHnf` theory for them —
+   the real content, and the level-of-abstraction question. The general C30/C31 remain open. Notes §28 "Next stages".

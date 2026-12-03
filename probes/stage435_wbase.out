@@ -43,3 +43,17 @@ CERTIFIED y: 40/40
 TERMS: kept 794, dropped 0 (1101 lines, 794 distinct terms)
 start states: {(0, 1): 61, (1, 1): 729, (2, 2): 4}
 head steps to the start state: max 57; prefix lengths: {0: 12, 1: 92, 2: 164, 3: 152, 4: 105, 5: 58, 6: 18, 7: 17, 8: 21, 9: 43, 10: 52, 11: 31, 12: 16, 13: 6, 14: 3, 15: 1, 16: 1, 17: 1, 18: 1}
+census 12 (python3 probes/stage435_wbase.py census 12; one line per leaf count n):
+n= 1 {'round:hnf': 1}
+n= 2 {'round:hnf': 1}
+n= 3 {'round:hnf': 1, 'slots:noH': 1}
+n= 4 {'round:Whead': 1, 'round:hnf': 1, 'slots:noH': 2, 'slots:noW': 1}
+n= 5 {'ok:direct': 3, 'ok:shift': 3, 'round:Whead': 4, 'round:hnf': 1, 'slots:noH': 3}
+n= 6 {'ok:direct': 7, 'ok:shift': 15, 'round:Whead': 9, 'round:hnf': 1, 'slots:noH': 10}
+n= 7 {'ok:direct': 18, 'ok:shift': 51, 'round:Whead': 35, 'round:hnf': 1, 'slots:noH': 26, 'slots:noW': 1}
+n= 8 {'ok:direct': 55, 'ok:shift': 199, 'round:Whead': 100, 'round:hnf': 1, 'round:limit': 20, 'slots:noH': 54}
+n= 9 {'ok:direct': 151, 'ok:shift': 598, 'round:Whead': 319, 'round:hnf': 1, 'round:limit': 185, 'slots:noH': 166, 'uncertified': 10}
+n=10 {'ok:direct': 429, 'ok:shift': 1926, 'round:Whead': 960, 'round:hnf': 1, 'round:limit': 1069, 'slots:noH': 429, 'slots:noW': 1, 'uncertified': 47}
+n=11 {'ok:direct': 1209, 'ok:shift': 5858, 'round:Whead': 2934, 'round:hnf': 1, 'round:limit': 5093, 'slots:noH': 1547, 'uncertified': 154}
+n=12 {'ok:direct': 3443, 'ok:shift': 18335, 'round:Whead': 9087, 'round:hnf': 1, 'round:limit': 21986, 'slots:noH': 5344, 'uncertified': 590}
+TOTAL (sum of the lines above) {'ok:direct': 5315, 'ok:shift': 26985, 'round:Whead': 13449, 'round:hnf': 12, 'round:limit': 28353, 'slots:noH': 7582, 'slots:noW': 3, 'uncertified': 801} = 82500 y
