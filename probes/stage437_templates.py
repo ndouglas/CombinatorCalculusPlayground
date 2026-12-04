@@ -61,6 +61,17 @@
 #                   'S S (S S (S S)) (S S) (S (S S) S)' 'S (S (S S S S S) S) (S (S S)) S'
 #                 then the header comment edited (Stage 439 / closed route) and the mutant checkCert example
 #                 appended by hand (yC00cert with its leaf hnfVsDiv -> arity).
+#                 Stage 440: emit-examples PATH --ewitness [--prefix P] [YS...] sets EWITNESS: every witness renders as
+#                 a Lean EWitness literal, (.plain ⟨…⟩) or (.ctx ⟨…⟩), its def typed EWitness (without the flag the
+#                 output is byte-identical to Stage 439's; a ctx witness then raises).
+# Stage 440 hooks: raw_witness falls back to stage440_ctx.raw_witness_c (context towers, Universality/
+# TemplatesCtx.lean) ONLY on a not-tower-regular side (STATS['ctx-witness']; every other side keeps its Stage 437-439
+# witness), and certify_templates uses it only in a second pass when the chain without it certifies nothing (every
+# y Stages 437-439 certified keeps its route and certificate; CTX_FALLBACK); e_kind / minimise_witness dispatch on
+# w['kind'] == 'ctx'; wit_summary adds 'kind' for ctx witnesses only; reset_caches also resets the context checker's
+# memo.  The plain extractor's window patterns (_to_pat_h / _window_h) refuse, by _TooBig, a height row or skeleton
+# tree beyond TEMPLATE_CAP: such a candidate was refused anyway (name_towers / share_template count tree nodes), but
+# building it on a duplicating trace took > 12 GB.
 import os, sys, collections, json, random, signal, time, resource
 os.environ.setdefault("HC_LZ_ITEMS", "12"); os.environ.setdefault("HC_LZ_HORIZON", "120")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -774,7 +785,11 @@ def tower_regular(t, ysym=None, N=REG_STEPS):
 # ---- witnesses (eKind's data) ----
 def e_kind(t, w):
     """twin of Lean eKind t w: ('ediv', eng, items, w) when t head-reduces in n0 steps to a spine h a_1 .. a_M with
-    M >= m, m = the arity of Ts[i]'s core, and h a_1 .. a_m an instance of Ts[i]; else None"""
+    M >= m, m = the arity of Ts[i]'s core, and h a_1 .. a_m an instance of Ts[i]; else None.  Stage 440: a witness
+    with w['kind'] == 'ctx' is a context-tower witness (Lean EWitness.ctx), checked by stage440_ctx.e_kind_c"""
+    if w.get('kind') == 'ctx':
+        import stage440_ctx as X
+        return X.e_kind_c(t, w)
     Ts, N, n0, i, m = w['Ts'], w['N'], w['n0'], w['i'], w['m']
     if not (0 <= i < len(Ts)) or len(C.sym_spine(Ts[i][0])[1]) != m or not check_templates(Ts, N):
         return None
@@ -807,13 +822,21 @@ def _entry(Ts, t, limit=ENTRY_LIMIT):
     return None
 
 STATS = collections.Counter()
+CTX_FALLBACK = [True]   # Stage 440: raw_witness's context-tower fallback (certify_templates' first pass turns it off)
 
 def raw_witness(t, ysym=None):
     """{Ts, N, n0, i, m} with Ts the whole closed candidate set and N = TMPL_N (re-checked by e_kind), or None; the
     search uses these (the items depend only on n0 and Ts[i]) and minimises only the witnesses a certificate uses"""
     if not tower_regular(t, ysym):
         STATS['not-tower-regular'] += 1
-        return None
+        if not CTX_FALLBACK[0]:
+            return None
+        # Stage 440: the oracle fallback -- a context-tower witness (stage440_ctx), only on a not-tower-regular side
+        import stage440_ctx as X
+        w = X.raw_witness_c(t)
+        if w is not None:
+            STATS['ctx-witness'] += 1
+        return w
     r = extract_templates_mode(t)
     if r is None:
         STATS['extract-fail'] += 1
@@ -834,7 +857,11 @@ def raw_witness(t, ysym=None):
     return w
 
 def minimise_witness(w):
-    """the same entry (n0, the template Ts[i], m) over the minimised set (start template first, i = 0)"""
+    """the same entry (n0, the template Ts[i], m) over the minimised set (start template first, i = 0); a ctx witness
+    (Stage 440) through stage440_ctx.minimise_witness_c"""
+    if w.get('kind') == 'ctx':
+        import stage440_ctx as X
+        return X.minimise_witness_c(w)
     Tm, N = minimise(w['Ts'], w['N'], w['i'])
     return {'Ts': Tm, 'N': N, 'n0': w['n0'], 'i': 0, 'm': w['m'], 'mode': w.get('mode')}
 
@@ -852,6 +879,8 @@ _WIT = {}
 
 def reset_caches():
     _WIT.clear(); _CHECKED.clear(); STATS.clear()
+    if 'stage440_ctx' in sys.modules:                  # Stage 440: the context checker's memo
+        sys.modules['stage440_ctx'].reset_caches()
 
 def ekind(t, ysym):
     """the search's oracle: e_kind(t, witness(t)) (cached per y), None without a witness"""
@@ -1070,7 +1099,17 @@ def check_route(ystr, r):
 
 def certify_templates(ystr):
     """Stage 436's route chain (shift, direct, layers, wlayers) with the template-witnessed search; Stage 439: the
-    closed W-base pair (wbase_left, wbase_right1) after direct, before the layered loop"""
+    closed W-base pair (wbase_left, wbase_right1) after direct, before the layered loop.  Stage 440: the chain runs
+    first WITHOUT the context-tower fallback and, only when no route certifies, again with it -- so every y an
+    earlier stage certified keeps its route and certificate (STATS are the last pass's)"""
+    try:
+        CTX_FALLBACK[0] = False
+        out = _certify_templates(ystr)
+    finally:
+        CTX_FALLBACK[0] = True
+    return out if out['via'] is not None else _certify_templates(ystr)
+
+def _certify_templates(ystr):
     _WIT.clear(); STATS.clear()
     ry, lsym = C.sym_round(ystr)
     q, ysym = len(lsym), C.sym_parse(ystr)
@@ -1211,9 +1250,18 @@ def lean_template(T):
     return (f"⟨{C.lean_sterm(core)}, [" + ", ".join(
         f"({hole_index(h)}, {C.lean_sterm(f)}, {C.lean_sterm(b)})" for h, (f, b) in tows.items()) + "]⟩")
 
+EWITNESS = False    # Stage 440: render witnesses as Lean EWitness literals (emit-examples --ewitness)
+
 def lean_witness(w):
-    """the Lean TemplateWitness literal ⟨Ts, N, n₀, i, m⟩"""
-    return f"⟨{C.lean_list(w['Ts'], lean_template)}, {w['N']}, {w['n0']}, {w['i']}, {w['m']}⟩"
+    """the Lean TemplateWitness literal ⟨Ts, N, n₀, i, m⟩; with EWITNESS (Stage 440) the EWitness literal
+    (.plain ⟨…⟩) / (.ctx ⟨…⟩) (a ctx witness has no TemplateWitness form: ValueError without the flag)"""
+    if w.get('kind') == 'ctx':
+        if not EWITNESS:
+            raise ValueError("lean_witness: a ctx witness renders only as an EWitness (--ewitness)")
+        import stage440_ctx as X
+        return f"(.ctx {X.lean_witness_c(w)})"
+    lit = f"⟨{C.lean_list(w['Ts'], lean_template)}, {w['N']}, {w['n0']}, {w['i']}, {w['m']}⟩"
+    return f"(.plain {lit})" if EWITNESS else lit
 
 def lean_cert(c, wname=lean_witness):
     """the Lean Cert literal; wname renders a witness (default: its literal; the emitter passes def names)"""
@@ -1253,7 +1301,7 @@ def example_decls(i, ystr, r, prefix='yT'):
         f"(by decide) (by decide) rfl (by decide) (by decide)"]
     for k, w in enumerate(ws):
         lines.append(f"/-- |Ts| = {len(w['Ts'])}, N = {w['N']}, n₀ = {w['n0']}, i = {w['i']}, m = {w['m']} -/")
-        lines.append(f"def {n}w{k} : TemplateWitness := {lean_witness(w)}")
+        lines.append(f"def {n}w{k} : {'EWitness' if EWITNESS else 'TemplateWitness'} := {lean_witness(w)}")
     if via in ('layers', 'wlayers'):
         lines.append(f"def {n}certs : List (Nat × Nat × Cert) := "
                      + C.lean_list(r['layers'], lambda l: f"({l[0]}, {l[1]}, {lean_cert(l[2], wname)})"))
@@ -1351,8 +1399,11 @@ def cert_tags(c, acc=None):
     return sorted(acc)
 
 def wit_summary(w):
-    return {'nT': len(w['Ts']), 'N': w['N'], 'n0': w['n0'], 'm': w['m'], 'mode': w.get('mode'),
-            'size': sum(tsize(T[0]) + sum(tsize(f) + tsize(b) for f, b in T[1].values()) for T in w['Ts'])}
+    d = {'nT': len(w['Ts']), 'N': w['N'], 'n0': w['n0'], 'm': w['m'], 'mode': w.get('mode'),
+         'size': sum(tsize(T[0]) + sum(tsize(f) + tsize(b) for f, b in T[1].values()) for T in w['Ts'])}
+    if w.get('kind') == 'ctx':                          # Stage 440 (plain rows unchanged)
+        d['kind'] = 'ctx'
+    return d
 
 def rerun567(start, listpath=None, out=None):
     """one chunk (<= CHUNK y from list index start) of the list, appended to out (default RERUN); 'i' is the list
@@ -1535,6 +1586,9 @@ if __name__ == '__main__':
         closed_summary()
     elif len(sys.argv) >= 3 and sys.argv[1] == 'emit-examples':
         args, prefix = sys.argv[3:], 'yT'
+        if '--ewitness' in args:                        # Stage 440: EWitness literals (plain and ctx witnesses)
+            EWITNESS = True
+            args = [a for a in args if a != '--ewitness']
         if args[:1] == ['--prefix']:
             if len(args) < 2:
                 raise SystemExit("emit-examples PATH [--prefix P] [YS...]: --prefix needs a value")

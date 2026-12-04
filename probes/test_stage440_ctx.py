@@ -117,3 +117,41 @@ def test_e8_witness_mutants_rejected():
     w = X.witness_c(P(E8))
     assert not X.check_templates_c(w['Ts'], w['N'] - 1)               # N is the least closing bound
     assert X.e_kind_c(P(E8), dict(w, n0=w['n0'] + 1000)) is None
+
+def test_fallback_only_on_non_regular():
+    for y in T.Y_TEMPLATES:
+        T.reset_caches()
+        r = T.certify3(y)
+        assert r['ok'] and r['route'] == 'templates', y
+        assert T.STATS['ctx-witness'] == 0, y
+        assert all(w.get('kind', 'plain') == 'plain' for w in r['witnesses']), y
+    T.reset_caches()
+    w = T.raw_witness(P(E8))
+    assert w is not None and w['kind'] == 'ctx' and T.STATS['ctx-witness'] == 1
+    assert T.e_kind(P(E8), w) is not None
+    wm = T.minimise_witness(w)
+    assert wm['kind'] == 'ctx' and X.check_templates_c(wm['Ts'], wm['N']) and T.e_kind(P(E8), wm) is not None
+
+def test_ewitness_rendering():
+    tmpl = (A('S', 'x0', 't2'), {'t2': (A('S', 'x1'), 'S')})
+    wp = {'Ts': [tmpl], 'N': 5, 'n0': 3, 'i': 0, 'm': 2}
+    lw = "⟨[⟨(.app (.app .S (.var 0)) (.var 2)), [(2, (.app .S (.var 1)), .S)]⟩], 5, 3, 0, 2⟩"
+    assert T.lean_witness(wp) == lw                                         # the old literal, byte-identical
+    ctmpl = (A('S', 't1'), {'t1': (A('S', BOX, BOX), 'S')})
+    wc = {'kind': 'ctx', 'Ts': [ctmpl], 'N': 2, 'n0': 0, 'i': 0, 'm': 1}
+    lc = "⟨[⟨(.app .S (.var 1)), [(1, (.app (.app .S (.var 1000)) (.var 1000)), .S)]⟩], 2, 0, 0, 1⟩"
+    assert X.lean_template_c(ctmpl) == "⟨(.app .S (.var 1)), [(1, (.app (.app .S (.var 1000)) (.var 1000)), .S)]⟩"
+    assert X.lean_witness_c(wc) == lc
+    with pytest.raises(ValueError):
+        T.lean_witness(wc)                                                  # a ctx witness needs the EWitness form
+    T.EWITNESS = True
+    assert T.lean_witness(wp) == f"(.plain {lw})"
+    assert T.lean_witness(wc) == f"(.ctx {lc})"
+
+def test_earlier_routes_kept():
+    # Y35 (Stage 439, Sawtooth2Closed yC02) has a not-tower-regular side: with the ctx fallback in the first pass it
+    # would certify via shift; certify_templates tries the chain without the fallback first, so it keeps 'closed'
+    y35 = 'S S (S S (S S)) (S S) (S (S S) S)'
+    r = T.certify3(y35)
+    assert r['via'] == 'closed' and T.STATS['ctx-witness'] == 0
+    assert all(w.get('kind', 'plain') == 'plain' for w in r['witnesses'])
