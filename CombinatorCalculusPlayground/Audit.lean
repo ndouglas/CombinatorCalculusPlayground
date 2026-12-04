@@ -31,6 +31,7 @@ import CombinatorCalculusPlayground.Universality.Templates
 import CombinatorCalculusPlayground.Universality.Sawtooth2Templates
 import CombinatorCalculusPlayground.Universality.Sawtooth2Shared
 import CombinatorCalculusPlayground.Universality.Sawtooth2Closed
+import CombinatorCalculusPlayground.Universality.TemplatesCtx
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -1977,3 +1978,12 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2Closed
 #guard_msgs in #print axioms yC02S
 /-- info: 'yC03S' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms yC03S
+-- Stage 440 (part 1): context-tower templates — checkTemplatesC (towers of a context C with the reserved hole □ = box any number of times; per-layer □ binding, no binding contains □; the split h := C[C[b]] | C[h'] with a fresh h' < box) is sound: every K-free instance of a checked context-template set has no hnf (NoHnf.of_headCycle); a match is a coherent instance; the split covers every height κ ≥ 2 by cases; subst σ (C[u]) = subst (σ[□ ↦ subst σ u]) C (`Universality/TemplatesCtx.lean`).
+/-- info: 'checkTemplatesC_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms checkTemplatesC_sound
+/-- info: 'match_soundC' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms match_soundC
+/-- info: 'inst_splitC' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms inst_splitC
+/-- info: 'subst_plug' depends on axioms: [propext] -/
+#guard_msgs in #print axioms subst_plug
