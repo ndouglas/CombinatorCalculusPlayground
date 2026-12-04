@@ -84,3 +84,9 @@ def test_rerun_output_path(tmp_path):
     assert out.exists() and open(T.RERUN, 'rb').read() == before
     assert json.loads(out.read_text())['i437'] == 0   # the 235 list's first y is Stage 437's i 0
     assert sum(1 for _ in open(os.path.join(HERE, 'stage438_list235.txt'))) == 235
+
+def test_emit_prefix(tmp_path):
+    p = tmp_path / 'x.lean'
+    T.emit_examples(str(p), ['S S (S (S S S) S (S (S S)))'], prefix='yS')
+    s = p.read_text()
+    assert 'def yS00 : Term' in s and 'theorem yS00S' in s and 'yT00' not in s
