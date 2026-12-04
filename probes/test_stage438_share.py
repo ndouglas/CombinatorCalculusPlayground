@@ -1,6 +1,6 @@
 # probes/test_stage438_share.py -- Stage 438: the share extractor mode (offset-linked tower heights as one hole plus
 # explicit layers), the minimise fix, and the re-run output path
-import os, sys, random
+import os, sys, random, json
 os.environ.setdefault("HC_LZ_ITEMS", "12"); os.environ.setdefault("HC_LZ_HORIZON", "120")
 import pytest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -39,8 +39,7 @@ def shares(Ts):
     """some template of Ts mentions one of its tower holes at least twice in its core"""
     return any(n >= 2 for Tm in Ts for n in hole_counts(Tm).values())
 
-# three of the 26 survey rejects are closed by Stage 437's own pos mode in this probe's window pipeline (the survey's
-# extractor rejected them); the share candidates come last, so these keep their Stage 437 witness
+# rej192, rej196, rej197: Stage 437's pos mode closes them in this window (share comes last, so the old witness stands)
 OLD_MODE = {'rej192', 'rej196', 'rej197'}
 
 @pytest.mark.parametrize('tag,term', REJECTS, ids=[tag for tag, _ in REJECTS])
@@ -83,4 +82,5 @@ def test_rerun_output_path(tmp_path):
     lst.write_text(open(os.path.join(HERE, 'stage438_list235.txt')).readlines()[0])
     T.rerun567(0, str(lst), str(out))
     assert out.exists() and open(T.RERUN, 'rb').read() == before
+    assert json.loads(out.read_text())['i437'] == 0   # the 235 list's first y is Stage 437's i 0
     assert sum(1 for _ in open(os.path.join(HERE, 'stage438_list235.txt'))) == 235

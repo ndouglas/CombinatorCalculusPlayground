@@ -17,7 +17,8 @@
 #        python3 probes/stage437_templates.py census N           -> y-census through N leaves (class ok:templates)
 #        python3 probes/stage437_templates.py rerun567 START [LIST [OUT]]
 #              -> one chunk of <= 50 of the 567 y uncovered by Stage 436, appended to OUT (default
-#                 probes/stage437_rerun567.jsonl; 'i' = the index in LIST)
+#                 probes/stage437_rerun567.jsonl; 'i' = the index in LIST; for another LIST, 'i437' = the y's index in
+#                 probes/stage437_rerun567.jsonl when it is there; witnesses carry 'mode', the accepted extractor mode)
 #                 (LIST: lines 'kind n q y' or one y per line; default: probes/stage437_list567.txt, the committed list in
 #                 the jsonl's 'i' order; LIST 'recompute': certify2 over terms(n), n <= 12, slow).  Stage 438:
 #                 rerun567 START probes/stage438_list235.txt probes/stage438_rerun235.jsonl (START 0, 50, .., 200)
@@ -46,7 +47,8 @@ TMPL_N = 80                 # step bound of the extraction-time closure check
 MAX_BRANCH = 256            # Lean checkTemplates branch cap
 EXTRACT_STEPS = 1200        # trace length of the extractor (window [steps/2, 3 steps/4], lookahead steps/4)
 ENTRY_LIMIT = 900           # symbolic head steps searched for the entry state n0
-MAX_TEMPLATES = 80          # candidate sets larger than this are skipped
+MAX_TEMPLATES = 120         # candidate sets larger than this are skipped; Stage 438: 80 -> 120, the four q = 4
+                            # class-E y have 84-core windows
 TEMPLATE_CAP = 20000        # nodes of one named template (guards DAG blow-up)
 REG_STEPS = 1200            # tower-regularity filter (the survey's family_key)
 LIVE_CAP = 200_000          # live DAG nodes of a trace
@@ -755,7 +757,8 @@ def raw_witness(t, ysym=None):
         STATS['no-entry'] += 1
         return None
     n0, j = e
-    w = {'Ts': Ts, 'N': TMPL_N, 'n0': n0, 'i': j, 'm': len(C.sym_spine(Ts[j][0])[1])}
+    # 'mode': the accepted extractor mode (bookkeeping only; not part of Lean's TemplateWitness)
+    w = {'Ts': Ts, 'N': TMPL_N, 'n0': n0, 'i': j, 'm': len(C.sym_spine(Ts[j][0])[1]), 'mode': mode}
     if e_kind(t, w) is None:
         raise AssertionError(f"witness re-check failed: {t}")
     STATS['witness'] += 1
@@ -766,7 +769,7 @@ def raw_witness(t, ysym=None):
 def minimise_witness(w):
     """the same entry (n0, the template Ts[i], m) over the minimised set (start template first, i = 0)"""
     Tm, N = minimise(w['Ts'], w['N'], w['i'])
-    return {'Ts': Tm, 'N': N, 'n0': w['n0'], 'i': 0, 'm': w['m']}
+    return {'Ts': Tm, 'N': N, 'n0': w['n0'], 'i': 0, 'm': w['m'], 'mode': w.get('mode')}
 
 def witness(t, ysym=None):
     """{Ts, N, n0, i, m} (minimised, re-checked by e_kind) for a tower-regular head-divergent t, else None"""
@@ -1246,14 +1249,20 @@ def _alarm(sig, frm):
     raise Timeout()
 
 def wit_summary(w):
-    return {'nT': len(w['Ts']), 'N': w['N'], 'n0': w['n0'], 'm': w['m'],
+    return {'nT': len(w['Ts']), 'N': w['N'], 'n0': w['n0'], 'm': w['m'], 'mode': w.get('mode'),
             'size': sum(tsize(T[0]) + sum(tsize(f) + tsize(b) for f, b in T[1].values()) for T in w['Ts'])}
 
 def rerun567(start, listpath=None, out=None):
     """one chunk (<= CHUNK y from list index start) of the list, appended to out (default RERUN); 'i' is the list
-    index, and indices already in out are skipped"""
+    index, and indices already in out are skipped; for a list other than Stage 437's, a row whose y is in the committed
+    RERUN also carries 'i437', its index there (RERUN is only read)"""
     out = out or RERUN
     ys = uncovered(12) if listpath == 'recompute' else read_list(listpath or LIST567)
+    i437 = {}
+    if listpath not in (None, LIST567) and os.path.abspath(out) != os.path.abspath(RERUN) and os.path.exists(RERUN):
+        for line in open(RERUN):
+            r = json.loads(line)
+            i437[r['y']] = r['i']
     done = set()
     if os.path.exists(out):
         for line in open(out):
@@ -1266,6 +1275,8 @@ def rerun567(start, listpath=None, out=None):
             n, y = ys[i]
             reset_caches()
             rec = {'i': i, 'y': y, 'n': n}
+            if y in i437:
+                rec['i437'] = i437[y]
             t0 = time.time()
             signal.alarm(Y_TIMEOUT)
             try:
@@ -1338,16 +1349,16 @@ def share_summary(path=RERUN235):
     the share mode only adds witnesses), each certified y with its stage437_rerun567.jsonl index, and the witness
     ranges (Python twin only)"""
     summarise_rerun(path, "the 235 y uncovered by Stage 437, under the share mode", 32534 + 332, "Stage 437")
-    i567 = {}
-    for line in open(RERUN):
-        r = json.loads(line)
-        i567[r['y']] = r['i']
     ok = [json.loads(line) for line in open(path)]
     ok = sorted((r for r in ok if r['status'] == 'ok'), key=lambda r: r['i'])
-    print(f"  certified: {len(ok)}; stage437_rerun567.jsonl 'i': {sorted(i567[r['y']] for r in ok)}")
+    print(f"  certified: {len(ok)}; stage437_rerun567.jsonl 'i' (i437): {sorted(r['i437'] for r in ok)}")
+    print("  per certified y: the witnesses (|Ts|, N, n0, accepted extractor mode); 'old' = every witness from a")
+    print("  Stage 437 mode (pos / d2 / d3m5 / m8), 'share' = every witness from the share mode, 'mixed' = both")
     for r in ok:
-        print(f"    i567 {i567[r['y']]:3d} (list i {r['i']:3d}) q={r['q']} via {r['via']} witnesses "
-              f"{[(w['nT'], w['N'], w['n0']) for w in r['witnesses']]} {r['y']}")
+        modes = {w['mode'] == 'share' for w in r['witnesses']}
+        kind = 'mixed' if len(modes) == 2 else 'share' if True in modes else 'old'
+        print(f"    i437 {r['i437']:3d} (list i {r['i']:3d}) q={r['q']} via {r['via']} {kind}: "
+              f"{[(w['nT'], w['N'], w['n0'], w['mode']) for w in r['witnesses']]} {r['y']}")
     ws = [w for r in ok for w in r['witnesses']]
     for k in ('nT', 'N', 'n0'):
         print(f"  witness {k} range: {min(w[k] for w in ws)}..{max(w[k] for w in ws)} over {len(ws)} witness uses"
