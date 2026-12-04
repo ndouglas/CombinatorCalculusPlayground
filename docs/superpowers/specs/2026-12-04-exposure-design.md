@@ -1,6 +1,14 @@
 # Stage 444: the level-1 exposure lemma — an unapplied inert subterm cannot be held in the operator part of a head-divergent term forever (design)
 
-Status: proposed (branch `exposure` on `main` c4ad99c). Written by the controller under the Stage 433 autonomy ruling and
+Status: implemented (Stage 444, branch `exposure` on `main` c4ad99c; Tasks 1–4 done). Goal 3 delivered as the
+general theorem, no fallback: `exposure_level1` (modulo `HnfOracle` + `TopTerm`, used only to build the stream; the
+core `IsStream.exposure` needs neither), with `Exposed` stated along the stream's items via `Carries` (E0 included).
+DEVIATIONS: the measure is `fnSize` (operator function-part leaves) dropping strictly once per round, not `leafCount p`
+per root step (this closes the sketch's gap at zero-root-step rounds and round boundaries; the rounds come from the
+stream, not from root-step recurrence); the Lemma R pin is `MRootChain.rsub` (marked chain) at `[propext]`, with
+`UA_rsub` also `[propext]`. Goal 4: the probe's outcome `nf` is printed `hnf-exposure` (an upper bound on literal
+normal-form exposure: the non-carrying arguments are not normalised). Goal 5: C32 split into C32-L1 (theorem) and
+C32-deep (open; no level-to-level handle in the probe); notes §37. Written by the controller under the Stage 433 autonomy ruling and
 the user's standing instructions ("always merge when done"). Source: the (I9) reconnaissance
 (`docs/rta97-i9-recon-2026-12-04.md`; scripts under `probes/prototypes/stage444/`): its §C paper proof and §D
 infrastructure plan are what this stage formalises. Every figure quoted is Python-only scratch unless it is a theorem below.

@@ -1,4 +1,5 @@
---! # Stage 444: marked terms, the marked head step with unmarking, the lift, `UA`
+--! # Stage 444: the level-1 exposure theorem (`exposure_level1`, C32-L1) — marked terms, the marked head step
+-- with unmarking, the lift, `UA`, and the level-1 exposure lemma (`IsStream.exposure`)
 -- The inert subterm is a K-free `Term` `y`; a marked term is a `Ctx` (`Twins.lean`: `hole | S | app`)
 -- whose holes stand for the residuals of `y`, and `fill C y` is the real term. This module mirrors the
 -- head step on marked terms and proves the mirror exact, the infrastructure of the level-1 exposure
@@ -780,7 +781,11 @@ theorem round_outcome {y : Term} (hy : KFree y) {C : Ctx} {G b G' b' c : Term}
 
 /-- **The level-1 exposure lemma along a given stream**: if `fill C y` (with `y` K-free) is the first
 engine of a permanent stream, the marked run is absorbed or exposed. No oracle and no top
-termination here: the stream's rounds are finite by definition. -/
+termination here: the stream's rounds are finite by definition.
+
+Degenerate case: for `C = hole` (the whole engine is the residual) the run is `Absorbed` with zero
+steps (`UA hole = false`). This case needs `y` itself to be the engine of a stream (`NoHnf y` in
+`exposure_level1`), so it is impossible for a normal-form `y` such as the twins. -/
 theorem IsStream.exposure {y : Term} (hy : KFree y) {G b c : Nat → Term} (hs : IsStream G b c)
     {C : Ctx} (h0 : eng G b 0 = fill C y) : Absorbed y C ∨ Exposed y C G b c := by
   have aux : ∀ n k (Gm bm : Ctx) (Rm : List Ctx), Gm.fnSize < n → fill Gm y = G k →

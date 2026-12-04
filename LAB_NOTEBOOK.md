@@ -9914,3 +9914,43 @@ separation stands; `stage425_pairs16w40_4m.out`).
   the H8 13-leaf run on lefford. Deprioritised as before. RTA #97, C30, C31, C32 open.
 - Commits (`twin-sep`): `6b1ed03` design + H8 report; `f2a00dd`, `0606377` probe; `54807b6`, `2451073`, `5a64517`
   TwinSep.lean + Audit. Write-up: notes §36, CONJECTURES, STATUS, LAB_NOTEBOOK, spec Status, `TwinSep.lean` comments.
+
+## 2026-12-04 — Stage 444: the level-1 exposure theorem (C32 split into C32-L1, a theorem modulo `HnfOracle` + `TopTerm`, and C32-deep, open)
+
+- Design `docs/superpowers/specs/2026-12-04-exposure-design.md` (the (I9) reconnaissance committed verbatim as
+  `docs/rta97-i9-recon-2026-12-04.md`; prototypes under `probes/prototypes/stage444/`; Python-only scratch). Branch
+  `exposure` on `main` c4ad99c. Why: C32's "held forever" exclusion had no proof idea (Stage 442); I9 found one (fact
+  (a), Lemma R, a decreasing `|p|`) and measured it (68,601 runs, 0 held within 3,000 head steps, max holding time 25;
+  `|p|` decreased in 3,271 / 3,271 carrying transitions; facts (a)/(b) on ≈ 11.7 M root steps, 0 failures).
+- Task 1 (Lean): `Universality/Exposure.lean` — marked terms over `Twins.Ctx`, `UA`, `cHeadStep?`, `mHeadStep?` with
+  unmarking (`mHeadStep? y C = cHeadStep? (unmarkHead y C)`), `mHeadStep?_sound` / `_complete` (by `HeadStep.det`),
+  `MHeadSteps.lift` (needs `KFree y`: `ofS` cannot represent `K`), `UA_iff` (`ArgHole`), `UA_eq_false_iff` (needs
+  `C ≠ hole`; the brief's unconditional form is false at the bare hole), `UA_absorbing`.
+- Task 2 (Lean): the marked `hnf_shape` (fact (a)), Lemma R (`MRootChain.rsub`, `UA_rsub`, `RootChain.mlift`), the
+  measure, and **`exposure_level1`** — the general theorem, **no fallback**. `Carries` (E0 included), `Absorbed`,
+  `Exposed`; the core `IsStream.exposure` needs neither the oracle nor `TopTerm`; `exposure_twin`. MEASURE CHANGE: the
+  I9 sketch's `|p|` per root step became `fnSize` (operator function-part leaves) dropping strictly once per round
+  (`MRootChain.outcome` gives `≤` along the root steps, peeling the next engine gives `<`); this closes the sketch's
+  gap at zero-root-step rounds and round boundaries, and the rounds come from the stream (no root-step recurrence
+  argument). Pins: `exposure_level1`, `exposure_twin`, `IsStream.exposure`, `UA_absorbing`, `MHeadSteps.hnf_shape`,
+  `MRootChain.outcome` `[propext, Quot.sound]`; `MRootChain.rsub`, `UA_rsub` `[propext]` (the spec's `RootChain.rsub`
+  is delivered on the marked chain).
+- Task 3 (Python): `probes/stage444_deep.py`, `test_stage444_deep.py` (8 tests, 1.4 s, 43 MB), `stage444_deep.out`.
+  The canonical peel recursion: 68,601 runs (level 1 = I9 exactly); hnf-exposure / absorbed / budget h8 15,130 /
+  17,987 / 4,799, rnd 8,965 / 10,347 / 2,722, a3 3,290 / 4,066 / 1,295; hnf-exposures at every level 1–10; 7,605 runs
+  at the 10-level cap (40-level re-run of 300: 65 undecided); no node repeats; no candidate measure monotone over
+  153,103 transitions (increases: shape 5,824, leaves 57,187, copies 52,791, depth 36,440, node size 80,942).
+  VERDICT: C32-deep has no level-to-level handle; it needs a whole-recursion invariant.
+- Write-up (Task 4): CONJECTURES (C32 split into C32-L1 and C32-deep; the Stage 444 entry; a pointer at the C32
+  registration), notes §37 (marker in §36), STATUS, spec Status. RELABEL: the probe's outcome printed `nf` is printed
+  `hnf-exposure` (the carrying path settles; the other arguments are not normalised, so it is an upper bound on
+  literal normal-form exposure); the outcome key stays `'nf'` (tests pin it); `.out` label lines hand-edited, numbers
+  unchanged, addendum note. Comment-only Lean edits in `Exposure.lean`: module title names `exposure_level1`;
+  `IsStream.exposure` docstring notes the `C = hole` zero-step Absorbed case (needs `NoHnf y`; impossible for
+  normal-form `y`).
+- Queue (replaces Stage 443's): C32-deep's needs (a whole-recursion invariant; the Stage 443 chain as a template; the
+  "repeating pattern while growing" of long paths); `round:Whead` / `slots:noH`; the H8 13-leaf run on lefford.
+  Deprioritised as before. RTA #97, C30, C31, C32, C32-deep open.
+- Commits (`exposure`): `6dbceb0` design + I9 report; `f9d5e21`, `01f539f` Task 1; `48093af`, `2a137b4`, `84e3a38`
+  Task 2; `4b82df4` Task 3. Write-up: notes §37, CONJECTURES, STATUS, LAB_NOTEBOOK, spec Status, the probe relabel,
+  `Exposure.lean` comments.

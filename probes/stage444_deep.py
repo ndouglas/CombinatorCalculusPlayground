@@ -1,4 +1,4 @@
-# Stage 444: the C32-deep probe -- the peel recursion on residuals (nf exposure / absorbed / budget, by level).
+# Stage 444: the C32-deep probe -- the peel recursion on residuals (hnf-exposure / absorbed / budget, by level).
 # Lean (Universality/Exposure.lean, exposure_level1, modulo HnfOracle + TopTerm): along the head reduction of a
 # head-divergent t with an unapplied inert occurrence Y (a planted S normal form y), the residuals are ABSORBED (no
 # unapplied residual from some step on) or some PERMANENT item carries an unapplied residual (E0 bare, or `Carries`).
@@ -11,7 +11,7 @@
 #   unapplied Y anywhere at some step) -> outcome 'absorbed'; else c_l = the first entry (creation order) that is
 #   permanent within the window (created at step kc, index i, min_{k'>kc} L_k' >= i + 4) and carries; none -> 'budget'
 #   (held in the window), created after half the window -> 'budget' (late).  Then SETTLE c_l: head-reduce it;
-#     * head reduct = bare Y                        -> nf exposure, E0;
+#     * head reduct = bare Y                        -> 'nf' (hnf-exposure), E0;
 #     * an hnf (S with <= 2 args, or a v-atom head)  -> peel into its carrying arguments, left to right (the hnf
 #       arguments are convertibility invariants); an argument that settles to Y gives the shape at this node: E1
 #       (S Y ..), E2 (S a Y), A (argument of a v-head); a carrying argument that settles 'nf' makes the node 'nf'
@@ -21,6 +21,11 @@
 #       or a carrying hnf argument of its reduct, kind 'H'); level + 1;
 #     * every carrying part absorbed -> 'absorbed' (where = 'item').
 #   'nf' wins over 'deeper' over 'budget' over 'absorbed' among the arguments of one hnf.
+#   LABEL (Stage 444 write-up): the outcome KEY 'nf' (kept in the code and pinned by the tests) is PRINTED as
+#   'hnf-exposure': the carrying argument path settles to a node with Y as a direct argument (E0/E1/E2/A), but the
+#   OTHER arguments of the nodes on that path are not normalised, so the count is an UPPER BOUND on literal
+#   normal-form exposure along the canonical path (and, the canonical path being one of many, not a bound on
+#   exposure along some other peel path).
 #   If u_{l+1} equals an earlier u_j (same hash-consed node) the deterministic recursion repeats forever: 'budget'
 #   with why = 'cycle' (a certificate, modulo the operational divergence test, that the canonical path never ends).
 # Caps (every one ends the run as 'budget' with a reason): N_HEAD head steps per head run (3,000), MAX_LEVELS levels
@@ -242,7 +247,8 @@ def measures(st, c):
 
 
 def settle(st, u, yreal, ctx):
-    """('nf', shape, peel) | ('deeper', node, res) | ('absorbed',) | ('budget', why); u carries"""
+    """('nf', shape, peel) | ('deeper', node, res) | ('absorbed',) | ('budget', why); u carries
+    ('nf' = hnf-exposure: the carrying path settles to Y; the other arguments are not normalised)"""
     if u == Y: return ('nf', 'E0', 0)
     if not st.UA[u]: return ('absorbed',)
     ctx['runs'] += 1
@@ -420,10 +426,11 @@ def summarise(sets):
     allrecs = []
     p('# outcome per set (runs = (term, planted position) pairs; canonical path; caps: %d head steps per head run, '
       '<= %d levels, <= %d settle runs, <= %d live nodes)' % (N_HEAD, MAX_LEVELS, SETTLE_RUNS, MAX_NODES))
-    p('%-5s %6s %6s %7s %9s %7s  %s' % ('set', 'terms', 'runs', 'nf', 'absorbed', 'budget', 'budget reasons'))
+    p('%-5s %6s %6s %12s %9s %7s  %s' % ('set', 'terms', 'runs', 'hnf-exposure', 'absorbed', 'budget',
+                                         'budget reasons'))
     for name, recs in sets:
         c = Counter(r['outcome'] for r in recs); why = Counter(r['why'] for r in recs if r['outcome'] == 'budget')
-        p('%-5s %6d %6d %7d %9d %7d  %s' % (name, len({r['tid'] for r in recs}), len(recs), c['nf'], c['absorbed'],
+        p('%-5s %6d %6d %12d %9d %7d  %s' % (name, len({r['tid'] for r in recs}), len(recs), c['nf'], c['absorbed'],
                                            c['budget'], dict(why.most_common())))
         allrecs += recs
     p('')
@@ -432,12 +439,13 @@ def summarise(sets):
         p('## %s' % name)
         for oc in ('nf', 'absorbed', 'budget'):
             d = Counter(r['levels'] for r in recs if r['outcome'] == oc)
-            p('  %-8s %s' % (oc, ' '.join('L%d:%d' % (l, d[l]) for l in sorted(d))))
+            p('  %-12s %s' % ({'nf': 'hnf-exposure'}.get(oc, oc), ' '.join('L%d:%d' % (l, d[l]) for l in sorted(d))))
         d = Counter(r['why'] for r in recs if r['outcome'] == 'absorbed')
         p('  absorbed where: %s (run = no carrying item in the level\'s head run; item = the item\'s settle absorbed)'
           % dict(d))
     p('')
-    p('# nf exposure shape (the exposed Y\'s parent at the normal-form node) and peel (hnf peels below the item)')
+    p('# hnf-exposure shape (the exposed Y\'s parent at the node where the carrying path settles) and peel '
+      '(hnf peels below the item)')
     for name, recs in sets + [('all', allrecs)]:
         nf = [r for r in recs if r['outcome'] == 'nf']
         p('  %-4s shape %s  peel %s' % (name, dict(Counter(r['shape'] for r in nf).most_common()),

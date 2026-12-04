@@ -11243,6 +11243,10 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    (non-permanent) part of a head-divergent term forever; it reaches a permanent item as E0, E1 or E2. The excluded
    third case — held in the engine forever while every emitted copy is eventually applied — is exactly the F6
    counterexample shape.
+   (Stage 444: C32 is SPLIT. **C32-L1** — the "held in the engine forever" exclusion at level 1, for any K-free inert
+   `y`: absorbed, or a permanent item carries the residual (E0 or an unapplied occurrence; the shape clause "as E0, E1
+   or E2" is not part of it) — is a THEOREM modulo `HnfOracle` + `TopTerm`, `exposure_level1`. **C32-deep** — the level
+   recursion ends — stays OPEN. See the Stage 444 entry.)
    *What it gives:* C30 for every pair of the form `C[y₁]` vs `C[y₂]`; it kills the twin route to a C30
    counterexample. *What it does not give:* C30 in general — pairs differing by non-twin subterms are untouched.
  · EVIDENCE for C32 (all **G7 scratch, Python-only**, `[M]` in G7 §A–§C; nothing kernel-checked):
@@ -11337,3 +11341,76 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    (residual tracking; an idea for the "held forever" exclusion — the twin family's finite chains are the data point);
    the `round:Whead` / `slots:noH` engine families; the H8 13-leaf run on lefford; the remaining 3/4 of the 12-leaf terms locally (≈ 1.5 h); deprioritised as before
    (`Layer2Slots.of_conv`, `EWitness.pre`, the 13-leaf `y`-census). Notes §36.
+
+### Stage 444: THE LEVEL-1 EXPOSURE THEOREM — C32 SPLIT INTO C32-L1 (A THEOREM, MODULO `HnfOracle` AND `TopTerm`) AND C32-DEEP (OPEN; THE PROBE FINDS NO LEVEL-TO-LEVEL HANDLE)
+
+ · Sources: the (I9) reconnaissance (`docs/rta97-i9-recon-2026-12-04.md`, committed verbatim; scripts under
+   `probes/prototypes/stage444/`), `Universality/Exposure.lean`, the probe `probes/stage444_deep.py` (+
+   `stage444_deep.out`). Every figure below that is not a named theorem is **Python-only scratch** (I9 or the Stage 444
+   probe), not kernel-checked.
+ · **Marked terms** (`Universality/Exposure.lean`). The residuals of an occurrence of a K-free `y` are the holes of a
+   `Ctx` `C` (`Twins.lean`), the real term is `fill C y`. `mHeadStep?` mirrors `HeadStep` exactly (`mHeadStep?_sound`,
+   `mHeadStep?_complete`, `MHeadSteps.lift`; a hole reaching the head is unmarked — replaced by `y`, applied, no longer
+   tracked). `UA C`: some hole is the ARGUMENT of an application (`UA_iff`); `Carries D := D.isHole || UA D` (the
+   residual itself, E0, or a term containing an unapplied one); `UA_absorbing`: no marked step creates an unapplied
+   residual from none.
+ · **THEOREM C32-L1** (kernel-checked; Stage 444 pins in `Audit.lean`; no `sorry`, `native_decide`, `Classical`):
+   ```
+   theorem exposure_level1 (O : HnfOracle) (htop : TopTerm) {y : Term} (hy : KFree y) {C : Ctx}
+       (hK : KFree (fill C y)) (hE : NoHnf (fill C y)) :
+       ∃ G b c, IsStream G b c ∧ eng G b 0 = fill C y ∧ (∀ k, NoHnf (eng G b k)) ∧
+         (Absorbed y C ∨ Exposed y C G b c)
+   ```
+   with **`Absorbed y C`** `:= ∃ C', MHeadSteps y C C' ∧ UA C' = false` (some marked head reduct has no unapplied
+   residual; then no later one has) and **`Exposed y C G b c`** `:= ∃ k Em Dm Rm, MHeadSteps y C (Ctx.apps (.app Em Dm)
+   Rm) ∧ fill Em y = eng G b (k + 1) ∧ fill Dm y = c (k + 1) ∧ Rm.map (fill · y) = blk c 0 k ∧ Carries Dm = true` (some
+   marked head reduct lines up literally with the stream's reduct `E_{k+1} · c_{k+1} · c_k ⋯ c_1`, and the marked
+   permanent item `c_{k+1}` carries the residual: it is the bare hole (E0) or `UA` holds for it).
+   *Hypotheses.* `HnfOracle` and `TopTerm` (Waldmann's top termination: every round ends) enter exactly as in Theorem B /
+   `exists_stream`, and only to BUILD the stream: `exposure_level1` = `exists_stream` + the core lemma
+   **`IsStream.exposure`** (`KFree y`, `IsStream G b c`, `eng G b 0 = fill C y` ⊢ `Absorbed y C ∨ Exposed y C G b c`),
+   which holds along ANY permanent stream from `fill C y` and needs neither the oracle nor `TopTerm` (rounds are finite
+   by definition). Degenerate case: `C = hole` with `NoHnf y` is `Absorbed` with zero steps (`UA hole = false`);
+   impossible for a normal-form `y`, the twins included. Corollary **`exposure_twin`** (`y := twin₁`).
+   *Pins:* `exposure_level1`, `exposure_twin`, `IsStream.exposure`, `UA_absorbing`, `MHeadSteps.hnf_shape`,
+   `MRootChain.outcome` at `[propext, Quot.sound]`; `MRootChain.rsub`, `UA_rsub` at `[propext]`.
+ · PROOF (I9 §C, realised): fact (a) is the dichotomy of `HeadSteps.hnf_shape` on marked terms (`MHeadSteps.hnf_shape`:
+   a non-literal approach to a root redex `S p q` has `q = g p`, so a residual carried by `p` is carried by `q`, hence by
+   the bottom `q b`); Lemma R (`MRootChain.rsub`: the bottom is a right-spine subterm of the round's last bottom, so a
+   carrying bottom reaches the round's permanent item, `UA_rsub`); the measure. CHANGE from the I9 sketch: the measure
+   is **`fnSize`** (leaves of the operator's function part), which never increases along a round from a non-carrying
+   bottom (`MRootChain.outcome`) and drops STRICTLY once per round when the next engine is peeled off — not `|p|` per
+   root step. The sketch's gap (rounds with zero root steps, and round boundaries, where the engine changes and `|p|` is
+   not comparable) is closed by this change; the rounds come from the stream, not from root-step recurrence.
+ · MEANING. C32-L1 is the "held in the engine forever" exclusion — the general form's sentence of C32 (Stage 442) at
+   level 1, for ANY K-free inert `y` — now a theorem modulo `HnfOracle` and `TopTerm`. It is NOT C32 (the twin form;
+   branch (b) needs a normal form exposing the twin) and NOT C30. It says nothing about the shape of the carrying item
+   at a normal form ("as E0, E1 or E2" in the general form is not part of C32-L1): the exposed item may be head-divergent
+   and hold the residual again, or apply it.
+ · **C32-DEEP (OPEN)** — the remainder. Applying C32-L1 to the exposed item (if head-divergent) or peeling its hnf into
+   its carrying arguments gives a recursion over levels; C32-deep is the claim that this recursion ends: along some
+   peel path the residual is absorbed or reaches a normal-form node as E0/E1/E2. Nothing bounds the number of levels.
+ · EVIDENCE for C32-L1 (I9, scratch; the general twin-free form: a pure-S normal-form occurrence `y` marked inert, unmarked
+   at the head; ≤ 12 positions per term; the h8, rnd, a3 sets below): 68,601 (term, position) runs, **0
+   held** within 3,000 head steps, max holding time 25 head steps (14 for the 735 sub-engines); `|p|` decreased in
+   3,271 / 3,271 carrying transitions; facts (a)/(b) on ≈ 11.7 M root steps, 0 failures.
+ · THE C32-DEEP PROBE (Stage 444, scratch; the canonical path = the first carrying permanent item per level; 3,000 head
+   steps per run, ≤ 10 levels, ≤ 20 settle runs; "divergent" = no hnf within 3,000 head steps). 68,601 runs (level 1
+   reproduces I9 exactly). Outcomes **hnf-exposure / absorbed / budget**: h8 (4,092 terms ≤ 11 leaves) 15,130 / 17,987
+   / 4,799; rnd (2,000 random 12–14 leaves) 8,965 / 10,347 / 2,722; a3 (735 sub-engines) 3,290 / 4,066 / 1,295.
+   "hnf-exposure" (the probe's key `nf`) = the CARRYING argument path of the item settles to a node with the residual
+   as a direct argument (E0/E1/E2), the OTHER arguments not normalised: an upper bound on literal normal-form exposure
+   along the canonical path (and the canonical path is one of many, so it is no bound for other peel paths).
+   hnf-exposures at every level 1–10; 7,605 runs hit the 10-level cap (a 40-level re-run of 300 of them left 65
+   undecided; decided ones end at levels 11–40); no level node repeats (exact hash-consed identity). Candidate
+   level-to-level measures over 153,103 transitions — NONE monotone: shape rank increases 5,824 times, item leaves
+   57,187, residual copies 52,791, shallowest-residual depth 36,440, node size 80,942. VERDICT (scratch): C32-deep has
+   no level-to-level handle among the tested measures; long paths oscillate quasi-periodically while growing, so a
+   proof would need a whole-recursion invariant.
+ · Scope: **proved** — C32-L1 (`exposure_level1`, modulo `HnfOracle` + `TopTerm`; `IsStream.exposure` unconditional
+   along a given stream), its twin instance and the marked-term infrastructure; **conjectured** — C32-deep, C32 (twin
+   form), C30, C31. RTA #97, C30, C31, C32 and C32-deep open. Next-stage queue (2026-12-04, replaces Stage 443's):
+   C32-deep's needs (a whole-recursion invariant; the twin family's uniform chain, Stage 443, as a template; the
+   "repeating pattern while growing" of long canonical paths as the next thing to characterise); the `round:Whead` /
+   `slots:noH` engine families; the H8 13-leaf run on lefford; deprioritised as before (`Layer2Slots.of_conv`,
+   `EWitness.pre`, the 13-leaf `y`-census). Notes §37.

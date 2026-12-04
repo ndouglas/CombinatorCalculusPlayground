@@ -1,32 +1,32 @@
 # outcome per set (runs = (term, planted position) pairs; canonical path; caps: 3000 head steps per head run, <= 10 levels, <= 20 settle runs, <= 200000 live nodes)
-set    terms   runs      nf  absorbed  budget  budget reasons
-h8      4092  37916   15130     17987    4799  {'levels': 4118, 'settle': 681}
-rnd     2000  22034    8965     10347    2722  {'levels': 2192, 'settle': 530}
-a3       735   8651    3290      4066    1295  {'levels': 1295}
+set    terms   runs hnf-exposure  absorbed  budget  budget reasons
+h8      4092  37916        15130     17987    4799  {'levels': 4118, 'settle': 681}
+rnd     2000  22034         8965     10347    2722  {'levels': 2192, 'settle': 530}
+a3       735   8651         3290      4066    1295  {'levels': 1295}
 
 # level distribution: outcome x levels (levels = the level at which the outcome was decided)
 ## h8
-  nf       L1:4411 L2:3519 L3:2002 L4:1598 L5:845 L6:1103 L7:376 L8:486 L9:344 L10:446
-  absorbed L1:15740 L2:711 L3:323 L4:474 L5:130 L6:261 L7:71 L8:127 L9:103 L10:47
-  budget   L1:14 L2:39 L3:81 L4:89 L5:135 L6:103 L7:43 L8:61 L9:61 L10:4173
+  hnf-exposure L1:4411 L2:3519 L3:2002 L4:1598 L5:845 L6:1103 L7:376 L8:486 L9:344 L10:446
+  absorbed     L1:15740 L2:711 L3:323 L4:474 L5:130 L6:261 L7:71 L8:127 L9:103 L10:47
+  budget       L1:14 L2:39 L3:81 L4:89 L5:135 L6:103 L7:43 L8:61 L9:61 L10:4173
   absorbed where: {'run': 14907, 'item': 3080} (run = no carrying item in the level's head run; item = the item's settle absorbed)
 ## rnd
-  nf       L1:3362 L2:1827 L3:1001 L4:724 L5:483 L6:593 L7:302 L8:282 L9:162 L10:229
-  absorbed L1:8399 L2:737 L3:309 L4:302 L5:127 L6:180 L7:76 L8:70 L9:98 L10:49
-  budget   L1:14 L2:29 L3:57 L4:79 L5:91 L6:57 L7:64 L8:28 L9:60 L10:2243
+  hnf-exposure L1:3362 L2:1827 L3:1001 L4:724 L5:483 L6:593 L7:302 L8:282 L9:162 L10:229
+  absorbed     L1:8399 L2:737 L3:309 L4:302 L5:127 L6:180 L7:76 L8:70 L9:98 L10:49
+  budget       L1:14 L2:29 L3:57 L4:79 L5:91 L6:57 L7:64 L8:28 L9:60 L10:2243
   absorbed where: {'run': 7201, 'item': 3146} (run = no carrying item in the level's head run; item = the item's settle absorbed)
 ## a3
-  nf       L1:670 L2:819 L3:441 L4:308 L5:294 L6:183 L7:62 L8:146 L9:96 L10:271
-  absorbed L1:2143 L2:1331 L3:30 L4:64 L5:31 L6:28 L7:136 L8:206 L9:59 L10:38
-  budget   L10:1295
+  hnf-exposure L1:670 L2:819 L3:441 L4:308 L5:294 L6:183 L7:62 L8:146 L9:96 L10:271
+  absorbed     L1:2143 L2:1331 L3:30 L4:64 L5:31 L6:28 L7:136 L8:206 L9:59 L10:38
+  budget       L10:1295
   absorbed where: {'run': 1413, 'item': 2653} (run = no carrying item in the level's head run; item = the item's settle absorbed)
 ## all
-  nf       L1:8443 L2:6165 L3:3444 L4:2630 L5:1622 L6:1879 L7:740 L8:914 L9:602 L10:946
-  absorbed L1:26282 L2:2779 L3:662 L4:840 L5:288 L6:469 L7:283 L8:403 L9:260 L10:134
-  budget   L1:28 L2:68 L3:138 L4:168 L5:226 L6:160 L7:107 L8:89 L9:121 L10:7711
+  hnf-exposure L1:8443 L2:6165 L3:3444 L4:2630 L5:1622 L6:1879 L7:740 L8:914 L9:602 L10:946
+  absorbed     L1:26282 L2:2779 L3:662 L4:840 L5:288 L6:469 L7:283 L8:403 L9:260 L10:134
+  budget       L1:28 L2:68 L3:138 L4:168 L5:226 L6:160 L7:107 L8:89 L9:121 L10:7711
   absorbed where: {'run': 23521, 'item': 8879} (run = no carrying item in the level's head run; item = the item's settle absorbed)
 
-# nf exposure shape (the exposed Y's parent at the normal-form node) and peel (hnf peels below the item)
+# hnf-exposure shape (the exposed Y's parent at the node where the carrying path settles) and peel (hnf peels below the item)
   h8   shape {'E1': 9987, 'E2': 3301, 'E0': 1842}  peel {0: 3210, 1: 1992, 2: 3152, 3: 3602, 4: 1799, 5: 798, 6: 388, 7: 145, 8: 32, 9: 10, 10: 2}
   rnd  shape {'E1': 5757, 'E2': 1919, 'E0': 1289}  peel {0: 2449, 1: 1382, 2: 1685, 3: 1690, 4: 953, 5: 449, 6: 213, 7: 88, 8: 31, 9: 6, 10: 4, 11: 3, 12: 3, 13: 3, 14: 1, 15: 1, 18: 4}
   a3   shape {'E1': 2410, 'E2': 880}  peel {0: 338, 1: 520, 2: 695, 3: 1013, 4: 332, 5: 129, 6: 119, 7: 127, 8: 3, 9: 7, 10: 7}
@@ -118,3 +118,9 @@ a3       735   8651    3290      4066    1295  {'levels': 1295}
 # 153,103). The shape is mostly constant (90.6 % of transitions equal, mostly E1 -> E1); sizes and copies oscillate
 # quasi-periodically with growth (e.g. h8 605, y = S at R: sizes 51 38 13 55 21 59 44 15 71 83, copies 4 3 1 8 1 4 3
 # 1 15 18).
+# RELABEL (Stage 444 write-up, Task 4). The outcome printed 'nf' in the first version of this file is printed as
+# 'hnf-exposure' (the outcome key in the code and the tests stays 'nf'): the CARRYING argument path settles to a node
+# with Y as a direct argument (E0/E1/E2/A), but the other arguments are not normalised, so the count is an UPPER BOUND
+# on literal normal-form exposure (C32(b)'s conclusion) along the canonical path. Only the label lines (the outcome
+# table header, the four 'nf' level rows -- whitespace of the absorbed/budget rows realigned -- and the shape header)
+# were hand-edited; every number is unchanged. The VERDICT's figures are unaffected.
