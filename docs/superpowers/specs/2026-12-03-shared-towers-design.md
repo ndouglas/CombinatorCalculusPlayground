@@ -48,16 +48,22 @@ kernel check of the new witnesses (the largest has `N` 78, beyond the Stage 437 
      of position `i` and `o_min` the least offset among the key's positions, the hole's height is `h_r + o_min` and
      position `i` is rendered as `f^(o_i − o_min) t` (explicit layers around the shared hole);
    - the layer and base patterns are resolved first (an inner tower is handled by the same rule; nested keys may
-     mention outer holes, as in `name_towers`); hole names are fresh `t<n>` above the shape indices; the candidate is
-     a list of `(core, tows)` templates, one per distinct resolved pattern;
-   - if some hole would have height < 2 in some row, the skeleton set yields no candidate (the prototype's
-     `low-height`).
+     mention outer holes, as in `name_towers`); hole names are fresh `t<n>` above the shape indices of the whole
+     skeleton (variables inside tower layers and bases included); the candidate is a list of `(core, tows)`
+     templates, one per distinct resolved pattern;
+   - every hole has height ≥ 2 in every row: its height `h_r + o_min` (minimum over rows) is the least height of one
+     of its positions, and every varying position is a tower occurrence of height ≥ 2 (`_to_pat_h` makes a tower only
+     for chains with `k ≥ 2`). The prototype's `low-height` refusal is therefore unreachable; the code asserts it
+     (fix wave).
    The candidate is accepted exactly as the others are: `check_templates(Ts, TMPL_N)`, `MAX_TEMPLATES`,
    `TEMPLATE_CAP`. **Ruling (Task 1):** `MAX_TEMPLATES` is raised from 80 to 120. The four `q = 4` class-E `y` (`i`
    20, 22, 86, 92) have windows of 84 distinct cores and were skipped by the cap before any closure check; with the
    cap at 120 the old modes close them. The cap is a twin-side search bound only (Lean's `checkTemplates` caps
-   splits and branches, not `|Ts|`; witnesses are minimised to 2–3 templates before emission), and raising it can
-   only add witnesses.
+   splits and branches, not `|Ts|`; witnesses are minimised to 2–3 templates before emission). Raising it is **not**
+   monotone in general: an earlier mode with 81–120 templates may now be accepted first and, lacking an entry state,
+   `raw_witness` returns None without falling back to a later mode. Measured: no loss at ≤ 12 leaves (the other
+   census classes unchanged, totals exactly +11). The share mode itself is monotone: it runs only when every old
+   mode fails.
 2. **`minimise` fix.** `minimise` sets `N` to the largest step count at which any branch matched. When that match
    comes right after a split at step `N`, `checkTemplates`'s fuel test (`N ≤ n → none`, before the split) refuses it
    — Lean and twin alike — so the minimised witness is rejected. `minimise` returns instead the least `N' ≥` that
@@ -68,8 +74,9 @@ kernel check of the new witnesses (the largest has `N` 78, beyond the Stage 437 
      and passes `validate_concrete` with 0 failures.
    - The 235 (`probes/stage438_list235.txt`: the `status = fail` rows of `probes/stage437_rerun567.jsonl` in `i`
      order, in the Stage 437 list format): `rerun567` over this list into `probes/stage438_rerun235.jsonl`. Expected:
-     11 certified (`i` 20, 22, 86, 92, 109, 203, 235, 237, 266, 267, 268) and 224 fail; the 332 of Stage 437 stay
-     certified by monotonicity (the share mode only adds witnesses; the search is an OR-search) and are not re-run.
+     11 certified (`i` 20, 22, 86, 92, 109, 203, 235, 237, 266, 267, 268) and 224 fail; the 332 of Stage 437 are not
+     re-run: the share mode only adds witnesses (it runs only when every old mode fails; the search is an OR-search),
+     and the cap raise, not monotone in general, loses none at ≤ 12 leaves (measured by `census 12`).
    - `census 12` → expected 32,877 of 33,101 (99.32 %), 224 uncovered, the five other classes unchanged.
 4. **Kernel check.** `CombinatorCalculusPlayground/Universality/Sawtooth2Shared.lean`, emitted by
    `emit-examples PATH --prefix yS Y…` for the 11 class-E `y` in `i` order (`yS00`–`yS10`), every `Layer2Slots`

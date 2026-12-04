@@ -1925,7 +1925,9 @@ wall 60 / 51 / 67 / 29 / 12 s, max RSS 127 MB): **11 certified, 224 fail**; `q =
 67 (all `q = 4`, via shift); by leaves 10: 1 of 1, 11: 0 of 24, 12: 10 of 210. Witness uses 34 (counted per `y`: a
 witness shared by several `y` counts once for each — the spec's 29 was the scratch figure): `|Ts|` 2 (33) or 3 (1), `N`
 8–78 (median 34), `n₀` 0–90 (median 33), `|Ts| × N` max 234. The 332 of Stage 437 are not re-run: the share mode comes
-last and the search is an OR-search, so it only adds witnesses.
+last (it runs only when every old mode fails) and the search is an OR-search, so it only adds witnesses; the cap raise
+is not monotone in general (below), but measured: no loss at ≤ 12 leaves (the other census classes unchanged, totals
+exactly +11).
 
 | `i437` | `q` | route | witness modes | what certified it |
 |---|---|---|---|---|
@@ -1936,14 +1938,18 @@ last and the search is an OR-search, so it only adds witnesses.
 *The cap.* The first run (cap 80) certified 7 and failed 228: the four `q = 4` `y` have divergent sub-engines whose
 windows hold 84 distinct cores, so every candidate was skipped before any closure check. With the cap at 120 (ruling
 of Task 1; a twin search bound only — Lean caps splits and branches, not `|Ts|`) the **old** `pos` mode closes them;
-`share-witness` 0. They were cap-blocked, not linked-height-blocked. Raising the cap can only add witnesses.
+`share-witness` 0. They were cap-blocked, not linked-height-blocked. Raising the cap is not monotone in general: an
+earlier mode with 81–120 templates may now be accepted first and, lacking an entry state, `raw_witness` returns None
+without falling back to a later mode. Measured: no loss at ≤ 12 leaves (the other census classes unchanged, totals
+exactly +11).
 
 **The kernel check** (`Sawtooth2Shared.lean`, 182 lines, emitted by `emit-examples PATH --prefix yS` with the 11 `y` in
 `i437` order, header and mutant example edited by hand): `yS00S`–`yS03S` (`i437` 20, 22, 86, 92; `ofShiftCert`) and
 `yS04S`–`yS10S` (109, 203, 235, 237, 266, 267, 268; `ofWCert`), **kernel-checked**, none dropped; `maxRecDepth` 8000,
 unchanged. The heaviest witness is `yS02w0` (`|Ts|` 3, `N` 78, `n₀` 79), past §30's spot-check at `N` 46; its `N − 1`
 mutant (`{ yS02w0 with N := 77 }`) is rejected by `eKind`, by `decide`. Build: the file in 17 s, peak RSS 2.09 GB
-(`lake build`, laptop). Shared holes are kernel-checked in the seven `q = 2` theorems (`yS04S`–`yS10S`); the four
+(`lake build`, laptop). Witnesses from the share mode are kernel-checked in the seven `q = 2` theorems
+(`yS04S`–`yS10S`; the share label does not by itself guarantee a repeated hole in the core); the four
 `q = 4` ones check old-mode witnesses at a larger scale (`N` up to 78, `n₀` up to 90). `decide` feasibility for §30's
 largest `n₀` (247) remains untested.
 
@@ -1989,6 +1995,7 @@ nesting grows in 0 of 735 non-regular sub-engines; reconnaissance §0, scratch);
 
 **Footprint.** `Sawtooth2Shared.lean` (182 lines, builds in 17 s, 2.09 GB): `yS00S`–`yS10S` pinned. Probe changes in
 `probes/stage437_templates.py` (share mode, `minimise`, cap 120, `rerun567 START LIST OUT` with `i437`, `share-summary`,
-`emit-examples --prefix`); tests `probes/test_stage438_share.py` (30 tests, 108 MB peak). Data: `stage438_rejects.txt`,
-`stage438_list235.txt`, `stage438_rerun235.jsonl`, `stage438_share.out` (its RUN / CAP paragraphs and the census
-block are written by hand beyond the printed summary). No `sorry`, no `native_decide`.
+`emit-examples --prefix`); tests `probes/test_stage438_share.py` (35 tests after the fix wave, 113 MB peak). Data:
+`stage438_rejects.txt`, `stage438_list235.txt`, `stage438_rerun235.jsonl`, `stage438_share.out` (beyond the printed
+summary, its RUN / CAP paragraphs and the census block's heading and closing totals / summary lines are written by
+hand; the block's `n=` lines are raw `census 12` output). No `sorry`, no `native_decide`.

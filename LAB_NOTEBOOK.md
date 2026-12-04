@@ -9727,10 +9727,16 @@ separation stands; `stage425_pairs16w40_4m.out`).
   expected; every other class unchanged. One process, 1,214 s wall, 262 MB max RSS.
 - Write-up (Task 3): two parked review Minors fixed — the probe header notes the hand-written addendum of
   `stage438_share.out`; `summarise_rerun` takes the list's source for its heading (Stage 437's output unchanged; the
-  heading line of `stage438_share.out` regenerated, no number changed).
+  heading line of `stage438_share.out` hand-edited to match `share_summary`'s new heading, no number changed).
 - No term of rows 12–16 changes status. Queue: rank 2 (shift theory for the `q = 2` direct route, ≤ 23 `y`), rank 3
   (duplicating-context towers, ≤ 201 `y`, 0 closed by the prototypes; do not start before a prototype closes one
   non-regular sub-engine). RTA #97, C30, C31 open.
+- Fix wave (final review): `share_template` takes its hole indices from the skeleton (a variable only inside a
+  varying tower's layer / base was missed, so a fresh `t<n>` could equal a shape `x<n>` and the twin rejected the
+  candidate as `malformed`); the unreachable height-< 2 refusal is an assert; four direct `share_template` tests and a
+  direct `minimise` test (y 266's third witness: last match at step 20, least bound 21). The 235 re-run, repeated
+  after the fix (5 chunks, max RSS 133 MB): identical to the committed jsonl apart from `sec` / `rss` (committed file
+  kept). Wording: the cap raise is not monotone in general (measured: no loss at ≤ 12 leaves).
 - Commits (`shared-towers`): `56d2eb3` design, reconnaissance, rejects; `f2bc2c6` share mode, minimise; `d8f4c6e` first
   re-run; `a70dd66` cap ruling; `4f6b972` cap 120, re-run 11; `d74086f` emit prefix; `7d3f7cf` `Sawtooth2Shared.lean`,
   pins. Write-up: notes §31 (marker in §30), CONJECTURES, STATUS, spec Status.
