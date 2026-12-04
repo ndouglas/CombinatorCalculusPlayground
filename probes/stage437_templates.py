@@ -330,7 +330,10 @@ def _reachable(res, start):
 
 def minimise(Ts, N, start=0):
     """(Ts', N'): a closed subset of Ts reachable from Ts[start], greedily minimised (largest templates dropped
-    first), start template first, N' the largest step count any branch needs"""
+    first), start template first, N' the least bound >= the largest step count any branch needs at which Ts' is
+    closed (check_templates(Ts', N') holds).  The largest matched step count alone is not enough: the fuel test
+    (n >= N -> fail) precedes a head-hole split, so a final match right after a split at step n needs N' = n + 1
+    (Stage 438, the (A3) reconnaissance on y 266: Lean and twin alike reject the smaller N)"""
     res = _check_all(Ts, list(range(len(Ts))), N)
     if res is None:
         raise ValueError("minimise: the template set is not closed")
@@ -347,7 +350,10 @@ def minimise(Ts, N, start=0):
     order = [start] + [j for j in K if j != start]
     Tm = [Ts[j] for j in order]
     Nm = max(res[j][1][0] for j in K)
-    return Tm, Nm
+    for N2 in range(Nm, N + 1):
+        if _check_all(Ts, K, N2) is not None:
+            return Tm, N2
+    raise ValueError("minimise: the minimised set is not closed within the input bound")
 
 # ---- the extractor (the survey's tower abstraction of a trace) ----
 def _trace(st, S, t, END):
@@ -468,9 +474,112 @@ def name_towers(p):
 MODES = [('d2', lambda v: len(v) >= 2), ('d3m5', lambda v: len(v) >= 3 and max(v) >= 5),
          ('m8', lambda v: len(v) >= 3 and max(v) >= 8)]
 
+# ---- Stage 438: the share mode (offset-linked tower heights as ONE hole plus explicit layers) ----
+def share_template(skel, rows):
+    """Template from a skeleton (a window pattern with ('tow', f, b) occurrences, heights forgotten) and its height
+    rows (the distinct height tuples of the window states with this skeleton, DFS order as _to_pat_h: tower, then
+    layer, then base), or None when some hole would have height < 2 in some row.  In the sub-engines Stage 437 could
+    not close, towers over the same (layer, base) have heights kappa + c for ONE shared kappa: independent holes lose
+    that link and the set is not closed.  So: a position of constant height is concretised (as pos does); the varying
+    positions are grouped greedily in DFS order into offset classes (i joins the first representative r with h_i - h_r
+    constant over rows); one tower hole per (representative, resolved layer, resolved base), of height h_r + o_min
+    (o_i = h_i - h_r, o_min the least offset of the key's positions), position i rendered f^(o_i - o_min) t.  A
+    repeated hole binds the same subterm (the strict matcher), so the link needs no new rule in the checker.  Hole
+    names t<n> above the shape indices, as name_towers; raises _TooBig beyond TEMPLATE_CAP nodes per walk (tree
+    size), as name_towers."""
+    rows = sorted(set(rows))
+    r0 = rows[0]
+    rep, reps = {}, []
+    for i in range(len(r0)):
+        if len({r[i] for r in rows}) == 1:
+            continue
+        for r in reps:
+            if len({row[i] - row[r] for row in rows}) == 1:
+                rep[i] = r
+                break
+        else:
+            reps.append(i); rep[i] = i
+    it, size = [0], [0]
+    def tick():
+        size[0] += 1
+        if size[0] > TEMPLATE_CAP:
+            raise _TooBig()
+    def go(p):
+        # the skeleton with constant positions concretised and varying ones as ('pend', key, offset, f, b)
+        tick()
+        if not isinstance(p, tuple):
+            return p
+        if p[0] == 'app':
+            f = go(p[1]); return ('app', f, go(p[2]))
+        i = it[0]; it[0] += 1
+        f = go(p[1]); b = go(p[2])
+        if i not in rep:
+            for _ in range(r0[i]):
+                b = ('app', f, b)
+            return b
+        return ('pend', (rep[i], repr(f), repr(b)), r0[i] - r0[rep[i]], f, b)
+    pat = go(skel)
+    mins = {}
+    def scan(u):
+        tick()
+        if isinstance(u, tuple):
+            if u[0] == 'pend':
+                mins[u[1]] = min(mins.get(u[1], u[2]), u[2]); scan(u[3]); scan(u[4])
+            else:
+                scan(u[1]); scan(u[2])
+    size[0] = 0; scan(pat)
+    shapes = [hole_index(a) for a in atoms_of(pat, set()) if is_hole(a)]
+    nxt, names, tows = [1 + max(shapes, default=-1)], {}, {}
+    def res(u):
+        tick()
+        if not isinstance(u, tuple):
+            return u
+        if u[0] == 'app':
+            return ('app', res(u[1]), res(u[2]))
+        key, off, f, b = u[1], u[2], res(u[3]), res(u[4])
+        if key not in names:
+            names[key] = 't%d' % nxt[0]; nxt[0] += 1
+            tows[names[key]] = (f, b)
+        v = names[key]
+        for _ in range(off - mins[key]):
+            v = ('app', f, v)
+        return v
+    size[0] = 0; core = res(pat)
+    if any(min(r[key[0]] for r in rows) + mins[key] < 2 for key in names):
+        return None
+    return core, tows
+
+def _share_window(sk, hs):
+    """the share candidate of one parametrisation: one template per skeleton (first-appearance order), distinct; None
+    when a skeleton yields none (low height) or is too large"""
+    groups = {}
+    for n in sk:
+        groups.setdefault(repr(sk[n]), (sk[n], set()))[1].add(hs[n])
+    Ts = []
+    try:
+        for skel, rows in groups.values():
+            Tm = share_template(skel, rows)
+            if Tm is None:
+                return None
+            if Tm not in Ts:
+                Ts.append(Tm)
+    except _TooBig:
+        return None
+    return Ts
+
+def _window_h(st, cs, LO, HI, params):
+    """(hs, sk) over the window: per state n, its tower heights (DFS order) and its skeleton"""
+    memo = {}
+    th = {n: [_to_pat_h(st, x, params, memo) for x in st.spine(cs[n])[1]] for n in range(LO, HI + 1)}
+    hs = {n: sum((h for _, h in th[n]), ()) for n in th}
+    sk = {n: A('S', *[p for p, _ in th[n]]) for n in th}
+    return hs, sk
+
 def candidate_sets(trace_term, steps=EXTRACT_STEPS):
     """[(mode, templates)]: the window's distinct cores, tower-abstracted, for each parametrisation mode (pos first,
-    as the spike ran them), or None when the trace stops (hnf) or grows too large"""
+    as the spike ran them), then ('share', Ts) (already named templates) over the pos parametrisation and each MODES
+    parametrisation (distinct parameter sets only; none when share_template refuses); None when the trace stops (hnf)
+    or grows too large.  The share candidates come last so every term an old mode closes keeps its template set."""
     LO, HI, H = steps // 2, 3 * steps // 4, steps // 4
     st = Store(); S = st.atom('S')
     states, lens, why = _trace(st, S, st.from_sym(trace_term), steps)
@@ -485,16 +594,15 @@ def candidate_sets(trace_term, steps=EXTRACT_STEPS):
     out, seen = [], set()
     # pos: parametrise a tower position only when its height varies across the window states of one skeleton
     params = {k for k, v in acc.items() if len(v) >= 2}
-    memo = {}
-    th = {n: [_to_pat_h(st, x, params, memo) for x in st.spine(cs[n])[1]] for n in range(LO, HI + 1)}
-    hs = {n: sum((h for _, h in th[n]), ()) for n in th}
-    sk = {n: A('S', *[p for p, _ in th[n]]) for n in th}
+    pos_params = frozenset(params)
+    hs, sk = _window_h(st, cs, LO, HI, params)
+    pos_hs, pos_sk = hs, sk
     var = collections.defaultdict(lambda: collections.defaultdict(set))
-    for n in th:
+    for n in hs:
         for i, h in enumerate(hs[n]):
             var[repr(sk[n])][i].add(h)
     win = []
-    for n in th:
+    for n in hs:
         v = var[repr(sk[n])]
         p = _concretise(sk[n], hs[n], [len(v[i]) == 1 for i in range(len(hs[n]))])
         if p not in win:
@@ -512,10 +620,20 @@ def candidate_sets(trace_term, steps=EXTRACT_STEPS):
             if p not in win:
                 win.append(p)
         out.append((mode, win))
+    shared = set()
+    for params in [pos_params] + [frozenset(k for k, v in acc.items() if pred(v)) for _, pred in MODES]:
+        if params in shared:
+            continue
+        shared.add(params)
+        hs, sk = (pos_hs, pos_sk) if params == pos_params else _window_h(st, cs, LO, HI, params)
+        win = _share_window(sk, hs)
+        if win is not None:
+            out.append(('share', win))
     return out
 
-def extract_templates(trace_term, steps=EXTRACT_STEPS):
-    """the first candidate set (modes pos, d2, d3m5, m8) whose templates check_templates accepts at N = TMPL_N"""
+def extract_templates_mode(trace_term, steps=EXTRACT_STEPS):
+    """(mode, Ts): the first candidate set (modes pos, d2, d3m5, m8, then share) whose templates check_templates
+    accepts at N = TMPL_N, or None"""
     cands = candidate_sets(trace_term, steps)
     if cands is None:
         return None
@@ -523,12 +641,17 @@ def extract_templates(trace_term, steps=EXTRACT_STEPS):
         if len(win) > MAX_TEMPLATES:
             continue
         try:
-            Ts = [name_towers(p) for p in win]
+            Ts = win if mode == 'share' else [name_towers(p) for p in win]
         except _TooBig:
             continue
         if check_templates(Ts, TMPL_N):
-            return Ts
+            return mode, Ts
     return None
+
+def extract_templates(trace_term, steps=EXTRACT_STEPS):
+    """the templates of extract_templates_mode, or None"""
+    r = extract_templates_mode(trace_term, steps)
+    return None if r is None else r[1]
 
 # ---- the tower-regularity filter (the survey's family_key: the tower-abstracted phase set settles) ----
 def tower_regular(t, ysym=None, N=REG_STEPS):
@@ -617,10 +740,11 @@ def raw_witness(t, ysym=None):
     if not tower_regular(t, ysym):
         STATS['not-tower-regular'] += 1
         return None
-    Ts = extract_templates(t)
-    if Ts is None:
+    r = extract_templates_mode(t)
+    if r is None:
         STATS['extract-fail'] += 1
         return None
+    mode, Ts = r
     e = _entry(Ts, t)
     if e is None:
         STATS['no-entry'] += 1
@@ -630,6 +754,8 @@ def raw_witness(t, ysym=None):
     if e_kind(t, w) is None:
         raise AssertionError(f"witness re-check failed: {t}")
     STATS['witness'] += 1
+    if mode == 'share':
+        STATS['share-witness'] += 1
     return w
 
 def minimise_witness(w):
