@@ -67,3 +67,24 @@ CENSUS (<= 12 leaves): Stage 438 32,877 + templates 41 = 32,918 of 33,101 (99.45
   witness n0 range: 3..96 over 63 witness uses
   heaviest witness (|Ts| x N, n0 tiebreak): |Ts| = 3, N = 31, n0 = 96 (|Ts| x N = 93), i437 103 q=5 S (S (S S S S S) S) (S (S S)) S
   no witness (Stage 434 rules only): 6 of 41
+
+CENSUS 12 (python3 probes/stage437_templates.py census 12; run once for the write-up, 2026-12-04; laptop,
+  MAX_TEMPLATES = 120, 1,753 s wall, 428 MB max RSS; classes per leaf count n, cumulative totals below;
+  this heading and the closing totals are hand-written, the n= lines are raw census 12 output)
+n= 1 {'round:hnf': 1}
+n= 2 {'round:hnf': 1}
+n= 3 {'round:hnf': 1, 'slots:noH': 1}
+n= 4 {'round:Whead': 1, 'round:hnf': 1, 'slots:noH': 2, 'slots:noW': 1}
+n= 5 {'ok:direct': 3, 'ok:shift': 3, 'round:Whead': 4, 'round:hnf': 1, 'slots:noH': 3}
+n= 6 {'ok:direct': 7, 'ok:shift': 15, 'round:Whead': 9, 'round:hnf': 1, 'slots:noH': 10}
+n= 7 {'ok:direct': 18, 'ok:shift': 51, 'round:Whead': 35, 'round:hnf': 1, 'slots:noH': 26, 'slots:noW': 1}
+n= 8 {'ok:direct': 55, 'ok:shift': 199, 'round:Whead': 100, 'round:hnf': 1, 'round:limit': 20, 'slots:noH': 54}
+n= 9 {'ok:direct': 151, 'ok:shift': 598, 'ok:wlayers': 10, 'round:Whead': 319, 'round:hnf': 1, 'round:limit': 185, 'slots:noH': 166}
+n=10 {'ok:direct': 429, 'ok:layers': 6, 'ok:shift': 1926, 'ok:templates': 11, 'ok:wlayers': 30, 'round:Whead': 960, 'round:hnf': 1, 'round:limit': 1069, 'slots:noH': 429, 'slots:noW': 1}
+n=11 {'ok:direct': 1209, 'ok:layers': 24, 'ok:shift': 5858, 'ok:templates': 66, 'ok:wlayers': 42, 'round:Whead': 2934, 'round:hnf': 1, 'round:limit': 5093, 'slots:noH': 1547, 'uncertified': 22}
+n=12 {'ok:direct': 3443, 'ok:layers': 39, 'ok:shift': 18335, 'ok:templates': 307, 'ok:wlayers': 83, 'round:Whead': 9087, 'round:hnf': 1, 'round:limit': 21986, 'slots:noH': 5344, 'uncertified': 161}
+  totals: ok:shift 26,985  ok:direct 5,315  ok:layers 69  ok:wlayers 165  ok:templates 384  uncertified 183
+          round:hnf 12  round:Whead 13,449  round:limit 28,353  slots:noH 7,582  slots:noW 3  (82,500 y)
+  covered 32,918 of 33,101 round-property y (99.45 %); ok:templates 11 / 66 / 307 at n = 10 / 11 / 12 (Stage 438:
+  11 / 64 / 268; the closed route's 41 count as ok:templates), uncertified 0 / 22 / 161; the five non-certificate
+  classes equal Stage 438's

@@ -1443,6 +1443,7 @@ def closed_summary(path=RERUN224):
     """Stage 439: summarise_rerun over the 224 re-run (Stage 438's census 32,877 is the base: the closed route runs
     only after direct fails, so the 343 of Stages 437-438 keep their routes), each certified y with its i437, q,
     certificate depth, witness count and rule tags, and the witness statistics (Python twin only)"""
+    # base = Stage 438's census: the Stage 436 base 32,534 + Stage 437's 332 + Stage 438's 11 = 32,877
     summarise_rerun(path, "the 224 y uncovered by Stage 438, under the closed route", 32534 + 332 + 11, "Stage 438",
                     "Stage 438's 'fail' rows, stage439_list224.txt, through 12 leaves")
     rs = [json.loads(line) for line in open(path)]

@@ -11077,3 +11077,35 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    718 / 735 sub-engines settle under the abstraction, 0 closed by the prototypes; semantics in
    `docs/rta97-a3-recon-2026-12-03.md` §5; do not start before a prototype closes one non-regular sub-engine). The
    general C30/C31 remain open. Notes §31.
+   (SUPERSEDED by Stage 439: rank 2 re-diagnosed — not shift theory but the height-generic W-atom of the direct
+   route — and done by the closed W-base route; the queue is rank 3 only, ≤ 183 `y`. Notes §32.)
+
+### Stage 439: THE CLOSED W-BASE ROUTE — THE "SHIFT-THEORY GAP" WAS A HEIGHT-GENERIC W-ATOM; y-CENSUS ≤ 12 LEAVES 99.32 % → 99.45 % BY THE PYTHON TWIN (4 y KERNEL-CHECKED)
+
+ · **Statement** (`Universality/Certificates.lean`: `wbaseRight1 ysym := S S c ysym (var 1)`, `wbaseRight1_subst`,
+   `Layer2Slots.ofWCertClosed`, `Layer2Slots.ofWCertClosedD`; new generated `Universality/Sawtooth2Closed.lean`;
+   `[propext, Quot.sound]`, 7 pins in the Stage 439 block of `Audit.lean`; no change to `checkCert`, `Cert`, `wAlts`,
+   `sKind` or any `checkCert_sound*`): the direct W-base pair stated as closed terms, `(wbaseLeft ysym, wbaseRight1
+   ysym)` instead of `(wbaseLeft ysym, var 3)`. Under `σc y b b' Z Z'` the closed right side is syntactically
+   `saw2W 1 y Z'` for every `b, b'`, so `checkCert_sound` at heights 1, 1 and the `saw2W_zero` step close `wbase`
+   exactly as in `ofWCert`; the search no longer meets the succ alternative of a height-generic W-atom.
+   `yC00S`–`yC03S`: `Layer2Slots` by `decide` for `i437` 202 (`q = 2`, no witness), 204 (`q = 2`), 35 and 103
+   (`q = 5`; 103 carries the heaviest witness of the 41, `|Ts|` 3, `N` 31, `n₀` 96); `yC00`'s leaf mutant
+   (`hnfVsDiv` → `arity`) rejected by `decide`; the file builds in 2.4 s, 852 MB.
+ · ERRATUM to Stage 438's rank 2: the 23 class-W + N `y` were not a shift-theory gap. Their failing nodes are Z/Z′
+   engine-spine pairs of residue 0 mod `q` (1,407 of 1,472; reconnaissance, scratch), which no sound fact refutes —
+   `ShiftAt y 0` fails by reflexivity, `ShiftAt y q` is refuted by `saw2F_round`, and `wbase` includes `Z = Z'`, so no
+   "different atoms" rule is sound. They are debris of the succ alternative of `var 5 = W(B' − 1, y, Z')`, a
+   statement `ofWCert` never needs (`docs/rta97-b2-recon-2026-12-03.md` §2; notes §32).
+ · Numbers — **twin only** except the four `yCxxS`: the 224 re-run (`probes/stage439_rerun224.jsonl`): 41 certified,
+   183 fail, all 41 via `closed`, `i437` set exactly the reconnaissance's; by `q` 2 / 4 / 5: 27 / 3 / 11 (`q = 3`: 0
+   of 46); by class W + N 23 of 23, M 14, X 4; 6 of the 41 need no template witness; 63 witness uses, `|Ts|` 2–3,
+   `N` 14–31, `n₀` 3–96. `census 12` (appended to `stage439_closed.out`): `ok:templates` 384 (n = 10 / 11 / 12: 11 / 66 / 307) — 32,918 covered (99.45 %), 183 uncertified (0 / 22 / 161); the other classes unchanged (26,985 / 5,315 / 69 / 165; 12 / 13,449 / 28,353 / 7,582 / 3). 1,753 s, 428 MB.
+ · Scope: no term of rows 12–16 changes status; census coverage and 4 instances, nothing more.
+   Open: the 183 uncovered `y` (`q = 2` 134, `q = 3` 46, `q = 4` 2, `q = 5` 1; class X 140, M 43 — every one meets
+   a non-regular sub-engine: duplicating context towers, two height parameters with an order constraint `k ≤ b`);
+   RTA #97, C30, C31.
+ · Next-stage queue (2026-12-04, replaces Stage 438's): **rank 3** — duplicating-context towers with parameter-shared
+   heights and an order link (≤ 183 `y`; semantics in `docs/rta97-a3-recon-2026-12-03.md` §5; do not start before a
+   prototype closes one non-regular sub-engine). Fallbacks: a per-witness `checkTemplates` lemma; `decide` at `n₀`
+   247; a layered-closed checker (`ofWCertClosedD` exists, unmeasured). The general C30/C31 remain open. Notes §32.

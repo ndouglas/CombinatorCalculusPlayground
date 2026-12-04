@@ -1177,8 +1177,8 @@ theorem Layer2Slots.ofWCertD {y : Term} {lsym : List STerm} {q : Nat} (hR : Laye
     exact hn ((Joinable.of_steps (saw2W_zero y _).steps).symm.trans h)
 
 /-- **`Layer2Slots` from a closed W-base certificate under proved distances `D`** (any `q`, Stage 439):
-as `Layer2Slots.ofWCertClosed`, with `engShift` available (`checkCert_sound_eng_gen` at W-atom heights
-`B = B' = 1`, as `Layer2Slots.ofWCertD`). No route uses it yet; it keeps the route family symmetric
+as `Layer2Slots.ofWCertClosed`, with `engShift` available (`checkCert_sound_eng_gen` instantiated at heights
+1, 1 (the closed pair has no W-atom), as `Layer2Slots.ofWCertD`). No route uses it yet; it keeps the route family symmetric
 (`docs/rta97-notes.md` §32). -/
 theorem Layer2Slots.ofWCertClosedD {y : Term} {lsym : List STerm} {q : Nat}
     (hR : Layer2Round y (lOf lsym) q)

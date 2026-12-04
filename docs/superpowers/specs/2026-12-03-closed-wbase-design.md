@@ -1,6 +1,11 @@
 # Stage 439: the closed W-base route — stating the direct pair without W-atoms (design)
 
-Status: proposed (branch `closed-wbase` on `main` 48fc928). Written by the controller under the Stage 433 autonomy
+Status: implemented (`361ddbe`..`981f929` plus the write-up commit, branch `closed-wbase` on `main` 48fc928;
+notes §32). Kernel-checked by `decide`: exactly `yC00S`–`yC03S` (`i437` 202, 204, 35, 103; `Sawtooth2Closed.lean`, none
+dropped; heaviest witness `|Ts|` 3, `N` 31, `n₀` 96; the file builds in 2.4 s, 852 MB; leaf mutant rejected). Measured
+by the Python twin only: the 224 re-run gives 41 certified / 183 fail, the `i437` set exactly Goal 3's (`q` 2 / 4 / 5:
+27 / 3 / 11; 6 without template witness); `census 12`: 32,918 of 33,101 (99.45 %), 183 uncovered, the other classes
+unchanged (1,753 s, 428 MB). Written by the controller under the Stage 433 autonomy
 ruling and the user's standing instructions ("always merge when done"). Source: the rank-2 reconnaissance of
 2026-12-03 (committed verbatim as `docs/rta97-b2-recon-2026-12-03.md`; Python-only, re-measured by this stage).
 Builds on the direct W-base route of Stage 435 (`Layer2Slots.ofWCert`, notes §28), the layered route of Stage 436

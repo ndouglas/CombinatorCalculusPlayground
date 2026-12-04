@@ -1968,7 +1968,7 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2Closed
 #guard_msgs in #print axioms Layer2Slots.ofWCertClosed
 /-- info: 'Layer2Slots.ofWCertClosedD' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Layer2Slots.ofWCertClosedD
--- Stage 439: four closed-route trailing arguments, by decide: yC00 = i437 202 (q = 2, no template witness), yC01 = i437 204 (q = 2, one witness), yC02 = i437 35 (q = 5, three witnesses), yC03 = i437 103 (q = 5, the heaviest witness of the 41: |Ts| = 3, N = 31, n₀ = 96) (`Universality/Sawtooth2Closed.lean`).
+-- Stage 439: four closed-route trailing arguments, by decide: yC00 = i437 202 (q = 2, no template witness), yC01 = i437 204 (q = 2, one witness), yC02 = i437 35 (q = 5, three witnesses), yC03 = i437 103 (q = 5, the heaviest witness of the 41: |Ts| = 3, N = 31, n₀ = 96; yC02 ties on |Ts| × N = 93, yC03 wins the tie-break on n₀, 96 vs 84) (`Universality/Sawtooth2Closed.lean`).
 /-- info: 'yC00S' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms yC00S
 /-- info: 'yC01S' depends on axioms: [propext, Quot.sound] -/

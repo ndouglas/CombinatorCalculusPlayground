@@ -9740,3 +9740,32 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Commits (`shared-towers`): `56d2eb3` design, reconnaissance, rejects; `f2bc2c6` share mode, minimise; `d8f4c6e` first
   re-run; `a70dd66` cap ruling; `4f6b972` cap 120, re-run 11; `d74086f` emit prefix; `7d3f7cf` `Sawtooth2Shared.lean`,
   pins. Write-up: notes §31 (marker in §30), CONJECTURES, STATUS, spec Status.
+
+## 2026-12-04 — Stage 439: the closed W-base route (the "shift-theory gap" corrected)
+
+- Design `docs/superpowers/specs/2026-12-03-closed-wbase-design.md` (rank 1 of the rank-2 reconnaissance, committed
+  verbatim as `docs/rta97-b2-recon-2026-12-03.md`; Python-only scratch). Branch `closed-wbase` on `main` 48fc928.
+- Diagnosis (reconnaissance §2, twin only): §31's rank 2 ("shift theory for the `q = 2` direct route") was wrong. The
+  failing Z/Z′ nodes have residue 0 mod `q` (1,407 of 1,472), which no sound shift fact refutes, and `wbase` includes
+  `Z = Z'`, so no atom rule is sound. The obstruction is the height-generic W-atom `var 3`: unfolding it exposes
+  `var 5`, whose succ alternative (`B' ≥ 2`) `ofWCert` never needs but `wAlts` makes the certificate refute.
+- Probe (Task 1): `probes/stage435_wbase.py` `wbase_right1` (`S S c ysym v1`); `probes/stage437_templates.py` route
+  `closed` after `direct`, before the layered loop; `check_route`, emitter (`ofWCertClosed`), `cert_depth` /
+  `cert_tags`, `closed-summary`. Tests `probes/test_stage439_closed.py` (6, 122 MB peak).
+- The 224 re-run (`stage439_rerun224.jsonl`, 5 chunks, wall 40 / 40 / 84 / 47 / 10 s, max RSS 179 MB; twin only):
+  **41 ok / 183 fail**, all via `closed`, the `i437` set exactly the spec's; `q` 2 / 4 / 5: 27 / 3 / 11; class W + N
+  23 of 23, M 14, X 4; 6 need no template witness; 63 witness uses, `|Ts|` 2–3, `N` 14–31, `n₀` 3–96.
+- Lean (Task 2): `Certificates.lean` +55 lines (`saw2cS`, `wbaseRight1`, `wbaseRight1_subst`, `ofWCertClosed`,
+  `ofWCertClosedD`; checker untouched); generated `Universality/Sawtooth2Closed.lean` (68 lines): `yC00S`–`yC03S`
+  (`i437` 202, 204, 35, 103) by `decide`, none dropped; heaviest witness `yC03` (`|Ts|` 3, `N` 31, `n₀` 96; ties
+  `yC02` on `|Ts| × N` 93, wins on `n₀`); leaf mutant of `yC00` rejected. File 2.4 s, 852 MB; full build 124 jobs,
+  40.3 s, 2.02 GB. `Audit.lean`: Stage 439 block, 7 pins `[propext, Quot.sound]`.
+- Census through 12 leaves (`census 12`, run once, appended to `stage439_closed.out`): `ok:templates` 384 (n = 10 / 11 / 12: 11 / 66 / 307) — 32,918 covered (99.45 %), 183 uncertified (0 / 22 / 161); the other classes unchanged (26,985 / 5,315 / 69 / 165; 12 / 13,449 / 28,353 / 7,582 / 3). 1,753 s, 428 MB.
+- Write-up (Task 3): three parked review Minors fixed (comment-only): `ofWCertClosedD`'s doc comment ("instantiated
+  at heights 1, 1 (the closed pair has no W-atom)"); the heaviest-witness tie-break in the `Sawtooth2Closed.lean`
+  header and the Audit Stage 439 comment; `closed_summary`'s census base gets its breakdown (32,534 + 332 + 11).
+- No term of rows 12–16 changes status. Queue: rank 3 only (duplicating-context towers, ≤ 183 `y`; do not start
+  before a prototype closes one non-regular sub-engine). RTA #97, C30, C31 open.
+- Commits (`closed-wbase`): `e489882` design, reconnaissance; `361ddbe` route `closed`; `a0f0f19` the 224 re-run;
+  `aed733f` `wbaseRight1`, `ofWCertClosed(D)`; `981f929` `Sawtooth2Closed.lean`, pins. Write-up: notes §32 (marker in
+  §31), CONJECTURES, STATUS, spec Status.

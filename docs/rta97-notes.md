@@ -1977,7 +1977,8 @@ theorems; no term of rows 12–16 changes status; RTA #97, C30 and C31 remain op
 | W + N: every side witnessed (22), or no oracle call (1) | 23 | Z- vs Z′-headed engine pairs (`div:v0` vs `div:v1`) on the `q = 2` direct route, `D = []` | rank 2 |
 | X + M: a non-regular sub-engine | 201 | duplicating context towers, two height parameters with an order constraint `k ≤ b` | rank 3 |
 
-**Next stages (recorded 2026-12-03; replaces the queue of §30).** §30's "towers of towers" is refuted as stated (tower
+**Next stages (recorded 2026-12-03; replaces the queue of §30; rank 2 done by Stage 439 under a corrected diagnosis —
+not shift theory but the height-generic W-atom, §32 — the queue is §32's).** §30's "towers of towers" is refuted as stated (tower
 nesting grows in 0 of 735 non-regular sub-engines; reconnaissance §0, scratch); rank 1 is this stage.
 
 - **Rank 2 — shift theory for the `q = 2` direct route** (≤ 23 `y`, all 12 leaves): the search fails at pairs of
@@ -1999,3 +2000,123 @@ nesting grows in 0 of 735 non-regular sub-engines; reconnaissance §0, scratch);
 `stage438_rejects.txt`, `stage438_list235.txt`, `stage438_rerun235.jsonl`, `stage438_share.out` (beyond the printed
 summary, its RUN / CAP paragraphs and the census block's heading and closing totals / summary lines are written by
 hand; the block's `n=` lines are raw `census 12` output). No `sorry`, no `native_decide`.
+
+## 32. The closed W-base route: the misdiagnosis corrected (Stage 439)
+
+**Result** (`Universality/Certificates.lean` +55 lines: `saw2cS`, `wbaseRight1`, `wbaseRight1_subst`,
+`Layer2Slots.ofWCertClosed`, `Layer2Slots.ofWCertClosedD`; new generated `Universality/Sawtooth2Closed.lean`; 7 pins in
+the Stage 439 block of `Audit.lean`, all `[propext, Quot.sound]`; **no change** to `checkCert`, `Cert`, `wAlts`, `sKind`
+or any `checkCert_sound*`). Rank 2 of §31, re-diagnosed by the rank-2 reconnaissance
+(`docs/rta97-b2-recon-2026-12-03.md`, committed verbatim; every figure in it is Python-only scratch). **Kernel-checked
+(`yC00S`–`yC03S`)**: four of the newly covered `y`, each `Layer2Slots` by `decide`. **Twin only**: the re-run of the 224
+(41 certified, 183 fail) and the census, 32,918 of 33,101 (99.45 %, was 99.32 %), 183 left.
+
+**The misdiagnosis.** §31 filed the 23 class-W + N `y` (22 "every side witnessed", 1 "no oracle call"; all 12 leaves,
+`q = 2`) as a shift-theory gap: pairs of engine-headed spines `Z·as` vs `Z′·as′` on the direct route, with `D = []`.
+Measured (reconnaissance §1–§2), that reading is wrong, and no fact of either kind it suggests can be sound:
+
+- *No shift fact.* 1,407 of the 1,472 failing Z/Z′ nodes have argument-count residue 0 mod `q`. Residue 0 is never
+  admissible in `D`: `ShiftAt y 0` fails by reflexivity and `ShiftAt y q` is refuted by `saw2F_round` (an engine is
+  convertible with its predecessor applied to its block). Even a perfect `D = [1]` would reach only 65 residue-1 nodes,
+  in two `y` — and the layered loop yields `D = []` for all 23.
+- *No atom rule.* `wbase` quantifies over all `j b j′ b′`, including `Z = Z′`. Under `checkCert_sound` the engine atoms
+  are arbitrary `NoHnf` K-free terms, so "different engine atoms" separates nothing; no lemma refutes `Z·as ~ Z′·as′`
+  with equal residue, and none should exist. (Counts twin only, reconnaissance §1–§2.)
+
+**The real obstruction: the height-generic W-atom.** `Layer2Slots.ofWCert` (§28) refutes `(wbaseLeft ysym, var 3)`,
+where `var 3` is the W-atom `W(B′, y, Z′)` of a generic height `B′`. Unfolding it exposes `var 5 = W(B′ − 1, y, Z′)`,
+and `wAlts` lists both alternatives: *base* (`B′ = 1`, i.e. `W(0, y, Z′)`) and *succ* (`B′ ≥ 2`, `Z′ l(Z′, var 7)`).
+`cert_unfoldR_sound` needs a refutation of every alternative. But `ofWCert` uses `checkCert_sound` only at
+`B = B′ = 1`, where every `var (3 + 2k)`, `k ≥ 1`, is `saw2W 0 y Z′` (Nat truncation) — the succ alternative is a
+statement the route never needs, and the search dies there (split by hand: the base alternative certifies on `y` 204,
+the succ one fails on all four `y` tried; reconnaissance §2, twin only). The Z/Z′ residue-0 failures are the debris
+of that branch. What actually separates the two sides is the base reduct `W(0, y, Z′) ⟶h⁵ Z′ [a′, y Z′ a′]`
+(`saw2W_zero`), whose items line up against the left's.
+
+**The fix: state the pair closed.** `W(1, y, Z′)` is the S-term `(S S c) y Z′` with `c = S (S S) (S S)`. So the
+right side becomes `wbaseRight1 ysym := S S c ysym (var 1)` (`c` symbolic as `saw2cS`) — no W-atom, hence no unfold
+rule and no height alternative; `sKind` performs the `ry + 2` symbolic head steps that expose `var 1` (fuel 200 in Lean
+and twin; the largest `ry` among the 41 is 20, twin). The checker and its rules are unchanged.
+
+**The mathematics.** `wbase` asks that `W(0, y, Z)` and `W(1, y, Z′)` are not joinable, for `Z = saw2F j b y`,
+`Z′ = saw2F j′ b′ y`, `1 ≤ b, b′`. Under the valuation `σc y b b′ Z Z′`, `wbaseRight1_subst` gives
+`subst (σc y b b′ Z Z′) (wbaseRight1 ysym) = saw2W 1 y Z′` *syntactically* (`subst_closed` and one `simp only`), for
+every `b, b′` — the heights are irrelevant because no W-atom occurs. So `checkCert_sound … hc 1 1 …` yields
+`¬ Joinable (wbaseLeft-instance) (saw2W 1 y Z′)`, and the `saw2W_zero` step closes `wbase` exactly as in `ofWCert`.
+`Layer2Slots.ofWCertClosed` is `ofWCert`'s proof with one more rewrite; `ofWCertClosedD` is the same under proved
+distances `D` via `checkCert_sound_eng_gen` (as `ofWCertD`), instantiated at heights 1, 1 — no route uses it yet.
+Soundness rests entirely on the already kernel-checked `checkCert_sound`; no rule is new.
+
+**What concrete validation can and cannot show** (reconnaissance §4, scratch). The substitution equation was checked
+on four engine choices (41 / 41), the leaves' premises against concrete reduction (164 / 164), the same-engine instance
+`Z′ := Z` is re-accepted (41 / 41: no rule exploits atom identity), and of three joinable negative controls `y` 204
+rejects all three (`y` 35, 120 inconclusive by timeout). Non-joinability is not finitely observable; a bounded
+common-reduct search would carry no information and was not run. The guarantee is `checkCert_sound`, and for the four
+`yCxxS` the kernel.
+
+**The twin** (`probes/stage435_wbase.py` `wbase_right1`; `probes/stage437_templates.py`): route `closed` after
+`direct` and before the layered loop, so every `y` the old routes certify keeps its route and certificate;
+`check_route` re-checks it; the emitter renders `ofWCertClosed`. Tests `probes/test_stage439_closed.py` (6; 122 MB
+peak).
+
+**The 224 re-run** (`probes/stage439_rerun224.jsonl`, `probes/stage439_closed.out`; *twin only*; 5 sequential chunks,
+wall 40 / 40 / 84 / 47 / 10 s, max RSS 179 MB): **41 certified, 183 fail**, all 41 via `closed`; the certified `i437`
+set is exactly the reconnaissance's (the twin's pair is now Lean's `wbaseLeft`, not the scratch `c ysym v0`). By `q`:
+2: 27 of 161, 4: 3 of 5, 5: 11 of 12, 3: 0 of 46; by leaves 11: 2 of 24, 12: 39 of 200. Certificate depth 3 (3 `y`, the
+`q = 4` ones), 4 (31), 7 (7). Witnesses per `y` {0: 6, 1: 20, 2: 3, 3: 11, 4: 1}; 63 witness uses, `|Ts|` 2–3, `N`
+14–31, `n₀` 3–96. By the obstruction classes of §31 (class read off the Stage 438 rows' oracle stats):
+
+| class (§31) | certified | `i437` | `q` | witnesses |
+|---|---|---|---|---|
+| W + N | 23 of 23 | 202 (N), 204, 205, 212, 213, 216, 225, 288, 324, 325, 328, 337, 388, 403, 415, 416, 419, 428, 479, 494, 528, 543, 554 | 2 | 0 (202, 205), 4 (288), else 1 |
+| M (non-regular + witness) | 14 of 57 | 35–39, 48–50, 101–103; 63–65 | 5; 4 | 3; 2 |
+| X (non-regular only) | 4 of 144 | 120, 121, 229, 230 | 2 | 0 |
+
+So the 18 beyond the class are non-regular `y` whose non-regular sub-engines are simply not on the closed certificate's
+path; six of the 41 (120, 121, 202, 205, 229, 230) need no template witness at all (Stage 434 rules, `peel` ×6 +
+`hnfVsDiv`).
+
+**The kernel check** (`Sawtooth2Closed.lean`, 68 lines, emitted by `emit-examples --prefix yC`, header and mutant edited
+by hand; **kernel-checked**): `yC00S` (`i437` 202, `q = 2`, no witness, depth 7), `yC01S` (204, `q = 2`, one witness
+`(2, 19, 25)`), `yC02S` (35, `q = 5`, three witnesses), `yC03S` (103, `q = 5`, the heaviest witness of the 41, `|Ts|` 3,
+`N` 31, `n₀` 96 — `yC02` ties on `|Ts| × N` = 93, `yC03` wins on `n₀`), all by `Layer2Slots.ofWCertClosed … (by decide)`,
+none dropped, `maxRecDepth` 8000. Mutant: `yC00`'s certificate with its leaf `hnfVsDiv` replaced by `arity` is
+rejected (`checkCert … = false` by `decide`). Build: the file in 2.4 s, peak RSS 852 MB; full `lake build` 124 jobs.
+
+**Coverage** (`census 12`, run once, appended to `probes/stage439_closed.out`; *twin only*):
+
+| class | n = 10 | n = 11 | n = 12 | total |
+|---|---|---|---|---|
+| `ok:templates` (Stages 437–439; the closed route counts here) | 11 | 66 | 307 | 384 (was 343) |
+| uncertified | 0 | 22 | 161 | 183 (was 224) |
+
+Covered **32,918 of 33,101 (99.45 %)** — exactly Stage 438's 32,877 + 41, leaf by leaf (11: +2, 12: +39), as the
+spec expected. The other classes are unchanged: `ok:shift` 26,985, `ok:direct` 5,315, `ok:layers` 69, `ok:wlayers` 165,
+`round:hnf` 12, `round:Whead` 13,449, `round:limit` 28,353, `slots:noH` 7,582, `slots:noW` 3 (82,500 `y`). One process,
+1,753 s, 428 MB (Stage 438: 1,214 s, 262 MB).
+
+**What this means.** The gap §31 called "shift theory" was a statement gap in one route: the direct route asked a
+generic-height question where it needed height 1, and a closed term asks exactly that. The kernel now checks 19
+of the `y` covered since Stage 437 (`yT00S`–`yT03S`, `yS00S`–`yS10S`, `yC00S`–`yC03S`); every other `y` covered
+by Stages 437–439 is a twin result. Nothing is claimed beyond the `y`-census and the theorems; no term of rows 12–16 changes status; RTA #97,
+C30 and C31 remain open.
+
+**The 183 left** (twin; by the re-run rows): `q = 2` 134, `q = 3` 46, `q = 4` 2, `q = 5` 1; 11 leaves 22, 12 leaves
+161. Every one meets a non-regular sub-engine: class X 140 (non-regular only), M 43 (non-regular + witness); classes
+W, N and E are exhausted. All are the context-tower frontier.
+
+**Next stages (recorded 2026-12-04; replaces the queue of §31).** Rank 2 is done (this stage, under the corrected
+diagnosis). The queue is **rank 3 — duplicating-context towers** (≤ 183 `y`): `v_j = C[v_{j+1}]` with the hole
+occurring several times as one shared node; the semantics to brainstorm are the (A3) report's §5 (`tows` entries
+`(h, C, b, p, c)`, a valuation `κ` of parameters in `Coherent`, a simultaneous split on `κ p`, an order link `k ≤ b`
+by base-linking or a sum parameter; est. +300–450 lines of `Templates.lean`). **Do not start before a prototype closes
+one non-regular sub-engine** (first: instrument the prototype's closure on sub-engine #8 to confirm the failing branch
+is the spurious `k > b` instance). Fallbacks, preserved: a per-witness `checkTemplates` lemma; `decide` at `n₀` 247;
+the layered-closed checker (`checkLayersW` with the closed pair; `ofWCertClosedD` exists, unmeasured). C30/C31 remain
+open.
+
+**Footprint.** `Certificates.lean` +55 lines; `Sawtooth2Closed.lean` (68 lines, 2.4 s, 852 MB): `wbaseRight1_subst`,
+`ofWCertClosed`, `ofWCertClosedD`, `yC00S`–`yC03S` pinned (7). Probe changes in `probes/stage435_wbase.py`
+(`wbase_right1`) and `probes/stage437_templates.py` (route `closed`, `cert_depth` / `cert_tags`, `closed-summary`);
+data `stage439_list224.txt`, `stage439_rerun224.jsonl`, `stage439_closed.out` (the census block's heading and closing
+totals are written by hand; its `n=` lines are raw `census 12` output). No `sorry`, no `native_decide`.
