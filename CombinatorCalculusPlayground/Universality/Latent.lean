@@ -175,3 +175,149 @@ example : latent hole = false := by decide
 example : latent (app hole S) = true := by decide
 example : latent (app S (app hole hole)) = false := by decide
 example : latent (app (app (app (app S hole) S) S) S) = true := by decide
+
+-- ## Latent contexts are certified
+
+namespace Latent
+
+/-- `spine C [a₁, …, aₙ] = C a₁ ⋯ aₙ`. -/
+def spine : Ctx → List Ctx → Ctx
+  | C, [] => C
+  | C, a :: as => spine (app C a) as
+
+/-- Marked reductions pass through a spine head. -/
+theorem spine_congL {C C' : Ctx} (args : List Ctx) (h : CSteps C C') :
+    CSteps (spine C args) (spine C' args) := by
+  induction args generalizing C C' with
+  | nil => exact h
+  | cons a as ih => exact ih (CSteps.congL h)
+
+/-- An application is applied-hole when its function is a hole or applied-hole and its argument is. -/
+theorem ah_app {C a : Ctx} (hC : C = .hole ∨ AppliedHoles C) (ha : AppliedHoles a) :
+    AppliedHoles (app C a) := by
+  cases C with
+  | hole => exact ha
+  | S => exact ⟨trivial, ha⟩
+  | app f g =>
+    rcases hC with hC | hC
+    · cases hC
+    · exact ⟨hC, ha⟩
+
+/-- An applied-hole head with applied-hole arguments gives an applied-hole spine. -/
+theorem ah_spine {C : Ctx} {args : List Ctx} (hC : AppliedHoles C) (ha : ∀ a ∈ args, AppliedHoles a) :
+    AppliedHoles (spine C args) := by
+  induction args generalizing C with
+  | nil => exact hC
+  | cons a as ih =>
+    exact ih (ah_app (Or.inr hC) (ha a (List.mem_cons_self ..)))
+      (fun b hb => ha b (List.mem_cons_of_mem a hb))
+
+/-- The argument case: certify `x` first, then pass it to `f` as one more (certified) pending argument. -/
+theorem arg_case {f x : Ctx} {k : Nat} {args : List Ctx}
+    (hf : ∀ args' : List Ctx, args'.length = k + 1 → (∀ a ∈ args', AppliedHoles a) →
+      Certified (spine f args'))
+    (hx : Certified x) (hl : args.length = k) (ha : ∀ a ∈ args, AppliedHoles a) :
+    Certified (spine (app f x) args) := by
+  obtain ⟨x', hxs, hxa⟩ := hx
+  obtain ⟨D, hD, hDa⟩ := hf (x' :: args) (by simp [hl]) (by
+    intro a ha'
+    rcases List.mem_cons.1 ha' with rfl | ha'
+    · exact hxa
+    · exact ha a ha')
+  exact ⟨D, (spine_congL args (CSteps.congR hxs)).trans hD, hDa⟩
+
+/-- Split a list of length `k + 1`. -/
+theorem cons_of_length {args : List Ctx} {k : Nat} (hl : args.length = k + 1) :
+    ∃ a as, args = a :: as ∧ as.length = k := by
+  cases args with
+  | nil => exact absurd hl.symm (Nat.succ_ne_zero k)
+  | cons a as => exact ⟨a, as, rfl, Nat.succ.inj hl⟩
+
+/-- **The latent spine theorem**: a partial spine latent with `k` pending arguments, applied to `k`
+certified (applied-hole) arguments, is certified. Structural recursion on `C`, innermost first. -/
+theorem spine_certified : ∀ (C : Ctx) (k : Nat) (args : List Ctx), LatentAt k C → args.length = k →
+    (∀ a ∈ args, AppliedHoles a) → Certified (spine C args)
+  | .hole, _, args, h, hl, ha => by
+    cases h with
+    | hole =>
+      obtain ⟨a, as, rfl, -⟩ := cons_of_length hl
+      exact ⟨_, .refl _, ah_spine (C := app .hole a) (ha a (List.mem_cons_self ..))
+        (fun b hb => ha b (List.mem_cons_of_mem a hb))⟩
+  | .S, _, _, _, _, ha => ⟨_, .refl _, ah_spine (C := .S) trivial ha⟩
+  | .app .S .hole, k, args, h, hl, ha => by
+    cases h with
+    | app _ hx _ => exact absurd rfl hx
+    | appHole _ hs =>
+      -- `S □ a b ⟶ □ b (a b)`
+      obtain ⟨k, rfl⟩ : ∃ m, k = m + 2 := ⟨k - 2, by simp [slotOK] at hs; omega⟩
+      obtain ⟨a, as, rfl, hl₁⟩ := cons_of_length hl
+      obtain ⟨b, rest, rfl, -⟩ := cons_of_length hl₁
+      have hmem : ∀ c ∈ rest, c ∈ a :: b :: rest := fun c hc =>
+        List.mem_cons_of_mem a (List.mem_cons_of_mem b hc)
+      have hA := ha a (List.mem_cons_self ..)
+      have hB := ha b (List.mem_cons_of_mem a (List.mem_cons_self ..))
+      exact ⟨spine (app (app .hole b) (app a b)) rest,
+        spine_congL rest (CSteps.single (CStep.S_red _ _ _)),
+        ah_spine (ah_app (Or.inr (ah_app (Or.inl rfl) hB)) (ah_app (Or.inr hA) hB))
+          (fun c hc => ha c (hmem c hc))⟩
+  | .app (.app .S y) .hole, k, args, h, hl, ha => by
+    cases h with
+    | app _ hx _ => exact absurd rfl hx
+    | appHole hf hs =>
+      -- `S y' □ b ⟶ y' b (□ b)`, with `y` certified to `y'` first (or `y = □`)
+      obtain ⟨k, rfl⟩ : ∃ m, k = m + 1 := ⟨k - 1, by simp [slotOK] at hs; omega⟩
+      obtain ⟨b, rest, rfl, -⟩ := cons_of_length hl
+      have hB := ha b (List.mem_cons_self ..)
+      have hrest : ∀ c ∈ rest, AppliedHoles c := fun c hc => ha c (List.mem_cons_of_mem b hc)
+      have hy : ∃ y', CSteps y y' ∧ (y' = .hole ∨ AppliedHoles y') := by
+        cases hf with
+        | appHole _ _ => exact ⟨.hole, .refl _, Or.inl rfl⟩
+        | app _ _ hyL =>
+          obtain ⟨y', hys, hya⟩ := spine_certified y 0 [] hyL rfl (by simp)
+          exact ⟨y', hys, Or.inr hya⟩
+      obtain ⟨y', hys, hya⟩ := hy
+      exact ⟨spine (app (app y' b) (app .hole b)) rest,
+        (spine_congL (b :: rest) (CSteps.congL (CSteps.congR hys))).trans
+          (spine_congL rest (CSteps.single (CStep.S_red _ _ _))),
+        ah_spine (ah_app (Or.inr (ah_app hya hB)) (ah_app (Or.inl rfl) hB)) hrest⟩
+  | .app .hole .hole, k, _, h, _, _ => by
+    cases h with
+    | app _ hx _ => exact absurd rfl hx
+    | appHole _ hs => simp [slotOK] at hs
+  | .app (.app .hole _) .hole, k, _, h, _, _ => by
+    cases h with
+    | app _ hx _ => exact absurd rfl hx
+    | appHole _ hs => simp [slotOK] at hs
+  | .app (.app (.app _ _) _) .hole, k, _, h, _, _ => by
+    cases h with
+    | app _ hx _ => exact absurd rfl hx
+    | appHole _ hs => simp [slotOK] at hs
+  | .app f .S, k, args, h, hl, ha => by
+    cases h with
+    | app hf _ _ =>
+      exact arg_case (fun args' hl' ha' => spine_certified f (k + 1) args' hf hl' ha')
+        ⟨.S, .refl _, trivial⟩ hl ha
+  | .app f (.app x₁ x₂), k, args, h, hl, ha => by
+    cases h with
+    | app hf _ hxL =>
+      exact arg_case (fun args' hl' ha' => spine_certified f (k + 1) args' hf hl' ha')
+        (spine_certified (.app x₁ x₂) 0 [] hxL rfl (by simp)) hl ha
+
+end Latent
+
+/-- **Latent contexts are certified**: every latent marked term reduces by marked S steps to a context
+in which every hole is applied. -/
+theorem latent_certified {C : Ctx} (h : Latent C) : Certified C :=
+  Latent.spine_certified C 0 [] h rfl (by simp)
+
+/-- **Latent contexts join the twins.** -/
+theorem twin_latent_joinable {C : Ctx} (h : Latent C) : Joinable (fill C twin₁) (fill C twin₂) :=
+  twin_certified_joinable (latent_certified h)
+
+/-- Review Focus 5: `S □ S (S S (S □ S S))` — the copied third argument holds an inner latent redex,
+certified before it is copied. -/
+example : latent (app (app (app S hole) S) (app (app S S) (app (app (app S hole) S) S))) = true := by decide
+
+example : Certified (app (app (app S hole) S) (app (app S S) (app (app (app S hole) S) S))) :=
+  latent_certified ((latent_iff _).1 (by decide))
+

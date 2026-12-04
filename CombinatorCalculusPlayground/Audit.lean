@@ -37,6 +37,7 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2Unfold
 import CombinatorCalculusPlayground.Universality.Twins
 import CombinatorCalculusPlayground.Universality.TwinSep
 import CombinatorCalculusPlayground.Universality.Exposure
+import CombinatorCalculusPlayground.Universality.Latent
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -2101,3 +2102,16 @@ import CombinatorCalculusPlayground.Universality.Exposure
 #guard_msgs in #print axioms MHeadSteps.hnf_shape
 /-- info: 'MRootChain.outcome' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms MRootChain.outcome
+-- Stage 445: latent residuals are certified — marked any-position S steps (CStep; holes are never inspected, so
+-- CSteps.fill holds for every filling, no K-freeness), Certified (reduces to an applied-hole context) joins the twins;
+-- Latent (every hole applied, or the 1st/2nd argument of an S-spine with ≥ 3 arguments) implies Certified, by
+-- structural recursion on the spine, innermost first: certify the arguments, then fire the head redex once
+-- (`Universality/Latent.lean`).
+/-- info: 'CSteps.fill' does not depend on any axioms -/
+#guard_msgs in #print axioms CSteps.fill
+/-- info: 'twin_certified_joinable' depends on axioms: [propext] -/
+#guard_msgs in #print axioms twin_certified_joinable
+/-- info: 'latent_certified' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms latent_certified
+/-- info: 'twin_latent_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms twin_latent_joinable
