@@ -65,6 +65,10 @@
 #                 Stage 440: emit-examples PATH --ewitness [--prefix P] [YS...] sets EWITNESS: every witness renders as
 #                 a Lean EWitness literal, (.plain ⟨…⟩) or (.ctx ⟨…⟩), its def typed EWitness (without the flag the
 #                 output is byte-identical to Stage 439's; a ctx witness then raises).
+#                 Stage 440: CombinatorCalculusPlayground/Universality/Sawtooth2Ctx.lean was emitted with --ewitness
+#                 --prefix yX and four y of the 183 (y[13] of stage437_rerun567.jsonl, the smallest, the second-smallest,
+#                 the largest), then the header comment edited, the mutant eKind example appended by hand (yX00w0 with
+#                 template 1 dropped) and the largest y's declarations (yX03) removed by hand (build memory, 8.7 GB).
 # Stage 440 hooks: raw_witness falls back to stage440_ctx.raw_witness_c (context towers, Universality/
 # TemplatesCtx.lean) ONLY on a not-tower-regular side (STATS['ctx-witness']; every other side keeps its Stage 437-439
 # witness), and certify_templates uses it only in a second pass when the chain without it certifies nothing (every
