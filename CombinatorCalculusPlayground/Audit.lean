@@ -30,6 +30,7 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2Terms
 import CombinatorCalculusPlayground.Universality.Templates
 import CombinatorCalculusPlayground.Universality.Sawtooth2Templates
 import CombinatorCalculusPlayground.Universality.Sawtooth2Shared
+import CombinatorCalculusPlayground.Universality.Sawtooth2Closed
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -1960,3 +1961,19 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2Shared
 #guard_msgs in #print axioms yS09S
 /-- info: 'yS10S' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms yS10S
+-- Stage 439: the closed W-base route — the direct pair stated without W-atoms: wbaseLeft against wbaseRight1 = W(1, y, Z') as the closed S S c y Z' (no height alternative); soundness is checkCert_sound (resp. checkCert_sound_eng_gen for the D variant) plus the substitution equation wbaseRight1_subst; checker unchanged (`Universality/Certificates.lean`).
+/-- info: 'wbaseRight1_subst' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms wbaseRight1_subst
+/-- info: 'Layer2Slots.ofWCertClosed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Layer2Slots.ofWCertClosed
+/-- info: 'Layer2Slots.ofWCertClosedD' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Layer2Slots.ofWCertClosedD
+-- Stage 439: four closed-route trailing arguments, by decide: yC00 = i437 202 (q = 2, no template witness), yC01 = i437 204 (q = 2, one witness), yC02 = i437 35 (q = 5, three witnesses), yC03 = i437 103 (q = 5, the heaviest witness of the 41: |Ts| = 3, N = 31, n₀ = 96) (`Universality/Sawtooth2Closed.lean`).
+/-- info: 'yC00S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yC00S
+/-- info: 'yC01S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yC01S
+/-- info: 'yC02S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yC02S
+/-- info: 'yC03S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yC03S
