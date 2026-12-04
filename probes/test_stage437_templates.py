@@ -70,6 +70,25 @@ def test_strict_tower_binding():
     assert T.match_template(rep, (C.sym_app('S', 't7', 't7'), tab), {}) is not None
     assert T.match_template(rep, (C.sym_app('S', 't7', 't8'), tab), {}) is None
 
+def test_twin_lean_alignment():
+    # Lean matchT: every tower hole of the template must be bound by the match (t5 is not reachable from the core)
+    t2 = tower('S', 'S', 2)
+    reach = (C.sym_app('S', 'x0', 't1'), {'t1': ('S', 'S')})
+    unreach = (C.sym_app('S', 'x0', 't1'), {'t1': ('S', 'S'), 't5': ('S', 'S')})
+    s = C.sym_app('S', 'v0', t2)
+    assert T.match_template(reach, (s, {}), {}) is not None
+    assert T.match_template(unreach, (s, {}), {}) is None
+    # one Lean index space: a shape hole x<n> and a tower hole t<n> are the same var n -> malformed
+    clash = (C.sym_app('S', 'x1', 't1', 'S'), {'t1': ('S', 'S')})
+    assert T.closure([clash], 0, 10) == (False, 'malformed')
+    # the committed 567 list reproduces the jsonl's indexing
+    ys = [y for _, y in T.read_list(T.LIST567)]
+    assert len(ys) == 567
+    import json
+    for line in open(T.RERUN):
+        r = json.loads(line)
+        assert ys[r['i']] == r['y']
+
 def test_witness_mutants():
     t = C.sym_parse(COUNTDOWN)
     w = countdown_witness()
@@ -113,7 +132,7 @@ def test_lean_renderers():
     assert T.lean_template(tmpl) == \
         "⟨(.app (.app .S (.var 0)) (.var 2)), [(2, (.app .S (.var 1)), .S)]⟩"
     w = {'Ts': [tmpl], 'N': 5, 'n0': 3, 'i': 0, 'm': 2}
-    lw = "⟨[⟨(.app (.app .S (.var 0)) (.var 2)), [(2, (.app .S (.var 1)), .S)]⟩], 5, 3, ⟨0, by decide⟩, 2⟩"
+    lw = "⟨[⟨(.app (.app .S (.var 0)) (.var 2)), [(2, (.app .S (.var 1)), .S)]⟩], 5, 3, 0, 2⟩"
     assert T.lean_witness(w) == lw
     c = ('epeel', 1, ('unfoldL', [('hnfVsDiv',), ('ehnfVsDiv', w)]), w, None)
     assert T.lean_cert(c) == f"(.epeel 1 (.unfoldL [.hnfVsDiv, (.ehnfVsDiv {lw})]) (some {lw}) none)"

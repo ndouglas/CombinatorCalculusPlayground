@@ -17,14 +17,19 @@
 #        python3 probes/stage437_templates.py census N           -> y-census through N leaves (class ok:templates)
 #        python3 probes/stage437_templates.py rerun567 START [LIST]
 #              -> one chunk of <= 50 of the 567 y uncovered by Stage 436, appended to probes/stage437_rerun567.jsonl
-#                 (LIST: lines 'kind n q y' or one y per line; default: recomputed with certify2 over terms(n), n <= 12)
-#        python3 probes/stage437_templates.py emit-examples PATH YS...   -> the Lean instance file (Task 3)
+#                 (LIST: lines 'kind n q y' or one y per line; default: probes/stage437_list567.txt, the committed list in
+#                 the jsonl's 'i' order; LIST 'recompute': certify2 over terms(n), n <= 12, slow)
+#        python3 probes/stage437_templates.py emit-examples PATH [YS...]
+#              -> the Lean instance file (default: the three Y_TEMPLATES; committed as
+#                 CombinatorCalculusPlayground/Universality/Sawtooth2Templates.lean)
 import os, sys, collections, json, random, signal, time, resource
 os.environ.setdefault("HC_LZ_ITEMS", "12"); os.environ.setdefault("HC_LZ_HORIZON", "120")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import stage434_certs as C
 import stage435_wbase as W
 import stage436_shiftat as S6
+from stage417_decreasing import parse
+from stage431_engine import lean_literal
 
 sys.setrecursionlimit(max(sys.getrecursionlimit(), 100000))
 
@@ -41,6 +46,7 @@ LIVE_CAP = 200_000          # live DAG nodes of a trace
 STORE_CAP = 1_000_000       # hash-cons store nodes of a trace
 HERE = os.path.dirname(os.path.abspath(__file__))
 RERUN = os.path.join(HERE, 'stage437_rerun567.jsonl')
+LIST567 = os.path.join(HERE, 'stage437_list567.txt')
 CHUNK = 50
 Y_TIMEOUT = 60
 
@@ -225,7 +231,8 @@ def match_template(T, state, theta=None):
         for th1 in _m(cargs[i], a[i], th, tab, tows):
             yield from go(i + 1, th1)
     for th in go(0, dict(theta or {})):
-        return th, a[len(cargs):]
+        if all(k in th for k in tows):                  # Lean matchT: every tower hole of T bound by the match
+            return th, a[len(cargs):]
     return None
 
 # ---- the checker (twin of Lean checkTemplates) ----
@@ -253,6 +260,9 @@ def closure(Ts, i, N, allowed=None):
     core, tows = Ts[i]
     if C.sym_spine(core)[0] != 'S' or any(not (is_hole(h) and h[0] == 't') for h in tows):
         return False, 'malformed'
+    holes = template_holes(Ts[i])
+    if any(h[0] == 'x' and 't' + h[1:] in holes for h in holes):
+        return False, 'malformed'                       # x<n> and t<n> are the same Lean var n
     work = [(core, dict(tows), next_index(Ts[i]), 0)]
     maxn, targets, branches = 0, set(), 1
     while work:
@@ -991,23 +1001,91 @@ def lean_template(T):
         f"({hole_index(h)}, {C.lean_sterm(f)}, {C.lean_sterm(b)})" for h, (f, b) in tows.items()) + "]⟩")
 
 def lean_witness(w):
-    return (f"⟨{C.lean_list(w['Ts'], lean_template)}, {w['N']}, {w['n0']}, ⟨{w['i']}, by decide⟩, {w['m']}⟩")
+    """the Lean TemplateWitness literal ⟨Ts, N, n₀, i, m⟩"""
+    return f"⟨{C.lean_list(w['Ts'], lean_template)}, {w['N']}, {w['n0']}, {w['i']}, {w['m']}⟩"
 
-def lean_cert(c):
+def lean_cert(c, wname=lean_witness):
+    """the Lean Cert literal; wname renders a witness (default: its literal; the emitter passes def names)"""
     tag = c[0]
     if tag in ('arity', 'hnfVsDiv', 'engShift'):
         return '.' + tag
     if tag in ('hnfArg', 'peel'):
-        return f"(.{tag} {c[1]} {lean_cert(c[2])})"
+        return f"(.{tag} {c[1]} {lean_cert(c[2], wname)})"
     if tag == 'ehnfVsDiv':
-        return f"(.ehnfVsDiv {lean_witness(c[1])})"
+        return f"(.ehnfVsDiv {wname(c[1])})"
     if tag == 'epeel':
-        opt = lambda w: 'none' if w is None else f"(some {lean_witness(w)})"
-        return f"(.epeel {c[1]} {lean_cert(c[2])} {opt(c[3])} {opt(c[4])})"
-    return f"(.{tag} [{', '.join(lean_cert(k) for k in c[1])}])"
+        opt = lambda w: 'none' if w is None else f"(some {wname(w)})"
+        return f"(.epeel {c[1]} {lean_cert(c[2], wname)} {opt(c[3])} {opt(c[4])})"
+    return f"(.{tag} [{', '.join(lean_cert(k, wname) for k in c[1])}])"
 
-def emit_examples(path, ys):
-    raise NotImplementedError("the Lean instance shape of the template route is fixed by Stage 437 Task 3")
+def example_name(i):
+    return f"yT{i:02d}"
+
+def example_decls(i, ystr, r):
+    """the Lean declarations of one template-route y: Layer2Round by Layer2Round.ofSym, the witnesses as named
+    TemplateWitness defs, the certificate(s) of the route r['via'], Layer2Slots through the matching constructor"""
+    n, via, ws = example_name(i), r['via'], r['witnesses']
+    def wname(w):
+        for k, v in enumerate(ws):
+            if v is w or v == w:
+                return f"{n}w{k}"
+        raise ValueError("certificate witness missing from r['witnesses']")
+    lines = [
+        f"/-- `{ystr}`: q = {r['q']}, ry = {r['ry']}, sW = {r['sW']}, sH = {r['sH']}, rH = {r['rH']}; route {via}, "
+        f"{len(ws)} template witnesses -/",
+        f"def {n} : Term := {lean_literal(parse(ystr))}",
+        f"def {n}sym : STerm := {C.lean_sterm(C.sym_parse(ystr))}",
+        f"def {n}l : List STerm := {C.lean_list(r['lsym'], C.lean_sterm)}",
+        f"def {n}g : List STerm := {C.lean_list(r['gsym'], C.lean_sterm)}",
+        f"def {n}R : Layer2Round {n} (lOf {n}l) {r['q']} := Layer2Round.ofSym {n} {n}sym {n}l {n}g "
+        f"{r['ry']} {r['rH']} {r['q']} {r['sW']} {r['sH']} (by decide) rfl (by decide) (by decide) (by decide) rfl "
+        f"(by decide) (by decide) rfl (by decide) (by decide)"]
+    for k, w in enumerate(ws):
+        lines.append(f"/-- |Ts| = {len(w['Ts'])}, N = {w['N']}, n₀ = {w['n0']}, i = {w['i']}, m = {w['m']} -/")
+        lines.append(f"def {n}w{k} : TemplateWitness := {lean_witness(w)}")
+    if via in ('layers', 'wlayers'):
+        lines.append(f"def {n}certs : List (Nat × Nat × Cert) := "
+                     + C.lean_list(r['layers'], lambda l: f"({l[0]}, {l[1]}, {lean_cert(l[2], wname)})"))
+    if via == 'shift':
+        s, c = r['cert']
+        lines.append(f"def {n}cert : Nat × Cert := ({s}, {lean_cert(c, wname)})")
+        lines.append(f"theorem {n}S : Layer2Slots {n} (lOf {n}l) {r['q']} := "
+                     f"Layer2Slots.ofShiftCert {n}R {n}sym (by decide) rfl (by decide) (by decide) "
+                     f"{n}cert.1 {n}cert.2 (by decide)")
+    elif via == 'direct':
+        lines.append(f"def {n}cert : Cert := {lean_cert(r['cert'], wname)}")
+        lines.append(f"theorem {n}S : Layer2Slots {n} (lOf {n}l) {r['q']} := "
+                     f"Layer2Slots.ofWCert {n}R {n}sym (by decide) rfl (by decide) {n}cert (by decide)")
+    elif via == 'layers':
+        lines.append(f"theorem {n}S : Layer2Slots {n} (lOf {n}l) {r['q']} := "
+                     f"Layer2Slots.ofLayers {n}R {n}sym (by decide) rfl (by decide) (by decide) {n}certs (by decide)")
+    elif via == 'wlayers':
+        lines.append(f"def {n}cert : Cert := {lean_cert(r['cert'], wname)}")
+        lines.append(f"theorem {n}S : Layer2Slots {n} (lOf {n}l) {r['q']} := "
+                     f"Layer2Slots.ofWLayers {n}R {n}sym (by decide) rfl (by decide) {n}certs {n}cert (by decide)")
+    else:
+        raise ValueError(f"{ystr}: no template route")
+    lines.append("")
+    return "\n".join(lines)
+
+def emit_examples(path, ys=None):
+    """write the Lean file of the template-route y (default Y_TEMPLATES): each certify3 result (route 'templates',
+    re-checked by the twin) as Layer2Round + witnesses + certificate + Layer2Slots, all by decide"""
+    ys = Y_TEMPLATES if not ys else ys
+    parts = ["-- Generated by probes/stage437_templates.py emit-examples: trailing arguments y certified only with",
+             "-- template witnesses (Stage 437): certify2 fails, certify3 succeeds through the route the search used",
+             "-- (Layer2Slots.ofShiftCert / ofWCert / ofLayers / ofWLayers) with certificates containing ehnfVsDiv / epeel",
+             "-- rules; every witness's template set is re-checked by checkTemplates inside eKind, by decide.",
+             "import CombinatorCalculusPlayground.Universality.Certificates", "", "open Term", "",
+             "set_option maxRecDepth 8000", ""]
+    for i, ystr in enumerate(ys):
+        reset_caches()
+        r = certify3(ystr)
+        if r['route'] != 'templates':
+            raise ValueError(f"{ystr}: route {r['route']}, not templates")
+        parts.append(example_decls(i, ystr, r))
+    with open(path, 'w') as f:
+        f.write("\n".join(parts))
 
 # ---- the 567 y uncovered by Stage 436 ----
 def leaves(ystr):
@@ -1039,7 +1117,7 @@ def wit_summary(w):
             'size': sum(tsize(T[0]) + sum(tsize(f) + tsize(b) for f, b in T[1].values()) for T in w['Ts'])}
 
 def rerun567(start, listpath=None):
-    ys = read_list(listpath) if listpath else uncovered(12)
+    ys = uncovered(12) if listpath == 'recompute' else read_list(listpath or LIST567)
     done = set()
     if os.path.exists(RERUN):
         for line in open(RERUN):

@@ -48,4 +48,5 @@ import CombinatorCalculusPlayground.Universality.Certificates
 import CombinatorCalculusPlayground.Universality.Templates
 import CombinatorCalculusPlayground.Universality.Sawtooth2Y
 import CombinatorCalculusPlayground.Universality.Sawtooth2Layers
+import CombinatorCalculusPlayground.Universality.Sawtooth2Templates
 import CombinatorCalculusPlayground.Universality.Sawtooth2Terms
