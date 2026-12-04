@@ -29,6 +29,7 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2Layers
 import CombinatorCalculusPlayground.Universality.Sawtooth2Terms
 import CombinatorCalculusPlayground.Universality.Templates
 import CombinatorCalculusPlayground.Universality.Sawtooth2Templates
+import CombinatorCalculusPlayground.Universality.Sawtooth2Shared
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -1936,3 +1937,26 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2Templates
 #guard_msgs in #print axioms yT02S
 /-- info: 'yT03S' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms yT03S
+-- Stage 438: the 11 class-E trailing arguments y (offset-linked tower heights, certified under the share extractor mode: one shared height hole plus explicit layers), by decide; yS00–yS03 are q = 4 (shift route; yS02 = i437 86 carries the heaviest witness, |Ts| = 3, N = 78, n₀ = 79), yS04–yS10 are q = 2 (direct W-base certificates) (`Universality/Sawtooth2Shared.lean`).
+/-- info: 'yS00S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yS00S
+/-- info: 'yS01S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yS01S
+/-- info: 'yS02S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yS02S
+/-- info: 'yS03S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yS03S
+/-- info: 'yS04S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yS04S
+/-- info: 'yS05S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yS05S
+/-- info: 'yS06S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yS06S
+/-- info: 'yS07S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yS07S
+/-- info: 'yS08S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yS08S
+/-- info: 'yS09S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yS09S
+/-- info: 'yS10S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yS10S
