@@ -28,6 +28,7 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2Y
 import CombinatorCalculusPlayground.Universality.Sawtooth2Layers
 import CombinatorCalculusPlayground.Universality.Sawtooth2Terms
 import CombinatorCalculusPlayground.Universality.Templates
+import CombinatorCalculusPlayground.Universality.Sawtooth2Templates
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -1918,3 +1919,19 @@ import CombinatorCalculusPlayground.Universality.Templates
 #guard_msgs in #print axioms match_sound
 /-- info: 'inst_split' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms inst_split
+-- Stage 437: template-witnessed divergence in the certificate language — eKind (n₀ symbolic entry steps, then the m-argument prefix matches the entry template of a checked set) is sound via checkTemplates_sound; the rules ehnfVsDiv and epeel are hnfVsDiv and peel with that NoHnf source; the unfold rules' kind guard is per rule (only the W-atom side); checkCert_sound keeps its statement, its proof gains the two cases (`Universality/Certificates.lean`).
+/-- info: 'eKind_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms eKind_sound
+/-- info: 'cert_epeel_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms cert_epeel_sound
+/-- info: 'cert_ehnfVsDiv_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms cert_ehnfVsDiv_sound
+/-- info: 'checkCert_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms checkCert_sound
+-- Stage 437: three trailing arguments certified only with template witnesses (q = 2, direct W-base certificates with epeel / ehnfVsDiv; 3, 4, 3 witnesses), by decide (`Universality/Sawtooth2Templates.lean`).
+/-- info: 'yT00S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yT00S
+/-- info: 'yT01S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yT01S
+/-- info: 'yT02S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yT02S
