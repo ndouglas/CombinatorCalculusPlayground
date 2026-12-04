@@ -2252,7 +2252,9 @@ and the theorems; no term of rows 12–16 changes status; RTA #97, C30 and C31 r
 towers doubling in tree size per layer, linear as DAGs; the spike's 10× cap moved none. Lean's `STerm` is a tree and
 `decide` evaluates trees, so for them this is a wall of the representation, not of the argument.
 
-**Next stages (recorded 2026-12-04; replaces the queue of §32).** Rank 3 is done (this stage).
+**Next stages (recorded 2026-12-04; replaces the queue of §32; superseded by §34 — the 15 are closed by engine
+unfolding in the certificate language, with no DAG-shaped terms, larger cap or sub-engine reading; the queue is
+§34's).** Rank 3 is done (this stage).
 - **The 15** — the 12 `big` need **DAG-shaped symbolic terms** (a shared-node `STerm`, or let-bound contexts in the
   template language) or a proof-side bound on tree size; the 3 others (two over 120 templates, one not closing)
   need their sub-engines read first.
@@ -2267,3 +2269,130 @@ cases); `Sawtooth2Ctx.lean`; one ascription in `Sawtooth2Shared.lean`; pins `che
 `stage440_ctx.py`, `test_stage440_ctx.py` (17 tests after the fix wave, 133 MB), hooks and an output-preserving early `TEMPLATE_CAP`
 refusal in `stage437_templates.py`; data `stage440_list183.txt`, `stage440_rerun183.jsonl`, `stage440_ctx.out` (its
 census heading, totals and kernel-budget addendum hand-written). No `sorry`, no `native_decide`.
+
+## 34. Engine unfolding: the uniform criterion (Stage 441)
+
+**Result** (`Universality/Certificates.lean`, new section "Engine unfolding", 1,382 → 2,262 lines; new generated
+`Universality/Sawtooth2Unfold.lean`; pins in the two Stage 441 blocks of `Audit.lean`, all `[propext, Quot.sound]`;
+no change to `checkCert`'s existing cases, `σc`, `wAlts`, `checkCert_sound*` or `Templates*.lean`). Stage 441 builds
+the verdict of the (D4) reconnaissance and the (E5) spike (`docs/rta97-d4-recon-2026-12-04.md`,
+`docs/rta97-e5-spike-2026-12-04.md`, committed verbatim; every figure in them is Python-only scratch): the separating
+path of the engine-stream types, re-read as a certificate, checked by `checkCertE`, a variant of `checkCert` that may
+**unfold the engine atoms**. **Kernel-checked (`yU00S`–`yU14S`)**: all 15 `y` that no Stage 434–440 route reached,
+each `Layer2Slots` by `decide`, every certificate witness-free. **Twin only**: the census, 33,101 of 33,101
+(**100 % at the twin level**, was 99.95 %), and the certificate-only census, 32,913 (99.43 %).
+
+**What the certificate language now sees.** Until Stage 440 a certificate treated the engines `Z = saw2F j b y`,
+`Z' = saw2F j' b' y` of the W-base pair as opaque atoms; the only facts it used were `NoHnf`, `KFree` and (through
+`engShift`) a shift distance. It could not see that `Z` and `Z'` *produce* streams, nor compare what those streams
+carry. `checkCertE` sees the engines' rounds: an engine atom unfolds by `saw2F_round_any` into a fresh engine of the
+same admissibility and the block `l(Z₁, W(b₁, y, Z₁))`, `b₁ ≥ 1`; a W-atom unfolds by `saw2W_succ` or `saw2W_zero`.
+The 15 needed nothing else: their separating items lie one to three engine blocks deep, behind a round the opaque
+checker never opens (spike §C). They needed no DAG-shaped `STerm`, no larger template cap and no reading of their
+sub-engines (§33's queue for them is void).
+
+**The checker** (`AKind`, `ATab`, `Adm`, `roundAt`, `wAltsE`, `engAlt`, `fuelE := 12`, `checkCertE`/`checkAltsE`).
+Atoms are read through a **table of kinds** that grows as they unfold: `.eng` (an engine `saw2F j b y`, `b ≥ 1`) or
+`.w e pos` (a W-term `saw2W m y Z_e` over the engine atom `e`, `m ≥ 1` when `pos`). `Adm y tab σ` (a structure):
+every `σ n` is `NoHnf` and `KFree`, and every tabled index has the value its kind says. The rules of `checkCert`
+(`arity`, `hnfVsDiv`, `hnfArg`, `peel`, `ehnfVsDiv`, `epeel`) are unchanged in logic; `engShift` requires both heads
+tabled `.eng` (was: `h < 2`); `unfoldL`/`unfoldR` go through `wAltsE` (the zero tower `[A₁, A₂]` first and only when
+`pos = false`, then the successor round with `0 ↦ e`, `1 ↦` a fresh `.w e false` atom, always appended); the two new
+constructors `unfoldEL c`/`unfoldER c` replace an `.eng`-headed side `sapps (var e) as` by
+`sapps (var L) (round ++ as)`, `round = roundAt lsym L (L + 1)`, `L = tab.length`, table extended by `.eng` and
+`.w L true`. Each unfold costs one unit of fuel. The initial table of the closed W-base pair
+`(wbaseLeft ysym, wbaseRight1 ysym)` is `[.eng, .eng]`, exactly the quantifier of `Layer2Slots.wbase`.
+
+**The soundness design: an extensible admissible valuation.** `checkCertE_sound` (≈ 670 proof lines with its
+lemmas): a certificate checked under `tab` refutes joinability of `subst σ x`, `subst σ x'` for **every** `σ`
+admissible for `tab` (`x`, `x'` with holes `≤ tab.length`). It is proved by strong induction on the certificate
+size with `tab`, `σ`, fuel and both sides quantified *inside* the induction hypothesis (`CertESound`), because an
+unfold applies the hypothesis at an extended table and an extended valuation. The engine case: `Adm` gives
+`σ e = saw2F j b y`, `b ≥ 1`; `saw2F_round_any` gives `j₁, b₁ ≥ 1` and the head steps; `Adm.push` (twice) extends
+`σ` at the fresh indices by `saw2F j₁ b₁ y` and `saw2W b₁ y (saw2F j₁ b₁ y)`, keeping `Adm`; `subst_eq_of_agree`
+(already in `Symbolic.lean`) says the old sides keep their values, since no side mentions an index `≥ tab.length`;
+`roundAt_subst` (by `hlv`) turns the renamed round into `l (σ' L) (σ' (L+1))` (`engAlt_sound`, `unfold_transfer`).
+The W case (`wAltsE_sound`) cannot know the height `m`; the certificate refutes every alternative and the actual `m`
+(`rcases m`, no induction on a tower parameter) selects one. No residue argument is involved: a Z-vs-Z' residue-0
+pair is refuted by what its rounds contain. `adm_wbase` shows `Adm y [.eng, .eng]` at the real `wbase` valuation
+(`σc`-style W-terms at the other indices, so `wbaseLeft_subst`/`wbaseRight1_subst` are reused verbatim);
+`Layer2Slots.ofCertE` (and `ofCertED` with proved shift facts) concludes `Layer2Slots y (lOf lsym) q`.
+
+**Why the committed files are unaffected.** `checkCertE` is a new function, not `checkCert` with a parameter. The
+two constructors are appended to `Cert`; `checkCert` maps them to `false` and `checkCert_sound_gen` gains two arms
+closed by `simp [checkCert]`. Every committed Stage 434–440 instance file compiles unchanged (full `lake build`
+130 jobs, no warnings). Smoke test (by `decide`): `i 5095` (`q = 2`) by `peel 1 (unfoldEL (unfoldEL (peel 0
+hnfVsDiv)))`, `decide` 641 ms + kernel 961 ms; rejected at fuel 3, with one unfold, with `arity` at the leaf, and
+by the old `checkCert`.
+
+**The twin and the route order** (`probes/stage441_unfold.py`, aligned with `checkCertE` case by case; route
+`closedE` in `probes/stage437_templates.py`). The spec placed `closedE` inside the template chain after `closed`;
+the first measurement showed that this moved earlier `y` (spot-checked: 3 `layers`/`wlayers` `y` switched). Two
+fix rounds applied one ruling — **no earlier certificate moves**: round 1 put `closedE` last in the chain, round 2
+moved it out of the chain, to run **once, after both passes** (plain, then the Stage 440 context fallback) have
+failed, since in round 1 it still ran before the context pass (12 of 42 sampled Stage 440 `y` would have moved);
+`i437 142` is pinned on `direct`. `search_e` runs a witness-free pass first (engine unfolds before the witness
+rules), so `closedE` certificates carry no template witness where one exists (`i437 293`: 2 witnesses → 0).
+
+**The 15** (`probes/stage441_rerun15.jsonl`, `probes/stage441_unfold.out`; *twin*, then *kernel-checked* as `yU`):
+four conversion classes (D4 §A), all via `closedE`, 0 witnesses, `FUEL_E` 12.
+
+| `i437` | `q` | depth | engine unfolds | rules | `find_cert_e` | certify3 |
+|---|---|---|---|---|---|---|
+| 71–74, 80–83, 107, 108 (`yU00`–`yU09`) | 3 | 10 | 3 | `hnfVsDiv peel unfoldEL unfoldER unfoldR` | 0.21–0.25 s | 0.37–0.39 s |
+| 140, 161, 293 (`yU10`–`yU12`) | 2 | 4 | 2 | `hnfVsDiv peel unfoldEL` | ≤ 0.01 s | 0.75–0.78 s; 293: 37.13 s |
+| 341, 432 (`yU13`, `yU14`) | 2 | 3 | 1 | `hnfVsDiv peel unfoldEL` | ≤ 0.01 s | 1.04 s |
+
+The `q = 3` certificate (one for all ten) unfolds `Z`, then `Z'`, peels into the round, and refutes **both**
+alternatives of an inner W-atom (zero tower and successor), one of them after a third engine unfold (spike §C,
+"both alternatives of `W(m)`"). The `q = 2` ones are the spike's depth-1 separation: two (or one) left unfolds, then
+an hnf of arity 2 against a head-divergent item. `i437 293`'s 37 s are spent in the earlier `direct`/`closed`
+routes (214 witnesses extracted), not in `closedE`. **Kernel**: `Sawtooth2Unfold.lean` (`yU00S`–`yU14S`, emitted
+without `--ewitness`) builds in 1.9 s, 504 MB; a leaf mutant (`yU00cert`'s first `hnfVsDiv` → `arity`) and a fuel
+mutant (intact `yU00cert` at fuel 9, one below its depth) are rejected by `decide`, so the kernel really evaluates the
+unfolded terms.
+
+**The censuses** (`probes/stage441_unfold.out`; *twin only*; one process each, laptop).
+- `census 12` (the full chain, `closedE` last): **33,101 of 33,101** round-property `y` covered, 0 uncertified;
+  `ok:templates` 11 / 88 / 468 at n = 10 / 11 / 12 (Stage 440: 11 / 86 / 455 with 0 / 2 / 13 uncertified); every
+  other class identical to Stage 440 (26,985 / 5,315 / 69 / 165; 12 / 13,449 / 28,353 / 7,582 / 3); 2,074 s, 409 MB.
+- `census-e 12` (the same routes, `closedE` included, **no template witness at all**: the coverage of the uniform
+  criterion): **32,913 of 33,101 (99.43 %)**; residual **188** (0 / 3 / 185 at n = 10 / 11 / 12); 489 s, 300 MB.
+- Against the (E5) spike: `typeSep` at depth ≤ 4 separated 32,903 and at depth ≤ 5 32,913, its residual being the
+  188 template-route `y`. **The two residuals are the same set** (Task 4, scratch, not
+  committed): `typeSep` (depth ≤ 4, the spike's `d4_inv.py`) over the 567 template-route `y` of
+  `stage437_rerun567.jsonl` leaves 188 (0 / 3 / 185), and the witness-free `classify3` leaves all 188 of them
+  uncertified (327 s); since `census-e`'s residual also has 188 members, the two coincide — the certificate
+  language with engine unfolding reaches exactly what the engine-stream types reach.
+- **The residual that only templates reach**: 188 `y`, all at 11–12 leaves, each certified (twin) only with a
+  template witness for a closed divergent sub-engine — the `?` items of the type streams, whose content neither
+  `typeSep` nor `checkCertE` opens.
+
+**What is proved and what is certified.** *Proved in the repo, by `decide`*: `Layer2Slots` for **38** `y` —
+`yT00S`–`yT03S`, `yS00S`–`yS10S`, `yC00S`–`yC03S`, `yX00S`–`yX03S` (23, Stages 437–440) and `yU00S`–`yU14S` (15,
+this stage). *Certified by the Python twin only*: `Layer2Slots` for all 33,101 round-property `y` with ≤ 12 leaves,
+32,913 of them by certificates alone. There is **no uniform theorem** `∀ y, Layer2Round y l q → Layer2Slots y l q`:
+the (D4) verdict stands — a uniform *criterion* (`checkCertE` plus a short certificate per `y`) is in hand, a uniform
+*argument* is not, because the separation of the residual (dominated by `q = 2`, Z-vs-Z' pairs of residue 0) lives
+inside the streams of the closed divergent sub-engines, i.e. in the sub-engine zoo of §30–§33. What `checkCertE`
+adds is conceptual as much as numerical: the certificate language now sees the engines' rounds, and a certificate is
+a statement about every admissible valuation of a growing table, not about two fixed opaque atoms.
+
+**Next stages (recorded 2026-12-04; replaces the queue of §33).**
+- **`Layer2Slots.of_conv`** (conversion invariance in `y`: `wbase` mentions only `y`, and `saw2F`/`saw2W` are
+  applicative contexts in it; D4 §A) and a census by conversion class (the 15 were 4 classes; 7,991 classes for the
+  19,138 normalising `y` at 12 leaves) — kernel coverage per class rather than per `y`.
+- **`EWitness.pre`** (per-set `decide` declarations, D4 §C): decide each template set in its own declaration and pass
+  the proof in, to admit the heaviest context instances (row `i` 80, 8.72 GB in one declaration) and kernel-check the
+  188 template-only `y` at scale.
+- **13 leaves on lefford** (69,138 round-property `y`; ≈ 10 min with 32 workers, D4 §D).
+- C30 and C31 are untouched by all of this: the uniform theorem, if it existed, would close only the recurrence route
+  to a C30 counterexample for one engine family (2-leaf-layer sawtooths with the round property). No term of rows
+  12–16 changes status; RTA #97, C30 and C31 remain open.
+
+**Footprint.** `Certificates.lean` (+880: definitions ≈ 160, smoke tests ≈ 33, soundness + `adm_wbase` + `ofCertE(D)`
+≈ 674); `Sawtooth2Unfold.lean` (164 lines); pins `checkCertE_sound`, `Layer2Slots.ofCertE`, `ofCertED`,
+`yU00S`–`yU14S`. Probes `stage441_unfold.py`, `test_stage441_unfold.py` (13 tests, 210 MB alone), route `closedE`,
+`census-e`, `lean_cert` for the new rules in `stage437_templates.py`; data `stage441_list15.txt`,
+`stage441_rerun15.jsonl`, `stage441_unfold.out` (headings and census totals hand-written). No `sorry`, no
+`native_decide`, no `Classical`.

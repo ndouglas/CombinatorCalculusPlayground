@@ -9812,3 +9812,44 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Commits (`ctx-towers`): `f41e54a` design; `55ac3da`, `607bcbf` TemplatesCtx; `638d34c` spec ruling; `d505775`,
   `873800a`, `c8c44c7` twin; `eaf0214` EWitness; `c8caa16`, `4367690` Sawtooth2Ctx. Write-up: notes §33 (marker in
   §32), CONJECTURES, STATUS, spec Status.
+
+## 2026-12-04 — Stage 441: engine unfolding (the certificate checker over an extensible admissible valuation)
+
+- Design `docs/superpowers/specs/2026-12-04-unfold-engines-design.md` (the (D4) reconnaissance and the (E5) spike,
+  committed verbatim as `docs/rta97-d4-recon-2026-12-04.md`, `docs/rta97-e5-spike-2026-12-04.md`; prototypes under
+  `probes/prototypes/stage441/`; Python-only scratch). Branch `unfold-engines` on `main` 66103ff. Verdict: the
+  engine-stream types (`typeSep`) separate 99.40 % of the `y` and all 15 open ones; built not as kernel type streams
+  but as a certificate rule, engine unfolding.
+- Lean (Task 1): `Certificates.lean` +880 lines — `AKind`, `ATab`, `Adm` (a structure), `roundAt`, `wAltsE`,
+  `engAlt`, `fuelE := 12`, `checkCertE`/`checkAltsE`, `Cert.unfoldEL`/`unfoldER` (appended; `checkCert` returns
+  `false` on them, two trivial arms in `checkCert_sound_gen`); `checkCertE_sound` (≈ 670 lines; strong induction on
+  certificate size with table and valuation inside; `Adm.push`, `subst_eq_of_agree`, `engAlt_sound`,
+  `wAltsE_sound`, `unfold_transfer`); `adm_wbase`, `Layer2Slots.ofCertE`/`ofCertED`. Ruled deviation: `adm_wbase`
+  uses `σc`-style W-terms at the indices ≥ 2 (admissible; lets `wbaseLeft_subst`/`wbaseRight1_subst` be reused).
+  Smoke: `i 5095` by `peel 1 (unfoldEL (unfoldEL (peel 0 hnfVsDiv)))` (found by a throwaway `#eval` search),
+  `decide` 641 ms + kernel 961 ms; four negative controls. Instance files need `maxRecDepth 8000`. Review: Approved.
+- Twin (Task 2): `probes/stage441_unfold.py` (`check_cert_e`, `w_alts_e`, `eng_alt`, `search_e`, `find_cert_e`),
+  route `closedE`, `census-e`, renderers in `stage437_templates.py`; search-only memos (hash-keyed failure memo: a
+  term-keyed memo reached 1.1–2.3 GB on a failing `y`), `NODE_BUDGET` 500,000. **Two fix rounds, one ruling — no
+  earlier certificate moves.** The spec had put `closedE` in the template chain after `closed`; the first build
+  showed `layers`/`wlayers` `y` switching to it (3 spot-checked). Fix round 1 (`e96a1d4`): `closedE` last in the
+  chain; `search_e` two-pass (witness-free first), so `i437 293` lost its 2 witnesses. The review found that the
+  chain runs per pass, so `closedE` still ran before the Stage 440 context pass (12 of 42 sampled Stage 440 `y`
+  would have moved). Fix round 2 (`6108b21`): `closedE` runs once, after both passes fail; `i437 142` pinned on
+  `direct`. Spec Goal 5 amended (`7038584`). 13 tests, 210 MB alone.
+- The 15 (`stage441_rerun15.jsonl`, `stage441_unfold.out`; twin): 15 ok via `closedE`, 0 witnesses, `FUEL_E` 12;
+  depth 10 (the ten `q = 3`, one certificate: three engine unfolds, both W alternatives), 4 (i437 140, 161, 293),
+  3 (341, 432); search 0.00–0.25 s; 293 takes 37 s in the earlier routes.
+- Lean (Task 3): `Sawtooth2Unfold.lean` (`yU00S`–`yU14S`, emitted without `--ewitness`; leaf and fuel mutants of
+  `yU00cert` rejected), 1.9 s, 504 MB; 15 pins. Censuses (one process each): `census 12` 33,101 / 33,101 (100 %,
+  twin), 0 uncertified, `ok:templates` 11 / 88 / 468, 2,074 s, 409 MB; `census-e 12` (no template witness)
+  32,913 (99.43 %), residual 188 (0 / 3 / 185), 489 s, 300 MB. Review: Approved.
+- Write-up (Task 4): notes §34 (marker in §33), ledgers, spec Status. The census-e residual (188) was checked
+  against the (E5) `typeSep` residual in scratch: `typeSep` (depth ≤ 4) leaves 188 of the 567 template-route `y`,
+  all 188 are uncertified by the witness-free `classify3` (327 s), so the two residuals are the same set.
+- Kernel-checked since Stage 437: 38 `y` (23 + `yU00S`–`yU14S`); everything else twin-only. No term of rows 12–16
+  changes status. Queue: `Layer2Slots.of_conv` + census by conversion class, `EWitness.pre`, 13 leaves on lefford.
+  RTA #97, C30, C31 open.
+- Commits (`unfold-engines`): `64c31c5` design; `92a4ae8`, `196e9c4`, `2514fe5` checkCertE; `5e89087`, `097e3f9`,
+  `6874480` twin; `7038584` spec ruling; `e96a1d4`, `6108b21` fix rounds; `030fc04` Sawtooth2Unfold; `0ada042`
+  censuses. Write-up: notes §34 (marker in §33), CONJECTURES, STATUS, spec Status.

@@ -1,6 +1,8 @@
 # Stage 441: engine unfolding — the certificate checker over an extensible admissible valuation (design)
 
-Status: proposed (branch `unfold-engines` on `main` 66103ff). Written by the controller under the Stage 433 autonomy
+Status: implemented (Stage 441, branch `unfold-engines` on `main` 66103ff; Tasks 1–4 done; write-up notes §34; the
+15 `y` kernel-checked as `yU00S`–`yU14S`, 38 kernel-checked `y` since Stage 437; census 12 at 100 % at the twin level,
+certificate-only 99.43 %; route `closedE` runs once after both earlier passes, per the Task 2 ruling). Written by the controller under the Stage 433 autonomy
 ruling and the user's standing instructions ("always merge when done"). Sources: the (D4) reconnaissance
 (`docs/rta97-d4-recon-2026-12-04.md`) and the (E5) spike (`docs/rta97-e5-spike-2026-12-04.md`; scratch scripts
 kept under `probes/prototypes/stage441/`). Every figure quoted here is Python-only and is re-measured by this stage.

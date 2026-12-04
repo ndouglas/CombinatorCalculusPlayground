@@ -11150,3 +11150,49 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
  · Next-stage queue (2026-12-04, replaces Stage 439's): DAG-shaped symbolic terms (or a bound on tree size) for the 12
    `big`; a reading of the 3 others; per-witness-once `decide` (`eKind_of_checked`, proposed; does not exist yet,
    over a separately decided `checkTemplatesC` fact) to admit instances of the heaviest `y`'s size. The general C30/C31 remain open. Notes §33.
+   (SUPERSEDED by Stage 441: the 15 are closed by engine unfolding in the certificate language — no DAG-shaped terms,
+   no larger cap, no sub-engine reading needed; the queue is Stage 441's. Notes §34.)
+
+### Stage 441: ENGINE UNFOLDING — THE CERTIFICATE CHECKER OVER AN EXTENSIBLE ADMISSIBLE VALUATION; y-CENSUS ≤ 12 LEAVES 99.95 % → 100 % BY THE PYTHON TWIN (15 y KERNEL-CHECKED)
+
+ · **Statement** (`Universality/Certificates.lean`, new section "Engine unfolding"; new generated
+   `Universality/Sawtooth2Unfold.lean`; `[propext, Quot.sound]`, Stage 441 pins in `Audit.lean`; no change to
+   `checkCert`'s existing cases, `σc`, `wAlts`, `checkCert_sound*`, `Templates*.lean`): `checkCertE_sound` — a
+   certificate checked by `checkCertE` under a table `tab` of atom kinds (`AKind := eng | w e pos`: an engine
+   `saw2F j b y`, `b ≥ 1`, or a W-term `saw2W m y Z_e`, `m ≥ 1` when `pos`) refutes joinability for **every**
+   valuation `σ` admissible for `tab` (`Adm`: all values `NoHnf` and `KFree`, tabled values of their kind). New rules:
+   `unfoldEL`/`unfoldER` (an engine atom unfolds by `saw2F_round_any` into a fresh `.eng` atom and a fresh `.w _ true`
+   atom, appended); `unfoldL`/`unfoldR` read W-atoms from the table (`wAltsE`: zero tower when `pos = false`, successor
+   round with a fresh `.w e false` atom); `engShift` requires both heads tabled `.eng`. Proof (≈ 670 lines): strong
+   induction on the certificate size with table and valuation quantified inside; `Adm.push` extends the valuation at
+   fresh indices, `subst_eq_of_agree` keeps the old sides' values. `Layer2Slots.ofCertE` / `ofCertED`: a certificate
+   for the closed W-base pair under `[.eng, .eng]` at fuel `fuelE = 12` gives `Layer2Slots y (lOf lsym) q`
+   (`adm_wbase`: `Adm` at the real `wbase` valuation). The two new `Cert` constructors are additive (`checkCert`
+   returns `false` on them); every committed Stage 434–440 instance file compiles unchanged.
+   `yU00S`–`yU14S`: `Layer2Slots` by `decide` for the 15 `y` no earlier route reached (four conversion classes;
+   `q = 3` depth 10, three engine unfolds and both W alternatives; `q = 2` depth 3–4), every certificate
+   witness-free; file 1.9 s, 504 MB; a leaf mutant and a fuel mutant rejected. Smoke: `i 5095` by
+   `peel 1 (unfoldEL (unfoldEL (peel 0 hnfVsDiv)))`, `decide` 641 ms + kernel 961 ms.
+ · **Reconnaissance verdict recorded** ((D4) `docs/rta97-d4-recon-2026-12-04.md`, (E5)
+   `docs/rta97-e5-spike-2026-12-04.md`; Python-only scratch, committed verbatim): engine-stream types (`typeSep`,
+   engine atoms unfolded by the round) separate 32,903 of 33,101 `y` at depth ≤ 4 (99.40 %), including all 15, with
+   0 wrong separations in 95,000+ adversarial checks; the recommended form is a certificate with an engine-unfolding
+   rule, not a kernel computation of type streams — this stage. A uniform *criterion* is in hand; a uniform
+   *argument* (`∀ y, Layer2Round → Layer2Slots`) is not: the separation of the residual (dominated by `q = 2`,
+   Z-vs-Z' residue 0) lives inside closed divergent sub-engines (the zoo).
+ · Numbers — **twin only** except the 15 `yUxxS`: the 15 re-run (`probes/stage441_rerun15.jsonl`): 15 ok, all via
+   route `closedE` (run once, after both earlier passes fail, so no earlier certificate moves), 0 template witnesses,
+   `FUEL_E` 12; search 0.00–0.25 s per `y`. `census 12`: **33,101 of 33,101 (100 %)**, 0 uncertified;
+   `ok:templates` 11 / 88 / 468 (n = 10 / 11 / 12); other classes identical to Stage 440; 2,074 s, 409 MB.
+   `census-e 12` (no template witness — the uniform criterion's own coverage): 32,913 (99.43 %), residual 188
+   (0 / 3 / 185); 489 s, 300 MB. The census-e residual is the SAME SET as the (E5) `typeSep`
+   template-route residual (checked in scratch: all 188 `typeSep`-residual `y` are witness-free uncertified; equal
+   cardinality).
+ · Scope: **proved** by `decide` in the repo: `Layer2Slots` for 38 `y` (23 from Stages 437–440, 15 here);
+   **certified** by the twin: all 33,101 round-property `y` ≤ 12 leaves. No uniform theorem; no term of rows 12–16
+   changes status. Open: RTA #97, C30, C31 (unchanged — a uniform `Layer2Slots` would close only the recurrence
+   route for one engine family).
+ · Next-stage queue (2026-12-04, replaces Stage 440's): `Layer2Slots.of_conv` (conversion invariance in `y`) and a
+   census by conversion class; `EWitness.pre` (per-set `decide` declarations) to admit the heaviest context instances
+   and the 188 template-only `y` at scale; the 13-leaf census on lefford (69,138 round-property `y`). The general
+   C30/C31 remain open. Notes §34.
