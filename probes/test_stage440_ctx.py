@@ -84,6 +84,29 @@ def test_fresh_index_ignores_box():
     assert X.fresh_idx_c(A('S', 't3'), tab) == 6
     assert X.fresh_idx_c('S', {}) == 1                                      # max 1
 
+def test_closure_refuses_fresh_reaching_box():
+    # a head tower hole whose split would need the fresh index box = 1000 (the table names t999): Lean runTC refuses
+    # the split, so the run fails instead of splitting
+    Tm = (A('S', 't999', 'x0', 'x1'), {'t999': (A('S', BOX), 'S')})
+    assert X.wf_template_c(Tm) and X.fresh_idx_c(Tm[0], Tm[1]) == X.BOX_INDEX
+    ok, why = X.closure_c([Tm], 0, 10)
+    assert not ok and why == 'fresh'
+    assert not X.check_templates_c([Tm], 10)
+
+def test_e_kind_c_guard_refuses_box_in_source(monkeypatch):
+    # the eKind guard (eng.maxVar < box): an engine term naming x1000 (Lean box) is refused before any matching
+    w = T.witness(P(COUNTDOWN))
+    wc = dict(w, kind='ctx', Ts=[X.to_ctx(Tm) for Tm in w['Ts']])
+    eng = X.e_kind_c(P(COUNTDOWN), wc)[1]
+    wc0 = dict(wc, n0=0)
+    assert X.e_kind_c(eng, wc0) is not None                                 # control: the engine itself, no box
+    h, a = C.sym_spine(eng)
+    boxed = A(h, *a[:-1], BOX)
+    def no_match(*_):
+        raise AssertionError('matched past the guard')
+    monkeypatch.setattr(X, 'match_template_c', no_match)
+    assert X.e_kind_c(boxed, wc0) is None
+
 def test_rotation_canonicalises():
     # C = F[G] with F = app S □ and b = F[b']: rewritten as F over (G∘F, b')
     G = A(BOX, 'x0', BOX)
@@ -118,13 +141,32 @@ def test_e8_witness_mutants_rejected():
     assert not X.check_templates_c(w['Ts'], w['N'] - 1)               # N is the least closing bound
     assert X.e_kind_c(P(E8), dict(w, n0=w['n0'] + 1000)) is None
 
-def test_fallback_only_on_non_regular():
+def test_fallback_only_on_non_regular(monkeypatch):
+    sides, raw = [], T.raw_witness
+    def recording(t, ysym=None):
+        sides.append((t, ysym))
+        return raw(t, ysym)
+    monkeypatch.setattr(T, 'raw_witness', recording)
     for y in T.Y_TEMPLATES:
         T.reset_caches()
         r = T.certify3(y)
         assert r['ok'] and r['route'] == 'templates', y
         assert T.STATS['ctx-witness'] == 0, y
         assert all(w.get('kind', 'plain') == 'plain' for w in r['witnesses']), y
+    monkeypatch.setattr(T, 'raw_witness', raw)
+    # certify3 ran the chain above with the fallback OFF (certify_templates' first pass); turn it ON and re-ask a
+    # tower-regular divergent side of a Y_TEMPLATES y: the witness must still be plain, no ctx witness made
+    t, ysym = sides[0]
+    assert T.tower_regular(t, ysym)
+    saved = T.CTX_FALLBACK[0]
+    try:
+        T.CTX_FALLBACK[0] = True
+        T.reset_caches()
+        w = T.raw_witness(t, ysym)
+        assert w is not None and w.get('kind') != 'ctx'
+        assert T.STATS['ctx-witness'] == 0
+    finally:
+        T.CTX_FALLBACK[0] = saved
     T.reset_caches()
     w = T.raw_witness(P(E8))
     assert w is not None and w['kind'] == 'ctx' and T.STATS['ctx-witness'] == 1

@@ -180,7 +180,10 @@ def runTC (Ts : List TemplateC) (N : Nat) : Nat → Nat → STerm → TabC → N
         | none => none
 
 /-- A well-formed context template: an `S`-headed core; every entry the first for its hole; the
-core's holes, every base's holes and every key `< box`; `□` neither in the core nor in a base. -/
+core's holes, every base's holes and every key `< box`; `□` neither in the core nor in a base.
+A context's own hole indices are NOT bounded: a context naming a hole above `box` is accepted here,
+but `freshIdxC` (which reads every context) is then `> box`, so every split of the run is refused by
+the `freshIdxC t tab < box` guard (sound, incomplete). -/
 def wfTemplateC (T : TemplateC) : Bool :=
   decide (shead T.core = .S) && decide (T.core.maxVar ≤ box) && !occursBox T.core &&
     T.tows.all (fun e => decide (towLook T.tows e.1 = some e.2) && decide (e.1 < box) &&

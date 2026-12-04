@@ -12,10 +12,12 @@
 #   closure_c / check_templates_c   <-> runTC / checkTemplatesC (match before the fuel test; a head tower hole split
 #       once, kappa = 2 (h := C[C[b]]) and kappa = kappa' + 1 (h := C[h'], h' = fresh_idx_c over (C, b)), refused when
 #       the fresh index reaches box; 255 splits; wf_template_c = wfTemplateC)
-# Differences, all conservative (the twin can only reject what Lean accepts, never the converse): the twin needs
-# tower keys named t<n>, refuses a template naming both x<n> and t<n> (one Lean var), and atoms other than 'S' and
-# holes ('malformed'); it does not model Lean's matcher fuel (2 * sizes + 4, never binding on the sets produced here)
-# nor the run fuel N + 257 (a run path has <= N steps and <= 255 splits).
+# Differences. Conservative (the twin can only reject what Lean accepts): the twin needs tower keys named t<n>,
+# refuses a template naming both x<n> and t<n> (one Lean var), and atoms other than 'S' and holes ('malformed').
+# NOT conservative: the twin does not model Lean's matcher fuel (2 * sizes + 4), so in principle it could accept a
+# match that Lean's fuel cuts off; unreachable in practice, since every peel / descent consumes source depth, far
+# below that bound on the sets produced here (and Lean re-checks every emitted witness by decide).  Not modelled
+# either, harmlessly: the run fuel N + 257 (a run path has <= N steps and <= 255 splits).
 # The extractor (extract_templates_c, Stage 440): the D1 duplicating-context chains (the (A3) a3_dup abstraction: a
 # node v is C^k[b] when its context w.r.t. walk(v, p), p a path of length <= 3, expanded to depth 4 with every
 # occurrence of the inner node as BOX, repeats k >= 2 times with identical leaves) over the Stage 437 trace window,
@@ -109,19 +111,7 @@ def count_box(t):
         return r
     return go(t)
 
-def _tree_size(t, memo):
-    """tree size of a DAG-shared term (memoised by id; the terms stay alive in the caller)"""
-    stack = [t]
-    while stack:
-        u = stack[-1]
-        if not isinstance(u, tuple) or id(u) in memo:
-            stack.pop(); continue
-        kids = [v for v in u[1:] if isinstance(v, tuple) and id(v) not in memo]
-        if kids:
-            stack.extend(kids); continue
-        memo[id(u)] = 1 + sum(memo[id(v)] if isinstance(v, tuple) else 1 for v in u[1:])
-        stack.pop()
-    return memo[id(t)] if isinstance(t, tuple) else 1
+_tree_size = T._tree_size     # tree size of a DAG-shared term (memoised by id; the terms stay alive in the caller)
 
 def tree_size(t):
     return _tree_size(t, {})

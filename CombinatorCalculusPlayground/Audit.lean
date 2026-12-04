@@ -1992,8 +1992,8 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2Ctx
 -- statements of eKind_sound, cert_ehnfVsDiv_sound and cert_epeel_sound are unchanged (the witness type is now
 -- EWitness, the Stage 437 witnesses entering through the coercion `.plain`); their proofs gained the ctx case
 -- (`checkTemplatesC_sound` via `match_soundC`). The yX theorems (`Universality/Sawtooth2Ctx.lean`) are the y certified
--- with context-tower witnesses, kernel-checked by decide (the largest, yX03, is not committed: its own file
--- peaked at 8.7 GB to build).
+-- with context-tower witnesses, kernel-checked by decide (yX03 is the fix wave's 6-template witness, row i 0 of
+-- probes/stage440_rerun183.jsonl; the largest y of the 183 is not committed: its own file peaked at 8.7 GB to build).
 /-- info: 'eKind_sound' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms eKind_sound
 /-- info: 'cert_ehnfVsDiv_sound' depends on axioms: [propext, Quot.sound] -/
@@ -2006,3 +2006,5 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2Ctx
 #guard_msgs in #print axioms yX01S
 /-- info: 'yX02S' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms yX02S
+/-- info: 'yX03S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yX03S
