@@ -83,7 +83,7 @@ and W-atoms unfold, sound for every admissible valuation at once.
    fuel, x, xp, cert)` aligned with `checkCertE` case by case (`w_alts_e`, `eng_alt`, fresh = `len(tab)`); the search
    `search_e` = Stage 437's `search` plus the engine-unfold moves on nodes whose head is an `.eng` atom (tried after
    the existing moves; both sides' unfolds; bounded by `fuel`); route `closedE` in `certify_templates`'s chain **after
-   `closed` and before the layered loop** (`find_cert_e([], q, …, [eng, eng], FUEL_E, wbase_left, wbase_right1)`),
+   the layered routes (last in the chain; ruled in Task 2 so that no earlier certificate moves)** (`find_cert_e([], q, …, [eng, eng], FUEL_E, wbase_left, wbase_right1)`),
    `check_route` for `closedE`, `example_decls` rendering `Layer2Slots.ofCertE {n}R {n}sym (by decide) rfl (by
    decide) {n}cert (by decide)`; `lean_cert` renders `(.unfoldEL c)`/`(.unfoldER c)`. A census mode `census-e N`
    that runs the certificate routes **with `closedE` but without template witnesses** (the uniform-criterion
