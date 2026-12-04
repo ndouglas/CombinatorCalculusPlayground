@@ -1,6 +1,12 @@
 # Stage 438: offset-shared tower holes — linked heights in the Stage 437 template language (design)
 
-Status: proposed (branch `shared-towers` on `main` d0ef3c0). Written by the controller under the Stage 433 autonomy
+Status: implemented (`f2bc2c6`..`7d3f7cf` plus the write-up commit, branch `shared-towers` on `main` d0ef3c0;
+notes §31). Kernel-checked by `decide`: exactly the 11 class-E `y`, `yS00S`–`yS10S` (`Sawtooth2Shared.lean`, none
+dropped; heaviest witness `|Ts|` 3, `N` 78, `n₀` 79; the file builds in 17 s, 2.09 GB). Measured by the Python twin
+only: the 26 rejects all close with a repeated hole (23 through `share`, 3 keep their `pos` witness); the 235 re-run
+gives 11 certified / 224 fail (34 witness uses, `|Ts|` 2–3, `N` 8–78, `n₀` 0–90) — sharing certifies 7, the cap
+raise (Task 1 ruling) the 4 `q = 4` `y`; `census 12`: 32,877 of 33,101 (99.32 %), 224 uncovered, the other classes
+unchanged (1,214 s, 262 MB). Written by the controller under the Stage 433 autonomy
 ruling and the user's standing instructions ("always merge when done"). Source: the (A3) reconnaissance of
 2026-12-03 (committed verbatim as `docs/rta97-a3-recon-2026-12-03.md`; its figures are Python-only scratch and are
 re-measured by this stage). Builds on the template certificates of Stage 437 (notes §30).

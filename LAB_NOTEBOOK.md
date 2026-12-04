@@ -9700,3 +9700,37 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Commits (`layer2-templates`): `0eb8fe4`, `9702f74` design; `0c95cf6` plan; `e88317c` probe and re-measurement;
   `33e26e1` test memory; `28008b7`, `45a9299`, `e95d057` `Templates.lean`; `9796689`, `3f46f60`, `8418649` `ediv`
   and examples. Write-up: notes §30 (marker in §29), CONJECTURES, STATUS.
+
+## 2026-12-03 — Stage 438: offset-shared tower holes (linked heights in the Stage 437 template language)
+
+- Design `docs/superpowers/specs/2026-12-03-shared-towers-design.md` (rank 1 of the (A3) reconnaissance, committed
+  verbatim as `docs/rta97-a3-recon-2026-12-03.md`; Python-only scratch). Branch `shared-towers` on `main` d0ef3c0.
+- Probe (Task 1, `probes/stage437_templates.py`): extractor mode `share`, tried after `pos`/`d2`/`d3m5`/`m8` (offset
+  classes of varying tower heights, greedy in DFS order; one hole per class and (layer, base); position `i` rendered
+  `f^(o_i − o_min) t`); `minimise` returns the least checker-accepted `N` (the final match after a split at step `N`
+  was refused by the fuel test — twin-only defect, Lean is the arbiter); `rerun567 START LIST OUT` (rows carry `i437`,
+  witnesses `mode`); `share-summary`. Tests `probes/test_stage438_share.py`: the 26 linked-height rejects (all get a
+  witness, `e_kind`, `validate_concrete` 0 failures, a repeated hole in a closed share candidate; 23 accepted through
+  `share`, rej192/196/197 keep their `pos` witness), old modes first, the minimise regression (`y` 266), the output path.
+- The 235 re-run, first pass (cap 80): 7 ok / 228 fail — the four `q = 4` class-E `y` (`i437` 20, 22, 86, 92) have
+  84-core windows and were skipped by `MAX_TEMPLATES` 80 before any closure check. Ruling (spec amended, a70dd66):
+  cap 120. Second pass (`stage438_rerun235.jsonl`, 5 chunks, wall 60 / 51 / 67 / 29 / 12 s, max RSS 127 MB): **11 ok /
+  224 fail** (twin only); 7 via direct (`q = 2`), 4 via shift (`q = 4`); witness uses 34, `|Ts|` 2–3, `N` 8–78, `n₀`
+  0–90. Sharing certifies 7 (203, 235 share only; 109, 237, 266, 267, 268 mixed); the cap raise certifies 4 (all old
+  `pos` witnesses). The reconnaissance's "all 11 by offset sharing" was partly a cap artefact.
+- Lean (Task 2): `emit-examples --prefix`; generated `Universality/Sawtooth2Shared.lean` (182 lines): `yS00S`–`yS10S`
+  by `decide`, all 11 kept, `maxRecDepth` 8000 unchanged; heaviest witness `yS02w0` (`|Ts|` 3, `N` 78, `n₀` 79), its
+  `N − 1` mutant rejected. Build 17 s, peak RSS 2.09 GB. `Audit.lean`: Stage 438 block, 11 pins `[propext,
+  Quot.sound]`. No change to `Templates.lean` / `Certificates.lean`. Drops: none.
+- Census through 12 leaves (`census 12`, run once, appended to `stage438_share.out`): `ok:templates` 343
+  (n = 10 / 11 / 12: 11 / 64 / 268), `uncertified` 224 (0 / 24 / 200); covered 32,877 of 33,101 (99.32 %), as
+  expected; every other class unchanged. One process, 1,214 s wall, 262 MB max RSS.
+- Write-up (Task 3): two parked review Minors fixed — the probe header notes the hand-written addendum of
+  `stage438_share.out`; `summarise_rerun` takes the list's source for its heading (Stage 437's output unchanged; the
+  heading line of `stage438_share.out` regenerated, no number changed).
+- No term of rows 12–16 changes status. Queue: rank 2 (shift theory for the `q = 2` direct route, ≤ 23 `y`), rank 3
+  (duplicating-context towers, ≤ 201 `y`, 0 closed by the prototypes; do not start before a prototype closes one
+  non-regular sub-engine). RTA #97, C30, C31 open.
+- Commits (`shared-towers`): `56d2eb3` design, reconnaissance, rejects; `f2bc2c6` share mode, minimise; `d8f4c6e` first
+  re-run; `a70dd66` cap ruling; `4f6b972` cap 120, re-run 11; `d74086f` emit prefix; `7d3f7cf` `Sawtooth2Shared.lean`,
+  pins. Write-up: notes §31 (marker in §30), CONJECTURES, STATUS, spec Status.

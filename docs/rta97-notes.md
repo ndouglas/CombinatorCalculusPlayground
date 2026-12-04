@@ -1853,7 +1853,8 @@ tower-regular, 79 have witnesses for some subterms but no closing certificate (5
   height determined by another); the language has no parameter constraints by design.
 - Whether the certificates cover 3-leaf-layer engines (§24) — not attempted; C30 and C31 in general.
 
-**Next stages (recorded 2026-12-03; replaces the queue of §29).** (A2) is done (this stage). The queue is
+**Next stages (recorded 2026-12-03; replaces the queue of §29; (A3) reconnoitred and its rank 1 done by Stage 438, §31 —
+the queue is §31's ranks 2–3).** (A2) is done (this stage). The queue is
 **(A3) "towers of towers"** — templates with template-parametric layers (or a nested tower kind), the research
 frontier, brainstorm first. Fallbacks, preserved: parameter constraints between towers (the linked-height rejects);
 a per-witness `checkTemplates` lemma for scale; per-family `NoHnf` theorems only where a family is large. The general
@@ -1870,3 +1871,124 @@ re-verified by the build); `dSide`, `dSide_sound`, `eKind_witness`, `KFree.apps_
 `probes/stage437_templates.py` (10 tests, `probes/test_stage437_templates.py`, 129 MB peak; suite 71, full-suite peak
 ≈ 2.7 GB under the memory guard; `stage437_templates.out` with the `census 12` lines appended;
 `stage437_rerun567.jsonl`, `stage437_list567.txt`). No `sorry`, no `native_decide`.
+
+## 31. Offset-shared tower holes (Stage 438)
+
+**Result** (new generated `Universality/Sawtooth2Shared.lean`, 11 pins in the Stage 438 block of `Audit.lean`, all
+`[propext, Quot.sound]`; **no change** to `Templates.lean`, `Certificates.lean` or any other Lean theory). Rank 1 of
+the (A3) reconnaissance (`docs/rta97-a3-recon-2026-12-03.md`, committed verbatim; every figure in it is Python-only
+scratch). The Python extractor gains a mode `share` that expresses *linked tower heights* in the Stage 437 template
+language; the twin's witness minimiser loses a bug; the template cap is raised from 80 to 120. **Kernel-checked
+(`yS00S`–`yS10S`)**: the 11 class-E `y` of the 235 that §30 left, each `Layer2Slots` by `decide`. **Twin only**: the
+re-run of the 235 (11 certified, 224 fail) and the census, 32,877 of 33,101 (99.32 %, was 99.29 %), 224 left. Of the
+11, **sharing certifies 7** and **the cap raise certifies 4** — the reconnaissance's "all 11 by offset sharing" was
+partly a cap artefact (below).
+
+**The mechanism.** The Stage 437 extractor gives every tower occurrence `f^k b` of a window its own hole with an
+independent height. In the class-E sub-engines the towers over one (layer, base) have heights `κ + c` for a *shared*
+`κ` and small constants `c`, and the independent-height set is not closed. Every sub-engine inspected shows at most
+**two offset classes** (reconnaissance §2.3; 26 / 26 rejects, 281 / 281 witnessed, 40 / 40 sampled; scratch). The
+language already says this: a tower of height `κ + c` over `(f, b)` is the pattern `f^c t` with `(t, f, b) ∈ tows`,
+and a repeated hole `t` binds one subterm everywhere (the strict matcher of §30).
+
+**Why `Coherent` already covers it.** `Coherent T ρ` asks, for `(t, f, b) ∈ tows`, some `κ ≥ 2` with
+`ρ t = (app (subst ρ f))^[κ] (subst ρ b)`. A core mentioning `t` and `f^c t` has, under any coherent `ρ`, towers of
+heights `κ` and `κ + c` over the same `(subst ρ f, subst ρ b)`: the link is a consequence of the single binding, not a
+new condition. `match_sound` binds every hole once, so a match yields a coherent `ρ` with the link; `inst_split`
+substitutes `t := f (f b)` or `t := f t′` in the *whole* template, so linked occurrences move together and one `cases κ`
+covers every height. `checkTemplates_sound` is the soundness theorem of the new witnesses unchanged, and `eKind_sound`
+carries them into certificates — which is why the stage needs `decide` runs and no proof.
+
+**The share mode** (`probes/stage437_templates.py`, after the old modes `pos`, `d2`, `d3m5`, `m8`, so every term the
+old extractor handled keeps its old template set): per skeleton, the distinct height rows of its window states;
+constant positions are concretised; varying positions are grouped greedily in DFS order into offset classes (`h_i −
+h_r` constant over the rows); one hole per (class representative, resolved layer, resolved base) with height `h_r +
+o_min`, and position `i` rendered `f^(o_i − o_min) t`. Acceptance is unchanged (`check_templates(Ts, TMPL_N)`, the cap,
+`TEMPLATE_CAP`). The label `share` names the mode of the *accepted candidate*; the share helper does not itself require
+a repeated hole — closure decides.
+
+**The minimiser bug** (twin only). `minimise` set `N` to the largest step at which a branch matched. When that match
+follows a split at step `N`, `checkTemplates`'s fuel test (`N ≤ n → none`, before the split) refuses it — in Lean and
+the twin alike — so the minimised witness was one too small and rejected (seen on `y` 266–268 in the reconnaissance;
+it never fired in Stage 437's run). `minimise` now returns the least `N′ ≥` that step for which the set closes. Lean is
+the arbiter: a witness with `N` too small is rejected by `decide`, never accepted. Twin regression test:
+`test_minimise_regression` (`y` 266).
+
+**The 26 linked-height rejects** (`probes/stage438_rejects.txt`, the Stage 437 survey's `D7` spikes 192–1016; *twin
+only*, `test_share_rejects`): every one gets a witness accepted by `e_kind`, with `validate_concrete` 0 failures, and a
+closed template set with a **repeated** hole: 23 through the accepted `share` candidate; rej192, rej196, rej197 are
+already closed by the old `pos` mode in this window (share comes last, so the old witness stands), and for them the test
+pins that a share candidate also closes with a shared hole.
+
+**The 235 re-run** (`probes/stage438_rerun235.jsonl`, `probes/stage438_share.out`; *twin only*; 5 sequential chunks,
+wall 60 / 51 / 67 / 29 / 12 s, max RSS 127 MB): **11 certified, 224 fail**; `q = 2` 7 of 168 (via direct), `q ≥ 3` 4 of
+67 (all `q = 4`, via shift); by leaves 10: 1 of 1, 11: 0 of 24, 12: 10 of 210. Witness uses 34 (counted per `y`: a
+witness shared by several `y` counts once for each — the spec's 29 was the scratch figure): `|Ts|` 2 (33) or 3 (1), `N`
+8–78 (median 34), `n₀` 0–90 (median 33), `|Ts| × N` max 234. The 332 of Stage 437 are not re-run: the share mode comes
+last and the search is an OR-search, so it only adds witnesses.
+
+| `i437` | `q` | route | witness modes | what certified it |
+|---|---|---|---|---|
+| 20, 22, 86, 92 | 4 | shift | all `pos` | **the cap raise** (84-core windows > 80) |
+| 203, 235 | 2 | direct | all `share` | sharing |
+| 109, 237, 266, 267, 268 | 2 | direct | `share` + one `pos` | sharing |
+
+*The cap.* The first run (cap 80) certified 7 and failed 228: the four `q = 4` `y` have divergent sub-engines whose
+windows hold 84 distinct cores, so every candidate was skipped before any closure check. With the cap at 120 (ruling
+of Task 1; a twin search bound only — Lean caps splits and branches, not `|Ts|`) the **old** `pos` mode closes them;
+`share-witness` 0. They were cap-blocked, not linked-height-blocked. Raising the cap can only add witnesses.
+
+**The kernel check** (`Sawtooth2Shared.lean`, 182 lines, emitted by `emit-examples PATH --prefix yS` with the 11 `y` in
+`i437` order, header and mutant example edited by hand): `yS00S`–`yS03S` (`i437` 20, 22, 86, 92; `ofShiftCert`) and
+`yS04S`–`yS10S` (109, 203, 235, 237, 266, 267, 268; `ofWCert`), **kernel-checked**, none dropped; `maxRecDepth` 8000,
+unchanged. The heaviest witness is `yS02w0` (`|Ts|` 3, `N` 78, `n₀` 79), past §30's spot-check at `N` 46; its `N − 1`
+mutant (`{ yS02w0 with N := 77 }`) is rejected by `eKind`, by `decide`. Build: the file in 17 s, peak RSS 2.09 GB
+(`lake build`, laptop). Shared holes are kernel-checked in the seven `q = 2` theorems (`yS04S`–`yS10S`); the four
+`q = 4` ones check old-mode witnesses at a larger scale (`N` up to 78, `n₀` up to 90). `decide` feasibility for §30's
+largest `n₀` (247) remains untested.
+
+**Coverage** (`census 12`, run once, appended to `probes/stage438_share.out`; *twin only*):
+
+| class | n = 10 | n = 11 | n = 12 | total |
+|---|---|---|---|---|
+| `ok:templates` (Stage 437 + this stage) | 11 | 64 | 268 | 343 (was 332) |
+| uncertified | 0 | 24 | 200 | 224 (was 235) |
+
+Covered **32,877 of 33,101 (99.32 %)** — exactly the re-run's 32,866 + 11, leaf by leaf (10: +1, 12: +10). The other
+classes are unchanged: `ok:shift` 26,985, `ok:direct` 5,315, `ok:layers` 69, `ok:wlayers` 165, `round:hnf` 12,
+`round:Whead` 13,449, `round:limit` 28,353, `slots:noH` 7,582, `slots:noW` 3 (82,500 `y`). One process, 1,214 s, 262 MB.
+
+**What this means.** Linked tower heights were never a gap in the theory, only in the extractor: a shared hole is the
+link, and the §30 soundness proof covers it verbatim. The kernel now checks 15 template-certified `y` (`yT00S`–`yT03S`,
+`yS00S`–`yS10S`); every other `ok:templates` `y` is a twin result. Nothing is claimed beyond the `y`-census and the
+theorems; no term of rows 12–16 changes status; RTA #97, C30 and C31 remain open.
+
+**The 235 by obstruction class** (reconnaissance §1, scratch; class E re-measured here):
+
+| class | `y` | blocker | status |
+|---|---|---|---|
+| E: extraction fails on a tower-regular sub-engine | 11 | linked heights (7) / the template cap (4) | **done** (this stage) |
+| W + N: every side witnessed (22), or no oracle call (1) | 23 | Z- vs Z′-headed engine pairs (`div:v0` vs `div:v1`) on the `q = 2` direct route, `D = []` | rank 2 |
+| X + M: a non-regular sub-engine | 201 | duplicating context towers, two height parameters with an order constraint `k ≤ b` | rank 3 |
+
+**Next stages (recorded 2026-12-03; replaces the queue of §30).** §30's "towers of towers" is refuted as stated (tower
+nesting grows in 0 of 735 non-regular sub-engines; reconnaissance §0, scratch); rank 1 is this stage.
+
+- **Rank 2 — shift theory for the `q = 2` direct route** (≤ 23 `y`, all 12 leaves): the search fails at pairs of
+  engine-headed spines with heads Z and Z′ because `engShift` needs a shift fact in `D` and the direct route has
+  `D = []`; Stage 436-style `ShiftAt` facts for that route. 21 of the 22 share one failure profile (one family
+  `S S (S S (…))`). Lean cost not measured.
+- **Rank 3 — duplicating-context towers** (≤ 201 `y`): `v_j = C[v_{j+1}]` with the hole occurring several times as one
+  shared node; 718 of 735 non-regular sub-engines settle under the context-tower abstraction, but **0 closed** under
+  the prototypes (0 / 735 with offset sharing, 0 / 122 with full parameter sharing; scratch). The semantics to
+  brainstorm are the report's §5: `tows` entries `(h, C, b, p, c)`, a valuation `κ` of parameters in `Coherent`, a
+  simultaneous split on `κ p`, an order link `k ≤ b` (base-linking or a sum parameter); estimated +300–450 lines of
+  `Templates.lean`. **Do not start before a prototype closes one non-regular sub-engine** (first: instrument the
+  prototype's closure on sub-engine #8 to confirm the failing branch is the spurious `k > b` instance).
+- Fallbacks, preserved: a per-witness `checkTemplates` lemma; `decide` at `n₀` 247. C30/C31 remain open.
+
+**Footprint.** `Sawtooth2Shared.lean` (182 lines, builds in 17 s, 2.09 GB): `yS00S`–`yS10S` pinned. Probe changes in
+`probes/stage437_templates.py` (share mode, `minimise`, cap 120, `rerun567 START LIST OUT` with `i437`, `share-summary`,
+`emit-examples --prefix`); tests `probes/test_stage438_share.py` (30 tests, 108 MB peak). Data: `stage438_rejects.txt`,
+`stage438_list235.txt`, `stage438_rerun235.jsonl`, `stage438_share.out` (its RUN / CAP paragraphs and the census
+block are written by hand beyond the printed summary). No `sorry`, no `native_decide`.

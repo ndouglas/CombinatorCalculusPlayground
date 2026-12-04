@@ -24,7 +24,9 @@
 #                 rerun567 START probes/stage438_list235.txt probes/stage438_rerun235.jsonl (START 0, 50, .., 200)
 #                 re-runs the 235 y Stage 437 left uncovered under the share mode
 #        python3 probes/stage437_templates.py share-summary
-#              -> the Stage 438 summary of probes/stage438_rerun235.jsonl (committed as probes/stage438_share.out)
+#              -> the Stage 438 summary of probes/stage438_rerun235.jsonl (committed as probes/stage438_share.out;
+#                 the committed .out also carries a hand-written addendum beyond the printed summary: the RUN and
+#                 CAP paragraphs and the census 12 block)
 #        python3 probes/stage437_templates.py emit-examples PATH [--prefix P] [YS...]
 #              -> the Lean instance file (default: the three Y_TEMPLATES; declarations P00, P01, .., default P = yT).
 #                 The committed CombinatorCalculusPlayground/Universality/Sawtooth2Templates.lean was emitted with
@@ -1315,15 +1317,17 @@ def dist(xs):
         return "-"
     return f"min {xs[0]}, median {xs[len(xs) // 2]}, max {xs[-1]} (n = {len(xs)})"
 
-def summarise_rerun(path=RERUN, title="the 567 y uncovered by Stage 436", base=32534, base_label="Stage 436"):
-    """the re-run summary; base = the census count before the re-run (its y-set is not re-run)"""
+def summarise_rerun(path=RERUN, title="the 567 y uncovered by Stage 436", base=32534, base_label="Stage 436",
+                    source="Stage 436's class 'uncertified' through 12 leaves"):
+    """the re-run summary; base = the census count before the re-run (its y-set is not re-run); source = where the
+    re-run list comes from (printed in the heading)"""
     recs = {}
     for line in open(path):
         r = json.loads(line)
         recs[r['i']] = r
     rs = [recs[i] for i in sorted(recs)]
     print(f"RE-MEASUREMENT of {title} ({os.path.basename(path)}: {len(rs)} y)")
-    print("  (Stage 436's class 'uncertified' through 12 leaves; certify3 re-runs certify2 first on every y; "
+    print(f"  ({source}; certify3 re-runs certify2 first on every y; "
           f"{-(-len(rs) // CHUNK)} sequential")
     print("  chunk processes of 50 y, 60 s per y; strict tower binding, no engine / atom shortcuts, witnesses minimised")
     print("  and every certificate re-checked by the twin; 'witnesses' = distinct minimised witnesses per y)")
@@ -1360,7 +1364,8 @@ def share_summary(path=RERUN235):
     """Stage 438: summarise_rerun over the 235 re-run (Stage 437's census 32,866 is the base: its 332 stay certified,
     the share mode only adds witnesses), each certified y with its stage437_rerun567.jsonl index, and the witness
     ranges (Python twin only)"""
-    summarise_rerun(path, "the 235 y uncovered by Stage 437, under the share mode", 32534 + 332, "Stage 437")
+    summarise_rerun(path, "the 235 y uncovered by Stage 437, under the share mode", 32534 + 332, "Stage 437",
+                    "Stage 437's 'fail' rows, stage438_list235.txt, through 12 leaves")
     ok = [json.loads(line) for line in open(path)]
     ok = sorted((r for r in ok if r['status'] == 'ok'), key=lambda r: r['i'])
     print(f"  certified: {len(ok)}; stage437_rerun567.jsonl 'i' (i437): {sorted(r['i437'] for r in ok)}")
