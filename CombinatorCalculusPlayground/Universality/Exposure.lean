@@ -17,8 +17,19 @@
 -- (`UA_iff`); a hole in function position is applied, and a bare top-level hole is not counted. It is
 -- the complement of `AppliedHoles` away from the bare hole (`UA_eq_false_iff`), and it is absorbing:
 -- no marked head step creates an unapplied residual from none (`UA_absorbing`).
+--
+-- **The level-1 exposure theorem** (I9 §C; Task 2). Fact (a) on marked terms (`MHeadSteps.hnf_shape`:
+-- a non-literal approach to a root redex `S p q` has `q = g p`); the marked round `MRootChain` and the
+-- lift of a real `RootChain` to it (`RootChain.mlift`); Lemma R (`MRootChain.rsub`: the bottom is a
+-- right-spine subterm of the round's last bottom, so a carrying bottom carries, `Carries_rsub`,
+-- `UA_rsub`); the measure `fnSize` (leaves of the operator's function part) — `root_case` and
+-- `MRootChain.outcome`: a round from a non-carrying bottom ends absorbed, with a carrying item, or
+-- with the measure not larger, and peeling off the next engine makes it strictly smaller. Hence along
+-- any permanent stream of `fill C y` the run is `Absorbed` or `Exposed` (`IsStream.exposure`), and with
+-- the stream from `exists_stream`, `exposure_level1` (modulo `HnfOracle` and `TopTerm`); `exposure_twin`.
 import CombinatorCalculusPlayground.Universality.Twins
 import CombinatorCalculusPlayground.Universality.HeadNorm
+import CombinatorCalculusPlayground.Universality.Descent
 
 namespace Ctx
 
@@ -687,3 +698,133 @@ theorem MRootChain.outcome {y : Term} {G b G' b' : Ctx} (h : MRootChain y G b G'
           · right; right
             have e : (Ctx.app p b).fnSize = p.leafCount := rfl
             omega
+
+-- ## Stage 444 Task 2: the level-1 exposure theorem
+--
+-- Along a permanent stream `IsStream G b c` whose first engine is `fill C y`, the marked lift runs
+-- round by round: the state before round `k` is a marked head reduct `Gm bm R` of `C` (`R` the
+-- marked items made so far, all non-carrying), filling to `G k`, `b k` and the items. In a round
+-- (`round_outcome`): a carrying bottom is carried to the item by Lemma R (exposed); otherwise the
+-- marked round ends absorbed, or with a carrying item (a useful root step), or with a non-carrying
+-- item and the measure `fnSize` of the next operator STRICTLY smaller (`MRootChain.outcome` gives
+-- `≤` along the root steps, and peeling the operator `G' b'` off as the next engine gives `<`).
+-- A strictly decreasing `Nat` measure along the infinitely many rounds is impossible, so the run
+-- is absorbed or exposed (`IsStream.exposure`, by induction on a bound for the measure). The
+-- oracle and top termination enter only through `exists_stream` (`exposure_level1`).
+
+/-- **Absorbed**: some marked head reduct of `C` has no unapplied residual (and then no later one has
+any: `MHeadSteps.UA_absorbing`). -/
+def Absorbed (y : Term) (C : Ctx) : Prop := ∃ C', MHeadSteps y C C' ∧ UA C' = false
+
+/-- **Exposed** along the stream `G b c`: some marked head reduct of `C` is `E D R` filling to the
+real head reduct `E_{k+1} c_{k+1} c_k ⋯ c_1` of the stream (`IsStream.headSteps`), and the marked
+permanent item `D` (filling to `c_{k+1}`) carries an unapplied residual (`D` is the residual
+itself, or contains one as an argument). -/
+def Exposed (y : Term) (C : Ctx) (G b c : Nat → Term) : Prop :=
+  ∃ k Em Dm Rm, MHeadSteps y C (Ctx.apps (.app Em Dm) Rm) ∧ fill Em y = eng G b (k + 1) ∧
+    fill Dm y = c (k + 1) ∧ Rm.map (fill · y) = blk c 0 k ∧ Carries Dm = true
+
+theorem absorbed_of {y : Term} {C X : Ctx} {Rm : List Ctx} (hC : MHeadSteps y C (Ctx.apps X Rm))
+    (hX : UA X = false) (hR : Rm.any Carries = false) : Absorbed y C :=
+  ⟨_, hC, by rw [UA_apps, hX, hR]; rfl⟩
+
+/-- A marked term with an unapplied residual filling to an application is an application. -/
+theorem Ctx.split_of_UA {y G' b' : Term} {X : Ctx} (hX : UA X = true) (hf : fill X y = Term.app G' b') :
+    ∃ Gm bm, X = .app Gm bm ∧ fill Gm y = G' ∧ fill bm y = b' := by
+  cases X with
+  | hole => simp [UA] at hX
+  | S => simp [fill] at hf
+  | app Gm bm =>
+    simp only [fill, Term.app.injEq] at hf
+    exact ⟨Gm, bm, rfl, hf.1, hf.2⟩
+
+/-- **One round, marked**: absorbed, or the round's item carries (exposed), or the next marked
+engine has a non-carrying item and a strictly smaller measure. -/
+theorem round_outcome {y : Term} (hy : KFree y) {C : Ctx} {G b G' b' c : Term}
+    (hr : Round G b G' b' c) {Gm bm : Ctx} {Rm : List Ctx} (hG : fill Gm y = G) (hb : fill bm y = b)
+    (hC : MHeadSteps y C (Ctx.apps (.app Gm bm) Rm)) (hR : Rm.any Carries = false) :
+    Absorbed y C ∨
+    (∃ Em Dm, MHeadSteps y C (Ctx.apps (.app Em Dm) Rm) ∧ fill Em y = Term.app G' b' ∧
+      fill Dm y = c ∧ Carries Dm = true) ∨
+    (∃ Gm' bm' cm, MHeadSteps y C (Ctx.apps (.app (.app Gm' bm') cm) Rm) ∧ fill Gm' y = G' ∧
+      fill bm' y = b' ∧ fill cm y = c ∧ Carries cm = false ∧ Gm'.fnSize < Gm.fnSize) := by
+  cases hr with
+  | zero =>
+    cases hcb : Carries bm with
+    | true => exact Or.inr (Or.inl ⟨Gm, bm, hC, hG, hb, hcb⟩)
+    | false =>
+      cases hU : UA Gm with
+      | false => exact Or.inl (absorbed_of hC (by rw [UA_app, hU, hcb]; rfl) hR)
+      | true =>
+        obtain ⟨G'm, b'm, rfl, h1, h2⟩ := Ctx.split_of_UA hU hG
+        exact Or.inr (Or.inr ⟨G'm, b'm, bm, hC, h1, h2, hb, hcb, Ctx.fnSize_lt G'm⟩)
+  | pos hc _ =>
+    obtain ⟨Gfm, bfm, mc, hfG, hfb⟩ := hc.mlift hy hG hb
+    have hC' := hC.trans (mc.mheadSteps.congApps Rm)
+    cases hcb : Carries bm with
+    | true => exact Or.inr (Or.inl ⟨Gfm, bfm, hC', hfG, hfb, Carries_rsub mc.rsub hcb⟩)
+    | false =>
+      rcases mc.outcome hcb with h1 | h2 | h3
+      · exact Or.inl (absorbed_of hC' h1 hR)
+      · exact Or.inr (Or.inl ⟨Gfm, bfm, hC', hfG, hfb, h2⟩)
+      · cases hfc : Carries bfm with
+        | true => exact Or.inr (Or.inl ⟨Gfm, bfm, hC', hfG, hfb, hfc⟩)
+        | false =>
+          cases hU : UA Gfm with
+          | false => exact Or.inl (absorbed_of hC' (by rw [UA_app, hU, hfc]; rfl) hR)
+          | true =>
+            obtain ⟨G'm, b'm, rfl, e1, e2⟩ := Ctx.split_of_UA hU hfG
+            have := Ctx.fnSize_lt G'm
+            have e : (Ctx.app G'm b'm).fnSize = G'm.leafCount := rfl
+            exact Or.inr (Or.inr ⟨G'm, b'm, bfm, hC', e1, e2, hfb, hfc, by omega⟩)
+
+/-- **The level-1 exposure lemma along a given stream**: if `fill C y` (with `y` K-free) is the first
+engine of a permanent stream, the marked run is absorbed or exposed. No oracle and no top
+termination here: the stream's rounds are finite by definition. -/
+theorem IsStream.exposure {y : Term} (hy : KFree y) {G b c : Nat → Term} (hs : IsStream G b c)
+    {C : Ctx} (h0 : eng G b 0 = fill C y) : Absorbed y C ∨ Exposed y C G b c := by
+  have aux : ∀ n k (Gm bm : Ctx) (Rm : List Ctx), Gm.fnSize < n → fill Gm y = G k →
+      fill bm y = b k → MHeadSteps y C (Ctx.apps (.app Gm bm) Rm) →
+      Rm.map (fill · y) = blk c 0 k → Rm.any Carries = false → Absorbed y C ∨ Exposed y C G b c := by
+    intro n
+    induction n with
+    | zero => intro _ _ _ _ hn; exact absurd hn (Nat.not_lt_zero _)
+    | succ n ih =>
+      intro k Gm bm Rm hn hG hb hC hRm hR
+      rcases round_outcome hy (hs k) hG hb hC hR with h1 | ⟨Em, Dm, h2, e1, e2, e3⟩ |
+          ⟨Gm', bm', cm, h3, e1, e2, e3, e4, e5⟩
+      · exact Or.inl h1
+      · exact Or.inr ⟨k, Em, Dm, Rm, h2, e1, e2, hRm, e3⟩
+      · refine ih (k + 1) Gm' bm' (cm :: Rm) (by omega) e1 e2 h3 ?_ ?_
+        · simp [blk, e3, hRm]
+        · simp [e4, hR]
+  cases C with
+  | hole => exact Or.inl ⟨.hole, MHeadSteps.refl _, rfl⟩
+  | S => simp [eng, fill] at h0
+  | app Gm bm =>
+    simp only [eng, fill, Term.app.injEq] at h0
+    exact aux (Gm.fnSize + 1) 0 Gm bm [] (Nat.lt_succ_self _) h0.1.symm h0.2.symm
+      (MHeadSteps.refl _) rfl rfl
+
+/-- **The level-1 exposure theorem** (C32-L1; I9 §C), modulo an hnf oracle and top termination (as
+`exists_stream`): let `y` be K-free and `fill C y` K-free and head-divergent, the holes of `C`
+marking residuals of an occurrence of `y`. Then `fill C y` is the first engine of a permanent
+stream of head-divergent engines along which the marked run is absorbed (some marked head reduct
+has no unapplied residual) or exposed (some permanent item of some round carries one). -/
+theorem exposure_level1 (O : HnfOracle) (htop : TopTerm) {y : Term} (hy : KFree y) {C : Ctx}
+    (hK : KFree (fill C y)) (hE : NoHnf (fill C y)) :
+    ∃ G b c, IsStream G b c ∧ eng G b 0 = fill C y ∧ (∀ k, NoHnf (eng G b k)) ∧
+      (Absorbed y C ∨ Exposed y C G b c) := by
+  obtain ⟨G, b, c, hs, h0, hno, _⟩ := exists_stream O htop hK hE
+  exact ⟨G, b, c, hs, h0, hno, hs.exposure hy h0⟩
+
+theorem twin₁_kfree : KFree twin₁ := by
+  unfold twin₁
+  repeat constructor
+
+/-- **The twin corollary**: the level-1 exposure theorem for residuals of `twin₁`. -/
+theorem exposure_twin (O : HnfOracle) (htop : TopTerm) {C : Ctx} (hK : KFree (fill C twin₁))
+    (hE : NoHnf (fill C twin₁)) :
+    ∃ G b c, IsStream G b c ∧ eng G b 0 = fill C twin₁ ∧ (∀ k, NoHnf (eng G b k)) ∧
+      (Absorbed twin₁ C ∨ Exposed twin₁ C G b c) :=
+  exposure_level1 O htop twin₁_kfree hK hE

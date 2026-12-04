@@ -36,6 +36,7 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2Ctx
 import CombinatorCalculusPlayground.Universality.Sawtooth2Unfold
 import CombinatorCalculusPlayground.Universality.Twins
 import CombinatorCalculusPlayground.Universality.TwinSep
+import CombinatorCalculusPlayground.Universality.Exposure
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -2077,3 +2078,26 @@ import CombinatorCalculusPlayground.Universality.TwinSep
 #guard_msgs in #print axioms saw2W_twin_sep
 /-- info: 'saw2F_twin_sep' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms saw2F_twin_sep
+-- Stage 444: the level-1 exposure lemma (C32-L1) — marked terms over Twins.Ctx (holes = residuals of a K-free y),
+-- the marked head step with unmarking (exact mirror of HeadStep, lifted to reductions), UA (an unapplied residual) is
+-- absorbing; the marked hnf_shape (a non-literal approach to a root redex puts p's residual into q = g p); Lemma R (the
+-- bottom of a marked round is a right-spine subterm of its last bottom, so a carrying bottom reaches the item); the
+-- measure fnSize of the operator strictly drops per round otherwise; hence along every permanent stream of fill C y the
+-- marked run is absorbed or some permanent item carries an unapplied residual — modulo HnfOracle and TopTerm only
+-- through exists_stream (`Universality/Exposure.lean`).
+/-- info: 'exposure_level1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms exposure_level1
+/-- info: 'exposure_twin' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms exposure_twin
+/-- info: 'IsStream.exposure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms IsStream.exposure
+/-- info: 'UA_absorbing' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UA_absorbing
+/-- info: 'MRootChain.rsub' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MRootChain.rsub
+/-- info: 'UA_rsub' depends on axioms: [propext] -/
+#guard_msgs in #print axioms UA_rsub
+/-- info: 'MHeadSteps.hnf_shape' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MHeadSteps.hnf_shape
+/-- info: 'MRootChain.outcome' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MRootChain.outcome
