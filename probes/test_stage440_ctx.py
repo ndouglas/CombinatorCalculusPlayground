@@ -83,3 +83,37 @@ def test_fresh_index_ignores_box():
     tab = {'t3': (A('S', BOX, 'x5'), 'S')}
     assert X.fresh_idx_c(A('S', 't3'), tab) == 6
     assert X.fresh_idx_c('S', {}) == 1                                      # max 1
+
+def test_rotation_canonicalises():
+    # C = F[G] with F = app S □ and b = F[b']: rewritten as F over (G∘F, b')
+    G = A(BOX, 'x0', BOX)
+    Cx, b = A('S', G), A('S', 'x1')
+    F, C2, b2 = X.rotate(Cx, b)
+    assert F == [('L', 'S')]
+    assert C2 == A(A('S', BOX), 'x0', A('S', BOX)) and b2 == 'x1'
+    assert X.wrap(F, 't9') == A('S', 't9')
+    # nothing to peel: the base does not factor through F
+    assert X.rotate(Cx, A('x2', 'x1')) == ([], Cx, A('x2', 'x1'))
+    # the right-hand layer app □ a
+    F, C2, b2 = X.rotate(A(G, 'x3'), A('x1', 'x3'))
+    assert F == [('R', 'x3')] and C2 == X.plug(G, A(BOX, 'x3')) and b2 == 'x1'
+
+def test_rotation_merges_holes():
+    # t2 over (S G, S x1) is S t3 with t3 over (G∘S, x1) -- the entry of t3 already: the holes merge
+    G = A(BOX, 'x0', BOX)
+    GF = X.plug(G, A('S', BOX))
+    Tm = (A('S', 't2', 't3'), {'t2': (A('S', G), A('S', 'x1')), 't3': (GF, 'x1')})
+    assert X.canon(Tm) == (A('S', A('S', 't3'), 't3'), {'t3': (GF, 'x1')})
+
+def test_e8_needs_context_towers():
+    t = P(E8)
+    T.reset_caches(); assert T.extract_templates(t) is None       # the plain extractor fails
+    w = X.witness_c(t)
+    assert w and w['kind'] == 'ctx' and X.check_templates_c(w['Ts'], w['N']) and X.e_kind_c(t, w) is not None
+    assert any(X.count_box(Cx) >= 2 for Tm in w['Ts'] for (Cx, _) in Tm[1].values())   # a duplicating context is used
+    assert X.validate_concrete_c(w['Ts'], w['N'], 4, random.Random(7)) == 0
+
+def test_e8_witness_mutants_rejected():
+    w = X.witness_c(P(E8))
+    assert not X.check_templates_c(w['Ts'], w['N'] - 1)               # N is the least closing bound
+    assert X.e_kind_c(P(E8), dict(w, n0=w['n0'] + 1000)) is None

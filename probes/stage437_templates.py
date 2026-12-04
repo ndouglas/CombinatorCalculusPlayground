@@ -467,6 +467,11 @@ def _to_pat_h(st, u, params, memo):
                 pf, hf = _to_pat_h(st, nd[0], params, memo)
                 px, hx = _to_pat_h(st, nd[1], params, memo)
                 r = ('app', pf, px), hf + hx
+        if len(r[1]) > TEMPLATE_CAP:
+            # Stage 440 guard: a duplicating-context trace has exponentially many tower occurrences (tree size); more
+            # than TEMPLATE_CAP of them means a tree > TEMPLATE_CAP nodes, which name_towers / share_template refuse
+            # anyway, so refusing here changes no candidate set (it only avoids building the exponential tuples)
+            raise _TooBig()
         memo[u] = r
     return r
 
@@ -613,8 +618,27 @@ def _window_h(st, cs, LO, HI, params):
     memo = {}
     th = {n: [_to_pat_h(st, x, params, memo) for x in st.spine(cs[n])[1]] for n in range(LO, HI + 1)}
     hs = {n: sum((h for _, h in th[n]), ()) for n in th}
+    if any(len(h) > TEMPLATE_CAP for h in hs.values()):
+        raise _TooBig()                                 # the Stage 440 guard of _to_pat_h, over a whole state
     sk = {n: A('S', *[p for p, _ in th[n]]) for n in th}
+    tmemo = {}
+    if any(_tree_size(p, tmemo) > TEMPLATE_CAP for p in sk.values()):
+        raise _TooBig()                                 # Stage 440: a skeleton tree beyond the cap (refused anyway)
     return hs, sk
+
+def _tree_size(t, memo):
+    """tree size of a DAG-shared nested tuple (memoised by id; the tuples stay alive in the caller)"""
+    stack = [t]
+    while stack:
+        u = stack[-1]
+        if not isinstance(u, tuple) or id(u) in memo:
+            stack.pop(); continue
+        kids = [v for v in u[1:] if isinstance(v, tuple) and id(v) not in memo]
+        if kids:
+            stack.extend(kids); continue
+        memo[id(u)] = 1 + sum(memo[id(v)] if isinstance(v, tuple) else 1 for v in u[1:])
+        stack.pop()
+    return memo[id(t)] if isinstance(t, tuple) else 1
 
 def candidate_sets(trace_term, steps=EXTRACT_STEPS):
     """[(mode, templates)]: the window's distinct cores, tower-abstracted, for each parametrisation mode (pos first,
@@ -636,19 +660,23 @@ def candidate_sets(trace_term, steps=EXTRACT_STEPS):
     # pos: parametrise a tower position only when its height varies across the window states of one skeleton
     params = {k for k, v in acc.items() if len(v) >= 2}
     pos_params = frozenset(params)
-    hs, sk = _window_h(st, cs, LO, HI, params)
+    try:
+        hs, sk = _window_h(st, cs, LO, HI, params)
+    except _TooBig:                                     # Stage 440 guard: pos (and its share) would be refused anyway
+        hs = sk = None
     pos_hs, pos_sk = hs, sk
-    var = collections.defaultdict(lambda: collections.defaultdict(set))
-    for n in hs:
-        for i, h in enumerate(hs[n]):
-            var[repr(sk[n])][i].add(h)
-    win = []
-    for n in hs:
-        v = var[repr(sk[n])]
-        p = _concretise(sk[n], hs[n], [len(v[i]) == 1 for i in range(len(hs[n]))])
-        if p not in win:
-            win.append(p)
-    out.append(('pos', win))
+    if hs is not None:
+        var = collections.defaultdict(lambda: collections.defaultdict(set))
+        for n in hs:
+            for i, h in enumerate(hs[n]):
+                var[repr(sk[n])][i].add(h)
+        win = []
+        for n in hs:
+            v = var[repr(sk[n])]
+            p = _concretise(sk[n], hs[n], [len(v[i]) == 1 for i in range(len(hs[n]))])
+            if p not in win:
+                win.append(p)
+        out.append(('pos', win))
     for mode, pred in MODES:
         params = frozenset(k for k, v in acc.items() if pred(v))
         if params in seen:
@@ -666,7 +694,12 @@ def candidate_sets(trace_term, steps=EXTRACT_STEPS):
         if params in shared:
             continue
         shared.add(params)
-        hs, sk = (pos_hs, pos_sk) if params == pos_params else _window_h(st, cs, LO, HI, params)
+        try:
+            hs, sk = (pos_hs, pos_sk) if params == pos_params else _window_h(st, cs, LO, HI, params)
+        except _TooBig:
+            continue
+        if hs is None:
+            continue
         win = _share_window(sk, hs)
         if win is not None:
             out.append(('share', win))

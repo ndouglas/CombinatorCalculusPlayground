@@ -442,3 +442,436 @@ def lean_witness_c(w):
     if sum(template_size(Tm) for Tm in w['Ts']) > RENDER_CAP:
         raise ValueError("lean_witness_c: witness beyond RENDER_CAP tree nodes")
     return f"⟨{C.lean_list(w['Ts'], lean_template_c)}, {w['N']}, {w['n0']}, {w['i']}, {w['m']}⟩"
+
+# ---- the extractor: D1 duplicating-context chains over the Stage 437 trace window ----
+EXP = 4                     # depth of a context's expansion (a3_dup EXP)
+PATHS = [''.join('LR'[(i >> j) & 1] for j in range(n)) for n in range(1, 4) for i in range(2 ** n)]   # a3 paths(3)
+
+class _Hc:
+    """hash-consed pattern terms (one per extraction, dropped afterwards): structurally equal terms are one object,
+    so equality is identity and keys are ids"""
+    def __init__(self):
+        self.tab = {}
+
+    def app(self, f, x):
+        k = (f if type(f) is str else id(f), x if type(x) is str else id(x))
+        r = self.tab.get(k)
+        if r is None:
+            r = self.tab[k] = ('app', f, x)
+        return r
+
+    def intern(self, t):
+        memo = {}
+        def go(u):
+            if not isinstance(u, tuple):
+                return u
+            r = memo.get(id(u))
+            if r is None:
+                r = memo[id(u)] = (u, self.app(go(u[1]), go(u[2])))
+            return r[1]
+        return go(t)
+
+    def subst(self, t, m):
+        memo = {}
+        def go(u):
+            if not isinstance(u, tuple):
+                return m.get(u, u)
+            r = memo.get(id(u))
+            if r is None:
+                r = memo[id(u)] = self.app(go(u[1]), go(u[2]))
+            return r
+        return go(t)
+
+    def plug(self, Cx, u):
+        return self.subst(Cx, {BOX: u})
+
+class _D1:
+    """the D1 abstraction (a3_dup, identical leaves): chain(p, v) = (ctx, k, base, leaves) when v = C^k[base] along
+    the path p (C the context of v w.r.t. walk(v, p), expanded to depth EXP, every occurrence of the inner node a
+    hole, the other frontier nodes leaves by id); computed lazily (it is structural: the same on any store)"""
+    def __init__(self, st):
+        self.nd, self.ch = st.node, {}
+
+    def walk(self, v, p):
+        nd = self.nd
+        for c in p:
+            t = nd[v]
+            if not isinstance(t, tuple):
+                return None
+            v = t[0] if c == 'L' else t[1]
+        return v
+
+    def ctx(self, v, w):
+        nd, leaves = self.nd, []
+        def go(u, d):
+            if u == w:
+                return ('hole',)
+            t = nd[u]
+            if d == 0 or not isinstance(t, tuple):
+                leaves.append(u)
+                return ('leaf', u)
+            return ('pair', go(t[0], d - 1), go(t[1], d - 1))
+        return go(v, EXP), leaves
+
+    def chain(self, p, v):
+        seq, u = [], v
+        while (p, u) not in self.ch:
+            w = self.walk(u, p)
+            if w is None:
+                self.ch[(p, u)] = None
+                break
+            seq.append((u, w)); u = w
+        for u, w in reversed(seq):
+            c, leaves = self.ctx(u, w)
+            cw = self.ch[(p, w)]
+            self.ch[(p, u)] = (c, cw[1] + 1, cw[2], leaves) if cw is not None and cw[0] == c else (c, 1, w, leaves)
+        return self.ch[(p, v)]
+
+    def best(self, v):
+        """the first path (PATHS order) whose chain at v has height >= 2"""
+        for p in PATHS:
+            c = self.chain(p, v)
+            if c is not None and c[1] >= 2:
+                return p, c
+        return None
+
+def _strip(ct):
+    if ct[0] == 'leaf':
+        return ('leaf',)
+    if ct[0] == 'hole':
+        return ct
+    return ('pair', _strip(ct[1]), _strip(ct[2]))
+
+def _skeletons(st, cores):
+    """OrderedDict skeleton -> height rows: per window state, its argument patterns with every D1 tower (k >= 2) as
+    ('T', p, context shape, parts, base) and heights in DFS order (the tower, its context parts, its base); raises
+    T._TooBig beyond TEMPLATE_CAP tree nodes per argument (a3_dshare skeletons)"""
+    D = _D1(st)
+    memo = {}
+    def go(v):
+        r = memo.get(v)
+        if r is not None:
+            return r
+        nd = st.node[v]
+        if not isinstance(nd, tuple):
+            r = (T._atom_pat(nd), (), 1)
+        else:
+            bc = D.best(v)
+            if bc is not None:
+                p, (ct, k, base, leaves) = bc
+                parts = [go(u) for u in leaves]
+                bp = go(base)
+                r = (('T', p, _strip(ct), tuple(x[0] for x in parts), bp[0]),
+                     (k,) + sum((x[1] for x in parts), ()) + bp[1], 1 + sum(x[2] for x in parts) + bp[2])
+            else:
+                a, b = go(nd[0]), go(nd[1])
+                r = (('A', a[0], b[0]), a[1] + b[1], a[2] + b[2] + 1)
+            if r[2] > T.TEMPLATE_CAP:
+                raise T._TooBig()
+        memo[v] = r
+        return r
+    out = collections.OrderedDict()
+    for args in cores:
+        ps = [go(x) for x in args]
+        out.setdefault(tuple(p[0] for p in ps), []).append(sum((p[1] for p in ps), ()))
+    return out
+
+def _skel_atoms(sk):
+    """every string inside a skeleton (all tuple fields: tags, paths, atoms)"""
+    acc, seen, stack = set(), set(), [sk]
+    while stack:
+        u = stack.pop()
+        if isinstance(u, tuple):
+            if id(u) not in seen:
+                seen.add(id(u)); stack.extend(u)
+        elif isinstance(u, str):
+            acc.add(u)
+    return acc
+
+def _build(hc, sk, rows, nxt):
+    """the parameter-form template of one skeleton (a3_pt build): constant positions concretised, varying positions
+    grouped into offset classes (Stage 438: i joins the first representative with a constant height difference), one
+    hole per (class, C, b, offset c) as {h: (C, b, class, c)} (class height kappa >= 2 = the least height of the
+    class, hole height kappa + c); None when a class's least height is < 2"""
+    rows = sorted(set(rows))
+    r0 = rows[0]
+    vary = [i for i in range(len(r0)) if len({r[i] for r in rows}) > 1]
+    cls, reps = {}, []
+    for i in vary:
+        for rep in reps:
+            if len({r[i] - r[rep] for r in rows}) == 1:
+                cls[i] = rep
+                break
+        else:
+            reps.append(i); cls[i] = i
+    off = {i: r0[i] - r0[cls[i]] for i in vary}
+    minoff = {}
+    for i in vary:
+        minoff[cls[i]] = min(minoff.get(cls[i], off[i]), off[i])
+    if any(min(r[rep] for r in rows) + minoff[rep] < 2 for rep in reps):
+        return None
+    it, holes, tows = [0], {}, {}
+    def fill(ct, parts, k):
+        if ct[0] == 'hole':
+            return BOX
+        if ct[0] == 'leaf':
+            k[0] += 1
+            return parts[k[0] - 1]
+        f = fill(ct[1], parts, k)
+        return hc.app(f, fill(ct[2], parts, k))
+    def go(p):
+        if not isinstance(p, tuple):
+            return p
+        if p[0] == 'A':
+            f = go(p[1])
+            return hc.app(f, go(p[2]))
+        i = it[0]; it[0] += 1
+        parts = [go(x) for x in p[3]]
+        b = go(p[4])
+        Cx = fill(p[2], parts, [0])
+        if i not in cls:
+            u = b
+            for _ in range(r0[i]):
+                u = hc.plug(Cx, u)
+            return u
+        rep = cls[i]
+        key = (rep, id(Cx), id(b), off[i] - minoff[rep])
+        if key not in holes:
+            h = 't%d' % nxt[0]; nxt[0] += 1
+            holes[key] = h; tows[h] = (Cx, b, rep, off[i] - minoff[rep])
+        return holes[key]
+    core = 'S'
+    for p in sk:
+        core = hc.app(core, go(p))
+    return core, tows
+
+def rotate(Cx, b, hc=None):
+    """the rotation of a context tower (Cx, b): while Cx = F[G] with F a linear one-layer prefix (app a BOX or
+    app BOX a, a free of BOX) and b = F[b'], C^j[b] = F[(G o F)^j[b']]: -> (F as [('L', a) | ('R', a)], outermost
+    first; G o F; b')"""
+    app = hc.app if hc else A
+    sub = hc.subst if hc else subst
+    F = []
+    while isinstance(Cx, tuple) and isinstance(b, tuple):
+        l, r = Cx[1], Cx[2]
+        if not has_box(l) and has_box(r) and eq(b[1], l):
+            F.append(('L', l)); Cx = sub(r, {BOX: app(l, BOX)}); b = b[2]
+        elif not has_box(r) and has_box(l) and eq(b[2], r):
+            F.append(('R', r)); Cx = sub(l, {BOX: app(BOX, r)}); b = b[1]
+        else:
+            break
+    return F, Cx, b
+
+def wrap(F, u, app=A):
+    """F[u] for a rotation prefix F"""
+    for side, a in reversed(F):
+        u = app(a, u) if side == 'L' else app(u, a)
+    return u
+
+def canon(Tm, hc=None, fresh=None):
+    """rotation canonicalisation (the (C3) spike's c3_rot): every hole h over (C, b, *extra) whose tower rotates
+    (F non-empty) becomes F[h'] with h' over (G o F, b', *extra) (an existing hole with that entry, else a fresh one);
+    holes with equal entries merge; repeated (<= 8 rounds); unused holes dropped.  A pure re-expression: the same
+    instances at the same heights"""
+    hc = hc or _Hc()
+    core, tows = Tm
+    core = hc.intern(core)
+    tows = {h: (hc.intern(e[0]), hc.intern(e[1])) + tuple(e[2:]) for h, e in tows.items()}
+    if fresh is None:
+        acc = T.atoms_of(core, set())
+        for e in tows.values():
+            T.atoms_of(e[0], acc); T.atoms_of(e[1], acc)
+        fresh = [1 + max([T.hole_index(a) for a in acc if T.is_hole(a) and a != BOX] +
+                         [T.hole_index(h) for h in tows] + [-1])]
+    ekey = lambda e: (id(e[0]), id(e[1])) + tuple(e[2:])
+    for _ in range(8):
+        m, new = {}, {}
+        key2h = {}
+        for h, e in tows.items():
+            key2h.setdefault(ekey(e), h)
+        for h, e in tows.items():
+            F, C2, b2 = rotate(e[0], e[1], hc)
+            if not F:
+                continue
+            e2 = (C2, b2) + tuple(e[2:])
+            h2 = key2h.get(ekey(e2))
+            if h2 is None:
+                h2 = 't%d' % fresh[0]; fresh[0] += 1
+                key2h[ekey(e2)] = h2; new[h2] = e2
+            m[h] = wrap(F, h2, hc.app)
+        seen = {}
+        for h, e in tows.items():
+            if h in m:
+                continue
+            k = ekey(e)
+            if k in seen and seen[k] != h:
+                m[h] = seen[k]
+            else:
+                seen[k] = h
+        if not m:
+            break
+        tows.update(new)
+        for h in m:
+            tows.pop(h, None)
+        core = hc.subst(core, m)
+        tows = {h: (hc.subst(e[0], m), hc.subst(e[1], m)) + tuple(e[2:]) for h, e in tows.items()}
+    used = T.atoms_of(core, set())
+    changed = True
+    while changed:
+        changed = False
+        for h, e in tows.items():
+            if h in used:
+                a = T.atoms_of(e[1], T.atoms_of(e[0], set()))
+                if not a <= used:
+                    used |= a; changed = True
+    return core, {h: e for h, e in tows.items() if h in used}
+
+def _convert(hc, Tm):
+    """one hole per (class, C, b) at its least offset cmin, a hole at offset c written C^(c - cmin)[t] (the (C3)
+    spike's c3_dtconv, grouped by (class, C, b)): the plain context-tower language, independent heights"""
+    core, tows = Tm
+    groups = collections.OrderedDict()
+    for h, (Cx, b, rep, c) in tows.items():
+        groups.setdefault((rep, id(Cx), id(b)), []).append((c, h))
+    m, new = {}, {}
+    for key, hs in groups.items():
+        cmin, t = min(hs, key=lambda x: x[0])
+        Cx, b = tows[t][0], tows[t][1]
+        new[t] = (Cx, b)
+        for c, h in hs:
+            if h != t:
+                u = t
+                for _ in range(c - cmin):
+                    u = hc.plug(Cx, u)
+                m[h] = u
+    return hc.subst(core, m), {h: (hc.subst(Cx, m), hc.subst(b, m)) for h, (Cx, b) in new.items()}
+
+def _renumber(hc, Tm):
+    """tower holes renamed t<base>, t<base + 1>, .. (table order), base above every shape index; None when an index
+    would reach box"""
+    core, tows = Tm
+    acc = T.atoms_of(core, set())
+    for Cx, b in tows.values():
+        T.atoms_of(Cx, acc); T.atoms_of(b, acc)
+    base = 1 + max([T.hole_index(a) for a in acc if a[0] == 'x' and T.is_hole(a) and a != BOX] + [-1])
+    if base + len(tows) > BOX_INDEX:
+        return None
+    m = {h: 't%d' % (base + j) for j, h in enumerate(tows)}
+    return hc.subst(core, m), {m[h]: (hc.subst(Cx, m), hc.subst(b, m)) for h, (Cx, b) in tows.items()}
+
+STATS = collections.Counter()
+
+def extract_templates_c(trace_term, steps=T.EXTRACT_STEPS):
+    """the context-tower template set of the trace window (one candidate), accepted by check_templates_c at
+    TMPL_N, or None (STATS['ctx-fail:<why>'])"""
+    Ts, why = _extract(trace_term, steps)
+    if Ts is None:
+        STATS['ctx-fail:' + why] += 1
+    return Ts
+
+def _extract(trace_term, steps):
+    LO, HI, H = steps // 2, 3 * steps // 4, steps // 4
+    st = T.Store(); S = st.atom('S')
+    states, lens, why = T._trace(st, S, st.from_sym(trace_term), steps)
+    if why:
+        return None, 'trace'
+    cores = []
+    for n in range(LO, HI + 1):
+        u = min(lens[n:n + H + 1]) - 3
+        cores.append(st.spine(states[n])[1][:lens[n] - u])
+    try:
+        sks = _skeletons(st, cores)
+    except T._TooBig:
+        return None, 'big'
+    del states, st
+    hc, Ts = _Hc(), []
+    for sk, rows in sks.items():
+        shapes = [T.hole_index(a) for a in _skel_atoms(sk) if T.is_hole(a) and a[0] == 'x']
+        nxt = [1 + max(shapes, default=-1)]
+        Tm = _build(hc, sk, rows, nxt)
+        if Tm is None:
+            return None, 'low-height'
+        if template_size((Tm[0], {h: e[:2] for h, e in Tm[1].items()})) > T.TEMPLATE_CAP:
+            return None, 'big'
+        Tm = _renumber(hc, _convert(hc, canon(Tm, hc, nxt)))
+        if Tm is None:
+            return None, 'index'
+        if template_size(Tm) > T.TEMPLATE_CAP:
+            return None, 'big'
+        if Tm not in Ts:
+            Ts.append(Tm)
+        if len(Ts) > T.MAX_TEMPLATES:
+            return None, 'too-many'
+    if not check_templates_c(Ts, T.TMPL_N):
+        return None, 'not-closed'
+    return Ts, None
+
+# ---- witnesses (Lean eKind's ctx case) ----
+def _entry_c(Ts, t, limit=T.ENTRY_LIMIT):
+    u = t
+    for n in range(limit + 1):
+        h, a = C.sym_spine(u)
+        if h != 'S':
+            return None
+        for j, Tm in enumerate(Ts):
+            m = len(C.sym_spine(Tm[0])[1])
+            if len(a) >= m and match_template_c(Tm, (A(h, *a[:m]), {})) is not None:
+                return n, j
+        u = C.sym_head_step(u)
+        if u is None:
+            return None
+    return None
+
+def e_kind_c(t, w):
+    """twin of Lean eKind t (.ctx w): ('ediv', eng, items, w) when t head-reduces in n0 steps to a spine h a_1 .. a_M,
+    M >= m (the arity of Ts[i]'s core), eng = h a_1 .. a_m with eng.maxVar < box an instance of Ts[i], and
+    checkTemplatesC Ts N; else None"""
+    Ts, N, n0, i, m = w['Ts'], w['N'], w['n0'], w['i'], w['m']
+    if not (0 <= i < len(Ts)) or len(C.sym_spine(Ts[i][0])[1]) != m or not check_templates_c(Ts, N):
+        return None
+    u = t
+    for _ in range(n0):
+        u = C.sym_head_step(u)
+        if u is None:
+            return None
+    h, a = C.sym_spine(u)
+    if len(a) < m:
+        return None
+    eng = A(h, *a[:m])
+    if max_var(eng) >= BOX_INDEX:                       # the source never names box
+        return None
+    _reset_memos()
+    if match_template_c(Ts[i], (eng, {})) is None:
+        return None
+    return ('ediv', eng, a[m:], w)
+
+def raw_witness_c(t):
+    """{'kind': 'ctx', Ts, N = TMPL_N, n0, i, m, 'mode': 'ctx'} over the whole extracted set (re-checked by e_kind_c),
+    or None"""
+    Ts = extract_templates_c(t)
+    if Ts is None:
+        return None
+    e = _entry_c(Ts, t)
+    if e is None:
+        STATS['ctx-fail:no-entry'] += 1
+        return None
+    n0, j = e
+    w = {'kind': 'ctx', 'Ts': Ts, 'N': T.TMPL_N, 'n0': n0, 'i': j, 'm': len(C.sym_spine(Ts[j][0])[1]), 'mode': 'ctx'}
+    if e_kind_c(t, w) is None:
+        raise AssertionError(f"ctx witness re-check failed: {t}")
+    return w
+
+def minimise_witness_c(w):
+    """the same entry over the minimised set (start template first, i = 0)"""
+    Tm, N = minimise_c(w['Ts'], w['N'], w['i'])
+    return {'kind': 'ctx', 'Ts': Tm, 'N': N, 'n0': w['n0'], 'i': 0, 'm': w['m'], 'mode': w.get('mode', 'ctx')}
+
+def witness_c(t):
+    """the minimised ctx witness of t (re-checked by e_kind_c), or None"""
+    w = raw_witness_c(t)
+    if w is None:
+        return None
+    wm = minimise_witness_c(w)
+    if e_kind_c(t, wm) is None:
+        raise AssertionError(f"minimised ctx witness re-check failed: {t}")
+    return wm
