@@ -9683,7 +9683,10 @@ separation stands; `stage425_pairs16w40_4m.out`).
   (Task 3): `TemplateWitness`, `SKind.ediv`, `eKind`/`eKind_sound`, `dSide`, `Cert.ehnfVsDiv`/`Cert.epeel` with
   `cert_ehnfVsDiv_sound`/`cert_epeel_sound`, the per-rule unfold guard (superset; Stages 434–436 files unchanged).
   Generated `Sawtooth2Templates.lean`: `yT00S`–`yT02S` (`q = 2`, `ofWCert`; decide 0.5 s / 5.6 s / 0.5 s); a tampered
-  `N` is rejected. `Audit.lean`: Stage 437 block of 10 pins, all `[propext, Quot.sound]`.
+  `N` is rejected. `Audit.lean`: Stage 437 block of pins, all `[propext, Quot.sound]`. Final-review fix wave
+  (6a0dc4a): the 332 / 99.29 % figures are labelled Python-twin results; the heaviest-witness `y`
+  (`S S (S (S S) (S S S S) S S S)`, |Ts| 4, N 46, n₀ 105) added as `yT03S` and kernel-checked (1.06 s + 1.85 s);
+  `decide` remains untested at the jsonl's largest n₀ (247) and N (62).
 - Twin aligned with Lean after Task 3 (a match binds every tower key; `x<n>`/`t<n>` clash malformed); a scratch
   rerun of the 567 reproduced the 332 with identical statuses, routes and witnesses (timings differ); the committed
   jsonl kept. Test file: 10 tests, 129 MB peak; full suite 71 passed, peak ≈ 2.7 GB under the memory guard. The

@@ -20,8 +20,10 @@
 #                 (LIST: lines 'kind n q y' or one y per line; default: probes/stage437_list567.txt, the committed list in
 #                 the jsonl's 'i' order; LIST 'recompute': certify2 over terms(n), n <= 12, slow)
 #        python3 probes/stage437_templates.py emit-examples PATH [YS...]
-#              -> the Lean instance file (default: the three Y_TEMPLATES; committed as
-#                 CombinatorCalculusPlayground/Universality/Sawtooth2Templates.lean)
+#              -> the Lean instance file (default: the three Y_TEMPLATES). The committed
+#                 CombinatorCalculusPlayground/Universality/Sawtooth2Templates.lean was emitted with FOUR y: the
+#                 three Y_TEMPLATES followed by 'S S (S (S S) (S S S S) S S S)' (the heaviest-witness spot-check,
+#                 yT03; notes §30 gives the command) — a bare emit-examples regenerates only the three.
 import os, sys, collections, json, random, signal, time, resource
 os.environ.setdefault("HC_LZ_ITEMS", "12"); os.environ.setdefault("HC_LZ_HORIZON", "120")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
