@@ -135,7 +135,8 @@ def dSide (x : STerm) : Option EWitness → Option (STerm × List STerm)
     | some (.ediv eng as _) => some (eng, as)
     | _ => none
 
-/-- A mismatch certificate (nine rules, see the file header). -/
+/-- A mismatch certificate (nine rules, see the file header; Stage 441 adds the two engine-unfolding
+rules `unfoldEL`/`unfoldER`, checked by `checkCertE` only — `checkCert` refuses them). -/
 inductive Cert
   | arity
   | hnfVsDiv
@@ -146,6 +147,8 @@ inductive Cert
   | unfoldR (cs : List Cert)
   | ehnfVsDiv (w : EWitness)
   | epeel (i : Nat) (c : Cert) (wl wr : Option EWitness)
+  | unfoldEL (c : Cert)
+  | unfoldER (c : Cert)
   deriving Repr
 
 /-- The unfolding alternatives of the `W`-atom `var v` (`v ≥ 2`, `k = (v − 2) / 2`): its engine
@@ -223,6 +226,9 @@ def checkCert (D : List Nat) (q : Nat) (ysym : STerm) (lsym : List STerm) (fuel 
         checkCert D q ysym lsym f ((as.drop (as.length - min as.length as'.length)).getD i .S)
           ((as'.drop (as'.length - min as.length as'.length)).getD i .S) c
     | _, _, _ => false
+  -- Stage 441: engine unfolding is a rule of `checkCertE` only (`checkCert` has no atom table).
+  | .unfoldEL _ => false
+  | .unfoldER _ => false
 
 /-- Every alternative `alt` is refuted by its certificate: `sapps (var e) (alt ++ args)` against
 the other side `other` (on the right if `left`, else on the left); the lists have equal length. -/
@@ -793,6 +799,8 @@ theorem checkCert_sound_gen (hσN : ∀ n, NoHnf (σ n)) (hσK : ∀ n, KFree (�
       cases fuel with
       | zero => simp [checkCert] at hc
       | succ f => exact cert_epeel_sound hσN hσK (ih c (by simp at hN; omega) f) hc
+    | unfoldEL c => simp [checkCert] at hc
+    | unfoldER c => simp [checkCert] at hc
 
 end
 
@@ -1336,6 +1344,199 @@ example : checkLayersW q2Sym q2Lsym 2 [] [(2, 0, q2Layer)] q2Cert = false := by 
 -- mutant: the final engShift leaf replaced by hnfVsDiv must be rejected
 private def q2CertBad : Cert := .unfoldR [(.peel 1 (.peel 0 (.peel 1 (.peel 1 .hnfVsDiv))))]
 example : checkLayersW q2Sym q2Lsym 2 [] [(1, 0, q2Layer)] q2CertBad = false := by decide
+end
+
+/-! ## Engine unfolding: the checker over an extensible admissible valuation (Stage 441)
+
+`checkCert` treats the engine atoms as opaque head-divergent atoms. `checkCertE` reads its atoms
+through a TABLE of kinds that grows as atoms unfold: an `.eng` atom is an engine `saw2F j b y`
+(`b ≥ 1`), a `.w e pos` atom is a W-term `saw2W m y Z_e` over the engine atom `e` (`m ≥ 1` when
+`pos`). An engine atom unfolds by the round (`saw2F_round_any`: a fresh engine atom and a fresh
+`.w _ true` atom, appended at `tab.length`, `tab.length + 1`); a W-atom unfolds by `saw2W_succ`
+(a fresh `.w e false` atom at `tab.length`) or, when `pos = false`, by `saw2W_zero`, and the
+certificate refutes every alternative. A checked certificate refutes joinability under EVERY
+valuation admissible for the table (`checkCertE_sound`); the W-base pair's table `[.eng, .eng]` is
+exactly the quantifier of `Layer2Slots.wbase` (`Layer2Slots.ofCertE`). The twin is
+`check_cert_e` of `probes/stage441_unfold.py`. -/
+
+/-- The kind of an atom: an engine, or a W-term over the engine atom `e` (height `≥ 1` when `pos`). -/
+inductive AKind
+  | eng
+  | w (e : Nat) (pos : Bool)
+  deriving DecidableEq, Repr
+
+/-- An atom table: atom `n` has kind `tab[n]`. -/
+abbrev ATab := List AKind
+
+/-- **Admissible valuations** of a table: every value is head-divergent and K-free, every `.eng`
+atom is an engine of cycle index `≥ 1`, every `.w e pos` atom is a W-term over the value of the
+`.eng` atom `e`, of height `≥ 1` when `pos`. -/
+structure Adm (y : Term) (tab : ATab) (σ : Nat → Term) : Prop where
+  noHnf : ∀ n, NoHnf (σ n)
+  kfree : ∀ n, KFree (σ n)
+  eng : ∀ n, tab[n]? = some .eng → ∃ j b, 1 ≤ b ∧ σ n = saw2F j b y
+  w : ∀ n e pos, tab[n]? = some (.w e pos) →
+    tab[e]? = some .eng ∧ ∃ m, (pos = true → 1 ≤ m) ∧ σ n = saw2W m y (σ e)
+
+/-- The round `lsym` with `Z ↦ var a`, `W ↦ var b` (`lsym`'s holes are `0`, `1`). -/
+def roundAt (lsym : List STerm) (a b : Nat) : List STerm :=
+  lsym.map (srename (fun n => if n = 0 then a else if n = 1 then b else n))
+
+/-- The unfolding alternatives of the W-atom `var v` (`tab[v] = .w e pos`): its engine atom `e`,
+the argument lists it may head-reduce to under `var e` — the zero tower `[A₁, A₂]`
+(`saw2W_zero`) when `pos = false`, then the successor round (`roundAt lsym e tab.length`,
+`saw2W_succ`) — and the table extended by the fresh atom `tab.length` of kind `.w e false`
+(always appended). `none` for an atom that is not a W-atom. -/
+def wAltsE (ysym : STerm) (lsym : List STerm) (tab : ATab) (v : Nat) :
+    Option (Nat × List (List STerm) × ATab) :=
+  match tab[v]? with
+  | some (.w e pos) =>
+    let succ := roundAt lsym e tab.length
+    let A₁ : STerm := .app (.app ysym (.app (.app .S .S) ysym)) (.var e)
+    let A₂ : STerm := .app (.app ysym (.var e)) A₁
+    some (e, if pos then [succ] else [[A₁, A₂], succ], tab ++ [.w e false])
+  | _ => none
+
+/-- The unfolding of the engine atom `var e` (`tab[e] = .eng`) by the round: the round
+`roundAt lsym tab.length (tab.length + 1)` under the fresh engine atom `tab.length`, and the table
+extended by `.eng` and `.w tab.length true`. `none` for an atom that is not an engine atom. -/
+def engAlt (lsym : List STerm) (tab : ATab) (e : Nat) : Option (List STerm × ATab) :=
+  match tab[e]? with
+  | some .eng => some (roundAt lsym tab.length (tab.length + 1), tab ++ [.eng, .w tab.length true])
+  | _ => none
+
+/-- The fuel of the engine-unfolding W-base route (`Layer2Slots.ofCertE`). -/
+def fuelE : Nat := 12
+
+mutual
+/-- **The certificate checker over an atom table**: `checkCert`'s rules read over `tab`
+(`engShift` requires both heads to be `.eng` atoms; `unfoldL`/`unfoldR` use `wAltsE` and check the
+alternatives under the extended table), and the engine-unfolding rules `unfoldEL c`/`unfoldER c`:
+the head of that side is an `.eng` atom; it becomes the fresh engine atom applied to the round and
+the old arguments (`engAlt`), and `c` is checked under the extended table. Fuel as `checkCert`. -/
+def checkCertE (D : List Nat) (q : Nat) (ysym : STerm) (lsym : List STerm) (tab : ATab) (fuel : Nat)
+    (x x' : STerm) : Cert → Bool
+  | .arity =>
+    match sKind 200 x, sKind 200 x' with
+    | some (.hnf k _), some (.hnf k' _) => k != k'
+    | _, _ => false
+  | .hnfVsDiv =>
+    match sKind 200 x, sKind 200 x' with
+    | some (.hnf _ _), some (.div _ _) => true
+    | some (.div _ _), some (.hnf _ _) => true
+    | _, _ => false
+  | .engShift =>
+    match sKind 200 x, sKind 200 x' with
+    | some (.div h as), some (.div h' as') =>
+      tab[h]? == some .eng && tab[h']? == some .eng &&
+        D.contains ((max as.length as'.length - min as.length as'.length) % q)
+    | _, _ => false
+  | .hnfArg i c =>
+    match sKind 200 x, sKind 200 x' with
+    | some (.hnf k as), some (.hnf k' as') =>
+      k == k' && decide (i < k) && checkCertE D q ysym lsym tab fuel (as.getD i .S) (as'.getD i .S) c
+    | _, _ => false
+  | .peel i c =>
+    match fuel, sKind 200 x, sKind 200 x' with
+    | f + 1, some (.div _ as), some (.div _ as') =>
+      decide (i < min as.length as'.length) &&
+        checkCertE D q ysym lsym tab f ((as.drop (as.length - min as.length as'.length)).getD i .S)
+          ((as'.drop (as'.length - min as.length as'.length)).getD i .S) c
+    | _, _, _ => false
+  | .unfoldL cs =>
+    match fuel, sKind 200 x with
+    | f + 1, some (.div v as) =>
+      match wAltsE ysym lsym tab v with
+      | some (e, alts, tab') => checkAltsE D q ysym lsym tab' f true e as x' alts cs
+      | none => false
+    | _, _ => false
+  | .unfoldR cs =>
+    match fuel, sKind 200 x' with
+    | f + 1, some (.div v as) =>
+      match wAltsE ysym lsym tab v with
+      | some (e, alts, tab') => checkAltsE D q ysym lsym tab' f false e as x alts cs
+      | none => false
+    | _, _ => false
+  | .ehnfVsDiv w =>
+    -- Scrutinee order as in `checkCert` (`eKind` first; see there).
+    match eKind x' w, sKind 200 x with
+    | some (.ediv _ _ _), some (.hnf _ _) => true
+    | _, _ =>
+      match eKind x w, sKind 200 x' with
+      | some (.ediv _ _ _), some (.hnf _ _) => true
+      | _, _ => false
+  | .epeel i c wl wr =>
+    match fuel, dSide x wl, dSide x' wr with
+    | f + 1, some (_, as), some (_, as') =>
+      decide (i < min as.length as'.length) &&
+        checkCertE D q ysym lsym tab f ((as.drop (as.length - min as.length as'.length)).getD i .S)
+          ((as'.drop (as'.length - min as.length as'.length)).getD i .S) c
+    | _, _, _ => false
+  | .unfoldEL c =>
+    match fuel, sKind 200 x with
+    | f + 1, some (.div v as) =>
+      match engAlt lsym tab v with
+      | some (round, tab') => checkCertE D q ysym lsym tab' f (sapps (.var tab.length) (round ++ as)) x' c
+      | none => false
+    | _, _ => false
+  | .unfoldER c =>
+    match fuel, sKind 200 x' with
+    | f + 1, some (.div v as) =>
+      match engAlt lsym tab v with
+      | some (round, tab') => checkCertE D q ysym lsym tab' f x (sapps (.var tab.length) (round ++ as)) c
+      | none => false
+    | _, _ => false
+
+/-- Every alternative is refuted by its certificate under the table `tab` (as `checkAlts`). -/
+def checkAltsE (D : List Nat) (q : Nat) (ysym : STerm) (lsym : List STerm) (tab : ATab) (fuel : Nat)
+    (left : Bool) (e : Nat) (args : List STerm) (other : STerm) : List (List STerm) → List Cert → Bool
+  | [], [] => true
+  | alt :: alts, c :: cs =>
+    (if left then checkCertE D q ysym lsym tab fuel (sapps (.var e) (alt ++ args)) other c
+      else checkCertE D q ysym lsym tab fuel other (sapps (.var e) (alt ++ args)) c) &&
+      checkAltsE D q ysym lsym tab fuel left e args other alts cs
+  | _, _ => false
+end
+
+-- Smoke tests. (a) The `q = 2` trailing argument `y = S S (S S S (S (S (S (S S)))) S)` (i 5095 of the
+-- (E5) census, one of the five `q = 2` y that no Stage 434–440 route certifies): the W-base pair is
+-- refuted by peeling the outermost items (`y Z a` against the last round slot of `Z'`), unfolding the
+-- left engine twice and peeling an engine-round slot against an `S`-hnf of the right; one unfolding, or
+-- fuel 3, is not enough. (b) A `.w e false` atom must have its zero alternative refuted: a certificate
+-- listing only one alternative is refused (accepted when the atom is `.w e true`), and so is an
+-- engine unfolding of a W-atom or a W-unfolding of an engine atom. (c) `checkCert` refuses the new
+-- constructors.
+section
+set_option maxRecDepth 8000
+private def u5095Sym : STerm :=
+  .app (.app .S .S) (.app (.app (.app (.app .S .S) .S) (.app .S (.app .S (.app .S (.app .S .S))))) .S)
+private def u5095Lsym : List STerm :=
+  [.var 1, .app (.app (.app (.app (.app (.app .S .S) .S) (.app .S (.app .S (.app .S (.app .S .S))))) .S)
+    (.var 0)) (.var 1)]
+private def u5095Cert : Cert := .peel 1 (.unfoldEL (.unfoldEL (.peel 0 .hnfVsDiv)))
+example : checkCertE [] 2 u5095Sym u5095Lsym [.eng, .eng] fuelE (wbaseLeft u5095Sym) (wbaseRight1 u5095Sym)
+    u5095Cert = true := by decide
+example : checkCertE [] 2 u5095Sym u5095Lsym [.eng, .eng] 3 (wbaseLeft u5095Sym) (wbaseRight1 u5095Sym)
+    u5095Cert = false := by decide
+example : checkCertE [] 2 u5095Sym u5095Lsym [.eng, .eng] fuelE (wbaseLeft u5095Sym) (wbaseRight1 u5095Sym)
+    (.peel 1 (.unfoldEL (.peel 0 .hnfVsDiv))) = false := by decide
+example : checkCertE [] 2 u5095Sym u5095Lsym [.eng, .eng] fuelE (wbaseLeft u5095Sym) (wbaseRight1 u5095Sym)
+    (.peel 1 (.unfoldEL (.unfoldEL (.peel 0 .arity)))) = false := by decide
+example : checkCertE [] 2 u5095Sym u5095Lsym [.eng, .w 0 false] 1 (.var 1) .S
+    (.unfoldL [.hnfVsDiv, .hnfVsDiv]) = true := by decide
+example : checkCertE [] 2 u5095Sym u5095Lsym [.eng, .w 0 false] 1 (.var 1) .S
+    (.unfoldL [.hnfVsDiv]) = false := by decide
+example : checkCertE [] 2 u5095Sym u5095Lsym [.eng, .w 0 true] 1 (.var 1) .S
+    (.unfoldL [.hnfVsDiv]) = true := by decide
+example : checkCertE [] 2 u5095Sym u5095Lsym [.eng, .w 0 true] 1 .S (.var 1)
+    (.unfoldER .hnfVsDiv) = false := by decide
+example : checkCertE [] 2 u5095Sym u5095Lsym [.eng, .w 0 true] 1 .S (.var 0)
+    (.unfoldR [.hnfVsDiv]) = false := by decide
+example : checkCertE [] 2 u5095Sym u5095Lsym [.eng, .w 0 true] 1 .S (.var 0)
+    (.unfoldER .hnfVsDiv) = true := by decide
+example : checkCert [] 2 u5095Sym u5095Lsym fuelE (wbaseLeft u5095Sym) (wbaseRight1 u5095Sym)
+    u5095Cert = false := by decide
+example : checkCert [] 2 u5095Sym u5095Lsym 1 .S (.var 0) (.unfoldER .hnfVsDiv) = false := by decide
 end
 
 /-! ## Per-term instances
