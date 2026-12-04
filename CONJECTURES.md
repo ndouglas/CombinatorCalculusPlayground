@@ -11112,7 +11112,7 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    (SUPERSEDED by Stage 440: rank 3 done in the plain context-tower language with a rotation canonicalisation in the
    extractor — no valuation, simultaneous split or order link; 15 `y` left. Notes §33.)
 
-### Stage 440: CONTEXT TOWERS — DUPLICATING-CONTEXT LAYERS, ROTATION NOT AN ORDER LINK; y-CENSUS ≤ 12 LEAVES 99.45 % → 99.95 % BY THE PYTHON TWIN (3 y KERNEL-CHECKED)
+### Stage 440: CONTEXT TOWERS — DUPLICATING-CONTEXT LAYERS, ROTATION NOT AN ORDER LINK; y-CENSUS ≤ 12 LEAVES 99.45 % → 99.95 % BY THE PYTHON TWIN (4 y KERNEL-CHECKED)
 
  · **Statement** (new `Universality/TemplatesCtx.lean`; `Universality/Certificates.lean`: `TemplateWitnessC`,
    `EWitness := plain | ctx` with a coercion from `TemplateWitness`, `eKind` by cases; new generated

@@ -2305,7 +2305,7 @@ constructors `unfoldEL c`/`unfoldER c` replace an `.eng`-headed side `sapps (var
 
 **The soundness design: an extensible admissible valuation.** `checkCertE_sound` (≈ 670 proof lines with its
 lemmas): a certificate checked under `tab` refutes joinability of `subst σ x`, `subst σ x'` for **every** `σ`
-admissible for `tab` (`x`, `x'` with holes `≤ tab.length`). It is proved by strong induction on the certificate
+admissible for `tab` (`x`, `x'` with holes `< tab.length`: `maxVar ≤ tab.length`, `maxVar (var n) = n + 1`). It is proved by strong induction on the certificate
 size with `tab`, `σ`, fuel and both sides quantified *inside* the induction hypothesis (`CertESound`), because an
 unfold applies the hypothesis at an extended table and an extended valuation. The engine case: `Adm` gives
 `σ e = saw2F j b y`, `b ≥ 1`; `saw2F_round_any` gives `j₁, b₁ ≥ 1` and the head steps; `Adm.push` (twice) extends
@@ -2359,7 +2359,7 @@ unfolded terms.
 - `census-e 12` (the same routes, `closedE` included, **no template witness at all**: the coverage of the uniform
   criterion): **32,913 of 33,101 (99.43 %)**; residual **188** (0 / 3 / 185 at n = 10 / 11 / 12); 489 s, 300 MB.
 - Against the (E5) spike: `typeSep` at depth ≤ 4 separated 32,903 and at depth ≤ 5 32,913, its residual being the
-  188 template-route `y`. **The two residuals are the same set** (Task 4, scratch, not
+  188 template-route `y`. **The two residuals are the same set** (the 188 is the residual over the 567 template-route `y`; the other 10 of the 198 left by depth ≤ 4 separate at depth 5) (Task 4, scratch, not
   committed): `typeSep` (depth ≤ 4, the spike's `d4_inv.py`) over the 567 template-route `y` of
   `stage437_rerun567.jsonl` leaves 188 (0 / 3 / 185), and the witness-free `classify3` leaves all 188 of them
   uncertified (327 s); since `census-e`'s residual also has 188 members, the two coincide — the certificate
@@ -2380,7 +2380,7 @@ a statement about every admissible valuation of a growing table, not about two f
 
 **Next stages (recorded 2026-12-04; replaces the queue of §33).**
 - **`Layer2Slots.of_conv`** (conversion invariance in `y`: `wbase` mentions only `y`, and `saw2F`/`saw2W` are
-  applicative contexts in it; D4 §A) and a census by conversion class (the 15 were 4 classes; 7,991 classes for the
+  applicative contexts in it; D4 §A) and a census by conversion class (the 15 were 4 classes; 7,991 classes (scratch) for the
   19,138 normalising `y` at 12 leaves) — kernel coverage per class rather than per `y`.
 - **`EWitness.pre`** (per-set `decide` declarations, D4 §C): decide each template set in its own declaration and pass
   the proof in, to admit the heaviest context instances (row `i` 80, 8.72 GB in one declaration) and kernel-check the
