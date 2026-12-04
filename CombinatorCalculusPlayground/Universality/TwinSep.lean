@@ -6,7 +6,10 @@
 -- (`expose_not_joinable`: a template-witnessed head reduction of `twinᵢ (S S twinᵢ) Z` to a divergent engine, whose
 -- aligned items at index 7 normalise to the distinct normal forms `S (S S twinᵢ) (S (S S twinᵢ))`). Each peel is
 -- `joinable_aligned` under a head-divergent head. The literals below are emitted by the probe and checked by `decide`.
--- It is a C30 instance family — not C30, not C32: one pair family, separated at an unbounded INF depth.
+-- It is a C30 instance family (non-convertible pairs whose INFs agree to arbitrary depth (scratch); for them C30
+-- amounts to their INFs differing, which the peel chain shows informally — the kernel statement is non-convertibility
+-- only), not C30, not C32: one pair family. The chain has length `b + 3 + [j = 0]`; the matching INF agreement depth
+-- (G7 scratch law, measured to `b ≤ 6`) is not a kernel statement.
 import CombinatorCalculusPlayground.Universality.Twins
 import CombinatorCalculusPlayground.Universality.Certificates
 

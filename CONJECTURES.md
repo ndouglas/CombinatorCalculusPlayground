@@ -11278,12 +11278,12 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
  · Scope: **proved** — the twin facts for P1 (and P2–P4, unpinned) and branch (a) of C32 for syntactic applied-hole
    contexts; **conjectured** — C32 itself (the dichotomy, branch (b), the general exposure lemma). RTA #97, C30, C31
    and C32 open. Next-stage queue (2026-12-04, replaces Stage 441's): the INF-screened deep reduct-spiral search for
-   C31 (F6 rank 2); optionally Stage 443 `saw2F_twin_sep` (the first machine-checked separation of a family with
-   unbounded INF-agreement depth; proof plan G7 §C); the exposure lemma's infrastructure (residual tracking); the
+   C31 (F6 rank 2); optionally Stage 443 `saw2F_twin_sep` (a separation of a family whose INF-agreement depth grows
+   without bound, G7 scratch law; proof plan G7 §C); the exposure lemma's infrastructure (residual tracking); the
    Stage 441 engineering queue (`Layer2Slots.of_conv`, `EWitness.pre`, 13 leaves) explicitly deprioritised (≈ 0
    toward RTA #97, F6 §D). Notes §35.
 
-### Stage 443: TWIN SEPARATION — THE FIRST MACHINE-CHECKED SEPARATION OF A FAMILY WITH UNBOUNDED INF-AGREEMENT DEPTH; C31 EVIDENCE FROM THE (H8) SEARCH
+### Stage 443: TWIN SEPARATION — THE FIRST MACHINE-CHECKED SEPARATION OF A FAMILY WHOSE INF-AGREEMENT DEPTH GROWS WITHOUT BOUND (G7 SCRATCH LAW `b + 3 + [j = 0]`, MEASURED TO `b ≤ 6`); C31 EVIDENCE FROM THE (H8) SEARCH
 
  · Sources: the (G7) spike §B–§C (the sawtooth exposure law and the Lean plan), the (H8) C31 search
    (`docs/rta97-h8-spike-2026-12-04.md`, committed verbatim; scripts under `probes/prototypes/stage443/`), the probe
@@ -11308,10 +11308,11 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
  · CORRECTION to the Stage 443 design: it assumed `y (S S y) Z` exposes the normal form by head reduction. Wrong: the
    item is head-divergent with no closed-form round; the exposure is five items from the bottom of its stream, after
    54 / 34 symbolic head steps, and needs the template machinery.
- · MEANING: the INF agreement depth of the family, `b + 3 + [j = 0]` (G7, scratch), is unbounded, and each member is
-   separated by a finite chain: the first machine-checked separation of a family with unbounded INF-agreement depth. It
-   is a **C30 instance family**, not C30 (one pair family, fixed twins, one engine family), and **not C32**: it realises
-   branch (b) of C32 for this family only (the twin is exposed at a finite depth, as E2 `S S □`); it bounds nothing in
+ · MEANING: the kernel theorem is non-convertibility of every member (all `j`, `b`), by a finite peel chain of length
+   `b + 3 + [j = 0]`. Separately, the INF agreement depth of the family, `b + 3 + [j = 0]` (G7, scratch, measured to
+   `b ≤ 6`; unboundedness is an extrapolation), makes this the first machine-checked separation of a family whose INF-agreement depth grows without bound (G7 scratch law `b + 3 + [j = 0]`, measured to `b ≤ 6`). It
+   is a **C30 instance family** (non-convertible pairs whose INFs agree to arbitrary depth (scratch); for them C30 amounts to their INFs differing, which the peel chain shows informally — the kernel statement is non-convertibility only), not C30 (one pair family, fixed twins, one engine family), and **not C32**: it realises
+   branch (b) of C32 for this family only (the twin is exposed at a finite depth, as E2 `S S □`; the INF half is again scratch/informal); it bounds nothing in
    general. C32 is UNCHANGED (statement and status); the family is its first kernel-checked data point.
  · **C31 EVIDENCE (H8; scratch, Python-only, twin-independent).** All 4,092 head-divergent S-terms ≤ 11 leaves and
    3,183 (every 4th) of the 12,730 at 12 leaves; 400 head steps each; 2.92 M head reducts; **222,980,814 (u, t) pairs**
@@ -11334,5 +11335,5 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
  · Scope: **proved** — `saw2F_twin_sep`, `saw2W_twin_sep`, `expose_not_joinable` for P1; **conjectured** — C30, C31,
    C32 (unchanged). RTA #97, C30, C31 and C32 open. Next-stage queue (2026-12-04, replaces Stage 442's): C32's needs
    (residual tracking; an idea for the "held forever" exclusion — the twin family's finite chains are the data point);
-   the `round:Whead` / `slots:noH` engine families; the H8 13-leaf run on lefford; deprioritised as before
+   the `round:Whead` / `slots:noH` engine families; the H8 13-leaf run on lefford; the remaining 3/4 of the 12-leaf terms locally (≈ 1.5 h); deprioritised as before
    (`Layer2Slots.of_conv`, `EWitness.pre`, the 13-leaf `y`-census). Notes §36.

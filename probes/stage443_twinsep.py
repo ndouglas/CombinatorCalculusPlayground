@@ -13,6 +13,8 @@
 #   ('expose', k)    eKind_sound of a template witness (Stage 437) for the symbolic y (S S y) v0, v0 := Z: n0 head steps
 #                    to eng . as with NoHnf eng; joinable_aligned on the item k-th FROM THE END (k = EXPOSE_K = 5)
 #   ('nf', term)     that item is closed and normalises to S (S S y) (S (S S y)) -- distinct for y1, y2.
+# Numbers in the entries: ('round', k): k = the lemma's argument j'-1 (saw2F_round hR k b'); ('wsucc', m): m = the source
+# index of W(m, ...), the lemma is applied at m-1; ('expose', 5): the index from the END (EXPOSE_K), aligned index 7.
 # Counting convention (pinned by the tests): depth(chain) = the number of 'peel' and 'expose' entries = b + 3 + [j = 0],
 # which is exactly the G7 INF separation depth (each peel is one INF level: L0 = slot sW, then L0^b', L1 = W(0)'s slot 0,
 # L5 = the expose item); len(chain) = 2 b + 6 + 3 [j = 0].

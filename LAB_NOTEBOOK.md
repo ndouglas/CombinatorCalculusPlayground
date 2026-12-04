@@ -9883,7 +9883,7 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Commits (`twins`): `2d2d56b` design; `7258b9d`, `9dfeafa`, `426132e` Twins.lean; `a8b7835` probe. Write-up: notes
   §35 (marker in §34), CONJECTURES, STATUS, spec Status, `Twins.lean` header.
 
-## 2026-12-04 — Stage 443: twin separation (the first machine-checked separation of a family with unbounded INF-agreement depth; H8 C31 evidence)
+## 2026-12-04 — Stage 443: twin separation (the first machine-checked separation of a family whose INF-agreement depth grows without bound (G7 scratch law `b + 3 + [j = 0]`, measured to `b ≤ 6`); H8 C31 evidence)
 
 - Design `docs/superpowers/specs/2026-12-04-twin-sep-design.md` (the (G7) spike §B–§C; the (H8) C31 search committed
   verbatim as `docs/rta97-h8-spike-2026-12-04.md`; prototypes under `probes/prototypes/stage443/`; Python-only

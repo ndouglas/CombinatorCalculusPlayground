@@ -2504,7 +2504,7 @@ root import; probes `stage442_twins.py`, `test_stage442_twins.py`; the F6 and G7
 (`probes/prototypes/stage442/`). No `sorry`, no `native_decide`, no `Classical`; no existing module changed beyond the
 root import and `Audit.lean`.
 
-## 36. Twin separation: a family with unbounded INF-agreement depth, separated by finite chains (Stage 443)
+## 36. Twin separation: a family whose INF-agreement depth grows without bound (G7 scratch law `b + 3 + [j = 0]`, measured to `b ≤ 6`), separated by finite chains (Stage 443)
 
 Sources: the (G7) spike §B–§C (the sawtooth exposure law and the Lean plan this stage realises), the (H8) C31 search
 (`docs/rta97-h8-spike-2026-12-04.md`, committed verbatim; scripts under `probes/prototypes/stage443/`), the Stage 443
@@ -2546,14 +2546,16 @@ needing only `KFree Zᵢ` (from `saw2F_kfree`). The exposure item is closed, so 
 the probe it is the *only* item of either spine whose normal form is the exposure. The proof thus combines three
 earlier layers: the Stage 433 round lemmas, the Stage 437 template certificates, and Stage 442's normal-form mismatch.
 
-**(4) What it means.** The INF agreement depth of the family, `b + 3 + [j = 0]` (G7, scratch; the chain's length here),
-is **unbounded** across `b`, yet each member is separated by a finite chain. This is the **first machine-checked
-separation of a family whose INF-agreement depth is unbounded** (Stages 434–441 separate at bounded symbolic depth;
+**(4) What it means.** The INF agreement depth of the family, `b + 3 + [j = 0]` (G7, scratch, measured to `b ≤ 6`; the
+proof's chain has the same length, which bounds the separation depth from above; the matching agreement depth is
+G7-only), grows with `b` (unboundedness is an extrapolation), yet each member is separated by a finite chain (kernel:
+non-convertibility for all `j`, `b`). This is the **first machine-checked separation of a family whose INF-agreement
+depth grows without bound** (G7 scratch law, measured to `b ≤ 6`) (Stages 434–441 separate at bounded symbolic depth;
 `twin_ne` separates two normal forms). It has the shape a C30 proof must produce in general: a finite argument through
 an arbitrarily deep agreement.
-*What it is not.* It is a **C30 instance family**, not C30: one pair family, two fixed twins, one engine family. It is
+*What it is not.* It is a **C30 instance family** (non-convertible pairs whose INFs agree to arbitrary depth (scratch); for them C30 amounts to their INFs differing, which the peel chain shows informally — the kernel statement is non-convertibility only), not C30: one pair family, two fixed twins, one engine family. It is
 not C32 either. For this family it realises **branch (b) of C32**: the unapplied twin held in `saw2F`'s engine is
-emitted into every round's W item and exposed at a finite depth, as E2 (`S S □` inside `S (S S y) (S (S S y))`). It
+emitted into every round's W item and exposed at a finite depth, as E2 (`S S □` inside `S (S S y) (S (S S y))`; the INF half of the branch is scratch/informal, as above). It
 bounds nothing in general: no exposure lemma, no residual tracking, no "held forever" exclusion; other contexts, the
 other twins (P2–P4; G7 law `b + 4 + [j = 0]` for P2, P4) and other engine families are untouched. It is a data point
 for C32, the first kernel-checked one: here the twin is not held forever; the W-countdown carries it out in `b'` rounds.
@@ -2566,7 +2568,7 @@ of a head reduct was a candidate against `t`: **222,980,814 (u, t) pairs**.
 head-divergent, or the INF types of `u` and `t` disagree at depth ≤ 6 (hnf vs divergent, different hnf arity, or two
 distinct literal normal forms). Each is sound by confluence, standardisation and block permanence (convertible
 head-divergent terms have bottom-aligned convertible items), **provided "divergent" is right**: it is tested to 600 head
-steps, so a rare wrong discard is possible in principle. Checks: 0 wrong discards over 13,316 random convertible pairs,
+steps, so a rare wrong discard is possible in principle. Checks: 0 wrong discards over 13,316 random convertible pairs (to depth 4),
 ≈ 116k sampled head reducts against their own term (16 per term) and 58 planted controls.
 *The counts* (survivors; ≤ 11 leaves / the 12-leaf sample):
 

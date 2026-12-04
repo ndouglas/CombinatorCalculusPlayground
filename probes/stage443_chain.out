@@ -151,7 +151,7 @@ check_chain(3, 3): ('S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S
 check_chain(3, 4): ('S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))', 'S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S))))')
 check_chain(3, 5): ('S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))', 'S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S))))')
 check_chain(3, 6): ('S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))', 'S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S))))')
-ok: j ≤ 3, b ≤ 6; 214298 real head steps, max 958 DAG nodes, 2.0s, maxrss 75 MB
+ok: j ≤ 3, b ≤ 6; 214298 real head steps, max 958 DAG nodes, 2.0s, maxrss 75 MB (another run: 81 MB, CLI run)
 
 Lean declarations (python3 probes/stage443_twinsep.py lean):
 /-- `S (S (S S) S) (S S S)`: q = 3, ry = 5, sW = 2, sH = 0, rH = 0 -/

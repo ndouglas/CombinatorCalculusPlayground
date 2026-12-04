@@ -80,7 +80,7 @@ It is deliberately small.
    the undetermined cases), and the Stage 442 entry; notes §35 (the F6 restatement of the open content in one page —
    what is proved toward RTA #97, what C30/C31 say and why open, what a counterexample must look like; the twin
    finding; this stage's theorems; the queue: the deep reduct-spiral search for C31 (F6 rank 2), the optional
-   Stage 443 `saw2F_twin_sep` (the first machine-checked separation of a family with unbounded INF-agreement depth),
+   Stage 443 `saw2F_twin_sep` (a separation of a family whose INF-agreement depth grows without bound, G7 scratch law),
    the general exposure lemma's needs (residual tracking), and the engineering items now explicitly deprioritised);
    `STATUS.md`, `LAB_NOTEBOOK.md`, the memory file; both reports committed (done at design time).
 
