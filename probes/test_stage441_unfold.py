@@ -109,6 +109,14 @@ def test_fifteen_close():
         r = T.certify3(y)
         assert r['ok'] and r['route'] == 'templates' and r['via'] == 'closedE' and T.check_route(y, r), y
 
+def test_yu00_certificate_regenerates():
+    T.reset_caches()
+    got = T.lean_cert(T.certify3(Y15[0])['cert'])
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'CombinatorCalculusPlayground',
+                        'Universality', 'Sawtooth2Unfold.lean')
+    line = next(l for l in open(path).read().split('\n') if l.startswith('def yU00cert : Cert :='))
+    assert got.strip() == line.split(':=', 1)[1].strip()
+
 def test_emit_closed_e(tmp_path):
     p = tmp_path / 'x.lean'
     T.emit_examples(str(p), [Y5095], prefix='yU')

@@ -1551,17 +1551,17 @@ unfolding are holes no side mentions: extending the valuation there changes no s
 (`subst_eq_of_agree`), and the induction passes from `(tab, σ)` to the extended `(tab', σ')`. -/
 
 /-- A spine's holes are those of its head and of its arguments. -/
-theorem maxVar_sapps_iff {n : Nat} : ∀ {t : STerm} {l : List STerm},
+theorem STerm.maxVar_sapps_iff {n : Nat} : ∀ {t : STerm} {l : List STerm},
     (sapps t l).maxVar ≤ n ↔ t.maxVar ≤ n ∧ ∀ a ∈ l, a.maxVar ≤ n
   | t, [] => by simp [sapps]
   | t, a :: as => by
-    rw [sapps, maxVar_sapps_iff]
+    rw [sapps, STerm.maxVar_sapps_iff]
     simp only [STerm.maxVar, Nat.max_le, List.mem_cons, forall_eq_or_imp, and_assoc]
 
 /-- The spine of a term has no new holes. -/
 theorem sspine_maxVar {t : STerm} {n : Nat} (h : t.maxVar ≤ n) :
     (sspine t).1.maxVar ≤ n ∧ ∀ a ∈ (sspine t).2, a.maxVar ≤ n :=
-  maxVar_sapps_iff.mp (by rw [sspine_sapps]; exact h)
+  STerm.maxVar_sapps_iff.mp (by rw [sspine_sapps]; exact h)
 
 /-- A symbolic head step creates no new holes. -/
 theorem sHeadStep?_maxVar {t u : STerm} {n : Nat} (h : sHeadStep? t = some u) (ht : t.maxVar ≤ n) :
@@ -1689,13 +1689,13 @@ theorem getElem?_getD_maxVar {as : List STerm} {n : Nat} (h : ∀ a ∈ as, a.ma
   · exact h a (List.mem_of_getElem? hi)
 
 /-- `getD` form of `getElem?_getD_maxVar`. -/
-theorem getD_maxVar {as : List STerm} {n : Nat} (h : ∀ a ∈ as, a.maxVar ≤ n) (i : Nat) :
+theorem STerm.getD_maxVar {as : List STerm} {n : Nat} (h : ∀ a ∈ as, a.maxVar ≤ n) (i : Nat) :
     (as.getD i .S).maxVar ≤ n := by
   rw [List.getD_eq_getElem?_getD]
   exact getElem?_getD_maxVar h i
 
 /-- Renaming the holes into `[0, n)` leaves holes below `n`. -/
-theorem srename_maxVar {f : Nat → Nat} {n : Nat} :
+theorem STerm.srename_maxVar {f : Nat → Nat} {n : Nat} :
     ∀ {t : STerm}, (∀ i, i < t.maxVar → f i < n) → (srename f t).maxVar ≤ n
   | .S, _ => Nat.zero_le _
   | .var i, h => by
@@ -1704,8 +1704,8 @@ theorem srename_maxVar {f : Nat → Nat} {n : Nat} :
     omega
   | .app a b, h => by
     simp only [srename, STerm.maxVar, Nat.max_le]
-    exact ⟨srename_maxVar (fun i hi => h i (by simp only [STerm.maxVar]; omega)),
-      srename_maxVar (fun i hi => h i (by simp only [STerm.maxVar]; omega))⟩
+    exact ⟨STerm.srename_maxVar (fun i hi => h i (by simp only [STerm.maxVar]; omega)),
+      STerm.srename_maxVar (fun i hi => h i (by simp only [STerm.maxVar]; omega))⟩
 
 /-- The renamed round has its holes among `a`, `b`. -/
 theorem roundAt_maxVar {lsym : List STerm} (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2) {a b n : Nat} (ha : a < n)
@@ -1713,7 +1713,7 @@ theorem roundAt_maxVar {lsym : List STerm} (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2
   intro t ht
   simp only [roundAt, List.mem_map] at ht
   obtain ⟨t₀, ht₀, rfl⟩ := ht
-  apply srename_maxVar
+  apply STerm.srename_maxVar
   intro i hi
   have := hlv t₀ ht₀
   rcases i with _ | _ | i
@@ -1739,7 +1739,7 @@ theorem roundAt_subst {lsym : List STerm} (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2)
 /-! #### Admissible valuations under extension -/
 
 /-- The table extended by one atom. -/
-theorem getElem?_push {tab : ATab} {k : AKind} {n : Nat} :
+theorem ATab.getElem?_push {tab : ATab} {k : AKind} {n : Nat} :
     (tab ++ [k])[n]? = if n < tab.length then tab[n]? else if n = tab.length then some k else none := by
   split
   · exact List.getElem?_append_left ‹_›
@@ -1752,7 +1752,7 @@ theorem getElem?_push {tab : ATab} {k : AKind} {n : Nat} :
       omega
 
 /-- A table entry is below the table's length. -/
-theorem lt_of_getElem?_tab {tab : ATab} {n : Nat} {k : AKind} (h : tab[n]? = some k) : n < tab.length :=
+theorem ATab.lt_of_getElem?_tab {tab : ATab} {n : Nat} {k : AKind} (h : tab[n]? = some k) : n < tab.length :=
   (List.getElem?_eq_some_iff.mp h).1
 
 /-- **Extending an admissible valuation** by one fresh atom (index `tab.length`) of kind `k`, whose
@@ -1771,7 +1771,7 @@ theorem Adm.push {y : Term} {tab : ATab} {σ : Nat → Term} (hA : Adm y tab σ)
     · subst hn; rw [upd_self]; exact hK
     · rw [upd_ne _ hn]; exact hA.kfree n
   eng n hn := by
-    rw [getElem?_push] at hn
+    rw [ATab.getElem?_push] at hn
     split at hn
     · rw [upd_ne _ (by omega)]; exact hA.eng n hn
     · split at hn
@@ -1781,9 +1781,9 @@ theorem Adm.push {y : Term} {tab : ATab} {σ : Nat → Term} (hA : Adm y tab σ)
     have keep : ∀ e, tab[e]? = some AKind.eng →
         (tab ++ [k])[e]? = some .eng ∧ upd σ tab.length t e = σ e := by
       intro e he
-      have := lt_of_getElem?_tab he
-      exact ⟨by rw [getElem?_push, if_pos this, he], upd_ne _ (by omega)⟩
-    rw [getElem?_push] at hn
+      have := ATab.lt_of_getElem?_tab he
+      exact ⟨by rw [ATab.getElem?_push, if_pos this, he], upd_ne _ (by omega)⟩
+    rw [ATab.getElem?_push] at hn
     split at hn
     · obtain ⟨he, m, hm, hv⟩ := hA.w n e pos hn
       obtain ⟨he', hσe⟩ := keep e he
@@ -1830,7 +1830,7 @@ theorem engAlt_sound {tab : ATab} {σ : Nat → Term} (hA : Adm y tab σ) {e : N
       exact ⟨by simp, b₁, fun _ => hb₁, by rw [upd_self]⟩)
   have hlen : (tab ++ [AKind.eng]).length = tab.length + 1 := by simp
   rw [hlen, List.append_assoc] at hA2
-  have hel := lt_of_getElem?_tab he
+  have hel := ATab.lt_of_getElem?_tab he
   refine ⟨_, hA2, fun n hn => by rw [upd_ne _ (by omega), upd_ne _ (by omega)], ?_⟩
   rw [roundAt_subst hlv, upd_ne _ (by omega), upd_ne _ (by omega), upd_ne _ (by omega), upd_self,
     upd_self, hσ]
@@ -1856,8 +1856,8 @@ theorem wAltsE_sound {tab tab' : ATab} {σ : Nat → Term} (hA : Adm y tab σ) {
     simp only [Option.some.injEq, Prod.mk.injEq] at hw
     obtain ⟨rfl, rfl, rfl⟩ := hw
     obtain ⟨he, m, hm, hσv⟩ := hA.w v e₀ pos hv
-    have hel := lt_of_getElem?_tab he
-    have hvl := lt_of_getElem?_tab hv
+    have hel := ATab.lt_of_getElem?_tab he
+    have hvl := ATab.lt_of_getElem?_tab hv
     refine ⟨by simp, hel, ?_, ?_⟩
     · have hsucc := roundAt_maxVar hlv (lsym := lsym) (a := e₀) (b := tab.length) (n := tab.length + 1)
         (by omega) (by omega)
@@ -1917,7 +1917,7 @@ theorem unfold_transfer {σ σ' : Nat → Term} {L h v : Nat} {x x' : STerm} {as
 
 /-- The aligned arguments of two divergent spines: convertible spines have convertible aligned
 items (the semantic step of `peel` and `epeel`). -/
-theorem peel_core {σ : Nat → Term} {x x' : STerm} {E E' : Term} {as as' : List STerm} {i : Nat}
+theorem certE_peel_core {σ : Nat → Term} {x x' : STerm} {E E' : Term} {as as' : List STerm} {i : Nat}
     (hE : NoHnf E) (hE' : NoHnf E') (hs : HeadSteps (subst σ x) (apps E (as.map (subst σ))))
     (hs' : HeadSteps (subst σ x') (apps E' (as'.map (subst σ)))) (hi : i < min as.length as'.length)
     (h : Joinable (subst σ x) (subst σ x')) :
@@ -1993,7 +1993,7 @@ theorem certE_hnfArg_sound {n i : Nat} {c : Cert} (hxL : x.maxVar ≤ n) (hx'L :
     (by simp only [List.length_map]; omega) (h.of_headSteps hs hs')
   have := hj.getD i (by simp only [List.length_map]; omega)
   rw [getD_map_subst, getD_map_subst] at this
-  exact ih _ _ (getD_maxVar (sKind_hnf_maxVar hx hxL) i) (getD_maxVar (sKind_hnf_maxVar hx' hx'L) i) hc this
+  exact ih _ _ (STerm.getD_maxVar (sKind_hnf_maxVar hx hxL) i) (STerm.getD_maxVar (sKind_hnf_maxVar hx' hx'L) i) hc this
 
 /-- `peel` under a table, given its sub-certificate for sides with holes below `n`. -/
 theorem certE_peel_sound (hA : Adm y tab σ) {n f i : Nat} {c : Cert} (hxL : x.maxVar ≤ n)
@@ -2008,7 +2008,7 @@ theorem certE_peel_sound (hA : Adm y tab σ) {n f i : Nat} {c : Cert} (hxL : x.m
   obtain ⟨hi, hc⟩ := hc
   exact fun h => ih _ _ (getElem?_getD_maxVar (sKind_div_maxVar hx hxL).2 _)
     (getElem?_getD_maxVar (sKind_div_maxVar hx' hx'L).2 _) hc
-    (peel_core (hA.noHnf v) (hA.noHnf v') (sKind_div_sound hx) (sKind_div_sound hx') hi h)
+    (certE_peel_core (hA.noHnf v) (hA.noHnf v') (sKind_div_sound hx) (sKind_div_sound hx') hi h)
 
 /-- `epeel` under a table, given its sub-certificate for sides with holes below `n`. -/
 theorem certE_epeel_sound (hA : Adm y tab σ) {n f i : Nat} {c : Cert} {wl wr : Option EWitness}
@@ -2024,7 +2024,7 @@ theorem certE_epeel_sound (hA : Adm y tab σ) {n f i : Nat} {c : Cert} {wl wr : 
   obtain ⟨hs, hE⟩ := dSide_sound hA.noHnf hA.kfree (σ := σ) hx
   obtain ⟨hs', hE'⟩ := dSide_sound hA.noHnf hA.kfree (σ := σ) hx'
   exact fun h => ih _ _ (getElem?_getD_maxVar (dSide_maxVar hx hxL) _)
-    (getElem?_getD_maxVar (dSide_maxVar hx' hx'L) _) hc (peel_core hE hE' hs hs' hi h)
+    (getElem?_getD_maxVar (dSide_maxVar hx' hx'L) _) hc (certE_peel_core hE hE' hs hs' hi h)
 
 /-- The induction hypothesis of `checkCertE_sound` for one certificate at fuel `f`: sound under
 every admissible table and valuation. -/
@@ -2034,9 +2034,9 @@ def CertESound (y : Term) (D : List Nat) (q : Nat) (ysym : STerm) (lsym : List S
     checkCertE D q ysym lsym tab f x x' c = true → ¬ Joinable (subst σ x) (subst σ x')
 
 /-- The unfolded side `var h` under `alt ++ as` has its holes below `n`. -/
-theorem unfolded_maxVar {h n : Nat} {alt as : List STerm} (hh : h < n) (halt : ∀ a ∈ alt, a.maxVar ≤ n)
+theorem certE_unfolded_maxVar {h n : Nat} {alt as : List STerm} (hh : h < n) (halt : ∀ a ∈ alt, a.maxVar ≤ n)
     (has : ∀ a ∈ as, a.maxVar ≤ n) : (sapps (.var h) (alt ++ as)).maxVar ≤ n :=
-  maxVar_sapps_iff.mpr ⟨by simp only [STerm.maxVar]; omega, fun a ha => by
+  STerm.maxVar_sapps_iff.mpr ⟨by simp only [STerm.maxVar]; omega, fun a ha => by
     rcases List.mem_append.mp ha with ha | ha
     · exact halt a ha
     · exact has a ha⟩
@@ -2058,7 +2058,7 @@ theorem certE_unfoldL_sound (hA : Adm y tab σ) {f : Nat} {cs : List Cert} (hxL 
   simp only [if_true] at hcc
   have has := (sKind_div_maxVar hx hxL).2
   exact fun h => ih c hcm tab' σ' _ _ hA'
-    (hlen ▸ unfolded_maxVar (by omega) (hmv alt halt) (fun a ha => Nat.le_succ_of_le (has a ha)))
+    (hlen ▸ certE_unfolded_maxVar (by omega) (hmv alt halt) (fun a ha => Nat.le_succ_of_le (has a ha)))
     (by omega) hcc (unfold_transfer hx hxL hx'L hag hs h)
 
 /-- `unfoldR` under a table (the mirror image of `unfoldL`). -/
@@ -2073,7 +2073,7 @@ theorem certE_unfoldR_sound (hA : Adm y tab σ) {f : Nat} {cs : List Cert} (hxL 
   simp only [Bool.false_eq_true, if_false] at hcc
   have has := (sKind_div_maxVar hx' hx'L).2
   exact fun h => ih c hcm tab' σ' _ _ hA' (by omega)
-    (hlen ▸ unfolded_maxVar (by omega) (hmv alt halt) (fun a ha => Nat.le_succ_of_le (has a ha))) hcc
+    (hlen ▸ certE_unfolded_maxVar (by omega) (hmv alt halt) (fun a ha => Nat.le_succ_of_le (has a ha))) hcc
     (unfold_transfer hx' hx'L hxL hag hs h.symm).symm
 
 omit hy hy' in
@@ -2090,7 +2090,7 @@ theorem certE_unfoldEL_sound (hA : Adm y tab σ) {f : Nat} {c : Cert} (hxL : x.m
   have has := (sKind_div_maxVar hx hxL).2
   have hlen : (tab ++ [AKind.eng, .w tab.length true]).length = tab.length + 2 := by simp
   exact fun h => ih _ σ' _ _ hA'
-    (hlen ▸ unfolded_maxVar (by omega) (roundAt_maxVar hlv (by omega) (by omega))
+    (hlen ▸ certE_unfolded_maxVar (by omega) (roundAt_maxVar hlv (by omega) (by omega))
       (fun a ha => Nat.le_add_right_of_le (has a ha)))
     (by rw [hlen]; omega) hc (unfold_transfer hx hxL hx'L hag hs h)
 
@@ -2107,7 +2107,7 @@ theorem certE_unfoldER_sound (hA : Adm y tab σ) {f : Nat} {c : Cert} (hxL : x.m
   have has := (sKind_div_maxVar hx' hx'L).2
   have hlen : (tab ++ [AKind.eng, .w tab.length true]).length = tab.length + 2 := by simp
   exact fun h => ih _ σ' _ _ hA' (by rw [hlen]; omega)
-    (hlen ▸ unfolded_maxVar (by omega) (roundAt_maxVar hlv (by omega) (by omega))
+    (hlen ▸ certE_unfolded_maxVar (by omega) (roundAt_maxVar hlv (by omega) (by omega))
       (fun a ha => Nat.le_add_right_of_le (has a ha))) hc
     (unfold_transfer hx' hx'L hxL hag hs h.symm).symm
 
@@ -2183,7 +2183,7 @@ theorem adm_wbase {y : Term} {l : Term → Term → List Term} {q : Nat} (hR : L
   noHnf := σc_noHnf hR (saw2F_noHnf hR j b) (saw2F_noHnf hR j' b') (saw2F_kfree j b hR.kfree)
     (saw2F_kfree j' b' hR.kfree)
   kfree := σc_kfree hR (saw2F_kfree j b hR.kfree) (saw2F_kfree j' b' hR.kfree)
-  eng n hn := σc_engine hb hb' n (lt_of_getElem?_tab hn)
+  eng n hn := σc_engine hb hb' n (ATab.lt_of_getElem?_tab hn)
   w n e pos hn := by
     match n, hn with
     | 0, hn => cases hn

@@ -111,11 +111,8 @@ def check_cert_e(D, q, ysym, lsym, tab, fuel, x, xp, cert):
         if fuel == 0:
             return False
         _, i, c, wl, wr = cert
-        ix, iy = T._div_items(x, wl), T._div_items(xp, wr)
-        if ix is None or iy is None:
-            return False
-        ax, ay = C.aligned(ix, iy)
-        return i < len(ax) and check_cert_e(D, q, ysym, lsym, tab, fuel - 1, ax[i], ay[i], c)
+        pr = T.epeel_pair(x, xp, i, wl, wr)
+        return pr is not None and check_cert_e(D, q, ysym, lsym, tab, fuel - 1, pr[0], pr[1], c)
     kx, ky = C.skind(x), C.skind(xp)
     if kx is None or ky is None:
         return False

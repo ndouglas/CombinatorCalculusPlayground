@@ -937,6 +937,15 @@ def _div_items(t, w):
     e = e_kind(t, w)
     return e[2] if e is not None else None
 
+def epeel_pair(x, xp, i, wl, wr):
+    """The item pair an epeel at index i compares (x's items under wl, xp's under wr), or None. Shared with
+    stage441_unfold.check_cert_e."""
+    ix, iy = _div_items(x, wl), _div_items(xp, wr)
+    if ix is None or iy is None:
+        return None
+    ax, ay = C.aligned(ix, iy)
+    return (ax[i], ay[i]) if i < len(ax) else None
+
 def check_cert(D, q, ysym, lsym, fuel, x, xp, cert):
     """Python twin of Lean checkCert D q with the template rules: does cert refute the joinability of x and xp?"""
     tag = cert[0]
@@ -970,11 +979,8 @@ def check_cert(D, q, ysym, lsym, fuel, x, xp, cert):
         if fuel == 0:
             return False
         _, i, c, wl, wr = cert
-        ix, iy = _div_items(x, wl), _div_items(xp, wr)
-        if ix is None or iy is None:
-            return False
-        ax, ay = C.aligned(ix, iy)
-        return i < len(ax) and check_cert(D, q, ysym, lsym, fuel - 1, ax[i], ay[i], c)
+        pr = epeel_pair(x, xp, i, wl, wr)
+        return pr is not None and check_cert(D, q, ysym, lsym, fuel - 1, pr[0], pr[1], c)
     kx, ky = C.skind(x), C.skind(xp)
     if kx is None or ky is None:
         return False

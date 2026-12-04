@@ -13,7 +13,7 @@ open Term
 
 set_option maxRecDepth 8000
 
-/-- `S S (S S) (S S (S S S (S S))) S`: q = 3, ry = 8, sW = 2, sH = 1, rH = 3; route closedE, 0 template witnesses -/
+/-- `S S (S S) (S S (S S S (S S))) S`: q = 3, ry = 8, sW = 2, sH = 1, rH = 3; route closedE, 0 template witnesses; certificate depth 10, 3 engine unfolds -/
 def yU00 : Term := app (app (app (app S S) (app S S)) (app (app S S) (app (app (app S S) S) (app S S)))) S
 def yU00sym : STerm := (.app (.app (.app (.app .S .S) (.app .S .S)) (.app (.app .S .S) (.app (.app (.app .S .S) .S) (.app .S .S)))) .S)
 def yU00l : List STerm := [(.app (.app (.app (.app (.app (.app .S .S) .S) (.app .S .S)) .S) (.app (.app (.app .S .S) (.app (.app .S .S) (.app (.app (.app .S .S) .S) (.app .S .S)))) .S)) (.var 0)), (.app (.app (.app (.app (.app .S .S) (.app (.app (.app .S .S) .S) (.app .S .S))) .S) (.var 0)) (.app (.app (.app (.app (.app (.app .S .S) .S) (.app .S .S)) .S) (.app (.app (.app .S .S) (.app (.app .S .S) (.app (.app (.app .S .S) .S) (.app .S .S)))) .S)) (.var 0))), (.var 1)]
@@ -22,7 +22,7 @@ def yU00R : Layer2Round yU00 (lOf yU00l) 3 := Layer2Round.ofSym yU00 yU00sym yU0
 def yU00cert : Cert := (.unfoldEL (.unfoldER (.peel 1 (.unfoldR [(.peel 1 (.unfoldR [(.unfoldER (.peel 0 (.unfoldR [(.peel 0 .hnfVsDiv)]))), (.peel 1 (.peel 1 (.peel 0 (.peel 0 .hnfVsDiv))))]))]))))
 theorem yU00S : Layer2Slots yU00 (lOf yU00l) 3 := Layer2Slots.ofCertE yU00R yU00sym (by decide) rfl (by decide) yU00cert (by decide)
 
-/-- `S S (S S) (S S (S (S S) S S)) S`: q = 3, ry = 8, sW = 2, sH = 1, rH = 3; route closedE, 0 template witnesses -/
+/-- `S S (S S) (S S (S (S S) S S)) S`: q = 3, ry = 8, sW = 2, sH = 1, rH = 3; route closedE, 0 template witnesses; certificate depth 10, 3 engine unfolds -/
 def yU01 : Term := app (app (app (app S S) (app S S)) (app (app S S) (app (app (app S (app S S)) S) S))) S
 def yU01sym : STerm := (.app (.app (.app (.app .S .S) (.app .S .S)) (.app (.app .S .S) (.app (.app (.app .S (.app .S .S)) .S) .S))) .S)
 def yU01l : List STerm := [(.app (.app (.app (.app (.app (.app .S (.app .S .S)) .S) .S) .S) (.app (.app (.app .S .S) (.app (.app .S .S) (.app (.app (.app .S (.app .S .S)) .S) .S))) .S)) (.var 0)), (.app (.app (.app (.app (.app .S .S) (.app (.app (.app .S (.app .S .S)) .S) .S)) .S) (.var 0)) (.app (.app (.app (.app (.app (.app .S (.app .S .S)) .S) .S) .S) (.app (.app (.app .S .S) (.app (.app .S .S) (.app (.app (.app .S (.app .S .S)) .S) .S))) .S)) (.var 0))), (.var 1)]
@@ -31,7 +31,7 @@ def yU01R : Layer2Round yU01 (lOf yU01l) 3 := Layer2Round.ofSym yU01 yU01sym yU0
 def yU01cert : Cert := (.unfoldEL (.unfoldER (.peel 1 (.unfoldR [(.peel 1 (.unfoldR [(.unfoldER (.peel 0 (.unfoldR [(.peel 0 .hnfVsDiv)]))), (.peel 1 (.peel 1 (.peel 0 (.peel 0 .hnfVsDiv))))]))]))))
 theorem yU01S : Layer2Slots yU01 (lOf yU01l) 3 := Layer2Slots.ofCertE yU01R yU01sym (by decide) rfl (by decide) yU01cert (by decide)
 
-/-- `S S (S S) (S S (S (S S) S) S) S`: q = 3, ry = 9, sW = 2, sH = 1, rH = 4; route closedE, 0 template witnesses -/
+/-- `S S (S S) (S S (S (S S) S) S) S`: q = 3, ry = 9, sW = 2, sH = 1, rH = 4; route closedE, 0 template witnesses; certificate depth 10, 3 engine unfolds -/
 def yU02 : Term := app (app (app (app S S) (app S S)) (app (app (app S S) (app (app S (app S S)) S)) S)) S
 def yU02sym : STerm := (.app (.app (.app (.app .S .S) (.app .S .S)) (.app (.app (.app .S .S) (.app (.app .S (.app .S .S)) .S)) .S)) .S)
 def yU02l : List STerm := [(.app (.app (.app (.app (.app (.app .S (.app .S .S)) .S) .S) .S) (.app (.app (.app .S .S) (.app (.app (.app .S .S) (.app (.app .S (.app .S .S)) .S)) .S)) .S)) (.var 0)), (.app (.app (.app (.app (.app (.app .S .S) (.app (.app .S (.app .S .S)) .S)) .S) .S) (.var 0)) (.app (.app (.app (.app (.app (.app .S (.app .S .S)) .S) .S) .S) (.app (.app (.app .S .S) (.app (.app (.app .S .S) (.app (.app .S (.app .S .S)) .S)) .S)) .S)) (.var 0))), (.var 1)]
@@ -40,7 +40,7 @@ def yU02R : Layer2Round yU02 (lOf yU02l) 3 := Layer2Round.ofSym yU02 yU02sym yU0
 def yU02cert : Cert := (.unfoldEL (.unfoldER (.peel 1 (.unfoldR [(.peel 1 (.unfoldR [(.unfoldER (.peel 0 (.unfoldR [(.peel 0 .hnfVsDiv)]))), (.peel 1 (.peel 1 (.peel 0 (.peel 0 .hnfVsDiv))))]))]))))
 theorem yU02S : Layer2Slots yU02 (lOf yU02l) 3 := Layer2Slots.ofCertE yU02R yU02sym (by decide) rfl (by decide) yU02cert (by decide)
 
-/-- `S S (S S) (S S (S (S S)) S S) S`: q = 3, ry = 10, sW = 2, sH = 1, rH = 5; route closedE, 0 template witnesses -/
+/-- `S S (S S) (S S (S (S S)) S S) S`: q = 3, ry = 10, sW = 2, sH = 1, rH = 5; route closedE, 0 template witnesses; certificate depth 10, 3 engine unfolds -/
 def yU03 : Term := app (app (app (app S S) (app S S)) (app (app (app (app S S) (app S (app S S))) S) S)) S
 def yU03sym : STerm := (.app (.app (.app (.app .S .S) (.app .S .S)) (.app (.app (.app (.app .S .S) (.app .S (.app .S .S))) .S) .S)) .S)
 def yU03l : List STerm := [(.app (.app (.app (.app (.app (.app .S (.app .S .S)) .S) .S) .S) (.app (.app (.app .S .S) (.app (.app (.app (.app .S .S) (.app .S (.app .S .S))) .S) .S)) .S)) (.var 0)), (.app (.app (.app (.app (.app (.app (.app .S .S) (.app .S (.app .S .S))) .S) .S) .S) (.var 0)) (.app (.app (.app (.app (.app (.app .S (.app .S .S)) .S) .S) .S) (.app (.app (.app .S .S) (.app (.app (.app (.app .S .S) (.app .S (.app .S .S))) .S) .S)) .S)) (.var 0))), (.var 1)]
@@ -49,7 +49,7 @@ def yU03R : Layer2Round yU03 (lOf yU03l) 3 := Layer2Round.ofSym yU03 yU03sym yU0
 def yU03cert : Cert := (.unfoldEL (.unfoldER (.peel 1 (.unfoldR [(.peel 1 (.unfoldR [(.unfoldER (.peel 0 (.unfoldR [(.peel 0 .hnfVsDiv)]))), (.peel 1 (.peel 1 (.peel 0 (.peel 0 .hnfVsDiv))))]))]))))
 theorem yU03S : Layer2Slots yU03 (lOf yU03l) 3 := Layer2Slots.ofCertE yU03R yU03sym (by decide) rfl (by decide) yU03cert (by decide)
 
-/-- `S S S S (S S (S S S (S S))) S`: q = 3, ry = 9, sW = 2, sH = 1, rH = 3; route closedE, 0 template witnesses -/
+/-- `S S S S (S S (S S S (S S))) S`: q = 3, ry = 9, sW = 2, sH = 1, rH = 3; route closedE, 0 template witnesses; certificate depth 10, 3 engine unfolds -/
 def yU04 : Term := app (app (app (app (app S S) S) S) (app (app S S) (app (app (app S S) S) (app S S)))) S
 def yU04sym : STerm := (.app (.app (.app (.app (.app .S .S) .S) .S) (.app (.app .S .S) (.app (.app (.app .S .S) .S) (.app .S .S)))) .S)
 def yU04l : List STerm := [(.app (.app (.app (.app (.app (.app .S .S) .S) (.app .S .S)) .S) (.app (.app (.app .S .S) (.app (.app .S .S) (.app (.app (.app .S .S) .S) (.app .S .S)))) .S)) (.var 0)), (.app (.app (.app (.app (.app .S .S) (.app (.app (.app .S .S) .S) (.app .S .S))) .S) (.var 0)) (.app (.app (.app (.app (.app (.app .S .S) .S) (.app .S .S)) .S) (.app (.app (.app .S .S) (.app (.app .S .S) (.app (.app (.app .S .S) .S) (.app .S .S)))) .S)) (.var 0))), (.var 1)]
@@ -58,7 +58,7 @@ def yU04R : Layer2Round yU04 (lOf yU04l) 3 := Layer2Round.ofSym yU04 yU04sym yU0
 def yU04cert : Cert := (.unfoldEL (.unfoldER (.peel 1 (.unfoldR [(.peel 1 (.unfoldR [(.unfoldER (.peel 0 (.unfoldR [(.peel 0 .hnfVsDiv)]))), (.peel 1 (.peel 1 (.peel 0 (.peel 0 .hnfVsDiv))))]))]))))
 theorem yU04S : Layer2Slots yU04 (lOf yU04l) 3 := Layer2Slots.ofCertE yU04R yU04sym (by decide) rfl (by decide) yU04cert (by decide)
 
-/-- `S S S S (S S (S (S S) S S)) S`: q = 3, ry = 9, sW = 2, sH = 1, rH = 3; route closedE, 0 template witnesses -/
+/-- `S S S S (S S (S (S S) S S)) S`: q = 3, ry = 9, sW = 2, sH = 1, rH = 3; route closedE, 0 template witnesses; certificate depth 10, 3 engine unfolds -/
 def yU05 : Term := app (app (app (app (app S S) S) S) (app (app S S) (app (app (app S (app S S)) S) S))) S
 def yU05sym : STerm := (.app (.app (.app (.app (.app .S .S) .S) .S) (.app (.app .S .S) (.app (.app (.app .S (.app .S .S)) .S) .S))) .S)
 def yU05l : List STerm := [(.app (.app (.app (.app (.app (.app .S (.app .S .S)) .S) .S) .S) (.app (.app (.app .S .S) (.app (.app .S .S) (.app (.app (.app .S (.app .S .S)) .S) .S))) .S)) (.var 0)), (.app (.app (.app (.app (.app .S .S) (.app (.app (.app .S (.app .S .S)) .S) .S)) .S) (.var 0)) (.app (.app (.app (.app (.app (.app .S (.app .S .S)) .S) .S) .S) (.app (.app (.app .S .S) (.app (.app .S .S) (.app (.app (.app .S (.app .S .S)) .S) .S))) .S)) (.var 0))), (.var 1)]
@@ -67,7 +67,7 @@ def yU05R : Layer2Round yU05 (lOf yU05l) 3 := Layer2Round.ofSym yU05 yU05sym yU0
 def yU05cert : Cert := (.unfoldEL (.unfoldER (.peel 1 (.unfoldR [(.peel 1 (.unfoldR [(.unfoldER (.peel 0 (.unfoldR [(.peel 0 .hnfVsDiv)]))), (.peel 1 (.peel 1 (.peel 0 (.peel 0 .hnfVsDiv))))]))]))))
 theorem yU05S : Layer2Slots yU05 (lOf yU05l) 3 := Layer2Slots.ofCertE yU05R yU05sym (by decide) rfl (by decide) yU05cert (by decide)
 
-/-- `S S S S (S S (S (S S) S) S) S`: q = 3, ry = 10, sW = 2, sH = 1, rH = 4; route closedE, 0 template witnesses -/
+/-- `S S S S (S S (S (S S) S) S) S`: q = 3, ry = 10, sW = 2, sH = 1, rH = 4; route closedE, 0 template witnesses; certificate depth 10, 3 engine unfolds -/
 def yU06 : Term := app (app (app (app (app S S) S) S) (app (app (app S S) (app (app S (app S S)) S)) S)) S
 def yU06sym : STerm := (.app (.app (.app (.app (.app .S .S) .S) .S) (.app (.app (.app .S .S) (.app (.app .S (.app .S .S)) .S)) .S)) .S)
 def yU06l : List STerm := [(.app (.app (.app (.app (.app (.app .S (.app .S .S)) .S) .S) .S) (.app (.app (.app .S .S) (.app (.app (.app .S .S) (.app (.app .S (.app .S .S)) .S)) .S)) .S)) (.var 0)), (.app (.app (.app (.app (.app (.app .S .S) (.app (.app .S (.app .S .S)) .S)) .S) .S) (.var 0)) (.app (.app (.app (.app (.app (.app .S (.app .S .S)) .S) .S) .S) (.app (.app (.app .S .S) (.app (.app (.app .S .S) (.app (.app .S (.app .S .S)) .S)) .S)) .S)) (.var 0))), (.var 1)]
@@ -76,7 +76,7 @@ def yU06R : Layer2Round yU06 (lOf yU06l) 3 := Layer2Round.ofSym yU06 yU06sym yU0
 def yU06cert : Cert := (.unfoldEL (.unfoldER (.peel 1 (.unfoldR [(.peel 1 (.unfoldR [(.unfoldER (.peel 0 (.unfoldR [(.peel 0 .hnfVsDiv)]))), (.peel 1 (.peel 1 (.peel 0 (.peel 0 .hnfVsDiv))))]))]))))
 theorem yU06S : Layer2Slots yU06 (lOf yU06l) 3 := Layer2Slots.ofCertE yU06R yU06sym (by decide) rfl (by decide) yU06cert (by decide)
 
-/-- `S S S S (S S (S (S S)) S S) S`: q = 3, ry = 11, sW = 2, sH = 1, rH = 5; route closedE, 0 template witnesses -/
+/-- `S S S S (S S (S (S S)) S S) S`: q = 3, ry = 11, sW = 2, sH = 1, rH = 5; route closedE, 0 template witnesses; certificate depth 10, 3 engine unfolds -/
 def yU07 : Term := app (app (app (app (app S S) S) S) (app (app (app (app S S) (app S (app S S))) S) S)) S
 def yU07sym : STerm := (.app (.app (.app (.app (.app .S .S) .S) .S) (.app (.app (.app (.app .S .S) (.app .S (.app .S .S))) .S) .S)) .S)
 def yU07l : List STerm := [(.app (.app (.app (.app (.app (.app .S (.app .S .S)) .S) .S) .S) (.app (.app (.app .S .S) (.app (.app (.app (.app .S .S) (.app .S (.app .S .S))) .S) .S)) .S)) (.var 0)), (.app (.app (.app (.app (.app (.app (.app .S .S) (.app .S (.app .S .S))) .S) .S) .S) (.var 0)) (.app (.app (.app (.app (.app (.app .S (.app .S .S)) .S) .S) .S) (.app (.app (.app .S .S) (.app (.app (.app (.app .S .S) (.app .S (.app .S .S))) .S) .S)) .S)) (.var 0))), (.var 1)]
@@ -85,7 +85,7 @@ def yU07R : Layer2Round yU07 (lOf yU07l) 3 := Layer2Round.ofSym yU07 yU07sym yU0
 def yU07cert : Cert := (.unfoldEL (.unfoldER (.peel 1 (.unfoldR [(.peel 1 (.unfoldR [(.unfoldER (.peel 0 (.unfoldR [(.peel 0 .hnfVsDiv)]))), (.peel 1 (.peel 1 (.peel 0 (.peel 0 .hnfVsDiv))))]))]))))
 theorem yU07S : Layer2Slots yU07 (lOf yU07l) 3 := Layer2Slots.ofCertE yU07R yU07sym (by decide) rfl (by decide) yU07cert (by decide)
 
-/-- `S (S S S) (S S (S (S S) S)) S S`: q = 3, ry = 11, sW = 2, sH = 1, rH = 4; route closedE, 0 template witnesses -/
+/-- `S (S S S) (S S (S (S S) S)) S S`: q = 3, ry = 11, sW = 2, sH = 1, rH = 4; route closedE, 0 template witnesses; certificate depth 10, 3 engine unfolds -/
 def yU08 : Term := app (app (app (app S (app (app S S) S)) (app (app S S) (app (app S (app S S)) S))) S) S
 def yU08sym : STerm := (.app (.app (.app (.app .S (.app (.app .S .S) .S)) (.app (.app .S .S) (.app (.app .S (.app .S .S)) .S))) .S) .S)
 def yU08l : List STerm := [(.app (.app (.app (.app (.app (.app .S (.app .S .S)) .S) .S) .S) (.app (.app (.app .S .S) (.app (.app (.app .S .S) (.app (.app .S (.app .S .S)) .S)) .S)) .S)) (.var 0)), (.app (.app (.app (.app (.app (.app .S .S) (.app (.app .S (.app .S .S)) .S)) .S) .S) (.var 0)) (.app (.app (.app (.app (.app (.app .S (.app .S .S)) .S) .S) .S) (.app (.app (.app .S .S) (.app (.app (.app .S .S) (.app (.app .S (.app .S .S)) .S)) .S)) .S)) (.var 0))), (.var 1)]
@@ -94,7 +94,7 @@ def yU08R : Layer2Round yU08 (lOf yU08l) 3 := Layer2Round.ofSym yU08 yU08sym yU0
 def yU08cert : Cert := (.unfoldEL (.unfoldER (.peel 1 (.unfoldR [(.peel 1 (.unfoldR [(.unfoldER (.peel 0 (.unfoldR [(.peel 0 .hnfVsDiv)]))), (.peel 1 (.peel 1 (.peel 0 (.peel 0 .hnfVsDiv))))]))]))))
 theorem yU08S : Layer2Slots yU08 (lOf yU08l) 3 := Layer2Slots.ofCertE yU08R yU08sym (by decide) rfl (by decide) yU08cert (by decide)
 
-/-- `S (S S S) (S S (S (S S)) S) S S`: q = 3, ry = 12, sW = 2, sH = 1, rH = 5; route closedE, 0 template witnesses -/
+/-- `S (S S S) (S S (S (S S)) S) S S`: q = 3, ry = 12, sW = 2, sH = 1, rH = 5; route closedE, 0 template witnesses; certificate depth 10, 3 engine unfolds -/
 def yU09 : Term := app (app (app (app S (app (app S S) S)) (app (app (app S S) (app S (app S S))) S)) S) S
 def yU09sym : STerm := (.app (.app (.app (.app .S (.app (.app .S .S) .S)) (.app (.app (.app .S .S) (.app .S (.app .S .S))) .S)) .S) .S)
 def yU09l : List STerm := [(.app (.app (.app (.app (.app (.app .S (.app .S .S)) .S) .S) .S) (.app (.app (.app .S .S) (.app (.app (.app (.app .S .S) (.app .S (.app .S .S))) .S) .S)) .S)) (.var 0)), (.app (.app (.app (.app (.app (.app (.app .S .S) (.app .S (.app .S .S))) .S) .S) .S) (.var 0)) (.app (.app (.app (.app (.app (.app .S (.app .S .S)) .S) .S) .S) (.app (.app (.app .S .S) (.app (.app (.app (.app .S .S) (.app .S (.app .S .S))) .S) .S)) .S)) (.var 0))), (.var 1)]
@@ -103,7 +103,7 @@ def yU09R : Layer2Round yU09 (lOf yU09l) 3 := Layer2Round.ofSym yU09 yU09sym yU0
 def yU09cert : Cert := (.unfoldEL (.unfoldER (.peel 1 (.unfoldR [(.peel 1 (.unfoldR [(.unfoldER (.peel 0 (.unfoldR [(.peel 0 .hnfVsDiv)]))), (.peel 1 (.peel 1 (.peel 0 (.peel 0 .hnfVsDiv))))]))]))))
 theorem yU09S : Layer2Slots yU09 (lOf yU09l) 3 := Layer2Slots.ofCertE yU09R yU09sym (by decide) rfl (by decide) yU09cert (by decide)
 
-/-- `S S (S S S (S (S (S (S S)))) S)`: q = 2, ry = 2, sW = 0, sH = 1, rH = 14; route closedE, 0 template witnesses -/
+/-- `S S (S S S (S (S (S (S S)))) S)`: q = 2, ry = 2, sW = 0, sH = 1, rH = 14; route closedE, 0 template witnesses; certificate depth 4, 2 engine unfolds -/
 def yU10 : Term := app (app S S) (app (app (app (app S S) S) (app S (app S (app S (app S S))))) S)
 def yU10sym : STerm := (.app (.app .S .S) (.app (.app (.app (.app .S .S) .S) (.app .S (.app .S (.app .S (.app .S .S))))) .S))
 def yU10l : List STerm := [(.var 1), (.app (.app (.app (.app (.app (.app .S .S) .S) (.app .S (.app .S (.app .S (.app .S .S))))) .S) (.var 0)) (.var 1))]
@@ -112,7 +112,7 @@ def yU10R : Layer2Round yU10 (lOf yU10l) 2 := Layer2Round.ofSym yU10 yU10sym yU1
 def yU10cert : Cert := (.peel 1 (.unfoldEL (.unfoldEL (.peel 0 .hnfVsDiv))))
 theorem yU10S : Layer2Slots yU10 (lOf yU10l) 2 := Layer2Slots.ofCertE yU10R yU10sym (by decide) rfl (by decide) yU10cert (by decide)
 
-/-- `S S (S S S (S (S (S (S S))))) S`: q = 2, ry = 3, sW = 0, sH = 1, rH = 14; route closedE, 0 template witnesses -/
+/-- `S S (S S S (S (S (S (S S))))) S`: q = 2, ry = 3, sW = 0, sH = 1, rH = 14; route closedE, 0 template witnesses; certificate depth 4, 2 engine unfolds -/
 def yU11 : Term := app (app (app S S) (app (app (app S S) S) (app S (app S (app S (app S S)))))) S
 def yU11sym : STerm := (.app (.app (.app .S .S) (.app (.app (.app .S .S) .S) (.app .S (.app .S (.app .S (.app .S .S)))))) .S)
 def yU11l : List STerm := [(.var 1), (.app (.app (.app (.app (.app (.app .S .S) .S) (.app .S (.app .S (.app .S (.app .S .S))))) .S) (.var 0)) (.var 1))]
@@ -121,7 +121,7 @@ def yU11R : Layer2Round yU11 (lOf yU11l) 2 := Layer2Round.ofSym yU11 yU11sym yU1
 def yU11cert : Cert := (.peel 1 (.unfoldEL (.unfoldEL (.peel 0 .hnfVsDiv))))
 theorem yU11S : Layer2Slots yU11 (lOf yU11l) 2 := Layer2Slots.ofCertE yU11R yU11sym (by decide) rfl (by decide) yU11cert (by decide)
 
-/-- `S S (S S (S (S S)) (S S S) (S S))`: q = 2, ry = 2, sW = 0, sH = 1, rH = 19; route closedE, 0 template witnesses -/
+/-- `S S (S S (S (S S)) (S S S) (S S))`: q = 2, ry = 2, sW = 0, sH = 1, rH = 19; route closedE, 0 template witnesses; certificate depth 4, 2 engine unfolds -/
 def yU12 : Term := app (app S S) (app (app (app (app S S) (app S (app S S))) (app (app S S) S)) (app S S))
 def yU12sym : STerm := (.app (.app .S .S) (.app (.app (.app (.app .S .S) (.app .S (.app .S .S))) (.app (.app .S .S) .S)) (.app .S .S)))
 def yU12l : List STerm := [(.var 1), (.app (.app (.app (.app (.app (.app .S .S) (.app .S (.app .S .S))) (.app (.app .S .S) .S)) (.app .S .S)) (.var 0)) (.var 1))]
@@ -130,7 +130,7 @@ def yU12R : Layer2Round yU12 (lOf yU12l) 2 := Layer2Round.ofSym yU12 yU12sym yU1
 def yU12cert : Cert := (.peel 1 (.unfoldEL (.unfoldEL (.peel 0 .hnfVsDiv))))
 theorem yU12S : Layer2Slots yU12 (lOf yU12l) 2 := Layer2Slots.ofCertE yU12R yU12sym (by decide) rfl (by decide) yU12cert (by decide)
 
-/-- `S S (S S S (S S (S (S (S S)))) S)`: q = 2, ry = 2, sW = 0, sH = 1, rH = 8; route closedE, 0 template witnesses -/
+/-- `S S (S S S (S S (S (S (S S)))) S)`: q = 2, ry = 2, sW = 0, sH = 1, rH = 8; route closedE, 0 template witnesses; certificate depth 3, 1 engine unfold -/
 def yU13 : Term := app (app S S) (app (app (app (app S S) S) (app (app S S) (app S (app S (app S S))))) S)
 def yU13sym : STerm := (.app (.app .S .S) (.app (.app (.app (.app .S .S) .S) (.app (.app .S .S) (.app .S (.app .S (.app .S .S))))) .S))
 def yU13l : List STerm := [(.var 1), (.app (.app (.app (.app (.app (.app .S .S) .S) (.app (.app .S .S) (.app .S (.app .S (.app .S .S))))) .S) (.var 0)) (.var 1))]
@@ -139,7 +139,7 @@ def yU13R : Layer2Round yU13 (lOf yU13l) 2 := Layer2Round.ofSym yU13 yU13sym yU1
 def yU13cert : Cert := (.peel 1 (.unfoldEL (.peel 0 .hnfVsDiv)))
 theorem yU13S : Layer2Slots yU13 (lOf yU13l) 2 := Layer2Slots.ofCertE yU13R yU13sym (by decide) rfl (by decide) yU13cert (by decide)
 
-/-- `S S (S S S (S S (S (S (S S))))) S`: q = 2, ry = 3, sW = 0, sH = 1, rH = 8; route closedE, 0 template witnesses -/
+/-- `S S (S S S (S S (S (S (S S))))) S`: q = 2, ry = 3, sW = 0, sH = 1, rH = 8; route closedE, 0 template witnesses; certificate depth 3, 1 engine unfold -/
 def yU14 : Term := app (app (app S S) (app (app (app S S) S) (app (app S S) (app S (app S (app S S)))))) S
 def yU14sym : STerm := (.app (.app (.app .S .S) (.app (.app (.app .S .S) .S) (.app (.app .S .S) (.app .S (.app .S (.app .S .S)))))) .S)
 def yU14l : List STerm := [(.var 1), (.app (.app (.app (.app (.app (.app .S .S) .S) (.app (.app .S .S) (.app .S (.app .S (.app .S .S))))) .S) (.var 0)) (.var 1))]
