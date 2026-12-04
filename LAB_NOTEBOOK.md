@@ -9757,8 +9757,8 @@ separation stands; `stage425_pairs16w40_4m.out`).
   23 of 23, M 14, X 4; 6 need no template witness; 63 witness uses, `|Ts|` 2–3, `N` 14–31, `n₀` 3–96.
 - Lean (Task 2): `Certificates.lean` +55 lines (`saw2cS`, `wbaseRight1`, `wbaseRight1_subst`, `ofWCertClosed`,
   `ofWCertClosedD`; checker untouched); generated `Universality/Sawtooth2Closed.lean` (68 lines): `yC00S`–`yC03S`
-  (`i437` 202, 204, 35, 103) by `decide`, none dropped; heaviest witness `yC03` (`|Ts|` 3, `N` 31, `n₀` 96; ties
-  `yC02` on `|Ts| × N` 93, wins on `n₀`); leaf mutant of `yC00` rejected. File 2.4 s, 852 MB; full build 124 jobs,
+  (`i437` 202, 204, 35, 103) by `decide`, none dropped; heaviest witness `yC03` (`|Ts|` 3, `N` 31, `n₀` 96; 33 witness
+  uses over 11 `y` tie on `|Ts| × N` 93; 103 has the largest `n₀` (96; next 94, `i437` 50 and 102)); leaf mutant of `yC00` rejected. File 2.4 s, 852 MB; full build 124 jobs,
   40.3 s, 2.02 GB. `Audit.lean`: Stage 439 block, 7 pins `[propext, Quot.sound]`.
 - Census through 12 leaves (`census 12`, run once, appended to `stage439_closed.out`): `ok:templates` 384 (n = 10 / 11 / 12: 11 / 66 / 307) — 32,918 covered (99.45 %), 183 uncertified (0 / 22 / 161); the other classes unchanged (26,985 / 5,315 / 69 / 165; 12 / 13,449 / 28,353 / 7,582 / 3). 1,753 s, 428 MB.
 - Write-up (Task 3): three parked review Minors fixed (comment-only): `ofWCertClosedD`'s doc comment ("instantiated

@@ -3,8 +3,8 @@
 -- (Layer2Slots.ofWCertClosed: the pair wbaseLeft / wbaseRight1, W(1, y, Z') stated as the closed S S c y Z', no
 -- W-atom, so no height alternative), in this order: yC00 = i437 202 (q = 2, no template witness — one of the 6 of
 -- the 41 certified by the Stage 434 rules alone), yC01 = i437 204 (q = 2, one witness), yC02 = i437 35 (q = 5,
--- three witnesses), yC03 = i437 103 (q = 5, the heaviest witness of the 41: |Ts| = 3, N = 31, n₀ = 96; yC02 ties
--- with it on |Ts| × N = 93, and yC03 wins the tie-break on n₀, 96 vs 84). Every
+-- three witnesses), yC03 = i437 103 (q = 5, the heaviest witness of the 41: |Ts| = 3, N = 31, n₀ = 96; 33 witness
+-- uses over 11 y tie at |Ts| × N = 93; 103 has the largest n₀ (96; next 94, i437 50 and 102)). Every
 -- witness's template set is re-checked by checkTemplates inside eKind, by decide. The closing example (added by
 -- hand) is yC00's certificate with its leaf hnfVsDiv replaced by arity, rejected.
 import CombinatorCalculusPlayground.Universality.Certificates

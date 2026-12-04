@@ -59,5 +59,21 @@ def test_rerun224_output_path(tmp_path):
     lst.write_text(lines[0])
     before = [open(p, 'rb').read() for p in (T.RERUN, os.path.join(HERE, 'stage438_rerun235.jsonl'))]
     T.rerun567(0, str(lst), str(out))
-    assert out.exists() and [open(p, 'rb').read() for p in (T.RERUN, os.path.join(HERE, 'stage438_rerun235.jsonl'))] == before
+    after = [open(p, 'rb').read() for p in (T.RERUN, os.path.join(HERE, 'stage438_rerun235.jsonl'))]
+    assert out.exists() and after == before
     assert json.loads(out.read_text())['i437'] == 0   # the 224 list's first y is Stage 437's i 0
+
+def _swap_leaf(c, old, new):
+    if c[0] == old:
+        return (new,)
+    if c[0] == 'peel':
+        return c[:2] + (_swap_leaf(c[2], old, new),) + c[3:]
+    raise AssertionError(c[0])
+
+def test_closed_route_rejects_mutant_and_old_pair():
+    ysym = C.sym_parse(Y202)
+    r = T.certify3(Y202)
+    mutant = _swap_leaf(r['cert'], 'hnfVsDiv', 'arity')
+    assert mutant != r['cert'] and not T.check_route(Y202, dict(r, cert=mutant))
+    _, lsym = C.sym_round(Y202)
+    assert not T.check_cert([], len(lsym), ysym, lsym, T.CERT_FUEL, W.wbase_left(ysym), 'v3', r['cert'])

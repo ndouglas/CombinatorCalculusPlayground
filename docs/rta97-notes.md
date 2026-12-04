@@ -1974,7 +1974,7 @@ theorems; no term of rows 12–16 changes status; RTA #97, C30 and C31 remain op
 | class | `y` | blocker | status |
 |---|---|---|---|
 | E: extraction fails on a tower-regular sub-engine | 11 | linked heights (7) / the template cap (4) | **done** (this stage) |
-| W + N: every side witnessed (22), or no oracle call (1) | 23 | Z- vs Z′-headed engine pairs (`div:v0` vs `div:v1`) on the `q = 2` direct route, `D = []` | rank 2 |
+| W + N: every side witnessed (22), or no oracle call (1) (superseded by Stage 439, §32: the 23 are the closed W-base route's) | 23 | Z- vs Z′-headed engine pairs (`div:v0` vs `div:v1`) on the `q = 2` direct route, `D = []` | rank 2 |
 | X + M: a non-regular sub-engine | 201 | duplicating context towers, two height parameters with an order constraint `k ≤ b` | rank 3 |
 
 **Next stages (recorded 2026-12-03; replaces the queue of §30; rank 2 done by Stage 439 under a corrected diagnosis —
@@ -2079,7 +2079,7 @@ path; six of the 41 (120, 121, 202, 205, 229, 230) need no template witness at a
 **The kernel check** (`Sawtooth2Closed.lean`, 68 lines, emitted by `emit-examples --prefix yC`, header and mutant edited
 by hand; **kernel-checked**): `yC00S` (`i437` 202, `q = 2`, no witness, depth 7), `yC01S` (204, `q = 2`, one witness
 `(2, 19, 25)`), `yC02S` (35, `q = 5`, three witnesses), `yC03S` (103, `q = 5`, the heaviest witness of the 41, `|Ts|` 3,
-`N` 31, `n₀` 96 — `yC02` ties on `|Ts| × N` = 93, `yC03` wins on `n₀`), all by `Layer2Slots.ofWCertClosed … (by decide)`,
+`N` 31, `n₀` 96 — 33 witness uses over 11 `y` tie at `|Ts| × N` = 93; 103 has the largest `n₀` (96; next 94, `i437` 50 and 102)), all by `Layer2Slots.ofWCertClosed … (by decide)`,
 none dropped, `maxRecDepth` 8000. Mutant: `yC00`'s certificate with its leaf `hnfVsDiv` replaced by `arity` is
 rejected (`checkCert … = false` by `decide`). Build: the file in 2.4 s, peak RSS 852 MB; full `lake build` 124 jobs.
 

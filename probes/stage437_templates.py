@@ -1295,23 +1295,26 @@ class Timeout(Exception):
 def _alarm(sig, frm):
     raise Timeout()
 
+def _cert_children(c):
+    """the sub-certificates of c: [] for a known leaf rule, ValueError on an unknown tag"""
+    if c[0] in ('peel', 'hnfArg', 'epeel'):
+        return [c[2]]
+    if c[0] in ('unfoldL', 'unfoldR'):
+        return list(c[1])
+    if c[0] in ('arity', 'hnfVsDiv', 'ehnfVsDiv', 'engShift'):
+        return []
+    raise ValueError(f"unknown certificate tag {c[0]!r}")
+
 def cert_depth(c):
     """the nesting depth of a certificate (leaf rules 0)"""
-    if c[0] in ('peel', 'hnfArg', 'epeel'):
-        return 1 + cert_depth(c[2])
-    if c[0] in ('unfoldL', 'unfoldR'):
-        return 1 + max(cert_depth(k) for k in c[1])
-    return 0
+    return 1 + max(map(cert_depth, ch)) if (ch := _cert_children(c)) else 0
 
 def cert_tags(c, acc=None):
     """the sorted distinct rule tags of a certificate"""
     acc = set() if acc is None else acc
     acc.add(c[0])
-    if c[0] in ('peel', 'hnfArg', 'epeel'):
-        cert_tags(c[2], acc)
-    elif c[0] in ('unfoldL', 'unfoldR'):
-        for k in c[1]:
-            cert_tags(k, acc)
+    for k in _cert_children(c):
+        cert_tags(k, acc)
     return sorted(acc)
 
 def wit_summary(w):
