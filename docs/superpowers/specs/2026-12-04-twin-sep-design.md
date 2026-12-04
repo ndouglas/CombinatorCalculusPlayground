@@ -62,7 +62,7 @@ reducts).
 - Not C32, not C30; no residual tracking; no general exposure lemma.
 - No change to `Twins.lean`, `Sawtooth2.lean`, `Certificates.lean` beyond nothing (new module only; the `Layer2Round` instances
   live in the new module); no extension of the H8 search.
-- No claim that the family is "the" obstruction to C30; it is the first proved instance of unbounded-depth separation.
+- No claim that the family is "the" obstruction to C30; it is the first proved separation of a family whose INF-agreement depth grows without bound (that growth is the G7 scratch law; the theorem is non-convertibility).
 
 ## Constraints
 

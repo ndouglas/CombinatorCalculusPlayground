@@ -9888,7 +9888,7 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Design `docs/superpowers/specs/2026-12-04-twin-sep-design.md` (the (G7) spike §B–§C; the (H8) C31 search committed
   verbatim as `docs/rta97-h8-spike-2026-12-04.md`; prototypes under `probes/prototypes/stage443/`; Python-only
   scratch). Branch `twin-sep` on `main` f4364dc. Why: C30 needs finite separations through arbitrarily deep INF
-  agreement; G7 measured the first natural family with unbounded agreement depth (the sawtooth on the P1 twins, depth
+  agreement; G7 measured (scratch, to `b ≤ 6`) the first natural family whose agreement depth grows without bound (the sawtooth on the P1 twins, depth
   `b + 3 + [j = 0]`), and nothing of that kind had been machine-checked.
 - Probe (Task 1): `probes/stage443_twinsep.py`, `test_stage443_twinsep.py` (10 tests, 2.3 s, 98 MB),
   `stage443_chain.out`. The chain derived and checked on real terms for `j ≤ 3`, `b ≤ 6` (28 pairs, 214,298 real head
