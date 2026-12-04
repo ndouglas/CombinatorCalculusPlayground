@@ -2398,7 +2398,7 @@ a statement about every admissible valuation of a growing table, not about two f
 `stage441_rerun15.jsonl`, `stage441_unfold.out` (headings and census totals hand-written). No `sorry`, no
 `native_decide`, no `Classical`.
 
-## 35. Twins: the open content restated, and the first proof content on the C30 side (Stage 442)
+## 35. Twins: the open content restated, and the first proof content toward closing the twin route (Stage 442)
 
 Sources: the (F6) reconnaissance and the (G7) spike (`docs/rta97-f6-recon-2026-12-04.md`,
 `docs/rta97-g7-spike-2026-12-04.md`, committed verbatim). Every figure below that is not a named theorem is
@@ -2446,7 +2446,7 @@ slot reaches `Z`) are genuine engine families no theorem covers. 3-leaf-layer en
 **(2) The twin finding, and what this stage proves.** F6 found the only known *source* of C30-relevant pairs:
 **twins**, distinct S normal forms `y₁ ≠ y₂` with `y₁ v ⟶* N ⟵* y₂ v`, hence `y₁ a ~ y₂ a` for every `a`, so
 `C[y₁]`, `C[y₂]` differ only through unapplied occurrences (the only known source, not a proved only route). Through
-12 leaves there is exactly one pair, **P1** `y₁ = S (S (S S) S) (S S S)` (8), `y₂ = S (S S (S S S)) (S (S S S) S)`
+12 leaves there is exactly one pair among the `S a b` normal forms whose `y v` normalises (F6/G7, scratch); the non-normalising candidates were all separated at ≤ 9 lazy nodes, with 255 terms undetermined at the node cap (11 of them at 12 leaves): **P1** `y₁ = S (S (S S) S) (S S S)` (8), `y₂ = S (S S (S S S)) (S (S S S) S)`
 (11). G7 (scratch) found 9 classes ≤ 14 leaves, all pairs, all with a `v`-headed common normal form: primitive P1
 (≤ 12), P2 and P4 (13), P3 (14), and five derived from P1 (`S S P1`, `S P1 S`, `S (S S) P1`, `S P1 (S S)`,
 `S (S P1) S`). A twin-built C30 counterexample would be a head-divergent `C[y]` whose engine holds an unapplied twin

@@ -1,4 +1,4 @@
-# Stage 442: Twins — the first machine-checked content on the C30 side (design)
+# Stage 442: Twins — the first machine-checked content about pairs of distinct terms on the C30 side (twins) (design)
 
 Status: implemented (Stage 442, branch `twins` on `main` 5e42fd8; Tasks 1–3 done; write-up notes §35, C32 registered
 as a conjecture; P1 pinned, P2–P4 proved but unpinned; branch (a) of C32 proved for syntactic applied-hole contexts
@@ -14,8 +14,7 @@ holds — *equal infinitary normal forms imply convertibility* — together with
 normal forms; the sawtooth campaign (Stages 431–441) closed only the recurrence route to a C30 counterexample for one
 engine family and added no proof content to C30 itself. The F6 reconnaissance found the only known *source* of
 C30-relevant pairs: **twins**, distinct S normal forms `y₁ ≠ y₂` that behave identically under application —
-`y₁ v ⟶* N ⟵* y₂ v` for an inert `v`, so `y₁ z ~ y₂ z` for every closed `z`. Among all S normal forms with ≤ 12
-leaves there is exactly one twin pair,
+`y₁ v ⟶* N ⟵* y₂ v` for an inert `v`, so `y₁ z ~ y₂ z` for every closed `z`. Through 12 leaves there is exactly one pair among the `S a b` normal forms whose `y v` normalises (F6/G7, scratch); the non-normalising candidates were all separated at ≤ 9 lazy nodes, with 255 terms undetermined at the node cap (11 of them at 12 leaves),
 
     y₁ = S (S (S S) S) (S S S)          (8 leaves)
     y₂ = S (S S (S S S)) (S (S S S) S)  (11 leaves)

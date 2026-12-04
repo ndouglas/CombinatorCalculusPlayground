@@ -9854,7 +9854,7 @@ separation stands; `stage425_pairs16w40_4m.out`).
   `6874480` twin; `7038584` spec ruling; `e96a1d4`, `6108b21` fix rounds; `030fc04` Sawtooth2Unfold; `0ada042`
   censuses. Write-up: notes §34 (marker in §33), CONJECTURES, STATUS, spec Status.
 
-## 2026-12-04 — Stage 442: twins (the first machine-checked content on the C30 side; C32 registered)
+## 2026-12-04 — Stage 442: twins (the first machine-checked content about pairs of distinct terms on the C30 side (twins); C32 registered)
 
 - Design `docs/superpowers/specs/2026-12-04-twins-design.md` (the (F6) reconnaissance and the (G7) spike, committed
   verbatim as `docs/rta97-f6-recon-2026-12-04.md`, `docs/rta97-g7-spike-2026-12-04.md`; prototypes under

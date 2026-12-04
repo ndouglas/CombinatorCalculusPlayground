@@ -11197,7 +11197,7 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    and the 188 template-only `y` at scale; the 13-leaf census on lefford (69,138 round-property `y`). The general
    C30/C31 remain open. Notes §34.
 
-### Stage 442: TWINS — THE FIRST MACHINE-CHECKED CONTENT ON THE C30 SIDE; C32 (TWIN RIGIDITY / EXPOSURE LEMMA) REGISTERED
+### Stage 442: TWINS — THE FIRST MACHINE-CHECKED CONTENT ABOUT PAIRS OF DISTINCT TERMS ON THE C30 SIDE; C32 (TWIN RIGIDITY / EXPOSURE LEMMA) REGISTERED
 
  · Sources: the (F6) strategic reconnaissance and the (G7) twin-search spike (`docs/rta97-f6-recon-2026-12-04.md`,
    `docs/rta97-g7-spike-2026-12-04.md`, committed verbatim; scripts under `probes/prototypes/stage442/`). Every figure
@@ -11205,8 +11205,10 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    kernel-checked.
  · **Twins.** Distinct S normal forms `y₁ ≠ y₂` with `y₁ v ⟶* N ⟵* y₂ v` for an inert atom `v`; reduction is stable
    under substitution, so `y₁ a ~ y₂ a` for every closed `a`, and `C[y₁]`, `C[y₂]` can differ only through
-   **unapplied** occurrences. Among all S normal forms with ≤ 12 leaves there is exactly one twin pair (F6, G7 §A;
-   re-measured to ≤ 11 leaves by the committed probe): **P1** `y₁ = S (S (S S) S) (S S S)` (8 leaves),
+   **unapplied** occurrences. Through 12 leaves there is exactly one pair among the `S a b` normal forms whose `y v` normalises (F6/G7, scratch); the non-normalising candidates were all separated at ≤ 9 lazy nodes, with 255 terms undetermined at the node cap (11 of them at 12 leaves) (F6, G7 §A;
+   the committed probe re-measures to ≤ 11 leaves, covers only `y v` that normalise within 3,000 steps / 20,000 leaves and
+   silently drops the rest — measured drops 5 / 19 / 85 / 323 at exactly 10 / 11 / 12 / 13 leaves; `twin_census` now
+   returns the count): **P1** `y₁ = S (S (S S) S) (S S S)` (8 leaves),
    `y₂ = S (S S (S S S)) (S (S S S) S)` (11 leaves). Twins are the only *known* source of C30-relevant pairs; nothing
    says they are the only route to a C30 counterexample.
  · **THEOREMS** (`Universality/Twins.lean`; Stage 442 pins in `Audit.lean`; no `sorry`, `native_decide`,
@@ -11220,7 +11222,7 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    generalisation is not proved). Also proved, **not pinned in Audit**: the analogues `twinP{2,3,4}_app_joinable`,
    `twinP{2,3,4}_ne` for the three other primitive pairs P2–P4 (literals as in G7 §A). Correction to G7 §A: the common
    normal form is `v A B` for P1, P2 and `v A B C` for P3 **and** P4 (G7 names only P4).
- · Probe `probes/stage442_twins.py` (+ `test_stage442_twins.py`, 7 tests): recomputes `twinN` and checks it against the
+ · Probe `probes/stage442_twins.py` (+ `test_stage442_twins.py`, 9 tests; the census covers only `y v` that normalise within the caps and drops the rest, 5 / 24 dropped cumulative at ≤ 10 / ≤ 11 leaves): recomputes `twinN` and checks it against the
    Lean literal; twin census over `S a b` normal forms: ≤ 10 leaves none, ≤ 11 exactly {P1} (tests), ≤ 13 the five
    pairs P1, P2, P4, `S S P1`, `S P1 S` (scratch run, matches G7 §A); applied-hole contexts join, unapplied ones
    separate (twin-only evidence for `twin_fill_joinable` and the E0 exposure).
@@ -11255,8 +11257,7 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    - In all: **12,806 exposures, 12,794 verified on real terms**; 68 + 1 undetermined; **no pair agrees deeply and
      fails to join**.
    - Exposure shapes (G7 taxonomy): **E0 5,171** (646 engines + 4,525 contexts), **E1 6,775** (212 + 6,563), **E2 855**
-     (332 + 523), + 5 engine exposures not classified by the taxonomy run (the sawtooth law's exposures have the E2
-     shape `S S □`). No other shape; every exposure starts at a permanent item.
+     (332 + 523), + 5 engine exposures not classified by the taxonomy run. No other shape; every exposure starts at a permanent item.
    - **The sawtooth depth law** (j ≤ 3, b ≤ 4, and j = 0, b ≤ 6 for P1; all four pairs; every case verified on the
      real terms): `F(j,b,y₁)` and `F(j,b,y₂)` are INF-separated at depth exactly `b + 3 + [j = 0]` (P1, P3) or
      `b + 4 + [j = 0]` (P2, P4), at the normal form `S (S S y) (S (S S y))` (the `W(0) = c y Z` reset). Finite for
