@@ -1,0 +1,46 @@
+# [hand-written heading] Stage 441: the 15 y Stage 440 left uncovered (probes/stage441_list15.txt = the non-ok rows of
+# probes/stage440_rerun183.jsonl, i437 order), re-run by
+#   timeout 600 python3 probes/stage437_templates.py rerun567 0 probes/stage441_list15.txt probes/stage441_rerun15.jsonl
+# (one chunk, 60 s per y; certify3 = certify2, then the template chain shift / direct / closed / closedE / layers /
+# wlayers, the first pass without the ctx fallback).  Result: 15 of 15 ok, all via closedE (Layer2Slots.ofCertE), at
+# FUEL_E = 12 (unchanged); peak RSS 119 MB; seconds per y 0.70-1.06, except i437 293 37.29 (its direct / closed
+# searches extract 214 template witnesses before closedE runs).  Twin-only figures: nothing here is kernel-checked.
+# Per y below: depth (= the Lean fuel used, cert_depth), engine unfolds (total, most on one branch), template
+# witnesses, search_e nodes of the closedE call, seconds (the whole certify3), then the certificate as the Lean
+# literal (witnesses named w0, w1).  Rule tags: q = 3 (ten y, one certificate): hnfVsDiv, peel, unfoldEL, unfoldER,
+# unfoldR (the inner unfoldR has both W alternatives, zero tower and successor -- the spike's "both alternatives of
+# W(m)"); q = 2: hnfVsDiv, peel, unfoldEL (i437 293: ehnfVsDiv, epeel, peel, unfoldEL).  Depth: max 10 (q = 3), 3-4
+# (q = 2).  i437 293 also has a witness-free closedE certificate (search_e with WITNESSES off, the census-e mode):
+#   (.peel 1 (.unfoldEL (.unfoldEL (.peel 0 .hnfVsDiv))))  -- depth 4; the chain's search tries epeel first.
+# [end of hand-written heading; the lines below are the output of a scratch script printing certify3's closedE
+# certificate per row of probes/stage441_rerun15.jsonl, each re-checked by check_route]
+i437  71 q=3 depth 10 unfolds 3 (branch max 3) witnesses 0 nodes 18853 sec   0.73  S S (S S) (S S (S S S (S S))) S
+    (.unfoldEL (.unfoldER (.peel 1 (.unfoldR [(.peel 1 (.unfoldR [(.unfoldER (.peel 0 (.unfoldR [(.peel 0 .hnfVsDiv)]))), (.peel 1 (.peel 1 (.peel 0 (.peel 0 .hnfVsDiv))))]))]))))
+i437  72 q=3 depth 10 unfolds 3 (branch max 3) witnesses 0 nodes 18853 sec   0.72  S S (S S) (S S (S (S S) S S)) S
+    (.unfoldEL (.unfoldER (.peel 1 (.unfoldR [(.peel 1 (.unfoldR [(.unfoldER (.peel 0 (.unfoldR [(.peel 0 .hnfVsDiv)]))), (.peel 1 (.peel 1 (.peel 0 (.peel 0 .hnfVsDiv))))]))]))))
+i437  73 q=3 depth 10 unfolds 3 (branch max 3) witnesses 0 nodes 18853 sec   0.73  S S (S S) (S S (S (S S) S) S) S
+    (.unfoldEL (.unfoldER (.peel 1 (.unfoldR [(.peel 1 (.unfoldR [(.unfoldER (.peel 0 (.unfoldR [(.peel 0 .hnfVsDiv)]))), (.peel 1 (.peel 1 (.peel 0 (.peel 0 .hnfVsDiv))))]))]))))
+i437  74 q=3 depth 10 unfolds 3 (branch max 3) witnesses 0 nodes 18853 sec   0.71  S S (S S) (S S (S (S S)) S S) S
+    (.unfoldEL (.unfoldER (.peel 1 (.unfoldR [(.peel 1 (.unfoldR [(.unfoldER (.peel 0 (.unfoldR [(.peel 0 .hnfVsDiv)]))), (.peel 1 (.peel 1 (.peel 0 (.peel 0 .hnfVsDiv))))]))]))))
+i437  80 q=3 depth 10 unfolds 3 (branch max 3) witnesses 0 nodes 18853 sec   0.72  S S S S (S S (S S S (S S))) S
+    (.unfoldEL (.unfoldER (.peel 1 (.unfoldR [(.peel 1 (.unfoldR [(.unfoldER (.peel 0 (.unfoldR [(.peel 0 .hnfVsDiv)]))), (.peel 1 (.peel 1 (.peel 0 (.peel 0 .hnfVsDiv))))]))]))))
+i437  81 q=3 depth 10 unfolds 3 (branch max 3) witnesses 0 nodes 18853 sec   0.73  S S S S (S S (S (S S) S S)) S
+    (.unfoldEL (.unfoldER (.peel 1 (.unfoldR [(.peel 1 (.unfoldR [(.unfoldER (.peel 0 (.unfoldR [(.peel 0 .hnfVsDiv)]))), (.peel 1 (.peel 1 (.peel 0 (.peel 0 .hnfVsDiv))))]))]))))
+i437  82 q=3 depth 10 unfolds 3 (branch max 3) witnesses 0 nodes 18853 sec   0.71  S S S S (S S (S (S S) S) S) S
+    (.unfoldEL (.unfoldER (.peel 1 (.unfoldR [(.peel 1 (.unfoldR [(.unfoldER (.peel 0 (.unfoldR [(.peel 0 .hnfVsDiv)]))), (.peel 1 (.peel 1 (.peel 0 (.peel 0 .hnfVsDiv))))]))]))))
+i437  83 q=3 depth 10 unfolds 3 (branch max 3) witnesses 0 nodes 18853 sec   0.70  S S S S (S S (S (S S)) S S) S
+    (.unfoldEL (.unfoldER (.peel 1 (.unfoldR [(.peel 1 (.unfoldR [(.unfoldER (.peel 0 (.unfoldR [(.peel 0 .hnfVsDiv)]))), (.peel 1 (.peel 1 (.peel 0 (.peel 0 .hnfVsDiv))))]))]))))
+i437 107 q=3 depth 10 unfolds 3 (branch max 3) witnesses 0 nodes 18853 sec   0.76  S (S S S) (S S (S (S S) S)) S S
+    (.unfoldEL (.unfoldER (.peel 1 (.unfoldR [(.peel 1 (.unfoldR [(.unfoldER (.peel 0 (.unfoldR [(.peel 0 .hnfVsDiv)]))), (.peel 1 (.peel 1 (.peel 0 (.peel 0 .hnfVsDiv))))]))]))))
+i437 108 q=3 depth 10 unfolds 3 (branch max 3) witnesses 0 nodes 18853 sec   0.72  S (S S S) (S S (S (S S)) S) S S
+    (.unfoldEL (.unfoldER (.peel 1 (.unfoldR [(.peel 1 (.unfoldR [(.unfoldER (.peel 0 (.unfoldR [(.peel 0 .hnfVsDiv)]))), (.peel 1 (.peel 1 (.peel 0 (.peel 0 .hnfVsDiv))))]))]))))
+i437 140 q=2 depth  4 unfolds 2 (branch max 2) witnesses 0 nodes 169 sec   1.06  S S (S S S (S (S (S (S S)))) S)
+    (.peel 1 (.unfoldEL (.unfoldEL (.peel 0 .hnfVsDiv))))
+i437 161 q=2 depth  4 unfolds 2 (branch max 2) witnesses 0 nodes 169 sec   1.06  S S (S S S (S (S (S (S S))))) S
+    (.peel 1 (.unfoldEL (.unfoldEL (.peel 0 .hnfVsDiv))))
+i437 293 q=2 depth  4 unfolds 1 (branch max 1) witnesses 2 nodes 173 sec  37.29  S S (S S (S (S S)) (S S S) (S S))
+    (.peel 1 (.unfoldEL (.peel 1 (.epeel 0 (.ehnfVsDiv w0) none (some w1)))))
+i437 341 q=2 depth  3 unfolds 1 (branch max 1) witnesses 0 nodes 52 sec   1.03  S S (S S S (S S (S (S (S S)))) S)
+    (.peel 1 (.unfoldEL (.peel 0 .hnfVsDiv)))
+i437 432 q=2 depth  3 unfolds 1 (branch max 1) witnesses 0 nodes 52 sec   1.03  S S (S S S (S S (S (S (S S))))) S
+    (.peel 1 (.unfoldEL (.peel 0 .hnfVsDiv)))
