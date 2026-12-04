@@ -38,9 +38,10 @@ aligned checker, witness pipeline), kernel-checked instances within a measured `
    - A reserved hole index `box : Nat` (the context hole `□`). Ruled: `box := 1000`. Well-formedness
      (`wfTemplateC`) requires: `S`-headed core; distinct table keys (each entry the first for its key); every
      variable index of the core, of every base and of every table key `< box`; `□` occurs in no base and not in the
-     core; and (so that fresh indices stay below `box`) `freshIdxC t tab := max 1 (freshIdx t tab)` is used, with
-     the run refusing a split whose fresh index would reach `box` (a `decide`-able guard; the soundness theorem does
-     not need it, the instance proofs never hit it).
+     core; and (so that fresh indices stay below `box`) the fresh index is one above every index of the term and the table
+     **other than `box`** (`freshIdxC`; the spec's first formula `max 1 (freshIdx t tab)` was wrong: the contexts
+     contain `.var box`, so it always returned ≥ 1001 — ruled in Task 1), with the run refusing a split whose fresh
+     index would reach `box` (a `decide`-able guard, which the soundness proof does use).
    - `structure TemplateC where core : STerm; tows : List (Nat × STerm × STerm)` — entries `(h, C, b)`: hole `h`,
      context `C` (may contain `.var box` any number of times), base `b`.
    - `def upd (ρ : Nat → Term) (i : Nat) (v : Term) : Nat → Term := fun j => if j = i then v else ρ j`;
