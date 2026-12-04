@@ -955,6 +955,45 @@ theorem Layer2Slots.ofWCert {y : Term} {lsym : List STerm} {q : Nat} (hR : Layer
     rw [wbaseLeft_subst hy hy'] at hn
     exact hn ((Joinable.of_steps (saw2W_zero y _).steps).symm.trans h)
 
+/-! ## The closed W-base pair (Stage 439)
+
+`ofWCert` refutes `wbaseLeft ysym` against the height-generic W-atom `var 3`, whose unfolding makes
+`wAlts` list both the base (`B' = 1`) and the succ (`B' ≥ 2`) alternative, although the theorem only
+uses `B' = 1`. Stating the right term as the closed `W(1, y, Z') = S S c y Z'` (`wbaseRight1`) removes
+the W-atom: `sKind` unfolds it symbolically and no height alternative arises
+(`docs/rta97-notes.md` §32). -/
+
+/-- The symbolic `c = S (S S) (S S)` (`saw2c`). -/
+def saw2cS : STerm := .app (.app .S (.app .S .S)) (.app .S .S)
+
+/-- The W-base right term as a closed term: `W(1, y, Z') = S S c y Z'` at `Z' = var 1` (Stage 439). No
+W-atom occurs, so `sKind` unfolds it and no height alternative arises. -/
+def wbaseRight1 (ysym : STerm) : STerm := .app (.app (.app (.app .S .S) saw2cS) ysym) (.var 1)
+
+/-- The closed W-base right term instantiates under any `σc` to `W(1, y, Z')`. -/
+theorem wbaseRight1_subst {y : Term} {ysym : STerm} (hy : ysym.maxVar = 0)
+    (hy' : subst (fun _ => S) ysym = y) (b b' : Nat) (Z Z' : Term) :
+    subst (σc y b b' Z Z') (wbaseRight1 ysym) = saw2W 1 y Z' := by
+  have hc : subst (σc y b b' Z Z') ysym = y := (subst_closed hy _ _).trans hy'
+  simp only [wbaseRight1, saw2cS, subst, hc, σc, saw2W, tower2, saw2c]
+
+/-- **`Layer2Slots` from a closed W-base certificate** (any `q`, Stage 439): `c` refutes `wbaseLeft ysym`,
+the head reduct of `W(0, y, Z)`, against the closed `wbaseRight1 ysym = W(1, y, Z')` — the argument of
+`Layer2Slots.ofWCert` with one more substitution equation (`wbaseRight1_subst`); no W-atom, so the
+certificate never meets the succ height alternative (`docs/rta97-notes.md` §32). -/
+theorem Layer2Slots.ofWCertClosed {y : Term} {lsym : List STerm} {q : Nat}
+    (hR : Layer2Round y (lOf lsym) q)
+    (ysym : STerm) (hy : ysym.maxVar = 0) (hy' : subst (fun _ => S) ysym = y)
+    (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2) (c : Cert)
+    (hc : checkCert [] q ysym lsym 7 (wbaseLeft ysym) (wbaseRight1 ysym) c = true) :
+    Layer2Slots y (lOf lsym) q where
+  wbase j b j' b' _ _ h := by
+    have hn := checkCert_sound hR hy hy' hlv (fun _ _ => rfl) 7 _ _ _ hc 1 1 (saw2F j b y)
+      (saw2F j' b' y) (Nat.le_refl 1) (Nat.le_refl 1) (saw2F_noHnf hR j b) (saw2F_kfree j b hR.kfree)
+      (saw2F_noHnf hR j' b') (saw2F_kfree j' b' hR.kfree)
+    rw [wbaseLeft_subst hy hy', wbaseRight1_subst hy hy'] at hn
+    exact hn ((Joinable.of_steps (saw2W_zero y _).steps).symm.trans h)
+
 /-! ## The `engShift` rule under the engine valuation; layered certificates (Stage 436)
 
 Under `σc y b b' Z Z'` with ENGINES `Z = saw2F j b y`, `Z' = saw2F j' b' y` (`b, b' ≥ 1`), the engine
@@ -1135,6 +1174,22 @@ theorem Layer2Slots.ofWCertD {y : Term} {lsym : List STerm} {q : Nat} (hR : Laye
     have hn := checkCert_sound_eng_gen hR ysym hy hy' hlv D hD 7 c _ _ hc 1 1 (Nat.le_refl 1)
       (Nat.le_refl 1) j b j' b' hb hb'
     rw [wbaseLeft_subst hy hy'] at hn
+    exact hn ((Joinable.of_steps (saw2W_zero y _).steps).symm.trans h)
+
+/-- **`Layer2Slots` from a closed W-base certificate under proved distances `D`** (any `q`, Stage 439):
+as `Layer2Slots.ofWCertClosed`, with `engShift` available (`checkCert_sound_eng_gen` at W-atom heights
+`B = B' = 1`, as `Layer2Slots.ofWCertD`). No route uses it yet; it keeps the route family symmetric
+(`docs/rta97-notes.md` §32). -/
+theorem Layer2Slots.ofWCertClosedD {y : Term} {lsym : List STerm} {q : Nat}
+    (hR : Layer2Round y (lOf lsym) q)
+    (ysym : STerm) (hy : ysym.maxVar = 0) (hy' : subst (fun _ => S) ysym = y)
+    (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2) {D : List Nat} (hD : ∀ e ∈ D, ShiftAt y e) (c : Cert)
+    (hc : checkCert D q ysym lsym 7 (wbaseLeft ysym) (wbaseRight1 ysym) c = true) :
+    Layer2Slots y (lOf lsym) q where
+  wbase j b j' b' hb hb' h := by
+    have hn := checkCert_sound_eng_gen hR ysym hy hy' hlv D hD 7 c _ _ hc 1 1 (Nat.le_refl 1)
+      (Nat.le_refl 1) j b j' b' hb hb'
+    rw [wbaseLeft_subst hy hy', wbaseRight1_subst hy hy'] at hn
     exact hn ((Joinable.of_steps (saw2W_zero y _).steps).symm.trans h)
 
 /-- **The layered W-base checker**: the layers `(d, s, c')` as in `checkLayers` (each grows `D` by
