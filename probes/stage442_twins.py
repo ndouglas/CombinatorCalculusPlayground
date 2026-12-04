@@ -1,16 +1,25 @@
 # Stage 442: the twin pair P1 -- the Python twin of CombinatorCalculusPlayground/Universality/Twins.lean.
 # Twins are distinct S normal forms y1 != y2 with y1 a ->* N a <-* y2 a for every a.  The (F6)/(G7) census says the only
-# pair with <= 12 leaves is P1 (y1 = S (S (S S) S) (S S S), 8 leaves; y2 = S (S S (S S S)) (S (S S S) S), 11 leaves), with
+# pair (among the S a b normal forms whose y v normalises; scratch) with <= 12 leaves is P1 (y1 = S (S (S S) S) (S S S), 8 leaves; y2 = S (S S (S S S)) (S (S S S) S), 11 leaves), with
 # common normal form  twinN a = a W (a W (S a W)),  W = a (S a) (S a (S a))  (Lean `twinN`, `twin1_app`, `twin2_app`).
 # Lean twins: `twin_app_joinable` (joinable under application), `twin_ne` (bare twins not convertible),
 # `twin_fill_joinable` (contexts whose holes are all applied: AppliedHoles C -> fill C y1 ~ fill C y2).
 # Terms are nested tuples ('app', f, x) over the atoms 'S' and variables ('a', 'v', ...); contexts add the atom 'hole'.
+# CAVEAT: this probe's census covers only y v that normalise within STEPS=3000 steps / LEAVES=20000 leaves and drops the
+# rest (twin_census returns the dropped count; measured drops per size 5 / 19 / 85 / 323 at exactly 10 / 11 / 12 / 13 leaves).
 # Self-contained: a small pure-Python leftmost-outermost reducer (S x y z -> x z (y z)), capped at STEPS steps and LEAVES
 # leaves; no hash-consing (the terms are tiny), single process.
 # CLI:  python3 probes/stage442_twins.py census N      (S a b normal forms with <= N leaves: counts, groups, pairs)
 #       python3 probes/stage442_twins.py nf "S S S S"  (normal form of a parsed term, or 'cap')
 import sys
-sys.setrecursionlimit(100000)
+# nf/step/leaves recurse on term depth; the limit is raised only inside nf and joins' step loop (see _deep).
+from contextlib import contextmanager
+
+@contextmanager
+def _deep():
+    old = sys.getrecursionlimit(); sys.setrecursionlimit(100000)
+    try: yield
+    finally: sys.setrecursionlimit(old)
 STEPS, LEAVES = 3000, 20000
 
 def app(f, x): return ('app', f, x)
@@ -61,7 +70,7 @@ def nf(t, steps=STEPS, leaf_cap=LEAVES):
             if budget[0] % 64 == 0 and leaves(apps(h, args)) > leaf_cap: raise Cap
         return apps(h, [norm(a) for a in args])
     try:
-        r = norm(t)
+        with _deep(): r = norm(t)
     except (Cap, RecursionError):
         return None
     return r if leaves(r) <= leaf_cap else None
@@ -86,7 +95,7 @@ def joins(t, u, steps=STEPS):
     def seq(x):
         out = {x}
         for _ in range(steps):
-            x = step(x)
+            with _deep(): x = step(x)
             if x is None or leaves(x) > LEAVES: break
             out.add(x)
         return out
@@ -132,8 +141,12 @@ def census(max_leaves, v='v'):
     return stats, pairs
 
 def twin_census(max_leaves):
-    """Pairs of distinct S a b normal forms with <= max_leaves leaves and the same normal form of y v."""
-    return census(max_leaves)[1]
+    """(pairs, dropped): pairs of distinct S a b normal forms with <= max_leaves leaves and the same normal form of y v,
+    and the number of candidates y DROPPED because y v does not normalise within STEPS steps / LEAVES leaves.  CAVEAT: the
+    pairs cover only the y v that normalise; a dropped y is neither a twin nor separated (measured per size: 5 / 19 / 85 / 323
+    dropped at exactly 10 / 11 / 12 / 13 leaves; cumulative 5 / 24 / 109)."""
+    stats, pairs = census(max_leaves)
+    return pairs, sum(n - ok for n, ok in stats.values())
 
 # ---- contexts: 'hole', 'S', ('app', f, x) -- mirrors Lean Ctx / fill / AppliedHoles ----
 def fill(c, y):

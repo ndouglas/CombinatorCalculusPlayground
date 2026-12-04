@@ -1,4 +1,6 @@
 # Stage 442 tests: the twin probe (twinN recomputed vs Twins.lean, the <= 11-leaf census, applied-hole contexts).
+# NOTE: the Lean-literal parser (_body/_parse_lean) is format-sensitive (it expects `def twinN (a : Term) : Term :=` bodies
+# of `app`/atom/`twinW` tokens ending at a blank line or doc comment); if Twins.lean is reformatted it fails loudly (assert).
 import os, re
 import stage442_twins as T
 
@@ -38,10 +40,10 @@ def test_twinN_matches_lean():
     assert T.twin_nf(Y2, 'a') == n
 
 def test_census_11_is_P1():
-    assert T.twin_census(11) == {frozenset({Y1, Y2})}
+    assert T.twin_census(11)[0] == {frozenset({Y1, Y2})}
 
 def test_census_10_is_empty():
-    assert T.twin_census(10) == set()
+    assert T.twin_census(10)[0] == set()
 
 def test_applied_holes_cases():
     h = 'hole'
@@ -59,14 +61,14 @@ CTXS = [('app', 'hole', 'S'),
 def test_applied_contexts_join():
     for c in CTXS:
         assert T.applied_holes(c)
-        assert T.joins(T.fill(c, Y1), T.fill(c, Y2), 3000)
+        assert T.joins(T.fill(c, Y1), T.fill(c, Y2))
 
 def test_unapplied_context_separates():
     for c in ['hole', ('app', ('app', 'S', 'S'), 'hole')]:
         assert not T.applied_holes(c)
         a, b = T.nf(T.fill(c, Y1)), T.nf(T.fill(c, Y2))
         assert a is not None and b is not None and a != b
-        assert not T.joins(T.fill(c, Y1), T.fill(c, Y2), 3000)
+        assert not T.joins(T.fill(c, Y1), T.fill(c, Y2))
 
 def test_nonnormalising_applied_context_is_capped():
     # y S S is applied-hole but does not normalise within the caps (the Lean theorem still gives convertibility):
@@ -74,3 +76,12 @@ def test_nonnormalising_applied_context_is_capped():
     c = ('app', ('app', 'hole', 'S'), 'S')
     assert T.applied_holes(c)
     assert T.nf(T.fill(c, Y1)) is None and T.nf(T.fill(c, Y2)) is None
+
+def test_census_reports_dropped():
+    # y v that does not normalise within the caps is dropped from the census (not a twin, not separated).
+    assert T.twin_census(10)[1] == 5
+    assert T.twin_census(11)[1] == 24  # cumulative: 5 at 10 leaves + 19 at exactly 11
+
+def test_sab_counts_3_to_8():
+    # brute-force-verified range: the number of S a b normal forms with exactly n leaves
+    assert [len(T.nfs_sab(n)) for n in range(3, 9)] == [1, 2, 5, 12, 30, 76]
