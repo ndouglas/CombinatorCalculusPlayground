@@ -1,0 +1,120 @@
+# outcome per set (runs = (term, planted position) pairs; canonical path; caps: 3000 head steps per head run, <= 10 levels, <= 20 settle runs, <= 200000 live nodes)
+set    terms   runs      nf  absorbed  budget  budget reasons
+h8      4092  37916   15130     17987    4799  {'levels': 4118, 'settle': 681}
+rnd     2000  22034    8965     10347    2722  {'levels': 2192, 'settle': 530}
+a3       735   8651    3290      4066    1295  {'levels': 1295}
+
+# level distribution: outcome x levels (levels = the level at which the outcome was decided)
+## h8
+  nf       L1:4411 L2:3519 L3:2002 L4:1598 L5:845 L6:1103 L7:376 L8:486 L9:344 L10:446
+  absorbed L1:15740 L2:711 L3:323 L4:474 L5:130 L6:261 L7:71 L8:127 L9:103 L10:47
+  budget   L1:14 L2:39 L3:81 L4:89 L5:135 L6:103 L7:43 L8:61 L9:61 L10:4173
+  absorbed where: {'run': 14907, 'item': 3080} (run = no carrying item in the level's head run; item = the item's settle absorbed)
+## rnd
+  nf       L1:3362 L2:1827 L3:1001 L4:724 L5:483 L6:593 L7:302 L8:282 L9:162 L10:229
+  absorbed L1:8399 L2:737 L3:309 L4:302 L5:127 L6:180 L7:76 L8:70 L9:98 L10:49
+  budget   L1:14 L2:29 L3:57 L4:79 L5:91 L6:57 L7:64 L8:28 L9:60 L10:2243
+  absorbed where: {'run': 7201, 'item': 3146} (run = no carrying item in the level's head run; item = the item's settle absorbed)
+## a3
+  nf       L1:670 L2:819 L3:441 L4:308 L5:294 L6:183 L7:62 L8:146 L9:96 L10:271
+  absorbed L1:2143 L2:1331 L3:30 L4:64 L5:31 L6:28 L7:136 L8:206 L9:59 L10:38
+  budget   L10:1295
+  absorbed where: {'run': 1413, 'item': 2653} (run = no carrying item in the level's head run; item = the item's settle absorbed)
+## all
+  nf       L1:8443 L2:6165 L3:3444 L4:2630 L5:1622 L6:1879 L7:740 L8:914 L9:602 L10:946
+  absorbed L1:26282 L2:2779 L3:662 L4:840 L5:288 L6:469 L7:283 L8:403 L9:260 L10:134
+  budget   L1:28 L2:68 L3:138 L4:168 L5:226 L6:160 L7:107 L8:89 L9:121 L10:7711
+  absorbed where: {'run': 23521, 'item': 8879} (run = no carrying item in the level's head run; item = the item's settle absorbed)
+
+# nf exposure shape (the exposed Y's parent at the normal-form node) and peel (hnf peels below the item)
+  h8   shape {'E1': 9987, 'E2': 3301, 'E0': 1842}  peel {0: 3210, 1: 1992, 2: 3152, 3: 3602, 4: 1799, 5: 798, 6: 388, 7: 145, 8: 32, 9: 10, 10: 2}
+  rnd  shape {'E1': 5757, 'E2': 1919, 'E0': 1289}  peel {0: 2449, 1: 1382, 2: 1685, 3: 1690, 4: 953, 5: 449, 6: 213, 7: 88, 8: 31, 9: 6, 10: 4, 11: 3, 12: 3, 13: 3, 14: 1, 15: 1, 18: 4}
+  a3   shape {'E1': 2410, 'E2': 880}  peel {0: 338, 1: 520, 2: 695, 3: 1013, 4: 332, 5: 129, 6: 119, 7: 127, 8: 3, 9: 7, 10: 7}
+  all  shape {'E1': 18154, 'E2': 6100, 'E0': 3131}  peel {0: 5997, 1: 3894, 2: 5532, 3: 6305, 4: 3084, 5: 1376, 6: 720, 7: 360, 8: 66, 9: 23, 10: 13, 11: 3, 12: 3, 13: 3, 14: 1, 15: 1, 18: 4}
+
+# level transitions: kind of u_{l+1} (I = the item itself head-divergent, H = a carrying hnf argument of it)
+  h8   {'H': 20058, 'I': 65115}
+  rnd  {'I': 36890, 'H': 11459}
+  a3   {'I': 21334, 'H': 5852}
+  all  {'H': 37369, 'I': 123339}
+
+# item shape at each level (all sets): level -> shape counts
+  L1 {'E1': 24789, 'E2': 11126, 'R': 6902, 'E0': 2263}
+  L2 {'E1': 20149, 'E2': 8897, 'R': 4282, 'E0': 520}
+  L3 {'E1': 15344, 'E2': 6482, 'R': 2843, 'E0': 167}
+  L4 {'E1': 12875, 'E2': 5276, 'R': 2381, 'E0': 60}
+  L5 {'E1': 10633, 'E2': 4331, 'R': 1946, 'E0': 44}
+  L6 {'E1': 9452, 'E2': 3765, 'R': 1572, 'E0': 29}
+  L7 {'E1': 7816, 'E2': 3116, 'R': 1370, 'E0': 8}
+  L8 {'E1': 7149, 'E2': 2870, 'R': 1147, 'E0': 14}
+  L9 {'E1': 6324, 'E2': 2483, 'R': 964, 'E0': 3}
+  L10 {'E1': 5686, 'E2': 2187, 'R': 895, 'E0': 23}
+
+# candidate level-to-level measures on the items c_l (consecutive levels with an item; dec = strict decrease)
+## h8
+  shape     transitions  81055  dec   4294  eq  73332  inc   3429  strict=False never_increases=False
+  size      transitions  81055  dec  49246  eq    707  inc  31102  strict=False never_increases=False
+  copies    transitions  81055  dec  40079  eq  12509  inc  28467  strict=False never_increases=False
+  depth     transitions  81055  dec  30962  eq  30524  inc  19569  strict=False never_increases=False
+  node_size transitions  81055  dec  35096  eq    279  inc  45680  strict=False never_increases=False
+## rnd
+  shape     transitions  46157  dec   2390  eq  42075  inc   1692  strict=False never_increases=False
+  size      transitions  46157  dec  27981  eq    427  inc  17749  strict=False never_increases=False
+  copies    transitions  46157  dec  21888  eq   8379  inc  15890  strict=False never_increases=False
+  depth     transitions  46157  dec  18214  eq  16740  inc  11203  strict=False never_increases=False
+  node_size transitions  46157  dec  20384  eq    174  inc  25599  strict=False never_increases=False
+## a3
+  shape     transitions  25891  dec   1813  eq  23375  inc    703  strict=False never_increases=False
+  size      transitions  25891  dec  17489  eq     66  inc   8336  strict=False never_increases=False
+  copies    transitions  25891  dec  13042  eq   4415  inc   8434  strict=False never_increases=False
+  depth     transitions  25891  dec  11168  eq   9055  inc   5668  strict=False never_increases=False
+  node_size transitions  25891  dec  16183  eq     45  inc   9663  strict=False never_increases=False
+## all
+  shape     transitions 153103  dec   8497  eq 138782  inc   5824  strict=False never_increases=False
+      inc e.g. 580/R level 1: 2 -> 3
+      inc e.g. 605/R level 4: 1 -> 3
+      eq  e.g. 567/LR level 1: 1 -> 1
+  size      transitions 153103  dec  94716  eq   1200  inc  57187  strict=False never_increases=False
+      inc e.g. 580/R level 1: 51 -> 165
+      inc e.g. 580/LR level 1: 37 -> 119
+      eq  e.g. 567/LR level 1: 10 -> 10
+  copies    transitions 153103  dec  75009  eq  25303  inc  52791  strict=False never_increases=False
+      inc e.g. 580/R level 1: 6 -> 18
+      inc e.g. 580/LR level 1: 14 -> 46
+      eq  e.g. 567/R level 1: 2 -> 2
+  depth     transitions 153103  dec  60344  eq  56319  inc  36440  strict=False never_increases=False
+      inc e.g. 567/LRR level 1: 5 -> 6
+      inc e.g. 567/LRLR level 1: 6 -> 7
+      eq  e.g. 567/R level 1: 3 -> 3
+  node_size transitions 153103  dec  71663  eq    498  inc  80942  strict=False never_increases=False
+      inc e.g. 578/R level 1: 8 -> 39
+      inc e.g. 578/LR level 1: 7 -> 30
+      eq  e.g. 567/R level 1: 8 -> 8
+
+# budget runs characterised (all sets)
+  reasons x levels: {('levels', 10): 7605, ('settle', 1): 28, ('settle', 2): 68, ('settle', 3): 138, ('settle', 4): 168, ('settle', 5): 226, ('settle', 6): 160, ('settle', 7): 107, ('settle', 8): 89, ('settle', 9): 121, ('settle', 10): 106}
+  cycle lengths: {}
+  last item shape: {'E1': 5641, 'E2': 2465, 'R': 710}
+  last item size: min 8 median 55 max 2244
+  e.g. 605 R y=S sizes [51, 38, 13, 55, 21, 59, 44, 15, 71, 83] shapes ['R', 'R', 'R', 'E1', 'R', 'R', 'R', 'R', 'E1', 'E1'] copies [4, 3, 1, 8, 1, 4, 3, 1, 15, 18]
+  e.g. 605 LR y=S sizes [51, 38, 13, 55, 21, 59, 44, 15, 71, 83] shapes ['E2', 'E2', 'E2', 'E2', 'E2', 'E2', 'E2', 'E2', 'E2', 'E2'] copies [8, 6, 2, 6, 3, 8, 6, 2, 5, 6]
+  e.g. 605 LLR y=S (S S) sizes [35, 26, 9, 43, 15, 43, 32, 11, 61, 71] shapes ['E1', 'E1', 'E1', 'E1', 'E1', 'E1', 'E1', 'E1', 'E1', 'E1'] copies [8, 6, 2, 6, 3, 8, 6, 2, 5, 6]
+
+# ---- hand-written addendum (not printed by `summary`) ----
+# RUN. 2026-12-04, branch exposure (HEAD 84e3a38 + this probe). 35 chunks of <= 200 terms (h8 21, rnd 10, a3 4), one
+# process at a time, each `bash memguard.sh 2500 timeout 900 python3 probes/stage444_deep.py run SET FILE START 200
+# OUT`; 7-35 s per chunk; peak RSS per chunk 25-28 MB (ru_maxrss), memguard tree peak 49-54 MB; 0 kills, 0 timeouts.
+# Inputs: the I9 scratch lists (h8_nohnf11.tsv, i9_rnd14.tsv, a3_terms.txt); 68,601 runs = I9's run count.
+# CROSS-CHECK. Level 1 reproduces I9's holding census: the level-1 'absorbed (run)' counts are exactly I9's absorbed
+# counts (14,907 / 7,201 / 1,413), and on the first 300 h8 terms (2,467 runs) the level-1 item's hold and shape equal
+# i9_h8.jsonl's in every run.
+# CYCLES. No run's canonical path revisits a node (hash-consed equality): 'cycle' never fires.
+# LEVEL CAP. Of the 7,605 runs stopped by the 10-level cap, 7,451 have |u_10| > |u_1| (the level nodes grow).
+# A random sample of 300 of them (seed 444) re-run with a 40-level cap: nf 141, absorbed (item) 45, budget (settle)
+# 49, still undecided at 40 levels 65; the decided ones end at levels 11-40 (mode 12) -- the level tail is long, not
+# a small fixed bound.
+# VERDICT. No candidate is a C32-deep handle: shape rank, item leaves, residual copies, shallowest-residual depth and
+# node size each increase in thousands of level-to-level transitions (5,824 / 57,187 / 52,791 / 36,440 / 80,942 of
+# 153,103). The shape is mostly constant (90.6 % of transitions equal, mostly E1 -> E1); sizes and copies oscillate
+# quasi-periodically with growth (e.g. h8 605, y = S at R: sizes 51 38 13 55 21 59 44 15 71 83, copies 4 3 1 8 1 4 3
+# 1 15 18).
