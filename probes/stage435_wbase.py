@@ -19,6 +19,11 @@ def wbase_left(ysym):
     a = C.sym_app(ysym, C.sym_app('S', 'S', ysym), 'v0')
     return C.sym_app('v0', a, C.sym_app(ysym, 'v0', a))
 
+def wbase_right1(ysym):
+    """W(1, y, Z') as a closed term: S S c y Z' with c = S (S S) (S S) and Z' = v1 (no W-atom); Stage 439"""
+    c = C.sym_app('S', C.sym_app('S', 'S'), C.sym_app('S', 'S'))
+    return C.sym_app(C.sym_app('S', 'S'), c, ysym, 'v1')
+
 def certify1(ystr):
     ry, lsym = C.sym_round(ystr)
     q = len(lsym)

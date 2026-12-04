@@ -13,6 +13,10 @@
 # need only the W-atom side's sKind) and the rules ('ehnfVsDiv', w), ('epeel', i, c, wl, wr).  No engine-shape or
 # atom shortcuts: every NoHnf witness is a template certificate.  Ported from the 2026-12-03 scratch spike
 # (tmpl_lib.py extractor / checker / matcher, tmpl2_run.py search, survey family_key as the tower-regularity filter).
+# Routes of certify_templates, in order: shift (q >= 3), direct ((wbase_left, v3), the W-atom pair), closed (Stage
+# 439: (wbase_left, wbase_right1), W(1, y, Z') stated as the closed term S S c y v1 -- no W-atom, no unfold rule, no
+# height alternative; Lean Layer2Slots.ofWCertClosed), layers, wlayers.  closed runs only after direct fails, so every
+# y an earlier stage certified keeps its route and certificate.
 # Usage: python3 probes/stage437_templates.py                    -> summary (committed as probes/stage437_templates.out)
 #        python3 probes/stage437_templates.py census N           -> y-census through N leaves (class ok:templates)
 #        python3 probes/stage437_templates.py rerun567 START [LIST [OUT]]
@@ -22,12 +26,18 @@
 #                 (LIST: lines 'kind n q y' or one y per line; default: probes/stage437_list567.txt, the committed list in
 #                 the jsonl's 'i' order; LIST 'recompute': certify2 over terms(n), n <= 12, slow).  Stage 438:
 #                 rerun567 START probes/stage438_list235.txt probes/stage438_rerun235.jsonl (START 0, 50, .., 200)
-#                 re-runs the 235 y Stage 437 left uncovered under the share mode
+#                 re-runs the 235 y Stage 437 left uncovered under the share mode.  Stage 439:
+#                 rerun567 START probes/stage439_list224.txt probes/stage439_rerun224.jsonl (START 0, 50, .., 200;
+#                 the list = the 'fail' rows of probes/stage438_rerun235.jsonl in order) re-runs the 224 y Stage 438
+#                 left uncovered under the closed route; ok rows with a single route certificate (direct / closed /
+#                 wlayers) carry 'cdepth' and 'tags' (its depth and sorted rule tags)
 #        python3 probes/stage437_templates.py share-summary
 #              -> the Stage 438 summary of probes/stage438_rerun235.jsonl (committed as probes/stage438_share.out;
 #                 the committed .out also carries a hand-written addendum beyond the printed summary: the RUN and
 #                 CAP paragraphs, and the census 12 block's heading and closing totals / summary lines -- its n=
 #                 lines are raw `census 12` output)
+#        python3 probes/stage437_templates.py closed-summary
+#              -> the Stage 439 summary of probes/stage439_rerun224.jsonl (committed as probes/stage439_closed.out)
 #        python3 probes/stage437_templates.py emit-examples PATH [--prefix P] [YS...]
 #              -> the Lean instance file (default: the three Y_TEMPLATES; declarations P00, P01, .., default P = yT).
 #                 The committed CombinatorCalculusPlayground/Universality/Sawtooth2Templates.lean was emitted with
@@ -1008,6 +1018,9 @@ def check_route(ystr, r):
                                                      C.right_slot(lsym, s + q - 2), c)
     if via == 'direct':
         return q >= 2 and check_cert([], q, ysym, lsym, CERT_FUEL, W.wbase_left(ysym), 'v3', r['cert'])
+    if via == 'closed':
+        return q >= 2 and check_cert([], q, ysym, lsym, CERT_FUEL, W.wbase_left(ysym), W.wbase_right1(ysym),
+                                     r['cert'])
     ok, D = check_layers3(ysym, lsym, q, r['layers'])
     if via == 'layers':
         return ok and q >= 3 and (q - 2) in D
@@ -1016,7 +1029,8 @@ def check_route(ystr, r):
     return False
 
 def certify_templates(ystr):
-    """Stage 436's route chain (shift, direct, layers, wlayers) with the template-witnessed search"""
+    """Stage 436's route chain (shift, direct, layers, wlayers) with the template-witnessed search; Stage 439: the
+    closed W-base pair (wbase_left, wbase_right1) after direct, before the layered loop"""
     _WIT.clear(); STATS.clear()
     ry, lsym = C.sym_round(ystr)
     q, ysym = len(lsym), C.sym_parse(ystr)
@@ -1031,6 +1045,10 @@ def certify_templates(ystr):
         c = find_cert([], q, ysym, lsym, W.wbase_left(ysym), 'v3')
         if c:
             out.update(via='direct', cert=c)
+            return out
+        c = find_cert([], q, ysym, lsym, W.wbase_left(ysym), W.wbase_right1(ysym))
+        if c:
+            out.update(via='closed', cert=c)
             return out
     D, layers = [], []
     changed = q >= 2
@@ -1209,6 +1227,10 @@ def example_decls(i, ystr, r, prefix='yT'):
         lines.append(f"def {n}cert : Cert := {lean_cert(r['cert'], wname)}")
         lines.append(f"theorem {n}S : Layer2Slots {n} (lOf {n}l) {r['q']} := "
                      f"Layer2Slots.ofWCert {n}R {n}sym (by decide) rfl (by decide) {n}cert (by decide)")
+    elif via == 'closed':
+        lines.append(f"def {n}cert : Cert := {lean_cert(r['cert'], wname)}")
+        lines.append(f"theorem {n}S : Layer2Slots {n} (lOf {n}l) {r['q']} := "
+                     f"Layer2Slots.ofWCertClosed {n}R {n}sym (by decide) rfl (by decide) {n}cert (by decide)")
     elif via == 'layers':
         lines.append(f"theorem {n}S : Layer2Slots {n} (lOf {n}l) {r['q']} := "
                      f"Layer2Slots.ofLayers {n}R {n}sym (by decide) rfl (by decide) (by decide) {n}certs (by decide)")
@@ -1266,6 +1288,25 @@ class Timeout(Exception):
 def _alarm(sig, frm):
     raise Timeout()
 
+def cert_depth(c):
+    """the nesting depth of a certificate (leaf rules 0)"""
+    if c[0] in ('peel', 'hnfArg', 'epeel'):
+        return 1 + cert_depth(c[2])
+    if c[0] in ('unfoldL', 'unfoldR'):
+        return 1 + max(cert_depth(k) for k in c[1])
+    return 0
+
+def cert_tags(c, acc=None):
+    """the sorted distinct rule tags of a certificate"""
+    acc = set() if acc is None else acc
+    acc.add(c[0])
+    if c[0] in ('peel', 'hnfArg', 'epeel'):
+        cert_tags(c[2], acc)
+    elif c[0] in ('unfoldL', 'unfoldR'):
+        for k in c[1]:
+            cert_tags(k, acc)
+    return sorted(acc)
+
 def wit_summary(w):
     return {'nT': len(w['Ts']), 'N': w['N'], 'n0': w['n0'], 'm': w['m'], 'mode': w.get('mode'),
             'size': sum(tsize(T[0]) + sum(tsize(f) + tsize(b) for f, b in T[1].values()) for T in w['Ts'])}
@@ -1303,6 +1344,8 @@ def rerun567(start, listpath=None, out=None):
                 signal.alarm(0)
                 rec.update(q=r['q'], status='ok' if r['ok'] else 'fail', route=r['route'], via=r.get('via'),
                            witnesses=[wit_summary(w) for w in r['witnesses']])
+                if r['ok'] and r.get('via') in ('direct', 'closed', 'wlayers'):
+                    rec.update(cdepth=cert_depth(r['cert']), tags=cert_tags(r['cert']))
             except Timeout:
                 rec.update(status='timeout')
             except Exception as e:
@@ -1387,6 +1430,36 @@ def share_summary(path=RERUN235):
         print(f"  witness {k} range: {min(w[k] for w in ws)}..{max(w[k] for w in ws)} over {len(ws)} witness uses"
               if ws else f"  witness {k} range: -")
 
+RERUN224 = os.path.join(HERE, 'stage439_rerun224.jsonl')
+
+def closed_summary(path=RERUN224):
+    """Stage 439: summarise_rerun over the 224 re-run (Stage 438's census 32,877 is the base: the closed route runs
+    only after direct fails, so the 343 of Stages 437-438 keep their routes), each certified y with its i437, q,
+    certificate depth, witness count and rule tags, and the witness statistics (Python twin only)"""
+    summarise_rerun(path, "the 224 y uncovered by Stage 438, under the closed route", 32534 + 332 + 11, "Stage 438",
+                    "Stage 438's 'fail' rows, stage439_list224.txt, through 12 leaves")
+    rs = [json.loads(line) for line in open(path)]
+    ok = sorted((r for r in rs if r['status'] == 'ok'), key=lambda r: r['i'])
+    print(f"  certified: {len(ok)}; stage437_rerun567.jsonl 'i' (i437): "
+          f"{sorted((r.get('i437') for r in ok), key=lambda v: (v is None, v or 0))}")
+    print(f"  by q: {dict(sorted(collections.Counter(r['q'] for r in ok).items()))} certified of "
+          f"{dict(sorted(collections.Counter(r.get('q') for r in rs if r.get('q') is not None).items()))}")
+    print(f"  certificate depth: {dict(sorted(collections.Counter(r.get('cdepth') for r in ok).items()))}")
+    print("  per certified y: i437, list i, q, via, certificate depth, witnesses, rule tags, the witnesses (|Ts|, N, n0)")
+    for r in ok:
+        print(f"    i437 {r.get('i437', '-')!s:>3} (list i {r['i']:3d}) q={r['q']} via {r['via']} depth {r.get('cdepth')} "
+              f"wit {len(r['witnesses'])} tags {','.join(r.get('tags', []))}: "
+              f"{[(w['nT'], w['N'], w['n0']) for w in r['witnesses']]} {r['y']}")
+    ws = [(r, w) for r in ok for w in r['witnesses']]
+    for k in ('nT', 'N', 'n0'):
+        print(f"  witness {k} range: {min(w[k] for _, w in ws)}..{max(w[k] for _, w in ws)} over {len(ws)} witness uses"
+              if ws else f"  witness {k} range: -")
+    if ws:
+        r, w = max(ws, key=lambda rw: (rw[1]['nT'] * rw[1]['N'], rw[1]['n0']))
+        print(f"  heaviest witness (|Ts| x N, n0 tiebreak): |Ts| = {w['nT']}, N = {w['N']}, n0 = {w['n0']} "
+              f"(|Ts| x N = {w['nT'] * w['N']}), i437 {r.get('i437', '-')} q={r['q']} {r['y']}")
+    print(f"  no witness (Stage 434 rules only): {sum(1 for r in ok if not r['witnesses'])} of {len(ok)}")
+
 def main():
     yt = C.ys_table()
     print(f"{len(yt)} distinct trailing arguments over {sum(n for _, n in yt)} open terms (certify3 routes)")
@@ -1414,6 +1487,8 @@ if __name__ == '__main__':
                  sys.argv[4] if len(sys.argv) >= 5 else None)
     elif len(sys.argv) >= 2 and sys.argv[1] == 'share-summary':
         share_summary()
+    elif len(sys.argv) >= 2 and sys.argv[1] == 'closed-summary':
+        closed_summary()
     elif len(sys.argv) >= 3 and sys.argv[1] == 'emit-examples':
         args, prefix = sys.argv[3:], 'yT'
         if args[:1] == ['--prefix']:
