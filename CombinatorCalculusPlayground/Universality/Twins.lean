@@ -102,5 +102,241 @@ theorem twin_ne_term : twin₁ ≠ twin₂ := by decide
 theorem twin_ne : ¬ Joinable twin₁ twin₂ := fun h =>
   twin_ne_term (twin₂_nf.steps_eq (h.steps_nf (Steps.refl _) twin₁_nf))
 
+-- ## The certificate theorem: applied-hole contexts
+
+/-- One-hole-type contexts over `{S, □}` (every hole is filled with the same term). -/
+inductive Ctx : Type
+  | hole : Ctx
+  | S : Ctx
+  | app (f x : Ctx) : Ctx
+deriving Repr, DecidableEq
+
+/-- `fill C t` replaces every hole of `C` by `t`. -/
+def fill : Ctx → Term → Term
+  | .hole, t => t
+  | .S, _ => Term.S
+  | .app f x, t => app (fill f t) (fill x t)
+
+/-- Every hole of `C` occurs as the function of an application (`app hole x`): a bare hole is not
+applied, `S` has no hole, `app hole x` needs only `x`, and `app f x` with `f ≠ hole` needs both. -/
+def AppliedHoles : Ctx → Prop
+  | .hole => False
+  | .S => True
+  | .app .hole x => AppliedHoles x
+  | .app f x => AppliedHoles f ∧ AppliedHoles x
+
+/-- Joinability passes through both sides of an application. -/
+theorem Joinable.congApp {t t' u u' : Term} (ht : Joinable t t') (hu : Joinable u u') :
+    Joinable (app t u) (app t' u') :=
+  let ⟨w, h1, h2⟩ := ht
+  let ⟨z, h3, h4⟩ := hu
+  ⟨app w z, Steps.congApp h1 h3, Steps.congApp h2 h4⟩
+
+/-- **The certificate theorem.** If every hole of `C` is applied, the two fillings of `C` with the
+twins are convertible: congruence, the twin property at each applied hole, and transitivity
+(`Joinable.trans`, by confluence). Branch (a) of the C32 dichotomy for syntactic contexts. -/
+theorem twin_fill_joinable (C : Ctx) (h : AppliedHoles C) :
+    Joinable (fill C twin₁) (fill C twin₂) := by
+  induction C with
+  | hole => exact h.elim
+  | S => exact Joinable.of_steps (Steps.refl _)
+  | app f x ihf ihx =>
+    cases f with
+    | hole =>
+      exact Joinable.trans (Joinable.congApp (Joinable.of_steps (Steps.refl twin₁)) (ihx h))
+        (twin_app_joinable (fill x twin₂))
+    | S => exact Joinable.congApp (Joinable.of_steps (Steps.refl _)) (ihx h.2)
+    | app f₁ f₂ => exact Joinable.congApp (ihf h.1) (ihx h.2)
+
+-- ## The other primitive twin pairs to 14 leaves (P2, P3, P4; G7 report §A)
+-- Same facts, same method; the application lemmas follow the leftmost-outermost contraction sequence
+-- (each line one S contraction at a fixed position, generated from the Python twin), generic in `a`.
+
+/-- P2's smaller twin `S (S (S S) S) (S (S S) S)`. -/
+def twinP2₁ : Term := app (app S (app (app S (app S S)) S)) (app (app S (app S S)) S)
+
+/-- P2's larger twin `S (S S (S (S S) S)) (S (S S (S S)) S)`. -/
+def twinP2₂ : Term := app (app S (app (app S S) (app (app S (app S S)) S))) (app (app S (app (app S S) (app S S))) S)
+
+/-- P2's common normal form `a (a (S a) (S (S a) (a (S a)))) (a (a (S a) (a (S a) (S (S a) (a (S a))))) (a (S a) (S (S a) (a (S a))) (a (S a) (a (S a) (S (S a) (a (S a)))))))`. -/
+def twinP2N (a : Term) : Term :=
+  app (app a (app (app a (app S a)) (app (app S (app S a)) (app a (app S a))))) (app (app a (app (app a (app S a)) (app (app a (app S a)) (app (app S (app S a)) (app a (app S a)))))) (app (app (app a (app S a)) (app (app S (app S a)) (app a (app S a)))) (app (app a (app S a)) (app (app a (app S a)) (app (app S (app S a)) (app a (app S a)))))))
+
+/-- `twinP2₁ a ⟶* twinP2N a` (17 leftmost-outermost S contractions, generic in `a`). -/
+theorem twinP2₁_app (a : Term) : app twinP2₁ a ⟶* twinP2N a := by
+  refine Steps.tail (Step.S_red _ _ _) ?_
+  refine Steps.tail (Step.appL (Step.S_red _ _ _)) ?_
+  refine Steps.tail (Step.appL (Step.S_red _ _ _)) ?_
+  refine Steps.tail (Step.S_red _ _ _) ?_
+  refine Steps.tail (Step.S_red _ _ _) ?_
+  refine Steps.tail (Step.appL (Step.appR (Step.appR (Step.S_red _ _ _)))) ?_
+  refine Steps.tail (Step.appL (Step.appR (Step.appR (Step.S_red _ _ _)))) ?_
+  refine Steps.tail (Step.appR (Step.appL (Step.S_red _ _ _))) ?_
+  refine Steps.tail (Step.appR (Step.appL (Step.S_red _ _ _))) ?_
+  refine Steps.tail (Step.appR (Step.S_red _ _ _)) ?_
+  refine Steps.tail (Step.appR (Step.S_red _ _ _)) ?_
+  refine Steps.tail (Step.appR (Step.appL (Step.appR (Step.appR (Step.appR (Step.S_red _ _ _)))))) ?_
+  refine Steps.tail (Step.appR (Step.appL (Step.appR (Step.appR (Step.appR (Step.S_red _ _ _)))))) ?_
+  refine Steps.tail (Step.appR (Step.appR (Step.appL (Step.appR (Step.S_red _ _ _))))) ?_
+  refine Steps.tail (Step.appR (Step.appR (Step.appL (Step.appR (Step.S_red _ _ _))))) ?_
+  refine Steps.tail (Step.appR (Step.appR (Step.appR (Step.appR (Step.appR (Step.S_red _ _ _)))))) ?_
+  refine Steps.tail (Step.appR (Step.appR (Step.appR (Step.appR (Step.appR (Step.S_red _ _ _)))))) ?_
+  exact Steps.refl _
+
+/-- `twinP2₂ a ⟶* twinP2N a` (23 leftmost-outermost S contractions, generic in `a`). -/
+theorem twinP2₂_app (a : Term) : app twinP2₂ a ⟶* twinP2N a := by
+  refine Steps.tail (Step.S_red _ _ _) ?_
+  refine Steps.tail (Step.appL (Step.S_red _ _ _)) ?_
+  refine Steps.tail (Step.S_red _ _ _) ?_
+  refine Steps.tail (Step.appL (Step.appR (Step.S_red _ _ _))) ?_
+  refine Steps.tail (Step.appL (Step.appR (Step.appL (Step.S_red _ _ _)))) ?_
+  refine Steps.tail (Step.appL (Step.appR (Step.S_red _ _ _))) ?_
+  refine Steps.tail (Step.appL (Step.appR (Step.appR (Step.S_red _ _ _)))) ?_
+  refine Steps.tail (Step.appR (Step.appL (Step.S_red _ _ _))) ?_
+  refine Steps.tail (Step.appR (Step.appL (Step.S_red _ _ _))) ?_
+  refine Steps.tail (Step.appR (Step.S_red _ _ _)) ?_
+  refine Steps.tail (Step.appR (Step.S_red _ _ _)) ?_
+  refine Steps.tail (Step.appR (Step.appL (Step.appR (Step.appR (Step.S_red _ _ _))))) ?_
+  refine Steps.tail (Step.appR (Step.appL (Step.appR (Step.appR (Step.appL (Step.S_red _ _ _)))))) ?_
+  refine Steps.tail (Step.appR (Step.appL (Step.appR (Step.appR (Step.S_red _ _ _))))) ?_
+  refine Steps.tail (Step.appR (Step.appL (Step.appR (Step.appR (Step.appR (Step.S_red _ _ _)))))) ?_
+  refine Steps.tail (Step.appR (Step.appR (Step.appL (Step.S_red _ _ _)))) ?_
+  refine Steps.tail (Step.appR (Step.appR (Step.appL (Step.appL (Step.S_red _ _ _))))) ?_
+  refine Steps.tail (Step.appR (Step.appR (Step.appL (Step.S_red _ _ _)))) ?_
+  refine Steps.tail (Step.appR (Step.appR (Step.appL (Step.appR (Step.S_red _ _ _))))) ?_
+  refine Steps.tail (Step.appR (Step.appR (Step.appR (Step.appR (Step.S_red _ _ _))))) ?_
+  refine Steps.tail (Step.appR (Step.appR (Step.appR (Step.appR (Step.appL (Step.S_red _ _ _)))))) ?_
+  refine Steps.tail (Step.appR (Step.appR (Step.appR (Step.appR (Step.S_red _ _ _))))) ?_
+  refine Steps.tail (Step.appR (Step.appR (Step.appR (Step.appR (Step.appR (Step.S_red _ _ _)))))) ?_
+  exact Steps.refl _
+
+/-- P2: the twins join under every application. -/
+theorem twinP2_app_joinable (a : Term) : Joinable (app twinP2₁ a) (app twinP2₂ a) :=
+  ⟨twinP2N a, twinP2₁_app a, twinP2₂_app a⟩
+
+/-- P2: the bare twins are distinct normal forms, hence not convertible. -/
+theorem twinP2_ne : ¬ Joinable twinP2₁ twinP2₂ := fun h =>
+  (by decide : twinP2₁ ≠ twinP2₂)
+    ((stepOnce_none_normal (t := twinP2₂) rfl).steps_eq
+      (h.steps_nf (Steps.refl _) (stepOnce_none_normal rfl)))
+
+/-- P3's smaller twin `S (S (S S) (S S)) (S S (S S))`. -/
+def twinP3₁ : Term := app (app S (app (app S (app S S)) (app S S))) (app (app S S) (app S S))
+
+/-- P3's larger twin `S (S (S S) (S S (S S))) (S (S S S) (S S))`. -/
+def twinP3₂ : Term := app (app S (app (app S (app S S)) (app (app S S) (app S S)))) (app (app S (app (app S S) S)) (app S S))
+
+/-- P3's common normal form `a (a (S S a) (S a (S S a))) (S (a (S S a) (S a (S S a))) (a (a (S S a) (S a (S S a))))) (a (S a (S S a)) (a (S S a) (S a (S S a))))`. -/
+def twinP3N (a : Term) : Term :=
+  app (app (app a (app (app a (app (app S S) a)) (app (app S a) (app (app S S) a)))) (app (app S (app (app a (app (app S S) a)) (app (app S a) (app (app S S) a)))) (app a (app (app a (app (app S S) a)) (app (app S a) (app (app S S) a)))))) (app (app a (app (app S a) (app (app S S) a))) (app (app a (app (app S S) a)) (app (app S a) (app (app S S) a))))
+
+/-- `twinP3₁ a ⟶* twinP3N a` (14 leftmost-outermost S contractions, generic in `a`). -/
+theorem twinP3₁_app (a : Term) : app twinP3₁ a ⟶* twinP3N a := by
+  refine Steps.tail (Step.S_red _ _ _) ?_
+  refine Steps.tail (Step.appL (Step.S_red _ _ _)) ?_
+  refine Steps.tail (Step.appL (Step.S_red _ _ _)) ?_
+  refine Steps.tail (Step.S_red _ _ _) ?_
+  refine Steps.tail (Step.appL (Step.S_red _ _ _)) ?_
+  refine Steps.tail (Step.S_red _ _ _) ?_
+  refine Steps.tail (Step.appL (Step.appL (Step.S_red _ _ _))) ?_
+  refine Steps.tail (Step.appL (Step.S_red _ _ _)) ?_
+  refine Steps.tail (Step.appL (Step.appL (Step.appR (Step.appR (Step.S_red _ _ _))))) ?_
+  refine Steps.tail (Step.appL (Step.appR (Step.S_red _ _ _))) ?_
+  refine Steps.tail (Step.appL (Step.appR (Step.appL (Step.appR (Step.appR (Step.S_red _ _ _)))))) ?_
+  refine Steps.tail (Step.appL (Step.appR (Step.appR (Step.appR (Step.appR (Step.S_red _ _ _)))))) ?_
+  refine Steps.tail (Step.appR (Step.appL (Step.appR (Step.S_red _ _ _)))) ?_
+  refine Steps.tail (Step.appR (Step.appR (Step.appR (Step.S_red _ _ _)))) ?_
+  exact Steps.refl _
+
+/-- `twinP3₂ a ⟶* twinP3N a` (20 leftmost-outermost S contractions, generic in `a`). -/
+theorem twinP3₂_app (a : Term) : app twinP3₂ a ⟶* twinP3N a := by
+  refine Steps.tail (Step.S_red _ _ _) ?_
+  refine Steps.tail (Step.appL (Step.S_red _ _ _)) ?_
+  refine Steps.tail (Step.appL (Step.S_red _ _ _)) ?_
+  refine Steps.tail (Step.S_red _ _ _) ?_
+  refine Steps.tail (Step.appL (Step.appL (Step.S_red _ _ _))) ?_
+  refine Steps.tail (Step.appL (Step.S_red _ _ _)) ?_
+  refine Steps.tail (Step.appL (Step.appL (Step.appR (Step.S_red _ _ _)))) ?_
+  refine Steps.tail (Step.appL (Step.appL (Step.appR (Step.appL (Step.S_red _ _ _))))) ?_
+  refine Steps.tail (Step.appL (Step.appL (Step.appR (Step.S_red _ _ _)))) ?_
+  refine Steps.tail (Step.appL (Step.appR (Step.S_red _ _ _))) ?_
+  refine Steps.tail (Step.appL (Step.appR (Step.appL (Step.appR (Step.S_red _ _ _))))) ?_
+  refine Steps.tail (Step.appL (Step.appR (Step.appL (Step.appR (Step.appL (Step.S_red _ _ _)))))) ?_
+  refine Steps.tail (Step.appL (Step.appR (Step.appL (Step.appR (Step.S_red _ _ _))))) ?_
+  refine Steps.tail (Step.appL (Step.appR (Step.appR (Step.appR (Step.S_red _ _ _))))) ?_
+  refine Steps.tail (Step.appL (Step.appR (Step.appR (Step.appR (Step.appL (Step.S_red _ _ _)))))) ?_
+  refine Steps.tail (Step.appL (Step.appR (Step.appR (Step.appR (Step.S_red _ _ _))))) ?_
+  refine Steps.tail (Step.appR (Step.appL (Step.appR (Step.S_red _ _ _)))) ?_
+  refine Steps.tail (Step.appR (Step.appR (Step.S_red _ _ _))) ?_
+  refine Steps.tail (Step.appR (Step.appR (Step.appL (Step.S_red _ _ _)))) ?_
+  refine Steps.tail (Step.appR (Step.appR (Step.S_red _ _ _))) ?_
+  exact Steps.refl _
+
+/-- P3: the twins join under every application. -/
+theorem twinP3_app_joinable (a : Term) : Joinable (app twinP3₁ a) (app twinP3₂ a) :=
+  ⟨twinP3N a, twinP3₁_app a, twinP3₂_app a⟩
+
+/-- P3: the bare twins are distinct normal forms, hence not convertible. -/
+theorem twinP3_ne : ¬ Joinable twinP3₁ twinP3₂ := fun h =>
+  (by decide : twinP3₁ ≠ twinP3₂)
+    ((stepOnce_none_normal (t := twinP3₂) rfl).steps_eq
+      (h.steps_nf (Steps.refl _) (stepOnce_none_normal rfl)))
+
+/-- P4's smaller twin `S (S (S (S S)) S) (S (S S) S)`. -/
+def twinP4₁ : Term := app (app S (app (app S (app S (app S S))) S)) (app (app S (app S S)) S)
+
+/-- P4's larger twin `S (S (S S (S S)) S) (S (S (S S S)) S)`. -/
+def twinP4₂ : Term := app (app S (app (app S (app (app S S) (app S S))) S)) (app (app S (app S (app (app S S) S))) S)
+
+/-- P4's common normal form `a (S a) (S (S a) (a (S a))) (a (S (S a) (a (S a))) (a (S a) (S (S a) (a (S a)))))`. -/
+def twinP4N (a : Term) : Term :=
+  app (app (app a (app S a)) (app (app S (app S a)) (app a (app S a)))) (app (app a (app (app S (app S a)) (app a (app S a)))) (app (app a (app S a)) (app (app S (app S a)) (app a (app S a)))))
+
+/-- `twinP4₁ a ⟶* twinP4N a` (12 leftmost-outermost S contractions, generic in `a`). -/
+theorem twinP4₁_app (a : Term) : app twinP4₁ a ⟶* twinP4N a := by
+  refine Steps.tail (Step.S_red _ _ _) ?_
+  refine Steps.tail (Step.appL (Step.S_red _ _ _)) ?_
+  refine Steps.tail (Step.appL (Step.S_red _ _ _)) ?_
+  refine Steps.tail (Step.appL (Step.S_red _ _ _)) ?_
+  refine Steps.tail (Step.S_red _ _ _) ?_
+  refine Steps.tail (Step.appL (Step.appR (Step.S_red _ _ _))) ?_
+  refine Steps.tail (Step.appL (Step.appR (Step.S_red _ _ _))) ?_
+  refine Steps.tail (Step.appR (Step.S_red _ _ _)) ?_
+  refine Steps.tail (Step.appR (Step.appL (Step.appR (Step.S_red _ _ _)))) ?_
+  refine Steps.tail (Step.appR (Step.appL (Step.appR (Step.S_red _ _ _)))) ?_
+  refine Steps.tail (Step.appR (Step.appR (Step.appR (Step.S_red _ _ _)))) ?_
+  refine Steps.tail (Step.appR (Step.appR (Step.appR (Step.S_red _ _ _)))) ?_
+  exact Steps.refl _
+
+/-- `twinP4₂ a ⟶* twinP4N a` (10 leftmost-outermost S contractions, generic in `a`). -/
+theorem twinP4₂_app (a : Term) : app twinP4₂ a ⟶* twinP4N a := by
+  refine Steps.tail (Step.S_red _ _ _) ?_
+  refine Steps.tail (Step.appL (Step.S_red _ _ _)) ?_
+  refine Steps.tail (Step.appL (Step.appL (Step.S_red _ _ _))) ?_
+  refine Steps.tail (Step.appL (Step.S_red _ _ _)) ?_
+  refine Steps.tail (Step.appL (Step.appR (Step.S_red _ _ _))) ?_
+  refine Steps.tail (Step.appR (Step.S_red _ _ _)) ?_
+  refine Steps.tail (Step.appR (Step.S_red _ _ _)) ?_
+  refine Steps.tail (Step.appR (Step.appL (Step.S_red _ _ _))) ?_
+  refine Steps.tail (Step.appR (Step.S_red _ _ _)) ?_
+  refine Steps.tail (Step.appR (Step.S_red _ _ _)) ?_
+  exact Steps.refl _
+
+/-- P4: the twins join under every application. -/
+theorem twinP4_app_joinable (a : Term) : Joinable (app twinP4₁ a) (app twinP4₂ a) :=
+  ⟨twinP4N a, twinP4₁_app a, twinP4₂_app a⟩
+
+/-- P4: the bare twins are distinct normal forms, hence not convertible. -/
+theorem twinP4_ne : ¬ Joinable twinP4₁ twinP4₂ := fun h =>
+  (by decide : twinP4₁ ≠ twinP4₂)
+    ((stepOnce_none_normal (t := twinP4₂) rfl).steps_eq
+      (h.steps_nf (Steps.refl _) (stepOnce_none_normal rfl)))
+
 -- ## Smoke tests
 example : twin₁ ≠ twin₂ := by decide
+example : AppliedHoles (.app .hole .S) = True := by simp [AppliedHoles]
+example : AppliedHoles (.app .S .hole) = False := by simp [AppliedHoles]
+example : AppliedHoles .hole = False := by simp [AppliedHoles]
+example : fill (.app .hole .S) twin₁ = app twin₁ S := rfl
+example : Joinable (app twin₁ (app twin₁ S)) (app twin₂ (app twin₂ S)) :=
+  twin_fill_joinable (.app .hole (.app .hole .S)) (by simp [AppliedHoles])

@@ -34,6 +34,7 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2Closed
 import CombinatorCalculusPlayground.Universality.TemplatesCtx
 import CombinatorCalculusPlayground.Universality.Sawtooth2Ctx
 import CombinatorCalculusPlayground.Universality.Sawtooth2Unfold
+import CombinatorCalculusPlayground.Universality.Twins
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -2054,3 +2055,13 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2Unfold
 #guard_msgs in #print axioms yU13S
 /-- info: 'yU14S' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms yU14S
+-- Stage 442: the twin pair P1 (twin₁ = S (S (S S) S) (S S S), twin₂ = S (S S (S S S)) (S (S S S) S)): both reduce, once
+-- applied to any a, to twinN a = a W (a W (S a W)), W = a (S a) (S a (S a)) (explicit Steps chains, generic in a); the bare
+-- twins are distinct normal forms, hence not convertible; in every context whose holes are all applied the two fillings
+-- are convertible (branch (a) of C32) (`Universality/Twins.lean`).
+/-- info: 'twin_app_joinable' does not depend on any axioms -/
+#guard_msgs in #print axioms twin_app_joinable
+/-- info: 'twin_ne' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms twin_ne
+/-- info: 'twin_fill_joinable' depends on axioms: [propext] -/
+#guard_msgs in #print axioms twin_fill_joinable

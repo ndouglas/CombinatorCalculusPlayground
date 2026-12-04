@@ -54,4 +54,5 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2Shared
 import CombinatorCalculusPlayground.Universality.Sawtooth2Closed
 import CombinatorCalculusPlayground.Universality.Sawtooth2Ctx
 import CombinatorCalculusPlayground.Universality.Sawtooth2Unfold
+import CombinatorCalculusPlayground.Universality.Twins
 import CombinatorCalculusPlayground.Universality.Sawtooth2Terms
