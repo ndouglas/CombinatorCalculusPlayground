@@ -65,3 +65,30 @@ def test_lean_plan_mentions_indices():
     p = X.lean_plan(1, 1)
     assert 'saw2F_round twinR₁ 0 1' in p and 'saw2W_succ twinR₁ 0' in p and 'saw2W_zero' in p
     assert 'joinable_aligned hEng₁ hEng₂ h (i := 7)' in p and 'from-end 5' in p
+
+def _list_elems(lit):
+    """split a rendered Lean list [a, b, ...] of STerm literals at top-level commas"""
+    body, out, depth, cur = lit.strip()[1:-1], [], 0, ''
+    for ch in body:
+        if ch == ',' and depth == 0:
+            out.append(cur.strip()); cur = ''
+            continue
+        depth += (ch == '(') - (ch == ')')
+        cur += ch
+    out.append(cur.strip())
+    return out
+
+def test_lean_expose_literals():
+    s = X.lean_expose_literals()
+    defs = {l.split(' : ')[0][4:]: l.split(' := ', 1)[1] for l in s.splitlines() if l.startswith('def ')}
+    for sub, n, pos in (('₁', 22, 16), ('₂', 13, 7)):
+        el = _list_elems(defs[f'twinX{sub}as'])
+        assert len(el) == n
+        assert defs[f'twinX{sub}item'] == el[pos]
+        assert '.var' not in defs[f'twinX{sub}item']
+        assert f'position {pos}; joinable_aligned index 7' in s
+    assert X.expose_positions()[1] == 7
+
+def test_mentions_walks_tree():
+    assert X.mentions(('app', 'S', ('app', 'v0', 'S')), 'v0')
+    assert not X.mentions(('app', 'S', ('app', 'v01', 'S')), 'v0')

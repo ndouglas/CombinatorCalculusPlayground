@@ -156,6 +156,17 @@ def lo_steps(t):
         t = u
     return None
 
+def mentions(t, atom):
+    """t contains the atom (a tree walk over the tuple term)"""
+    st = [t]
+    while st:
+        u = st.pop()
+        if isinstance(u, tuple):
+            st.append(u[1]); st.append(u[2])
+        elif u == atom:
+            return True
+    return False
+
 def l_of(rd, Z, W):
     """Lean lOf lsym Z W"""
     return [subst(t, {'v0': Z, 'v1': W}) for t in rd['lsym']]
@@ -240,7 +251,7 @@ def _follow(y, j, b, ch):
             if not k < len(items):
                 raise ChainError("expose: index out of range")
             x = items[len(items) - 1 - k]
-            if 'v0' in T.show(ex['items'][len(items) - 1 - k]).split():
+            if mentions(ex['items'][len(items) - 1 - k], 'v0'):
                 raise ChainError("expose: the exposure item mentions Z")
             log.append(('expose', eng, items, k))
             t, state = x, ('item', x)
@@ -378,6 +389,32 @@ def lean_expose_decls():
             ""]
     return "\n".join(lines)
 
+def expose_positions():
+    """per twin sub: (n0, |as|, position of the exposure item); and the joinable_aligned index"""
+    d = {sub: (expose_data(ys)['n0'], len(expose_data(ys)['items']), len(expose_data(ys)['items']) - 1 - EXPOSE_K)
+         for ys, _, sub in TWINS}
+    mn = min(v[1] for v in d.values())
+    return d, mn - 1 - EXPOSE_K
+
+def lean_expose_literals():
+    """the eKind output of the exposure step as Lean literals: twinXᵢeng (the engine prefix), twinXᵢas (its items),
+    twinXᵢitem (the closed exposure item, = twinXᵢas.getD pos .S)"""
+    pos, ia = expose_positions()
+    lines = []
+    for ys, y, sub in TWINS:
+        ex = expose_data(ys)
+        n0, n, p = pos[sub]
+        if mentions(ex['item'], 'v0'):
+            raise ChainError("the exposure item is not closed")
+        lines += [
+            f"-- twin{sub}: eKind twinX{sub}sym (.plain twinX{sub}w) = some (.ediv twinX{sub}eng twinX{sub}as _); n₀ = {n0}, "
+            f"|as| = {n}; exposure item {EXPOSE_K} from the end = position {p}; joinable_aligned index {ia}",
+            f"def twinX{sub}eng : STerm := {C.lean_sterm(ex['eng'])}",
+            f"def twinX{sub}as : List STerm := {C.lean_list(ex['items'], C.lean_sterm)}",
+            f"def twinX{sub}item : STerm := {C.lean_sterm(ex['item'])}",
+            ""]
+    return "\n".join(lines)
+
 GENERAL = """\
 THE GENERAL PATTERN (Task 2's proof plan; q = 3, sW = 2 for both twins; indices are positions in the item list, which
 for the equal-length peels is joinable_aligned's index; 'from-end' counts from the last argument):
@@ -428,7 +465,7 @@ def main(argv):
               f"{time.time() - t0:.1f}s, maxrss {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20:.0f} MB")
         return
     if len(argv) > 1 and argv[1] == 'lean':
-        print(lean_round_decls()); print(lean_expose_decls()); return
+        print(lean_round_decls()); print(lean_expose_decls()); print(lean_expose_literals()); return
     print("Stage 443: the twin-separation peel chain (python3 probes/stage443_twinsep.py)")
     print()
     for ys, y, sub in TWINS:
@@ -449,6 +486,8 @@ def main(argv):
     print()
     print("Lean declarations (python3 probes/stage443_twinsep.py lean):")
     print(lean_round_decls()); print(lean_expose_decls())
+    print("Exposure eKind literals for Task 2 (engine, items, item; lean_expose_literals):")
+    print(lean_expose_literals())
 
 if __name__ == '__main__':
     main(sys.argv)
