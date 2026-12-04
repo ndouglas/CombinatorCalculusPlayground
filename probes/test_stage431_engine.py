@@ -36,7 +36,7 @@ def test_prefix_is_26_head_steps_over_six_items():
 def test_predicted_stream_matches_concrete_stream():
     H.freeze()   # 2026-12-03: scratch reduct nodes are dropped by reset(), not interned permanently
     old_budget = H.NODE_BUDGET
-    H.NODE_BUDGET = 10**9
+    H.NODE_BUDGET = 8_000_000   # 2026-12-03: ~2x the measured need (4,105,923 scratch nodes for 5000 head items, run alone)
     try:
         items = H.permanent_items(T0, 5000)   # 2026-12-03: was 20000 (13.8 GB peak); now 1.08 GB (2.5 GB at 8000)
         pred = E.predicted_stream(len(items))

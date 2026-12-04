@@ -1641,7 +1641,7 @@ remain open.
 **What remains.** The 567 uncovered `y` ≤ 12 leaves (109 with `q ≥ 3`, 458 with `q = 2`; none in rows 12–16): by §28
 their needed pairs meet symbolically divergent sub-engines, which no rule of the checker refutes; they are stage (A2) —
 the survey of those sub-engines and a head-divergence (`NoHnf`) theory for them (template certificates: §30; 332
-certified, 235 remain). Whether the certificates cover
+certified by the Python twin, 235 remain; four of the 332 kernel-checked by `decide`). Whether the certificates cover
 3-leaf-layer engines (§24) — not attempted; C30 and C31 in general.
 
 **Next stages (recorded 2026-12-03; replaces the queue of §28; (A2) done by Stage 437, §30 — the queue is (A3)
@@ -1669,11 +1669,16 @@ and the level-of-abstraction question. The general C30/C31 remain open.
 certificate* is a finite set of symbolic states — S-headed cores with shape holes and tower holes `f^κ b`, `κ ≥ 2` —
 whose closure under head reduction a checker verifies symbolically, with one `cases κ` per tower at the head and no
 induction; soundness is one theorem through `NoHnf.of_headCycle`, the mechanism `saw2F_noHnf` already uses. Wired
-into the certificate language as a new kind `ediv` with two rules, it certifies **332** of the 567 `y` left by §29:
-the `y`-census through 12 leaves reaches 32,866 of 33,101 (99.29 %, was 98.3 %), 235 remain. No term of
+into the certificate language as a new kind `ediv` with two rules. **The Python twin** (`check_cert` /
+`check_templates`, aligned with Lean clause by clause) certifies **332** of the 567 `y` left by §29, and with it the
+`y`-census through 12 leaves reaches 32,866 of 33,101 (99.29 %, was 98.3 %), 235 remain — **twin figures, re-checked
+by the twin only**. **The kernel checks four of the 332 by `decide`**: `yT00S`–`yT02S`, and `yT03S`, which carries the
+heaviest witness of the re-measurement (`|Ts|` 4, `N` 46, `n₀` 105) as a feasibility spot-check. `decide` has not been
+run on the other 328; their witnesses reach `n₀` 247, `N` 62 and `|Ts|` 4, and the spot-check reaches the maximum
+`|Ts| × N` (184) but not the largest `n₀` (247) or `N` (62), whose `decide` feasibility is untested. No term of
 rows 12–16 changes status.
 
-**Why templates, not families.** The (A2) survey (scratch, 2026-12-03) found the divergent sub-engines that block the
+**Why templates, not families.** The (A2) survey (scratch report, 2026-12-03, not committed) found the divergent sub-engines that block the
 567 to be a zoo: 2,011 subterms, 482 shape families once tower heights are abstracted, and 635 of the 2,011 never
 settle into a tower-regular shape. Per-family `NoHnf` theorems in the style of Theorem S (§24) would not pay. The
 feasibility spike instead extracted head-cycle templates from traces automatically: 1,353 of the 1,376 tower-regular
@@ -1696,7 +1701,8 @@ a split's fresh hole, which other holes' layers may then mention, needs no acycl
 template in *prefix form* (the spine `S s₁ … s_M` against the core `S p₁ … p_m`, `M ≥ m`, the rest are the trailing
 `as`) and returns **every** match (the checker closes a branch if any template has a non-empty list). A shape hole
 binds at its first occurrence and needs syntactic equality afterwards; a tower `f^κ b` matches by peeling `n ≥ 0`
-layers that each match `f`, ending either in a source tower hole over the same `(f, b)` (parameter `κ' + n`) or, for
+layers that each match `f`, ending either in a source tower hole over a layer and base matching `f` and `b`
+(parameter `κ' + n`) or, for
 `n ≥ 2`, in a rest matching `b` (constant `n`). **Every hole is bound once per match, tower holes included**: an
 unbound tower hole binds to the whole source subterm it matched, and every later occurrence must be syntactically
 equal to it; a match must also bind every key of `T.tows`. The spike's Python matcher did not enforce this for a tower
@@ -1708,7 +1714,7 @@ semantics. The matcher's fuel, `2 * (sizes) + 4`, is a bound argued for acyclic 
 depth-first over a tree of symbolic states:
 
 - once at least one step has been taken (`1 ≤ n`), if some template matches, the branch closes;
-- at `N` steps the branch fails;
+- otherwise, at `N` steps the branch fails (the match test comes first, so a match at step `N` is accepted);
 - if the head is a tower hole `h` over `(f, b)`, **split** (no step): the `κ = 2` branch substitutes `h := f (f b)`;
   the `κ = κ' + 1` branch substitutes `h := f h'` for a fresh hole `h'` over the same `(f, b)` (`freshIdx`, above every
   hole of the state), everywhere `h` occurs, including the other entries' layers and bases (`tabSub`, `ssub`);
@@ -1742,25 +1748,33 @@ match after ≥ 1 step); `IsInstance_of_run`. No induction on a tower parameter 
 
 When a witness is supplied, `eKind` is consulted regardless of `sKind`. **The per-rule guard:** `checkCert` used to
 compute `sKind` of both sides before any rule and fail when either was `none`; now `unfoldL`/`unfoldR` compute only the
-W-atom side's kind (the other side is passed to the sub-certificate unchanged), every other rule's guard is as before.
-Every existing rule therefore accepts a superset; the generated files of Stages 434–436 compile unchanged.
+W-atom side's kind (the other side is passed to the sub-certificate unchanged). Only the unfold rules changed: they
+accept a superset, every other rule accepts exactly as before, so every existing rule accepts a superset; the
+generated files of Stages 434–436 compile unchanged.
 `checkCert_sound_gen` gains the two cases; `checkCert_sound`, `_eng`, `_eng_gen` keep their statements.
 
-**The three examples** (`Universality/Sawtooth2Templates.lean`, emitted by `probes/stage437_templates.py
-emit-examples`, each `(by decide)`; `certify2` fails on all three):
+**The four examples** (`Universality/Sawtooth2Templates.lean`, emitted by `probes/stage437_templates.py
+emit-examples PATH` with the four `y` below as trailing arguments, each `(by decide)`; `certify2` fails on all four):
 
 | | `y` | `q` | route | witnesses (`|Ts|`, `N`, `n₀`, `m`) | elab / kernel |
 |---|---|---|---|---|---|
 | `yT00S` | `S S (S (S (S S S)) S (S S))` | 2 | direct (`ofWCert`) | (2, 8, 4, 4), (2, 8, 8, 4), (2, 19, 30, 4) | 0.22 s / 0.31 s |
 | `yT01S` | `S S (S (S (S S)) S (S S) S)` | 2 | direct (`ofWCert`) | (2, 23, 78, 3), (2, 20, 77, 3), (2, 23, 72, 3), (2, 24, 86, 3) | 2.13 s / 3.43 s |
 | `yT02S` | `S S (S (S (S (S S S))) S S)` | 2 | direct (`ofWCert`) | (2, 8, 4, 4), (2, 8, 8, 4), (2, 19, 31, 4) | 0.21 s / 0.28 s |
+| `yT03S` | `S S (S (S S) (S S S S) S S S)` | 2 | direct (`ofWCert`) | (2, 32, 49, 4), (4, 46, 105, 4), (2, 32, 41, 4), (4, 46, 74, 4) | 1.06 s / 1.85 s |
 
 ```
 yT00cert = .unfoldR [(.peel 1 (.peel 0 (.epeel 1 (.epeel 0 (.ehnfVsDiv yT00w2) none (some yT00w1)) none (some yT00w0))))]
 ```
 
-All three have 10 leaves (10 of the 11 ten-leaf uncovered `y` are certified). `yT01` uses an `epeel` with witnesses on
-both sides. A tampered witness (`yT00w0`'s `N` 8 → 7) is rejected by `decide`.
+`yT00`–`yT02` have 10 leaves (10 of the 11 ten-leaf uncovered `y` are certified). `yT01` and `yT03` use an `epeel`
+with witnesses on both sides. A tampered witness (`yT00w0`'s `N` 8 → 7) is rejected by `decide`.
+*The spot-check.* `yT03` (12 leaves, jsonl `i` 408) is the first `y` in jsonl order whose certificate holds the
+re-measurement's heaviest witness by `|Ts| × N`, then `n₀`: `|Ts|` 4, `N` 46, `n₀` 105 (`|Ts| × N` = 184, the
+maximum; three other `y` tie). The emitter's fresh `certify3` reproduced the jsonl's four witnesses exactly. It needed
+no option change (still only `maxRecDepth 8000`); `yT03S` takes ≈ 1.06 s `decide` + 1.85 s kernel (profiler, scratch
+copy), cheaper than `yT01S`, and the file's `lake env lean` time went from 5.6 s to 7.5 s (peak RSS 1.73 → 1.80 GB).
+The timings are per profiler message order, on the laptop.
 
 **The re-measured gain.** The 567 were re-run under exactly the Lean rules (strict binding, no `saw2F`/`sawA`/`sawR`
 or atom shortcuts, every certificate re-checked by the twin; `probes/stage437_rerun567.jsonl`, 12 sequential chunks):
@@ -1799,16 +1813,22 @@ Covered **32,866 of 33,101 (99.29 %**, was 98.3 %); 235 remain. The five other c
 are as in §29. One process, 1,048 s wall, 242 MB maximum resident (laptop).
 
 **What this means.** Head divergence of the sub-engines is decidable *per witness* by one generic rule: the checker
-proves a template set closed under head reduction, and the kernel re-derives every `NoHnf` by `decide`. 332 of
-§29's 567 were blocked only by towers — sub-engines whose states are finitely many shapes up to tower heights — and the rule
-covers them without a per-family theorem. The certificate method is unchanged in kind: a `y` costs a probe run and a
+proves a template set closed under head reduction, and for each emitted instance (`yT00S`–`yT03S`) the kernel
+re-derives its `NoHnf` facts by `decide`. By the Python twin, 332 of §29's 567 were blocked only by towers —
+sub-engines whose states are finitely many shapes up to tower heights — and the rule covers them without a per-family
+theorem; four of the 332 are kernel-checked, the other 328 are twin results whose Lean `decide` has not been run. The certificate method is unchanged in kind: a `y` costs a probe run and a
 `decide`. Nothing is claimed beyond the `y`-census and the theorems; RTA #97, C30 and C31 remain open.
 
 **Caveats.**
 
 - `eKind` re-runs `checkTemplates` at every use (and `ehnfVsDiv` may evaluate it in both orientations); `decide` cost
   scales with `Σ (n₀ + |Ts| · N)` per witness use (`yT01S`: ≈ 5.6 s). A per-witness lemma proved once would remove the
-  repeats; not needed for three `y`.
+  repeats; not needed for four `y`.
+- **Twin-only figures.** The 332, the census class `ok:templates` and the 32,866 / 33,101 (99.29 %) are produced and
+  re-checked by the Python twin only; the kernel has checked exactly four `y` (`yT00S`–`yT03S`). `decide` feasibility
+  for the jsonl's largest witnesses is tested only by the `yT03` spot-check (maximum `|Ts| × N` = 184, `n₀` 105); the
+  witnesses with `n₀` up to 247 or `N` up to 62 have not been run through Lean (the matcher fuel is argued for acyclic
+  tables only, and `maxRecDepth` is 8000).
 - The Python `check_cert` twin is now the third copy of the checker (Stages 434, 436, 437): every new rule must be
   mirrored three times.
 - The extractor's trace length is **1,200** steps (window `[steps/2, 3·steps/4]`, the spike's setting); the plan said
@@ -1825,7 +1845,8 @@ covers them without a per-family theorem. The certificate method is unchanged in
 tower-regular, 79 have witnesses for some subterms but no closing certificate (57 of them also meet non-regular ones),
 11 meet an extraction failure (1 of them with a witness elsewhere), 1 records no oracle call. Concretely:
 
-- **The non-settling third** — the 635 of 2,011 surveyed sub-engines whose tower abstraction never settles: towers
+- **The non-settling third** — the 635 of 2,011 surveyed sub-engines (figure from the (A2) survey's scratch report,
+  not committed) whose tower abstraction never settles: towers
   whose *layers* grow, "towers of towers" (sawtooths of sawtooths). A template whose layers are themselves
   template-parametric is the natural extension and the research frontier.
 - **The linked-height rejects**: sub-engines whose closure needs a constraint between two tower parameters (one
@@ -1840,10 +1861,12 @@ C30/C31 remain open.
 
 **Footprint.** `Templates.lean` (697 lines; builds in ≈ 0.9 s with its `decide` smoke examples): `checkTemplates_sound`,
 `match_sound`, `inst_split` pinned; `runT_sound`, `IsInstance_of_run`, `m_sound`, `mArgs_sound` unpinned.
-`Certificates.lean` (+235 lines: ≈ 90 proof, ≈ 25 smoke examples): `eKind_sound`, `cert_epeel_sound`,
-`cert_ehnfVsDiv_sound`, `checkCert_sound` pinned; `dSide`, `dSide_sound`, `eKind_witness`, `KFree.apps_head` unpinned.
-`Sawtooth2Templates.lean` (56 lines, `maxRecDepth 8000`, builds in ≈ 6 s, peak RSS 1.7 GB): `yT00S`, `yT01S`, `yT02S`
-pinned. All `[propext, Quot.sound]`; 10 pins in the Stage 437 block of `Audit.lean` (3 + 4 + 3). Probe
+`Certificates.lean` (≈ +235 lines, ≈ 90 of them proof and ≈ 25 smoke examples, per the Task 3 review):
+`eKind_sound`, `cert_epeel_sound`, `cert_ehnfVsDiv_sound` pinned (`checkCert_sound`'s pin is the Stage 434 one,
+re-verified by the build); `dSide`, `dSide_sound`, `eKind_witness`, `KFree.apps_head` unpinned.
+`Sawtooth2Templates.lean` (73 lines, `maxRecDepth 8000`, builds in ≈ 7.7 s under `lake build`, peak RSS 1.8 GB):
+`yT00S`, `yT01S`, `yT02S`, `yT03S` pinned. All `[propext, Quot.sound]`; 10 pins in the Stage 437 block of `Audit.lean`
+(3 + 3 + 4). Probe
 `probes/stage437_templates.py` (10 tests, `probes/test_stage437_templates.py`, 129 MB peak; suite 71, full-suite peak
 ≈ 2.7 GB under the memory guard; `stage437_templates.out` with the `census 12` lines appended;
 `stage437_rerun567.jsonl`, `stage437_list567.txt`). No `sorry`, no `native_decide`.

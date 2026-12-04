@@ -67,7 +67,7 @@ def test_predicted_stream_matches_concrete_stream():
     for ts, ys, ry, s0, prefix in [(E.HOLD_T, E.HOLD_Y, 6, (1, 1), E.HOLD_PREFIX),
                                     (E.COMP_T, E.COMP_Y, 13, (0, 0), E.COMP_PREFIX)]:
         t0, y0 = parse(ts), parse(ys)
-        H.freeze()   # 2026-12-03: scratch reduct nodes are dropped by reset() after each item (6.9 GB peak before)
+        H.freeze()   # 2026-12-03: scratch reduct nodes are dropped by reset(), once per term after the whole reduction; the peak is bounded by the reduced K (9000 -> 5000), not by freeze/reset (6.9 GB peak before)
         try:
             items = H.permanent_items(t0, 5000)   # 2026-12-03: was 9000 (6.9 GB file peak; 3.3 GB even with freeze/reset); now 1.22 GB
             assert len(items) >= 600   # 2026-12-03: was 1000 at 9000 head items (~1300 items); 5000 head items give ~700

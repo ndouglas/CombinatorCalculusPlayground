@@ -1,8 +1,11 @@
 # Stage 437: head-cycle template certificates — a generic, decidable `NoHnf` rule (design)
 
-Status: implemented (`e88317c`..`8418649` plus the write-up commit, branch `layer2-templates`; notes §30). Measured:
-the 567 re-run under the Lean rules gives 332 certified / 235 not (identical to the spike); `census 12`: 32,866 of 33,101 round-property `y` covered (99.29 %), 235 uncovered, the five other classes unchanged;
-three `q = 2` instances `yT00S`–`yT02S` by `decide`. Stage (A2) of the next-stage queue (notes §27–§29). Written by the controller under the Stage 433
+Status: implemented (`e88317c`..`8418649` plus the write-up and final-review-fix commits, branch `layer2-templates`;
+notes §30). Measured by the Python twin only (re-checked by the twin, not by Lean): the 567 re-run under the Lean
+rules gives 332 certified / 235 not (identical to the spike); `census 12`: 32,866 of 33,101 round-property `y` covered
+(99.29 %), 235 uncovered, the five other classes unchanged. Kernel-checked by `decide`: exactly four `q = 2` instances,
+`yT00S`–`yT03S` (`yT03S` carries the heaviest witness, `|Ts|` 4, `N` 46, `n₀` 105, as a spot-check); `decide`
+feasibility for witnesses with `n₀` up to 247 or `N` up to 62 is untested. Stage (A2) of the next-stage queue (notes §27–§29). Written by the controller under the Stage 433
 autonomy ruling and the user's standing instructions ("always merge when done"); branch `layer2-templates` on `main`
 (f5c1c10). Builds on the symbolic certificates (Stage 434, notes §27), Theorem S″ (§28) and `ShiftAt` (§29). Sources:
 the (A2) survey and the two feasibility spikes of 2026-12-03 (scratch `survey_report.md`, `tmpl_report.md`,

@@ -1926,12 +1926,13 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2Templates
 #guard_msgs in #print axioms cert_epeel_sound
 /-- info: 'cert_ehnfVsDiv_sound' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms cert_ehnfVsDiv_sound
-/-- info: 'checkCert_sound' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms checkCert_sound
--- Stage 437: three trailing arguments certified only with template witnesses (q = 2, direct W-base certificates with epeel / ehnfVsDiv; 3, 4, 3 witnesses), by decide (`Universality/Sawtooth2Templates.lean`).
+-- Stage 437: checkCert_sound's statement is unchanged; its pin is the Stage 434 one above (re-verified by every build, since its proof changed).
+-- Stage 437: four trailing arguments certified only with template witnesses (q = 2, direct W-base certificates with epeel / ehnfVsDiv; 3, 4, 3, 4 witnesses), by decide; yT03 carries the 567 re-measurement's heaviest witness (|Ts| = 4, N = 46, n₀ = 105) as a decide-feasibility spot-check (`Universality/Sawtooth2Templates.lean`).
 /-- info: 'yT00S' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms yT00S
 /-- info: 'yT01S' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms yT01S
 /-- info: 'yT02S' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms yT02S
+/-- info: 'yT03S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yT03S

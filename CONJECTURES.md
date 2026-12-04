@@ -11007,7 +11007,7 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    parametric head-divergence (`NoHnf`) theory for them. The general C30/C31 remain open. Notes §29.
    (SUPERSEDED by Stage 437: (A2) done by template certificates; the queue is (A3) "towers of towers".)
 
-### Stage 437: HEAD-CYCLE TEMPLATE CERTIFICATES — A GENERIC DECIDABLE `NoHnf` RULE; y-CENSUS ≤ 12 LEAVES 98.3 % → 99.29 %
+### Stage 437: HEAD-CYCLE TEMPLATE CERTIFICATES — A GENERIC DECIDABLE `NoHnf` RULE; y-CENSUS ≤ 12 LEAVES 98.3 % → 99.29 % BY THE PYTHON TWIN (FOUR y KERNEL-CHECKED)
 
  · **Statement** (new `Universality/Templates.lean`, `Universality/Certificates.lean`, new generated
    `Universality/Sawtooth2Templates.lean`; `[propext, Quot.sound]`, 10 pins in the Stage 437 block of `Audit.lean`):
@@ -11022,12 +11022,17 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    `ehnfVsDiv` / `epeel` (`hnfVsDiv` / `peel` with that `NoHnf` source; `cert_ehnfVsDiv_sound`, `cert_epeel_sound`);
    the unfold rules' kind guard is per rule (only the W-atom side), so every existing rule accepts a superset;
    `checkCert_sound`, `_eng`, `_eng_gen` keep their statements. Instances by `decide`: `yT00S`, `yT01S`, `yT02S`
-   (`q = 2`, direct `ofWCert`; 3, 4, 3 witnesses, each `|Ts| = 2`).
+   (`q = 2`, direct `ofWCert`; 3, 4, 3 witnesses, each `|Ts| = 2`) and `yT03S` (`q = 2`, direct; 4 witnesses, the
+   re-measurement's heaviest: `|Ts|` 4, `N` 46, `n₀` 105; ≈ 2.9 s elaboration + kernel, no option change) — a
+   `decide`-feasibility spot-check.
  · The spike's matcher (scratch) was unsound for nested towers (a hole in another tower's layer could bind to different
    heights per layer); the strict matcher is the authority and cost nothing: in a 25-`y` sample (60 witnesses, 305
    tower holes) no tower is nested.
- · Numbers: re-measurement of the 567 (`probes/stage437_rerun567.jsonl`, strict twin, no engine/atom shortcuts):
-   332 certified (`q = 2` 290 of 458, `q ≥ 3` 42 of 109; via direct 278, shift 37, wlayers 12, layers 5; by leaves
+ · Numbers — **Python-twin results, re-checked by the twin only** (`check_cert` / `check_templates`); the kernel has
+   checked exactly the four `yT00S`–`yT03S`, and `decide` feasibility for the witnesses with `n₀` up to 247 or `N` up
+   to 62 is untested beyond the `yT03` spot-check (`|Ts| × N` 184, the maximum; `n₀` 105).
+   Re-measurement of the 567 (`probes/stage437_rerun567.jsonl`, strict twin, no engine/atom shortcuts):
+   332 certified by the twin (`q = 2` 290 of 458, `q ≥ 3` 42 of 109; via direct 278, shift 37, wlayers 12, layers 5; by leaves
    10 / 11 / 12: 10 / 64 / 258), identical per `y` to the spike; the aligned twin (after the Lean alignment) reproduced
    it with identical routes and witnesses (scratch). Witness use: `|Ts|` 2–4, `N` 8–62 (median 24), `n₀` median 40.
    `census 12` (appended to `stage437_templates.out`): `ok:shift` 26,985, `ok:direct` 5,315, `ok:layers` 69, `ok:wlayers` 165, `ok:templates` 332 (n = 10 / 11 / 12:
