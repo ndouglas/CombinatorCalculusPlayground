@@ -1,0 +1,69 @@
+RE-MEASUREMENT of the 224 y uncovered by Stage 438, under the closed route (stage439_rerun224.jsonl: 224 y)
+  (Stage 438's 'fail' rows, stage439_list224.txt, through 12 leaves; certify3 re-runs certify2 first on every y; 5 sequential
+  chunk processes of 50 y, 60 s per y; strict tower binding, no engine / atom shortcuts, witnesses minimised
+  and every certificate re-checked by the twin; 'witnesses' = distinct minimised witnesses per y)
+  status: {'fail': 183, 'ok': 41}
+  certified by certify2 already (should be 0): 0
+  q = 2: certified 27 of 161
+  q >= 3: certified 14 of 63
+  by route (via): {'closed': 41}
+  by leaves: 11: 2 of 24, 12: 39 of 200
+  witnesses per certified y: {0: 6, 1: 20, 2: 3, 3: 11, 4: 1}
+  template-set sizes |Ts| per witness use: {2: 8, 3: 55}
+  N per witness use: min 14, median 31, max 31 (n = 63)
+  |Ts| x N per witness use: min 28, median 93, max 93 (n = 63)
+  entry n0 per witness use: min 3, median 73, max 96 (n = 63)
+  sum |Ts| x N per certified y: min 0, median 51, max 279 (n = 41)
+  oracle activity (summed): {'not-tower-regular': 1243, 'witness': 737}
+  seconds per y: min 0.01, median 0.3, max 35.94 (n = 224); peak RSS (MB) per chunk process: max 179
+CENSUS (<= 12 leaves): Stage 438 32,877 + templates 41 = 32,918 of 33,101 (99.45 %); uncovered 183
+  certified: 41; stage437_rerun567.jsonl 'i' (i437): [35, 36, 37, 38, 39, 48, 49, 50, 63, 64, 65, 101, 102, 103, 120, 121, 202, 204, 205, 212, 213, 216, 225, 229, 230, 288, 324, 325, 328, 337, 388, 403, 415, 416, 419, 428, 479, 494, 528, 543, 554]
+  by q: {2: 27, 4: 3, 5: 11} certified of {2: 161, 3: 46, 4: 5, 5: 12}
+  certificate depth: {3: 3, 4: 31, 7: 7}
+  per certified y: i437, list i, q, via, certificate depth, witnesses, rule tags, the witnesses (|Ts|, N, n0)
+    i437  35 (list i  17) q=5 via closed depth 4 wit 3 tags ehnfVsDiv,epeel,peel: [(3, 31, 84), (3, 31, 72), (3, 31, 74)] S S (S S (S S)) (S S) (S (S S) S)
+    i437  36 (list i  18) q=5 via closed depth 4 wit 3 tags ehnfVsDiv,epeel,peel: [(3, 31, 86), (3, 31, 73), (3, 31, 75)] S S (S S S S) (S S) (S (S S) S)
+    i437  37 (list i  19) q=5 via closed depth 4 wit 3 tags ehnfVsDiv,epeel,peel: [(3, 31, 88), (3, 31, 74), (3, 31, 76)] S S (S S S) S (S S) (S (S S) S)
+    i437  38 (list i  20) q=5 via closed depth 4 wit 3 tags ehnfVsDiv,epeel,peel: [(3, 31, 90), (3, 31, 75), (3, 31, 77)] S S (S S) S S (S S) (S (S S) S)
+    i437  39 (list i  21) q=5 via closed depth 4 wit 3 tags ehnfVsDiv,epeel,peel: [(3, 31, 92), (3, 31, 76), (3, 31, 78)] S S S S S S (S S) (S (S S) S)
+    i437  48 (list i  30) q=5 via closed depth 4 wit 3 tags ehnfVsDiv,epeel,peel: [(3, 31, 90), (3, 31, 75), (3, 31, 77)] S (S S (S S S)) S S (S (S S) S)
+    i437  49 (list i  31) q=5 via closed depth 4 wit 3 tags ehnfVsDiv,epeel,peel: [(3, 31, 92), (3, 31, 76), (3, 31, 78)] S (S S (S S) S) S S (S (S S) S)
+    i437  50 (list i  32) q=5 via closed depth 4 wit 3 tags ehnfVsDiv,epeel,peel: [(3, 31, 94), (3, 31, 77), (3, 31, 79)] S (S S S S S) S S (S (S S) S)
+    i437  63 (list i  36) q=4 via closed depth 3 wit 2 tags ehnfVsDiv,epeel,peel: [(3, 24, 60), (3, 24, 67)] S S S (S S (S (S S (S S S)))) S
+    i437  64 (list i  37) q=4 via closed depth 3 wit 2 tags ehnfVsDiv,epeel,peel: [(3, 24, 61), (3, 24, 69)] S S S (S S (S (S S (S S) S))) S
+    i437  65 (list i  38) q=4 via closed depth 3 wit 2 tags ehnfVsDiv,epeel,peel: [(3, 24, 62), (3, 24, 71)] S S S (S S (S (S S S S S))) S
+    i437 101 (list i  55) q=5 via closed depth 4 wit 3 tags ehnfVsDiv,epeel,peel: [(3, 31, 92), (3, 31, 76), (3, 31, 78)] S (S (S S (S S S)) S) (S (S S)) S
+    i437 102 (list i  56) q=5 via closed depth 4 wit 3 tags ehnfVsDiv,epeel,peel: [(3, 31, 94), (3, 31, 77), (3, 31, 79)] S (S (S S (S S) S) S) (S (S S)) S
+    i437 103 (list i  57) q=5 via closed depth 4 wit 3 tags ehnfVsDiv,epeel,peel: [(3, 31, 96), (3, 31, 78), (3, 31, 80)] S (S (S S S S S) S) (S (S S)) S
+    i437 120 (list i  63) q=2 via closed depth 7 wit 0 tags hnfVsDiv,peel: [] S S (S (S S) (S S S (S S) S))
+    i437 121 (list i  64) q=2 via closed depth 7 wit 0 tags hnfVsDiv,peel: [] S S (S (S S) (S (S S) S S S))
+    i437 202 (list i  84) q=2 via closed depth 7 wit 0 tags hnfVsDiv,peel: [] S S (S S (S S (S (S (S S)) (S S))))
+    i437 204 (list i  85) q=2 via closed depth 4 wit 1 tags ehnfVsDiv,epeel,peel: [(2, 19, 25)] S S (S S (S (S S S) S (S S S)))
+    i437 205 (list i  86) q=2 via closed depth 7 wit 0 tags hnfVsDiv,peel: [] S S (S S (S S S (S (S S)) (S S)))
+    i437 212 (list i  90) q=2 via closed depth 4 wit 1 tags ehnfVsDiv,epeel,peel: [(2, 19, 26)] S S (S S (S (S (S S S)) (S S) S))
+    i437 213 (list i  91) q=2 via closed depth 4 wit 1 tags ehnfVsDiv,epeel,peel: [(3, 17, 29)] S S (S S (S S S (S S) (S S) S))
+    i437 216 (list i  93) q=2 via closed depth 4 wit 1 tags ehnfVsDiv,epeel,peel: [(3, 17, 30)] S S (S S (S (S S) S S (S S) S))
+    i437 225 (list i  98) q=2 via closed depth 4 wit 1 tags ehnfVsDiv,epeel,peel: [(3, 17, 31)] S S (S S (S (S (S S) S) S S S))
+    i437 229 (list i 102) q=2 via closed depth 7 wit 0 tags hnfVsDiv,peel: [] S S (S (S S) (S S S (S (S S) S)))
+    i437 230 (list i 103) q=2 via closed depth 7 wit 0 tags hnfVsDiv,peel: [] S S (S (S S) (S (S S) (S (S S)) S))
+    i437 288 (list i 110) q=2 via closed depth 7 wit 4 tags epeel,hnfVsDiv,peel: [(2, 14, 6), (2, 14, 3), (2, 14, 8), (2, 14, 3)] S S (S (S (S (S S))) (S (S S)) (S S))
+    i437 324 (list i 115) q=2 via closed depth 4 wit 1 tags ehnfVsDiv,epeel,peel: [(2, 19, 26)] S S (S S (S (S (S S S)) (S S)) S)
+    i437 325 (list i 116) q=2 via closed depth 4 wit 1 tags ehnfVsDiv,epeel,peel: [(3, 17, 29)] S S (S S (S S S (S S) (S S)) S)
+    i437 328 (list i 118) q=2 via closed depth 4 wit 1 tags ehnfVsDiv,epeel,peel: [(3, 17, 30)] S S (S S (S (S S) S S (S S)) S)
+    i437 337 (list i 123) q=2 via closed depth 4 wit 1 tags ehnfVsDiv,epeel,peel: [(3, 17, 31)] S S (S S (S (S (S S) S) S S) S)
+    i437 388 (list i 139) q=2 via closed depth 4 wit 1 tags ehnfVsDiv,epeel,peel: [(3, 17, 31)] S S (S S (S (S (S S) S) S) S S)
+    i437 403 (list i 146) q=2 via closed depth 4 wit 1 tags ehnfVsDiv,epeel,peel: [(3, 17, 31)] S S (S S (S (S (S S) S)) S S S)
+    i437 415 (list i 156) q=2 via closed depth 4 wit 1 tags ehnfVsDiv,epeel,peel: [(2, 19, 26)] S S (S S (S (S (S S S)) (S S))) S
+    i437 416 (list i 157) q=2 via closed depth 4 wit 1 tags ehnfVsDiv,epeel,peel: [(3, 17, 29)] S S (S S (S S S (S S) (S S))) S
+    i437 419 (list i 159) q=2 via closed depth 4 wit 1 tags ehnfVsDiv,epeel,peel: [(3, 17, 30)] S S (S S (S (S S) S S (S S))) S
+    i437 428 (list i 164) q=2 via closed depth 4 wit 1 tags ehnfVsDiv,epeel,peel: [(3, 17, 31)] S S (S S (S (S (S S) S) S S)) S
+    i437 479 (list i 180) q=2 via closed depth 4 wit 1 tags ehnfVsDiv,epeel,peel: [(3, 17, 31)] S S (S S (S (S (S S) S) S) S) S
+    i437 494 (list i 187) q=2 via closed depth 4 wit 1 tags ehnfVsDiv,epeel,peel: [(3, 17, 31)] S S (S S (S (S (S S) S)) S S) S
+    i437 528 (list i 198) q=2 via closed depth 4 wit 1 tags ehnfVsDiv,epeel,peel: [(3, 17, 31)] S S (S S (S (S (S S) S) S)) S S
+    i437 543 (list i 205) q=2 via closed depth 4 wit 1 tags ehnfVsDiv,epeel,peel: [(3, 17, 31)] S S (S S (S (S (S S) S)) S) S S
+    i437 554 (list i 213) q=2 via closed depth 4 wit 1 tags ehnfVsDiv,epeel,peel: [(3, 17, 31)] S S (S S (S (S (S S) S))) S S S
+  witness nT range: 2..3 over 63 witness uses
+  witness N range: 14..31 over 63 witness uses
+  witness n0 range: 3..96 over 63 witness uses
+  heaviest witness (|Ts| x N, n0 tiebreak): |Ts| = 3, N = 31, n0 = 96 (|Ts| x N = 93), i437 103 q=5 S (S (S S S S S) S) (S (S S)) S
+  no witness (Stage 434 rules only): 6 of 41

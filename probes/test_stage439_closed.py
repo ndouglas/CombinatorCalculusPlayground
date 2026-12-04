@@ -1,6 +1,6 @@
 # probes/test_stage439_closed.py -- Stage 439: the closed W-base route (wbaseLeft vs wbaseRight1 = S S c y v1, no
 # W-atoms) in the twin's template chain after direct, its emitter branch, and the 224 re-run output path
-import os, sys
+import os, sys, json
 os.environ.setdefault("HC_LZ_ITEMS", "12"); os.environ.setdefault("HC_LZ_HORIZON", "120")
 import pytest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -51,3 +51,13 @@ def test_cert_depth_and_tags():
         T.reset_caches()
         c = T.certify3(y)['cert']
         assert (T.cert_depth(c), T.cert_tags(c)) == (depth, tags), y
+
+def test_rerun224_output_path(tmp_path):
+    out = tmp_path / 'r.jsonl'; lst = tmp_path / 'l.txt'
+    lines = open(os.path.join(HERE, 'stage439_list224.txt')).readlines()
+    assert len(lines) == 224
+    lst.write_text(lines[0])
+    before = [open(p, 'rb').read() for p in (T.RERUN, os.path.join(HERE, 'stage438_rerun235.jsonl'))]
+    T.rerun567(0, str(lst), str(out))
+    assert out.exists() and [open(p, 'rb').read() for p in (T.RERUN, os.path.join(HERE, 'stage438_rerun235.jsonl'))] == before
+    assert json.loads(out.read_text())['i437'] == 0   # the 224 list's first y is Stage 437's i 0
