@@ -57,3 +57,4 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2Unfold
 import CombinatorCalculusPlayground.Universality.Twins
 import CombinatorCalculusPlayground.Universality.Sawtooth2Terms
 import CombinatorCalculusPlayground.Universality.TwinSep
+import CombinatorCalculusPlayground.Universality.Exposure
