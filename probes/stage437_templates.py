@@ -917,6 +917,8 @@ def _div_items(t, w):
 def check_cert(D, q, ysym, lsym, fuel, x, xp, cert):
     """Python twin of Lean checkCert D q with the template rules: does cert refute the joinability of x and xp?"""
     tag = cert[0]
+    if tag in ('unfoldEL', 'unfoldER'):                 # Stage 441: Lean checkCert maps these to false (checkCertE
+        return False                                    # only, stage441_unfold.check_cert_e)
     if tag in ('unfoldL', 'unfoldR'):                   # per-rule guard: only the W-atom side's sKind
         if fuel == 0:
             return False
