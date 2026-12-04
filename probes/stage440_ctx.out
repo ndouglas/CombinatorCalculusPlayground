@@ -1,0 +1,108 @@
+RE-MEASUREMENT of the 183 y uncovered by Stage 439, under context-tower witnesses (stage440_rerun183.jsonl: 183 y)
+  (Stage 439's 'fail' rows, stage440_list183.txt, through 12 leaves; certify3 re-runs certify2 first on every y; 4 sequential
+  chunk processes of 50 y, 60 s per y; strict tower binding, no engine / atom shortcuts, witnesses minimised
+  and every certificate re-checked by the twin; 'witnesses' = distinct minimised witnesses per y)
+  status: {'fail': 14, 'ok': 168, 'timeout': 1}
+  certified by certify2 already (should be 0): 0
+  q = 2: certified 129 of 133
+  q >= 3: certified 39 of 49
+  by route (via): {'closed': 83, 'direct': 46, 'shift': 39}
+  by leaves: 11: 20 of 22, 12: 148 of 161
+  witnesses per certified y: {1: 117, 2: 28, 3: 3, 4: 20}
+  template-set sizes |Ts| per witness use: {2: 53, 3: 132, 4: 46, 5: 2, 6: 27, 7: 2}
+  N per witness use: min 8, median 28, max 76 (n = 262)
+  |Ts| x N per witness use: min 16, median 78, max 532 (n = 262)
+  entry n0 per witness use: min 0, median 103, max 244 (n = 262)
+  sum |Ts| x N per certified y: min 54, median 128, max 1400 (n = 168)
+  oracle activity (summed): {'ctx-witness': 1117, 'not-tower-regular': 1177, 'witness': 234}
+  seconds per y: min 0.47, median 2.28, max 60.01 (n = 183); peak RSS (MB) per chunk process: max 212
+CENSUS (<= 12 leaves): Stage 439 32,918 + templates 168 = 33,086 of 33,101 (99.95 %); uncovered 15
+  by leaves / q (certified of total):
+    11 leaves, q = 2: 17 of 19
+    11 leaves, q = 3: 3 of 3
+    12 leaves, q = None: 0 of 1
+    12 leaves, q = 2: 112 of 114
+    12 leaves, q = 3: 33 of 43
+    12 leaves, q = 4: 2 of 2
+    12 leaves, q = 5: 1 of 1
+  by route (via) x q: closed {2: 83}, direct {2: 46}, shift {3: 36, 4: 2, 5: 1}
+  witness uses: 262 (ctx 219, plain 43); certified y with >= 1 ctx witness: 168 of 168; with no witness: 0
+  ctx witness uses: |Ts| {2: 49, 3: 93, 4: 46, 5: 2, 6: 27, 7: 2}
+    tree nodes: min 251, median 534, max 6197 (n = 219)
+    N: min 8, median 30, max 76 (n = 219)
+    n0: min 0, median 106, max 244 (n = 219)
+  plain witness uses: |Ts| {2: 4, 3: 39}
+    tree nodes: min 282, median 757, max 1017 (n = 43)
+    N: min 14, median 25, max 50 (n = 43)
+    n0: min 3, median 73, max 119 (n = 43)
+  heaviest ctx witness (tree nodes): |Ts| = 7, nodes = 6197, N = 76, n0 = 149; list i 80 q=2 via direct S S (S S S (S (S S)) (S (S S) S))
+  heaviest ctx witness (|Ts| x N): |Ts| = 7, nodes = 6197, N = 76, n0 = 149; list i 80 q=2 via direct S S (S S S (S (S S)) (S (S S) S))
+  total witness tree nodes per certified y: min 363, median 921, max 9160 (n = 168)
+  the failures (list i, i224 = index in stage439_rerun224.jsonl, i437, leaves, q, status, ctx-fail stats):
+    i  28 i224  39 i437  71 n=12 q=3 fail {'not-tower-regular': 3} sec 0.49 S S (S S) (S S (S S S (S S))) S
+    i  29 i224  40 i437  72 n=12 q=3 fail {'not-tower-regular': 3} sec 0.49 S S (S S) (S S (S (S S) S S)) S
+    i  30 i224  41 i437  73 n=12 q=3 fail {'not-tower-regular': 3} sec 0.47 S S (S S) (S S (S (S S) S) S) S
+    i  31 i224  42 i437  74 n=12 q=3 fail {'not-tower-regular': 3} sec 0.5 S S (S S) (S S (S (S S)) S S) S
+    i  32 i224  43 i437  80 n=12 q=3 fail {'not-tower-regular': 3} sec 0.49 S S S S (S S (S S S (S S))) S
+    i  33 i224  44 i437  81 n=12 q=3 fail {'not-tower-regular': 3} sec 0.49 S S S S (S S (S (S S) S S)) S
+    i  34 i224  45 i437  82 n=12 q=3 fail {'not-tower-regular': 3} sec 0.47 S S S S (S S (S (S S) S) S) S
+    i  35 i224  46 i437  83 n=12 q=3 fail {'not-tower-regular': 3} sec 0.49 S S S S (S S (S (S S)) S S) S
+    i  47 i224  61 i437 107 n=12 q=3 fail {'not-tower-regular': 3} sec 0.47 S (S S S) (S S (S (S S) S)) S S
+    i  48 i224  62 i437 108 n=12 q=3 fail {'not-tower-regular': 3} sec 0.48 S (S S S) (S S (S (S S)) S) S S
+    i  49 i224  65 i437 140 n=11 q=2 fail {'not-tower-regular': 5} sec 2.01 S S (S S S (S (S (S (S S)))) S)
+    i  56 i224  72 i437 161 n=11 q=2 fail {'not-tower-regular': 5} sec 2.01 S S (S S S (S (S (S (S S))))) S
+    i  85 i224 111 i437 293 n=12 q=None timeout {'not-tower-regular': 2} sec 60.01 S S (S S (S (S S)) (S S S) (S S))
+    i  97 i224 127 i437 341 n=12 q=2 fail {'not-tower-regular': 3} sec 2.4 S S (S S S (S S (S (S (S S)))) S)
+    i 132 i224 168 i437 432 n=12 q=2 fail {'not-tower-regular': 3} sec 2.39 S S (S S S (S S (S (S (S S))))) S
+  failures by ctx extractor outcome (the set of ctx-fail causes seen on the y): {'fail': 14, 'timeout': 1}
+  the 15 failures by cause (hand-written from a diagnosis pass, scratch t4_fails.py: certify3 per failing y with the
+  stage440_ctx extractor's STATS, 300 s per y, one process, 128 MB):
+    big (a skeleton or template beyond TEMPLATE_CAP = 20,000 tree nodes; tree-exponential, DAG-linear): 12 --
+      list i 28-35, 47, 48 (i437 71-74, 80-83, 107, 108; q = 3) and 49, 56 (i437 140, 161; q = 2)
+    too-many (more than MAX_TEMPLATES = 120 templates): 2 -- list i 97, 132 (i437 341, 432; q = 2)
+    not-closed (the extracted set does not close at TMPL_N): 1 -- list i 85 (i437 293; q = 2); 73 s for the y, so in
+      the re-run it hit the 60 s per-y alarm and is recorded 'timeout' (its row has no q; Stage 439's row gives q = 2,
+      so the by-leaves/q line 12/q2 "112 of 114" is 112 of 115 with it)
+    The spike's labels for the last three were "open, fuel even at cap 160" (341, 432) and "fuel" (293).
+
+RUN (hand-written): 4 sequential chunk processes (START 0, 50, 100, 150), each under memguard 3000 MB and timeout 900;
+  wall 58 / 258 / 224 / 107 s, memguard peak 206 / 187 / 188 / 159 MB (row 'rss' max 212 MB); none killed.
+  TEMPLATE_CAP 20,000 (whole template, tree nodes) and MAX_TEMPLATES 120, unchanged; the certified set equals the
+  (C3) spike's (168; the same 15 failures by i224: 39-46, 61, 62, 65, 72, 111, 127, 168).
+
+ADDENDUM (hand-written; the kernel budget measured in Task 3: `decide` on standalone context witnesses,
+  `example : checkTemplatesC Ts N = true := by decide`, /usr/bin/time -l lake env lean, laptop; wall includes ~0.3 s
+  of startup). Kernel-checked in the repo: yX00S-yX02S only (Universality/Sawtooth2Ctx.lean); all else is twin-only.
+  | witness                                                      | |Ts| | tree nodes |  N | decide wall | peak RSS |
+  | E8 sub-engine (test file), minimised                         |    3 |        925 | 16 |      0.80 s |  0.54 GB |
+  | y[13]'s w1                                                   |    3 |      1,139 | 10 |      0.72 s |  0.53 GB |
+  | S S (S (S S S) S) (S (S S) S), typical                       |    6 |        946 | 44 |      3.51 s |  1.24 GB |
+  | heaviest of the 183, S S (S S S (S (S S)) (S (S S) S)) w2    |    7 |      6,197 | 76 |      19.5 s |  4.69 GB |
+  | E8 unminimised (raw_witness_c)                               |   32 |     15,276 | 80 |      2.50 s |  1.01 GB |
+  Negative control: E8 at N = 15 refuted by decide (0.37 s). Sawtooth2Ctx.lean (yX00-yX02 + mutant): 3.6 s, 0.83 GB.
+  yX03 (the heaviest y; witnesses 7/1,777/64, 6/1,186/70, 7/6,197/76) built at 43.6 s / 8.72 GB in a file of its own:
+  dropped under the 6 GB rule, not committed, not kernel-checked. The memory comes from re-running checkTemplatesC at
+  every use of a witness inside eKind (a future improvement: decide each set once per witness). The spike's 35 / 94
+  templates were for sets before minimisation; minimised witnesses have <= 7 templates.
+
+CENSUS 12 (timeout 3600 memguard 3000 /usr/bin/time -l python3 probes/stage437_templates.py census 12; run once for the
+  write-up, 2026-12-04; laptop, MAX_TEMPLATES = 120, context fallback on; 2,046 s wall, 478 MB max RSS (time -l;
+  memguard's sampled 912 MB counts the python process twice, through the time wrapper); classes per leaf count n,
+  cumulative totals below; this heading and the closing totals are hand-written, the n= lines are raw census 12 output)
+n= 1 {'round:hnf': 1}
+n= 2 {'round:hnf': 1}
+n= 3 {'round:hnf': 1, 'slots:noH': 1}
+n= 4 {'round:Whead': 1, 'round:hnf': 1, 'slots:noH': 2, 'slots:noW': 1}
+n= 5 {'ok:direct': 3, 'ok:shift': 3, 'round:Whead': 4, 'round:hnf': 1, 'slots:noH': 3}
+n= 6 {'ok:direct': 7, 'ok:shift': 15, 'round:Whead': 9, 'round:hnf': 1, 'slots:noH': 10}
+n= 7 {'ok:direct': 18, 'ok:shift': 51, 'round:Whead': 35, 'round:hnf': 1, 'slots:noH': 26, 'slots:noW': 1}
+n= 8 {'ok:direct': 55, 'ok:shift': 199, 'round:Whead': 100, 'round:hnf': 1, 'round:limit': 20, 'slots:noH': 54}
+n= 9 {'ok:direct': 151, 'ok:shift': 598, 'ok:wlayers': 10, 'round:Whead': 319, 'round:hnf': 1, 'round:limit': 185, 'slots:noH': 166}
+n=10 {'ok:direct': 429, 'ok:layers': 6, 'ok:shift': 1926, 'ok:templates': 11, 'ok:wlayers': 30, 'round:Whead': 960, 'round:hnf': 1, 'round:limit': 1069, 'slots:noH': 429, 'slots:noW': 1}
+n=11 {'ok:direct': 1209, 'ok:layers': 24, 'ok:shift': 5858, 'ok:templates': 86, 'ok:wlayers': 42, 'round:Whead': 2934, 'round:hnf': 1, 'round:limit': 5093, 'slots:noH': 1547, 'uncertified': 2}
+n=12 {'ok:direct': 3443, 'ok:layers': 39, 'ok:shift': 18335, 'ok:templates': 455, 'ok:wlayers': 83, 'round:Whead': 9087, 'round:hnf': 1, 'round:limit': 21986, 'slots:noH': 5344, 'uncertified': 13}
+  totals: ok:shift 26,985  ok:direct 5,315  ok:layers 69  ok:wlayers 165  ok:templates 552  uncertified 15
+          round:hnf 12  round:Whead 13,449  round:limit 28,353  slots:noH 7,582  slots:noW 3  (82,500 y)
+  covered 33,086 of 33,101 round-property y (99.95 %); ok:templates 11 / 86 / 455 at n = 10 / 11 / 12 (Stage 439:
+  11 / 66 / 307; the 168 count as ok:templates whatever their route), uncertified 0 / 2 / 13; the five non-certificate
+  classes and the four other ok classes equal Stage 439's

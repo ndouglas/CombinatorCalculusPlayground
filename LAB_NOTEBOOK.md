@@ -9769,3 +9769,40 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Commits (`closed-wbase`): `e489882` design, reconnaissance; `361ddbe` route `closed`; `a0f0f19` the 224 re-run;
   `aed733f` `wbaseRight1`, `ofWCertClosed(D)`; `981f929` `Sawtooth2Closed.lean`, pins. Write-up: notes §32 (marker in
   §31), CONJECTURES, STATUS, spec Status.
+
+## 2026-12-04 — Stage 440: context towers (duplicating-context layers; rotation, not an order link)
+
+- Design `docs/superpowers/specs/2026-12-04-context-towers-design.md` (the (C3) spike's verdict, committed verbatim as
+  `docs/rta97-c3-spike-2026-12-04.md`, prototypes under `probes/prototypes/stage440/`; Python-only scratch). Branch
+  `ctx-towers` on `main` 6a5205e. The (A3) rank-3 design (valuations, simultaneous split, order link `k ≤ b`) is
+  superseded: the obstruction was rotated contexts chosen by the extractor (spike §A).
+- Lean (Task 1): `Universality/TemplatesCtx.lean` (807 lines): `box := 1000`, `plugC`, `TemplateC`, `CoherentC`,
+  `matchTC` (`□` bound per layer to the first `□` in pre-order; no binding contains `□`), `runTC`,
+  `checkTemplatesC`, `checkTemplatesC_sound` (`subst_plug`, `match_soundC`, `inst_splitC`). Ruled deviations:
+  `freshIdxC` ignores the box index (the spec's `max 1 (freshIdx …)` always reached 1001); `TabCohC` carries keys
+  `≠ box` and `□`-free bases; the `< box` guard is used by `inst_splitC`. Countdown under `toCtx` 17 ok / 16 rejected.
+- Twin (Task 2): `probes/stage440_ctx.py` (aligned checker, extractor with rotation `canon`, `witness_c`), hooks in
+  `probes/stage437_templates.py` (fallback only on `not-tower-regular` sides; `certify_templates` two-pass so Y35 keeps
+  `closed`; an output-preserving early `TEMPLATE_CAP` refusal after E8's plain extraction hit 12 GB); tests
+  `probes/test_stage440_ctx.py` (15, 133 MB). E8 (raw 32 templates → minimised 3, `N` 16); spike #8 reproduced.
+- Lean (Task 3): `EWitness := plain | ctx`, `eKind`/`eKind_sound` by cases. BLOCKED once: `Sawtooth2Shared.lean`'s
+  hand-written mutant `{ yS02w0 with N := 77 }` takes its type from the expected type, now the inductive `EWitness`,
+  so structure-update notation fails before any coercion; ruled and applied: one ascription
+  `({ yS02w0 with N := 77 } : TemplateWitness)`, no other change to the earlier instance files. Kernel budget
+  (standalone `decide`): 3 / 6 / 7 templates (925 / 946 / 6,197 nodes, `N` 16 / 44 / 76) → 0.80 / 3.51 / 19.5 s,
+  0.54 / 1.24 / 4.69 GB; E8 unminimised (32 templates, 15,276 nodes) 2.50 s. `Sawtooth2Ctx.lean`: `yX00S`–`yX03S`
+  built at 41.7 s / 8.80 GB; `yX03` (the heaviest `y`) alone at 43.6 s / 8.72 GB — **dropped** under the 6 GB rule;
+  the committed file (`yX00S`–`yX02S` + mutant) 3.6 s / 0.83 GB, default heartbeats. The memory is `checkTemplatesC`
+  re-run at every use of a witness.
+- The 183 re-run (`stage440_rerun183.jsonl`, 4 chunks under memguard 3000, wall 58 / 258 / 224 / 107 s, peak ≤ 212 MB;
+  twin only): **168 ok / 15 fail**, exactly the spike's set; closed 83, direct 46, shift 39; 219 of 262 witness uses
+  context (minimised `|Ts|` 2–7, nodes 251–6,197, `N` 8–76, `n₀` 0–244). The 15: 12 `big`, 2 `too-many` (341, 432),
+  1 `not-closed` (293, 73 s, recorded `timeout` at the 60 s alarm).
+- Census through 12 leaves (`census 12`, run once, appended to `stage440_ctx.out`): `ok:templates` 552 (n = 10 / 11 / 12: 11 / 86 / 455) — 33,086 covered (99.95 %), 15 uncertified (0 / 2 / 13); the other classes unchanged (26,985 / 5,315 / 69 / 165; 12 / 13,449 / 28,353 / 7,582 / 3). 2,046 s, 478 MB.
+- Write-up (Task 4): review Minor fixed (comment-only): `Sawtooth2Ctx.lean`'s mutant says why template 1, not the
+  entry template 0, is dropped. Spec Status and Goal 2 wording ("unchanged except one ascription").
+- No term of rows 12–16 changes status. Queue: the 15 (DAG-shaped symbolic terms or a tree-size bound for the 12
+  `big`), per-witness-once `decide`. RTA #97, C30, C31 open.
+- Commits (`ctx-towers`): `f41e54a` design; `55ac3da`, `607bcbf` TemplatesCtx; `638d34c` spec ruling; `d505775`,
+  `873800a`, `c8c44c7` twin; `eaf0214` EWitness; `c8caa16`, `4367690` Sawtooth2Ctx. Write-up: notes §33 (marker in
+  §32), CONJECTURES, STATUS, spec Status.

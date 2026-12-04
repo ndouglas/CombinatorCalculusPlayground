@@ -11109,3 +11109,41 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    heights and an order link (≤ 183 `y`; semantics in `docs/rta97-a3-recon-2026-12-03.md` §5; do not start before a
    prototype closes one non-regular sub-engine). Fallbacks: a per-witness `checkTemplates` lemma; `decide` at `n₀`
    247; a layered-closed checker (`ofWCertClosedD` exists, unmeasured). The general C30/C31 remain open. Notes §32.
+   (SUPERSEDED by Stage 440: rank 3 done in the plain context-tower language with a rotation canonicalisation in the
+   extractor — no valuation, simultaneous split or order link; 15 `y` left. Notes §33.)
+
+### Stage 440: CONTEXT TOWERS — DUPLICATING-CONTEXT LAYERS, ROTATION NOT AN ORDER LINK; y-CENSUS ≤ 12 LEAVES 99.45 % → 99.95 % BY THE PYTHON TWIN (3 y KERNEL-CHECKED)
+
+ · **Statement** (new `Universality/TemplatesCtx.lean`; `Universality/Certificates.lean`: `TemplateWitnessC`,
+   `EWitness := plain | ctx` with a coercion from `TemplateWitness`, `eKind` by cases; new generated
+   `Universality/Sawtooth2Ctx.lean`; `[propext, Quot.sound]`, Stage 440 pins in `Audit.lean`; no change to
+   `Templates.lean`): `checkTemplatesC_sound` — a finite set of context-tower templates (tower entries `(h, C, b)` with
+   a context `C` in which the reserved hole `box = 1000` occurs any number of times; one independent height per hole;
+   the Stage 437 single-hole split through `plugC`; a matcher binding `□` per layer and refusing `□` in every binding)
+   closed under symbolic head reduction gives `NoHnf` (by `NoHnf.of_headCycle`; `subst_plug`, `match_soundC`,
+   `inst_splitC`). Stage 437's language embeds by `toCtx (h, f, b) := (h, app f □, b)` (countdown accepted at 17,
+   rejected at 16, by `decide`). `eKind_sound`, `cert_ehnfVsDiv_sound`, `cert_epeel_sound` keep their statements.
+   `yX00S`–`yX02S`: `Layer2Slots` by `decide`, every witness a context witness (`yX00` = `y[13]`, `q = 5`, shift, four
+   witnesses; `yX01`, `yX02` `q = 2`, direct); mutant (`yX00w0` minus template 1) rejected; the file 3.6 s, 0.83 GB.
+   The Stage 437–439 instance files compile unchanged except one ascription (`Sawtooth2Shared.lean`'s mutant
+   `({ yS02w0 with N := 77 } : TemplateWitness)`).
+ · ERRATUM to Stages 438–439's rank 3: the (A3) rank-3 design (parameter valuations in `Coherent`, a simultaneous
+   split, an order link `k ≤ b`) is superseded. The failing branch on sub-engine #8 contains `k ≤ b` instances, so it
+   was not the spurious `k > b` branch; the extractor had chosen *rotated* contexts (`C₅₃ = S∘D`, `C₅₂ = D∘S`), which a
+   syntactic matcher cannot identify. A rotation canonicalisation in the extractor (`C^j[F[b']] = F[(G∘F)^j[b']]`)
+   lets the plain language close 690 of 735 non-regular sub-engines (0 without it; `docs/rta97-c3-spike-2026-12-04.md`
+   §A–§B, scratch).
+ · Numbers — **twin only** except the three `yXxxS`: the 183 re-run (`probes/stage440_rerun183.jsonl`): 168 certified,
+   15 fail, exactly the spike's set; by route closed 83 / direct 46 / shift 39; by leaves and `q` 11/q2 17 of 19, 11/q3
+   3 of 3, 12/q2 112 of 115, 12/q3 33 of 43, 12/q4 2 of 2, 12/q5 1 of 1; 262 witness uses, 219 context (minimised:
+   `|Ts|` 2–7, tree nodes 251–6,197, `N` 8–76, `n₀` 0–244). `census 12` (appended to `stage440_ctx.out`):
+   `ok:templates` 552 (n = 10 / 11 / 12: 11 / 86 / 455) — 33,086 covered (99.95 %), 15 uncertified (0 / 2 / 13); the
+   other classes unchanged (26,985 / 5,315 / 69 / 165; 12 / 13,449 / 28,353 / 7,582 / 3). 2,046 s, 478 MB. Kernel
+   budget (standalone `decide`): 3 / 6 / 7 templates (925 / 946 / 6,197 nodes, `N` 16 / 44 / 76) → 0.80 / 3.51 / 19.5 s,
+   0.54 / 1.24 / 4.69 GB; the heaviest `y` (`yX03`) built at 8.72 GB alone and was dropped (6 GB rule).
+ · Scope: no term of rows 12–16 changes status; census coverage, a generic rule and 3 instances, nothing more.
+   Open: the 15 uncovered `y` (12 `big`: tree-exponential skeletons, a wall for tree-shaped `STerm`; 2 over 120
+   templates; 1 not closing); RTA #97, C30, C31.
+ · Next-stage queue (2026-12-04, replaces Stage 439's): DAG-shaped symbolic terms (or a bound on tree size) for the 12
+   `big`; a reading of the 3 others; per-witness-once `decide` (`eKind_of_checked` over a separately decided
+   `checkTemplatesC` fact) to admit `yX03`-sized instances. The general C30/C31 remain open. Notes §33.

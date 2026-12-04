@@ -2105,8 +2105,9 @@ C30 and C31 remain open.
 161. Every one meets a non-regular sub-engine: class X 140 (non-regular only), M 43 (non-regular + witness); classes
 W, N and E are exhausted. All are the context-tower frontier.
 
-**Next stages (recorded 2026-12-04; replaces the queue of §31).** Rank 2 is done (this stage, under the corrected
-diagnosis). The queue is **rank 3 — duplicating-context towers** (≤ 183 `y`): `v_j = C[v_{j+1}]` with the hole
+**Next stages (recorded 2026-12-04; replaces the queue of §31; rank 3 done by Stage 440 in the plain context-tower
+language with rotation — no valuation, simultaneous split or order link — the queue is §33's).** Rank 2 is done (this
+stage, under the corrected diagnosis). The queue is **rank 3 — duplicating-context towers** (≤ 183 `y`): `v_j = C[v_{j+1}]` with the hole
 occurring several times as one shared node; the semantics to brainstorm are the (A3) report's §5 (`tows` entries
 `(h, C, b, p, c)`, a valuation `κ` of parameters in `Coherent`, a simultaneous split on `κ p`, an order link `k ≤ b`
 by base-linking or a sum parameter; est. +300–450 lines of `Templates.lean`). **Do not start before a prototype closes
@@ -2120,3 +2121,144 @@ open.
 (`wbase_right1`) and `probes/stage437_templates.py` (route `closed`, `cert_depth` / `cert_tags`, `closed-summary`);
 data `stage439_list224.txt`, `stage439_rerun224.jsonl`, `stage439_closed.out` (the census block's heading and closing
 totals are written by hand; its `n=` lines are raw `census 12` output). No `sorry`, no `native_decide`.
+
+## 33. Context towers: duplicating layers, rotation, and the 15 left (Stage 440)
+
+**Result** (new `Universality/TemplatesCtx.lean`, 807 lines; `Universality/Certificates.lean`: the witness sum
+`EWitness`; new generated `Universality/Sawtooth2Ctx.lean`; pins in the Stage 440 blocks of `Audit.lean`, all
+`[propext, Quot.sound]`; **no change** to `Templates.lean`). Rank 3 of §31–§32, closed in a smaller language than
+the one the (A3) reconnaissance proposed, on the verdict of the (C3) spike (`docs/rta97-c3-spike-2026-12-04.md`,
+committed verbatim; every figure in it is Python-only scratch). **Kernel-checked (`yX00S`–`yX02S`)**: three of the
+newly covered `y`, every witness a context witness, each `Layer2Slots` by `decide`. **Twin only**: the re-run of the
+183 (168 certified, 15 fail) and the census, 33,086 of 33,101 (99.95 %, was 99.45 %), 15 left.
+
+**The obstruction, as finally understood.** The 183 meet divergent sub-engines whose growing data is not a tower
+`f^k b` of a fixed layer but a tower of a *duplicating context* `C`, the hole `□` occurring several times as one
+shared node — e.g. `C[v] = (c₂ v)(c₁ (c₂ v))`. The reconnaissance (§2, §5) read the failing closures as a spurious
+`k > b` branch and designed against it: parameter valuations in `Coherent`, a simultaneous split, an order link
+`k ≤ b`. The spike refuted that reading (its §A). On sub-engine #8 (`y[13]`, `q = 5`) the failing branch contains
+instances with `k ≤ b`, so no order link prunes it; the real failure is the *first* step. The extractor had chosen
+two *rotated* contexts, `C₅₃ = S∘D` and `C₅₂ = D∘S` with `D[v] = v Y v`, so the `t53`-tower is literally `S` applied to
+the `t52`-tower (`C₅₃^j[S b₅₂] = S C₅₂^j[b₅₂]`), an identity a syntactic matcher cannot see. Every concrete instance
+re-enters a template after one step; the symbolic run missed the self-loop. The fix is extractor-side only:
+**rotation canonicalisation** — while `C = F[G]` with `F` a linear one-layer prefix (`app a □` or `app □ a`, `a`
+□-free) and the base factors as `b = F[b′]`, rewrite the hole as `F[h′]` with `h′` over `(G∘F, b′)` at the same height
+(`C^j[F[b′]] = F[(G∘F)^j[b′]]`, a syntactic identity of instances), then merge holes with equal entries. Without
+rotation the same language closes 0 of the 735 non-regular sub-engines; with it, 690 (spike §B, scratch). Rotation is
+the whole difference; no valuation, simultaneous split or order link is needed: the (A3) §5 design is superseded.
+
+**The language** (`TemplatesCtx.lean`). A reserved hole index `box := 1000`; `plugC C u := ssub box u C`; a
+`TemplateC` is a core plus a table of entries `(h, C, b)` — hole, context (any number of `□`), base — and a context
+tower of height `k` under `ρ` is `(fun u => subst (upd ρ box u) C)^[k] (subst ρ b)`, `k ≥ 2` (`CoherentC`). One
+independent height per hole, the single-hole split of Stage 437 (`κ = 2`: `h := C[C[b]]`; `κ = κ′ + 1`:
+`h := C[h′]`, `h′` fresh over `(C, b)`), match before fuel, 255 splits, fuel `N + 257` (`checkTemplatesC`). The
+matcher `matchTC` peels a layer by matching `C` against the source with `□` bound *per layer* to the source subterm at
+`C`'s first `□` in pre-order (`boxAt`; every other `□` must equal it syntactically), stops at a source tower hole when
+`C` matches `C′` with `□ ↦ □` (the only place `□` meets `□`) and the bases match, or at the base for `n ≥ 2`. **No
+binding may contain `□`.**
+
+**Why the old language embeds.** `toCtx (h, f, b) := (h, app f □, b)`: with `C = app f □` the context tower is Stage
+437's `(app (subst ρ f))^[k] (subst ρ b)` verbatim. Checked by `decide`: the Stage 437 countdown set under `toCtx` is
+accepted at the same `N` (17) and rejected at 16. The Stage 437–439 witnesses are not re-emitted: `EWitness` is
+`plain (w : TemplateWitness) | ctx (w : TemplateWitnessC)` with `Coe TemplateWitness EWitness`, and the three earlier
+instance files compile unchanged **except one ascription**: `Sawtooth2Shared.lean`'s hand-written mutant
+`{ yS02w0 with N := 77 }` takes its type from the expected type, now the inductive `EWitness`, so the structure update
+fails before any coercion is tried; it is ascribed `( … : TemplateWitness)` (no statement changed).
+
+**The soundness argument: the new pieces.** `checkTemplatesC_sound` follows `checkTemplates_sound` lemma by lemma
+(`NoHnf.of_headCycle`, `P u :≡ ∃ T ∈ Ts, IsInstanceC T u`; `cases` only, no induction on a height). New:
+- `subst_plug : subst σ (plugC C u) = subst (upd σ box (subst σ u)) C`, unconditional — the split is sound by it and
+  `Nat.iterate_succ'` (`inst_splitC`).
+- *Per-layer `□`.* A match of `C` with `□` standing for `i` gives `s = subst (upd σ box (subst σ i)) C`: every `□` is
+  the same inner term, which is exactly the instance condition.
+- *`□`-freedom of bindings.* In the source-hole case `C` must agree with `C′` for *every* value of `□`, so `m_soundC`
+  quantifies `σ` inside and uses itself at every `upd σ box u`; that is sound only because bindings never contain
+  `□` (`BFree`, threaded through the invariant) and coherence never sees it (`TabCohC` carries two syntactic
+  conjuncts: keys `≠ box`, bases `□`-free). A leaked `□` would denote "the next inner term", not a term.
+- *The fresh index.* `freshIdxC` is one above every index of the term and table **other than `box`** (the first
+  formula, `max 1 (freshIdx …)`, always reached 1001 because contexts contain `.var box`); the run refuses a split whose
+  fresh index would reach `box`, and `inst_splitC` uses that guard.
+- `eKind_sound` by cases on the witness: the `plain` case is the old proof; the `ctx` case is `match_soundC` with the
+  empty source table and `checkTemplatesC_sound` (plus the guard `eng.maxVar < box`, mirrored by the twin).
+
+**The twin** (`probes/stage440_ctx.py`, aligned step by step with `runTC`/`matchTC`; extractor with rotation `canon`):
+the context fallback fires **only** on a `not-tower-regular` side, after the Stage 437–439 chain has failed without it,
+so every earlier `y` keeps its route.
+
+**The 183 re-run** (`probes/stage440_rerun183.jsonl`, `probes/stage440_ctx.out`; *twin only*; 4 sequential chunks,
+wall 58 / 258 / 224 / 107 s, peak RSS ≤ 212 MB): **168 certified, 15 fail** — exactly the spike's set. By route:
+`closed` 83, `direct` 46 (all `q = 2`), `shift` 39 (`q` 3 / 4 / 5: 36 / 2 / 1). By leaves and `q`: 11/q2 17 of 19,
+11/q3 3 of 3, 12/q2 112 of 115, 12/q3 33 of 43, 12/q4 2 of 2, 12/q5 1 of 1. Witness uses 262: **219 context**, 43
+plain; every certified `y` uses at least one context witness. Context witnesses (minimised): `|Ts|` 2–7 (2: 49, 3: 93,
+4: 46, 5: 2, 6: 27, 7: 2), tree nodes 251–6,197 (median 534), `N` 8–76 (median 30), `n₀` 0–244 (median 106). The
+spike's "median 35 / max 94 templates, 8,839 / 63,772 nodes" described sets *before* minimisation; on use, a minimised
+witness keeps only the templates its entry reaches within `N`. Heaviest: `S S (S S S (S (S S)) (S (S S) S))`
+(`q = 2`, direct), `|Ts|` 7, 6,197 nodes, `N` 76, `n₀` 149.
+
+**The kernel check and its budget.** `decide` on standalone context witnesses (`example : checkTemplatesC Ts N =
+true := by decide`, `lake env lean`, laptop; wall includes ~0.3 s of startup):
+
+| witness | `|Ts|` | tree nodes | `N` | `decide` wall | peak RSS |
+|---|---|---|---|---|---|
+| E8 sub-engine (test file), minimised | 3 | 925 | 16 | 0.80 s | 0.54 GB |
+| `S S (S (S S S) S) (S (S S) S)`, typical | 6 | 946 | 44 | 3.51 s | 1.24 GB |
+| the heaviest of the 183 (above) | 7 | 6,197 | 76 | 19.5 s | 4.69 GB |
+| E8 unminimised (`raw_witness_c`) | 32 | 15,276 | 80 | 2.50 s | 1.01 GB |
+
+E8 at `N = 15` is refuted (0.37 s). Time is cheap (the ruled 180 s per witness admits all 183); memory is not.
+`Sawtooth2Ctx.lean` (62 lines, emitted by `emit-examples --ewitness --prefix yX`, header and mutant by hand;
+**kernel-checked**): `yX00S` (`y[13]` of `stage437_rerun567.jsonl`, `q = 5`, shift, four witnesses `3/265/10`,
+`3/1,139/10` ×3), `yX01S` and `yX02S` (`q = 2`, direct, one witness each, `3/363/30`; `yX02` stands in for a "Ds-heavy"
+`y`, none of which exists among the 183 by the criterion "a tower hole inside a context", and nearly duplicates
+`yX01`). Mutant: `yX00w0` with template 1 dropped is rejected by `eKind` on the side term the certificate uses
+(template 1, not the entry template 0, so that the closure and not the entry match fails). The file builds in 3.6 s,
+0.83 GB. A fourth instance, the heaviest `y` (`yX03`, three witnesses `7/1,777/64`, `6/1,186/70`, `7/6,197/76`), built
+at 41.7 s / 8.80 GB with the others and at 43.6 s / **8.72 GB** in a file of its own; it was **dropped** (the 6 GB
+rule) and is not kernel-checked. The memory comes from re-running `checkTemplatesC` at every use of a witness inside
+`eKind`; deciding each set once per witness would admit `yX03`-sized instances.
+
+**Coverage** (`census 12`, run once, appended to `probes/stage440_ctx.out`; *twin only*):
+
+| class | n = 10 | n = 11 | n = 12 | total |
+|---|---|---|---|---|
+| `ok:templates` (Stages 437–440; the 168 count here whatever their route) | 11 | 86 | 455 | 552 (was 384) |
+| uncertified | 0 | 2 | 13 | 15 (was 183) |
+
+Covered **33,086 of 33,101 (99.95 %)** — exactly Stage 439's 32,918 + 168, leaf by leaf (11: +20, 12: +148), as the
+spec expected. The other classes are unchanged: `ok:shift` 26,985, `ok:direct` 5,315, `ok:layers` 69, `ok:wlayers`
+165, `round:hnf` 12, `round:Whead` 13,449, `round:limit` 28,353, `slots:noH` 7,582, `slots:noW` 3 (82,500 `y`). One
+process, 2,046 s, 478 MB (Stage 439: 1,753 s, 428 MB; the context fallback runs on every failing side).
+
+**What this means.** Duplicating-context towers needed only the plug (Stage 437's argument with `app f` replaced by
+`C[·]`) and an extractor that picks the right one of two rotated contexts. The kernel now checks 22 of the `y`
+covered since Stage 437 (`yT00S`–`yT03S`, `yS00S`–`yS10S`, `yC00S`–`yC03S`, `yX00S`–`yX02S`); every other `y` covered
+by Stages 437–440 is a twin result. Nothing is claimed beyond the `y`-census
+and the theorems; no term of rows 12–16 changes status; RTA #97, C30 and C31 remain open.
+
+**The 15 left** (twin; `i224` = index in `stage439_rerun224.jsonl`, `i437` in brackets):
+
+| cause (twin extractor) | `y` | `i224` [`i437`] | `q` |
+|---|---|---|---|
+| `big`: a skeleton or template > `TEMPLATE_CAP` (20,000 tree nodes) | 12 | 39–46 [71–74, 80–83], 61, 62 [107, 108]; 65, 72 [140, 161] | 3; 2 |
+| `too-many`: > 120 templates | 2 | 127 [341], 168 [432] | 2 |
+| `not-closed` (73 s; recorded `timeout` at the re-run's 60 s alarm) | 1 | 111 [293] | 2 |
+
+(Scratch diagnosis; the spike called the last three "fuel".) The 12 `big` are tree-exponential skeletons: context
+towers doubling in tree size per layer, linear as DAGs; the spike's 10× cap moved none. Lean's `STerm` is a tree and
+`decide` evaluates trees, so for them this is a wall of the representation, not of the argument.
+
+**Next stages (recorded 2026-12-04; replaces the queue of §32).** Rank 3 is done (this stage).
+- **The 15** — the 12 `big` need **DAG-shaped symbolic terms** (a shared-node `STerm`, or let-bound contexts in the
+  template language) or a proof-side bound on tree size; the 3 others (two over 120 templates, one not closing)
+  need their sub-engines read first.
+- **Per-witness-once `decide`**: a lemma `eKind_of_checked` taking a separately decided `checkTemplatesC Ts N = true`,
+  so each set is decided once per witness `def`, not at every use — the likely admission of `yX03`-sized instances
+  under 6 GB.
+- Fallbacks: `decide` at `n₀` 247; the layered-closed checker. C30/C31 remain open (spike: `rta97-c3-spike-…`, §A–§C).
+
+**Footprint.** `TemplatesCtx.lean` (807 lines); `Certificates.lean` (`TemplateWitnessC`, `EWitness`, `eKind` by
+cases); `Sawtooth2Ctx.lean`; one ascription in `Sawtooth2Shared.lean`; pins `checkTemplatesC_sound`, `match_soundC`,
+`inst_splitC`, `subst_plug`, `eKind_sound`, `cert_ehnfVsDiv_sound`, `cert_epeel_sound`, `yX00S`–`yX02S`. Probes
+`stage440_ctx.py`, `test_stage440_ctx.py` (15 tests, 133 MB), hooks and an output-preserving early `TEMPLATE_CAP`
+refusal in `stage437_templates.py`; data `stage440_list183.txt`, `stage440_rerun183.jsonl`, `stage440_ctx.out` (its
+census heading, totals and kernel-budget addendum hand-written). No `sorry`, no `native_decide`.

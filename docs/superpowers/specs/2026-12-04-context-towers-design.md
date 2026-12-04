@@ -1,6 +1,6 @@
 # Stage 440: context towers — the template language with duplicating-context layers (design)
 
-Status: proposed (branch `ctx-towers` on `main` 6a5205e). Written by the controller under the Stage 433 autonomy
+Status: implemented (Stage 440, branch `ctx-towers` on `main` 6a5205e; Tasks 1–4 done; write-up notes §33). Written by the controller under the Stage 433 autonomy
 ruling and the user's standing instructions ("always merge when done"). Sources: the (A3) reconnaissance
 (`docs/rta97-a3-recon-2026-12-03.md`, §2 and §5) and the (C3) spike (`docs/rta97-c3-spike-2026-12-04.md`; its
 prototypes are kept verbatim under `probes/prototypes/stage440/`). Every figure quoted here is Python-only and is
@@ -80,10 +80,11 @@ aligned checker, witness pipeline), kernel-checked instances within a measured `
    - `eKind_sound` by cases on the witness (the `ctx` case via `checkTemplatesC_sound`); `cert_ehnfVsDiv_sound`,
      `cert_epeel_sound`, `checkCert_sound` and their `_gen`/`_eng_gen` forms keep their statements.
    - **The committed instance files `Sawtooth2Templates.lean`, `Sawtooth2Shared.lean`, `Sawtooth2Closed.lean` compile
-     unchanged** through the coercion (`.ehnfVsDiv yT00w2`, `some yT00w1` elaborate with the expected type
-     `EWitness`). If Lean refuses to insert the coercion somewhere, the builder reports it; the fallback (ruled, to be
-     used only then) is to re-emit those files with explicit `(.plain …)` wrappers through the updated emitter, with
-     their theorems' statements unchanged.
+     unchanged except one ascription** through the coercion (`.ehnfVsDiv yT00w2`, `some yT00w1` elaborate with the
+     expected type `EWitness`). The exception (Task 3, BLOCKED and ruled): `Sawtooth2Shared.lean`'s hand-written mutant
+     `{ yS02w0 with N := 77 }` takes its type from the expected type `EWitness`, an inductive, so structure-update
+     notation fails before any coercion is tried; it is ascribed `({ yS02w0 with N := 77 } : TemplateWitness)`. No
+     witness, certificate or theorem statement changes, and the re-emit fallback was not used.
 3. **The twin** (`probes/stage440_ctx.py`, importing `stage437_templates`):
    - `TemplateC` as `(core, tows)` with `tows[h] = (C, b)`, `BOX = 'x1000'` rendering to `.var 1000`;
    - `match_template_c`, `closure_c`, `check_templates_c` aligned step by step with `matchTC`/`runTC`
