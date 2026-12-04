@@ -11005,3 +11005,37 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    nothing more. Open: the 567 uncovered `y` (divergent sub-engines); 3-leaf-layer engines; RTA #97, C30, C31.
  · Next-stage queue (2026-12-03, replaces Stage 435's): **(A2) only** — a survey of the divergent sub-engines and a
    parametric head-divergence (`NoHnf`) theory for them. The general C30/C31 remain open. Notes §29.
+   (SUPERSEDED by Stage 437: (A2) done by template certificates; the queue is (A3) "towers of towers".)
+
+### Stage 437: HEAD-CYCLE TEMPLATE CERTIFICATES — A GENERIC DECIDABLE `NoHnf` RULE; y-CENSUS ≤ 12 LEAVES 98.3 % → 99.29 %
+
+ · **Statement** (new `Universality/Templates.lean`, `Universality/Certificates.lean`, new generated
+   `Universality/Sawtooth2Templates.lean`; `[propext, Quot.sound]`, 10 pins in the Stage 437 block of `Audit.lean`):
+   templates (`Template`: S-headed core over shape and tower holes, `tows` table of `(hole, f, b)`; `Coherent`: every
+   tower hole is `f^κ b` with `κ ≥ 2`; `IsInstance`: a coherent substitution of the core applied to any trailing
+   arguments); `checkTemplates Ts N` (symbolic head steps, a one-layer split `κ = 2` / `κ' + 1` of a tower hole at the
+   head, a strict all-matches prefix matcher after ≥ 1 step — every hole, tower holes included, bound once per match —
+   fuel `N`, ≤ 255 splits per template); `checkTemplates_sound`: every K-free instance of a checked set has no hnf, via
+   `NoHnf.of_headCycle` (`match_sound`, `inst_split` by `cases κ`, `runT_sound`; no induction on a tower parameter).
+ · The certificate language gains `SKind.ediv` (`eKind t w`: `n₀` symbolic entry steps, then the `m`-argument prefix
+   is an instance of `Ts[i]`, `TemplateWitness = Ts N n₀ i m` carried in the certificate; `eKind_sound`) and the rules
+   `ehnfVsDiv` / `epeel` (`hnfVsDiv` / `peel` with that `NoHnf` source; `cert_ehnfVsDiv_sound`, `cert_epeel_sound`);
+   the unfold rules' kind guard is per rule (only the W-atom side), so every existing rule accepts a superset;
+   `checkCert_sound`, `_eng`, `_eng_gen` keep their statements. Instances by `decide`: `yT00S`, `yT01S`, `yT02S`
+   (`q = 2`, direct `ofWCert`; 3, 4, 3 witnesses, each `|Ts| = 2`).
+ · The spike's matcher (scratch) was unsound for nested towers (a hole in another tower's layer could bind to different
+   heights per layer); the strict matcher is the authority and cost nothing: in a 25-`y` sample (60 witnesses, 305
+   tower holes) no tower is nested.
+ · Numbers: re-measurement of the 567 (`probes/stage437_rerun567.jsonl`, strict twin, no engine/atom shortcuts):
+   332 certified (`q = 2` 290 of 458, `q ≥ 3` 42 of 109; via direct 278, shift 37, wlayers 12, layers 5; by leaves
+   10 / 11 / 12: 10 / 64 / 258), identical per `y` to the spike; the aligned twin (after the Lean alignment) reproduced
+   it with identical routes and witnesses (scratch). Witness use: `|Ts|` 2–4, `N` 8–62 (median 24), `n₀` median 40.
+   `census 12` (appended to `stage437_templates.out`): `ok:shift` 26,985, `ok:direct` 5,315, `ok:layers` 69, `ok:wlayers` 165, `ok:templates` 332 (n = 10 / 11 / 12:
+   10 / 64 / 258) — 32,866 covered (99.29 %), 235 uncertified (1 / 24 / 210); the other classes unchanged
+   (12 / 13,449 / 28,353 / 7,582 / 3). 1,048 s, 242 MB.
+ · Scope: no term of rows 12–16 changes status; census coverage and a generic rule, nothing more.
+   Open: the 235 uncovered `y` (168 `q = 2`, 67 `q ≥ 3`): the non-settling third of the survey's sub-engines
+   (635 of 2,011: towers of towers), linked-height rejects (parameter constraints); 3-leaf-layer engines; RTA #97, C30, C31.
+ · Next-stage queue (2026-12-03, replaces Stage 436's): **(A3) "towers of towers"** — templates whose layers are
+   template-parametric, the research frontier. Fallbacks: parameter constraints between towers; a per-witness
+   `checkTemplates` lemma for scale. The general C30/C31 remain open. Notes §30.

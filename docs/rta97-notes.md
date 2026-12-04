@@ -1640,10 +1640,12 @@ remain open.
 
 **What remains.** The 567 uncovered `y` ≤ 12 leaves (109 with `q ≥ 3`, 458 with `q = 2`; none in rows 12–16): by §28
 their needed pairs meet symbolically divergent sub-engines, which no rule of the checker refutes; they are stage (A2) —
-the survey of those sub-engines and a head-divergence (`NoHnf`) theory for them. Whether the certificates cover
+the survey of those sub-engines and a head-divergence (`NoHnf`) theory for them (template certificates: §30; 332
+certified, 235 remain). Whether the certificates cover
 3-leaf-layer engines (§24) — not attempted; C30 and C31 in general.
 
-**Next stages (recorded 2026-12-03; replaces the queue of §28).** (A1) is done (this stage). The queue is **(A2) only**:
+**Next stages (recorded 2026-12-03; replaces the queue of §28; (A2) done by Stage 437, §30 — the queue is (A3)
+"towers of towers").** (A1) is done (this stage). The queue is **(A2) only**:
 a survey of the divergent sub-engines and a parametric head-divergence (`NoHnf`) theory for them — the real content,
 and the level-of-abstraction question. The general C30/C31 remain open.
 
@@ -1658,3 +1660,190 @@ and the level-of-abstraction question. The general C30/C31 remain open.
 `stage436_shiftat.out` with both `census 12` runs, before and after the `q = 2` route); `stage434_certs.py` unchanged
 (the probe copies the checker). Build (laptop): `Certificates` and `Sawtooth2Layers` ≈ 1–2 s each. No `sorry`, no
 `native_decide`.
+
+## 30. Head-cycle template certificates (Stage 437)
+
+**Result** (new `Universality/Templates.lean`, `Universality/Certificates.lean`, new generated
+`Universality/Sawtooth2Templates.lean`; `[propext, Quot.sound]`, pinned in `Audit.lean`). Stage (A2) of the queue of
+§29, decided at the uniform level rather than per family: a **generic, decidable `NoHnf` rule**. A *template
+certificate* is a finite set of symbolic states — S-headed cores with shape holes and tower holes `f^κ b`, `κ ≥ 2` —
+whose closure under head reduction a checker verifies symbolically, with one `cases κ` per tower at the head and no
+induction; soundness is one theorem through `NoHnf.of_headCycle`, the mechanism `saw2F_noHnf` already uses. Wired
+into the certificate language as a new kind `ediv` with two rules, it certifies **332** of the 567 `y` left by §29:
+the `y`-census through 12 leaves reaches 32,866 of 33,101 (99.29 %, was 98.3 %), 235 remain. No term of
+rows 12–16 changes status.
+
+**Why templates, not families.** The (A2) survey (scratch, 2026-12-03) found the divergent sub-engines that block the
+567 to be a zoo: 2,011 subterms, 482 shape families once tower heights are abstracted, and 635 of the 2,011 never
+settle into a tower-regular shape. Per-family `NoHnf` theorems in the style of Theorem S (§24) would not pay. The
+feasibility spike instead extracted head-cycle templates from traces automatically: 1,353 of the 1,376 tower-regular
+sub-engines admitted a closed template set, and plugging them into the search certified 332 of the 567 `y` (scratch;
+re-measured below under exactly the Lean rules).
+
+**The template language.**
+
+| Lean | what it is |
+|---|---|
+| `Template` | `core : STerm` (S-headed) and `tows : List (Nat × STerm × STerm)` (hole, layer `f`, base `b`); one `var` index space, a hole is a tower hole iff it is a key of `tows` (`Tab` for a state's table) |
+| `Coherent T ρ` | `∀ h f b, (h, f, b) ∈ T.tows → ∃ k, 2 ≤ k ∧ ρ h = (fun u => app (subst ρ f) u)^[k] (subst ρ b)` |
+| `IsInstance T t` | `∃ ρ as, Coherent T ρ ∧ t = apps (subst ρ T.core) as` — any coherent valuation, any trailing arguments |
+| `Nat.iterate`, `Nat.iterate_succ'` | Mathlib's iterate and its `succ'` equation, defined here (core Lean has neither; they would clash if Mathlib were imported) |
+
+Instances are defined by coherence, not by an order on the holes: a cyclic table simply has no coherent valuation, and
+a split's fresh hole, which other holes' layers may then mention, needs no acyclicity condition.
+
+**The strict matcher, and why.** `matchT T tab t : List (Binding × List STerm)` matches a symbolic state against a
+template in *prefix form* (the spine `S s₁ … s_M` against the core `S p₁ … p_m`, `M ≥ m`, the rest are the trailing
+`as`) and returns **every** match (the checker closes a branch if any template has a non-empty list). A shape hole
+binds at its first occurrence and needs syntactic equality afterwards; a tower `f^κ b` matches by peeling `n ≥ 0`
+layers that each match `f`, ending either in a source tower hole over the same `(f, b)` (parameter `κ' + n`) or, for
+`n ≥ 2`, in a rest matching `b` (constant `n`). **Every hole is bound once per match, tower holes included**: an
+unbound tower hole binds to the whole source subterm it matched, and every later occurrence must be syntactically
+equal to it; a match must also bind every key of `T.tows`. The spike's Python matcher did not enforce this for a tower
+nested inside another tower's layer: such a hole could bind to different heights in different layers, which no
+single valuation `ρ` produces — the claimed instance is not an instance, and the rule was unsound under these
+semantics. The matcher's fuel, `2 * (sizes) + 4`, is a bound argued for acyclic tables; exhausting it only rejects.
+
+**The checker.** `checkTemplates Ts N` runs, for each template, `runT` from the template's core and table at step `0`,
+depth-first over a tree of symbolic states:
+
+- once at least one step has been taken (`1 ≤ n`), if some template matches, the branch closes;
+- at `N` steps the branch fails;
+- if the head is a tower hole `h` over `(f, b)`, **split** (no step): the `κ = 2` branch substitutes `h := f (f b)`;
+  the `κ = κ' + 1` branch substitutes `h := f h'` for a fresh hole `h'` over the same `(f, b)` (`freshIdx`, above every
+  hole of the state), everywhere `h` occurs, including the other entries' layers and bases (`tabSub`, `ssub`);
+- otherwise one `sHeadStep?`; a shape hole at the head, or `S` with fewer than 3 arguments, fails.
+
+At most 255 splits per template (the twin's 256-branch cap); fuel `N + 257`. `checkTemplates` also requires a
+non-empty set, `1 ≤ N`, and `wfTemplate` for every template (S-headed core, no hole listed with two towers).
+
+```
+theorem checkTemplates_sound {Ts : List Template} {N : Nat} (h : checkTemplates Ts N = true)
+    {T : Template} (hT : T ∈ Ts) {t : Term} (ht : IsInstance T t) (hk : KFree t) : NoHnf t
+```
+
+Proof: `NoHnf.of_headCycle` with `P u := ∃ T ∈ Ts, IsInstance T u`. `match_sound` (a match is a coherent instance
+with the trailing arguments); `inst_split` (`rcases κ`: an instance is either the `κ = 2` substitution or the `f h'`
+substitution with `κ − 1 ≥ 2` — the two branches cover every height); `runT_sound` (fuel induction: for a given
+coherent valuation the instance follows the one applicable branch, `sHeadStepsN_sound` for the steps, ending in a
+match after ≥ 1 step); `IsInstance_of_run`. No induction on a tower parameter anywhere — heights are existential in
+`P`, inspected once at the head, and re-instantiated by offsets or constants.
+
+**The `ediv` kind and its two rules** (`Certificates.lean`).
+
+| Lean | what it is |
+|---|---|
+| `TemplateWitness` | `Ts N n₀ i m` (`i : Nat`, looked up with `Ts[i]?`) — the witness travels inside the certificate; no global table |
+| `SKind.ediv eng as w` | a template-witnessed divergent spine: engine `eng`, items `as` |
+| `eKind t w` | `t` takes `n₀` symbolic head steps to a spine whose `m`-argument prefix `eng` matches `Ts[i]` (with `m` its core arity) and `checkTemplates Ts N`; returns `ediv eng (rest) w` |
+| `eKind_sound` | `HeadSteps (subst σ t) (apps (subst σ eng) (as.map (subst σ))) ∧ NoHnf (subst σ eng)` |
+| `Cert.ehnfVsDiv w` | `hnfVsDiv` with the `NoHnf` side from `eKind` (either orientation); `cert_ehnfVsDiv_sound` |
+| `Cert.epeel i c wl wr` | `peel` where each side is `.div` (witness `none`, atom head) or `.ediv` (witness `some w`); items aligned bottom-first, pair `i` refuted by `c`; `cert_epeel_sound` |
+
+When a witness is supplied, `eKind` is consulted regardless of `sKind`. **The per-rule guard:** `checkCert` used to
+compute `sKind` of both sides before any rule and fail when either was `none`; now `unfoldL`/`unfoldR` compute only the
+W-atom side's kind (the other side is passed to the sub-certificate unchanged), every other rule's guard is as before.
+Every existing rule therefore accepts a superset; the generated files of Stages 434–436 compile unchanged.
+`checkCert_sound_gen` gains the two cases; `checkCert_sound`, `_eng`, `_eng_gen` keep their statements.
+
+**The three examples** (`Universality/Sawtooth2Templates.lean`, emitted by `probes/stage437_templates.py
+emit-examples`, each `(by decide)`; `certify2` fails on all three):
+
+| | `y` | `q` | route | witnesses (`|Ts|`, `N`, `n₀`, `m`) | elab / kernel |
+|---|---|---|---|---|---|
+| `yT00S` | `S S (S (S (S S S)) S (S S))` | 2 | direct (`ofWCert`) | (2, 8, 4, 4), (2, 8, 8, 4), (2, 19, 30, 4) | 0.22 s / 0.31 s |
+| `yT01S` | `S S (S (S (S S)) S (S S) S)` | 2 | direct (`ofWCert`) | (2, 23, 78, 3), (2, 20, 77, 3), (2, 23, 72, 3), (2, 24, 86, 3) | 2.13 s / 3.43 s |
+| `yT02S` | `S S (S (S (S (S S S))) S S)` | 2 | direct (`ofWCert`) | (2, 8, 4, 4), (2, 8, 8, 4), (2, 19, 31, 4) | 0.21 s / 0.28 s |
+
+```
+yT00cert = .unfoldR [(.peel 1 (.peel 0 (.epeel 1 (.epeel 0 (.ehnfVsDiv yT00w2) none (some yT00w1)) none (some yT00w0))))]
+```
+
+All three have 10 leaves (10 of the 11 ten-leaf uncovered `y` are certified). `yT01` uses an `epeel` with witnesses on
+both sides. A tampered witness (`yT00w0`'s `N` 8 → 7) is rejected by `decide`.
+
+**The re-measured gain.** The 567 were re-run under exactly the Lean rules (strict binding, no `saw2F`/`sawA`/`sawR`
+or atom shortcuts, every certificate re-checked by the twin; `probes/stage437_rerun567.jsonl`, 12 sequential chunks):
+**332 certified, 235 not** — the spike's number, and the same `y` one by one.
+
+| | certified | of |
+|---|---|---|
+| `q = 2` | 290 | 458 |
+| `q ≥ 3` | 42 | 109 |
+| by the chain the certificate follows (`via`) | direct 278, shift 37, wlayers 12, layers 5 | |
+| by leaves | 10: 10, 11: 64, 12: 258 | 11, 88, 468 |
+
+Witnesses per certified `y` (distinct, minimised): 1–6 (34 / 102 / 106 / 76 / 13 / 1). Per witness use (931): `|Ts|`
+2 (722), 3 (129), 4 (80); `N` 8–62, median 24; `|Ts| × N` median 48, max 184; entry `n₀` median 40, max 247.
+*Why strict binding cost nothing:* in a sample of 25 certified `y` (60 witnesses, 305 tower holes) no tower hole lies
+inside another tower's layer or base — the nesting that made the spike's matcher unsound does not occur in these
+certificates (536 random concrete-instance trials on the same sample: 0 failures).
+*The aligned twin.* After the integration aligned the twin with Lean (a match must bind every tower key; `x<n>`/`t<n>`
+on one index is malformed — both only reject), a scratch rerun of the 567 reproduced the same 332 with identical
+statuses, routes and witnesses; only timings differ. The committed jsonl is the pre-alignment run, kept as is.
+
+**Coverage** (`census 12`, run once, appended to `probes/stage437_templates.out`):
+
+| class | n = 9 | n = 10 | n = 11 | n = 12 | total |
+|---|---|---|---|---|---|
+| `ok:shift` (Stage 435, `d = q − 2`) | | | | | 26,985 |
+| `ok:direct` (Stage 435, W-base) | | | | | 5,315 |
+| `ok:layers` (Stage 436) | 0 | 6 | 24 | 39 | 69 |
+| `ok:wlayers` (Stage 436) | 10 | 30 | 42 | 83 | 165 |
+| `ok:templates` (this stage) | 0 | 10 | 64 | 258 | 332 |
+| uncertified | 0 | 1 | 24 | 210 | 235 |
+
+Covered **32,866 of 33,101 (99.29 %**, was 98.3 %); 235 remain. The five other classes are unchanged: `round:hnf` 12,
+`round:Whead` 13,449, `round:limit` 28,353, `slots:noH` 7,582, `slots:noW` 3 (82,500 `y` in all). The census's
+`ok:templates` (`classify3`) agrees with the re-measurement leaf by leaf (10 / 64 / 258); the Stage 435–436 classes
+are as in §29. One process, 1,048 s wall, 242 MB maximum resident (laptop).
+
+**What this means.** Head divergence of the sub-engines is decidable *per witness* by one generic rule: the checker
+proves a template set closed under head reduction, and the kernel re-derives every `NoHnf` by `decide`. 332 of
+§29's 567 were blocked only by towers — sub-engines whose states are finitely many shapes up to tower heights — and the rule
+covers them without a per-family theorem. The certificate method is unchanged in kind: a `y` costs a probe run and a
+`decide`. Nothing is claimed beyond the `y`-census and the theorems; RTA #97, C30 and C31 remain open.
+
+**Caveats.**
+
+- `eKind` re-runs `checkTemplates` at every use (and `ehnfVsDiv` may evaluate it in both orientations); `decide` cost
+  scales with `Σ (n₀ + |Ts| · N)` per witness use (`yT01S`: ≈ 5.6 s). A per-witness lemma proved once would remove the
+  repeats; not needed for three `y`.
+- The Python `check_cert` twin is now the third copy of the checker (Stages 434, 436, 437): every new rule must be
+  mirrored three times.
+- The extractor's trace length is **1,200** steps (window `[steps/2, 3·steps/4]`, the spike's setting); the plan said
+  3,000. 1,200 is the measured setting (the plan is amended); a longer trace changes the windows and the cost, not
+  soundness.
+- The matcher's and checker's fuels can only reject; a valid certificate refused for fuel would show up as a `decide`
+  failure, never as a false acceptance.
+- `census`'s class `ok:templates` (`classify3`) runs the template search without minimising witnesses or `check_route`;
+  the raw certificates are still re-checked by the twin. The 332 of the re-measurement (`certify3`) are the strict path.
+- The nesting statistic above is from a sample; the jsonl does not record nesting per witness.
+
+**What remains.** The 235 uncovered `y` ≤ 12 leaves (168 with `q = 2`, 67 with `q ≥ 3`; by leaves 10: 1,
+11: 24, 12: 210; none in rows 12–16). By the jsonl's oracle record, 144 of the 235 meet only sub-engines that are not
+tower-regular, 79 have witnesses for some subterms but no closing certificate (57 of them also meet non-regular ones),
+11 meet an extraction failure (1 of them with a witness elsewhere), 1 records no oracle call. Concretely:
+
+- **The non-settling third** — the 635 of 2,011 surveyed sub-engines whose tower abstraction never settles: towers
+  whose *layers* grow, "towers of towers" (sawtooths of sawtooths). A template whose layers are themselves
+  template-parametric is the natural extension and the research frontier.
+- **The linked-height rejects**: sub-engines whose closure needs a constraint between two tower parameters (one
+  height determined by another); the language has no parameter constraints by design.
+- Whether the certificates cover 3-leaf-layer engines (§24) — not attempted; C30 and C31 in general.
+
+**Next stages (recorded 2026-12-03; replaces the queue of §29).** (A2) is done (this stage). The queue is
+**(A3) "towers of towers"** — templates with template-parametric layers (or a nested tower kind), the research
+frontier, brainstorm first. Fallbacks, preserved: parameter constraints between towers (the linked-height rejects);
+a per-witness `checkTemplates` lemma for scale; per-family `NoHnf` theorems only where a family is large. The general
+C30/C31 remain open.
+
+**Footprint.** `Templates.lean` (697 lines; builds in ≈ 0.9 s with its `decide` smoke examples): `checkTemplates_sound`,
+`match_sound`, `inst_split` pinned; `runT_sound`, `IsInstance_of_run`, `m_sound`, `mArgs_sound` unpinned.
+`Certificates.lean` (+235 lines: ≈ 90 proof, ≈ 25 smoke examples): `eKind_sound`, `cert_epeel_sound`,
+`cert_ehnfVsDiv_sound`, `checkCert_sound` pinned; `dSide`, `dSide_sound`, `eKind_witness`, `KFree.apps_head` unpinned.
+`Sawtooth2Templates.lean` (56 lines, `maxRecDepth 8000`, builds in ≈ 6 s, peak RSS 1.7 GB): `yT00S`, `yT01S`, `yT02S`
+pinned. All `[propext, Quot.sound]`; 10 pins in the Stage 437 block of `Audit.lean` (3 + 4 + 3). Probe
+`probes/stage437_templates.py` (10 tests, `probes/test_stage437_templates.py`, 129 MB peak; suite 71, full-suite peak
+≈ 2.7 GB under the memory guard; `stage437_templates.out` with the `census 12` lines appended;
+`stage437_rerun567.jsonl`, `stage437_list567.txt`). No `sorry`, no `native_decide`.

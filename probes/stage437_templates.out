@@ -33,3 +33,21 @@ RE-MEASUREMENT of the 567 y uncovered by Stage 436 (stage437_rerun567.jsonl: 567
   oracle activity (summed): {'extract-fail': 51, 'not-tower-regular': 1256, 'witness': 3510}
   seconds per y: min 0.0, median 1.19, max 24.9 (n = 567); peak RSS (MB) per chunk process: max 140
 CENSUS (<= 12 leaves): Stage 436 32,534 + templates 332 = 32,866 of 33,101 (99.29 %); uncovered 235
+
+CENSUS 12 (python3 probes/stage437_templates.py census 12; run once for the write-up, 2026-12-03; laptop,
+  1,048 s wall, 242 MB max RSS; classes per leaf count n, cumulative totals below)
+n= 1 {'round:hnf': 1}
+n= 2 {'round:hnf': 1}
+n= 3 {'round:hnf': 1, 'slots:noH': 1}
+n= 4 {'round:Whead': 1, 'round:hnf': 1, 'slots:noH': 2, 'slots:noW': 1}
+n= 5 {'ok:direct': 3, 'ok:shift': 3, 'round:Whead': 4, 'round:hnf': 1, 'slots:noH': 3}
+n= 6 {'ok:direct': 7, 'ok:shift': 15, 'round:Whead': 9, 'round:hnf': 1, 'slots:noH': 10}
+n= 7 {'ok:direct': 18, 'ok:shift': 51, 'round:Whead': 35, 'round:hnf': 1, 'slots:noH': 26, 'slots:noW': 1}
+n= 8 {'ok:direct': 55, 'ok:shift': 199, 'round:Whead': 100, 'round:hnf': 1, 'round:limit': 20, 'slots:noH': 54}
+n= 9 {'ok:direct': 151, 'ok:shift': 598, 'ok:wlayers': 10, 'round:Whead': 319, 'round:hnf': 1, 'round:limit': 185, 'slots:noH': 166}
+n=10 {'ok:direct': 429, 'ok:layers': 6, 'ok:shift': 1926, 'ok:templates': 10, 'ok:wlayers': 30, 'round:Whead': 960, 'round:hnf': 1, 'round:limit': 1069, 'slots:noH': 429, 'slots:noW': 1, 'uncertified': 1}
+n=11 {'ok:direct': 1209, 'ok:layers': 24, 'ok:shift': 5858, 'ok:templates': 64, 'ok:wlayers': 42, 'round:Whead': 2934, 'round:hnf': 1, 'round:limit': 5093, 'slots:noH': 1547, 'uncertified': 24}
+n=12 {'ok:direct': 3443, 'ok:layers': 39, 'ok:shift': 18335, 'ok:templates': 258, 'ok:wlayers': 83, 'round:Whead': 9087, 'round:hnf': 1, 'round:limit': 21986, 'slots:noH': 5344, 'uncertified': 210}
+  totals: ok:shift 26,985  ok:direct 5,315  ok:layers 69  ok:wlayers 165  ok:templates 332  uncertified 235
+          round:hnf 12  round:Whead 13,449  round:limit 28,353  slots:noH 7,582  slots:noW 3  (82,500 y)
+  covered 32,866 of 33,101 round-property y (99.29 %); the five non-certificate classes equal Stage 436's

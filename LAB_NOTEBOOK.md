@@ -9663,3 +9663,37 @@ separation stands; `stage425_pairs16w40_4m.out`).
   (restored in `finally`). Head-item counts reduced: 431 20000 -> 5000 (assert >= 3000 -> >= 600), 433 9000 -> 5000
   (assert >= 1000 -> >= 600). Every equality assertion (`pred == items`, `'differs'`) is unchanged. New peaks: 1.08 GB
   (7 passed) and 1.22 GB (11 passed).
+
+## 2026-12-03 — Stage 437: head-cycle template certificates (a generic decidable `NoHnf` rule)
+
+- Design `docs/superpowers/specs/2026-12-03-template-certificates-design.md`, plan
+  `docs/superpowers/plans/2026-12-03-template-certificates.md` (next-stage (A2) of notes §29, decided at the uniform
+  level after the survey — 2,011 divergent subterms, 482 shape families, 635 never settling — and two feasibility
+  spikes, all scratch). Branch `layer2-templates`.
+- Probe `probes/stage437_templates.py` (Task 1, before any Lean): the template extractor (traces of 1,200 steps, the
+  spike's setting — the plan's 3,000 amended at write-up), the Python twin of `checkTemplates` with the strict matcher
+  (every hole, tower holes included, bound once per match; the spike's matcher was unsound for towers nested in
+  another tower's layer), `e_kind`, the `ehnfVsDiv`/`epeel` rules and the per-rule guard in a copy of Stage 436's
+  checker, the witnessed search `certify3`, `census`. Re-measurement of the 567 (`stage437_rerun567.jsonl`, 12
+  chunks): 332 ok / 235 fail, identical per `y` to the spike (`q = 2` 290 / 458, `q ≥ 3` 42 / 109; via direct 278,
+  shift 37, wlayers 12, layers 5); no nested tower in a 25-`y` sample, so strict binding cost nothing.
+- Lean, `Templates.lean` (Task 2): `Template`, `Coherent`, `IsInstance`, `matchT` (all matches), `runT`,
+  `checkTemplates`; `match_sound`, `inst_split` (`cases κ`), `runT_sound`, `IsInstance_of_run`,
+  `checkTemplates_sound` via `NoHnf.of_headCycle`; `Nat.iterate` defined locally (core has none). `Certificates.lean`
+  (Task 3): `TemplateWitness`, `SKind.ediv`, `eKind`/`eKind_sound`, `dSide`, `Cert.ehnfVsDiv`/`Cert.epeel` with
+  `cert_ehnfVsDiv_sound`/`cert_epeel_sound`, the per-rule unfold guard (superset; Stages 434–436 files unchanged).
+  Generated `Sawtooth2Templates.lean`: `yT00S`–`yT02S` (`q = 2`, `ofWCert`; decide 0.5 s / 5.6 s / 0.5 s); a tampered
+  `N` is rejected. `Audit.lean`: Stage 437 block of 10 pins, all `[propext, Quot.sound]`.
+- Twin aligned with Lean after Task 3 (a match binds every tower key; `x<n>`/`t<n>` clash malformed); a scratch
+  rerun of the 567 reproduced the 332 with identical statuses, routes and witnesses (timings differ); the committed
+  jsonl kept. Test file: 10 tests, 129 MB peak; full suite 71 passed, peak ≈ 2.7 GB under the memory guard. The
+  Stage 431/433 stream-test memory fix (`33e26e1`, entry above) was made on this branch.
+- Census through 12 leaves (`census 12`, run once, appended to `stage437_templates.out`): `ok:shift` 26,985, `ok:direct` 5,315,
+  `ok:layers` 69, `ok:wlayers` 165, `ok:templates` 332 (n = 10 / 11 / 12: 10 / 64 / 258), `uncertified` 235
+  (1 / 24 / 210); covered 32,866 of 33,101 (99.29 %); `round:hnf` 12, `round:Whead` 13,449, `round:limit` 28,353,
+  `slots:noH` 7,582, `slots:noW` 3 — unchanged. One process, 1,048 s wall, 242 MB max RSS (memory-guard peak 462 MB).
+- No term of rows 12–16 changes status. Queue: (A3) "towers of towers" (fallbacks: parameter constraints between
+  towers, a per-witness `checkTemplates` lemma). RTA #97, C30, C31 open.
+- Commits (`layer2-templates`): `0eb8fe4`, `9702f74` design; `0c95cf6` plan; `e88317c` probe and re-measurement;
+  `33e26e1` test memory; `28008b7`, `45a9299`, `e95d057` `Templates.lean`; `9796689`, `3f46f60`, `8418649` `ediv`
+  and examples. Write-up: notes §30 (marker in §29), CONJECTURES, STATUS.

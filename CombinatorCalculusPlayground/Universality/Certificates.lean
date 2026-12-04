@@ -75,6 +75,7 @@ checked (`checkTemplates w.Ts w.N`); the result is `ediv eng [a_{m+1}, …, a_M]
 def eKind (t : STerm) (w : TemplateWitness) : Option SKind :=
   match w.Ts[w.i]?, sHeadStepsN w.n₀ t with
   | some T, some u =>
+    -- The first two guards (`… = w.m`, `w.m ≤ …`) only canonicalise the witness; soundness does not use them.
     if (sspine T.core).2.length = w.m ∧ w.m ≤ (sspine u).2.length ∧
         (matchT T [] (sapps (sspine u).1 ((sspine u).2.take w.m))).isEmpty = false ∧
         checkTemplates w.Ts w.N = true then
@@ -166,6 +167,9 @@ def checkCert (D : List Nat) (q : Nat) (ysym : STerm) (lsym : List STerm) (fuel 
       | none => false
     | _, _ => false
   | .ehnfVsDiv w =>
+    -- `eKind` is matched BEFORE `sKind 200`: the kernel's `casesOn` is lazy, so `sKind 200` is forced only
+    -- once `eKind` has succeeded on the other side, i.e. on the hnf side, and never runs 200 steps on the
+    -- divergent one; the reverse order hit `maxRecDepth` under `decide`. Do not reorder the scrutinees.
     match eKind x' w, sKind 200 x with
     | some (.ediv _ _ _), some (.hnf _ _) => true
     | _, _ =>

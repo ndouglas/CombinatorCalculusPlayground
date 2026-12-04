@@ -66,7 +66,7 @@ instances, then the write-up.
   - `check_templates(Ts: list[Template], N: int) -> bool` — the checker of spec Goal 2 with the strict matcher
     (every hole bound once; a repeated tower hole must match the same source subterm).
   - `match_template(T, state, theta) -> theta' | None` (prefix form; returns the bindings and the trailing `as`).
-  - `extract_templates(trace_term, steps=3000) -> list[Template] | None` and `minimise(Ts, N)`.
+  - `extract_templates(trace_term, steps=1200) -> list[Template] | None` and `minimise(Ts, N)` (measured setting; amended at write-up).
   - `witness(t) -> dict | None` with keys `Ts, N, n0, i, m` (`eKind`'s data): `t` head-reduces in `n0` steps to a
     spine whose prefix of `m` args is an instance of `Ts[i]`; the witness is re-checked (`check_templates` and the
     prefix match) before it is returned.
