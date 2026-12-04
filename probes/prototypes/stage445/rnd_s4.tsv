@@ -1,0 +1,500 @@
+r0	S (S (S (S S (S S)) S S S)) S (S S)	13
+r4	S (S S) S (S S (S S) S) (S S S)	12
+r8	S (S (S S)) (S (S (S S) S S)) S S	12
+r12	S (S (S S)) S (S (S (S S S S))) S	12
+r16	S S (S S S) (S (S S) S S S) (S S)	13
+r20	S (S S) (S (S (S (S S))) S S) S (S (S S))	14
+r24	S (S S) (S S S (S S)) (S S) (S S (S S))	14
+r28	S (S S) (S (S (S S S))) (S S) (S S (S S))	14
+r32	S S S (S (S S S) S S) (S S S)	12
+r36	S S S S (S (S S) (S S S)) S S	12
+r40	S (S (S S) (S S)) (S S) S S S S	12
+r44	S (S (S S S) S S) S (S (S S S)) (S S)	14
+r48	S (S (S (S (S S) S S))) (S (S (S S))) S S	14
+r52	S (S S S) (S S S) (S (S S) (S S) S) S	14
+r56	S (S S) (S S S) S (S S S S S S)	13
+r60	S S (S S) S (S S (S S) (S S) (S S)) S	14
+r64	S S S (S S (S (S S))) (S S S S) S S	14
+r68	S S (S (S S (S (S (S S))))) (S S) S S	13
+r72	S (S (S S (S S) (S S S) S)) S S	12
+r76	S (S (S (S S) S)) (S S S) (S (S S)) S	13
+r80	S S (S S S) (S S S S S) S S	12
+r84	S (S (S S) S S) S S (S S S S)	12
+r88	S (S S (S S S S) S) S (S S) S S	13
+r92	S S (S S (S (S (S S)))) (S S S) S S S	14
+r96	S (S S) (S (S (S S) S) S) S S S (S S)	14
+r100	S S S (S S S (S S) S) (S S) S	12
+r104	S (S S S) (S S) (S S (S S S)) S	12
+r108	S (S S S (S S S) S) S (S S) S S S	14
+r112	S (S S) (S S) S (S (S (S S (S S))))	12
+r116	S (S S (S S)) S S S (S S (S S))	12
+r120	S S S S (S (S S)) (S S) S (S S)	12
+r124	S S (S S) S S (S S) (S S) (S (S S) S)	14
+r128	S (S (S S) (S S)) (S S S (S S)) S S	13
+r132	S (S S (S S) (S S)) S (S S (S S S))	13
+r136	S S S (S (S (S S (S S))) S S (S S)) S	14
+r140	S (S S) S (S (S (S S (S S S S)))) (S S)	14
+r144	S (S (S S S (S S)) S) S S (S S S)	13
+r148	S (S (S S (S S S) S S) S) S S (S S)	14
+r152	S (S (S S) (S S)) (S S S) (S (S (S (S S))))	14
+r156	S S (S S) S (S (S S)) (S S S) S	12
+r160	S (S S (S S S)) (S S) (S (S S) (S (S S)))	14
+r164	S (S (S (S (S S (S S) S) (S S)))) S S	13
+r168	S (S (S S)) S S (S S) (S S (S S S) S)	14
+r172	S (S (S (S (S (S S (S S) S) S)))) S S	13
+r176	S (S S (S S S)) (S S) (S S) (S S)	12
+r180	S (S (S S S)) S (S (S (S S)) S S)	12
+r184	S S S (S S) (S (S (S S) S)) (S S)	12
+r188	S (S (S S S)) (S (S S) S) S (S (S S))	13
+r192	S (S S) S (S (S S S S S) S (S S)) S	14
+r196	S (S (S S S)) (S (S S) S S) (S (S S))	13
+r200	S (S S S) S (S (S S (S S) S) S)	12
+r204	S (S S (S S (S S))) S (S S S S) S	13
+r208	S S S (S S) S S (S (S (S (S (S S))) S))	14
+r212	S (S (S S) (S S (S S)) S S S) S S	13
+r216	S (S (S (S (S (S S))) S)) S (S (S S S))	13
+r220	S (S (S (S S (S (S S) S)))) (S S) (S (S S))	14
+r224	S (S (S (S (S S S))) S) (S S) S S	12
+r228	S (S S) S (S (S (S S S S S S))) (S S)	14
+r232	S (S (S S) S) S (S S) S (S S (S S))	13
+r236	S (S (S (S S S S))) (S (S (S S S))) S	13
+r240	S S (S (S S S S S)) (S S) S (S S)	13
+r244	S S S (S (S S) S) S (S (S (S S)))	12
+r248	S (S (S S (S S) S)) S S (S S) S	12
+r252	S S S (S S S (S S S)) (S S) S	12
+r256	S (S (S (S S) S S)) S (S (S (S (S S))))	13
+r260	S (S (S S (S S) S) S) S (S (S S)) S	13
+r264	S S (S (S (S (S S)))) (S S) (S S) S S	13
+r268	S (S (S (S S)) S) S (S (S S)) (S S) S	13
+r272	S (S (S (S S) S S)) (S (S S) S S S) S	14
+r276	S (S (S (S S)) (S (S (S S)) S)) S S (S S)	14
+r280	S (S S S) S S (S (S (S S))) S (S S)	13
+r284	S (S S (S S) S S S) S (S S (S (S S)))	14
+r288	S (S S) S S (S S S) S (S S (S (S S)))	14
+r292	S S (S (S S)) (S S S S) (S S (S S))	13
+r296	S (S (S (S S) S (S (S (S S))) S) S) S S	14
+r300	S (S (S S)) S (S (S S) (S S S) S) S	13
+r304	S (S S) (S (S S)) (S S) (S S) (S S)	12
+r308	S (S (S (S (S S S) (S S)) S)) S (S S)	13
+r312	S (S S) (S (S S S S)) (S S S) S (S S)	14
+r316	S (S S) (S (S S) S) S S S S S	12
+r320	S (S S (S S (S (S S)))) S (S S) (S S) S	14
+r324	S (S S S) (S S) S S (S (S S) S)	12
+r328	S S S (S (S (S S S S (S S S)))) S	13
+r332	S (S S) (S (S (S S (S S) S S))) S S	13
+r336	S S S (S (S (S S) (S (S (S S S)))) S) S	14
+r340	S (S (S (S (S S S S S)))) S (S S (S S))	14
+r344	S (S S S (S (S S S) (S S S))) S S	13
+r348	S (S (S (S (S S)) S S)) (S (S (S S))) S S	14
+r352	S (S (S S) S) S S (S S (S S) (S S))	13
+r356	S (S (S S S)) S (S S (S S S) S S)	13
+r360	S (S S) (S (S (S S (S (S S) S) S))) S S	14
+r364	S (S (S (S S S S S S) S)) S S S S	14
+r368	S (S (S S S) S) (S (S S) (S S)) S S	13
+r372	S (S S) (S S S (S (S S))) S S (S (S S))	14
+r376	S S S (S (S (S (S S)) S) S S S) S	13
+r380	S (S (S (S S) (S (S (S S))))) S S S S S	14
+r384	S (S (S S (S (S S (S (S S))))) S S) S S	14
+r388	S S S S S (S S) S S (S S) S S	13
+r392	S S (S S) S S (S (S (S S S))) S S S	14
+r396	S (S (S S)) (S S (S S)) S (S S S (S S))	14
+r400	S S (S S) S S (S S) S (S S) (S S S)	14
+r404	S (S (S S) S S (S (S S))) (S S S) S	13
+r408	S S S (S S (S S) S) (S S (S S) (S S))	14
+r412	S (S (S S)) S (S S) (S (S S S)) (S S)	13
+r416	S S (S S) (S S) (S (S S) (S S)) (S S)	13
+r420	S S S S (S (S (S S)) S (S (S S))) S	13
+r424	S (S (S (S S) (S S))) (S S) (S S) S	12
+r428	S S S (S (S S S) (S (S (S S) S))) (S S)	14
+r432	S (S (S S S S)) (S (S (S S) S) S) S	13
+r436	S (S (S S S S (S S S))) (S S) S	12
+r440	S (S S) (S (S (S (S S S)) S) S) (S S) S	14
+r444	S S S (S S) (S S S S (S S)) S S S	14
+r448	S S (S S) (S (S (S S S)) (S S)) S	12
+r452	S (S (S S) S (S S)) S (S S S (S S))	13
+r456	S (S (S S (S S S S) S S (S S))) S S	14
+r460	S (S (S S)) S S (S S S) S S S S	13
+r464	S (S (S S S) S) S (S (S (S (S S)))) S S	14
+r468	S S S S (S (S S)) (S S S) S S	12
+r472	S (S S) S S (S (S S) (S S S S S)) S	14
+r476	S (S S S (S S (S S) S) S) S S	12
+r480	S S S (S S) (S S (S (S S))) (S S)	12
+r484	S S S (S (S (S S) (S S))) (S S S) (S S)	14
+r488	S S S (S S S) S (S S (S S) S)	12
+r492	S S (S S (S S) S S) (S (S S) (S S)) S	14
+r496	S (S (S S S)) (S (S S)) S S S (S S)	13
+r500	S (S S S) (S (S S) (S S) S) S S	12
+r504	S (S S S (S S (S S) S)) (S S) S	12
+r508	S (S (S (S S) S)) S (S (S S S) (S S) S)	14
+r512	S (S (S (S S) (S S))) (S S S) (S (S (S S)))	14
+r516	S (S S) (S S) S (S S (S S)) (S (S S) S)	14
+r520	S S S (S (S S) (S (S (S (S S))))) S S	13
+r524	S (S (S S) (S S S)) (S S (S S S)) S	13
+r528	S (S S) S (S (S (S S) (S S))) S S S	13
+r532	S (S (S S S) S) S (S S S (S S)) S	13
+r536	S (S S S (S S (S S) S S)) (S S) S	13
+r540	S (S S S S) (S S) S S (S S S) (S S)	14
+r544	S S S (S (S (S (S S)) S) S S) (S S) S	14
+r548	S (S (S S) (S (S (S (S S))))) (S S) S	12
+r552	S S S (S (S (S (S S))) (S S) S) S (S S)	14
+r556	S (S S) S S (S S S) S (S S) S	12
+r560	S (S (S S (S S S)) S) S (S S S) S	13
+r564	S (S (S S) (S S) (S (S S S))) S S	12
+r568	S (S S) (S S) (S S S) S (S (S S S) S)	14
+r572	S (S S (S (S S) S) (S S)) (S (S S)) S	13
+r576	S (S (S S) S) S (S (S S (S S)) S S)	13
+r580	S (S (S (S (S S) (S S (S S)) S))) (S S) S	14
+r584	S (S (S S S) S) S S (S S S S S) S	14
+r588	S (S S (S S (S (S (S (S S)))))) S (S S) S	14
+r592	S (S (S S S S)) S (S S) (S S) (S S)	13
+r596	S S (S S) S S (S (S S) (S S)) S	12
+r600	S (S (S S S S S) S) (S S) (S S)	12
+r604	S (S (S (S (S (S (S (S (S S))))))) S) S S	13
+r608	S (S (S (S (S (S (S S))) (S S) S))) S S	13
+r612	S S S S (S S (S S)) (S S S) S	12
+r616	S (S (S S (S S))) (S S) (S S (S S))	12
+r620	S (S (S (S (S (S S))) S) S) S S S	12
+r624	S (S S) (S (S S) S S) S (S (S S)) S	13
+r628	S (S S S (S (S (S (S S)) S S))) S (S S)	14
+r632	S (S (S S (S S) (S S S))) S (S S)	12
+r636	S (S (S (S (S (S S) (S (S (S S)))))) S) S S	14
+r640	S (S (S (S (S S) (S S)) S)) S S S	12
+r644	S (S S (S (S S) S S)) S S (S S) S	13
+r648	S (S (S (S S S)) S (S S) (S S)) S S S	14
+r652	S (S (S S) (S (S S) S)) S S (S S)	12
+r656	S S S (S S (S (S S)) S) (S S) S	12
+r660	S (S (S (S S) (S S))) S (S (S S)) S	12
+r664	S S S (S S) S S S (S (S S)) S	12
+r668	S S S S S (S S) (S S S (S S)) S	13
+r672	S (S S) (S S (S S)) (S S) (S (S S))	12
+r676	S (S S) S (S (S S) (S (S S) S)) (S S) S	14
+r680	S (S S) (S (S (S S S)) (S (S S))) (S S) S	14
+r684	S (S (S S) (S S)) (S (S (S S))) S S	12
+r688	S S (S S) (S S S (S (S S S)) S S) S	14
+r692	S (S (S (S S))) (S S S S S) S (S S)	13
+r696	S (S (S (S S (S S)) S)) S (S (S S) S) S	14
+r700	S S S S (S (S S (S (S (S S S)) S))) S	14
+r704	S (S S S S S S) S (S (S S (S S)))	13
+r708	S (S (S (S S) (S S))) (S S) S S (S S)	13
+r712	S (S S S S) S (S (S S S S S S S))	14
+r716	S S S S (S (S S)) (S (S (S (S S)) S)) S	14
+r720	S S (S S (S (S S))) (S S) S (S (S S S))	14
+r724	S (S (S S) S (S S) (S S)) (S S) S	12
+r728	S (S (S (S S (S S)) (S S))) S (S S)	12
+r732	S S S (S (S (S S S))) (S (S S)) S S	13
+r736	S S (S S) (S (S (S S)) S) (S S) S	12
+r740	S (S S (S S S) (S S)) (S S) (S (S S S))	14
+r744	S (S (S (S (S S S (S (S S))))) S) S S	13
+r748	S S (S S) (S (S S)) (S S) S (S (S S S))	14
+r752	S S S S S (S S (S S)) (S (S S (S S)))	14
+r756	S S (S S) (S (S S) S (S S S)) S S	13
+r760	S (S S (S S) S (S (S (S S S))) S) S S	14
+r764	S (S S S S (S (S S (S S)))) S S	12
+r768	S S (S S) (S S S) (S (S S) S (S S S))	14
+r772	S (S (S S (S S) (S S S) S) S S) S S	14
+r776	S (S S S) (S S) S S (S (S S) S S)	13
+r780	S (S (S S S)) (S (S (S (S S (S S)))) S) S	14
+r784	S S (S S S S) (S (S (S S) S)) S S	13
+r788	S (S S S (S S)) (S S (S S) S) S	12
+r792	S (S S) (S (S (S S (S S)))) S (S S) S	13
+r796	S (S S) (S S) S (S S (S S) S) (S S)	13
+r800	S S (S S (S S)) S (S S) S (S S) S	13
+r804	S S S S (S S (S (S S) S) (S (S S))) S	14
+r808	S (S S) S (S (S (S (S S))) S) (S (S S))	13
+r812	S (S (S (S S) (S S S S S))) S S S	13
+r816	S S S (S (S (S S (S S S S S S)))) S	14
+r820	S (S S S S) (S S) (S S S) S S	12
+r824	S S (S S) S (S S) S (S S (S S S))	13
+r828	S S S (S (S (S (S (S S)) S))) S (S S)	13
+r832	S (S S S) S (S (S (S (S S)))) (S S S) S	14
+r836	S S (S (S S) S) (S (S S) S) S S (S S)	14
+r840	S (S (S (S S S) S) (S S)) S S S	12
+r844	S S (S S (S (S S))) (S (S S)) S S	12
+r848	S S S (S S S) (S (S (S (S S))) S S)	13
+r852	S (S S S S S) (S S) S (S S) S	12
+r856	S S S (S (S S)) (S S) (S (S S) S)	12
+r860	S (S (S S)) S (S S) (S (S (S S)) S (S S))	14
+r864	S (S (S (S S (S (S S))) S S S)) S S	13
+r868	S (S (S S) S) (S (S S S)) S (S S)	12
+r872	S (S S) (S S S S) (S S) (S S S)	12
+r876	S (S (S S (S (S S S)))) (S (S (S S))) S	13
+r880	S (S (S (S S (S S) S)) (S S S)) S S	13
+r884	S S S S (S S S (S S)) (S S) S	12
+r888	S (S (S (S (S S) S))) (S S) (S (S (S S S)))	14
+r892	S (S (S S)) S (S S S) (S (S (S S S)))	13
+r896	S (S (S S) (S (S (S S)) S)) (S S S) S	13
+r900	S (S (S S)) S (S S S S (S (S S))) S	13
+r904	S (S S (S S) (S (S (S S)))) (S (S S)) S	13
+r908	S S (S (S S) S S) (S (S S (S S S))) S	14
+r912	S S (S S S S (S S)) (S S S) S (S S)	14
+r916	S (S (S (S S)) S (S S)) (S S (S S)) S	13
+r920	S (S (S S) (S (S S S) S S) S) (S S) S	14
+r924	S S S (S S) (S (S (S (S (S S))) S) S) S	14
+r928	S (S S) (S (S S) S (S (S S))) (S S) S	13
+r932	S S (S (S S S)) (S (S S) S (S S)) S	13
+r936	S (S (S (S S (S (S S))) S) S S S) S S	14
+r940	S (S (S (S (S (S S))) (S S))) (S S) S	12
+r944	S S (S S S) (S S) (S S (S (S S))) (S S)	14
+r948	S (S (S (S (S (S S)))) (S S S)) S S S	13
+r952	S (S S) S S S (S (S (S S) S (S S) S))	14
+r956	S (S S S) (S (S S)) (S (S S) (S S))	12
+r960	S (S (S S)) (S (S S)) (S (S (S S))) S	12
+r964	S (S (S S (S S) (S (S (S S)) S)) S) S S	14
+r968	S (S (S S S S) (S (S S (S S)))) (S S) S	14
+r972	S (S (S (S S) S)) S S (S (S (S S)))	12
+r976	S (S S) S S S (S (S S) (S (S S) S S))	14
+r980	S (S S (S (S S S S) S)) S S S S S	14
+r984	S S S (S S S (S S S)) S S S S	13
+r988	S S S (S (S S)) (S S) (S S (S S S))	13
+r992	S (S (S S (S S))) S S (S S) (S S) S	13
+r996	S (S (S S S (S S) S)) (S S) S S	12
+r1000	S (S S S (S S) (S (S S)) S S) S S	13
+r1004	S (S (S S S (S S)) (S S)) S S S	12
+r1008	S (S (S S) S (S S)) (S S) S S S	12
+r1012	S (S (S (S S S S))) (S (S S)) S (S S)	13
+r1016	S S (S S) (S S) S (S S) S S S	12
+r1020	S (S S S (S S S S)) S (S S) S	12
+r1024	S (S S) S (S (S S S)) S (S (S S))	12
+r1028	S (S (S S)) S S (S S) (S (S S S))	12
+r1032	S (S (S S S)) S (S (S S S S) (S (S S)))	14
+r1036	S S S (S S S) (S (S S)) (S (S S))	12
+r1040	S (S (S (S (S (S (S (S (S S S) S))))))) S S	14
+r1044	S (S S S) S (S S) (S (S S) (S S)) (S S)	14
+r1048	S (S S) (S S S) (S (S (S (S S))) (S S)) S	14
+r1052	S (S (S S) (S (S S S S (S S S)))) S S	14
+r1056	S (S S S) S (S S) (S (S S) S (S S) S)	14
+r1060	S (S (S S)) S S (S (S S (S S))) S	12
+r1064	S (S S S (S S)) (S (S S)) (S S S)	12
+r1068	S (S S S) (S (S S) (S S S)) S (S S S)	14
+r1072	S (S S S) (S S (S S) S) (S (S S)) S	13
+r1076	S (S (S S (S (S S))) S S) S S S S S	14
+r1080	S S S S (S (S (S S) S S) S) S S	13
+r1084	S S S (S (S (S S)) (S S)) (S (S S))	12
+r1088	S (S (S S (S S)) S) S (S S S S) S S	14
+r1092	S (S (S (S (S S S)) S)) S (S S S S)	13
+r1096	S (S S) (S S (S S (S S))) S (S S) S	13
+r1100	S (S (S (S (S S) (S S))) S S) S S	12
+r1104	S S S (S (S S S) (S S)) (S (S S) S)	13
+r1108	S (S (S S S) S (S (S S))) S S S S	13
+r1112	S (S S (S S (S S)) (S S S S)) S S	13
+r1116	S (S S S) (S S S) (S (S (S S (S S) S)))	14
+r1120	S (S (S (S S S) (S S S))) S S S	12
+r1124	S (S (S S) S) (S S) S (S S) S S	12
+r1128	S S S (S (S S) (S S S (S (S S)))) S	13
+r1132	S (S S (S (S S)) (S (S (S S)) S)) S S	13
+r1136	S (S (S S) S S S S S) S S S	12
+r1140	S (S (S (S (S (S S) S S (S S))))) S (S S)	14
+r1144	S S S (S (S S S) (S S)) (S (S S))	12
+r1148	S (S (S (S (S S) S))) (S S) (S (S S S)) S	14
+r1152	S (S (S (S S S))) (S S (S (S S)) S) S S	14
+r1156	S (S (S S)) (S (S S (S S) S) S) S S	13
+r1160	S S S (S S) (S S S S (S S)) S	12
+r1164	S S S (S (S (S S) (S S)) S S) (S S) S	14
+r1168	S (S S S) (S S) (S (S S)) (S S S S S)	14
+r1172	S S S (S (S (S (S (S S S))))) (S S S)	13
+r1176	S S (S S) (S (S S) S S) S (S S)	12
+r1180	S (S S (S S) S S) S (S S S S) S	13
+r1184	S (S (S (S (S (S S) S) S)) (S S)) S S	13
+r1188	S S (S S) (S S S) S S S S S	12
+r1192	S S (S S (S S) (S (S S))) (S S) S (S S)	14
+r1196	S (S (S S) (S S S)) S (S S S S)	12
+r1200	S (S S (S (S (S S)))) S (S S) (S S) S	13
+r1204	S (S S S) S (S (S (S S))) (S S) S S	13
+r1208	S (S (S (S (S S) S) (S S))) (S (S S)) S	13
+r1212	S S S (S S) (S S S S S) S S	12
+r1216	S (S (S (S S) S)) (S (S S (S (S S))) S) S	14
+r1220	S (S S (S (S S))) (S (S S)) S S S	12
+r1224	S S S (S S) (S S S) S S (S S)	12
+r1228	S (S S S) S (S (S (S S S))) (S S S)	13
+r1232	S (S S S) (S S S S) (S S S) S	12
+r1236	S (S (S (S (S S)) (S S) S)) S S (S S)	13
+r1240	S (S (S S S S) S (S S)) S (S (S S))	13
+r1244	S S (S (S S)) S (S (S (S S)) S) S S	13
+r1248	S (S (S (S (S S))) S) S (S (S S)) S	12
+r1252	S (S (S (S (S (S (S S S))) (S S)))) S S	13
+r1256	S (S (S (S S) S S S (S S))) S S	12
+r1260	S S S S S (S S) S S (S S S S)	13
+r1264	S (S (S S S) S S) (S (S (S S))) S	12
+r1268	S (S S S S S) S (S S) S (S (S S))	13
+r1272	S (S (S S) S (S S S S S)) S S	12
+r1276	S S S (S (S S) (S (S S))) S S S	12
+r1280	S S (S S S) S (S (S S (S S S))) S	13
+r1284	S (S (S S S S)) (S S) (S (S (S S) S)) S	14
+r1288	S (S (S S) S) S (S (S S (S S) (S S)))	13
+r1292	S (S (S S) (S (S S S S))) (S S S) S	13
+r1296	S S S (S S S S S) S S (S S)	12
+r1300	S (S (S S (S S)) (S (S S)) S) S S S	13
+r1304	S S S (S S) (S (S S) (S S) S) S S	13
+r1308	S S (S (S S) S S) (S (S (S S) S)) (S S)	14
+r1312	S (S S) S S (S (S S) (S S S)) (S S) S	14
+r1316	S (S S) S S (S S (S S) (S S)) (S S)	13
+r1320	S (S (S S (S S)) S S) S (S S) S	12
+r1324	S (S S S (S (S S) S)) (S (S S)) S S	13
+r1328	S S S (S S (S S (S (S S)) S)) S S S	14
+r1332	S (S (S (S S S) S) S) S S (S S) S S	14
+r1336	S (S S S) S S S S (S (S (S (S S) S)))	14
+r1340	S S (S S) (S S (S S) S) S (S S) S	13
+r1344	S (S S) S (S (S S S)) (S S (S S))	12
+r1348	S (S S) (S S) (S S) (S S S) (S S) S	13
+r1352	S (S (S S S (S S S (S S)))) (S S) S	13
+r1356	S S (S S) (S (S (S (S S S (S S)))) S) S	14
+r1360	S (S (S (S S S))) (S S) (S S S (S S)) S	14
+r1364	S (S (S S) (S (S S S)) S) S (S S)	12
+r1368	S (S (S S S) (S S) S) (S S S) S	12
+r1372	S (S (S S S)) (S S) (S S (S S)) (S S) S	14
+r1376	S S S (S (S S (S (S (S S)) S))) (S S)	13
+r1380	S (S S S (S S (S S S))) (S (S S)) S	13
+r1384	S (S S) (S S (S S)) (S (S (S S) S) S) S	14
+r1388	S (S (S S S)) (S (S (S S)) (S S)) (S S)	13
+r1392	S (S (S (S S S))) S (S (S S S S)) S S	14
+r1396	S (S S S) (S (S S) S) (S (S (S S)) S)	13
+r1400	S S S (S S (S (S S))) (S S S S) S	13
+r1404	S S S (S (S (S S (S S) S) S S)) S S	14
+r1408	S (S (S S) S) S (S (S S S S (S S)))	13
+r1412	S (S S S) (S S) (S S (S S) (S S))	12
+r1416	S S (S (S (S S S (S S)) S)) (S S) S S	14
+r1420	S (S S (S (S (S (S S))))) S (S S S)	12
+r1424	S (S S S (S S) (S S S)) (S S) S	12
+r1428	S S (S (S S S) S) (S S (S S S)) S S	14
+r1432	S S S (S (S S) S) (S (S S S) S)	12
+r1436	S (S (S S)) S S (S S S) (S S) S	12
+r1440	S S (S S) (S (S (S S S)) S S) S S S	14
+r1444	S S S S (S S) (S S) (S (S S) S) S	13
+r1448	S S S S (S (S S (S (S (S S)))) S S) S	14
+r1452	S S S (S (S (S (S S) S) (S S))) S	12
+r1456	S (S S (S S)) S (S S S (S S (S S))) S	14
+r1460	S (S S S) S (S S (S S)) S (S S) S	13
+r1464	S S S (S (S (S S S S))) (S (S S) (S S))	14
+r1468	S S S (S S) S S S (S (S S S)) S	13
+r1472	S S S S (S S (S S)) S (S S) (S S S)	14
+r1476	S (S (S S (S (S S) (S S) S))) (S S) S S	14
+r1480	S (S (S S) S) (S S (S S S S)) S S	13
+r1484	S (S (S S) S (S S)) S (S (S (S S S)))	13
+r1488	S S (S S) S (S S) (S (S S S)) S S	13
+r1492	S S S (S (S S S) S) S S (S S)	12
+r1496	S (S (S (S S))) S S (S (S S) S) S	12
+r1500	S S S (S (S (S S S))) S (S (S S))	12
+r1504	S (S (S S) (S (S S S S))) S (S S) S	13
+r1508	S (S (S S)) S (S S (S (S S)) S) S	12
+r1512	S (S S) (S S S S) (S (S S)) S S	12
+r1516	S (S S S S (S (S S S))) S (S S) S	13
+r1520	S (S (S (S (S S) (S (S S))))) S S S	12
+r1524	S (S (S S) (S S S)) (S S) (S (S (S S)) S)	14
+r1528	S S S (S (S S S (S S (S S) S S))) S	14
+r1532	S (S (S S S S S)) S S (S (S S) S)	13
+r1536	S S S S (S (S S (S (S S)) S)) S (S S)	14
+r1540	S (S S) (S (S S) (S S (S S S))) S S	13
+r1544	S S (S S) (S S) (S S) S (S (S S S))	13
+r1548	S (S S S (S (S (S S S S S)))) S S	13
+r1552	S S S (S (S (S S)) (S (S S)) (S S)) S	13
+r1556	S (S (S S (S S) S)) S (S (S S) (S S) S)	14
+r1560	S (S (S (S (S S)) S) (S S)) (S S) (S (S S))	14
+r1564	S (S (S (S (S S S S)) S) S S) S S S	14
+r1568	S (S S) S (S S S S (S S S)) S	12
+r1572	S (S S (S S)) (S (S S)) (S (S (S S))) S	13
+r1576	S (S (S S (S S S)) S) (S (S S)) S S	13
+r1580	S S S (S (S S)) S (S S) (S S (S S S))	14
+r1584	S (S (S S)) S (S (S S)) S (S S) S	12
+r1588	S (S (S (S (S S) S)) (S S)) S (S (S S) S)	14
+r1592	S S S (S S (S S S) (S S S)) (S S)	13
+r1596	S (S S (S (S S S) S)) S S S (S S)	13
+r1600	S S S (S (S S S) S) S (S S S S)	13
+r1604	S (S S) (S (S S)) (S (S S (S S))) S	12
+r1608	S (S (S S (S S)) S) S (S (S S S))	12
+r1612	S (S (S (S S))) (S (S S S S) S) S S	13
+r1616	S (S (S (S (S S) (S S) (S (S S)) S))) S S	14
+r1620	S (S S S (S S)) (S (S (S (S S)) S S)) S	14
+r1624	S S S S (S S) (S (S S S) S S) S	13
+r1628	S (S S (S S)) S (S (S S (S (S S S) S)))	14
+r1632	S (S (S S (S (S S) S) S)) S S S	12
+r1636	S (S S) S S S (S (S S) (S S)) S	12
+r1640	S (S (S S)) (S S S) (S (S (S S))) S	12
+r1644	S S S (S (S S (S S S))) (S (S S S))	13
+r1648	S S S S (S S) S (S (S S S) S)	12
+r1652	S (S S S S S) (S S S) (S (S S) S) S	14
+r1656	S (S (S (S S)) S (S (S S S))) (S S) S S	14
+r1660	S (S (S (S S (S S)) (S S))) (S S) S	12
+r1664	S (S S (S S S) S) S (S S S) S	12
+r1668	S (S (S (S (S (S S (S S S) S))))) S S	13
+r1672	S S (S S S) (S (S (S S (S S S)))) S	13
+r1676	S S S (S S (S (S S) S)) (S S S)	12
+r1680	S (S (S S S)) S (S (S (S S) S) S (S S))	14
+r1684	S S S S S (S S (S (S S S))) S S	13
+r1688	S (S (S S (S (S S) S))) S S S (S S) S	14
+r1692	S S (S (S S)) S (S (S (S S S S))) S	13
+r1696	S (S S S S (S S (S S S))) S S S	13
+r1700	S (S (S S S)) S (S (S S S (S S (S S))))	14
+r1704	S (S S) S (S (S (S (S (S S S)))) S) S	13
+r1708	S S (S (S S S)) S (S S) S S S	12
+r1712	S S (S S (S (S S) (S S))) (S S) S S	13
+r1716	S (S (S S) S) S S (S S (S (S S)))	12
+r1720	S (S (S (S (S (S S)))) S) (S (S S)) S	12
+r1724	S (S (S (S S S) S)) (S (S (S S (S S)))) S	14
+r1728	S (S (S (S (S (S (S S) (S (S S) S)))))) S S	14
+r1732	S (S S (S S (S S)) (S (S S))) S S S	13
+r1736	S (S S) (S (S S) S) S S (S (S S))	12
+r1740	S (S (S S S) S) (S S) (S (S S S))	12
+r1744	S (S S S S) (S (S S) S) (S S S)	12
+r1748	S S (S S) (S (S (S S S S) S S)) S	13
+r1752	S (S (S S)) (S S) S S (S S S (S S))	13
+r1756	S (S (S S) S (S S S (S S) S)) S S	13
+r1760	S S (S S) (S (S S S (S S)) S) S	12
+r1764	S S S (S S S (S (S S))) (S (S S) S) S	14
+r1768	S (S (S S (S S))) S (S (S (S S (S S))) S)	14
+r1772	S (S (S (S S)) S) S (S (S (S S)) S) S S	14
+r1776	S S S (S (S S S) S) (S S) S S	12
+r1780	S (S S S (S (S (S (S S)))) S) S S S	13
+r1784	S (S (S S) (S S (S (S S)) S)) S (S S)	13
+r1788	S S (S S) S (S (S S)) (S S (S S)) S	13
+r1792	S (S S S (S S)) S (S (S S) S) S	12
+r1796	S (S S) (S (S S S)) (S S S) S (S S)	13
+r1800	S (S S) (S (S S S)) (S (S (S S (S S)))) S	14
+r1804	S (S (S (S S) (S S))) (S (S S) (S S)) S	13
+r1808	S (S S) (S S) S S (S (S S S S S)) S	14
+r1812	S (S (S S) S) S (S (S (S S) S)) (S S)	13
+r1816	S S S S (S (S S S) S) S (S S S)	13
+r1820	S (S S) (S S S (S (S S)) S) (S S) S	13
+r1824	S (S S S S S) (S S S) (S S) S	12
+r1828	S S (S (S (S S))) (S (S S S S)) S S S	14
+r1832	S S S S (S S) (S (S S S S)) S	12
+r1836	S (S (S (S S (S (S S)))) S S) S S S	13
+r1840	S (S (S (S S) (S S S)) S S) S (S S)	13
+r1844	S (S S) (S S S S (S S) S) S (S S S)	14
+r1848	S (S (S S S)) (S S S (S (S S) S)) (S S)	14
+r1852	S (S S S) (S S) (S (S (S (S S)))) (S S) S	14
+r1856	S (S (S S (S S S S))) S S (S S S)	13
+r1860	S (S (S (S S))) (S (S (S S S S))) S S	13
+r1864	S S S S (S (S S S) S) (S (S S))	12
+r1868	S (S (S (S S)) (S S S (S S))) (S S) S	13
+r1872	S (S S) S (S S) S (S (S S S S S) S)	14
+r1876	S (S (S S S)) S (S (S (S S (S S))))	12
+r1880	S (S S S) S (S (S (S (S S S) S)))	12
+r1884	S (S (S (S (S S) S)) S) S (S S S)	12
+r1888	S (S (S S (S (S S)))) (S (S (S S))) S	12
+r1892	S (S S S) S (S (S (S (S S) S S)))	12
+r1896	S (S (S (S (S S S)) S S)) S (S (S S))	13
+r1900	S S S (S (S S) S) S (S S (S S))	12
+r1904	S (S (S S S)) (S (S (S S))) (S S (S (S S)))	14
+r1908	S S (S S) S (S (S S S S)) (S S S)	13
+r1912	S (S S (S (S S)) (S S)) (S (S (S S))) S	13
+r1916	S S (S S (S S)) (S S (S S) S) (S S) S	14
+r1920	S (S S S S) (S (S (S S) (S S)) S) S S	14
+r1924	S (S (S (S (S S) (S S)))) (S (S S S)) S S	14
+r1928	S (S (S S (S S (S (S S) S S)))) S S S	14
+r1932	S (S (S (S (S S (S S)))) (S S)) S S	12
+r1936	S S (S (S S)) (S (S (S (S S S)))) (S S) S	14
+r1940	S (S (S S)) S (S (S S (S S S S))) S S	14
+r1944	S (S (S S S)) S (S (S S) S) (S S) S	13
+r1948	S (S (S (S S)) (S S) S) (S (S S S S)) S	14
+r1952	S (S S S) S (S (S S S (S (S S S))) S)	14
+r1956	S (S (S S) S S) (S S S) (S S S (S S))	14
+r1960	S S (S S S (S S) S) (S (S S) S S) S	14
+r1964	S (S (S (S S (S S) S) S)) (S S) (S S)	13
+r1968	S (S (S S S) (S (S S)) S S) (S S) S	13
+r1972	S (S (S S) S (S (S (S S)))) S (S S S S)	14
+r1976	S (S S) S S (S (S S)) S (S S S S)	13
+r1980	S (S (S (S S (S (S S)) S) S)) S (S S)	13
+r1984	S (S (S S) (S S (S S))) S S S (S S)	13
+r1988	S S S (S S S) (S (S S S)) (S (S S))	13
+r1992	S (S (S S)) (S (S (S S) (S S))) S S	12
+r1996	S (S (S (S S S))) (S S) S S S S	12
