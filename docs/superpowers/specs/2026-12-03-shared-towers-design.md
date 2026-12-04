@@ -47,7 +47,11 @@ kernel check of the new witnesses (the largest has `N` 78, beyond the Stage 437 
    - if some hole would have height < 2 in some row, the skeleton set yields no candidate (the prototype's
      `low-height`).
    The candidate is accepted exactly as the others are: `check_templates(Ts, TMPL_N)`, `MAX_TEMPLATES`,
-   `TEMPLATE_CAP`.
+   `TEMPLATE_CAP`. **Ruling (Task 1):** `MAX_TEMPLATES` is raised from 80 to 120. The four `q = 4` class-E `y` (`i`
+   20, 22, 86, 92) have windows of 84 distinct cores and were skipped by the cap before any closure check; with the
+   cap at 120 the old modes close them. The cap is a twin-side search bound only (Lean's `checkTemplates` caps
+   splits and branches, not `|Ts|`; witnesses are minimised to 2–3 templates before emission), and raising it can
+   only add witnesses.
 2. **`minimise` fix.** `minimise` sets `N` to the largest step count at which any branch matched. When that match
    comes right after a split at step `N`, `checkTemplates`'s fuel test (`N ≤ n → none`, before the split) refuses it
    — Lean and twin alike — so the minimised witness is rejected. `minimise` returns instead the least `N' ≥` that
