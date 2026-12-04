@@ -35,6 +35,11 @@
 -- the engine prefix required to avoid the reserved hole: `maxVar < box`). The coercion
 -- `TemplateWitness → EWitness` (`.plain`) keeps the Stage 437–439 instance files unchanged. The
 -- twin of the `ctx` case is `e_kind_c` of `probes/stage440_ctx.py`.
+-- Stage 441 adds engine unfolding (`checkCertE`, section "Engine unfolding" below): the atoms are read
+-- through a growing table of kinds (`AKind`: engine, or W-term over an engine atom), engine atoms unfold
+-- by the round (`unfoldEL`/`unfoldER`, fresh atoms appended), W-atoms by `saw2W_succ`/`saw2W_zero`
+-- (`wAltsE`); sound for every admissible valuation (`checkCertE_sound`, `Layer2Slots.ofCertE`). `checkCert`
+-- refuses the two new constructors. The twin is `check_cert_e` of `probes/stage441_unfold.py`.
 import CombinatorCalculusPlayground.Universality.Symbolic
 import CombinatorCalculusPlayground.Universality.Templates
 import CombinatorCalculusPlayground.Universality.TemplatesCtx
@@ -1538,6 +1543,680 @@ example : checkCert [] 2 u5095Sym u5095Lsym fuelE (wbaseLeft u5095Sym) (wbaseRig
     u5095Cert = false := by decide
 example : checkCert [] 2 u5095Sym u5095Lsym 1 .S (.var 0) (.unfoldER .hnfVsDiv) = false := by decide
 end
+
+/-! ### Soundness of `checkCertE`
+
+The invariant is that every hole of both sides is below `tab.length`, so the fresh atoms of an
+unfolding are holes no side mentions: extending the valuation there changes no side's value
+(`subst_eq_of_agree`), and the induction passes from `(tab, σ)` to the extended `(tab', σ')`. -/
+
+/-- A spine's holes are those of its head and of its arguments. -/
+theorem maxVar_sapps_iff {n : Nat} : ∀ {t : STerm} {l : List STerm},
+    (sapps t l).maxVar ≤ n ↔ t.maxVar ≤ n ∧ ∀ a ∈ l, a.maxVar ≤ n
+  | t, [] => by simp [sapps]
+  | t, a :: as => by
+    rw [sapps, maxVar_sapps_iff]
+    simp only [STerm.maxVar, Nat.max_le, List.mem_cons, forall_eq_or_imp, and_assoc]
+
+/-- The spine of a term has no new holes. -/
+theorem sspine_maxVar {t : STerm} {n : Nat} (h : t.maxVar ≤ n) :
+    (sspine t).1.maxVar ≤ n ∧ ∀ a ∈ (sspine t).2, a.maxVar ≤ n :=
+  maxVar_sapps_iff.mp (by rw [sspine_sapps]; exact h)
+
+/-- A symbolic head step creates no new holes. -/
+theorem sHeadStep?_maxVar {t u : STerm} {n : Nat} (h : sHeadStep? t = some u) (ht : t.maxVar ≤ n) :
+    u.maxVar ≤ n := by
+  fun_induction sHeadStep? t generalizing u with
+  | case1 f g x =>
+    simp only [Option.some.injEq] at h
+    subst h
+    simp only [STerm.maxVar] at ht ⊢
+    omega
+  | case2 t a _ ih =>
+    simp only [Option.map_eq_some_iff] at h
+    obtain ⟨v, hv, rfl⟩ := h
+    simp only [STerm.maxVar, Nat.max_le] at ht ⊢
+    exact ⟨ih hv ht.1, ht.2⟩
+  | case3 => simp at h
+  | case4 => simp at h
+
+/-- Symbolic head steps create no new holes. -/
+theorem sHeadStepsN_maxVar {m : Nat} {t u : STerm} {n : Nat} (h : sHeadStepsN m t = some u)
+    (ht : t.maxVar ≤ n) : u.maxVar ≤ n := by
+  induction m generalizing t with
+  | zero =>
+    simp only [sHeadStepsN, Option.some.injEq] at h
+    exact h ▸ ht
+  | succ m ih =>
+    simp only [sHeadStepsN, Option.bind_eq_some_iff] at h
+    obtain ⟨v, hv, hm⟩ := h
+    exact ih hm (sHeadStep?_maxVar hv ht)
+
+/-- A `div` kind's atom and arguments are holes of the term. -/
+theorem sKind_div_maxVar {fuel : Nat} {t : STerm} {h n : Nat} {as : List STerm}
+    (hk : sKind fuel t = some (.div h as)) (ht : t.maxVar ≤ n) : h < n ∧ ∀ a ∈ as, a.maxVar ≤ n := by
+  induction fuel generalizing t with
+  | zero => simp [sKind] at hk
+  | succ m ih =>
+    have hsp := sspine_maxVar ht
+    rcases hs : sspine t with ⟨_ | hd | _, as₀⟩
+    · simp only [sKind, hs] at hk
+      split at hk
+      · simp at hk
+      · split at hk
+        · rename_i u hu
+          exact ih hk (sHeadStep?_maxVar hu ht)
+        · simp at hk
+    · simp only [sKind, hs, Option.some.injEq, SKind.div.injEq] at hk
+      obtain ⟨rfl, rfl⟩ := hk
+      rw [hs] at hsp
+      simp only [STerm.maxVar] at hsp
+      exact ⟨by omega, hsp.2⟩
+    · simp [sKind, hs] at hk
+
+/-- An `hnf` kind's arguments have no new holes. -/
+theorem sKind_hnf_maxVar {fuel : Nat} {t : STerm} {k n : Nat} {as : List STerm}
+    (hk : sKind fuel t = some (.hnf k as)) (ht : t.maxVar ≤ n) : ∀ a ∈ as, a.maxVar ≤ n := by
+  induction fuel generalizing t with
+  | zero => simp [sKind] at hk
+  | succ m ih =>
+    have hsp := sspine_maxVar ht
+    rcases hs : sspine t with ⟨_ | hd | _, as₀⟩
+    · simp only [sKind, hs] at hk
+      split at hk
+      · simp only [Option.some.injEq, SKind.hnf.injEq] at hk
+        obtain ⟨-, rfl⟩ := hk
+        rw [hs] at hsp
+        exact hsp.2
+      · split at hk
+        · rename_i u hu
+          exact ih hk (sHeadStep?_maxVar hu ht)
+        · simp at hk
+    · simp [sKind, hs] at hk
+    · simp [sKind, hs] at hk
+
+/-- An `ediv` kind's items have no new holes. -/
+theorem eKind_maxVar {t : STerm} {w w' : EWitness} {eng : STerm} {as : List STerm} {n : Nat}
+    (h : eKind t w = some (.ediv eng as w')) (ht : t.maxVar ≤ n) : ∀ a ∈ as, a.maxVar ≤ n := by
+  cases w with
+  | plain w =>
+    rw [eKind.eq_1] at h
+    split at h
+    · rename_i T u hT hu
+      split at h
+      · simp only [Option.some.injEq, SKind.ediv.injEq] at h
+        obtain ⟨-, rfl, -⟩ := h
+        exact fun a ha => (sspine_maxVar (sHeadStepsN_maxVar hu ht)).2 a (List.mem_of_mem_drop ha)
+      · simp at h
+    · simp at h
+  | ctx w =>
+    rw [eKind.eq_2] at h
+    split at h
+    · rename_i T u hT hu
+      split at h
+      · simp only [Option.some.injEq, SKind.ediv.injEq] at h
+        obtain ⟨-, rfl, -⟩ := h
+        exact fun a ha => (sspine_maxVar (sHeadStepsN_maxVar hu ht)).2 a (List.mem_of_mem_drop ha)
+      · simp at h
+    · simp at h
+
+/-- A divergent side's items have no new holes. -/
+theorem dSide_maxVar {x : STerm} {w : Option EWitness} {e : STerm} {as : List STerm} {n : Nat}
+    (h : dSide x w = some (e, as)) (hx : x.maxVar ≤ n) : ∀ a ∈ as, a.maxVar ≤ n := by
+  cases w with
+  | none =>
+    simp only [dSide] at h
+    split at h
+    · rename_i v as₀ hk
+      simp only [Option.some.injEq, Prod.mk.injEq] at h
+      obtain ⟨-, rfl⟩ := h
+      exact (sKind_div_maxVar hk hx).2
+    · simp at h
+  | some w =>
+    simp only [dSide] at h
+    split at h
+    · rename_i eng as₀ w' hk
+      simp only [Option.some.injEq, Prod.mk.injEq] at h
+      obtain ⟨-, rfl⟩ := h
+      exact eKind_maxVar hk hx
+    · simp at h
+
+/-- An item of a list of terms with holes below `n` (or the default `S`) has holes below `n`. -/
+theorem getElem?_getD_maxVar {as : List STerm} {n : Nat} (h : ∀ a ∈ as, a.maxVar ≤ n) (i : Nat) :
+    (as[i]?.getD .S).maxVar ≤ n := by
+  rcases hi : as[i]? with _ | a
+  · simp [STerm.maxVar]
+  · exact h a (List.mem_of_getElem? hi)
+
+/-- `getD` form of `getElem?_getD_maxVar`. -/
+theorem getD_maxVar {as : List STerm} {n : Nat} (h : ∀ a ∈ as, a.maxVar ≤ n) (i : Nat) :
+    (as.getD i .S).maxVar ≤ n := by
+  rw [List.getD_eq_getElem?_getD]
+  exact getElem?_getD_maxVar h i
+
+/-- Renaming the holes into `[0, n)` leaves holes below `n`. -/
+theorem srename_maxVar {f : Nat → Nat} {n : Nat} :
+    ∀ {t : STerm}, (∀ i, i < t.maxVar → f i < n) → (srename f t).maxVar ≤ n
+  | .S, _ => Nat.zero_le _
+  | .var i, h => by
+    have := h i (by simp [STerm.maxVar])
+    simp only [srename, STerm.maxVar]
+    omega
+  | .app a b, h => by
+    simp only [srename, STerm.maxVar, Nat.max_le]
+    exact ⟨srename_maxVar (fun i hi => h i (by simp only [STerm.maxVar]; omega)),
+      srename_maxVar (fun i hi => h i (by simp only [STerm.maxVar]; omega))⟩
+
+/-- The renamed round has its holes among `a`, `b`. -/
+theorem roundAt_maxVar {lsym : List STerm} (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2) {a b n : Nat} (ha : a < n)
+    (hb : b < n) : ∀ t ∈ roundAt lsym a b, t.maxVar ≤ n := by
+  intro t ht
+  simp only [roundAt, List.mem_map] at ht
+  obtain ⟨t₀, ht₀, rfl⟩ := ht
+  apply srename_maxVar
+  intro i hi
+  have := hlv t₀ ht₀
+  rcases i with _ | _ | i
+  · simpa using ha
+  · simpa using hb
+  · omega
+
+/-- The renamed round instantiates to the round of the atoms' values. -/
+theorem roundAt_subst {lsym : List STerm} (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2) (σ : Nat → Term) (a b : Nat) :
+    (roundAt lsym a b).map (subst σ) = lOf lsym (σ a) (σ b) := by
+  simp only [roundAt, lOf, List.map_map]
+  apply List.map_congr_left
+  intro t ht
+  simp only [Function.comp_apply, subst_srename]
+  apply subst_eq_of_agree
+  intro n hn
+  have := hlv t ht
+  rcases n with _ | _ | n
+  · simp [σ₂]
+  · simp [σ₂]
+  · omega
+
+/-! #### Admissible valuations under extension -/
+
+/-- The table extended by one atom. -/
+theorem getElem?_push {tab : ATab} {k : AKind} {n : Nat} :
+    (tab ++ [k])[n]? = if n < tab.length then tab[n]? else if n = tab.length then some k else none := by
+  split
+  · exact List.getElem?_append_left ‹_›
+  · rw [List.getElem?_append_right (by omega)]
+    split
+    · subst ‹n = _›
+      simp
+    · rw [List.getElem?_eq_none]
+      simp only [List.length_singleton]
+      omega
+
+/-- A table entry is below the table's length. -/
+theorem lt_of_getElem?_tab {tab : ATab} {n : Nat} {k : AKind} (h : tab[n]? = some k) : n < tab.length :=
+  (List.getElem?_eq_some_iff.mp h).1
+
+/-- **Extending an admissible valuation** by one fresh atom (index `tab.length`) of kind `k`, whose
+value `t` satisfies the kind's condition, gives an admissible valuation of the extended table. -/
+theorem Adm.push {y : Term} {tab : ATab} {σ : Nat → Term} (hA : Adm y tab σ) {k : AKind} {t : Term}
+    (hN : NoHnf t) (hK : KFree t) (hke : k = .eng → ∃ j b, 1 ≤ b ∧ t = saw2F j b y)
+    (hkw : ∀ e pos, k = .w e pos →
+      tab[e]? = some .eng ∧ ∃ m, (pos = true → 1 ≤ m) ∧ t = saw2W m y (σ e)) :
+    Adm y (tab ++ [k]) (upd σ tab.length t) where
+  noHnf n := by
+    by_cases hn : n = tab.length
+    · subst hn; rw [upd_self]; exact hN
+    · rw [upd_ne _ hn]; exact hA.noHnf n
+  kfree n := by
+    by_cases hn : n = tab.length
+    · subst hn; rw [upd_self]; exact hK
+    · rw [upd_ne _ hn]; exact hA.kfree n
+  eng n hn := by
+    rw [getElem?_push] at hn
+    split at hn
+    · rw [upd_ne _ (by omega)]; exact hA.eng n hn
+    · split at hn
+      · subst ‹n = _›; rw [upd_self]; exact hke (Option.some.inj hn)
+      · simp at hn
+  w n e pos hn := by
+    have keep : ∀ e, tab[e]? = some AKind.eng →
+        (tab ++ [k])[e]? = some .eng ∧ upd σ tab.length t e = σ e := by
+      intro e he
+      have := lt_of_getElem?_tab he
+      exact ⟨by rw [getElem?_push, if_pos this, he], upd_ne _ (by omega)⟩
+    rw [getElem?_push] at hn
+    split at hn
+    · obtain ⟨he, m, hm, hv⟩ := hA.w n e pos hn
+      obtain ⟨he', hσe⟩ := keep e he
+      exact ⟨he', m, hm, by rw [upd_ne _ (by omega), hσe]; exact hv⟩
+    · split at hn
+      · subst ‹n = _›
+        obtain ⟨he, m, hm, hv⟩ := hkw e pos (Option.some.inj hn)
+        obtain ⟨he', hσe⟩ := keep e he
+        exact ⟨he', m, hm, by rw [upd_self, hσe]; exact hv⟩
+      · simp at hn
+
+/-- `engAlt` unfolds an engine atom into the renamed round at the two fresh atoms. -/
+theorem engAlt_spec {lsym : List STerm} {tab tab' : ATab} {e : Nat} {round : List STerm}
+    (h : engAlt lsym tab e = some (round, tab')) :
+    tab[e]? = some .eng ∧ round = roundAt lsym tab.length (tab.length + 1) ∧
+      tab' = tab ++ [.eng, .w tab.length true] := by
+  unfold engAlt at h
+  split at h
+  · rename_i he
+    simp only [Option.some.injEq, Prod.mk.injEq] at h
+    exact ⟨he, h.1.symm, h.2.symm⟩
+  · simp at h
+
+section
+variable {y : Term} {lsym : List STerm} {q : Nat} (hR : Layer2Round y (lOf lsym) q)
+  (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2)
+include hR hlv
+
+/-- **Engine unfolding is sound**: under an admissible valuation, the engine atom `e` head-reduces
+to the fresh engine atom under the renamed round, for an admissible extension `σ'` of `σ` to the
+two fresh atoms (`saw2F_round_any`: the engine after the round and its W-term `W(b₁, …)`, `b₁ ≥ 1`). -/
+theorem engAlt_sound {tab : ATab} {σ : Nat → Term} (hA : Adm y tab σ) {e : Nat} (he : tab[e]? = some .eng) :
+    ∃ σ', Adm y (tab ++ [.eng, .w tab.length true]) σ' ∧ (∀ n < tab.length, σ' n = σ n) ∧
+      HeadSteps (σ' e) (apps (σ' tab.length) ((roundAt lsym tab.length (tab.length + 1)).map (subst σ'))) := by
+  obtain ⟨j, b, hb, hσ⟩ := hA.eng e he
+  obtain ⟨j₁, b₁, hb₁, hs⟩ := saw2F_round_any hR j b hb
+  have hF := saw2F_noHnf hR j₁ b₁
+  have hFk := saw2F_kfree j₁ b₁ hR.kfree
+  have hA1 := hA.push (k := .eng) hF hFk (fun _ => ⟨j₁, b₁, hb₁, rfl⟩) (fun _ _ h => by cases h)
+  have hA2 := hA1.push (k := .w tab.length true) (t := saw2W b₁ y (saw2F j₁ b₁ y))
+    (saw2W_noHnf hR b₁ hF hFk) (saw2W_kfree b₁ hR.kfree hFk) (fun h => by cases h)
+    (fun e' pos h => by
+      cases h
+      exact ⟨by simp, b₁, fun _ => hb₁, by rw [upd_self]⟩)
+  have hlen : (tab ++ [AKind.eng]).length = tab.length + 1 := by simp
+  rw [hlen, List.append_assoc] at hA2
+  have hel := lt_of_getElem?_tab he
+  refine ⟨_, hA2, fun n hn => by rw [upd_ne _ (by omega), upd_ne _ (by omega)], ?_⟩
+  rw [roundAt_subst hlv, upd_ne _ (by omega), upd_ne _ (by omega), upd_ne _ (by omega), upd_self,
+    upd_self, hσ]
+  exact hs
+
+variable {ysym : STerm} (hy : ysym.maxVar = 0) (hy' : subst (fun _ => S) ysym = y)
+include hy hy'
+
+/-- **W-unfolding is sound**: under an admissible valuation, the W-atom `v` head-reduces to its
+engine atom under ONE of the alternatives of `wAltsE`, for an admissible extension `σ'` of `σ` to
+the fresh atom (`saw2W_zero` for height `0`, possible only when `pos = false`; `saw2W_succ` for
+height `m' + 1`, the fresh atom taking `W(m', …)`). Also: the table grows by one, the engine atom
+is old, and the alternatives have their holes below the extended table's length. -/
+theorem wAltsE_sound {tab tab' : ATab} {σ : Nat → Term} (hA : Adm y tab σ) {v e : Nat}
+    {alts : List (List STerm)} (hw : wAltsE ysym lsym tab v = some (e, alts, tab')) :
+    tab'.length = tab.length + 1 ∧ e < tab.length ∧
+      (∀ alt ∈ alts, ∀ a ∈ alt, a.maxVar ≤ tab.length + 1) ∧
+      ∃ alt ∈ alts, ∃ σ', Adm y tab' σ' ∧ (∀ n < tab.length, σ' n = σ n) ∧
+        HeadSteps (σ' v) (apps (σ' e) (alt.map (subst σ'))) := by
+  unfold wAltsE at hw
+  split at hw
+  · rename_i e₀ pos hv
+    simp only [Option.some.injEq, Prod.mk.injEq] at hw
+    obtain ⟨rfl, rfl, rfl⟩ := hw
+    obtain ⟨he, m, hm, hσv⟩ := hA.w v e₀ pos hv
+    have hel := lt_of_getElem?_tab he
+    have hvl := lt_of_getElem?_tab hv
+    refine ⟨by simp, hel, ?_, ?_⟩
+    · have hsucc := roundAt_maxVar hlv (lsym := lsym) (a := e₀) (b := tab.length) (n := tab.length + 1)
+        (by omega) (by omega)
+      intro alt halt a ha
+      cases pos <;> simp only [Bool.false_eq_true, if_false, if_true, List.mem_cons, List.not_mem_nil,
+        or_false] at halt
+      · rcases halt with rfl | rfl
+        · simp only [List.mem_cons, List.not_mem_nil, or_false] at ha
+          rcases ha with rfl | rfl <;> simp only [STerm.maxVar, hy] <;> omega
+        · exact hsucc a ha
+      · subst halt
+        exact hsucc a ha
+    · have hys : ∀ σ' : Nat → Term, subst σ' ysym = y := fun σ' => (subst_closed hy σ' _).trans hy'
+      rcases m with _ | m
+      · -- height 0: the zero tower (only when `pos = false`)
+        cases pos
+        · have hA' := hA.push (k := .w e₀ false) (t := saw2W 0 y (σ e₀)) (saw2W_noHnf hR 0 (hA.noHnf e₀)
+            (hA.kfree e₀)) (saw2W_kfree 0 hR.kfree (hA.kfree e₀)) (fun h => by cases h)
+            (fun e' pos' h => by cases h; exact ⟨he, 0, by simp, rfl⟩)
+          refine ⟨_, List.mem_cons_self, _, hA', fun n hn => upd_ne _ (by omega), ?_⟩
+          rw [upd_ne _ (by omega), upd_ne _ (by omega), hσv]
+          simp only [List.map_cons, List.map_nil, subst, hys, upd_ne _ (show e₀ ≠ tab.length by omega)]
+          exact saw2W_zero y (σ e₀)
+        · exact absurd (hm rfl) (by omega)
+      · -- height `m + 1`: the successor round, the fresh atom taking `W(m, …)`
+        have hA' := hA.push (k := .w e₀ false) (t := saw2W m y (σ e₀)) (saw2W_noHnf hR m (hA.noHnf e₀)
+          (hA.kfree e₀)) (saw2W_kfree m hR.kfree (hA.kfree e₀)) (fun h => by cases h)
+          (fun e' pos' h => by cases h; exact ⟨he, m, by simp, rfl⟩)
+        have hmem : roundAt lsym e₀ tab.length ∈ (if pos = true then [roundAt lsym e₀ tab.length] else
+            [[STerm.app (.app ysym (.app (.app .S .S) ysym)) (.var e₀),
+              .app (.app ysym (.var e₀)) (.app (.app ysym (.app (.app .S .S) ysym)) (.var e₀))],
+              roundAt lsym e₀ tab.length]) := by
+          cases pos <;> simp
+        refine ⟨_, hmem, _, hA', fun n hn => upd_ne _ (by omega), ?_⟩
+        rw [roundAt_subst hlv, upd_ne _ (by omega), upd_ne _ (by omega), upd_self, hσv]
+        exact saw2W_succ hR m (σ e₀)
+  · simp at hw
+
+end
+
+/-- **Transfer along an unfolding**: if the side `x` is the atom `v` under `as` and `σ' v`
+head-reduces to `σ' h` under the instantiated `alt`, where `σ'` agrees with `σ` below a bound on
+both sides' holes, then convertibility of the sides under `σ` gives convertibility of the unfolded
+side `h (alt ++ as)` with the other side under `σ'`. -/
+theorem unfold_transfer {σ σ' : Nat → Term} {L h v : Nat} {x x' : STerm} {as alt : List STerm}
+    (hx : sKind 200 x = some (.div v as)) (hxL : x.maxVar ≤ L) (hx'L : x'.maxVar ≤ L)
+    (hag : ∀ n < L, σ' n = σ n) (hs : HeadSteps (σ' v) (apps (σ' h) (alt.map (subst σ'))))
+    (hJ : Joinable (subst σ x) (subst σ x')) :
+    Joinable (subst σ' (sapps (.var h) (alt ++ as))) (subst σ' x') := by
+  rw [subst_eq_of_agree (τ := σ') (fun n hn => (hag n (by omega)).symm),
+    subst_eq_of_agree (t := x') (τ := σ') (fun n hn => (hag n (by omega)).symm)] at hJ
+  refine hJ.of_headSteps ?_ (HeadSteps.refl _)
+  rw [subst_sapps, List.map_append, apps_append]
+  exact (sKind_div_sound hx).trans (hs.congApps _)
+
+/-! #### The rules under an atom table -/
+
+/-- The aligned arguments of two divergent spines: convertible spines have convertible aligned
+items (the semantic step of `peel` and `epeel`). -/
+theorem peel_core {σ : Nat → Term} {x x' : STerm} {E E' : Term} {as as' : List STerm} {i : Nat}
+    (hE : NoHnf E) (hE' : NoHnf E') (hs : HeadSteps (subst σ x) (apps E (as.map (subst σ))))
+    (hs' : HeadSteps (subst σ x') (apps E' (as'.map (subst σ)))) (hi : i < min as.length as'.length)
+    (h : Joinable (subst σ x) (subst σ x')) :
+    Joinable (subst σ (as[as.length - min as.length as'.length + i]?.getD .S))
+      (subst σ (as'[as'.length - min as.length as'.length + i]?.getD .S)) := by
+  have := joinable_aligned hE hE' (h.of_headSteps hs hs') (i := i) (by simp only [List.length_map]; omega)
+  simp only [List.length_map, ← List.map_drop, getD_map_subst] at this
+  simpa only [List.getD_eq_getElem?_getD, List.getElem?_drop] using this
+
+section
+variable {D : List Nat} {q : Nat} {ysym : STerm} {lsym : List STerm} {tab : ATab} {fuel : Nat}
+  {x x' : STerm}
+
+/-- The leaf rules `arity`, `hnfVsDiv`, `ehnfVsDiv` of `checkCertE` are those of `checkCert`. -/
+theorem checkCertE_arity : checkCertE D q ysym lsym tab fuel x x' .arity = checkCert D q ysym lsym fuel x x' .arity := by
+  simp only [checkCertE, checkCert]
+
+theorem checkCertE_hnfVsDiv :
+    checkCertE D q ysym lsym tab fuel x x' .hnfVsDiv = checkCert D q ysym lsym fuel x x' .hnfVsDiv := by
+  simp only [checkCertE, checkCert]
+
+theorem checkCertE_ehnfVsDiv {w : EWitness} :
+    checkCertE D q ysym lsym tab fuel x x' (.ehnfVsDiv w) = checkCert D q ysym lsym fuel x x' (.ehnfVsDiv w) := by
+  simp only [checkCertE, checkCert]
+
+/-- The `checkAltsE` twin of `checkAlts_mem`. -/
+theorem checkAltsE_mem {left : Bool} {e : Nat} {args : List STerm} {other : STerm} :
+    ∀ {alts : List (List STerm)} {cs : List Cert},
+    checkAltsE D q ysym lsym tab fuel left e args other alts cs = true → ∀ alt ∈ alts, ∃ c ∈ cs,
+      (if left then checkCertE D q ysym lsym tab fuel (sapps (.var e) (alt ++ args)) other c
+        else checkCertE D q ysym lsym tab fuel other (sapps (.var e) (alt ++ args)) c) = true
+  | [], _, _, _, ha => by simp at ha
+  | _ :: _, [], h, _, _ => by simp [checkAltsE] at h
+  | a :: alts, c :: cs, h, alt, ha => by
+    simp only [checkAltsE, Bool.and_eq_true] at h
+    rcases List.mem_cons.mp ha with rfl | ha
+    · exact ⟨c, List.mem_cons_self, h.1⟩
+    · obtain ⟨c', hc', h'⟩ := checkAltsE_mem h.2 alt ha
+      exact ⟨c', List.mem_cons_of_mem _ hc', h'⟩
+
+variable {y : Term} {σ : Nat → Term}
+
+/-- `engShift` under a table: both heads are `.eng` atoms, hence engines of cycle index `≥ 1`
+(`Adm`), refuted by `not_joinable_engines`. -/
+theorem certE_engShift_sound {l : Term → Term → List Term} (hR : Layer2Round y l q)
+    (hD : ∀ d ∈ D, ShiftAt y d) (hA : Adm y tab σ)
+    (hc : checkCertE D q ysym lsym tab fuel x x' .engShift = true) : ¬ Joinable (subst σ x) (subst σ x') := by
+  rcases hx : sKind 200 x with _ | ⟨k, as⟩ | ⟨v, as⟩ <;>
+    rcases hx' : sKind 200 x' with _ | ⟨k', as'⟩ | ⟨v', as'⟩ <;>
+    simp [checkCertE, hx, hx'] at hc
+  obtain ⟨⟨hv, hv'⟩, hd⟩ := hc
+  obtain ⟨j₀, b₀, hb₀, e₀⟩ := hA.eng v hv
+  obtain ⟨j₁, b₁, hb₁, e₁⟩ := hA.eng v' hv'
+  intro h
+  have := h.of_headSteps (sKind_div_sound hx) (sKind_div_sound hx')
+  rw [e₀, e₁] at this
+  exact not_joinable_engines hR (hD _ hd) hb₀ hb₁ _ _ (by simp only [List.length_map]) this
+
+/-- `hnfArg` under a table, given its sub-certificate for sides with holes below `n`. -/
+theorem certE_hnfArg_sound {n i : Nat} {c : Cert} (hxL : x.maxVar ≤ n) (hx'L : x'.maxVar ≤ n)
+    (ih : ∀ x x', x.maxVar ≤ n → x'.maxVar ≤ n → checkCertE D q ysym lsym tab fuel x x' c = true →
+      ¬ Joinable (subst σ x) (subst σ x'))
+    (hc : checkCertE D q ysym lsym tab fuel x x' (.hnfArg i c) = true) :
+    ¬ Joinable (subst σ x) (subst σ x') := by
+  rcases hx : sKind 200 x with _ | ⟨k, as⟩ | ⟨v, as⟩ <;>
+    rcases hx' : sKind 200 x' with _ | ⟨k', as'⟩ | ⟨v', as'⟩ <;>
+    simp [checkCertE, hx, hx'] at hc
+  obtain ⟨⟨rfl, hi⟩, hc⟩ := hc
+  obtain ⟨hk, hl, hs⟩ := sKind_hnf_sound (σ := σ) hx
+  obtain ⟨-, hl', hs'⟩ := sKind_hnf_sound (σ := σ) hx'
+  intro h
+  have hj := joinable_hnf_args (by simp only [List.length_map]; omega)
+    (by simp only [List.length_map]; omega) (h.of_headSteps hs hs')
+  have := hj.getD i (by simp only [List.length_map]; omega)
+  rw [getD_map_subst, getD_map_subst] at this
+  exact ih _ _ (getD_maxVar (sKind_hnf_maxVar hx hxL) i) (getD_maxVar (sKind_hnf_maxVar hx' hx'L) i) hc this
+
+/-- `peel` under a table, given its sub-certificate for sides with holes below `n`. -/
+theorem certE_peel_sound (hA : Adm y tab σ) {n f i : Nat} {c : Cert} (hxL : x.maxVar ≤ n)
+    (hx'L : x'.maxVar ≤ n)
+    (ih : ∀ x x', x.maxVar ≤ n → x'.maxVar ≤ n → checkCertE D q ysym lsym tab f x x' c = true →
+      ¬ Joinable (subst σ x) (subst σ x'))
+    (hc : checkCertE D q ysym lsym tab (f + 1) x x' (.peel i c) = true) :
+    ¬ Joinable (subst σ x) (subst σ x') := by
+  rcases hx : sKind 200 x with _ | ⟨k, as⟩ | ⟨v, as⟩ <;>
+    rcases hx' : sKind 200 x' with _ | ⟨k', as'⟩ | ⟨v', as'⟩ <;>
+    simp [checkCertE, hx, hx'] at hc
+  obtain ⟨hi, hc⟩ := hc
+  exact fun h => ih _ _ (getElem?_getD_maxVar (sKind_div_maxVar hx hxL).2 _)
+    (getElem?_getD_maxVar (sKind_div_maxVar hx' hx'L).2 _) hc
+    (peel_core (hA.noHnf v) (hA.noHnf v') (sKind_div_sound hx) (sKind_div_sound hx') hi h)
+
+/-- `epeel` under a table, given its sub-certificate for sides with holes below `n`. -/
+theorem certE_epeel_sound (hA : Adm y tab σ) {n f i : Nat} {c : Cert} {wl wr : Option EWitness}
+    (hxL : x.maxVar ≤ n) (hx'L : x'.maxVar ≤ n)
+    (ih : ∀ x x', x.maxVar ≤ n → x'.maxVar ≤ n → checkCertE D q ysym lsym tab f x x' c = true →
+      ¬ Joinable (subst σ x) (subst σ x'))
+    (hc : checkCertE D q ysym lsym tab (f + 1) x x' (.epeel i c wl wr) = true) :
+    ¬ Joinable (subst σ x) (subst σ x') := by
+  rcases hx : dSide x wl with _ | ⟨e, as⟩ <;>
+    rcases hx' : dSide x' wr with _ | ⟨e', as'⟩ <;>
+    simp [checkCertE, hx, hx'] at hc
+  obtain ⟨hi, hc⟩ := hc
+  obtain ⟨hs, hE⟩ := dSide_sound hA.noHnf hA.kfree (σ := σ) hx
+  obtain ⟨hs', hE'⟩ := dSide_sound hA.noHnf hA.kfree (σ := σ) hx'
+  exact fun h => ih _ _ (getElem?_getD_maxVar (dSide_maxVar hx hxL) _)
+    (getElem?_getD_maxVar (dSide_maxVar hx' hx'L) _) hc (peel_core hE hE' hs hs' hi h)
+
+/-- The induction hypothesis of `checkCertE_sound` for one certificate at fuel `f`: sound under
+every admissible table and valuation. -/
+def CertESound (y : Term) (D : List Nat) (q : Nat) (ysym : STerm) (lsym : List STerm) (f : Nat) (c : Cert) :
+    Prop :=
+  ∀ tab σ x x', Adm y tab σ → x.maxVar ≤ tab.length → x'.maxVar ≤ tab.length →
+    checkCertE D q ysym lsym tab f x x' c = true → ¬ Joinable (subst σ x) (subst σ x')
+
+/-- The unfolded side `var h` under `alt ++ as` has its holes below `n`. -/
+theorem unfolded_maxVar {h n : Nat} {alt as : List STerm} (hh : h < n) (halt : ∀ a ∈ alt, a.maxVar ≤ n)
+    (has : ∀ a ∈ as, a.maxVar ≤ n) : (sapps (.var h) (alt ++ as)).maxVar ≤ n :=
+  maxVar_sapps_iff.mpr ⟨by simp only [STerm.maxVar]; omega, fun a ha => by
+    rcases List.mem_append.mp ha with ha | ha
+    · exact halt a ha
+    · exact has a ha⟩
+
+variable (hR : Layer2Round y (lOf lsym) q) (hy : ysym.maxVar = 0) (hy' : subst (fun _ => S) ysym = y)
+  (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2)
+include hR hy hy' hlv
+
+/-- `unfoldL` under a table: the actual height of the W-atom selects one alternative of `wAltsE`,
+refuted by its certificate under the extended table and valuation. -/
+theorem certE_unfoldL_sound (hA : Adm y tab σ) {f : Nat} {cs : List Cert} (hxL : x.maxVar ≤ tab.length)
+    (hx'L : x'.maxVar ≤ tab.length) (ih : ∀ c ∈ cs, CertESound y D q ysym lsym f c)
+    (hc : checkCertE D q ysym lsym tab (f + 1) x x' (.unfoldL cs) = true) :
+    ¬ Joinable (subst σ x) (subst σ x') := by
+  rcases hx : sKind 200 x with _ | ⟨k, as⟩ | ⟨v, as⟩ | ⟨e, as, w⟩ <;> simp [checkCertE, hx] at hc
+  rcases hw : wAltsE ysym lsym tab v with _ | ⟨e, alts, tab'⟩ <;> simp [hw] at hc
+  obtain ⟨hlen, he, hmv, alt, halt, σ', hA', hag, hs⟩ := wAltsE_sound hR hlv hy hy' hA hw
+  obtain ⟨c, hcm, hcc⟩ := checkAltsE_mem hc alt halt
+  simp only [if_true] at hcc
+  have has := (sKind_div_maxVar hx hxL).2
+  exact fun h => ih c hcm tab' σ' _ _ hA'
+    (hlen ▸ unfolded_maxVar (by omega) (hmv alt halt) (fun a ha => Nat.le_succ_of_le (has a ha)))
+    (by omega) hcc (unfold_transfer hx hxL hx'L hag hs h)
+
+/-- `unfoldR` under a table (the mirror image of `unfoldL`). -/
+theorem certE_unfoldR_sound (hA : Adm y tab σ) {f : Nat} {cs : List Cert} (hxL : x.maxVar ≤ tab.length)
+    (hx'L : x'.maxVar ≤ tab.length) (ih : ∀ c ∈ cs, CertESound y D q ysym lsym f c)
+    (hc : checkCertE D q ysym lsym tab (f + 1) x x' (.unfoldR cs) = true) :
+    ¬ Joinable (subst σ x) (subst σ x') := by
+  rcases hx' : sKind 200 x' with _ | ⟨k, as⟩ | ⟨v, as⟩ | ⟨e, as, w⟩ <;> simp [checkCertE, hx'] at hc
+  rcases hw : wAltsE ysym lsym tab v with _ | ⟨e, alts, tab'⟩ <;> simp [hw] at hc
+  obtain ⟨hlen, he, hmv, alt, halt, σ', hA', hag, hs⟩ := wAltsE_sound hR hlv hy hy' hA hw
+  obtain ⟨c, hcm, hcc⟩ := checkAltsE_mem hc alt halt
+  simp only [Bool.false_eq_true, if_false] at hcc
+  have has := (sKind_div_maxVar hx' hx'L).2
+  exact fun h => ih c hcm tab' σ' _ _ hA' (by omega)
+    (hlen ▸ unfolded_maxVar (by omega) (hmv alt halt) (fun a ha => Nat.le_succ_of_le (has a ha))) hcc
+    (unfold_transfer hx' hx'L hxL hag hs h.symm).symm
+
+omit hy hy' in
+/-- `unfoldEL` under a table: the engine atom at the head unfolds by the round into the fresh engine
+atom (`engAlt_sound`); `c` is sound under the extended table and valuation. -/
+theorem certE_unfoldEL_sound (hA : Adm y tab σ) {f : Nat} {c : Cert} (hxL : x.maxVar ≤ tab.length)
+    (hx'L : x'.maxVar ≤ tab.length) (ih : CertESound y D q ysym lsym f c)
+    (hc : checkCertE D q ysym lsym tab (f + 1) x x' (.unfoldEL c) = true) :
+    ¬ Joinable (subst σ x) (subst σ x') := by
+  rcases hx : sKind 200 x with _ | ⟨k, as⟩ | ⟨v, as⟩ | ⟨e, as, w⟩ <;> simp [checkCertE, hx] at hc
+  rcases he : engAlt lsym tab v with _ | ⟨round, tab'⟩ <;> simp [he] at hc
+  obtain ⟨hv, rfl, rfl⟩ := engAlt_spec he
+  obtain ⟨σ', hA', hag, hs⟩ := engAlt_sound hR hlv hA hv
+  have has := (sKind_div_maxVar hx hxL).2
+  have hlen : (tab ++ [AKind.eng, .w tab.length true]).length = tab.length + 2 := by simp
+  exact fun h => ih _ σ' _ _ hA'
+    (hlen ▸ unfolded_maxVar (by omega) (roundAt_maxVar hlv (by omega) (by omega))
+      (fun a ha => Nat.le_add_right_of_le (has a ha)))
+    (by rw [hlen]; omega) hc (unfold_transfer hx hxL hx'L hag hs h)
+
+omit hy hy' in
+/-- `unfoldER` under a table (the mirror image of `unfoldEL`). -/
+theorem certE_unfoldER_sound (hA : Adm y tab σ) {f : Nat} {c : Cert} (hxL : x.maxVar ≤ tab.length)
+    (hx'L : x'.maxVar ≤ tab.length) (ih : CertESound y D q ysym lsym f c)
+    (hc : checkCertE D q ysym lsym tab (f + 1) x x' (.unfoldER c) = true) :
+    ¬ Joinable (subst σ x) (subst σ x') := by
+  rcases hx' : sKind 200 x' with _ | ⟨k, as⟩ | ⟨v, as⟩ | ⟨e, as, w⟩ <;> simp [checkCertE, hx'] at hc
+  rcases he : engAlt lsym tab v with _ | ⟨round, tab'⟩ <;> simp [he] at hc
+  obtain ⟨hv, rfl, rfl⟩ := engAlt_spec he
+  obtain ⟨σ', hA', hag, hs⟩ := engAlt_sound hR hlv hA hv
+  have has := (sKind_div_maxVar hx' hx'L).2
+  have hlen : (tab ++ [AKind.eng, .w tab.length true]).length = tab.length + 2 := by simp
+  exact fun h => ih _ σ' _ _ hA' (by rw [hlen]; omega)
+    (hlen ▸ unfolded_maxVar (by omega) (roundAt_maxVar hlv (by omega) (by omega))
+      (fun a ha => Nat.le_add_right_of_le (has a ha))) hc
+    (unfold_transfer hx' hx'L hxL hag hs h.symm).symm
+
+end
+
+/-- **`checkCertE` is sound**: a certificate checked under the table `tab` refutes the
+convertibility of the two sides for EVERY valuation admissible for `tab`, when both sides have
+their holes below `tab.length`, `ysym` is a closed symbolic `y`, the round of `y` is the instance of
+`lsym` (holes `0`, `1`) and every distance of `D` is a proved shift. By strong induction on the
+size of the certificate, the table and the valuation quantified inside (an unfolding applies the
+induction hypothesis at the extended table and valuation). -/
+theorem checkCertE_sound {y : Term} {lsym : List STerm} {q : Nat} (hR : Layer2Round y (lOf lsym) q)
+    (ysym : STerm) (hy : ysym.maxVar = 0) (hy' : subst (fun _ => S) ysym = y)
+    (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2) (D : List Nat) (hD : ∀ d ∈ D, ShiftAt y d) :
+    ∀ (N : Nat) (c : Cert), sizeOf c < N → ∀ (tab : ATab) (σ : Nat → Term) (fuel : Nat) (x x' : STerm),
+      Adm y tab σ → x.maxVar ≤ tab.length → x'.maxVar ≤ tab.length →
+      checkCertE D q ysym lsym tab fuel x x' c = true → ¬ Joinable (subst σ x) (subst σ x') := by
+  intro N
+  induction N with
+  | zero => intro c h; omega
+  | succ N ih =>
+    intro c hN tab σ fuel x x' hA hxL hx'L hc
+    cases c with
+    | arity => exact cert_arity_sound (by rwa [checkCertE_arity] at hc)
+    | hnfVsDiv => exact cert_hnfVsDiv_sound hA.noHnf hA.kfree (by rwa [checkCertE_hnfVsDiv] at hc)
+    | engShift => exact certE_engShift_sound hR hD hA hc
+    | hnfArg i c =>
+      exact certE_hnfArg_sound hxL hx'L
+        (fun x x' hx hx' => ih c (by simp at hN; omega) tab σ fuel x x' hA hx hx') hc
+    | peel i c =>
+      cases fuel with
+      | zero => simp [checkCertE] at hc
+      | succ f =>
+        exact certE_peel_sound hA hxL hx'L
+          (fun x x' hx hx' => ih c (by simp at hN; omega) tab σ f x x' hA hx hx') hc
+    | unfoldL cs =>
+      cases fuel with
+      | zero => simp [checkCertE] at hc
+      | succ f =>
+        exact certE_unfoldL_sound hR hy hy' hlv hA hxL hx'L
+          (fun c hm tab σ x x' => ih c (by have := List.sizeOf_lt_of_mem hm; simp at hN; omega) tab σ f x x') hc
+    | unfoldR cs =>
+      cases fuel with
+      | zero => simp [checkCertE] at hc
+      | succ f =>
+        exact certE_unfoldR_sound hR hy hy' hlv hA hxL hx'L
+          (fun c hm tab σ x x' => ih c (by have := List.sizeOf_lt_of_mem hm; simp at hN; omega) tab σ f x x') hc
+    | ehnfVsDiv w => exact cert_ehnfVsDiv_sound hA.kfree (by rwa [checkCertE_ehnfVsDiv] at hc)
+    | epeel i c wl wr =>
+      cases fuel with
+      | zero => simp [checkCertE] at hc
+      | succ f =>
+        exact certE_epeel_sound hA hxL hx'L
+          (fun x x' hx hx' => ih c (by simp at hN; omega) tab σ f x x' hA hx hx') hc
+    | unfoldEL c =>
+      cases fuel with
+      | zero => simp [checkCertE] at hc
+      | succ f =>
+        exact certE_unfoldEL_sound hR hlv hA hxL hx'L
+          (fun tab σ x x' => ih c (by simp at hN; omega) tab σ f x x') hc
+    | unfoldER c =>
+      cases fuel with
+      | zero => simp [checkCertE] at hc
+      | succ f =>
+        exact certE_unfoldER_sound hR hlv hA hxL hx'L
+          (fun tab σ x x' => ih c (by simp at hN; omega) tab σ f x x') hc
+
+/-- The W-base table `[.eng, .eng]` is admissible under the engine valuation (`σc` at heights
+`1, 1`: atoms `0`, `1` are the engines, every other atom a W-term, head-divergent and K-free). -/
+theorem adm_wbase {y : Term} {l : Term → Term → List Term} {q : Nat} (hR : Layer2Round y l q)
+    {j b j' b' : Nat} (hb : 1 ≤ b) (hb' : 1 ≤ b') :
+    Adm y [.eng, .eng] (σc y 1 1 (saw2F j b y) (saw2F j' b' y)) where
+  noHnf := σc_noHnf hR (saw2F_noHnf hR j b) (saw2F_noHnf hR j' b') (saw2F_kfree j b hR.kfree)
+    (saw2F_kfree j' b' hR.kfree)
+  kfree := σc_kfree hR (saw2F_kfree j b hR.kfree) (saw2F_kfree j' b' hR.kfree)
+  eng n hn := σc_engine hb hb' n (lt_of_getElem?_tab hn)
+  w n e pos hn := by
+    match n, hn with
+    | 0, hn => cases hn
+    | 1, hn => cases hn
+    | _ + 2, hn => simp at hn
+
+/-- **`Layer2Slots` from an engine-unfolding certificate under proved distances `D`** (any `q`,
+Stage 441): `c` refutes the closed W-base pair `wbaseLeft ysym` / `wbaseRight1 ysym` under the table
+`[.eng, .eng]`, i.e. for every pair of engines (`checkCertE_sound` at the engine valuation
+`adm_wbase`), then `saw2W_zero` as in `Layer2Slots.ofWCertClosed`. -/
+theorem Layer2Slots.ofCertED {y : Term} {lsym : List STerm} {q : Nat} (hR : Layer2Round y (lOf lsym) q)
+    (ysym : STerm) (hy : ysym.maxVar = 0) (hy' : subst (fun _ => S) ysym = y)
+    (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2) {D : List Nat} (hD : ∀ e ∈ D, ShiftAt y e) (c : Cert)
+    (hc : checkCertE D q ysym lsym [.eng, .eng] fuelE (wbaseLeft ysym) (wbaseRight1 ysym) c = true) :
+    Layer2Slots y (lOf lsym) q where
+  wbase j b j' b' hb hb' h := by
+    have hl : (wbaseLeft ysym).maxVar ≤ [AKind.eng, .eng].length := by
+      simp [wbaseLeft, sapps, STerm.maxVar, hy]
+    have hr : (wbaseRight1 ysym).maxVar ≤ [AKind.eng, .eng].length := by
+      simp [wbaseRight1, saw2cS, STerm.maxVar, hy]
+    have hn := checkCertE_sound hR ysym hy hy' hlv D hD _ c (Nat.lt_succ_self _) _ _ fuelE _ _
+      (adm_wbase hR (j := j) (j' := j') hb hb') hl hr hc
+    rw [wbaseLeft_subst hy hy', wbaseRight1_subst hy hy'] at hn
+    exact hn ((Joinable.of_steps (saw2W_zero y _).steps).symm.trans h)
+
+/-- **`Layer2Slots` from an engine-unfolding certificate** (any `q`, Stage 441): `Layer2Slots.ofCertED`
+with no proved distances. -/
+theorem Layer2Slots.ofCertE {y : Term} {lsym : List STerm} {q : Nat} (hR : Layer2Round y (lOf lsym) q)
+    (ysym : STerm) (hy : ysym.maxVar = 0) (hy' : subst (fun _ => S) ysym = y)
+    (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2) (c : Cert)
+    (hc : checkCertE [] q ysym lsym [.eng, .eng] fuelE (wbaseLeft ysym) (wbaseRight1 ysym) c = true) :
+    Layer2Slots y (lOf lsym) q :=
+  Layer2Slots.ofCertED hR ysym hy hy' hlv (fun _ h => absurd h List.not_mem_nil) c hc
 
 /-! ## Per-term instances
 
