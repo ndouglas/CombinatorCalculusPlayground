@@ -1771,7 +1771,7 @@ yT00cert = .unfoldR [(.peel 1 (.peel 0 (.epeel 1 (.epeel 0 (.ehnfVsDiv yT00w2) n
 with witnesses on both sides. A tampered witness (`yT00w0`'s `N` 8 → 7) is rejected by `decide`.
 *The spot-check.* `yT03` (12 leaves, jsonl `i` 408) is the first `y` in jsonl order whose certificate holds the
 re-measurement's heaviest witness by `|Ts| × N`, then `n₀`: `|Ts|` 4, `N` 46, `n₀` 105 (`|Ts| × N` = 184, the
-maximum; three other `y` tie). The emitter's fresh `certify3` reproduced the jsonl's four witnesses exactly. It needed
+maximum; six other `y` tie on |Ts| × N alone, and the n₀ tiebreak picks this one). The emitter's fresh `certify3` reproduced the jsonl's four witnesses exactly. It needed
 no option change (still only `maxRecDepth 8000`); `yT03S` takes ≈ 1.06 s `decide` + 1.85 s kernel (profiler, scratch
 copy), cheaper than `yT01S`, and the file's `lake env lean` time went from 5.6 s to 7.5 s (peak RSS 1.73 → 1.80 GB).
 The timings are per profiler message order, on the laptop.
