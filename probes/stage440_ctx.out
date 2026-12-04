@@ -72,7 +72,7 @@ RUN (hand-written): 4 sequential chunk processes (START 0, 50, 100, 150), each u
 
 ADDENDUM (hand-written; the kernel budget measured in Task 3: `decide` on standalone context witnesses,
   `example : checkTemplatesC Ts N = true := by decide`, /usr/bin/time -l lake env lean, laptop; wall includes ~0.3 s
-  of startup). Kernel-checked in the repo: yX00S-yX02S only (Universality/Sawtooth2Ctx.lean); all else is twin-only.
+  of startup). Kernel-checked in the repo: yX00S-yX03S (Universality/Sawtooth2Ctx.lean; yX03 added by the fix wave, see the addendum below); all else is twin-only.
   | witness                                                      | |Ts| | tree nodes |  N | decide wall | peak RSS |
   | E8 sub-engine (test file), minimised                         |    3 |        925 | 16 |      0.80 s |  0.54 GB |
   | y[13]'s w1                                                   |    3 |      1,139 | 10 |      0.72 s |  0.53 GB |
