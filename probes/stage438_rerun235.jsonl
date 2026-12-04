@@ -1,0 +1,235 @@
+{"i": 0, "y": "S S (S (S S S) S) (S (S S) S)", "n": 11, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.22, "rss": 46}
+{"i": 1, "y": "S S (S (S S S)) S (S (S S) S)", "n": 11, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.22, "rss": 46}
+{"i": 2, "y": "S (S S (S (S S S))) (S (S S)) S", "n": 11, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.22, "rss": 46}
+{"i": 3, "y": "S S (S (S S) S) (S (S (S (S S) S)))", "n": 12, "q": 4, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 6}, "sec": 0.43, "rss": 49}
+{"i": 4, "y": "S (S (S (S S))) S (S (S (S (S S) S)))", "n": 12, "q": 5, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 8}, "sec": 0.61, "rss": 50}
+{"i": 5, "y": "S S (S (S S)) S (S (S (S (S S) S)))", "n": 12, "q": 4, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 6}, "sec": 0.41, "rss": 50}
+{"i": 6, "y": "S S (S (S S S) S) (S (S S) S S)", "n": 12, "q": 4, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"extract-fail": 5}, "sec": 1.25, "rss": 67}
+{"i": 7, "y": "S S (S (S S S)) S (S (S S) S S)", "n": 12, "q": 4, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"extract-fail": 5}, "sec": 1.23, "rss": 67}
+{"i": 8, "y": "S S (S S S (S S S)) (S (S S) S)", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.28, "rss": 67}
+{"i": 9, "y": "S S (S (S S S) (S S)) (S (S S) S)", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.21, "rss": 67}
+{"i": 10, "y": "S S (S (S S) S (S S)) (S (S S) S)", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.21, "rss": 67}
+{"i": 11, "y": "S S (S (S (S S S)) S) (S (S S) S)", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.21, "rss": 67}
+{"i": 12, "y": "S S (S (S S (S S)) S) (S (S S) S)", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.19, "rss": 67}
+{"i": 13, "y": "S S (S (S (S S) S) S) (S (S S) S)", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.2, "rss": 67}
+{"i": 14, "y": "S S (S (S S S S) S) (S (S S) S)", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.19, "rss": 67}
+{"i": 15, "y": "S S (S (S S) (S S) S) (S (S S) S)", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.25, "rss": 67}
+{"i": 16, "y": "S S (S S S (S S) S) (S (S S) S)", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.22, "rss": 67}
+{"i": 17, "y": "S S (S (S (S S)) S S) (S (S S) S)", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.21, "rss": 67}
+{"i": 18, "y": "S S (S (S S) S S S) (S (S S) S)", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.24, "rss": 67}
+{"i": 19, "y": "S S (S S (S S)) (S S) (S (S S) S)", "n": 12, "q": 5, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 6, "witness": 5}, "sec": 1.71, "rss": 92}
+{"i": 20, "y": "S S (S S S S) (S S) (S (S S) S)", "n": 12, "q": 5, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 6, "witness": 5}, "sec": 1.71, "rss": 92}
+{"i": 21, "y": "S S (S S S) S (S S) (S (S S) S)", "n": 12, "q": 5, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 6, "witness": 5}, "sec": 1.72, "rss": 95}
+{"i": 22, "y": "S S (S S) S S (S S) (S (S S) S)", "n": 12, "q": 5, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 6, "witness": 5}, "sec": 1.73, "rss": 95}
+{"i": 23, "y": "S S S S S S (S S) (S (S S) S)", "n": 12, "q": 5, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 6, "witness": 5}, "sec": 1.72, "rss": 95}
+{"i": 24, "y": "S S (S (S (S S S))) S (S (S S) S)", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.21, "rss": 95}
+{"i": 25, "y": "S S (S (S S (S S))) S (S (S S) S)", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.19, "rss": 95}
+{"i": 26, "y": "S S (S (S (S S) S)) S (S (S S) S)", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.2, "rss": 95}
+{"i": 27, "y": "S S (S (S S S S)) S (S (S S) S)", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.19, "rss": 95}
+{"i": 28, "y": "S S (S (S S) (S S)) S (S (S S) S)", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.25, "rss": 95}
+{"i": 29, "y": "S S (S S S (S S)) S (S (S S) S)", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.23, "rss": 95}
+{"i": 30, "y": "S S (S (S (S S)) S) S (S (S S) S)", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.22, "rss": 95}
+{"i": 31, "y": "S S (S (S S) S S) S (S (S S) S)", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.22, "rss": 95}
+{"i": 32, "y": "S (S S (S S S)) S S (S (S S) S)", "n": 12, "q": 5, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 6, "witness": 5}, "sec": 1.73, "rss": 95}
+{"i": 33, "y": "S (S S (S S) S) S S (S (S S) S)", "n": 12, "q": 5, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 6, "witness": 5}, "sec": 1.75, "rss": 95}
+{"i": 34, "y": "S (S S S S S) S S (S (S S) S)", "n": 12, "q": 5, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 6, "witness": 5}, "sec": 1.79, "rss": 95}
+{"i": 35, "y": "S S (S (S (S S))) S S (S (S S) S)", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.21, "rss": 95}
+{"i": 36, "y": "S S (S (S S) S) S S (S (S S) S)", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.22, "rss": 95}
+{"i": 37, "y": "S S (S (S S)) S S S (S (S S) S)", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.23, "rss": 95}
+{"i": 38, "y": "S S S (S S (S (S S (S S S)))) S", "n": 12, "q": 4, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3, "witness": 3}, "sec": 2.17, "rss": 116}
+{"i": 39, "y": "S S S (S S (S (S S (S S) S))) S", "n": 12, "q": 4, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3, "witness": 3}, "sec": 2.14, "rss": 116}
+{"i": 40, "y": "S S S (S S (S (S S S S S))) S", "n": 12, "q": 4, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3, "witness": 3}, "sec": 2.12, "rss": 116}
+{"i": 41, "y": "S S (S S) (S S (S S S (S S))) S", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3}, "sec": 0.16, "rss": 116}
+{"i": 42, "y": "S S (S S) (S S (S (S S) S S)) S", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3}, "sec": 0.15, "rss": 116}
+{"i": 43, "y": "S S (S S) (S S (S (S S) S) S) S", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3}, "sec": 0.15, "rss": 116}
+{"i": 44, "y": "S S (S S) (S S (S (S S)) S S) S", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3}, "sec": 0.14, "rss": 116}
+{"i": 45, "y": "S S S S (S S (S S S (S S))) S", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3}, "sec": 0.15, "rss": 116}
+{"i": 46, "y": "S S S S (S S (S (S S) S S)) S", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3}, "sec": 0.15, "rss": 116}
+{"i": 47, "y": "S S S S (S S (S (S S) S) S) S", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3}, "sec": 0.15, "rss": 116}
+{"i": 48, "y": "S S S S (S S (S (S S)) S S) S", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3}, "sec": 0.14, "rss": 116}
+{"i": 49, "y": "S S (S (S S S)) (S S (S (S S))) S", "n": 12, "q": 4, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"extract-fail": 3, "witness": 3}, "sec": 1.45, "rss": 116}
+{"i": 50, "y": "S (S S (S (S S S))) (S (S S) S) S", "n": 12, "q": 4, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"extract-fail": 5}, "sec": 1.24, "rss": 67}
+{"i": 51, "y": "S (S S (S (S (S S S)))) (S (S S)) S", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.21, "rss": 67}
+{"i": 52, "y": "S (S S (S (S S (S S)))) (S (S S)) S", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.19, "rss": 67}
+{"i": 53, "y": "S (S S (S (S (S S) S))) (S (S S)) S", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.2, "rss": 67}
+{"i": 54, "y": "S (S S (S (S S S S))) (S (S S)) S", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.19, "rss": 67}
+{"i": 55, "y": "S (S S (S (S S) (S S))) (S (S S)) S", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.25, "rss": 67}
+{"i": 56, "y": "S (S S (S S S (S S))) (S (S S)) S", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.23, "rss": 67}
+{"i": 57, "y": "S (S S (S (S (S S)) S)) (S (S S)) S", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.21, "rss": 67}
+{"i": 58, "y": "S (S S (S (S S) S S)) (S (S S)) S", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.24, "rss": 67}
+{"i": 59, "y": "S (S (S S (S S S)) S) (S (S S)) S", "n": 12, "q": 5, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 6, "witness": 5}, "sec": 1.73, "rss": 93}
+{"i": 60, "y": "S (S (S S (S S) S) S) (S (S S)) S", "n": 12, "q": 5, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 6, "witness": 5}, "sec": 1.72, "rss": 93}
+{"i": 61, "y": "S (S (S S S S S) S) (S (S S)) S", "n": 12, "q": 5, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 6, "witness": 5}, "sec": 1.73, "rss": 93}
+{"i": 62, "y": "S (S S (S (S (S S))) S) (S (S S)) S", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.2, "rss": 93}
+{"i": 63, "y": "S (S S (S (S S) S) S) (S (S S)) S", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.22, "rss": 93}
+{"i": 64, "y": "S (S S (S (S S)) S S) (S (S S)) S", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.22, "rss": 93}
+{"i": 65, "y": "S (S S S) (S S (S (S S) S)) S S", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3}, "sec": 0.15, "rss": 93}
+{"i": 66, "y": "S (S S S) (S S (S (S S)) S) S S", "n": 12, "q": 3, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3}, "sec": 0.15, "rss": 93}
+{"i": 67, "y": "S S (S (S S S) S (S (S S)))", "n": 10, "q": 2, "status": "ok", "route": "templates", "via": "direct", "witnesses": [{"nT": 2, "N": 20, "n0": 34, "m": 4, "size": 136}, {"nT": 2, "N": 8, "n0": 4, "m": 4, "size": 300}], "stats": {"witness": 5, "share-witness": 3}, "sec": 1.25, "rss": 93}
+{"i": 68, "y": "S S (S (S S) (S S S (S S) S))", "n": 11, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 2}, "sec": 0.12, "rss": 93}
+{"i": 69, "y": "S S (S (S S) (S (S S) S S S))", "n": 11, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 2}, "sec": 0.12, "rss": 93}
+{"i": 70, "y": "S S (S S S (S (S (S (S S)))) S)", "n": 11, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5, "witness": 2}, "sec": 0.71, "rss": 94}
+{"i": 71, "y": "S S (S S S (S S (S (S S))) S)", "n": 11, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3, "witness": 2}, "sec": 0.63, "rss": 94}
+{"i": 72, "y": "S S (S S S (S (S S S) S) S)", "n": 11, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3, "witness": 2}, "sec": 0.73, "rss": 94}
+{"i": 73, "y": "S S (S (S S) (S (S S S)) S S)", "n": 11, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3, "witness": 2}, "sec": 0.75, "rss": 94}
+{"i": 74, "y": "S S (S S S (S S (S S)) S S)", "n": 11, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 9, "witness": 2}, "sec": 0.83, "rss": 94}
+{"i": 75, "y": "S S (S S S (S S S S) S S)", "n": 11, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 9, "witness": 2}, "sec": 0.82, "rss": 94}
+{"i": 76, "y": "S S (S (S S) (S S S) S S S)", "n": 11, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 9, "witness": 2}, "sec": 0.82, "rss": 94}
+{"i": 77, "y": "S S (S S S (S (S (S (S S))))) S", "n": 11, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5, "witness": 2}, "sec": 0.69, "rss": 94}
+{"i": 78, "y": "S S (S S S (S S (S (S S)))) S", "n": 11, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3, "witness": 2}, "sec": 0.64, "rss": 94}
+{"i": 79, "y": "S S (S S S (S (S S S) S)) S", "n": 11, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3, "witness": 2}, "sec": 0.74, "rss": 94}
+{"i": 80, "y": "S S (S (S S) (S (S S S)) S) S", "n": 11, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3, "witness": 2}, "sec": 0.72, "rss": 94}
+{"i": 81, "y": "S S (S S S (S S (S S)) S) S", "n": 11, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 9, "witness": 2}, "sec": 0.84, "rss": 94}
+{"i": 82, "y": "S S (S S S (S S S S) S) S", "n": 11, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 9, "witness": 2}, "sec": 0.82, "rss": 94}
+{"i": 83, "y": "S S (S (S S) (S S S) S S) S", "n": 11, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 9, "witness": 2}, "sec": 0.82, "rss": 94}
+{"i": 84, "y": "S S (S (S S) (S (S S S))) S S", "n": 11, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3, "witness": 2}, "sec": 0.73, "rss": 94}
+{"i": 85, "y": "S S (S S S (S S (S S))) S S", "n": 11, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 9, "witness": 2}, "sec": 0.83, "rss": 94}
+{"i": 86, "y": "S S (S S S (S S S S)) S S", "n": 11, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 9, "witness": 2}, "sec": 0.83, "rss": 94}
+{"i": 87, "y": "S S (S (S S) (S S S) S) S S", "n": 11, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 9, "witness": 2}, "sec": 0.81, "rss": 94}
+{"i": 88, "y": "S S (S (S S) (S S S)) S S S", "n": 11, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 9, "witness": 2}, "sec": 0.82, "rss": 94}
+{"i": 89, "y": "S S (S S (S S (S (S (S S)) (S S))))", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {}, "sec": 0.0, "rss": 94}
+{"i": 90, "y": "S S (S S (S (S S S) S (S (S S))))", "n": 12, "q": 2, "status": "ok", "route": "templates", "via": "direct", "witnesses": [{"nT": 2, "N": 20, "n0": 34, "m": 4, "size": 136}], "stats": {"witness": 13, "share-witness": 8}, "sec": 3.04, "rss": 94}
+{"i": 91, "y": "S S (S S (S (S S S) S (S S S)))", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"witness": 9}, "sec": 1.88, "rss": 113}
+{"i": 92, "y": "S S (S S (S S S (S (S S)) (S S)))", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"witness": 6}, "sec": 1.04, "rss": 113}
+{"i": 93, "y": "S S (S S (S S S (S (S S S)) S))", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.27, "rss": 113}
+{"i": 94, "y": "S S (S S (S (S S) S (S (S S)) S))", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.22, "rss": 113}
+{"i": 95, "y": "S S (S S (S (S S) S (S S S) S))", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.27, "rss": 113}
+{"i": 96, "y": "S S (S S (S (S (S S S)) (S S) S))", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"witness": 9}, "sec": 1.91, "rss": 113}
+{"i": 97, "y": "S S (S S (S S S (S S) (S S) S))", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"witness": 9}, "sec": 1.35, "rss": 113}
+{"i": 98, "y": "S S (S S (S (S S S) S (S S) S))", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.19, "rss": 113}
+{"i": 99, "y": "S S (S S (S (S S) S S (S S) S))", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"witness": 9}, "sec": 1.35, "rss": 113}
+{"i": 100, "y": "S S (S S (S S S (S (S S)) S S))", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.24, "rss": 47}
+{"i": 101, "y": "S S (S S (S (S (S S)) (S S) S S))", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.27, "rss": 49}
+{"i": 102, "y": "S S (S S (S (S S) S (S S) S S))", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.17, "rss": 49}
+{"i": 103, "y": "S S (S S (S (S (S S S)) S S S))", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.19, "rss": 49}
+{"i": 104, "y": "S S (S S (S (S (S S) S) S S S))", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"witness": 9}, "sec": 1.36, "rss": 71}
+{"i": 105, "y": "S S (S S (S S S (S S) S S S))", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.23, "rss": 71}
+{"i": 106, "y": "S S (S S (S (S (S S)) S S S S))", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.18, "rss": 71}
+{"i": 107, "y": "S S (S S (S (S S) S S S S S))", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.23, "rss": 71}
+{"i": 108, "y": "S S (S (S S) (S S S (S (S S) S)))", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 2}, "sec": 0.13, "rss": 71}
+{"i": 109, "y": "S S (S (S S) (S (S S) (S (S S)) S))", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 2}, "sec": 0.12, "rss": 71}
+{"i": 110, "y": "S S (S (S S) S (S S S (S (S S))))", "n": 12, "q": 2, "status": "ok", "route": "templates", "via": "direct", "witnesses": [{"nT": 2, "N": 38, "n0": 60, "m": 4, "size": 372}, {"nT": 2, "N": 38, "n0": 55, "m": 4, "size": 372}, {"nT": 2, "N": 38, "n0": 51, "m": 4, "size": 372}, {"nT": 2, "N": 38, "n0": 40, "m": 4, "size": 372}], "stats": {"witness": 27, "share-witness": 26}, "sec": 34.04, "rss": 103}
+{"i": 111, "y": "S S (S (S S) (S S S) (S (S S) S))", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3}, "sec": 0.12, "rss": 103}
+{"i": 112, "y": "S S (S S S (S (S S)) (S (S (S S))))", "n": 12, "q": 2, "status": "ok", "route": "templates", "via": "direct", "witnesses": [{"nT": 2, "N": 20, "n0": 33, "m": 4, "size": 136}, {"nT": 2, "N": 8, "n0": 4, "m": 4, "size": 344}], "stats": {"witness": 5, "share-witness": 3}, "sec": 1.3, "rss": 105}
+{"i": 113, "y": "S S (S S S (S (S S)) (S (S S) S))", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5}, "sec": 0.19, "rss": 105}
+{"i": 114, "y": "S S (S S (S S) (S S) (S (S S) S))", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3, "witness": 2}, "sec": 0.67, "rss": 105}
+{"i": 115, "y": "S S (S S S S (S S) (S (S S) S))", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3, "witness": 2}, "sec": 0.64, "rss": 105}
+{"i": 116, "y": "S S (S (S (S (S S))) S (S (S S) S))", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3}, "sec": 0.14, "rss": 105}
+{"i": 117, "y": "S S (S (S S S) S S (S (S S) S))", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3, "witness": 2}, "sec": 0.64, "rss": 105}
+{"i": 118, "y": "S S (S (S S (S S S)) S (S (S S)))", "n": 12, "q": 2, "status": "ok", "route": "templates", "via": "direct", "witnesses": [{"nT": 2, "N": 20, "n0": 45, "m": 4, "size": 136}, {"nT": 2, "N": 20, "n0": 33, "m": 4, "size": 136}, {"nT": 2, "N": 21, "n0": 12, "m": 4, "size": 152}, {"nT": 2, "N": 14, "n0": 10, "m": 4, "size": 384}], "stats": {"witness": 7, "share-witness": 6}, "sec": 2.32, "rss": 105}
+{"i": 119, "y": "S S (S (S S (S S) S) S (S (S S)))", "n": 12, "q": 2, "status": "ok", "route": "templates", "via": "direct", "witnesses": [{"nT": 2, "N": 20, "n0": 46, "m": 4, "size": 136}, {"nT": 2, "N": 20, "n0": 33, "m": 4, "size": 136}, {"nT": 2, "N": 21, "n0": 12, "m": 4, "size": 152}, {"nT": 2, "N": 14, "n0": 10, "m": 4, "size": 384}], "stats": {"witness": 7, "share-witness": 6}, "sec": 2.33, "rss": 105}
+{"i": 120, "y": "S S (S (S S S S S) S (S (S S)))", "n": 12, "q": 2, "status": "ok", "route": "templates", "via": "direct", "witnesses": [{"nT": 2, "N": 20, "n0": 47, "m": 4, "size": 136}, {"nT": 2, "N": 20, "n0": 33, "m": 4, "size": 136}, {"nT": 2, "N": 21, "n0": 12, "m": 4, "size": 152}, {"nT": 2, "N": 14, "n0": 10, "m": 4, "size": 384}], "stats": {"witness": 7, "share-witness": 6}, "sec": 2.32, "rss": 105}
+{"i": 121, "y": "S S (S (S (S (S S))) (S (S S)) (S S))", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"witness": 8}, "sec": 1.3, "rss": 105}
+{"i": 122, "y": "S S (S S (S (S S)) (S S S) (S S))", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 2, "witness": 8}, "sec": 1.42, "rss": 105}
+{"i": 123, "y": "S S (S S (S S S (S (S S S))) S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.26, "rss": 105}
+{"i": 124, "y": "S S (S S (S (S S) S (S (S S))) S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.23, "rss": 105}
+{"i": 125, "y": "S S (S S (S (S S) S (S S S)) S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.28, "rss": 105}
+{"i": 126, "y": "S S (S S (S (S (S S S)) (S S)) S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"witness": 9}, "sec": 1.88, "rss": 122}
+{"i": 127, "y": "S S (S S (S S S (S S) (S S)) S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"witness": 9}, "sec": 1.35, "rss": 122}
+{"i": 128, "y": "S S (S S (S (S S S) S (S S)) S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.19, "rss": 122}
+{"i": 129, "y": "S S (S S (S (S S) S S (S S)) S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"witness": 9}, "sec": 1.36, "rss": 122}
+{"i": 130, "y": "S S (S S (S S S (S (S S)) S) S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.24, "rss": 122}
+{"i": 131, "y": "S S (S S (S (S (S S)) (S S) S) S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.26, "rss": 122}
+{"i": 132, "y": "S S (S S (S (S S) S (S S) S) S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.17, "rss": 122}
+{"i": 133, "y": "S S (S S (S (S (S S S)) S S) S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.19, "rss": 122}
+{"i": 134, "y": "S S (S S (S (S (S S) S) S S) S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"witness": 9}, "sec": 1.36, "rss": 122}
+{"i": 135, "y": "S S (S S (S S S (S S) S S) S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.23, "rss": 122}
+{"i": 136, "y": "S S (S S (S (S (S S)) S S S) S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.17, "rss": 122}
+{"i": 137, "y": "S S (S S (S (S S) S S S S) S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.22, "rss": 122}
+{"i": 138, "y": "S S (S S S (S S (S (S (S S)))) S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3, "witness": 2}, "sec": 1.01, "rss": 122}
+{"i": 139, "y": "S S (S S S (S S (S (S S S))) S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3, "witness": 2}, "sec": 1.37, "rss": 124}
+{"i": 140, "y": "S S (S S S (S (S S (S S)) S) S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5, "witness": 2}, "sec": 0.81, "rss": 124}
+{"i": 141, "y": "S S (S S S (S (S S S S) S) S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5, "witness": 2}, "sec": 0.78, "rss": 124}
+{"i": 142, "y": "S S (S S (S (S S)) (S (S S) S) S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3, "witness": 7}, "sec": 1.73, "rss": 124}
+{"i": 143, "y": "S S (S (S S) (S S) (S (S S S)) S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3, "witness": 2}, "sec": 0.66, "rss": 124}
+{"i": 144, "y": "S S (S (S (S (S (S S)))) (S (S S)) S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3}, "sec": 0.15, "rss": 124}
+{"i": 145, "y": "S S (S (S (S S S) S) (S (S S)) S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3, "witness": 2}, "sec": 0.65, "rss": 124}
+{"i": 146, "y": "S S (S S (S S S (S (S S))) S S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.24, "rss": 124}
+{"i": 147, "y": "S S (S S (S (S (S S)) (S S)) S S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.26, "rss": 124}
+{"i": 148, "y": "S S (S S (S (S S) S (S S)) S S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.17, "rss": 124}
+{"i": 149, "y": "S S (S S (S (S (S S S)) S) S S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.18, "rss": 124}
+{"i": 150, "y": "S S (S S (S (S (S S) S) S) S S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"witness": 9}, "sec": 1.35, "rss": 71}
+{"i": 151, "y": "S S (S S (S S S (S S) S) S S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.23, "rss": 71}
+{"i": 152, "y": "S S (S S (S (S (S S)) S S) S S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.17, "rss": 71}
+{"i": 153, "y": "S S (S S (S (S S) S S S) S S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.23, "rss": 71}
+{"i": 154, "y": "S S (S (S S) (S (S S (S S))) S S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5, "witness": 2}, "sec": 0.8, "rss": 80}
+{"i": 155, "y": "S S (S (S S) (S (S S S S)) S S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5, "witness": 2}, "sec": 0.79, "rss": 80}
+{"i": 156, "y": "S S (S S (S (S (S S S))) S S S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.18, "rss": 80}
+{"i": 157, "y": "S S (S S (S (S (S S) S)) S S S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"witness": 9}, "sec": 1.36, "rss": 80}
+{"i": 158, "y": "S S (S S (S S S (S S)) S S S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.23, "rss": 80}
+{"i": 159, "y": "S S (S S (S (S (S S)) S) S S S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.17, "rss": 80}
+{"i": 160, "y": "S S (S S (S (S S) S S) S S S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.23, "rss": 80}
+{"i": 161, "y": "S S (S S (S (S (S S))) S S S S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.19, "rss": 80}
+{"i": 162, "y": "S S (S S (S (S S) S) S S S S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.23, "rss": 80}
+{"i": 163, "y": "S S (S S (S (S S)) S S S S S)", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.23, "rss": 80}
+{"i": 164, "y": "S S (S S (S S S (S (S S S)))) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.28, "rss": 80}
+{"i": 165, "y": "S S (S S (S (S S) S (S (S S)))) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.23, "rss": 80}
+{"i": 166, "y": "S S (S S (S (S S) S (S S S))) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.28, "rss": 80}
+{"i": 167, "y": "S S (S S (S (S (S S S)) (S S))) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"witness": 9}, "sec": 1.9, "rss": 102}
+{"i": 168, "y": "S S (S S (S S S (S S) (S S))) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"witness": 9}, "sec": 1.35, "rss": 102}
+{"i": 169, "y": "S S (S S (S (S S S) S (S S))) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.19, "rss": 102}
+{"i": 170, "y": "S S (S S (S (S S) S S (S S))) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"witness": 9}, "sec": 1.34, "rss": 102}
+{"i": 171, "y": "S S (S S (S S S (S (S S)) S)) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.24, "rss": 102}
+{"i": 172, "y": "S S (S S (S (S (S S)) (S S) S)) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.27, "rss": 102}
+{"i": 173, "y": "S S (S S (S (S S) S (S S) S)) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.18, "rss": 102}
+{"i": 174, "y": "S S (S S (S (S (S S S)) S S)) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.19, "rss": 102}
+{"i": 175, "y": "S S (S S (S (S (S S) S) S S)) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"witness": 9}, "sec": 1.34, "rss": 102}
+{"i": 176, "y": "S S (S S (S S S (S S) S S)) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.23, "rss": 102}
+{"i": 177, "y": "S S (S S (S (S (S S)) S S S)) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.18, "rss": 102}
+{"i": 178, "y": "S S (S S (S (S S) S S S S)) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.23, "rss": 102}
+{"i": 179, "y": "S S (S S S (S S (S (S (S S))))) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3, "witness": 2}, "sec": 1.02, "rss": 102}
+{"i": 180, "y": "S S (S S S (S S (S (S S S)))) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3, "witness": 2}, "sec": 1.37, "rss": 103}
+{"i": 181, "y": "S S (S S S (S (S S (S S)) S)) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5, "witness": 2}, "sec": 0.78, "rss": 103}
+{"i": 182, "y": "S S (S S S (S (S S S S) S)) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5, "witness": 2}, "sec": 0.84, "rss": 103}
+{"i": 183, "y": "S S (S S (S (S S)) (S (S S) S)) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3, "witness": 7}, "sec": 1.72, "rss": 103}
+{"i": 184, "y": "S S (S (S S) (S S) (S (S S S))) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3, "witness": 2}, "sec": 0.69, "rss": 103}
+{"i": 185, "y": "S S (S (S (S (S (S S)))) (S (S S))) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3}, "sec": 0.14, "rss": 103}
+{"i": 186, "y": "S S (S (S (S S S) S) (S (S S))) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 3, "witness": 2}, "sec": 0.64, "rss": 103}
+{"i": 187, "y": "S S (S S (S S S (S (S S))) S) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.24, "rss": 103}
+{"i": 188, "y": "S S (S S (S (S (S S)) (S S)) S) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.26, "rss": 103}
+{"i": 189, "y": "S S (S S (S (S S) S (S S)) S) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.18, "rss": 103}
+{"i": 190, "y": "S S (S S (S (S (S S S)) S) S) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.19, "rss": 103}
+{"i": 191, "y": "S S (S S (S (S (S S) S) S) S) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"witness": 9}, "sec": 1.34, "rss": 103}
+{"i": 192, "y": "S S (S S (S S S (S S) S) S) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.23, "rss": 103}
+{"i": 193, "y": "S S (S S (S (S (S S)) S S) S) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.18, "rss": 103}
+{"i": 194, "y": "S S (S S (S (S S) S S S) S) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.24, "rss": 103}
+{"i": 195, "y": "S S (S (S S) (S (S S (S S))) S) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5, "witness": 2}, "sec": 0.79, "rss": 103}
+{"i": 196, "y": "S S (S (S S) (S (S S S S)) S) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5, "witness": 2}, "sec": 0.78, "rss": 103}
+{"i": 197, "y": "S S (S S (S (S (S S S))) S S) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.19, "rss": 103}
+{"i": 198, "y": "S S (S S (S (S (S S) S)) S S) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"witness": 9}, "sec": 1.34, "rss": 103}
+{"i": 199, "y": "S S (S S (S S S (S S)) S S) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.23, "rss": 103}
+{"i": 200, "y": "S S (S S (S (S (S S)) S) S S) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.18, "rss": 38}
+{"i": 201, "y": "S S (S S (S (S S) S S) S S) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.23, "rss": 46}
+{"i": 202, "y": "S S (S S (S (S (S S))) S S S) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.18, "rss": 46}
+{"i": 203, "y": "S S (S S (S (S S) S) S S S) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.23, "rss": 46}
+{"i": 204, "y": "S S (S S (S (S S)) S S S S) S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.23, "rss": 47}
+{"i": 205, "y": "S S (S S (S S S (S (S S)))) S S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.24, "rss": 47}
+{"i": 206, "y": "S S (S S (S (S (S S)) (S S))) S S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.26, "rss": 48}
+{"i": 207, "y": "S S (S S (S (S S) S (S S))) S S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.17, "rss": 48}
+{"i": 208, "y": "S S (S S (S (S (S S S)) S)) S S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.19, "rss": 48}
+{"i": 209, "y": "S S (S S (S (S (S S) S) S)) S S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"witness": 9}, "sec": 1.4, "rss": 70}
+{"i": 210, "y": "S S (S S (S S S (S S) S)) S S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.23, "rss": 70}
+{"i": 211, "y": "S S (S S (S (S (S S)) S S)) S S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.19, "rss": 70}
+{"i": 212, "y": "S S (S S (S (S S) S S S)) S S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.23, "rss": 70}
+{"i": 213, "y": "S S (S (S S) (S (S S (S S)))) S S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5, "witness": 2}, "sec": 0.83, "rss": 79}
+{"i": 214, "y": "S S (S (S S) (S (S S S S))) S S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 5, "witness": 2}, "sec": 0.78, "rss": 79}
+{"i": 215, "y": "S S (S S (S (S (S S S))) S) S S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.19, "rss": 79}
+{"i": 216, "y": "S S (S S (S (S (S S) S)) S) S S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"witness": 9}, "sec": 1.36, "rss": 79}
+{"i": 217, "y": "S S (S S (S S S (S S)) S) S S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.23, "rss": 79}
+{"i": 218, "y": "S S (S S (S (S (S S)) S) S) S S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.17, "rss": 79}
+{"i": 219, "y": "S S (S S (S (S S) S S) S) S S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.23, "rss": 79}
+{"i": 220, "y": "S S (S S (S (S (S S))) S S) S S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.17, "rss": 79}
+{"i": 221, "y": "S S (S S (S (S S) S) S S) S S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.23, "rss": 79}
+{"i": 222, "y": "S S (S S (S (S S)) S S S) S S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.23, "rss": 79}
+{"i": 223, "y": "S S (S S (S (S (S S S)))) S S S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.19, "rss": 79}
+{"i": 224, "y": "S S (S S (S (S (S S) S))) S S S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"witness": 9}, "sec": 1.36, "rss": 79}
+{"i": 225, "y": "S S (S S (S S S (S S))) S S S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.23, "rss": 79}
+{"i": 226, "y": "S S (S S (S (S (S S)) S)) S S S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.17, "rss": 79}
+{"i": 227, "y": "S S (S S (S (S S) S S)) S S S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.23, "rss": 79}
+{"i": 228, "y": "S S (S S (S (S (S S))) S) S S S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.19, "rss": 79}
+{"i": 229, "y": "S S (S S (S (S S) S) S) S S S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.23, "rss": 79}
+{"i": 230, "y": "S S (S S (S (S S)) S S) S S S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.23, "rss": 79}
+{"i": 231, "y": "S S (S S (S (S (S S)))) S S S S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.17, "rss": 79}
+{"i": 232, "y": "S S (S S (S (S S) S)) S S S S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.23, "rss": 79}
+{"i": 233, "y": "S S (S S (S (S S)) S) S S S S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.23, "rss": 79}
+{"i": 234, "y": "S S (S S (S (S S))) S S S S S", "n": 12, "q": 2, "status": "fail", "route": null, "via": null, "witnesses": [], "stats": {"not-tower-regular": 7}, "sec": 0.23, "rss": 79}

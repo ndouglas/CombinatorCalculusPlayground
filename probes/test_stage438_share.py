@@ -75,3 +75,12 @@ def test_minimise_regression():
     assert r['ok'] and r['route'] == 'templates' and T.check_route('S S (S (S S (S S S)) S (S (S S)))', r)
     for w in r['witnesses']:
         assert T.check_templates(w['Ts'], w['N'])
+
+def test_rerun_output_path(tmp_path):
+    out = tmp_path / 'r.jsonl'
+    before = open(T.RERUN, 'rb').read()
+    lst = tmp_path / 'l.txt'
+    lst.write_text(open(os.path.join(HERE, 'stage438_list235.txt')).readlines()[0])
+    T.rerun567(0, str(lst), str(out))
+    assert out.exists() and open(T.RERUN, 'rb').read() == before
+    assert sum(1 for _ in open(os.path.join(HERE, 'stage438_list235.txt'))) == 235

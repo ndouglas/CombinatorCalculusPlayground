@@ -15,10 +15,15 @@
 # (tmpl_lib.py extractor / checker / matcher, tmpl2_run.py search, survey family_key as the tower-regularity filter).
 # Usage: python3 probes/stage437_templates.py                    -> summary (committed as probes/stage437_templates.out)
 #        python3 probes/stage437_templates.py census N           -> y-census through N leaves (class ok:templates)
-#        python3 probes/stage437_templates.py rerun567 START [LIST]
-#              -> one chunk of <= 50 of the 567 y uncovered by Stage 436, appended to probes/stage437_rerun567.jsonl
+#        python3 probes/stage437_templates.py rerun567 START [LIST [OUT]]
+#              -> one chunk of <= 50 of the 567 y uncovered by Stage 436, appended to OUT (default
+#                 probes/stage437_rerun567.jsonl; 'i' = the index in LIST)
 #                 (LIST: lines 'kind n q y' or one y per line; default: probes/stage437_list567.txt, the committed list in
-#                 the jsonl's 'i' order; LIST 'recompute': certify2 over terms(n), n <= 12, slow)
+#                 the jsonl's 'i' order; LIST 'recompute': certify2 over terms(n), n <= 12, slow).  Stage 438:
+#                 rerun567 START probes/stage438_list235.txt probes/stage438_rerun235.jsonl (START 0, 50, .., 200)
+#                 re-runs the 235 y Stage 437 left uncovered under the share mode
+#        python3 probes/stage437_templates.py share-summary
+#              -> the Stage 438 summary of probes/stage438_rerun235.jsonl (committed as probes/stage438_share.out)
 #        python3 probes/stage437_templates.py emit-examples PATH [YS...]
 #              -> the Lean instance file (default: the three Y_TEMPLATES). The committed
 #                 CombinatorCalculusPlayground/Universality/Sawtooth2Templates.lean was emitted with FOUR y: the
@@ -1244,14 +1249,17 @@ def wit_summary(w):
     return {'nT': len(w['Ts']), 'N': w['N'], 'n0': w['n0'], 'm': w['m'],
             'size': sum(tsize(T[0]) + sum(tsize(f) + tsize(b) for f, b in T[1].values()) for T in w['Ts'])}
 
-def rerun567(start, listpath=None):
+def rerun567(start, listpath=None, out=None):
+    """one chunk (<= CHUNK y from list index start) of the list, appended to out (default RERUN); 'i' is the list
+    index, and indices already in out are skipped"""
+    out = out or RERUN
     ys = uncovered(12) if listpath == 'recompute' else read_list(listpath or LIST567)
     done = set()
-    if os.path.exists(RERUN):
-        for line in open(RERUN):
+    if os.path.exists(out):
+        for line in open(out):
             done.add(json.loads(line)['i'])
     signal.signal(signal.SIGALRM, _alarm)
-    with open(RERUN, 'a') as f:
+    with open(out, 'a') as f:
         for i in range(start, min(start + CHUNK, len(ys))):
             if i in done:
                 continue
@@ -1284,14 +1292,16 @@ def dist(xs):
         return "-"
     return f"min {xs[0]}, median {xs[len(xs) // 2]}, max {xs[-1]} (n = {len(xs)})"
 
-def summarise_rerun(path=RERUN):
+def summarise_rerun(path=RERUN, title="the 567 y uncovered by Stage 436", base=32534, base_label="Stage 436"):
+    """the re-run summary; base = the census count before the re-run (its y-set is not re-run)"""
     recs = {}
     for line in open(path):
         r = json.loads(line)
         recs[r['i']] = r
     rs = [recs[i] for i in sorted(recs)]
-    print(f"RE-MEASUREMENT of the 567 y uncovered by Stage 436 ({os.path.basename(path)}: {len(rs)} y)")
-    print("  (Stage 436's class 'uncertified' through 12 leaves; certify3 re-runs certify2 first on every y; 12 sequential")
+    print(f"RE-MEASUREMENT of {title} ({os.path.basename(path)}: {len(rs)} y)")
+    print("  (Stage 436's class 'uncertified' through 12 leaves; certify3 re-runs certify2 first on every y; "
+          f"{-(-len(rs) // CHUNK)} sequential")
     print("  chunk processes of 50 y, 60 s per y; strict tower binding, no engine / atom shortcuts, witnesses minimised")
     print("  and every certificate re-checked by the twin; 'witnesses' = distinct minimised witnesses per y)")
     st = collections.Counter(r['status'] for r in rs)
@@ -1318,8 +1328,30 @@ def summarise_rerun(path=RERUN):
     print(f"  oracle activity (summed): {dict(sorted(stats.items()))}")
     print(f"  seconds per y: {dist([r['sec'] for r in rs])}; peak RSS (MB) per chunk process: max {max(r['rss'] for r in rs)}")
     gain = len(ok)
-    print(f"CENSUS (<= 12 leaves): Stage 436 32,534 + templates {gain} = {32534 + gain:,} of 33,101 "
-          f"({100 * (32534 + gain) / 33101:.2f} %); uncovered {33101 - 32534 - gain}")
+    print(f"CENSUS (<= 12 leaves): {base_label} {base:,} + templates {gain} = {base + gain:,} of 33,101 "
+          f"({100 * (base + gain) / 33101:.2f} %); uncovered {33101 - base - gain}")
+
+RERUN235 = os.path.join(HERE, 'stage438_rerun235.jsonl')
+
+def share_summary(path=RERUN235):
+    """Stage 438: summarise_rerun over the 235 re-run (Stage 437's census 32,866 is the base: its 332 stay certified,
+    the share mode only adds witnesses), each certified y with its stage437_rerun567.jsonl index, and the witness
+    ranges (Python twin only)"""
+    summarise_rerun(path, "the 235 y uncovered by Stage 437, under the share mode", 32534 + 332, "Stage 437")
+    i567 = {}
+    for line in open(RERUN):
+        r = json.loads(line)
+        i567[r['y']] = r['i']
+    ok = [json.loads(line) for line in open(path)]
+    ok = sorted((r for r in ok if r['status'] == 'ok'), key=lambda r: r['i'])
+    print(f"  certified: {len(ok)}; stage437_rerun567.jsonl 'i': {sorted(i567[r['y']] for r in ok)}")
+    for r in ok:
+        print(f"    i567 {i567[r['y']]:3d} (list i {r['i']:3d}) q={r['q']} via {r['via']} witnesses "
+              f"{[(w['nT'], w['N'], w['n0']) for w in r['witnesses']]} {r['y']}")
+    ws = [w for r in ok for w in r['witnesses']]
+    for k in ('nT', 'N', 'n0'):
+        print(f"  witness {k} range: {min(w[k] for w in ws)}..{max(w[k] for w in ws)} over {len(ws)} witness uses"
+              if ws else f"  witness {k} range: -")
 
 def main():
     yt = C.ys_table()
@@ -1344,7 +1376,10 @@ if __name__ == '__main__':
         census(int(sys.argv[2]), lambda n, t: print(
             f"n={n:2d} {dict(sorted((k, v) for (m, k), v in t.items() if m == n))}", flush=True))
     elif len(sys.argv) >= 3 and sys.argv[1] == 'rerun567':
-        rerun567(int(sys.argv[2]), sys.argv[3] if len(sys.argv) >= 4 else None)
+        rerun567(int(sys.argv[2]), sys.argv[3] if len(sys.argv) >= 4 else None,
+                 sys.argv[4] if len(sys.argv) >= 5 else None)
+    elif len(sys.argv) >= 2 and sys.argv[1] == 'share-summary':
+        share_summary()
     elif len(sys.argv) >= 3 and sys.argv[1] == 'emit-examples':
         emit_examples(sys.argv[2], sys.argv[3:])
     else:

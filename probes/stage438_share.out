@@ -1,0 +1,39 @@
+RE-MEASUREMENT of the 235 y uncovered by Stage 437, under the share mode (stage438_rerun235.jsonl: 235 y)
+  (Stage 436's class 'uncertified' through 12 leaves; certify3 re-runs certify2 first on every y; 5 sequential
+  chunk processes of 50 y, 60 s per y; strict tower binding, no engine / atom shortcuts, witnesses minimised
+  and every certificate re-checked by the twin; 'witnesses' = distinct minimised witnesses per y)
+  status: {'fail': 228, 'ok': 7}
+  certified by certify2 already (should be 0): 0
+  q = 2: certified 7 of 168
+  q >= 3: certified 0 of 67
+  by route (via): {'direct': 7}
+  by leaves: 10: 1 of 1, 11: 0 of 24, 12: 6 of 210
+  witnesses per certified y: {1: 1, 2: 2, 4: 4}
+  template-set sizes |Ts| per witness use: {2: 21}
+  N per witness use: min 8, median 20, max 38 (n = 21)
+  |Ts| x N per witness use: min 16, median 40, max 76 (n = 21)
+  entry n0 per witness use: min 4, median 33, max 60 (n = 21)
+  sum |Ts| x N per certified y: min 40, median 150, max 304 (n = 7)
+  oracle activity (summed): {'extract-fail': 18, 'not-tower-regular': 1144, 'share-witness': 58, 'witness': 434}
+  seconds per y: min 0.0, median 0.24, max 34.04 (n = 235); peak RSS (MB) per chunk process: max 124
+CENSUS (<= 12 leaves): Stage 437 32,866 + templates 7 = 32,873 of 33,101 (99.31 %); uncovered 228
+  certified: 7; stage437_rerun567.jsonl 'i': [109, 203, 235, 237, 266, 267, 268]
+    i567 109 (list i  67) q=2 via direct witnesses [(2, 20, 34), (2, 8, 4)] S S (S (S S S) S (S (S S)))
+    i567 203 (list i  90) q=2 via direct witnesses [(2, 20, 34)] S S (S S (S (S S S) S (S (S S))))
+    i567 235 (list i 110) q=2 via direct witnesses [(2, 38, 60), (2, 38, 55), (2, 38, 51), (2, 38, 40)] S S (S (S S) S (S S S (S (S S))))
+    i567 237 (list i 112) q=2 via direct witnesses [(2, 20, 33), (2, 8, 4)] S S (S S S (S (S S)) (S (S (S S))))
+    i567 266 (list i 118) q=2 via direct witnesses [(2, 20, 45), (2, 20, 33), (2, 21, 12), (2, 14, 10)] S S (S (S S (S S S)) S (S (S S)))
+    i567 267 (list i 119) q=2 via direct witnesses [(2, 20, 46), (2, 20, 33), (2, 21, 12), (2, 14, 10)] S S (S (S S (S S) S) S (S (S S)))
+    i567 268 (list i 120) q=2 via direct witnesses [(2, 20, 47), (2, 20, 33), (2, 21, 12), (2, 14, 10)] S S (S (S S S S S) S (S (S S)))
+  witness nT range: 2..2 over 21 witness uses
+  witness N range: 8..38 over 21 witness uses
+  witness n0 range: 4..60 over 21 witness uses
+
+RUN (2026-12-03, laptop): rerun567 START probes/stage438_list235.txt probes/stage438_rerun235.jsonl, START 0 50 100 150
+  200, one process at a time, timeout 600: wall 33 / 36 / 68 / 28 / 12 s, max RSS 121 / 130 / 83 / 119 / 108 MB.
+NOT CERTIFIED of the reconnaissance's 11 class-E y: stage437_rerun567.jsonl 'i' 20, 22, 86, 92 (all q = 4). Their
+  divergent sub-engines have 84 distinct window cores (= 84 skeletons) in this probe's window, above MAX_TEMPLATES
+  (80), so every candidate (pos, d2, share) is skipped before the closure check ('extract-fail').  Experiment (scratch,
+  not committed): with MAX_TEMPLATES = 120 all four certify (route templates, via shift), and through the OLD pos/d2
+  modes, not the share mode (STATS share-witness 0): witnesses (|Ts|, N, n0) = (2, 66, 90), (2, 34, 0), (2, 66, 0),
+  (2, 66, 9) for i 20, 22, 92 and (3, 78, 79) for i 86.
