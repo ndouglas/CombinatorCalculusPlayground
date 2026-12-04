@@ -1,0 +1,26 @@
+rej192	S (S S) (S (S S)) (S (S S) (S (S S))) (S (S S) (S (S S)) (S (S S) (S (S S)) (S (S S) (S (S S))))) v1
+rej196	S (S S) (S (S S)) (S (S S) (S (S S))) (S (S S) (S (S S) (S (S S)) (S (S S) (S (S S))))) v1
+rej197	S (S S) (S (S S)) (S (S S) (S (S S) (S (S S) (S (S S))))) (S (S S) (S (S S) (S (S S))) (S (S S) (S (S S)) (S (S S) (S (S S) (S (S S) (S (S S))))))) v0
+rej339	S (S (S S)) (S (S (S S))) (S (S (S S)) (S (S (S S)) (S (S (S S))))) v1
+rej340	S (S S S) S (S (S S)) (S S (S S (S (S S S) S (S (S S))))) v1
+rej341	S (S (S S)) (S (S (S S))) (S (S (S S)) (S (S (S S)) (S (S (S S))))) v0
+rej342	S (S S S) S (S (S S)) (S S (S S (S (S S S) S (S (S S))))) v0
+rej659	S (S S S) S (S (S S)) (S S (S S (S S (S (S S S) S (S (S S)))))) v0
+rej861	S (S S) S (S S S (S (S S))) (S S (S S (S (S S) S (S S S (S (S S)))))) v1
+rej862	S (S S) S (S S S (S (S S))) (S S (S S (S (S S) S (S S S (S (S S)))))) v0
+rej863	S (S (S S)) (S (S S S (S (S S)))) (S (S S S (S (S S))) (S (S (S S)) (S (S S S (S (S S)))))) v1
+rej864	S (S (S S)) (S (S S S (S (S S)))) (S (S S S (S (S S))) (S (S (S S)) (S (S S S (S (S S)))))) v0
+rej916	S S S (S (S S)) (S (S (S S))) (S S (S S (S S S (S (S S)) (S (S (S S)))))) v0
+rej917	S S S (S (S S)) (S (S (S S))) (S S (S S (S S S (S (S S)) (S (S (S S)))))) v1
+rej981	S (S (S S)) (S S S) (S (S S)) (S S (S S (S (S (S S)) (S S S) (S (S S))))) v1
+rej982	S S S (S (S S)) (S (S S) (S S S (S (S S)))) v1
+rej983	S (S (S S)) (S S S) (S (S S)) (S S (S S (S (S (S S)) (S S S) (S (S S))))) v0
+rej984	S S S (S (S S)) (S (S S) (S S S (S (S S)))) v0
+rej1009	S (S S (S S S)) S (S (S S)) (S S (S S (S (S S (S S S)) S (S (S S))))) v0
+rej1010	S S S (S (S S)) (S (S (S S))) (S (S (S S)) (S S S (S (S S)) (S (S (S S))))) v1
+rej1011	S S S (S (S S)) (S (S (S S))) (S (S (S S)) (S S S (S (S S)) (S (S (S S))))) v0
+rej1012	S (S S (S S S)) S (S (S S)) (S S (S S (S (S S (S S S)) S (S (S S))))) v1
+rej1013	S (S S (S S) S) S (S (S S)) (S S (S S (S (S S (S S) S) S (S (S S))))) v0
+rej1014	S (S S (S S) S) S (S (S S)) (S S (S S (S (S S (S S) S) S (S (S S))))) v1
+rej1015	S (S S S S S) S (S (S S)) (S S (S S (S (S S S S S) S (S (S S))))) v1
+rej1016	S (S S S S S) S (S (S S)) (S S (S S (S (S S S S S) S (S (S S))))) v0
