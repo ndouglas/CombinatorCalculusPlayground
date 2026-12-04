@@ -15,10 +15,16 @@
 # (tmpl_lib.py extractor / checker / matcher, tmpl2_run.py search, survey family_key as the tower-regularity filter).
 # Routes of certify_templates, in order: shift (q >= 3), direct ((wbase_left, v3), the W-atom pair), closed (Stage
 # 439: (wbase_left, wbase_right1), W(1, y, Z') stated as the closed term S S c y v1 -- no W-atom, no unfold rule, no
-# height alternative; Lean Layer2Slots.ofWCertClosed), layers, wlayers.  closed runs only after direct fails, so every
-# y an earlier stage certified keeps its route and certificate.
+# height alternative; Lean Layer2Slots.ofWCertClosed), closedE (Stage 441: the same pair under
+# stage441_unfold.check_cert_e -- an atom-kind table [eng, eng], engine unfolding ('unfoldEL', c) / ('unfoldER', c),
+# fuel FUEL_E; Lean Layer2Slots.ofCertE), layers, wlayers.  closed runs only after direct fails, so every y an earlier
+# stage certified keeps its route and certificate; closedE runs after closed, BEFORE the layered loop (the spec's
+# order), so a template-route y Stages 437-440 certified by layers / wlayers may now certify via closedE.
 # Usage: python3 probes/stage437_templates.py                    -> summary (committed as probes/stage437_templates.out)
 #        python3 probes/stage437_templates.py census N           -> y-census through N leaves (class ok:templates)
+#        python3 probes/stage437_templates.py census-e N         -> Stage 441: the same census WITHOUT template
+#              witnesses (WITNESSES[0] = False: raw_witness returns None, so no ehnfVsDiv / epeel rule arises and
+#              certify_templates skips its ctx pass); class ok:templates then means a certificate route incl. closedE
 #        python3 probes/stage437_templates.py rerun567 START [LIST [OUT]]
 #              -> one chunk of <= 50 of the 567 y uncovered by Stage 436, appended to OUT (default
 #                 probes/stage437_rerun567.jsonl; 'i' = the index in LIST; for another LIST, 'i437' = the y's index in
@@ -87,6 +93,12 @@
 # memo.  The plain extractor's window patterns (_to_pat_h / _window_h) refuse, by _TooBig, a height row or skeleton
 # tree beyond TEMPLATE_CAP: such a candidate was refused anyway (name_towers / share_template count tree nodes), but
 # building it on a duplicating trace took > 12 GB.
+# Stage 441 hooks: route closedE (above); check_cert refuses ('unfoldEL', c) / ('unfoldER', c) (Lean checkCert: false);
+# lean_cert renders (.unfoldEL c) / (.unfoldER c); example_decls renders closedE through Layer2Slots.ofCertE;
+# witnesses_of / minimise_cert / _cert_children (cert_depth, cert_tags) learn the two rules; rerun567's closedE rows
+# carry 'eunf' (engine unfolds) and 'eunf_branch' (the most on one branch); WITNESSES (census-e); run as a script,
+# the module aliases itself as stage437_templates so stage440_ctx / stage441_unfold share its state.  Stage 441:
+# rerun567 0 probes/stage441_list15.txt probes/stage441_rerun15.jsonl re-runs the 15 y Stage 440 left uncovered.
 import os, sys, collections, json, random, signal, time, resource
 os.environ.setdefault("HC_LZ_ITEMS", "12"); os.environ.setdefault("HC_LZ_HORIZON", "120")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -838,10 +850,15 @@ def _entry(Ts, t, limit=ENTRY_LIMIT):
 
 STATS = collections.Counter()
 CTX_FALLBACK = [True]   # Stage 440: raw_witness's context-tower fallback (certify_templates' first pass turns it off)
+WITNESSES = [True]      # Stage 441: False = no template witnesses at all (raw_witness -> None; CLI census-e)
 
 def raw_witness(t, ysym=None):
     """{Ts, N, n0, i, m} with Ts the whole closed candidate set and N = TMPL_N (re-checked by e_kind), or None; the
-    search uses these (the items depend only on n0 and Ts[i]) and minimises only the witnesses a certificate uses"""
+    search uses these (the items depend only on n0 and Ts[i]) and minimises only the witnesses a certificate uses.
+    Stage 441: None whenever WITNESSES[0] is False (census-e: no template witness ever, so no ediv rule arises)"""
+    if not WITNESSES[0]:
+        STATS['no-witness-mode'] += 1
+        return None
     if not tower_regular(t, ysym):
         STATS['not-tower-regular'] += 1
         if not CTX_FALLBACK[0]:
@@ -1059,6 +1076,8 @@ def witnesses_of(c, acc=None):
             acc.append(w)
     if tag in ('hnfArg', 'peel', 'epeel'):
         witnesses_of(c[2], acc)
+    elif tag in ('unfoldEL', 'unfoldER'):              # Stage 441
+        witnesses_of(c[1], acc)
     elif tag in ('unfoldL', 'unfoldR'):
         for k in c[1]:
             witnesses_of(k, acc)
@@ -1079,6 +1098,8 @@ def minimise_cert(c, mp):
         return ('epeel', c[1], minimise_cert(c[2], mp), mw(c[3]), mw(c[4]))
     if tag in ('hnfArg', 'peel'):
         return (tag, c[1], minimise_cert(c[2], mp))
+    if tag in ('unfoldEL', 'unfoldER'):                 # Stage 441
+        return (tag, minimise_cert(c[1], mp))
     if tag in ('unfoldL', 'unfoldR'):
         return (tag, [minimise_cert(k, mp) for k in c[1]])
     return c
@@ -1107,6 +1128,10 @@ def check_route(ystr, r):
     if via == 'closed':
         return q >= 2 and check_cert([], q, ysym, lsym, CERT_FUEL, W.wbase_left(ysym), W.wbase_right1(ysym),
                                      r['cert'])
+    if via == 'closedE':                                # Stage 441: Lean Layer2Slots.ofCertE
+        import stage441_unfold as U
+        return q >= 2 and U.check_cert_e([], q, ysym, lsym, U.TAB0, U.FUEL_E, W.wbase_left(ysym),
+                                         W.wbase_right1(ysym), r['cert'])
     ok, D = check_layers3(ysym, lsym, q, r['layers'])
     if via == 'layers':
         return ok and q >= 3 and (q - 2) in D
@@ -1118,13 +1143,15 @@ def certify_templates(ystr):
     """Stage 436's route chain (shift, direct, layers, wlayers) with the template-witnessed search; Stage 439: the
     closed W-base pair (wbase_left, wbase_right1) after direct, before the layered loop.  Stage 440: the chain runs
     first WITHOUT the context-tower fallback and, only when no route certifies, again with it -- so every y an
-    earlier stage certified keeps its route and certificate (STATS are the last pass's)"""
+    earlier stage certified keeps its route and certificate (STATS are the last pass's).  Stage 441: closedE (the
+    closed pair under check_cert_e, engine unfolding) after closed, before the layered loop, in both passes; with
+    WITNESSES off (census-e) the second pass is skipped (it would repeat the first)"""
     try:
         CTX_FALLBACK[0] = False
         out = _certify_templates(ystr)
     finally:
         CTX_FALLBACK[0] = True
-    return out if out['via'] is not None else _certify_templates(ystr)
+    return out if out['via'] is not None or not WITNESSES[0] else _certify_templates(ystr)
 
 def _certify_templates(ystr):
     _WIT.clear(); STATS.clear()
@@ -1145,6 +1172,11 @@ def _certify_templates(ystr):
         c = find_cert([], q, ysym, lsym, W.wbase_left(ysym), W.wbase_right1(ysym))
         if c:
             out.update(via='closed', cert=c)
+            return out
+        import stage441_unfold as U                     # Stage 441: the closed pair with engine unfolding
+        c = U.find_cert_e([], q, ysym, lsym, U.TAB0, W.wbase_left(ysym), W.wbase_right1(ysym))
+        if c:
+            out.update(via='closedE', cert=c)
             return out
     D, layers = [], []
     changed = q >= 2
@@ -1287,6 +1319,8 @@ def lean_cert(c, wname=lean_witness):
         return '.' + tag
     if tag in ('hnfArg', 'peel'):
         return f"(.{tag} {c[1]} {lean_cert(c[2], wname)})"
+    if tag in ('unfoldEL', 'unfoldER'):                 # Stage 441
+        return f"(.{tag} {lean_cert(c[1], wname)})"
     if tag == 'ehnfVsDiv':
         return f"(.ehnfVsDiv {wname(c[1])})"
     if tag == 'epeel':
@@ -1336,6 +1370,10 @@ def example_decls(i, ystr, r, prefix='yT'):
         lines.append(f"def {n}cert : Cert := {lean_cert(r['cert'], wname)}")
         lines.append(f"theorem {n}S : Layer2Slots {n} (lOf {n}l) {r['q']} := "
                      f"Layer2Slots.ofWCertClosed {n}R {n}sym (by decide) rfl (by decide) {n}cert (by decide)")
+    elif via == 'closedE':                              # Stage 441
+        lines.append(f"def {n}cert : Cert := {lean_cert(r['cert'], wname)}")
+        lines.append(f"theorem {n}S : Layer2Slots {n} (lOf {n}l) {r['q']} := "
+                     f"Layer2Slots.ofCertE {n}R {n}sym (by decide) rfl (by decide) {n}cert (by decide)")
     elif via == 'layers':
         lines.append(f"theorem {n}S : Layer2Slots {n} (lOf {n}l) {r['q']} := "
                      f"Layer2Slots.ofLayers {n}R {n}sym (by decide) rfl (by decide) (by decide) {n}certs (by decide)")
@@ -1397,6 +1435,8 @@ def _cert_children(c):
     """the sub-certificates of c: [] for a known leaf rule, ValueError on an unknown tag"""
     if c[0] in ('peel', 'hnfArg', 'epeel'):
         return [c[2]]
+    if c[0] in ('unfoldEL', 'unfoldER'):                # Stage 441
+        return [c[1]]
     if c[0] in ('unfoldL', 'unfoldR'):
         return list(c[1])
     if c[0] in ('arity', 'hnfVsDiv', 'ehnfVsDiv', 'engShift'):
@@ -1414,6 +1454,14 @@ def cert_tags(c, acc=None):
     for k in _cert_children(c):
         cert_tags(k, acc)
     return sorted(acc)
+
+def cert_count(c, tags):
+    """the number of nodes of c with a tag in tags"""
+    return (c[0] in tags) + sum(cert_count(k, tags) for k in _cert_children(c))
+
+def cert_branch_max(c, tags):
+    """the largest number of nodes with a tag in tags on one root-to-leaf branch of c"""
+    return (c[0] in tags) + max((cert_branch_max(k, tags) for k in _cert_children(c)), default=0)
 
 def wit_summary(w):
     d = {'nT': len(w['Ts']), 'N': w['N'], 'n0': w['n0'], 'm': w['m'], 'mode': w.get('mode'),
@@ -1455,8 +1503,11 @@ def rerun567(start, listpath=None, out=None):
                 signal.alarm(0)
                 rec.update(q=r['q'], status='ok' if r['ok'] else 'fail', route=r['route'], via=r.get('via'),
                            witnesses=[wit_summary(w) for w in r['witnesses']])
-                if r['ok'] and r.get('via') in ('direct', 'closed', 'wlayers'):
+                if r['ok'] and r.get('via') in ('direct', 'closed', 'closedE', 'wlayers'):
                     rec.update(cdepth=cert_depth(r['cert']), tags=cert_tags(r['cert']))
+                if r['ok'] and r.get('via') == 'closedE':     # Stage 441: engine unfolds (total, max per branch)
+                    rec.update(eunf=cert_count(r['cert'], ('unfoldEL', 'unfoldER')),
+                               eunf_branch=cert_branch_max(r['cert'], ('unfoldEL', 'unfoldER')))
             except Timeout:
                 rec.update(status='timeout')
             except Exception as e:
@@ -1591,7 +1642,12 @@ def main():
         summarise_rerun()
 
 if __name__ == '__main__':
-    if len(sys.argv) >= 3 and sys.argv[1] == 'census':
+    # Stage 441: the lazily imported stage440_ctx / stage441_unfold import stage437_templates; run as a script, that
+    # would be a second copy of this module (its own WITNESSES, STATS, _WIT); alias it to this one
+    sys.modules.setdefault('stage437_templates', sys.modules[__name__])
+    if len(sys.argv) >= 3 and sys.argv[1] in ('census', 'census-e'):
+        if sys.argv[1] == 'census-e':                   # Stage 441: no template witnesses (raw_witness -> None)
+            WITNESSES[0] = False
         census(int(sys.argv[2]), lambda n, t: print(
             f"n={n:2d} {dict(sorted((k, v) for (m, k), v in t.items() if m == n))}", flush=True))
     elif len(sys.argv) >= 3 and sys.argv[1] == 'rerun567':

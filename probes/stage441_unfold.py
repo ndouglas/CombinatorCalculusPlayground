@@ -12,7 +12,14 @@
 #     ('eng',) head; a head outside the table fails every kind-guarded rule.
 #   * fuel: peel, epeel, unfoldL/R, unfoldEL/ER consume one unit; hnfArg and the leaves none.  FUEL_E = Lean fuelE.
 # Certificates: Stage 437's tuples plus ('unfoldEL', c) / ('unfoldER', c) (one sub-certificate).
-# Usage: imported by probes/stage437_templates.py (route closedE) and probes/test_stage441_unfold.py.
+# search_e = Stage 437's search (same moves, same order, template witnesses through T.ekind) read over the table, then
+# the engine-unfold moves (unfoldEL, then unfoldER) on a side whose head is an ('eng',) atom; find_cert_e = iterative
+# deepening to FUEL_E, the result re-checked by check_cert_e.  Search-only memos (per find_cert_e call, capped): sKind
+# per term, and the largest failed depth per hash of (tab, x, xp) (failure is monotone in depth; a hash collision can
+# only prune, never accept -- the checker re-checks).  NODE_BUDGET bounds one call (a failing y at depth 12 costs
+# ~130-140k nodes, 1-6 s); exhaustion counts as no certificate (STATS['closedE-budget']).
+# Usage: imported by probes/stage437_templates.py (route closedE, check_route, census-e) and the tests
+# probes/test_stage441_unfold.py.
 import os, sys
 os.environ.setdefault("HC_LZ_ITEMS", "12"); os.environ.setdefault("HC_LZ_HORIZON", "120")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -128,3 +135,135 @@ def check_cert_e(D, q, ysym, lsym, tab, fuel, x, xp, cert):
         ax, ay = C.aligned(kx[2], ky[2])
         return i < len(ax) and check_cert_e(D, q, ysym, lsym, tab, fuel - 1, ax[i], ay[i], c)
     return False
+
+# ---- the search: Stage 437's search over the table, plus the engine-unfold moves (after the existing moves) ----
+def _unfolds_e(D, q, ysym, lsym, tab, x, xp, kx, ky, depth):
+    """Stage 437's _unfolds over the table (w_alts_e; every alternative under the extended table)"""
+    for tag, k, other in (('unfoldL', kx, xp), ('unfoldR', ky, x)):
+        if k is None or k[0] != 'div':
+            continue
+        wa = w_alts_e(ysym, lsym, tab, k[1])
+        if wa is None:
+            continue
+        e, alts, tab1 = wa
+        cs = []
+        for alt in alts:
+            t = C.unfolded(e, alt, k[2])
+            c = (search_e(D, q, ysym, lsym, tab1, t, other, depth - 1) if tag == 'unfoldL'
+                 else search_e(D, q, ysym, lsym, tab1, other, t, depth - 1))
+            if not c:
+                cs = None
+                break
+            cs.append(c)
+        if cs:
+            return (tag, cs)
+    return None
+
+def _eng_unfolds(D, q, ysym, lsym, tab, x, xp, kx, ky, depth):
+    """the engine-unfold moves: unfoldEL then unfoldER, on a side whose sKind head is an ('eng',) atom"""
+    for tag, k in (('unfoldEL', kx), ('unfoldER', ky)):
+        if k is None or k[0] != 'div':
+            continue
+        ea = eng_alt(lsym, tab, k[1])
+        if ea is None:
+            continue
+        rnd, tab1 = ea
+        t = C.unfolded(len(tab), rnd, k[2])
+        c = (search_e(D, q, ysym, lsym, tab1, t, xp, depth - 1) if tag == 'unfoldEL'
+             else search_e(D, q, ysym, lsym, tab1, x, t, depth - 1))
+        if c:
+            return (tag, c)
+    return None
+
+SKIND_CAP = 50_000              # entries of the search's sKind memo (cleared when full and per find_cert_e)
+FAIL_CAP = 500_000              # entries of the search's failure memo (likewise)
+NODE_BUDGET = 500_000           # search_e nodes per find_cert_e call (None: unbounded); the 15 need <= 18,853
+_SK, _FAIL, _NODES = {}, {}, [0]
+
+class Budget(Exception):
+    pass
+
+def _skind(t):
+    """C.skind memoised for the search (the checker calls C.skind directly)"""
+    k = _SK.get(t, 0)
+    if k == 0:
+        if len(_SK) >= SKIND_CAP:
+            _SK.clear()
+        k = _SK[t] = C.skind(t)
+    return k
+
+def search_e(D, q, ysym, lsym, tab, x, xp, depth):
+    """depth-bounded search for check_cert_e: Stage 437's search (template witnesses for sides without sKind, through
+    T.ekind) read over the table, then the engine unfolds; a certificate or None.  A failure is monotone in depth
+    (every move of depth d is a move of depth d + 1), so (tab, x, xp) -> the largest failed depth is memoised"""
+    key = hash((tuple(tab), x, xp))      # a hash, not the terms: the keys would keep every visited side alive
+    if _FAIL.get(key, -1) >= depth:
+        return None
+    _NODES[0] += 1
+    if NODE_BUDGET is not None and _NODES[0] > NODE_BUDGET:
+        raise Budget()
+    c = _search_e(D, q, ysym, lsym, tab, x, xp, depth)
+    if c is None:
+        if len(_FAIL) >= FAIL_CAP:
+            _FAIL.clear()
+        _FAIL[key] = depth
+    return c
+
+def _search_e(D, q, ysym, lsym, tab, x, xp, depth):
+    kx, ky = _skind(x), _skind(xp)
+    if kx is None or ky is None:
+        ex = kx if kx is not None else T.ekind(x, ysym)
+        ey = ky if ky is not None else T.ekind(xp, ysym)
+        if ex is None or ey is None:
+            return None
+        if ex[0] == 'hnf' or ey[0] == 'hnf':
+            return ('ehnfVsDiv', ex[3] if ex[0] == 'ediv' else ey[3])
+        if depth == 0:
+            return None
+        ax, ay = C.aligned(ex[2], ey[2])
+        for i, (a, b) in enumerate(zip(ax, ay)):
+            c = search_e(D, q, ysym, lsym, tab, a, b, depth - 1)
+            if c:
+                return ('epeel', i, c, ex[3] if ex[0] == 'ediv' else None, ey[3] if ey[0] == 'ediv' else None)
+        return (_unfolds_e(D, q, ysym, lsym, tab, x, xp, kx, ky, depth)
+                or _eng_unfolds(D, q, ysym, lsym, tab, x, xp, kx, ky, depth))
+    if kx[0] == 'hnf' and ky[0] == 'hnf':
+        if kx[1] != ky[1]:
+            return ('arity',)
+        for i, (a, b) in enumerate(zip(kx[2], ky[2])):
+            c = search_e(D, q, ysym, lsym, tab, a, b, depth)
+            if c:
+                return ('hnfArg', i, c)
+        return None
+    if kx[0] == 'hnf' or ky[0] == 'hnf':
+        return ('hnfVsDiv',)
+    if eng_shift_ok_e(D, q, tab, kx, ky):
+        return ('engShift',)
+    if depth == 0:
+        return None
+    ax, ay = C.aligned(kx[2], ky[2])
+    for i, (a, b) in enumerate(zip(ax, ay)):
+        c = search_e(D, q, ysym, lsym, tab, a, b, depth - 1)
+        if c:
+            return ('peel', i, c)
+    return (_unfolds_e(D, q, ysym, lsym, tab, x, xp, kx, ky, depth)
+            or _eng_unfolds(D, q, ysym, lsym, tab, x, xp, kx, ky, depth))
+
+def find_cert_e(D, q, ysym, lsym, tab, x, xp, maxdepth=FUEL_E):
+    """iterative deepening of search_e to maxdepth; the certificate is re-checked by check_cert_e at maxdepth; None
+    also when NODE_BUDGET is exhausted (STATS['closedE-budget']); the memos live for one call"""
+    _SK.clear(); _FAIL.clear(); _NODES[0] = 0
+    try:
+        for depth in range(maxdepth + 1):
+            c = search_e(D, q, ysym, lsym, tab, x, xp, depth)
+            if c:
+                if not check_cert_e(D, q, ysym, lsym, tab, maxdepth, x, xp, c):
+                    raise AssertionError(f"search_e produced a certificate check_cert_e rejects: {c}")
+                return c
+        return None
+    except Budget:
+        T.STATS['closedE-budget'] += 1
+        return None
+    finally:
+        T.STATS['closedE-nodes'] += _NODES[0]
+        _SK.clear(); _FAIL.clear()

@@ -90,3 +90,66 @@ def test_old_checker_refuses_unfold_e():
     x, xp = W.wbase_left(ysym), W.wbase_right1(ysym)
     assert T.check_cert([], 2, ysym, lsym, 7, x, xp, ('unfoldEL', ('hnfVsDiv',))) is False
     assert T.check_cert([], 2, ysym, lsym, 7, x, xp, ('unfoldER', ('hnfVsDiv',))) is False
+
+def test_search_e_finds_a_checked_certificate():
+    ysym, lsym = _u5095()
+    x, xp = W.wbase_left(ysym), W.wbase_right1(ysym)
+    c = U.find_cert_e([], 2, ysym, lsym, U.TAB0, x, xp)
+    assert c is not None and {'unfoldEL', 'unfoldER'} & set(T.cert_tags(c))
+    assert U.check_cert_e([], 2, ysym, lsym, U.TAB0, U.FUEL_E, x, xp, c) is True
+
+def test_lean_cert_and_depth():
+    assert T.lean_cert(U5095_CERT) == '(.peel 1 (.unfoldEL (.unfoldEL (.peel 0 .hnfVsDiv))))'
+    assert T.cert_depth(U5095_CERT) == 4
+    assert T.cert_tags(U5095_CERT) == ['hnfVsDiv', 'peel', 'unfoldEL']
+
+def test_fifteen_close():
+    for y in SAMPLE:
+        T.reset_caches()
+        r = T.certify3(y)
+        assert r['ok'] and r['route'] == 'templates' and r['via'] == 'closedE' and T.check_route(y, r), y
+
+def test_emit_closed_e(tmp_path):
+    p = tmp_path / 'x.lean'
+    T.emit_examples(str(p), [Y5095], prefix='yU')
+    s = p.read_text()
+    assert 'def yU00cert : Cert :=' in s
+    assert ('theorem yU00S : Layer2Slots yU00 (lOf yU00l) 2 := Layer2Slots.ofCertE yU00R yU00sym (by decide) '
+            'rfl (by decide) yU00cert (by decide)') in s
+
+def test_earlier_routes_kept():
+    for y in T.Y_TEMPLATES:
+        T.reset_caches()
+        assert T.certify3(y)['via'] == 'direct', y
+    for y in ('S S (S S (S S (S (S (S S)) (S S))))', 'S S (S S (S (S S S) S (S S S)))',
+              'S S (S S (S S)) (S S) (S (S S) S)'):         # Stage 439's Y202, Y204, Y35
+        T.reset_caches()
+        assert T.certify3(y)['via'] == 'closed', y
+
+def _leaf_to_arity(c):
+    if c[0] in ('arity', 'hnfVsDiv', 'engShift', 'ehnfVsDiv'):
+        return ('arity',)
+    if c[0] in ('peel', 'hnfArg'):
+        return (c[0], c[1], _leaf_to_arity(c[2]))
+    if c[0] == 'epeel':
+        return (c[0], c[1], _leaf_to_arity(c[2])) + c[3:]
+    if c[0] in ('unfoldEL', 'unfoldER'):
+        return (c[0], _leaf_to_arity(c[1]))
+    return (c[0], [_leaf_to_arity(k) for k in c[1]])
+
+def test_mutant_rejected():
+    y = SAMPLE[2]
+    r = T.certify3(y)
+    assert r['via'] == 'closedE' and T.check_route(y, r)
+    mutant = _leaf_to_arity(r['cert'])
+    assert mutant != r['cert'] and not T.check_route(y, dict(r, cert=mutant))
+
+def test_census_e_disables_witnesses():
+    t = C.sym_parse('S S S (S S) (S S) S v1 v5')     # Stage 440's countdown: a tower-regular witness side
+    assert T.raw_witness(t) is not None
+    try:
+        T.WITNESSES[0] = False
+        T.reset_caches()
+        assert T.raw_witness(t) is None
+    finally:
+        T.WITNESSES[0] = True
