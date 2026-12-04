@@ -58,6 +58,39 @@ def test_share_rejects(tag, term):
         assert T.STATS['share-witness'] == 1, tag
         assert shares(w['Ts']), tag   # a shared hole is used
 
+# ---- share_template on synthetic skeletons (no traces) ----
+def ap(*xs):
+    t = xs[0]
+    for x in xs[1:]:
+        t = ('app', t, x)
+    return t
+
+def test_share_offset_pair():
+    # two towers over the same (f, b) with heights kappa, kappa + 3: one hole t, the second position f (f (f t))
+    skel = ap('S', ('tow', 'x0', 'S'), ('tow', 'x0', 'S'))
+    Tm = T.share_template(skel, [(2, 5), (3, 6)])
+    assert Tm == (ap('S', 't1', ap('x0', ap('x0', ap('x0', 't1')))), {'t1': ('x0', 'S')})
+
+def test_share_hole_index_above_tower_internal_variable():
+    # x1 occurs only inside the varying tower's layer: the fresh hole must not be t1 (the same Lean var as x1)
+    skel = ap('S', ('tow', 'x1', 'S'), 'x0')
+    Tm = T.share_template(skel, [(2,), (3,)])
+    assert Tm == (ap('S', 't2', 'x0'), {'t2': ('x1', 'S')})
+    assert T.closure([Tm], 0, 10)[1] != 'malformed'
+
+def test_share_constant_position_concretised():
+    # the second tower has height 4 in every row: its chain, not a hole
+    skel = ap('S', ('tow', 'x0', 'S'), ('tow', 'x0', 'S'))
+    Tm = T.share_template(skel, [(2, 4), (3, 4)])
+    assert Tm == (ap('S', 't1', ap('x0', ap('x0', ap('x0', ap('x0', 'S'))))), {'t1': ('x0', 'S')})
+
+def test_share_nested_tower_in_base():
+    # the inner tower (position 1, in the outer's base) varies independently: resolved first, its own hole
+    skel = ap('S', ('tow', 'x0', ('tow', 'x1', 'S')))
+    Tm = T.share_template(skel, [(2, 3), (4, 7)])
+    assert Tm == (ap('S', 't3'), {'t2': ('x1', 'S'), 't3': ('x0', 't2')})
+    assert T.closure([Tm], 0, 10)[1] != 'malformed'
+
 def test_old_modes_first():
     # the countdown engine is closed by an old mode: the share candidates come last and are never the accepted one
     t = C.sym_parse('S S S (S S) (S S) S v1 v5')
@@ -74,6 +107,14 @@ def test_minimise_regression():
     assert r['ok'] and r['route'] == 'templates' and T.check_route('S S (S (S S (S S S)) S (S (S S)))', r)
     for w in r['witnesses']:
         assert T.check_templates(w['Ts'], w['N'])
+        assert not T.check_templates(w['Ts'], w['N'] - 1)   # N is the least closing bound
+
+def test_minimise_bound_after_split():
+    # minimise directly: y 266's third witness has its last match right after a split at step 20, so the largest
+    # matched step count is 20 but the least closing bound is 21; from a loose bound minimise returns 21
+    w = T.certify3('S S (S (S S (S S S)) S (S (S S)))')['witnesses'][2]
+    assert max(T.closure(w['Ts'], i, w['N'])[1][0] for i in range(len(w['Ts']))) == 20
+    assert T.minimise(w['Ts'], w['N'] + 10) == (w['Ts'], 21)
 
 def test_rerun_output_path(tmp_path):
     out = tmp_path / 'r.jsonl'

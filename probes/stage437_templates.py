@@ -26,7 +26,8 @@
 #        python3 probes/stage437_templates.py share-summary
 #              -> the Stage 438 summary of probes/stage438_rerun235.jsonl (committed as probes/stage438_share.out;
 #                 the committed .out also carries a hand-written addendum beyond the printed summary: the RUN and
-#                 CAP paragraphs and the census 12 block)
+#                 CAP paragraphs, and the census 12 block's heading and closing totals / summary lines -- its n=
+#                 lines are raw `census 12` output)
 #        python3 probes/stage437_templates.py emit-examples PATH [--prefix P] [YS...]
 #              -> the Lean instance file (default: the three Y_TEMPLATES; declarations P00, P01, .., default P = yT).
 #                 The committed CombinatorCalculusPlayground/Universality/Sawtooth2Templates.lean was emitted with
@@ -498,15 +499,16 @@ MODES = [('d2', lambda v: len(v) >= 2), ('d3m5', lambda v: len(v) >= 3 and max(v
 def share_template(skel, rows):
     """Template from a skeleton (a window pattern with ('tow', f, b) occurrences, heights forgotten) and its height
     rows (the distinct height tuples of the window states with this skeleton, DFS order as _to_pat_h: tower, then
-    layer, then base), or None when some hole would have height < 2 in some row.  In the sub-engines Stage 437 could
-    not close, towers over the same (layer, base) have heights kappa + c for ONE shared kappa: independent holes lose
-    that link and the set is not closed.  So: a position of constant height is concretised (as pos does); the varying
+    layer, then base; every height >= 2, as _to_pat_h makes them), so every hole has height >= 2 in every row
+    (asserted, unreachable otherwise; see the end of the body).  In the sub-engines Stage 437 could not close, towers
+    over the same (layer, base) have heights kappa + c for ONE shared kappa: independent holes lose that link and the
+    set is not closed.  So: a position of constant height is concretised (as pos does); the varying
     positions are grouped greedily in DFS order into offset classes (i joins the first representative r with h_i - h_r
     constant over rows); one tower hole per (representative, resolved layer, resolved base), of height h_r + o_min
     (o_i = h_i - h_r, o_min the least offset of the key's positions), position i rendered f^(o_i - o_min) t.  A
     repeated hole binds the same subterm (the strict matcher), so the link needs no new rule in the checker.  Hole
-    names t<n> above the shape indices, as name_towers; raises _TooBig beyond TEMPLATE_CAP nodes per walk (tree
-    size), as name_towers."""
+    names t<n> above the shape indices of the whole skeleton (variables inside tower layers and bases included), as
+    name_towers; raises _TooBig beyond TEMPLATE_CAP nodes per walk (tree size), as name_towers."""
     rows = sorted(set(rows))
     r0 = rows[0]
     rep, reps = {}, []
@@ -548,7 +550,9 @@ def share_template(skel, rows):
             else:
                 scan(u[1]); scan(u[2])
     size[0] = 0; scan(pat)
-    shapes = [hole_index(a) for a in atoms_of(pat, set()) if is_hole(a)]
+    # shape indices from the skeleton: atoms_of walks a ('tow', f, b) node's layer and base, but not the f / b of a
+    # ('pend', key, off, f, b) in pat, so a variable occurring only inside a varying tower would be missed there
+    shapes = [hole_index(a) for a in atoms_of(skel, set()) if is_hole(a)]
     nxt, names, tows = [1 + max(shapes, default=-1)], {}, {}
     def res(u):
         tick()
@@ -565,13 +569,15 @@ def share_template(skel, rows):
             v = ('app', f, v)
         return v
     size[0] = 0; core = res(pat)
-    if any(min(r[key[0]] for r in rows) + mins[key] < 2 for key in names):
-        return None
+    # unreachable: a hole's height min_rows h_r + o_min is the least height of one of its positions (the one at
+    # offset o_min), and every varying position is a tower occurrence of height >= 2 (_to_pat_h makes ('tow', f, b)
+    # only for chains with k >= 2)
+    assert all(min(r[key[0]] for r in rows) + mins[key] >= 2 for key in names), "share_template: hole height < 2"
     return core, tows
 
 def _share_window(sk, hs):
     """the share candidate of one parametrisation: one template per skeleton (first-appearance order), distinct; None
-    when a skeleton yields none (low height) or is too large"""
+    when a skeleton's template is too large"""
     groups = {}
     for n in sk:
         groups.setdefault(repr(sk[n]), (sk[n], set()))[1].add(hs[n])
@@ -579,8 +585,6 @@ def _share_window(sk, hs):
     try:
         for skel, rows in groups.values():
             Tm = share_template(skel, rows)
-            if Tm is None:
-                return None
             if Tm not in Ts:
                 Ts.append(Tm)
     except _TooBig:
@@ -1181,7 +1185,7 @@ def example_decls(i, ystr, r, prefix='yT'):
         raise ValueError("certificate witness missing from r['witnesses']")
     lines = [
         f"/-- `{ystr}`: q = {r['q']}, ry = {r['ry']}, sW = {r['sW']}, sH = {r['sH']}, rH = {r['rH']}; route {via}, "
-        f"{len(ws)} template witnesses -/",
+        f"{len(ws)} template {'witness' if len(ws) == 1 else 'witnesses'} -/",
         f"def {n} : Term := {lean_literal(parse(ystr))}",
         f"def {n}sym : STerm := {C.lean_sterm(C.sym_parse(ystr))}",
         f"def {n}l : List STerm := {C.lean_list(r['lsym'], C.lean_sterm)}",
@@ -1273,7 +1277,8 @@ def rerun567(start, listpath=None, out=None):
     out = out or RERUN
     ys = uncovered(12) if listpath == 'recompute' else read_list(listpath or LIST567)
     i437 = {}
-    if listpath not in (None, LIST567) and os.path.abspath(out) != os.path.abspath(RERUN) and os.path.exists(RERUN):
+    if listpath is not None and os.path.abspath(listpath) != os.path.abspath(LIST567) \
+            and os.path.abspath(out) != os.path.abspath(RERUN) and os.path.exists(RERUN):
         for line in open(RERUN):
             r = json.loads(line)
             i437[r['y']] = r['i']
@@ -1368,14 +1373,15 @@ def share_summary(path=RERUN235):
                     "Stage 437's 'fail' rows, stage438_list235.txt, through 12 leaves")
     ok = [json.loads(line) for line in open(path)]
     ok = sorted((r for r in ok if r['status'] == 'ok'), key=lambda r: r['i'])
-    print(f"  certified: {len(ok)}; stage437_rerun567.jsonl 'i' (i437): {sorted(r['i437'] for r in ok)}")
+    print(f"  certified: {len(ok)}; stage437_rerun567.jsonl 'i' (i437): "
+          f"{sorted((r.get('i437') for r in ok), key=lambda v: (v is None, v or 0))}")
     print("  per certified y: the witnesses (|Ts|, N, n0, accepted extractor mode); 'old' = every witness from a")
     print("  Stage 437 mode (pos / d2 / d3m5 / m8), 'share' = every witness from the share mode, 'mixed' = both")
     for r in ok:
-        modes = {w['mode'] == 'share' for w in r['witnesses']}
+        modes = {w.get('mode') == 'share' for w in r['witnesses']}
         kind = 'mixed' if len(modes) == 2 else 'share' if True in modes else 'old'
-        print(f"    i437 {r['i437']:3d} (list i {r['i']:3d}) q={r['q']} via {r['via']} {kind}: "
-              f"{[(w['nT'], w['N'], w['n0'], w['mode']) for w in r['witnesses']]} {r['y']}")
+        print(f"    i437 {r.get('i437', '-')!s:>3} (list i {r['i']:3d}) q={r['q']} via {r['via']} {kind}: "
+              f"{[(w['nT'], w['N'], w['n0'], w.get('mode')) for w in r['witnesses']]} {r['y']}")
     ws = [w for r in ok for w in r['witnesses']]
     for k in ('nT', 'N', 'n0'):
         print(f"  witness {k} range: {min(w[k] for w in ws)}..{max(w[k] for w in ws)} over {len(ws)} witness uses"

@@ -1937,7 +1937,7 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2Shared
 #guard_msgs in #print axioms yT02S
 /-- info: 'yT03S' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms yT03S
--- Stage 438: the 11 class-E trailing arguments y (offset-linked tower heights, certified under the share extractor mode: one shared height hole plus explicit layers), by decide; yS00–yS03 are q = 4 (shift route; yS02 = i437 86 carries the heaviest witness, |Ts| = 3, N = 78, n₀ = 79), yS04–yS10 are q = 2 (direct W-base certificates) (`Universality/Sawtooth2Shared.lean`).
+-- Stage 438: the 11 class-E trailing arguments y (offset-linked tower heights), by decide: seven (i437 109, 203, 235, 237, 266, 267, 268 = yS04–yS10) with witnesses from the share extractor mode (one shared height hole plus explicit layers; five also use one pos witness), four (i437 20, 22, 86, 92 = yS00–yS03) by the template-cap raise (80 → 120) with old pos-mode witnesses; yS00–yS03 are q = 4 (shift route; yS02 = i437 86 carries the heaviest witness, |Ts| = 3, N = 78, n₀ = 79), yS04–yS10 are q = 2 (direct W-base certificates) (`Universality/Sawtooth2Shared.lean`).
 /-- info: 'yS00S' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms yS00S
 /-- info: 'yS01S' depends on axioms: [propext, Quot.sound] -/
