@@ -59,3 +59,28 @@ theorem twinX₁as_length : twinX₁as.length = 22 := by decide
 theorem twinX₂as_length : twinX₂as.length = 13 := by decide
 theorem twinX₁as_item : twinX₁as[16]? = some twinX₁item := by decide
 theorem twinX₂as_item : twinX₂as[7]? = some twinX₂item := by decide
+
+-- ## The exposure normal forms
+
+/-- The exposed normal form of `twin₁`: `S (S S twin₁) (S (S S twin₁))`. -/
+def expo₁ : Term := app (app S (app (app S S) twin₁)) (app S (app (app S S) twin₁))
+
+/-- The exposed normal form of `twin₂`: `S (S S twin₂) (S (S S twin₂))`. -/
+def expo₂ : Term := app (app S (app (app S S) twin₂)) (app S (app (app S S) twin₂))
+
+theorem expo_nf₁ : NormalForm expo₁ := stepOnce_none_normal rfl
+
+theorem expo_nf₂ : NormalForm expo₂ := stepOnce_none_normal rfl
+
+theorem expo_ne : expo₁ ≠ expo₂ := by decide
+
+/-- **The exposed normal forms are not convertible** (distinct normal forms, confluence). -/
+theorem expo_not_joinable : ¬ Joinable expo₁ expo₂ := fun h =>
+  expo_ne (expo_nf₂.steps_eq (h.steps_nf (Steps.refl _) expo_nf₁))
+
+/-- `twin₁`'s exposure item (closed) is `S S S (S S twin₁)`, one step from `expo₁`, under every instantiation. -/
+theorem item₁_steps (σ : Nat → Term) : subst σ twinX₁item ⟶* expo₁ :=
+  Steps.single (Step.S_red S S (app (app S S) twin₁))
+
+/-- `twin₂`'s exposure item (closed) is `expo₂` itself, under every instantiation. -/
+theorem item₂_eq (σ : Nat → Term) : subst σ twinX₂item = expo₂ := rfl
