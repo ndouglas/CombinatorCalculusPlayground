@@ -9882,3 +9882,35 @@ separation stands; `stage425_pairs16w40_4m.out`).
   RTA #97, C30, C31, C32 open.
 - Commits (`twins`): `2d2d56b` design; `7258b9d`, `9dfeafa`, `426132e` Twins.lean; `a8b7835` probe. Write-up: notes
   §35 (marker in §34), CONJECTURES, STATUS, spec Status, `Twins.lean` header.
+
+## 2026-12-04 — Stage 443: twin separation (the first machine-checked separation of a family with unbounded INF-agreement depth; H8 C31 evidence)
+
+- Design `docs/superpowers/specs/2026-12-04-twin-sep-design.md` (the (G7) spike §B–§C; the (H8) C31 search committed
+  verbatim as `docs/rta97-h8-spike-2026-12-04.md`; prototypes under `probes/prototypes/stage443/`; Python-only
+  scratch). Branch `twin-sep` on `main` f4364dc. Why: C30 needs finite separations through arbitrarily deep INF
+  agreement; G7 measured the first natural family with unbounded agreement depth (the sawtooth on the P1 twins, depth
+  `b + 3 + [j = 0]`), and nothing of that kind had been machine-checked.
+- Probe (Task 1): `probes/stage443_twinsep.py`, `test_stage443_twinsep.py` (10 tests, 2.3 s, 98 MB),
+  `stage443_chain.out`. The chain derived and checked on real terms for `j ≤ 3`, `b ≤ 6` (28 pairs, 214,298 real head
+  steps): `q = 3`, `sW = 2` for both twins (`ry` 5 / 3); reset → round → peel slot 2 → `b'` × (W-round, peel slot 2) →
+  W-base → peel 0 → exposure. Finding: the W-base item `y (S S y) Z` is head-divergent (no closed-form round); its
+  `NoHnf` needs a Stage 437 template witness (n₀ 54 / 34, 22 / 13 items); the exposure is the item 5 from the end
+  (aligned index 7, positions 16 / 7), the only one normalising to `S (S S y) (S (S S y))`. Counting convention pinned:
+  peel + expose entries `b + 3 + [j = 0]` (= G7's depth), all entries `2b + 6 + 3[j = 0]`. Fix round: the eKind
+  literals (engine, items, item) emitted; closedness guard walks the tree.
+- Lean (Task 2): `Universality/TwinSep.lean` (≈ 160 lines, 1.6 s incl. `decide`): `twinR₁`, `twinR₂` (`Layer2Round … 3`
+  by `decide`), `twinXᵢ_eKind` (`decide`), `expo_not_joinable`, `expose_not_joinable`, `twin_round_peel`,
+  `saw2W_twin_sep` (induction on `m`, `Zᵢ` fixed), `saw2F_twin_sep` for ALL `j`, `b` (no fallback). Pins in `Audit.lean`:
+  `expose_not_joinable`, `saw2W_twin_sep`, `saw2F_twin_sep`, all `[propext, Quot.sound]`.
+- Write-up (Task 3): notes §36 (marker in §35); CONJECTURES (Stage 443 entry with the H8 C31 evidence; a pointer at the
+  C31 registration; C32 unchanged, the family noted as its first kernel-checked data point); STATUS; spec Status with
+  the correction (the exposure is not a direct head reduction of `y (S S y) Z`); comment-only edits in `TwinSep.lean`
+  (header: "a C30 instance family — not C30, not C32"; `expose_not_joinable` docstring: "symbolic head steps (`n₀`)").
+- H8 (scratch): 222,980,814 (u, t) pairs from 4,092 terms ≤ 11 + 3,183 sampled at 12, 400 head steps; survivors
+  232,562 / 309,315 (d3), 31,338 / 6 (d4), 18,790 / 0 (d5), 0 / 0 (d6); joins 0; literal hits 0; near misses from two
+  11-leaf terms, spine prefixes, separated at depth 6; newly covered: no convertible spine prefix within 400 head steps,
+  no size bound; join stage weak (30/30 head, 4/28 internal); 13 leaves on lefford ≈ 8–9 CPU-h.
+- Queue (replaces Stage 442's): C32's needs (residual tracking, the "held forever" idea); `round:Whead` / `slots:noH`;
+  the H8 13-leaf run on lefford. Deprioritised as before. RTA #97, C30, C31, C32 open.
+- Commits (`twin-sep`): `6b1ed03` design + H8 report; `f2a00dd`, `0606377` probe; `54807b6`, `2451073`, `5a64517`
+  TwinSep.lean + Audit. Write-up: notes §36, CONJECTURES, STATUS, LAB_NOTEBOOK, spec Status, `TwinSep.lean` comments.

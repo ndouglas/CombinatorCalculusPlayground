@@ -1,6 +1,10 @@
 # Stage 443: twin separation in the 2-leaf sawtooth — the first family with unbounded INF-agreement depth proved non-convertible (design)
 
-Status: proposed (branch `twin-sep` on `main` f4364dc). Written by the controller under the Stage 433 autonomy ruling
+Status: implemented (Stage 443, branch `twin-sep` on `main` f4364dc; Tasks 1–3 done; `saw2F_twin_sep` proved for ALL `j`, `b`,
+no fallback; write-up notes §36; H8 recorded as C31 evidence; C32 unchanged). CORRECTION: "The mathematics as decided"
+and Goal 1 assume the W(0) item `y (S S y) Z` exposes `S (S S y) (S (S S y))` by head reduction; it does not — the item
+is head-divergent with no closed-form round, its `NoHnf` needs a Stage 437 template witness (`eKind_sound`; n₀ 54 / 34),
+and the exposure is its stream item 5 from the end (aligned index 7 of 22 / 13 items). Written by the controller under the Stage 433 autonomy ruling
 and the user's standing instructions ("always merge when done"). Sources: the (G7) spike (`docs/rta97-g7-spike-2026-12-04.md`
 §B the sawtooth exposure-depth law, §C the Lean plan for "Stage 443"), the (H8) C31 search (`docs/rta97-h8-spike-2026-12-04.md`,
 committed by this stage; scripts under `probes/prototypes/stage443/`), and Stage 442's `Universality/Twins.lean`.

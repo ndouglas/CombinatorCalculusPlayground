@@ -6,6 +6,7 @@
 -- (`expose_not_joinable`: a template-witnessed head reduction of `twinᵢ (S S twinᵢ) Z` to a divergent engine, whose
 -- aligned items at index 7 normalise to the distinct normal forms `S (S S twinᵢ) (S (S S twinᵢ))`). Each peel is
 -- `joinable_aligned` under a head-divergent head. The literals below are emitted by the probe and checked by `decide`.
+-- It is a C30 instance family — not C30, not C32: one pair family, separated at an unbounded INF depth.
 import CombinatorCalculusPlayground.Universality.Twins
 import CombinatorCalculusPlayground.Universality.Certificates
 
@@ -88,8 +89,9 @@ theorem item₂_eq (σ : Nat → Term) : subst σ twinX₂item = expo₂ := rfl
 -- ## The exposure
 
 /-- **The exposure**: for K-free `Z₁`, `Z₂`, the W-base items `twinᵢ (S S twinᵢ) Zᵢ` are never convertible. Both
-head-reduce (`eKind_sound` at `σ := fun _ => Zᵢ`, 54 / 34 steps) to divergent engines under 22 / 13 items; peeling
-aligns the last 13 of each, and the aligned items at index 7 (positions 16 / 7, closed) normalise to `expo₁`, `expo₂`. -/
+head-reduce (`eKind_sound` at `σ := fun _ => Zᵢ`, 54 / 34 symbolic head steps (`n₀`)) to divergent engines under
+22 / 13 items; peeling aligns the last 13 of each, and the aligned items at index 7 (positions 16 / 7, closed)
+normalise to `expo₁`, `expo₂`. -/
 theorem expose_not_joinable (Z₁ Z₂ : Term) (hK₁ : KFree Z₁) (hK₂ : KFree Z₂) :
     ¬ Joinable (app (app twin₁ (app (app S S) twin₁)) Z₁) (app (app twin₂ (app (app S S) twin₂)) Z₂) := by
   intro h

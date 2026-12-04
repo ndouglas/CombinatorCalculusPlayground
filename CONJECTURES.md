@@ -10642,6 +10642,8 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    them (the operator chain `X ⟶* X' ⟶* X'' ⟶* ⋯` is itself an infinite reduction, so its labels are unbounded).
  · RTA #97 and C30 remain open. Registered: **C31 (no reduct-spiral in S)** — no S-term reduces to a term containing a
    term convertible with itself as a proper subterm. C31 ⟹ the descent of C30 counterexamples never recurs.
+   (Evidence added Stage 443, H8, scratch: no convertible spine-prefix spiral within 400 head steps for all 4,092
+   head-divergent terms ≤ 11 leaves and 3,183 sampled at 12; 222,980,814 pairs screened, 0 survive depth 6, 0 joins.)
  · **Theorem A (Stage 416, paper-level modulo BEKW Theorem 14): no S-term has infinitary normal form `n^ω`** — no
    head-divergent S-term has a permanent stream whose items all normalize to one normal form `n`. Proof (notes §10):
    an `r = 0` engine would make `a₂ n ⟶* n` (`fixedPoint_not_normalizing`, machine-checked); with `r ≥ 1` the bottom
@@ -11280,3 +11282,57 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    unbounded INF-agreement depth; proof plan G7 §C); the exposure lemma's infrastructure (residual tracking); the
    Stage 441 engineering queue (`Layer2Slots.of_conv`, `EWitness.pre`, 13 leaves) explicitly deprioritised (≈ 0
    toward RTA #97, F6 §D). Notes §35.
+
+### Stage 443: TWIN SEPARATION — THE FIRST MACHINE-CHECKED SEPARATION OF A FAMILY WITH UNBOUNDED INF-AGREEMENT DEPTH; C31 EVIDENCE FROM THE (H8) SEARCH
+
+ · Sources: the (G7) spike §B–§C (the sawtooth exposure law and the Lean plan), the (H8) C31 search
+   (`docs/rta97-h8-spike-2026-12-04.md`, committed verbatim; scripts under `probes/prototypes/stage443/`), the probe
+   `probes/stage443_twinsep.py` (+ `stage443_chain.out`). Every figure below that is not a named theorem is
+   **Python-only scratch** (H8, G7, or the Stage 443 probe), not kernel-checked.
+ · **THEOREMS** (`Universality/TwinSep.lean`; Stage 443 pins in `Audit.lean`, all `[propext, Quot.sound]`; no
+   `sorry`, `native_decide`, `Classical`):
+   - **`saw2F_twin_sep (j b : Nat) : ¬ Joinable (saw2F j b twin₁) (saw2F j b twin₂)`** for ALL `j`, `b`: the
+     2-leaf-layer sawtooth engines on the P1 twins are never convertible, although `twinᵢ a` join for every `a`;
+   - **`saw2W_twin_sep`**: for `NoHnf`, `KFree` `Z₁`, `Z₂`, `∀ m, ¬ Joinable (saw2W m twin₁ Z₁) (saw2W m twin₂ Z₂)`
+     (the countdown, induction on `m` with the engines fixed; the proof's only induction);
+   - **`expose_not_joinable`**: for `KFree` `Z₁`, `Z₂`, `¬ Joinable (twin₁ (S S twin₁) Z₁) (twin₂ (S S twin₂) Z₂)`.
+   Also: `twinR₁`, `twinR₂` (`Layer2Round twinᵢ (lOf twinLᵢ) 3` by `decide` via `Layer2Round.ofSym`), `twin_round_peel`,
+   `expo_not_joinable`. ≈ 160 lines, 1.6 s including every `decide`; the ruled fallback (`b ≤ 3`) was not needed.
+ · METHOD (the peel chain; derived and checked on real terms by the probe for `j ≤ 3`, `b ≤ 6`): reset (`j = 0`:
+   `F(0, b) → F(b+2, b+1)`) → round (`saw2F_round`; `q = 3`, W-slot `sW = 2` for both twins, `ry` 5 / 3) → peel slot 2
+   → countdown of `b' = b + [j = 0]` W-rounds, each peeling slot 2 → `saw2W_zero` → peel slot 0 → the W-base item
+   `twinᵢ (S S twinᵢ) Zᵢ`, head-divergent by a Stage 437 **template witness** (`eKind_sound`, generic in `Z`; n₀ = 54 /
+   34 symbolic head steps, 22 / 13 items) → aligned index 7 (5 from the end; positions 16 / 7) → the exposure item
+   normalises to `S (S S twinᵢ) (S (S S twinᵢ))`: distinct normal forms. Peel + expose steps = **`b + 3 + [j = 0]`**
+   (= G7's INF separation depth; full entry count `2b + 6 + 3[j = 0]`; both pinned by the probe's tests).
+ · CORRECTION to the Stage 443 design: it assumed `y (S S y) Z` exposes the normal form by head reduction. Wrong: the
+   item is head-divergent with no closed-form round; the exposure is five items from the bottom of its stream, after
+   54 / 34 symbolic head steps, and needs the template machinery.
+ · MEANING: the INF agreement depth of the family, `b + 3 + [j = 0]` (G7, scratch), is unbounded, and each member is
+   separated by a finite chain: the first machine-checked separation of a family with unbounded INF-agreement depth. It
+   is a **C30 instance family**, not C30 (one pair family, fixed twins, one engine family), and **not C32**: it realises
+   branch (b) of C32 for this family only (the twin is exposed at a finite depth, as E2 `S S □`); it bounds nothing in
+   general. C32 is UNCHANGED (statement and status); the family is its first kernel-checked data point.
+ · **C31 EVIDENCE (H8; scratch, Python-only, twin-independent).** All 4,092 head-divergent S-terms ≤ 11 leaves and
+   3,183 (every 4th) of the 12,730 at 12 leaves; 400 head steps each; 2.92 M head reducts; **222,980,814 (u, t) pairs**
+   (u a proper subterm of a head reduct) screened by INF-type filters that discard only on hnf-vs-divergent, hnf-arity
+   mismatch or distinct literal normal forms (sound by confluence, standardisation and block permanence, provided
+   "divergent" — tested to 600 head steps — is right; a rare wrong discard is possible in principle; 0 wrong discards
+   on ≈ 130k convertible test pairs and planted controls). Survivors ≤ 11 / 12-sample: 232,562 / 309,315 after depth 3,
+   31,338 / 6 after depth 4, 18,790 / 0 after depth 5, **0 / 0 after depth 6**; joins 0; literal hits (u equal to an
+   earlier reduct, Theorem 14's case) 0. Near misses: depth 5 only from the two 11-leaf terms
+   `S (S (S S (S S))) (S (S S)) (S S)` and `S (S (S S S S)) (S (S S)) (S S)`, spine prefixes of a reduct (the
+   self-prefixing shape), all separated at depth 6. NEWLY COVERED: for these terms no reduct reached within 400 head
+   steps has a spine prefix **convertible** with t, with **no size bound** on u (reducts reach 1.5·10¹¹ leaves) — the
+   Stage 416 census tested literal membership among reducts ≤ |t| + 16 / + 24 leaves. Not covered: item interiors
+   (only literal subterms of head reducts inside arguments), > 12 leaves, 3/4 of 12 leaves, head depth > 400. The join
+   stage is weak (30/30 planted head reducts, 4/28 internal) and was never exercised. 13 leaves on lefford [E]: ≈ 50k
+   terms, 8–9 CPU-h, 20–30 min on 32 workers, needs a `poolguard.Pool` wrapper; peak 287 MB per process. C31 OPEN.
+ · Probe `probes/stage443_twinsep.py` (+ `test_stage443_twinsep.py`, 10 tests, 98 MB): the chain on real terms (every
+   head reduction, peel index and final normal form checked), the Lean literals emitted (round data, the exposure's
+   `eKind` engine / items / item).
+ · Scope: **proved** — `saw2F_twin_sep`, `saw2W_twin_sep`, `expose_not_joinable` for P1; **conjectured** — C30, C31,
+   C32 (unchanged). RTA #97, C30, C31 and C32 open. Next-stage queue (2026-12-04, replaces Stage 442's): C32's needs
+   (residual tracking; an idea for the "held forever" exclusion — the twin family's finite chains are the data point);
+   the `round:Whead` / `slots:noH` engine families; the H8 13-leaf run on lefford; deprioritised as before
+   (`Layer2Slots.of_conv`, `EWitness.pre`, the 13-leaf `y`-census). Notes §36.
