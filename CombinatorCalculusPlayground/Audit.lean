@@ -35,6 +35,7 @@ import CombinatorCalculusPlayground.Universality.TemplatesCtx
 import CombinatorCalculusPlayground.Universality.Sawtooth2Ctx
 import CombinatorCalculusPlayground.Universality.Sawtooth2Unfold
 import CombinatorCalculusPlayground.Universality.Twins
+import CombinatorCalculusPlayground.Universality.TwinSep
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -2065,3 +2066,14 @@ import CombinatorCalculusPlayground.Universality.Twins
 #guard_msgs in #print axioms twin_ne
 /-- info: 'twin_fill_joinable' depends on axioms: [propext] -/
 #guard_msgs in #print axioms twin_fill_joinable
+-- Stage 443: twin separation in the 2-leaf sawtooth — F(j, b, twin₁) and F(j, b, twin₂) are never convertible, for all
+-- j, b, although the twins join under every application: the reset (j = 0), one round, the W-countdown (induction on m,
+-- a slot-2 peel per W-round), the W-base slot-0 peel, and the exposure (eKind template witnesses, 54 / 34 head steps to
+-- divergent engines under 22 / 13 items; the aligned items at index 7 normalise to the distinct normal forms
+-- S (S S twinᵢ) (S (S S twinᵢ))) (`Universality/TwinSep.lean`).
+/-- info: 'expose_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms expose_not_joinable
+/-- info: 'saw2W_twin_sep' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms saw2W_twin_sep
+/-- info: 'saw2F_twin_sep' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms saw2F_twin_sep

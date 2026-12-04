@@ -84,3 +84,78 @@ theorem item₁_steps (σ : Nat → Term) : subst σ twinX₁item ⟶* expo₁ :
 
 /-- `twin₂`'s exposure item (closed) is `expo₂` itself, under every instantiation. -/
 theorem item₂_eq (σ : Nat → Term) : subst σ twinX₂item = expo₂ := rfl
+
+-- ## The exposure
+
+/-- **The exposure**: for K-free `Z₁`, `Z₂`, the W-base items `twinᵢ (S S twinᵢ) Zᵢ` are never convertible. Both
+head-reduce (`eKind_sound` at `σ := fun _ => Zᵢ`, 54 / 34 steps) to divergent engines under 22 / 13 items; peeling
+aligns the last 13 of each, and the aligned items at index 7 (positions 16 / 7, closed) normalise to `expo₁`, `expo₂`. -/
+theorem expose_not_joinable (Z₁ Z₂ : Term) (hK₁ : KFree Z₁) (hK₂ : KFree Z₂) :
+    ¬ Joinable (app (app twin₁ (app (app S S) twin₁)) Z₁) (app (app twin₂ (app (app S S) twin₂)) Z₂) := by
+  intro h
+  have hs₁ : subst (fun _ => Z₁) twinX₁sym = app (app twin₁ (app (app S S) twin₁)) Z₁ := rfl
+  have hs₂ : subst (fun _ => Z₂) twinX₂sym = app (app twin₂ (app (app S S) twin₂)) Z₂ := rfl
+  have hk₁ : KFree (subst (fun _ => Z₁) twinX₁sym) :=
+    hs₁ ▸ KFree.app (KFree.app twinR₁.kfree (KFree.app (KFree.app KFree.S KFree.S) twinR₁.kfree)) hK₁
+  have hk₂ : KFree (subst (fun _ => Z₂) twinX₂sym) :=
+    hs₂ ▸ KFree.app (KFree.app twinR₂.kfree (KFree.app (KFree.app KFree.S KFree.S) twinR₂.kfree)) hK₂
+  obtain ⟨hh₁, hn₁⟩ := eKind_sound twinX₁_eKind hk₁
+  obtain ⟨hh₂, hn₂⟩ := eKind_sound twinX₂_eKind hk₂
+  rw [hs₁] at hh₁
+  rw [hs₂] at hh₂
+  have hj := joinable_aligned hn₁ hn₂ (Joinable.of_headSteps h hh₁ hh₂) (i := 7)
+    (by simp only [List.length_map, twinX₁as_length, twinX₂as_length]; decide)
+  simp only [List.length_map, twinX₁as_length, twinX₂as_length, List.getD_eq_getElem?_getD,
+    List.getElem?_drop, List.getElem?_map] at hj
+  rw [show 22 - min 22 13 + 7 = 16 from rfl, show 13 - min 22 13 + 7 = 7 from rfl, twinX₁as_item,
+    twinX₂as_item] at hj
+  simp only [Option.map_some, Option.getD_some, item₂_eq] at hj
+  exact expo_not_joinable ((Joinable.of_steps (item₁_steps _)).symm.trans hj)
+
+-- ## The countdown and the separation
+
+/-- Peeling slot `sW = 2` of a twin round: under head-divergent `Z₁`, `Z₂`, convertible rounds have convertible
+W-slots. -/
+theorem twin_round_peel {Z₁ Z₂ W₁ W₂ : Term} (hN₁ : NoHnf Z₁) (hN₂ : NoHnf Z₂)
+    (h : Joinable (apps Z₁ (lOf twinL₁ Z₁ W₁)) (apps Z₂ (lOf twinL₂ Z₂ W₂))) : Joinable W₁ W₂ := by
+  have hj := joinable_aligned hN₁ hN₂ h (i := 2)
+    (by simp only [twinR₁.length, twinR₂.length]; decide)
+  simp only [twinR₁.length, twinR₂.length, Nat.min_self, Nat.sub_self, List.drop_zero] at hj
+  have hw₁ : (lOf twinL₁ Z₁ W₁).getD 2 S = W₁ := twinR₁.wslot Z₁ W₁
+  have hw₂ : (lOf twinL₂ Z₂ W₂).getD 2 S = W₂ := twinR₂.wslot Z₂ W₂
+  rwa [hw₁, hw₂] at hj
+
+/-- **The countdown**: for head-divergent K-free `Z₁`, `Z₂`, the W-terms `W(m, twinᵢ, Zᵢ)` are never convertible.
+Induction on `m` with `Zᵢ` fixed: a W-round (`saw2W_succ`) and a slot-2 peel lower `m`; at `m = 0` the W-base
+(`saw2W_zero`) and a slot-0 peel expose `twinᵢ (S S twinᵢ) Zᵢ` (`expose_not_joinable`). -/
+theorem saw2W_twin_sep (Z₁ Z₂ : Term) (hN₁ : NoHnf Z₁) (hN₂ : NoHnf Z₂) (hK₁ : KFree Z₁) (hK₂ : KFree Z₂) :
+    ∀ m, ¬ Joinable (saw2W m twin₁ Z₁) (saw2W m twin₂ Z₂) := by
+  intro m
+  induction m with
+  | zero =>
+    intro h
+    have hj := joinable_aligned hN₁ hN₂
+      (Joinable.of_headSteps h (saw2W_zero twin₁ Z₁) (saw2W_zero twin₂ Z₂)) (i := 0) (by simp)
+    exact expose_not_joinable Z₁ Z₂ hK₁ hK₂ hj
+  | succ m ih =>
+    intro h
+    exact ih (twin_round_peel hN₁ hN₂
+      (Joinable.of_headSteps h (saw2W_succ twinR₁ m Z₁) (saw2W_succ twinR₂ m Z₂)))
+
+/-- **Twin separation**: the sawtooth engines `F(j, b, twin₁)` and `F(j, b, twin₂)` are never convertible, although
+`twin₁ a` and `twin₂ a` join for every `a` (`twin_app_joinable`). The reset (`j = 0`), one round and a slot-2 peel
+reach the W-countdown `saw2W_twin_sep` at `Zᵢ = F(j', b', twinᵢ)` (head-divergent, K-free): a peel chain of length
+`b + 3 + [j = 0]`. -/
+theorem saw2F_twin_sep (j b : Nat) : ¬ Joinable (saw2F j b twin₁) (saw2F j b twin₂) := by
+  have round : ∀ j b, ¬ Joinable (saw2F (j+1) b twin₁) (saw2F (j+1) b twin₂) := by
+    intro j b h
+    exact saw2W_twin_sep _ _ (saw2F_noHnf twinR₁ j b) (saw2F_noHnf twinR₂ j b)
+      (saw2F_kfree j b twinR₁.kfree) (saw2F_kfree j b twinR₂.kfree) b
+      (twin_round_peel (saw2F_noHnf twinR₁ j b) (saw2F_noHnf twinR₂ j b)
+        (Joinable.of_headSteps h (saw2F_round twinR₁ j b) (saw2F_round twinR₂ j b)))
+  cases j with
+  | zero =>
+    intro h
+    exact round (b+1) (b+1) (Joinable.of_headSteps h (.tail (saw2F_reset b twin₁) (.refl _))
+      (.tail (saw2F_reset b twin₂) (.refl _)))
+  | succ j => exact round j b
