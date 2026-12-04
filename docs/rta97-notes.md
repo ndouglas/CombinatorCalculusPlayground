@@ -2625,7 +2625,8 @@ Stage 444 probe), never kernel-checked.
 
 **(1) The question.** C32 (§35) has a general form: a residual of an inert subterm that is never applied cannot stay
 in the operator (non-permanent) part of a head-divergent term forever; it reaches a permanent item. Stage 442 recorded
-that no proof idea existed for this "held forever" exclusion. I9 found one, and this stage proves it at level 1.
+that no proof idea existed for this "held forever" exclusion. I9 found one, and this stage proves it at level 1,
+for the occurrence as a whole (some copy reaches an item; scope: see (5)).
 
 **(2) Marked terms.** Fix a K-free `y` (any one; the twins are an instance). A marked term is a `Ctx` `C` (`hole | S |
 app`, `Twins.lean`) whose holes are the residuals of an occurrence of `y`; the real term is `fill C y`.

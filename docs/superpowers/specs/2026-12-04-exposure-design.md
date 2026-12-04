@@ -18,7 +18,8 @@ infrastructure plan are what this stage formalises. Every figure quoted is Pytho
 
 C32 (CONJECTURES, Stage 442) is the twin rigidity / exposure conjecture; its general form says: *a residual of an inert
 subterm that is never applied cannot stay in the non-permanent (operator) part of a head-divergent term forever — it
-reaches a permanent item*. CONJECTURES recorded that "no proof idea exists yet" for the "held forever" exclusion. The I9
+reaches a permanent item* (this stage proves it at level 1 for the occurrence as a whole: some copy reaches an item;
+see Status). CONJECTURES recorded that "no proof idea exists yet" for the "held forever" exclusion. The I9
 reconnaissance found the idea and tested it: along the head reduction of any K-free head-divergent term, root steps recur
 (suffix minima of the spine length are attained); at a root step `S p q b · c₁ ⋯ c_B` the unapplied residuals outside the
 permanent items lie in `{p, q, b}`; a root step whose predecessor is not a root step comes from `S S y z → S z (y z)`
