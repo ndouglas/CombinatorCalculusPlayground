@@ -134,6 +134,12 @@ def test_earlier_routes_kept():
         r = T.certify3(y)
         assert (r['via'], len(r['witnesses'])) == (via, nwit), y
         assert T.check_route(y, r), y
+    # i437 142 (Stage 440 via direct with 2 witnesses, a ctx and a plain one, found only in the ctx pass): closedE runs
+    # after BOTH passes
+    y = 'S S (S S S (S (S S S) S) S)'
+    T.reset_caches()
+    r = T.certify3(y)
+    assert r['via'] == 'direct' and [w.get('kind', 'plain') for w in r['witnesses']] == ['ctx', 'plain']
 
 def test_witness_free_first():
     # i437 293: the witness-free certificate wins over peel 1 (unfoldEL (peel 1 (epeel 0 (ehnfVsDiv ..) ..)))

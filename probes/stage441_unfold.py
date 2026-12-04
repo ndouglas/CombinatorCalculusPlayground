@@ -20,7 +20,7 @@
 # the result re-checked by check_cert_e.  Search-only memos (capped): sKind per term (per call), and the largest
 # failed depth per hash of (tab, x, xp) (per pass; failure is monotone in depth; a hash collision can only prune,
 # never accept -- the checker re-checks).  NODE_BUDGET bounds one pass (a failing y at depth 12 costs ~130-140k
-# nodes, 1-6 s); exhaustion counts as no certificate from that pass (STATS['closedE-budget']).
+# nodes, 1.4-5.5 s); exhaustion counts as no certificate from that pass (STATS['closedE-budget']).
 # Usage: imported by probes/stage437_templates.py (route closedE, check_route, census-e) and the tests
 # probes/test_stage441_unfold.py.
 import os, sys
@@ -180,7 +180,7 @@ def _eng_unfolds(D, q, ysym, lsym, tab, x, xp, kx, ky, depth):
 
 SKIND_CAP = 50_000              # entries of the search's sKind memo (cleared when full and per find_cert_e)
 FAIL_CAP = 500_000              # entries of the search's failure memo (likewise)
-NODE_BUDGET = 500_000           # search_e nodes per find_cert_e call (None: unbounded); the 15 need <= 18,853
+NODE_BUDGET = 500_000           # search_e nodes per find_cert_e call (None: unbounded); the 15 need <= 22,324
 _SK, _FAIL, _NODES = {}, {}, [0]
 _WIT_ON = [True]                # the witness rules in this pass of find_cert_e (pass 1: off)
 
