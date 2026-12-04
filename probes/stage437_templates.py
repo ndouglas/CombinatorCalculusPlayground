@@ -99,6 +99,12 @@
 # carry 'eunf' (engine unfolds) and 'eunf_branch' (the most on one branch); WITNESSES (census-e); run as a script,
 # the module aliases itself as stage437_templates so stage440_ctx / stage441_unfold share its state.  Stage 441:
 # rerun567 0 probes/stage441_list15.txt probes/stage441_rerun15.jsonl re-runs the 15 y Stage 440 left uncovered.
+# Stage 441: CombinatorCalculusPlayground/Universality/Sawtooth2Unfold.lean was emitted with --prefix yU (no
+# --ewitness: every certificate is witness-free, so no witness is rendered and the flag changes nothing) and the 15
+# lines of probes/stage441_list15.txt, in that order (yU00 .. yU14 = i437 71, 72, 73, 74, 80, 81, 82, 83, 107, 108,
+# 140, 161, 293, 341, 432), i.e. emit-examples PATH --prefix yU "$(sed -n 1p ...)" ... "$(sed -n 15p ...)"; then the
+# header comment edited (Stage 441 / route closedE) and two mutant checkCertE examples appended by hand (yU00cert
+# with its first leaf hnfVsDiv -> arity; the intact yU00cert at fuel 9, one below its depth 10).
 import os, sys, collections, json, random, signal, time, resource
 os.environ.setdefault("HC_LZ_ITEMS", "12"); os.environ.setdefault("HC_LZ_HORIZON", "120")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

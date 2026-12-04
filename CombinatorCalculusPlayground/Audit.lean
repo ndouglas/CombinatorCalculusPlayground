@@ -33,6 +33,7 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2Shared
 import CombinatorCalculusPlayground.Universality.Sawtooth2Closed
 import CombinatorCalculusPlayground.Universality.TemplatesCtx
 import CombinatorCalculusPlayground.Universality.Sawtooth2Ctx
+import CombinatorCalculusPlayground.Universality.Sawtooth2Unfold
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -2022,3 +2023,34 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2Ctx
 #guard_msgs in #print axioms Layer2Slots.ofCertE
 /-- info: 'Layer2Slots.ofCertED' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Layer2Slots.ofCertED
+-- Stage 441 (part 2): the 15 trailing arguments no Stage 434-440 route certifies, by decide via Layer2Slots.ofCertE (checkCertE under [.eng, .eng], fuel fuelE; every certificate witness-free): yU00 .. yU14 = i437 71, 72, 73, 74, 80, 81, 82, 83, 107, 108 (q = 3, depth 10), 140, 161, 293 (q = 2, depth 4), 341, 432 (q = 2, depth 3) (`Universality/Sawtooth2Unfold.lean`).
+/-- info: 'yU00S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yU00S
+/-- info: 'yU01S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yU01S
+/-- info: 'yU02S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yU02S
+/-- info: 'yU03S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yU03S
+/-- info: 'yU04S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yU04S
+/-- info: 'yU05S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yU05S
+/-- info: 'yU06S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yU06S
+/-- info: 'yU07S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yU07S
+/-- info: 'yU08S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yU08S
+/-- info: 'yU09S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yU09S
+/-- info: 'yU10S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yU10S
+/-- info: 'yU11S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yU11S
+/-- info: 'yU12S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yU12S
+/-- info: 'yU13S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yU13S
+/-- info: 'yU14S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yU14S
