@@ -2008,3 +2008,17 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2Ctx
 #guard_msgs in #print axioms yX02S
 /-- info: 'yX03S' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms yX03S
+-- Stage 441 (part 1): engine unfolding — checkCertE reads the atoms through a growing table of kinds (AKind: an engine
+-- saw2F j b y with b ≥ 1, or a W-term saw2W m y Z_e over an engine atom e, m ≥ 1 when pos); engine atoms unfold by the
+-- round (unfoldEL/unfoldER: saw2F_round_any, fresh engine and W(b₁ ≥ 1) atoms appended at tab.length, tab.length + 1),
+-- W-atoms by saw2W_succ / saw2W_zero (wAltsE: every alternative refuted, the fresh atom appended); sound for EVERY
+-- valuation admissible for the table (Adm), the table and valuation quantified inside the induction on the
+-- certificate size, the invariant "every hole below tab.length" making the fresh atoms invisible to both sides;
+-- Layer2Slots.ofCertE(D) at the table [.eng, .eng] (the engine valuation σc y 1 1 Z Z'). checkCert refuses the two
+-- new constructors; its existing cases and checkCert_sound* are unchanged (`Universality/Certificates.lean`).
+/-- info: 'checkCertE_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms checkCertE_sound
+/-- info: 'Layer2Slots.ofCertE' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Layer2Slots.ofCertE
+/-- info: 'Layer2Slots.ofCertED' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Layer2Slots.ofCertED
