@@ -32,6 +32,7 @@ import CombinatorCalculusPlayground.Universality.Sawtooth2Templates
 import CombinatorCalculusPlayground.Universality.Sawtooth2Shared
 import CombinatorCalculusPlayground.Universality.Sawtooth2Closed
 import CombinatorCalculusPlayground.Universality.TemplatesCtx
+import CombinatorCalculusPlayground.Universality.Sawtooth2Ctx
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -1987,3 +1988,22 @@ import CombinatorCalculusPlayground.Universality.TemplatesCtx
 #guard_msgs in #print axioms inst_splitC
 /-- info: 'subst_plug' depends on axioms: [propext] -/
 #guard_msgs in #print axioms subst_plug
+-- Stage 440 (part 2): witnesses are EWitness (plain | ctx); eKind dispatches to checkTemplates or checkTemplatesC. The
+-- statements of eKind_sound, cert_ehnfVsDiv_sound and cert_epeel_sound are unchanged (the witness type is now
+-- EWitness, the Stage 437 witnesses entering through the coercion `.plain`); their proofs gained the ctx case
+-- (`checkTemplatesC_sound` via `match_soundC`). The yX theorems (`Universality/Sawtooth2Ctx.lean`) are the y certified
+-- with context-tower witnesses, kernel-checked by decide.
+/-- info: 'eKind_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms eKind_sound
+/-- info: 'cert_ehnfVsDiv_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms cert_ehnfVsDiv_sound
+/-- info: 'cert_epeel_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms cert_epeel_sound
+/-- info: 'yX00S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yX00S
+/-- info: 'yX01S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yX01S
+/-- info: 'yX02S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yX02S
+/-- info: 'yX03S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms yX03S
