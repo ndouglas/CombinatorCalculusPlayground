@@ -21,15 +21,36 @@
 -- head-divergent `Z`, `Z'`; `checkCert_sound_eng` does so for engines and any proved `D`. Layered
 -- certificates (`checkLayers`) grow `D` one distance at a time (`Layer2Slots.ofLayers`). The Python
 -- twin is `check_cert` of `probes/stage434_certs.py` (Stage 436: `probes/stage436_shiftat.py`).
+-- Stage 437 adds template-witnessed divergence (`Universality/Templates.lean`): a side may be
+-- `ediv` — it head-reduces in `n₀` symbolic steps to a spine whose `m`-argument prefix (the
+-- ENGINE `eng`) is an instance of a template of a checked set (`eKind`, sound by `eKind_sound`
+-- through `checkTemplates_sound`), the remaining arguments being its items. Two rules use it:
+-- * `ehnfVsDiv w`: one side is an `S`-hnf, the other is `ediv` by the witness `w`;
+-- * `epeel i c wl wr`: `peel` where each side is `div` (witness `none`) or `ediv` (witness `some w`).
+-- The unfold rules' kind guard is per rule: `unfoldL`/`unfoldR` look only at the `W`-atom side.
+-- The twin is `check_cert` of `probes/stage437_templates.py`.
 import CombinatorCalculusPlayground.Universality.Symbolic
+import CombinatorCalculusPlayground.Universality.Templates
 
 open Term
 
+/-- A template witness of head divergence: the checked template set `Ts` with step bound `N`, the
+number `n₀` of symbolic entry steps, the index `i` of the entry template and its core arity `m`. -/
+structure TemplateWitness where
+  Ts : List Template
+  N : Nat
+  n₀ : Nat
+  i : Nat
+  m : Nat
+  deriving DecidableEq, Repr
+
 /-- The symbolic head normal form of a term: `hnf k args` is `S` applied to `k ≤ 2` arguments,
-`div h args` is the atom `var h` applied to `args`. -/
+`div h args` is the atom `var h` applied to `args`, `ediv eng args w` is the template-witnessed
+divergent engine `eng` applied to `args` (only `eKind` produces it). -/
 inductive SKind
   | hnf (k : Nat) (args : List STerm)
   | div (h : Nat) (args : List STerm)
+  | ediv (eng : STerm) (as : List STerm) (w : TemplateWitness)
   deriving DecidableEq, Repr
 
 /-- Symbolic head normalisation with fuel: fuel `n` allows up to `n − 1` head steps (fuel `0` gives
@@ -47,7 +68,33 @@ def sKind : Nat → STerm → Option SKind
         | none => none
     | (.app _ _, _) => none
 
-/-- A mismatch certificate (seven rules, see the file header). -/
+/-- **Template-witnessed divergence**: `t` head-reduces in `w.n₀` symbolic steps to a spine
+`h a₁ … a_M` with `M ≥ w.m`, `w.m` is the core arity of the entry template `w.Ts[w.i]`, the
+prefix `eng = h a₁ … a_m` matches that template (no source tower holes) and the template set is
+checked (`checkTemplates w.Ts w.N`); the result is `ediv eng [a_{m+1}, …, a_M] w`. -/
+def eKind (t : STerm) (w : TemplateWitness) : Option SKind :=
+  match w.Ts[w.i]?, sHeadStepsN w.n₀ t with
+  | some T, some u =>
+    if (sspine T.core).2.length = w.m ∧ w.m ≤ (sspine u).2.length ∧
+        (matchT T [] (sapps (sspine u).1 ((sspine u).2.take w.m))).isEmpty = false ∧
+        checkTemplates w.Ts w.N = true then
+      some (.ediv (sapps (sspine u).1 ((sspine u).2.take w.m)) ((sspine u).2.drop w.m) w)
+    else none
+  | _, _ => none
+
+/-- A divergent side for `epeel`: the head and the items of a `div` kind (witness `none`, the head
+is the atom) or of an `ediv` kind (witness `some w`, the head is the engine). -/
+def dSide (x : STerm) : Option TemplateWitness → Option (STerm × List STerm)
+  | none =>
+    match sKind 200 x with
+    | some (.div h as) => some (.var h, as)
+    | _ => none
+  | some w =>
+    match eKind x w with
+    | some (.ediv eng as _) => some (eng, as)
+    | _ => none
+
+/-- A mismatch certificate (nine rules, see the file header). -/
 inductive Cert
   | arity
   | hnfVsDiv
@@ -56,6 +103,8 @@ inductive Cert
   | peel (i : Nat) (c : Cert)
   | unfoldL (cs : List Cert)
   | unfoldR (cs : List Cert)
+  | ehnfVsDiv (w : TemplateWitness)
+  | epeel (i : Nat) (c : Cert) (wl wr : Option TemplateWitness)
   deriving Repr
 
 /-- The unfolding alternatives of the `W`-atom `var v` (`v ≥ 2`, `k = (v − 2) / 2`): its engine
@@ -103,18 +152,32 @@ def checkCert (D : List Nat) (q : Nat) (ysym : STerm) (lsym : List STerm) (fuel 
           ((as'.drop (as'.length - min as.length as'.length)).getD i .S) c
     | _, _, _ => false
   | .unfoldL cs =>
-    match fuel, sKind 200 x, sKind 200 x' with
-    | f + 1, some (.div v as), some _ =>
+    match fuel, sKind 200 x with
+    | f + 1, some (.div v as) =>
       match wAlts ysym lsym v with
       | some (e, alts) => checkAlts D q ysym lsym f true e as x' alts cs
       | none => false
-    | _, _, _ => false
+    | _, _ => false
   | .unfoldR cs =>
-    match fuel, sKind 200 x, sKind 200 x' with
-    | f + 1, some _, some (.div v as) =>
+    match fuel, sKind 200 x' with
+    | f + 1, some (.div v as) =>
       match wAlts ysym lsym v with
       | some (e, alts) => checkAlts D q ysym lsym f false e as x alts cs
       | none => false
+    | _, _ => false
+  | .ehnfVsDiv w =>
+    match eKind x' w, sKind 200 x with
+    | some (.ediv _ _ _), some (.hnf _ _) => true
+    | _, _ =>
+      match eKind x w, sKind 200 x' with
+      | some (.ediv _ _ _), some (.hnf _ _) => true
+      | _, _ => false
+  | .epeel i c wl wr =>
+    match fuel, dSide x wl, dSide x' wr with
+    | f + 1, some (_, as), some (_, as') =>
+      decide (i < min as.length as'.length) &&
+        checkCert D q ysym lsym f ((as.drop (as.length - min as.length as'.length)).getD i .S)
+          ((as'.drop (as'.length - min as.length as'.length)).getD i .S) c
     | _, _, _ => false
 
 /-- Every alternative `alt` is refuted by its certificate: `sapps (var e) (alt ++ args)` against
@@ -156,6 +219,29 @@ example : checkCert [2] 3 holdSym holdLsym 0 (.var 0) (.app (.app (.app (.app (.
 example : checkCert [1, 2] 3 holdSym holdLsym 0 (.var 0) (.app (.app (.app (.var 0) .S) .S) .S)
     .engShift = false := by decide
 example : checkCert [1] 3 holdSym holdLsym 0 (.var 2) (.app (.var 1) .S) .engShift = false := by decide
+
+-- Stage 437: the c-countdown engine `S S S (S S) (S S) S v₁ v₅` is template-divergent by its
+-- minimised witness (`countdownTs`, `N = 17`, `n₀ = 29`, entry template 0 of arity 5); a wrong
+-- `n₀`, `m`, `N` or `i` is rejected. `ehnfVsDiv` refutes it against an `S`-hnf (either side), not
+-- against an atom; `epeel` aligns its items `…, v₁, v₅` with `v₀`'s items `v₁, S S` and refutes the
+-- pair `(v₅, S S)` (not the pair `(v₁, v₁)`, and not without fuel).
+private def cdT : STerm :=
+  .app (.app (.app (.app (.app (.app (.app .S .S) .S) (.app .S .S)) (.app .S .S)) .S) (.var 1)) (.var 5)
+private def cdW : TemplateWitness := ⟨countdownTs, 17, 29, 0, 5⟩
+example : (eKind cdT cdW).isSome = true := by decide
+example : eKind cdT { cdW with n₀ := 30 } = none := by decide
+example : eKind cdT { cdW with m := 6 } = none := by decide
+example : eKind cdT { cdW with N := 16 } = none := by decide
+example : eKind cdT { cdW with i := 3 } = none := by decide
+example : checkCert [] 3 holdSym holdLsym 0 (.app .S .S) cdT (.ehnfVsDiv cdW) = true := by decide
+example : checkCert [] 3 holdSym holdLsym 0 cdT .S (.ehnfVsDiv cdW) = true := by decide
+example : checkCert [] 3 holdSym holdLsym 0 (.var 0) cdT (.ehnfVsDiv cdW) = false := by decide
+example : checkCert [] 3 holdSym holdLsym 1 cdT (.app (.app (.var 0) (.var 1)) (.app .S .S))
+    (.epeel 1 .hnfVsDiv (some cdW) none) = true := by decide
+example : checkCert [] 3 holdSym holdLsym 1 cdT (.app (.app (.var 0) (.var 1)) (.app .S .S))
+    (.epeel 0 .hnfVsDiv (some cdW) none) = false := by decide
+example : checkCert [] 3 holdSym holdLsym 0 cdT (.app (.app (.var 0) (.var 1)) (.app .S .S))
+    (.epeel 1 .hnfVsDiv (some cdW) none) = false := by decide
 end
 
 /-! ## Symbolic head normalisation is sound -/
@@ -204,6 +290,82 @@ theorem sKind_div_sound {σ : Nat → Term} {fuel : Nat} {t : STerm} {h : Nat} {
       rw [subst_sspine σ t, hs]
       exact HeadSteps.refl _
     · simp [sKind, hs] at hk
+
+/-- The head of a K-free spine is K-free. -/
+theorem KFree.apps_head {t : Term} {as : List Term} (h : KFree (apps t as)) : KFree t := by
+  induction as generalizing t with
+  | nil => exact h
+  | cons a as ih =>
+    cases ih (t := Term.app t a) h with
+    | app h₁ _ => exact h₁
+
+/-- `eKind` returns its own witness. -/
+theorem eKind_witness {t : STerm} {w w' : TemplateWitness} {eng : STerm} {as : List STerm}
+    (h : eKind t w = some (.ediv eng as w')) : w' = w := by
+  unfold eKind at h
+  split at h
+  · split at h
+    · simp only [Option.some.injEq, SKind.ediv.injEq] at h
+      exact h.2.2.symm
+    · simp at h
+  · simp at h
+
+/-- **Template-witnessed divergence is sound**: an `ediv` kind is a head reduction of every K-free
+instance to the instantiated engine under the instantiated items, and the engine is head-divergent
+(an instance of a checked template set, `checkTemplates_sound`). -/
+theorem eKind_sound {σ : Nat → Term} {t : STerm} {w : TemplateWitness} {eng : STerm} {as : List STerm}
+    (h : eKind t w = some (.ediv eng as w)) (hK : KFree (subst σ t)) :
+    HeadSteps (subst σ t) (apps (subst σ eng) (as.map (subst σ))) ∧ NoHnf (subst σ eng) := by
+  unfold eKind at h
+  split at h
+  · rename_i T u hT hu
+    split at h
+    · rename_i hc
+      obtain ⟨-, -, hm, hck⟩ := hc
+      simp only [Option.some.injEq, SKind.ediv.injEq] at h
+      obtain ⟨rfl, rfl, -⟩ := h
+      have e₁ : subst σ u = apps (subst σ (sapps (sspine u).1 ((sspine u).2.take w.m)))
+          (((sspine u).2.drop w.m).map (subst σ)) := by
+        conv => lhs; rw [← sspine_sapps u]
+        rw [subst_sapps, subst_sapps, ← apps_append, ← List.map_append, List.take_append_drop]
+      have hs := sHeadStepsN_sound (σ := σ) hu
+      rw [e₁] at hs
+      refine ⟨hs, ?_⟩
+      have hT' : T ∈ w.Ts := List.mem_of_getElem? hT
+      have hwf : wfTemplate T = true := by
+        have h' := hck
+        simp only [checkTemplates, Bool.and_eq_true, List.all_eq_true] at h'
+        exact (h'.2 T hT').1
+      obtain ⟨⟨θ, as'⟩, hmem⟩ := List.exists_mem_of_ne_nil _ (List.isEmpty_eq_false_iff.mp hm)
+      obtain ⟨hco, heq⟩ := match_sound (σ := σ) hmem (fun _ _ _ h => absurd h List.not_mem_nil) hwf
+      exact checkTemplates_sound hck hT' ⟨bval σ θ, as'.map (subst σ), hco, heq⟩
+        (KFree.apps_head (hK.of_steps hs.steps))
+    · simp at h
+  · simp at h
+
+/-- A divergent side is a head reduction of every instance to its head under its items, and the
+head is head-divergent (an atom's value, or a template-witnessed engine). -/
+theorem dSide_sound {σ : Nat → Term} (hσN : ∀ n, NoHnf (σ n)) (hσK : ∀ n, KFree (σ n)) {x : STerm}
+    {w : Option TemplateWitness} {e : STerm} {as : List STerm} (h : dSide x w = some (e, as)) :
+    HeadSteps (subst σ x) (apps (subst σ e) (as.map (subst σ))) ∧ NoHnf (subst σ e) := by
+  cases w with
+  | none =>
+    simp only [dSide] at h
+    split at h
+    · rename_i v as₀ hk
+      simp only [Option.some.injEq, Prod.mk.injEq] at h
+      obtain ⟨rfl, rfl⟩ := h
+      exact ⟨sKind_div_sound hk, hσN v⟩
+    · simp at h
+  | some w =>
+    simp only [dSide] at h
+    split at h
+    · rename_i eng as₀ w' hk
+      simp only [Option.some.injEq, Prod.mk.injEq] at h
+      obtain ⟨rfl, rfl⟩ := h
+      rw [eKind_witness hk] at hk
+      exact eKind_sound hk (subst_kfree hσK x)
+    · simp at h
 
 /-! ## Convertibility of `S`-head normal forms -/
 
@@ -430,9 +592,8 @@ theorem cert_unfoldL_sound {f : Nat} {cs : List Cert}
     (ih : ∀ c ∈ cs, ∀ x x', checkCert D q ysym lsym f x x' c = true → ¬ Joinable (subst σ x) (subst σ x'))
     (hc : checkCert D q ysym lsym (f + 1) x x' (.unfoldL cs) = true) :
     ¬ Joinable (subst σ x) (subst σ x') := by
-  rcases hx : sKind 200 x with _ | ⟨k, as⟩ | ⟨v, as⟩ <;>
-    rcases hx' : sKind 200 x' with _ | ⟨k', as'⟩ | ⟨v', as'⟩ <;>
-    simp [checkCert, hx, hx'] at hc
+  rcases hx : sKind 200 x with _ | ⟨k, as⟩ | ⟨v, as⟩ | ⟨e, as, w⟩ <;>
+    simp [checkCert, hx] at hc
   all_goals
     rcases hw : wAlts ysym lsym v with _ | ⟨e, alts⟩ <;> simp [hw] at hc
     obtain ⟨alt, halt, hsteps⟩ := hU v e alts hw
@@ -450,9 +611,8 @@ theorem cert_unfoldR_sound {f : Nat} {cs : List Cert}
     (ih : ∀ c ∈ cs, ∀ x x', checkCert D q ysym lsym f x x' c = true → ¬ Joinable (subst σ x) (subst σ x'))
     (hc : checkCert D q ysym lsym (f + 1) x x' (.unfoldR cs) = true) :
     ¬ Joinable (subst σ x) (subst σ x') := by
-  rcases hx : sKind 200 x with _ | ⟨k, as⟩ | ⟨v, as⟩ <;>
-    rcases hx' : sKind 200 x' with _ | ⟨k', as'⟩ | ⟨v', as'⟩ <;>
-    simp [checkCert, hx, hx'] at hc
+  rcases hx' : sKind 200 x' with _ | ⟨k', as'⟩ | ⟨v', as'⟩ | ⟨e', as', w'⟩ <;>
+    simp [checkCert, hx'] at hc
   all_goals
     rcases hw : wAlts ysym lsym v' with _ | ⟨e, alts⟩ <;> simp [hw] at hc
     obtain ⟨alt, halt, hsteps⟩ := hU v' e alts hw
@@ -462,6 +622,50 @@ theorem cert_unfoldR_sound {f : Nat} {cs : List Cert}
     refine ih c hcm _ _ hcc (h.of_headSteps (HeadSteps.refl _) ?_)
     rw [subst_sapps, List.map_append, apps_append]
     exact (sKind_div_sound hx').trans (hsteps.congApps _)
+
+/-- The `ehnfVsDiv` rule is sound: an `S`-hnf is never convertible with a template-witnessed
+divergent side. -/
+theorem cert_ehnfVsDiv_sound (hσK : ∀ n, KFree (σ n)) {w : TemplateWitness}
+    (hc : checkCert D q ysym lsym fuel x x' (.ehnfVsDiv w) = true) :
+    ¬ Joinable (subst σ x) (subst σ x') := by
+  simp only [checkCert] at hc
+  split at hc
+  · rename_i eng as w' k as₀ hx' hx
+    rw [eKind_witness hx'] at hx'
+    obtain ⟨hk, hl, hs⟩ := sKind_hnf_sound (σ := σ) hx
+    have he := eKind_sound hx' (subst_kfree hσK x')
+    intro h
+    exact not_joinable_of_noHnf_hnf ((subst_kfree hσK x).of_steps hs.steps) (he.2.apps _)
+      (by simp only [List.length_map]; omega) (h.of_headSteps hs he.1).symm
+  · split at hc
+    · rename_i eng as w' k as₀ hx hx'
+      rw [eKind_witness hx] at hx
+      have he := eKind_sound hx (subst_kfree hσK x)
+      obtain ⟨hk, hl, hs'⟩ := sKind_hnf_sound (σ := σ) hx'
+      intro h
+      exact not_joinable_of_noHnf_hnf ((subst_kfree hσK x').of_steps hs'.steps) (he.2.apps _)
+        (by simp only [List.length_map]; omega) (h.of_headSteps he.1 hs')
+    · simp at hc
+
+/-- The `epeel` rule is sound, given its sub-certificate: `peel` with the heads' divergence from
+the valuation (`div` sides) or from the template witness (`ediv` sides). -/
+theorem cert_epeel_sound (hσN : ∀ n, NoHnf (σ n)) (hσK : ∀ n, KFree (σ n)) {f i : Nat} {c : Cert}
+    {wl wr : Option TemplateWitness}
+    (ih : ∀ x x', checkCert D q ysym lsym f x x' c = true → ¬ Joinable (subst σ x) (subst σ x'))
+    (hc : checkCert D q ysym lsym (f + 1) x x' (.epeel i c wl wr) = true) :
+    ¬ Joinable (subst σ x) (subst σ x') := by
+  rcases hx : dSide x wl with _ | ⟨e, as⟩ <;>
+    rcases hx' : dSide x' wr with _ | ⟨e', as'⟩ <;>
+    simp [checkCert, hx, hx'] at hc
+  obtain ⟨hi, hc⟩ := hc
+  obtain ⟨hs, hE⟩ := dSide_sound hσN hσK (σ := σ) hx
+  obtain ⟨hs', hE'⟩ := dSide_sound hσN hσK (σ := σ) hx'
+  intro h
+  have := joinable_aligned hE hE' (h.of_headSteps hs hs') (i := i)
+    (by simp only [List.length_map]; omega)
+  simp only [List.length_map, ← List.map_drop, getD_map_subst] at this
+  simp only [List.getD_eq_getElem?_getD, List.getElem?_drop] at this
+  exact ih _ _ hc this
 
 /-- **The checker is sound for any valuation** of head-divergent K-free atoms with the unfolding
 property and the shift property for the distances in `D` (`hE`, vacuous for `D = []`): by strong
@@ -500,6 +704,11 @@ theorem checkCert_sound_gen (hσN : ∀ n, NoHnf (σ n)) (hσK : ∀ n, KFree (�
       | succ f =>
         exact cert_unfoldR_sound hU
           (fun c hm => ih c (by have := List.sizeOf_lt_of_mem hm; simp at hN; omega) f) hc
+    | ehnfVsDiv w => exact cert_ehnfVsDiv_sound hσK hc
+    | epeel i c wl wr =>
+      cases fuel with
+      | zero => simp [checkCert] at hc
+      | succ f => exact cert_epeel_sound hσN hσK (ih c (by simp at hN; omega) f) hc
 
 end
 
