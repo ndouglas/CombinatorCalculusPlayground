@@ -378,3 +378,78 @@ theorem MHeadSteps.UA_absorbing {y : Term} {C C' : Ctx} (hs : MHeadSteps y C C')
   induction hs with
   | refl => exact h
   | tail hD _ ih => exact ih (_root_.UA_absorbing h hD)
+
+-- ## Stage 444 Task 2, fact (a): the marked `hnf_shape`
+--
+-- `HeadSteps.hnf_shape` (`SelfPrefix.lean`) on marked terms. A blocking-hole step always produces a
+-- term with at least two arguments on its spine (`cHeadStep?_out`), so a two-argument form
+-- `h p q` with an atomic head (`S`, or a hole when `y = S`) is produced only by the root case
+-- `S f g x ⟶ f x (g x)`: then `q = g p`. Unmarking only replaces the head, so the same holds for
+-- `mHeadStep?`. Along a marked head reduction ending in `h p q` the start is that form literally,
+-- or `q = g p`; in the second case an unapplied residual in `p` is one in `q` (`UA_of_hnf_shape`).
+
+/-- `true` iff `C` is an application. -/
+def Ctx.isApp : Ctx → Bool
+  | .app _ _ => true
+  | _ => false
+
+/-- **Carries** an unapplied residual when placed as an argument: `C` is the bare hole, or `UA C`. -/
+def Carries (C : Ctx) : Bool := C.isHole || UA C
+
+theorem UA_app (f x : Ctx) : UA (.app f x) = (UA f || Carries x) := by
+  simp only [UA, Carries, Bool.or_assoc]
+
+/-- A blocking-hole step produces at least two spine arguments. -/
+theorem cHeadStep?_out {C D : Ctx} (h : cHeadStep? C = some D) : ∃ a b c, D = .app (.app a b) c := by
+  fun_induction cHeadStep? C generalizing D with
+  | case1 f g x =>
+    simp only [Option.some.injEq] at h
+    exact ⟨f, x, .app g x, h.symm⟩
+  | case2 t a _ ih =>
+    simp only [Option.map_eq_some_iff] at h
+    obtain ⟨v, hv, rfl⟩ := h
+    obtain ⟨a', b', c', rfl⟩ := ih hv
+    exact ⟨_, _, a, rfl⟩
+  | case3 => simp at h
+  | case4 => simp at h
+
+/-- A blocking-hole step producing a two-argument form with an atomic head fired the root:
+`S f g p ⟶ f p (g p)`, so the second argument is `g p`. -/
+theorem cHeadStep?_hnf_shape {C h p q : Ctx} (hh : h.isApp = false)
+    (hs : cHeadStep? C = some (.app (.app h p) q)) : ∃ g, q = .app g p := by
+  fun_induction cHeadStep? C with
+  | case1 f g x =>
+    simp only [Option.some.injEq, Ctx.app.injEq] at hs
+    obtain ⟨⟨_, rfl⟩, rfl⟩ := hs
+    exact ⟨g, rfl⟩
+  | case2 t a _ _ =>
+    simp only [Option.map_eq_some_iff] at hs
+    obtain ⟨v, hv, hva⟩ := hs
+    obtain ⟨a', b', c', rfl⟩ := cHeadStep?_out hv
+    simp only [Ctx.app.injEq] at hva
+    obtain ⟨⟨rfl, _⟩, _⟩ := hva
+    simp [isApp] at hh
+  | case3 => simp at hs
+  | case4 => simp at hs
+
+/-- **Fact (a) on marked terms** (the marked `HeadSteps.hnf_shape`): along a marked head reduction
+to a two-argument form `h p q` with an atomic head, either the start already is that form, or
+`q = g p` for some marked `g`. -/
+theorem MHeadSteps.hnf_shape {y : Term} {C M : Ctx} (hs : MHeadSteps y C M) :
+    ∀ {h p q : Ctx}, h.isApp = false → M = .app (.app h p) q → C = M ∨ ∃ g, q = .app g p := by
+  induction hs with
+  | refl => intro _ _ _ _ _; exact Or.inl rfl
+  | tail hD _ ih =>
+    intro h p q hh hM
+    rcases ih hh hM with rfl | hg
+    · rw [hM] at hD
+      exact Or.inr (cHeadStep?_hnf_shape hh hD)
+    · exact Or.inr hg
+
+/-- In the non-literal case an unapplied residual in `p` (or `p` the bare hole) is one in `q = g p`. -/
+theorem UA_of_hnf_shape {p q g : Ctx} (hp : Carries p = true) (hq : q = .app g p) : UA q = true := by
+  subst hq
+  simp [UA_app, hp]
+
+theorem UA_of_hnf_shape' {p q g : Ctx} (hp : UA p = true) (hq : q = .app g p) : UA q = true :=
+  UA_of_hnf_shape (by simp [Carries, hp]) hq
