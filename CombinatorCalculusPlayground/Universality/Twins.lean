@@ -87,5 +87,20 @@ theorem twin₂_app (a : Term) : app twin₂ a ⟶* twinN a := by
 theorem twin_app_joinable (a : Term) : Joinable (app twin₁ a) (app twin₂ a) :=
   ⟨twinN a, twin₁_app a, twin₂_app a⟩
 
+-- ## The bare twins are not convertible
+
+/-- `twin₁` is normal (the repo's checker: `stepOnce` finds no redex, `stepOnce_none_normal`). -/
+theorem twin₁_nf : NormalForm twin₁ := stepOnce_none_normal rfl
+
+/-- `twin₂` is normal. -/
+theorem twin₂_nf : NormalForm twin₂ := stepOnce_none_normal rfl
+
+/-- The twins are distinct terms. -/
+theorem twin_ne_term : twin₁ ≠ twin₂ := by decide
+
+/-- **The bare twins are not convertible**: a joinable pair of normal forms is equal (confluence). -/
+theorem twin_ne : ¬ Joinable twin₁ twin₂ := fun h =>
+  twin_ne_term (twin₂_nf.steps_eq (h.steps_nf (Steps.refl _) twin₁_nf))
+
 -- ## Smoke tests
 example : twin₁ ≠ twin₂ := by decide
