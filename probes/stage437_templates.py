@@ -15,11 +15,10 @@
 # (tmpl_lib.py extractor / checker / matcher, tmpl2_run.py search, survey family_key as the tower-regularity filter).
 # Routes of certify_templates, in order: shift (q >= 3), direct ((wbase_left, v3), the W-atom pair), closed (Stage
 # 439: (wbase_left, wbase_right1), W(1, y, Z') stated as the closed term S S c y v1 -- no W-atom, no unfold rule, no
-# height alternative; Lean Layer2Slots.ofWCertClosed), closedE (Stage 441: the same pair under
+# height alternative; Lean Layer2Slots.ofWCertClosed), layers, wlayers, closedE (Stage 441, LAST: the closed pair under
 # stage441_unfold.check_cert_e -- an atom-kind table [eng, eng], engine unfolding ('unfoldEL', c) / ('unfoldER', c),
-# fuel FUEL_E; Lean Layer2Slots.ofCertE), layers, wlayers.  closed runs only after direct fails, so every y an earlier
-# stage certified keeps its route and certificate; closedE runs after closed, BEFORE the layered loop (the spec's
-# order), so a template-route y Stages 437-440 certified by layers / wlayers may now certify via closedE.
+# fuel FUEL_E; Lean Layer2Slots.ofCertE).  closed runs only after direct fails and closedE only after every other
+# route fails, so every y an earlier stage certified keeps its route and certificate.
 # Usage: python3 probes/stage437_templates.py                    -> summary (committed as probes/stage437_templates.out)
 #        python3 probes/stage437_templates.py census N           -> y-census through N leaves (class ok:templates)
 #        python3 probes/stage437_templates.py census-e N         -> Stage 441: the same census WITHOUT template
@@ -1144,7 +1143,7 @@ def certify_templates(ystr):
     closed W-base pair (wbase_left, wbase_right1) after direct, before the layered loop.  Stage 440: the chain runs
     first WITHOUT the context-tower fallback and, only when no route certifies, again with it -- so every y an
     earlier stage certified keeps its route and certificate (STATS are the last pass's).  Stage 441: closedE (the
-    closed pair under check_cert_e, engine unfolding) after closed, before the layered loop, in both passes; with
+    closed pair under check_cert_e, engine unfolding) LAST, after the layered loop and wlayers, in both passes; with
     WITNESSES off (census-e) the second pass is skipped (it would repeat the first)"""
     try:
         CTX_FALLBACK[0] = False
@@ -1173,11 +1172,6 @@ def _certify_templates(ystr):
         if c:
             out.update(via='closed', cert=c)
             return out
-        import stage441_unfold as U                     # Stage 441: the closed pair with engine unfolding
-        c = U.find_cert_e([], q, ysym, lsym, U.TAB0, W.wbase_left(ysym), W.wbase_right1(ysym))
-        if c:
-            out.update(via='closedE', cert=c)
-            return out
     D, layers = [], []
     changed = q >= 2
     while changed and (q - 2) not in D:
@@ -1201,6 +1195,13 @@ def _certify_templates(ystr):
         c = find_cert(D, q, ysym, lsym, W.wbase_left(ysym), 'v3')
         if c:
             out.update(via='wlayers', cert=c)
+    if out['via'] is None and q >= 2:
+        # Stage 441: the closed pair with engine unfolding, LAST in the chain (every earlier route keeps its y); the
+        # layers found above are not part of the route (ofCertE uses none), so they are dropped
+        import stage441_unfold as U
+        c = U.find_cert_e([], q, ysym, lsym, U.TAB0, W.wbase_left(ysym), W.wbase_right1(ysym))
+        if c:
+            out.update(via='closedE', cert=c, layers=[], D=[])
     return out
 
 def certify3(ystr):

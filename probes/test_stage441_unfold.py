@@ -125,6 +125,24 @@ def test_earlier_routes_kept():
               'S S (S S (S S)) (S S) (S (S S) S)'):         # Stage 439's Y202, Y204, Y35
         T.reset_caches()
         assert T.certify3(y)['via'] == 'closed', y
+    # stage437_rerun567.jsonl row i 87 (Stage 437 via layers, q = 4; since Stage 439 via closed -- no template-route y
+    # of the re-runs is on layers any more) and row i 295 (via wlayers, q = 2, 3 witnesses): closedE certifies both
+    # but runs last, so they keep their pre-Stage-441 routes
+    for y, via, nwit in (('S S (S S (S S)) (S S (S (S S))) S', 'closed', 2),
+                         ('S S (S S (S S S) (S S S) (S S))', 'wlayers', 3)):
+        T.reset_caches()
+        r = T.certify3(y)
+        assert (r['via'], len(r['witnesses'])) == (via, nwit), y
+        assert T.check_route(y, r), y
+
+def test_witness_free_first():
+    # i437 293: the witness-free certificate wins over peel 1 (unfoldEL (peel 1 (epeel 0 (ehnfVsDiv ..) ..)))
+    y = Y15[12]
+    _, lsym = C.sym_round(y)
+    ysym = C.sym_parse(y)
+    c = U.find_cert_e([], len(lsym), ysym, lsym, U.TAB0, W.wbase_left(ysym), W.wbase_right1(ysym))
+    assert c == ('peel', 1, ('unfoldEL', ('unfoldEL', ('peel', 0, ('hnfVsDiv',)))))
+    assert T.witnesses_of(c) == []
 
 def _leaf_to_arity(c):
     if c[0] in ('arity', 'hnfVsDiv', 'engShift', 'ehnfVsDiv'):

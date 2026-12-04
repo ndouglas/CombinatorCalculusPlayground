@@ -12,12 +12,15 @@
 #     ('eng',) head; a head outside the table fails every kind-guarded rule.
 #   * fuel: peel, epeel, unfoldL/R, unfoldEL/ER consume one unit; hnfArg and the leaves none.  FUEL_E = Lean fuelE.
 # Certificates: Stage 437's tuples plus ('unfoldEL', c) / ('unfoldER', c) (one sub-certificate).
-# search_e = Stage 437's search (same moves, same order, template witnesses through T.ekind) read over the table, then
-# the engine-unfold moves (unfoldEL, then unfoldER) on a side whose head is an ('eng',) atom; find_cert_e = iterative
-# deepening to FUEL_E, the result re-checked by check_cert_e.  Search-only memos (per find_cert_e call, capped): sKind
-# per term, and the largest failed depth per hash of (tab, x, xp) (failure is monotone in depth; a hash collision can
-# only prune, never accept -- the checker re-checks).  NODE_BUDGET bounds one call (a failing y at depth 12 costs
-# ~130-140k nodes, 1-6 s); exhaustion counts as no certificate (STATS['closedE-budget']).
+# search_e = Stage 437's search read over the table plus the engine-unfold moves (unfoldEL, then unfoldER) on a side
+# whose head is an ('eng',) atom.  Move order (fix round): the non-witness rules (arity, hnfArg, hnfVsDiv, engShift,
+# peel, unfoldL/R), then the engine unfolds, and only then the template-witness rules (ehnfVsDiv, epeel, through
+# T.ekind); find_cert_e = iterative deepening to FUEL_E in two passes, the first with no witness rule at all (so a
+# witness-free certificate wins whenever one exists), the second (only if the first fails and T.WITNESSES) with them;
+# the result re-checked by check_cert_e.  Search-only memos (capped): sKind per term (per call), and the largest
+# failed depth per hash of (tab, x, xp) (per pass; failure is monotone in depth; a hash collision can only prune,
+# never accept -- the checker re-checks).  NODE_BUDGET bounds one pass (a failing y at depth 12 costs ~130-140k
+# nodes, 1-6 s); exhaustion counts as no certificate from that pass (STATS['closedE-budget']).
 # Usage: imported by probes/stage437_templates.py (route closedE, check_route, census-e) and the tests
 # probes/test_stage441_unfold.py.
 import os, sys
@@ -179,6 +182,7 @@ SKIND_CAP = 50_000              # entries of the search's sKind memo (cleared wh
 FAIL_CAP = 500_000              # entries of the search's failure memo (likewise)
 NODE_BUDGET = 500_000           # search_e nodes per find_cert_e call (None: unbounded); the 15 need <= 18,853
 _SK, _FAIL, _NODES = {}, {}, [0]
+_WIT_ON = [True]                # the witness rules in this pass of find_cert_e (pass 1: off)
 
 class Budget(Exception):
     pass
@@ -193,9 +197,15 @@ def _skind(t):
     return k
 
 def search_e(D, q, ysym, lsym, tab, x, xp, depth):
-    """depth-bounded search for check_cert_e: Stage 437's search (template witnesses for sides without sKind, through
-    T.ekind) read over the table, then the engine unfolds; a certificate or None.  A failure is monotone in depth
-    (every move of depth d is a move of depth d + 1), so (tab, x, xp) -> the largest failed depth is memoised"""
+    """depth-bounded search for check_cert_e; a certificate or None.  Move order at a node (Stage 441 fix round):
+      both sides with sKind: arity / hnfArg (both hnf), hnfVsDiv, engShift, then (depth > 0) peel, unfoldL/R
+        (W-atom), unfoldEL/ER (engine atom);
+      a side without sKind: the non-witness moves first -- unfoldL/R, unfoldEL/ER on the side that has one -- and
+        only then (when _WIT_ON) the template-witness rules ehnfVsDiv, epeel (T.ekind).
+    The per-node order alone does not make the search witness-free (i437 293: peel 1 (unfoldEL (peel 1 (epeel ..)))
+    is reached before the witness-free peel 1 (unfoldEL (unfoldEL ..)) at the same depth), so find_cert_e runs a
+    whole witness-free pass first.  A failure is monotone in depth (every move of depth d is a move of depth d + 1),
+    so (tab, x, xp) -> the largest failed depth is memoised (per pass)"""
     key = hash((tuple(tab), x, xp))      # a hash, not the terms: the keys would keep every visited side alive
     if _FAIL.get(key, -1) >= depth:
         return None
@@ -212,6 +222,13 @@ def search_e(D, q, ysym, lsym, tab, x, xp, depth):
 def _search_e(D, q, ysym, lsym, tab, x, xp, depth):
     kx, ky = _skind(x), _skind(xp)
     if kx is None or ky is None:
+        if depth > 0:
+            c = (_unfolds_e(D, q, ysym, lsym, tab, x, xp, kx, ky, depth)
+                 or _eng_unfolds(D, q, ysym, lsym, tab, x, xp, kx, ky, depth))
+            if c:
+                return c
+        if not _WIT_ON[0]:
+            return None
         ex = kx if kx is not None else T.ekind(x, ysym)
         ey = ky if ky is not None else T.ekind(xp, ysym)
         if ex is None or ey is None:
@@ -225,8 +242,7 @@ def _search_e(D, q, ysym, lsym, tab, x, xp, depth):
             c = search_e(D, q, ysym, lsym, tab, a, b, depth - 1)
             if c:
                 return ('epeel', i, c, ex[3] if ex[0] == 'ediv' else None, ey[3] if ey[0] == 'ediv' else None)
-        return (_unfolds_e(D, q, ysym, lsym, tab, x, xp, kx, ky, depth)
-                or _eng_unfolds(D, q, ysym, lsym, tab, x, xp, kx, ky, depth))
+        return None
     if kx[0] == 'hnf' and ky[0] == 'hnf':
         if kx[1] != ky[1]:
             return ('arity',)
@@ -250,20 +266,27 @@ def _search_e(D, q, ysym, lsym, tab, x, xp, depth):
             or _eng_unfolds(D, q, ysym, lsym, tab, x, xp, kx, ky, depth))
 
 def find_cert_e(D, q, ysym, lsym, tab, x, xp, maxdepth=FUEL_E):
-    """iterative deepening of search_e to maxdepth; the certificate is re-checked by check_cert_e at maxdepth; None
-    also when NODE_BUDGET is exhausted (STATS['closedE-budget']); the memos live for one call"""
-    _SK.clear(); _FAIL.clear(); _NODES[0] = 0
+    """two passes of iterative deepening of search_e to maxdepth: first WITHOUT the template-witness rules (so a
+    witness-free certificate is found whenever one exists within maxdepth), then -- only when that fails and
+    T.WITNESSES is on -- with them.  The certificate is re-checked by check_cert_e at maxdepth; a pass that exhausts
+    NODE_BUDGET (each pass has its own) finds nothing (STATS['closedE-budget']); the memos live for one pass"""
+    _SK.clear()
     try:
-        for depth in range(maxdepth + 1):
-            c = search_e(D, q, ysym, lsym, tab, x, xp, depth)
-            if c:
-                if not check_cert_e(D, q, ysym, lsym, tab, maxdepth, x, xp, c):
-                    raise AssertionError(f"search_e produced a certificate check_cert_e rejects: {c}")
-                return c
-        return None
-    except Budget:
-        T.STATS['closedE-budget'] += 1
+        for wit in ((False, True) if T.WITNESSES[0] else (False,)):
+            _WIT_ON[0] = wit
+            _FAIL.clear(); _NODES[0] = 0
+            try:
+                for depth in range(maxdepth + 1):
+                    c = search_e(D, q, ysym, lsym, tab, x, xp, depth)
+                    if c:
+                        if not check_cert_e(D, q, ysym, lsym, tab, maxdepth, x, xp, c):
+                            raise AssertionError(f"search_e produced a certificate check_cert_e rejects: {c}")
+                        return c
+            except Budget:
+                T.STATS['closedE-budget'] += 1
+            finally:
+                T.STATS['closedE-nodes'] += _NODES[0]
         return None
     finally:
-        T.STATS['closedE-nodes'] += _NODES[0]
+        _WIT_ON[0] = True
         _SK.clear(); _FAIL.clear()
