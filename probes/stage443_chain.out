@@ -1,0 +1,176 @@
+Stage 443: the twin-separation peel chain (python3 probes/stage443_twinsep.py)
+
+twin₁ = S (S (S S) S) (S S S): q = 3, ry = 5, sW = 2, sH = 0, rH = 0
+   l[0] = app (app Z (app S Z)) (app (app (app S S) S) Z)
+   l[1] = app (app (app (app S S) S) Z) (app (app Z (app S Z)) (app (app (app S S) S) Z))
+   l[2] = W
+   expose: twin₁ (S S twin₁) Z ->h^54 eng . as, |as| = 22; items with nf S (S S y) (S (S S y)), from the end: [5]
+   exposure item (5 from the end, closed, 13 leaves; 1 leftmost-outermost steps to its normal form): S S S (S S (S (S (S S) S) (S S S)))
+twin₂ = S (S S (S S S)) (S (S S S) S): q = 3, ry = 3, sW = 2, sH = 0, rH = 3
+   l[0] = app (app (app S (app (app S S) S)) S) Z
+   l[1] = app (app (app (app S S) S) Z) (app (app (app S (app (app S S) S)) S) Z)
+   l[2] = W
+   expose: twin₂ (S S twin₂) Z ->h^34 eng . as, |as| = 13; items with nf S (S S y) (S (S S y)), from the end: [5]
+   exposure item (5 from the end, closed, 28 leaves; 0 leftmost-outermost steps to its normal form): S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S))))
+
+THE GENERAL PATTERN (Task 2's proof plan; q = 3, sW = 2 for both twins; indices are positions in the item list, which
+for the equal-length peels is joinable_aligned's index; 'from-end' counts from the last argument):
+  1. j = 0: saw2F_reset b twinᵢ (1 head step) turns the pair into (saw2F (b+2) (b+1) twinᵢ); set j' = b + 2, b' = b + 1.
+     j ≥ 1: j' = j, b' = b.  (No induction on j or b is needed: the reset is one case split on j.)
+  2. saw2F_round twinRᵢ (j'-1) b' (4 + ry head steps; ry = 5 / 3): Zᵢ · lOf twinLᵢ Zᵢ (saw2W b' twinᵢ Zᵢ),
+     Zᵢ = saw2F (j'-1) b' twinᵢ.  Peel slot sW = 2 (from-end 0) by joinable_aligned (saw2F_noHnf twinRᵢ (j'-1) b');
+     wslot gives the item saw2W b' twinᵢ Zᵢ.                                                         [peel 1]
+  3. The countdown, m = b', b'-1, …, 1: saw2W_succ twinRᵢ (m-1) Zᵢ (2 + ry head steps):
+     Zᵢ · lOf twinLᵢ Zᵢ (saw2W (m-1) twinᵢ Zᵢ); peel slot sW = 2 again (same Zᵢ, same NoHnf proof).    [b' peels]
+  4. saw2W_zero twinᵢ Zᵢ (5 head steps): Zᵢ · [twinᵢ (S S twinᵢ) Zᵢ, twinᵢ Zᵢ (twinᵢ (S S twinᵢ) Zᵢ)];
+     peel slot 0 (from-end 1), giving twinᵢ (S S twinᵢ) Zᵢ.                                         [peel b'+2]
+  5. The exposure: eKind_sound for twinXᵢsym = twinᵢ (S S twinᵢ) (var 0) with the template witness twinXᵢw
+     (n₀ = 54 / 34 head steps; KFree Zᵢ from saw2F_kfree) gives engᵢ · asᵢ with NoHnf engᵢ, |as₁| = 22, |as₂| = 13;
+     joinable_aligned at the item 5 from the end (aligned index min(22, 13) − 1 − 5 = 7; positions 16 / 7).
+     That item does not mention var 0 (it is closed), and it normalises to S (S S twinᵢ) (S (S S twinᵢ)).  [peel b'+3]
+  6. Distinct normal forms are not joinable (Joinable.steps_nf / NormalForm.steps_eq, decide on the inequality).
+  Depth = b' + 3 = b + 3 + [j = 0] = the G7 INF separation depth (L0^{b'+1} = steps 2–3, L1 = step 4, L5 = step 5).
+  COUNTING CONVENTION (pinned by test_chain_length_law): depth(chain) = the number of 'peel' and 'expose' entries
+  = b + 3 + [j = 0], one per INF level, so it equals G7's law exactly; the full entry count (reset, round, wsucc,
+  wzero, nf included) is len(chain) = 2 b + 6 + 3 [j = 0].
+
+THE COUNTDOWN LEMMA (recommended form): for Z₁ Z₂ with NoHnf Zᵢ and KFree Zᵢ,
+    saw2W_twin_sep : ∀ m, ¬ Joinable (saw2W m twin₁ Z₁) (saw2W m twin₂ Z₂)
+by induction on m with Z₁ Z₂ FIXED (the countdown never changes Zᵢ): case 0 is steps 4–6; case m+1 is
+    intro h; apply ih
+    have h' := Joinable.of_headSteps h (saw2W_succ twinR₁ m Z₁) (saw2W_succ twinR₂ m Z₂)
+    have h'' := joinable_aligned hZ₁ hZ₂ h' (i := 2) (by simp [lOf, twinL₁, twinL₂])   -- both lengths 3, no drop
+    -- the aligned items are the slot-2 items, i.e. (lOf twinLᵢ Zᵢ (saw2W m twinᵢ Zᵢ)).getD 2 S = saw2W m twinᵢ Zᵢ
+    -- (twinRᵢ.wslot, after simplifying the drop-by-0); rewrite and close with h''
+i.e. one rewrite, one peel, the IH: a one-case step with no generalisation.  Why the negative form on bare W-terms:
+the W-term is the only thing that changes along the countdown (Zᵢ is a parameter), so the induction hypothesis is
+exactly the peeled pair; stating it over `apps Z as` with W in a slot would carry the round list through the
+induction for nothing, and the positive one-lower form ("Joinable W(m+1) pair → Joinable W(m) pair") is just the
+step lemma, which still needs this induction to reach m = 0.  Then saw2F_twin_sep j b is: (cases j: reset) + round +
+peel slot 2 + saw2W_twin_sep b' with Zᵢ = saw2F (j'-1) b' twinᵢ (NoHnf by saw2F_noHnf, KFree by saw2F_kfree).
+
+-- (j, b) = (0, 1): depth 5 = b + 3 + [j = 0], 11 entries;  h : Joinable (saw2F 0 1 twin₁) (saw2F 0 1 twin₂)
+  reset   : Joinable.of_headSteps h (.tail (saw2F_reset 1 twin₁) (.refl _)) (.tail (saw2F_reset 1 twin₂) (.refl _))  -- now saw2F 3 2
+  round   : Joinable.of_headSteps h (saw2F_round twinR₁ 2 2) (saw2F_round twinR₂ 2 2)  -- Zᵢ = saw2F 2 2 twinᵢ; items lOf twinLᵢ Zᵢ (saw2W 2 twinᵢ Zᵢ), length 3
+  peel 1  : joinable_aligned (saw2F_noHnf twinR₁ 2 2) (saw2F_noHnf twinR₂ 2 2) h (i := 2)  -- position 2 of 3 on both sides, from-end 0; gives saw2W 2 twinᵢ Zᵢ (slot sW = wslot)
+  wsucc   : Joinable.of_headSteps h (saw2W_succ twinR₁ 1 Z₁) (saw2W_succ twinR₂ 1 Z₂)  -- items lOf twinLᵢ Zᵢ (saw2W 1 twinᵢ Zᵢ)
+  peel 2  : joinable_aligned (saw2F_noHnf twinR₁ 2 2) (saw2F_noHnf twinR₂ 2 2) h (i := 2)  -- position 2 of 3 on both sides, from-end 0; gives saw2W 1 twinᵢ Zᵢ (slot sW = wslot)
+  wsucc   : Joinable.of_headSteps h (saw2W_succ twinR₁ 0 Z₁) (saw2W_succ twinR₂ 0 Z₂)  -- items lOf twinLᵢ Zᵢ (saw2W 0 twinᵢ Zᵢ)
+  peel 3  : joinable_aligned (saw2F_noHnf twinR₁ 2 2) (saw2F_noHnf twinR₂ 2 2) h (i := 2)  -- position 2 of 3 on both sides, from-end 0; gives saw2W 0 twinᵢ Zᵢ (slot sW = wslot)
+  wzero   : Joinable.of_headSteps h (saw2W_zero twin₁ Z₁) (saw2W_zero twin₂ Z₂)  -- items [y (S S y) Z, y Z (y (S S y) Z)]
+  peel 4  : joinable_aligned (saw2F_noHnf twinR₁ 2 2) (saw2F_noHnf twinR₂ 2 2) h (i := 0)  -- position 0 of 2 on both sides, from-end 1; gives twinᵢ (S S twinᵢ) Zᵢ
+  expose 5: eKind_sound (σ := 0 ↦ Zᵢ) twinXᵢ (n₀ = 54 / 34) gives HeadSteps (twinᵢ (S S twinᵢ) Zᵢ) (engᵢ · asᵢ) ∧ NoHnf engᵢ, |as| = 22 / 13;
+            joinable_aligned hEng₁ hEng₂ h (i := 7)  -- from-end 5; position 16 of 22 (twin₁), 7 of 13 (twin₂); the item is closed
+  nf      : the items normalise to S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))  vs  S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S)))); distinct normal forms ⇒ ¬ Joinable (twin_ne style) — contradiction
+
+-- (j, b) = (1, 1): depth 4 = b + 3 + [j = 0], 8 entries;  h : Joinable (saw2F 1 1 twin₁) (saw2F 1 1 twin₂)
+  round   : Joinable.of_headSteps h (saw2F_round twinR₁ 0 1) (saw2F_round twinR₂ 0 1)  -- Zᵢ = saw2F 0 1 twinᵢ; items lOf twinLᵢ Zᵢ (saw2W 1 twinᵢ Zᵢ), length 3
+  peel 1  : joinable_aligned (saw2F_noHnf twinR₁ 0 1) (saw2F_noHnf twinR₂ 0 1) h (i := 2)  -- position 2 of 3 on both sides, from-end 0; gives saw2W 1 twinᵢ Zᵢ (slot sW = wslot)
+  wsucc   : Joinable.of_headSteps h (saw2W_succ twinR₁ 0 Z₁) (saw2W_succ twinR₂ 0 Z₂)  -- items lOf twinLᵢ Zᵢ (saw2W 0 twinᵢ Zᵢ)
+  peel 2  : joinable_aligned (saw2F_noHnf twinR₁ 0 1) (saw2F_noHnf twinR₂ 0 1) h (i := 2)  -- position 2 of 3 on both sides, from-end 0; gives saw2W 0 twinᵢ Zᵢ (slot sW = wslot)
+  wzero   : Joinable.of_headSteps h (saw2W_zero twin₁ Z₁) (saw2W_zero twin₂ Z₂)  -- items [y (S S y) Z, y Z (y (S S y) Z)]
+  peel 3  : joinable_aligned (saw2F_noHnf twinR₁ 0 1) (saw2F_noHnf twinR₂ 0 1) h (i := 0)  -- position 0 of 2 on both sides, from-end 1; gives twinᵢ (S S twinᵢ) Zᵢ
+  expose 4: eKind_sound (σ := 0 ↦ Zᵢ) twinXᵢ (n₀ = 54 / 34) gives HeadSteps (twinᵢ (S S twinᵢ) Zᵢ) (engᵢ · asᵢ) ∧ NoHnf engᵢ, |as| = 22 / 13;
+            joinable_aligned hEng₁ hEng₂ h (i := 7)  -- from-end 5; position 16 of 22 (twin₁), 7 of 13 (twin₂); the item is closed
+  nf      : the items normalise to S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))  vs  S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S)))); distinct normal forms ⇒ ¬ Joinable (twin_ne style) — contradiction
+
+-- (j, b) = (1, 3): depth 6 = b + 3 + [j = 0], 12 entries;  h : Joinable (saw2F 1 3 twin₁) (saw2F 1 3 twin₂)
+  round   : Joinable.of_headSteps h (saw2F_round twinR₁ 0 3) (saw2F_round twinR₂ 0 3)  -- Zᵢ = saw2F 0 3 twinᵢ; items lOf twinLᵢ Zᵢ (saw2W 3 twinᵢ Zᵢ), length 3
+  peel 1  : joinable_aligned (saw2F_noHnf twinR₁ 0 3) (saw2F_noHnf twinR₂ 0 3) h (i := 2)  -- position 2 of 3 on both sides, from-end 0; gives saw2W 3 twinᵢ Zᵢ (slot sW = wslot)
+  wsucc   : Joinable.of_headSteps h (saw2W_succ twinR₁ 2 Z₁) (saw2W_succ twinR₂ 2 Z₂)  -- items lOf twinLᵢ Zᵢ (saw2W 2 twinᵢ Zᵢ)
+  peel 2  : joinable_aligned (saw2F_noHnf twinR₁ 0 3) (saw2F_noHnf twinR₂ 0 3) h (i := 2)  -- position 2 of 3 on both sides, from-end 0; gives saw2W 2 twinᵢ Zᵢ (slot sW = wslot)
+  wsucc   : Joinable.of_headSteps h (saw2W_succ twinR₁ 1 Z₁) (saw2W_succ twinR₂ 1 Z₂)  -- items lOf twinLᵢ Zᵢ (saw2W 1 twinᵢ Zᵢ)
+  peel 3  : joinable_aligned (saw2F_noHnf twinR₁ 0 3) (saw2F_noHnf twinR₂ 0 3) h (i := 2)  -- position 2 of 3 on both sides, from-end 0; gives saw2W 1 twinᵢ Zᵢ (slot sW = wslot)
+  wsucc   : Joinable.of_headSteps h (saw2W_succ twinR₁ 0 Z₁) (saw2W_succ twinR₂ 0 Z₂)  -- items lOf twinLᵢ Zᵢ (saw2W 0 twinᵢ Zᵢ)
+  peel 4  : joinable_aligned (saw2F_noHnf twinR₁ 0 3) (saw2F_noHnf twinR₂ 0 3) h (i := 2)  -- position 2 of 3 on both sides, from-end 0; gives saw2W 0 twinᵢ Zᵢ (slot sW = wslot)
+  wzero   : Joinable.of_headSteps h (saw2W_zero twin₁ Z₁) (saw2W_zero twin₂ Z₂)  -- items [y (S S y) Z, y Z (y (S S y) Z)]
+  peel 5  : joinable_aligned (saw2F_noHnf twinR₁ 0 3) (saw2F_noHnf twinR₂ 0 3) h (i := 0)  -- position 0 of 2 on both sides, from-end 1; gives twinᵢ (S S twinᵢ) Zᵢ
+  expose 6: eKind_sound (σ := 0 ↦ Zᵢ) twinXᵢ (n₀ = 54 / 34) gives HeadSteps (twinᵢ (S S twinᵢ) Zᵢ) (engᵢ · asᵢ) ∧ NoHnf engᵢ, |as| = 22 / 13;
+            joinable_aligned hEng₁ hEng₂ h (i := 7)  -- from-end 5; position 16 of 22 (twin₁), 7 of 13 (twin₂); the item is closed
+  nf      : the items normalise to S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))  vs  S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S)))); distinct normal forms ⇒ ¬ Joinable (twin_ne style) — contradiction
+
+-- (j, b) = (0, 4): depth 8 = b + 3 + [j = 0], 17 entries;  h : Joinable (saw2F 0 4 twin₁) (saw2F 0 4 twin₂)
+  reset   : Joinable.of_headSteps h (.tail (saw2F_reset 4 twin₁) (.refl _)) (.tail (saw2F_reset 4 twin₂) (.refl _))  -- now saw2F 6 5
+  round   : Joinable.of_headSteps h (saw2F_round twinR₁ 5 5) (saw2F_round twinR₂ 5 5)  -- Zᵢ = saw2F 5 5 twinᵢ; items lOf twinLᵢ Zᵢ (saw2W 5 twinᵢ Zᵢ), length 3
+  peel 1  : joinable_aligned (saw2F_noHnf twinR₁ 5 5) (saw2F_noHnf twinR₂ 5 5) h (i := 2)  -- position 2 of 3 on both sides, from-end 0; gives saw2W 5 twinᵢ Zᵢ (slot sW = wslot)
+  wsucc   : Joinable.of_headSteps h (saw2W_succ twinR₁ 4 Z₁) (saw2W_succ twinR₂ 4 Z₂)  -- items lOf twinLᵢ Zᵢ (saw2W 4 twinᵢ Zᵢ)
+  peel 2  : joinable_aligned (saw2F_noHnf twinR₁ 5 5) (saw2F_noHnf twinR₂ 5 5) h (i := 2)  -- position 2 of 3 on both sides, from-end 0; gives saw2W 4 twinᵢ Zᵢ (slot sW = wslot)
+  wsucc   : Joinable.of_headSteps h (saw2W_succ twinR₁ 3 Z₁) (saw2W_succ twinR₂ 3 Z₂)  -- items lOf twinLᵢ Zᵢ (saw2W 3 twinᵢ Zᵢ)
+  peel 3  : joinable_aligned (saw2F_noHnf twinR₁ 5 5) (saw2F_noHnf twinR₂ 5 5) h (i := 2)  -- position 2 of 3 on both sides, from-end 0; gives saw2W 3 twinᵢ Zᵢ (slot sW = wslot)
+  wsucc   : Joinable.of_headSteps h (saw2W_succ twinR₁ 2 Z₁) (saw2W_succ twinR₂ 2 Z₂)  -- items lOf twinLᵢ Zᵢ (saw2W 2 twinᵢ Zᵢ)
+  peel 4  : joinable_aligned (saw2F_noHnf twinR₁ 5 5) (saw2F_noHnf twinR₂ 5 5) h (i := 2)  -- position 2 of 3 on both sides, from-end 0; gives saw2W 2 twinᵢ Zᵢ (slot sW = wslot)
+  wsucc   : Joinable.of_headSteps h (saw2W_succ twinR₁ 1 Z₁) (saw2W_succ twinR₂ 1 Z₂)  -- items lOf twinLᵢ Zᵢ (saw2W 1 twinᵢ Zᵢ)
+  peel 5  : joinable_aligned (saw2F_noHnf twinR₁ 5 5) (saw2F_noHnf twinR₂ 5 5) h (i := 2)  -- position 2 of 3 on both sides, from-end 0; gives saw2W 1 twinᵢ Zᵢ (slot sW = wslot)
+  wsucc   : Joinable.of_headSteps h (saw2W_succ twinR₁ 0 Z₁) (saw2W_succ twinR₂ 0 Z₂)  -- items lOf twinLᵢ Zᵢ (saw2W 0 twinᵢ Zᵢ)
+  peel 6  : joinable_aligned (saw2F_noHnf twinR₁ 5 5) (saw2F_noHnf twinR₂ 5 5) h (i := 2)  -- position 2 of 3 on both sides, from-end 0; gives saw2W 0 twinᵢ Zᵢ (slot sW = wslot)
+  wzero   : Joinable.of_headSteps h (saw2W_zero twin₁ Z₁) (saw2W_zero twin₂ Z₂)  -- items [y (S S y) Z, y Z (y (S S y) Z)]
+  peel 7  : joinable_aligned (saw2F_noHnf twinR₁ 5 5) (saw2F_noHnf twinR₂ 5 5) h (i := 0)  -- position 0 of 2 on both sides, from-end 1; gives twinᵢ (S S twinᵢ) Zᵢ
+  expose 8: eKind_sound (σ := 0 ↦ Zᵢ) twinXᵢ (n₀ = 54 / 34) gives HeadSteps (twinᵢ (S S twinᵢ) Zᵢ) (engᵢ · asᵢ) ∧ NoHnf engᵢ, |as| = 22 / 13;
+            joinable_aligned hEng₁ hEng₂ h (i := 7)  -- from-end 5; position 16 of 22 (twin₁), 7 of 13 (twin₂); the item is closed
+  nf      : the items normalise to S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))  vs  S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S)))); distinct normal forms ⇒ ¬ Joinable (twin_ne style) — contradiction
+
+-- (j, b) = (2, 2): depth 5 = b + 3 + [j = 0], 10 entries;  h : Joinable (saw2F 2 2 twin₁) (saw2F 2 2 twin₂)
+  round   : Joinable.of_headSteps h (saw2F_round twinR₁ 1 2) (saw2F_round twinR₂ 1 2)  -- Zᵢ = saw2F 1 2 twinᵢ; items lOf twinLᵢ Zᵢ (saw2W 2 twinᵢ Zᵢ), length 3
+  peel 1  : joinable_aligned (saw2F_noHnf twinR₁ 1 2) (saw2F_noHnf twinR₂ 1 2) h (i := 2)  -- position 2 of 3 on both sides, from-end 0; gives saw2W 2 twinᵢ Zᵢ (slot sW = wslot)
+  wsucc   : Joinable.of_headSteps h (saw2W_succ twinR₁ 1 Z₁) (saw2W_succ twinR₂ 1 Z₂)  -- items lOf twinLᵢ Zᵢ (saw2W 1 twinᵢ Zᵢ)
+  peel 2  : joinable_aligned (saw2F_noHnf twinR₁ 1 2) (saw2F_noHnf twinR₂ 1 2) h (i := 2)  -- position 2 of 3 on both sides, from-end 0; gives saw2W 1 twinᵢ Zᵢ (slot sW = wslot)
+  wsucc   : Joinable.of_headSteps h (saw2W_succ twinR₁ 0 Z₁) (saw2W_succ twinR₂ 0 Z₂)  -- items lOf twinLᵢ Zᵢ (saw2W 0 twinᵢ Zᵢ)
+  peel 3  : joinable_aligned (saw2F_noHnf twinR₁ 1 2) (saw2F_noHnf twinR₂ 1 2) h (i := 2)  -- position 2 of 3 on both sides, from-end 0; gives saw2W 0 twinᵢ Zᵢ (slot sW = wslot)
+  wzero   : Joinable.of_headSteps h (saw2W_zero twin₁ Z₁) (saw2W_zero twin₂ Z₂)  -- items [y (S S y) Z, y Z (y (S S y) Z)]
+  peel 4  : joinable_aligned (saw2F_noHnf twinR₁ 1 2) (saw2F_noHnf twinR₂ 1 2) h (i := 0)  -- position 0 of 2 on both sides, from-end 1; gives twinᵢ (S S twinᵢ) Zᵢ
+  expose 5: eKind_sound (σ := 0 ↦ Zᵢ) twinXᵢ (n₀ = 54 / 34) gives HeadSteps (twinᵢ (S S twinᵢ) Zᵢ) (engᵢ · asᵢ) ∧ NoHnf engᵢ, |as| = 22 / 13;
+            joinable_aligned hEng₁ hEng₂ h (i := 7)  -- from-end 5; position 16 of 22 (twin₁), 7 of 13 (twin₂); the item is closed
+  nf      : the items normalise to S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))  vs  S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S)))); distinct normal forms ⇒ ¬ Joinable (twin_ne style) — contradiction
+
+Concrete check (python3 probes/stage443_twinsep.py check 3 6):
+check_chain(0, 0): ('S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))', 'S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S))))')
+check_chain(0, 1): ('S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))', 'S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S))))')
+check_chain(0, 2): ('S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))', 'S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S))))')
+check_chain(0, 3): ('S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))', 'S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S))))')
+check_chain(0, 4): ('S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))', 'S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S))))')
+check_chain(0, 5): ('S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))', 'S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S))))')
+check_chain(0, 6): ('S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))', 'S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S))))')
+check_chain(1, 0): ('S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))', 'S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S))))')
+check_chain(1, 1): ('S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))', 'S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S))))')
+check_chain(1, 2): ('S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))', 'S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S))))')
+check_chain(1, 3): ('S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))', 'S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S))))')
+check_chain(1, 4): ('S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))', 'S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S))))')
+check_chain(1, 5): ('S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))', 'S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S))))')
+check_chain(1, 6): ('S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))', 'S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S))))')
+check_chain(2, 0): ('S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))', 'S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S))))')
+check_chain(2, 1): ('S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))', 'S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S))))')
+check_chain(2, 2): ('S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))', 'S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S))))')
+check_chain(2, 3): ('S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))', 'S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S))))')
+check_chain(2, 4): ('S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))', 'S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S))))')
+check_chain(2, 5): ('S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))', 'S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S))))')
+check_chain(2, 6): ('S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))', 'S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S))))')
+check_chain(3, 0): ('S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))', 'S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S))))')
+check_chain(3, 1): ('S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))', 'S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S))))')
+check_chain(3, 2): ('S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))', 'S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S))))')
+check_chain(3, 3): ('S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))', 'S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S))))')
+check_chain(3, 4): ('S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))', 'S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S))))')
+check_chain(3, 5): ('S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))', 'S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S))))')
+check_chain(3, 6): ('S (S S (S (S (S S) S) (S S S))) (S (S S (S (S (S S) S) (S S S))))', 'S (S S (S (S S (S S S)) (S (S S S) S))) (S (S S (S (S S (S S S)) (S (S S S) S))))')
+ok: j ≤ 3, b ≤ 6; 214298 real head steps, max 958 DAG nodes, 1.9s, maxrss 81 MB
+
+Lean declarations (python3 probes/stage443_twinsep.py lean):
+/-- `S (S (S S) S) (S S S)`: q = 3, ry = 5, sW = 2, sH = 0, rH = 0 -/
+def twin₁sym : STerm := (.app (.app .S (.app (.app .S (.app .S .S)) .S)) (.app (.app .S .S) .S))
+def twinL₁ : List STerm := [(.app (.app (.var 0) (.app .S (.var 0))) (.app (.app (.app .S .S) .S) (.var 0))), (.app (.app (.app (.app .S .S) .S) (.var 0)) (.app (.app (.var 0) (.app .S (.var 0))) (.app (.app (.app .S .S) .S) (.var 0)))), (.var 1)]
+def twinG₁ : List STerm := [(.app .S (.var 0)), (.app (.app (.app .S .S) .S) (.var 0))]
+def twinR₁ : Layer2Round twin₁ (lOf twinL₁) 3 := Layer2Round.ofSym twin₁ twin₁sym twinL₁ twinG₁ 5 0 3 2 0 (by decide) rfl (by decide) (by decide) (by decide) rfl (by decide) (by decide) rfl (by decide) (by decide)
+
+/-- `S (S S (S S S)) (S (S S S) S)`: q = 3, ry = 3, sW = 2, sH = 0, rH = 3 -/
+def twin₂sym : STerm := (.app (.app .S (.app (.app .S .S) (.app (.app .S .S) .S))) (.app (.app .S (.app (.app .S .S) .S)) .S))
+def twinL₂ : List STerm := [(.app (.app (.app .S (.app (.app .S .S) .S)) .S) (.var 0)), (.app (.app (.app (.app .S .S) .S) (.var 0)) (.app (.app (.app .S (.app (.app .S .S) .S)) .S) (.var 0))), (.var 1)]
+def twinG₂ : List STerm := [(.app .S (.var 0)), (.app (.app .S (.var 0)) (.app .S (.var 0)))]
+def twinR₂ : Layer2Round twin₂ (lOf twinL₂) 3 := Layer2Round.ofSym twin₂ twin₂sym twinL₂ twinG₂ 3 3 3 2 0 (by decide) rfl (by decide) (by decide) (by decide) rfl (by decide) (by decide) rfl (by decide) (by decide)
+
+/-- `S (S (S S) S) (S S S) (S S (S (S (S S) S) (S S S))) v0`: n₀ = 54, 3 templates, N = 25, m = 3, 22 items; the exposure item is 5 from the end -/
+def twinX₁sym : STerm := (.app (.app (.app (.app .S (.app (.app .S (.app .S .S)) .S)) (.app (.app .S .S) .S)) (.app (.app .S .S) (.app (.app .S (.app (.app .S (.app .S .S)) .S)) (.app (.app .S .S) .S)))) (.var 0))
+def twinX₁w : TemplateWitness := ⟨[⟨(.app (.app (.app .S (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S (.app .S .S)) .S)) (.app (.app .S .S) .S))))) (.app (.app (.app .S .S) .S) (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S (.app .S .S)) .S)) (.app (.app .S .S) .S)))))) (.var 0)), [(0, (.app .S (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S (.app .S .S)) .S)) (.app (.app .S .S) .S))))), (.app (.app (.app .S .S) .S) (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S (.app .S .S)) .S)) (.app (.app .S .S) .S))))))]⟩, ⟨(.app (.app (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S (.app .S .S)) .S)) (.app (.app .S .S) .S)))) (.var 0)) (.app (.var 1) (.var 2))), [(0, (.app .S (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S (.app .S .S)) .S)) (.app (.app .S .S) .S))))), (.app (.app (.app .S .S) .S) (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S (.app .S .S)) .S)) (.app (.app .S .S) .S)))))), (1, (.app .S (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S (.app .S .S)) .S)) (.app (.app .S .S) .S))))), (.app (.app (.app .S .S) .S) (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S (.app .S .S)) .S)) (.app (.app .S .S) .S)))))), (2, (.app .S (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S (.app .S .S)) .S)) (.app (.app .S .S) .S))))), (.app (.app (.app .S .S) .S) (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S (.app .S .S)) .S)) (.app (.app .S .S) .S))))))]⟩, ⟨(.app (.app (.app .S (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S (.app .S .S)) .S)) (.app (.app .S .S) .S))))) (.var 0)) (.app (.var 1) (.var 2))), [(0, (.app .S (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S (.app .S .S)) .S)) (.app (.app .S .S) .S))))), (.app (.app (.app .S .S) .S) (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S (.app .S .S)) .S)) (.app (.app .S .S) .S)))))), (1, (.app .S (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S (.app .S .S)) .S)) (.app (.app .S .S) .S))))), (.app (.app (.app .S .S) .S) (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S (.app .S .S)) .S)) (.app (.app .S .S) .S)))))), (2, (.app .S (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S (.app .S .S)) .S)) (.app (.app .S .S) .S))))), (.app (.app (.app .S .S) .S) (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S (.app .S .S)) .S)) (.app (.app .S .S) .S))))))]⟩], 25, 54, 0, 3⟩
+
+/-- `S (S S (S S S)) (S (S S S) S) (S S (S (S S (S S S)) (S (S S S) S))) v0`: n₀ = 34, 3 templates, N = 20, m = 3, 13 items; the exposure item is 5 from the end -/
+def twinX₂sym : STerm := (.app (.app (.app (.app .S (.app (.app .S .S) (.app (.app .S .S) .S))) (.app (.app .S (.app (.app .S .S) .S)) .S)) (.app (.app .S .S) (.app (.app .S (.app (.app .S .S) (.app (.app .S .S) .S))) (.app (.app .S (.app (.app .S .S) .S)) .S)))) (.var 0))
+def twinX₂w : TemplateWitness := ⟨[⟨(.app (.app (.app .S (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S .S) (.app (.app .S .S) .S))) (.app (.app .S (.app (.app .S .S) .S)) .S))))) (.app .S (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S .S) (.app (.app .S .S) .S))) (.app (.app .S (.app (.app .S .S) .S)) .S)))))) (.var 0)), [(0, (.app .S (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S .S) (.app (.app .S .S) .S))) (.app (.app .S (.app (.app .S .S) .S)) .S))))), (.app .S (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S .S) (.app (.app .S .S) .S))) (.app (.app .S (.app (.app .S .S) .S)) .S))))))]⟩, ⟨(.app (.app (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S .S) (.app (.app .S .S) .S))) (.app (.app .S (.app (.app .S .S) .S)) .S)))) (.var 0)) (.app (.var 1) (.var 2))), [(0, (.app .S (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S .S) (.app (.app .S .S) .S))) (.app (.app .S (.app (.app .S .S) .S)) .S))))), (.app .S (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S .S) (.app (.app .S .S) .S))) (.app (.app .S (.app (.app .S .S) .S)) .S)))))), (1, (.app .S (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S .S) (.app (.app .S .S) .S))) (.app (.app .S (.app (.app .S .S) .S)) .S))))), (.app .S (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S .S) (.app (.app .S .S) .S))) (.app (.app .S (.app (.app .S .S) .S)) .S)))))), (2, (.app .S (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S .S) (.app (.app .S .S) .S))) (.app (.app .S (.app (.app .S .S) .S)) .S))))), (.app .S (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S .S) (.app (.app .S .S) .S))) (.app (.app .S (.app (.app .S .S) .S)) .S))))))]⟩, ⟨(.app (.app (.app .S (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S .S) (.app (.app .S .S) .S))) (.app (.app .S (.app (.app .S .S) .S)) .S))))) (.var 0)) (.app (.var 1) (.var 2))), [(0, (.app .S (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S .S) (.app (.app .S .S) .S))) (.app (.app .S (.app (.app .S .S) .S)) .S))))), (.app .S (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S .S) (.app (.app .S .S) .S))) (.app (.app .S (.app (.app .S .S) .S)) .S)))))), (1, (.app .S (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S .S) (.app (.app .S .S) .S))) (.app (.app .S (.app (.app .S .S) .S)) .S))))), (.app .S (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S .S) (.app (.app .S .S) .S))) (.app (.app .S (.app (.app .S .S) .S)) .S)))))), (2, (.app .S (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S .S) (.app (.app .S .S) .S))) (.app (.app .S (.app (.app .S .S) .S)) .S))))), (.app .S (.app .S (.app (.app .S .S) (.app (.app .S (.app (.app .S .S) (.app (.app .S .S) .S))) (.app (.app .S (.app (.app .S .S) .S)) .S))))))]⟩], 20, 34, 0, 3⟩
+
