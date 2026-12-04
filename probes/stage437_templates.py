@@ -53,7 +53,8 @@
 #                   'S S (S (S S (S S S)) S (S (S S)))' 'S S (S (S S (S S) S) S (S (S S)))'
 #                   'S S (S (S S S S S) S (S (S S)))'
 #                 then the header comment edited (Stage 438 / share mode) and the mutant eKind example appended
-#                 by hand (yS02w0 with N - 1).
+#                 by hand (yS02w0 with N - 1); Stage 440 ascribed that mutant's witness ( : TemplateWitness), the slot
+#                 now being EWitness.
 #                 Stage 439: CombinatorCalculusPlayground/Universality/Sawtooth2Closed.lean was emitted with
 #                 --prefix yC and four closed-route y of probes/stage439_rerun224.jsonl, in i437 order 202, 204, 35,
 #                 103 (yC00 .. yC03; 103 = the heaviest witness of the 41):

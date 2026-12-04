@@ -179,4 +179,4 @@ def yS10cert : Cert := (.unfoldR [(.peel 0 (.unfoldR [(.peel 0 (.epeel 0 (.epeel
 theorem yS10S : Layer2Slots yS10 (lOf yS10l) 2 := Layer2Slots.ofWCert yS10R yS10sym (by decide) rfl (by decide) yS10cert (by decide)
 
 -- Mutant: yS02w0 with N = 78 − 1 = 77 — checkTemplates fails, so eKind rejects the witness on its own engine term.
-example : eKind (.app (.app (.app (.app .S (.app .S .S)) .S) (.app (.app (.app .S (.app (.app .S .S) .S)) (.app (.app .S .S) (.app .S (.app .S .S)))) .S)) (.var 1)) { yS02w0 with N := 77 } = none := by decide
+example : eKind (.app (.app (.app (.app .S (.app .S .S)) .S) (.app (.app (.app .S (.app (.app .S .S) .S)) (.app (.app .S .S) (.app .S (.app .S .S)))) .S)) (.var 1)) ({ yS02w0 with N := 77 } : TemplateWitness) = none := by decide -- Stage 440: ascribed, the slot is now EWitness
