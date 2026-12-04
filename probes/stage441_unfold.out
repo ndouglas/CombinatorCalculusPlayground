@@ -45,3 +45,51 @@ i437 341 q=2 depth  3 unfolds 1 (branch max 1) witnesses 0 nodes 51 search sec  
     (.peel 1 (.unfoldEL (.peel 0 .hnfVsDiv)))
 i437 432 q=2 depth  3 unfolds 1 (branch max 1) witnesses 0 nodes 51 search sec  0.00 certify3 sec   1.04  S S (S S S (S S (S (S (S S))))) S
     (.peel 1 (.unfoldEL (.peel 0 .hnfVsDiv)))
+
+CENSUS 12 (timeout 3600 memguard 3000 /usr/bin/time -l python3 probes/stage437_templates.py census 12; run once for the
+  write-up, 2026-12-04; laptop, MAX_TEMPLATES = 120, context fallback on, route closedE last in the chain; 2,074 s wall,
+  409 MB max RSS (time -l; memguard's sampled 781 MB counts the python process twice, through the time wrapper);
+  classes per leaf count n, cumulative totals below; this heading and the closing totals are hand-written, the n= lines
+  are raw census 12 output)
+n= 1 {'round:hnf': 1}
+n= 2 {'round:hnf': 1}
+n= 3 {'round:hnf': 1, 'slots:noH': 1}
+n= 4 {'round:Whead': 1, 'round:hnf': 1, 'slots:noH': 2, 'slots:noW': 1}
+n= 5 {'ok:direct': 3, 'ok:shift': 3, 'round:Whead': 4, 'round:hnf': 1, 'slots:noH': 3}
+n= 6 {'ok:direct': 7, 'ok:shift': 15, 'round:Whead': 9, 'round:hnf': 1, 'slots:noH': 10}
+n= 7 {'ok:direct': 18, 'ok:shift': 51, 'round:Whead': 35, 'round:hnf': 1, 'slots:noH': 26, 'slots:noW': 1}
+n= 8 {'ok:direct': 55, 'ok:shift': 199, 'round:Whead': 100, 'round:hnf': 1, 'round:limit': 20, 'slots:noH': 54}
+n= 9 {'ok:direct': 151, 'ok:shift': 598, 'ok:wlayers': 10, 'round:Whead': 319, 'round:hnf': 1, 'round:limit': 185, 'slots:noH': 166}
+n=10 {'ok:direct': 429, 'ok:layers': 6, 'ok:shift': 1926, 'ok:templates': 11, 'ok:wlayers': 30, 'round:Whead': 960, 'round:hnf': 1, 'round:limit': 1069, 'slots:noH': 429, 'slots:noW': 1}
+n=11 {'ok:direct': 1209, 'ok:layers': 24, 'ok:shift': 5858, 'ok:templates': 88, 'ok:wlayers': 42, 'round:Whead': 2934, 'round:hnf': 1, 'round:limit': 5093, 'slots:noH': 1547}
+n=12 {'ok:direct': 3443, 'ok:layers': 39, 'ok:shift': 18335, 'ok:templates': 468, 'ok:wlayers': 83, 'round:Whead': 9087, 'round:hnf': 1, 'round:limit': 21986, 'slots:noH': 5344}
+  totals: ok:shift 26,985  ok:direct 5,315  ok:layers 69  ok:wlayers 165  ok:templates 567  uncertified 0
+          round:hnf 12  round:Whead 13,449  round:limit 28,353  slots:noH 7,582  slots:noW 3  (82,500 y)
+  covered 33,101 of 33,101 round-property y (100 %, twin level); ok:templates 11 / 88 / 468 at n = 10 / 11 / 12
+  (Stage 440: 11 / 86 / 455, uncertified 0 / 2 / 13 -- the 15 of probes/stage441_list15.txt, now ok:templates via
+  closedE; census counts every certify_templates route as ok:templates); the five non-certificate classes and the four
+  other ok classes equal Stage 440's.
+
+CENSUS-E 12 (timeout 3600 memguard 3000 /usr/bin/time -l python3 probes/stage437_templates.py census-e 12; run once,
+  2026-12-04; laptop; the same census with WITNESSES off: certify2's routes, then certify_templates' chain (shift /
+  direct / closed / layers / wlayers / closedE) with NO template witness (raw_witness -> None, so no ehnfVsDiv / epeel
+  rule and no ctx pass) -- the coverage of the uniform certificate criterion; 489 s wall (faster than census: no
+  witness extraction), 300 MB max RSS (time -l; memguard sampled 459 MB, double count as above); this heading and the
+  closing totals are hand-written, the n= lines are raw census-e 12 output)
+n= 1 {'round:hnf': 1}
+n= 2 {'round:hnf': 1}
+n= 3 {'round:hnf': 1, 'slots:noH': 1}
+n= 4 {'round:Whead': 1, 'round:hnf': 1, 'slots:noH': 2, 'slots:noW': 1}
+n= 5 {'ok:direct': 3, 'ok:shift': 3, 'round:Whead': 4, 'round:hnf': 1, 'slots:noH': 3}
+n= 6 {'ok:direct': 7, 'ok:shift': 15, 'round:Whead': 9, 'round:hnf': 1, 'slots:noH': 10}
+n= 7 {'ok:direct': 18, 'ok:shift': 51, 'round:Whead': 35, 'round:hnf': 1, 'slots:noH': 26, 'slots:noW': 1}
+n= 8 {'ok:direct': 55, 'ok:shift': 199, 'round:Whead': 100, 'round:hnf': 1, 'round:limit': 20, 'slots:noH': 54}
+n= 9 {'ok:direct': 151, 'ok:shift': 598, 'ok:wlayers': 10, 'round:Whead': 319, 'round:hnf': 1, 'round:limit': 185, 'slots:noH': 166}
+n=10 {'ok:direct': 429, 'ok:layers': 6, 'ok:shift': 1926, 'ok:templates': 11, 'ok:wlayers': 30, 'round:Whead': 960, 'round:hnf': 1, 'round:limit': 1069, 'slots:noH': 429, 'slots:noW': 1}
+n=11 {'ok:direct': 1209, 'ok:layers': 24, 'ok:shift': 5858, 'ok:templates': 85, 'ok:wlayers': 42, 'round:Whead': 2934, 'round:hnf': 1, 'round:limit': 5093, 'slots:noH': 1547, 'uncertified': 3}
+n=12 {'ok:direct': 3443, 'ok:layers': 39, 'ok:shift': 18335, 'ok:templates': 283, 'ok:wlayers': 83, 'round:Whead': 9087, 'round:hnf': 1, 'round:limit': 21986, 'slots:noH': 5344, 'uncertified': 185}
+  totals: ok:shift 26,985  ok:direct 5,315  ok:layers 69  ok:wlayers 165  ok:templates 379  uncertified 188
+          round:hnf 12  round:Whead 13,449  round:limit 28,353  slots:noH 7,582  slots:noW 3  (82,500 y)
+  covered 32,913 of 33,101 round-property y (99.43 %) by certificates alone (no template witness); ok:templates
+  (here: witness-free certify_templates routes, closedE among them) 11 / 85 / 283 at n = 10 / 11 / 12; the residual
+  that only template witnesses reach: 188 y = 0 / 3 / 185 at n = 10 / 11 / 12 (the census prints no q split).
