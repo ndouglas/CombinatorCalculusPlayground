@@ -9792,8 +9792,8 @@ separation stands; `stage425_pairs16w40_4m.out`).
   (standalone `decide`): 3 / 6 / 7 templates (925 / 946 / 6,197 nodes, `N` 16 / 44 / 76) → 0.80 / 3.51 / 19.5 s,
   0.54 / 1.24 / 4.69 GB; E8 unminimised (32 templates, 15,276 nodes) 2.50 s. `Sawtooth2Ctx.lean`: `yX00S`–`yX03S`
   built at 41.7 s / 8.80 GB; `yX03` (the heaviest `y`) alone at 43.6 s / 8.72 GB — **dropped** under the 6 GB rule;
-  the committed file (`yX00S`–`yX02S` + mutant) 3.6 s / 0.83 GB, default heartbeats. The memory is `checkTemplatesC`
-  re-run at every use of a witness.
+  the committed file (`yX00S`–`yX02S` + mutant) 3.6 s / 0.83 GB, default heartbeats. Task 3's analysis attributes the
+  memory to `checkTemplatesC` re-run at every use of a witness (not separately measured).
 - The 183 re-run (`stage440_rerun183.jsonl`, 4 chunks under memguard 3000, wall 58 / 258 / 224 / 107 s, peak ≤ 212 MB;
   twin only): **168 ok / 15 fail**, exactly the spike's set; closed 83, direct 46, shift 39; 219 of 262 witness uses
   context (minimised `|Ts|` 2–7, nodes 251–6,197, `N` 8–76, `n₀` 0–244). The 15: 12 `big`, 2 `too-many` (341, 432),
@@ -9803,6 +9803,12 @@ separation stands; `stage425_pairs16w40_4m.out`).
   entry template 0, is dropped. Spec Status and Goal 2 wording ("unchanged except one ascription").
 - No term of rows 12–16 changes status. Queue: the 15 (DAG-shaped symbolic terms or a tree-size bound for the 12
   `big`), per-witness-once `decide`. RTA #97, C30, C31 open.
+- Fix wave (after the whole-branch review): a new `yX03` (row `i` 0 of the 183 re-run, `S S (S (S S S) S) (S (S S) S)`,
+  one 6-template witness, 946 nodes, `N` 44; not the dropped heaviest `y`) and the mutant's positive control (intact
+  `yX00w0`, `isSome`) added; `Sawtooth2Ctx.lean` 5.9 s / 1.63 GB (within 30 min / 6 GB, kept); `yX03S` pinned. The
+  kernel now checks 23 `y` since Stage 437. Twin: 2 tests (fresh index reaching box refused; `e_kind_c` guard) and the
+  `Y_TEMPLATES` half of `test_fallback_only_on_non_regular` made non-vacuous (17 tests); the emission record lists the
+  literal `y`; header wording (matcher fuel not conservative); `_tree_size` from stage437.
 - Commits (`ctx-towers`): `f41e54a` design; `55ac3da`, `607bcbf` TemplatesCtx; `638d34c` spec ruling; `d505775`,
   `873800a`, `c8c44c7` twin; `eaf0214` EWitness; `c8caa16`, `4367690` Sawtooth2Ctx. Write-up: notes §33 (marker in
   §32), CONJECTURES, STATUS, spec Status.

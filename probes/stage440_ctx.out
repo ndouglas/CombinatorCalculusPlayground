@@ -81,8 +81,8 @@ ADDENDUM (hand-written; the kernel budget measured in Task 3: `decide` on standa
   | E8 unminimised (raw_witness_c)                               |   32 |     15,276 | 80 |      2.50 s |  1.01 GB |
   Negative control: E8 at N = 15 refuted by decide (0.37 s). Sawtooth2Ctx.lean (yX00-yX02 + mutant): 3.6 s, 0.83 GB.
   yX03 (the heaviest y; witnesses 7/1,777/64, 6/1,186/70, 7/6,197/76) built at 43.6 s / 8.72 GB in a file of its own:
-  dropped under the 6 GB rule, not committed, not kernel-checked. The memory comes from re-running checkTemplatesC at
-  every use of a witness inside eKind (a future improvement: decide each set once per witness). The spike's 35 / 94
+  dropped under the 6 GB rule, not committed, not kernel-checked. Task 3's analysis attributes the memory to re-running
+  checkTemplatesC at every use of a witness inside eKind (a future improvement: decide each set once per witness). The spike's 35 / 94
   templates were for sets before minimisation; minimised witnesses have <= 7 templates.
 
 CENSUS 12 (timeout 3600 memguard 3000 /usr/bin/time -l python3 probes/stage437_templates.py census 12; run once for the
@@ -106,3 +106,9 @@ n=12 {'ok:direct': 3443, 'ok:layers': 39, 'ok:shift': 18335, 'ok:templates': 455
   covered 33,086 of 33,101 round-property y (99.95 %); ok:templates 11 / 86 / 455 at n = 10 / 11 / 12 (Stage 439:
   11 / 66 / 307; the 168 count as ok:templates whatever their route), uncertified 0 / 2 / 13; the five non-certificate
   classes and the four other ok classes equal Stage 439's
+
+ADDENDUM (fix wave, hand-written): a new yX03 = S S (S (S S S) S) (S (S S) S) (row i 0 of stage440_rerun183.jsonl, the
+  "typical" 6 / 946 / 44 witness of the kernel-budget table; not the dropped heaviest y) and the mutant's positive
+  control appended to Sawtooth2Ctx.lean: the file (yX00-yX03 + mutant + control) builds in 5.9 s, 1.63 GB peak RSS
+  (/usr/bin/time -l lake build of the module after touch). Kernel-checked in the repo: yX00S-yX03S; 23 kernel-checked
+  y since Stage 437 (yT00S-yT03S, yS00S-yS10S, yC00S-yC03S, yX00S-yX03S).

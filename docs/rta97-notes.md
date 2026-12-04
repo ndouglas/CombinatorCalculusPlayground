@@ -2128,7 +2128,7 @@ totals are written by hand; its `n=` lines are raw `census 12` output). No `sorr
 `EWitness`; new generated `Universality/Sawtooth2Ctx.lean`; pins in the Stage 440 blocks of `Audit.lean`, all
 `[propext, Quot.sound]`; **no change** to `Templates.lean`). Rank 3 of §31–§32, closed in a smaller language than
 the one the (A3) reconnaissance proposed, on the verdict of the (C3) spike (`docs/rta97-c3-spike-2026-12-04.md`,
-committed verbatim; every figure in it is Python-only scratch). **Kernel-checked (`yX00S`–`yX02S`)**: three of the
+committed verbatim; every figure in it is Python-only scratch). **Kernel-checked (`yX00S`–`yX03S`)**: four of the
 newly covered `y`, every witness a context witness, each `Layer2Slots` by `decide`. **Twin only**: the re-run of the
 183 (168 certified, 15 fail) and the census, 33,086 of 33,101 (99.95 %, was 99.45 %), 15 left.
 
@@ -2206,16 +2206,21 @@ true := by decide`, `lake env lean`, laptop; wall includes ~0.3 s of startup):
 | E8 unminimised (`raw_witness_c`) | 32 | 15,276 | 80 | 2.50 s | 1.01 GB |
 
 E8 at `N = 15` is refuted (0.37 s). Time is cheap (the ruled 180 s per witness admits all 183); memory is not.
-`Sawtooth2Ctx.lean` (62 lines, emitted by `emit-examples --ewitness --prefix yX`, header and mutant by hand;
+`Sawtooth2Ctx.lean` (77 lines, emitted by `emit-examples --ewitness --prefix yX`, header, mutant and its positive
+control by hand;
 **kernel-checked**): `yX00S` (`y[13]` of `stage437_rerun567.jsonl`, `q = 5`, shift, four witnesses `3/265/10`,
 `3/1,139/10` ×3), `yX01S` and `yX02S` (`q = 2`, direct, one witness each, `3/363/30`; `yX02` stands in for a "Ds-heavy"
 `y`, none of which exists among the 183 by the criterion "a tower hole inside a context", and nearly duplicates
-`yX01`). Mutant: `yX00w0` with template 1 dropped is rejected by `eKind` on the side term the certificate uses
-(template 1, not the entry template 0, so that the closure and not the entry match fails). The file builds in 3.6 s,
-0.83 GB. A fourth instance, the heaviest `y` (`yX03`, three witnesses `7/1,777/64`, `6/1,186/70`, `7/6,197/76`), built
-at 41.7 s / 8.80 GB with the others and at 43.6 s / **8.72 GB** in a file of its own; it was **dropped** (the 6 GB
-rule) and is not kernel-checked. The memory comes from re-running `checkTemplatesC` at every use of a witness inside
-`eKind`; deciding each set once per witness would admit `yX03`-sized instances.
+`yX01`), and (fix wave) `yX03S` (`S S (S (S S S) S) (S (S S) S)`, row `i` 0 of `stage440_rerun183.jsonl`, `q = 3`,
+shift, one witness `6/946/44`). Mutant: `yX00w0` with template 1 dropped is rejected by `eKind` on the side term the
+certificate uses (template 1, not the entry template 0, so that the closure and not the entry match fails); its
+positive control, the intact `yX00w0` on the same term, is accepted (`isSome`, by `decide`). The file built in 3.6 s,
+0.83 GB with `yX00`–`yX02` and the mutant; with `yX03` and the positive control (fix wave) in 5.9 s, 1.63 GB. The
+heaviest `y` (row `i` 80, emitted first as a `yX03` that is not the present one; three witnesses `7/1,777/64`,
+`6/1,186/70`, `7/6,197/76`), built at 41.7 s / 8.80 GB with the others and at 43.6 s / **8.72 GB** in a file of its
+own; it was **dropped** (the 6 GB rule) and is not kernel-checked. Task 3's analysis attributes the memory to
+re-running `checkTemplatesC` at every use of a witness inside `eKind` (not separately measured); deciding each set once
+per witness would then admit instances of the heaviest `y`'s size.
 
 **Coverage** (`census 12`, run once, appended to `probes/stage440_ctx.out`; *twin only*):
 
@@ -2230,8 +2235,8 @@ spec expected. The other classes are unchanged: `ok:shift` 26,985, `ok:direct` 5
 process, 2,046 s, 478 MB (Stage 439: 1,753 s, 428 MB; the context fallback runs on every failing side).
 
 **What this means.** Duplicating-context towers needed only the plug (Stage 437's argument with `app f` replaced by
-`C[·]`) and an extractor that picks the right one of two rotated contexts. The kernel now checks 22 of the `y`
-covered since Stage 437 (`yT00S`–`yT03S`, `yS00S`–`yS10S`, `yC00S`–`yC03S`, `yX00S`–`yX02S`); every other `y` covered
+`C[·]`) and an extractor that picks the right one of two rotated contexts. The kernel now checks 23 of the `y`
+covered since Stage 437 (`yT00S`–`yT03S`, `yS00S`–`yS10S`, `yC00S`–`yC03S`, `yX00S`–`yX03S`); every other `y` covered
 by Stages 437–440 is a twin result. Nothing is claimed beyond the `y`-census
 and the theorems; no term of rows 12–16 changes status; RTA #97, C30 and C31 remain open.
 
@@ -2251,14 +2256,14 @@ towers doubling in tree size per layer, linear as DAGs; the spike's 10× cap mov
 - **The 15** — the 12 `big` need **DAG-shaped symbolic terms** (a shared-node `STerm`, or let-bound contexts in the
   template language) or a proof-side bound on tree size; the 3 others (two over 120 templates, one not closing)
   need their sub-engines read first.
-- **Per-witness-once `decide`**: a lemma `eKind_of_checked` taking a separately decided `checkTemplatesC Ts N = true`,
-  so each set is decided once per witness `def`, not at every use — the likely admission of `yX03`-sized instances
-  under 6 GB.
+- **Per-witness-once `decide`**: a lemma `eKind_of_checked` (proposed; does not exist yet) taking a separately decided
+  `checkTemplatesC Ts N = true`, so each set is decided once per witness `def`, not at every use — the likely admission
+  of instances of the heaviest `y`'s size (row `i` 80) under 6 GB.
 - Fallbacks: `decide` at `n₀` 247; the layered-closed checker. C30/C31 remain open (spike: `rta97-c3-spike-…`, §A–§C).
 
 **Footprint.** `TemplatesCtx.lean` (807 lines); `Certificates.lean` (`TemplateWitnessC`, `EWitness`, `eKind` by
 cases); `Sawtooth2Ctx.lean`; one ascription in `Sawtooth2Shared.lean`; pins `checkTemplatesC_sound`, `match_soundC`,
-`inst_splitC`, `subst_plug`, `eKind_sound`, `cert_ehnfVsDiv_sound`, `cert_epeel_sound`, `yX00S`–`yX02S`. Probes
-`stage440_ctx.py`, `test_stage440_ctx.py` (15 tests, 133 MB), hooks and an output-preserving early `TEMPLATE_CAP`
+`inst_splitC`, `subst_plug`, `eKind_sound`, `cert_ehnfVsDiv_sound`, `cert_epeel_sound`, `yX00S`–`yX03S`. Probes
+`stage440_ctx.py`, `test_stage440_ctx.py` (17 tests after the fix wave, 133 MB), hooks and an output-preserving early `TEMPLATE_CAP`
 refusal in `stage437_templates.py`; data `stage440_list183.txt`, `stage440_rerun183.jsonl`, `stage440_ctx.out` (its
 census heading, totals and kernel-budget addendum hand-written). No `sorry`, no `native_decide`.

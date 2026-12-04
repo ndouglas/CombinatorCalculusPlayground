@@ -1,6 +1,7 @@
 # Stage 440: context towers — the template language with duplicating-context layers (design)
 
-Status: implemented (Stage 440, branch `ctx-towers` on `main` 6a5205e; Tasks 1–4 done; write-up notes §33). Written by the controller under the Stage 433 autonomy
+Status: implemented (Stage 440, branch `ctx-towers` on `main` 6a5205e; Tasks 1–4 done; write-up notes §33; fix wave: a
+fourth kernel-checked `y`, `yX03S`, 23 kernel-checked `y` since Stage 437). Written by the controller under the Stage 433 autonomy
 ruling and the user's standing instructions ("always merge when done"). Sources: the (A3) reconnaissance
 (`docs/rta97-a3-recon-2026-12-03.md`, §2 and §5) and the (C3) spike (`docs/rta97-c3-spike-2026-12-04.md`; its
 prototypes are kept verbatim under `probes/prototypes/stage440/`). Every figure quoted here is Python-only and is
@@ -115,7 +116,7 @@ aligned checker, witness pipeline), kernel-checked instances within a measured `
 5. **Re-measurement (twin only)** and write-up: the 183 (`probes/stage440_list183.txt`, the `fail` rows of
    `probes/stage439_rerun224.jsonl`) re-run into `probes/stage440_rerun183.jsonl` (expected 168 ok: by leaves/q
    11/q2 17 of 19, 11/q3 3 of 3, 12/q2 112 of 115, 12/q3 33 of 43, 12/q4 2 of 2, 12/q5 1 of 1; 15 fail: 12 `big`,
-   3 fuel); `census 12` (expected 33,086 / 33,101, 99.95 %, 15 uncovered); notes §33, `CONJECTURES.md`, `STATUS.md`,
+   3 fuel (measured: 12 `big`, 2 `too-many`, 1 `not-closed`/timeout)); `census 12` (expected 33,086 / 33,101, 99.95 %, 15 uncovered); notes §33, `CONJECTURES.md`, `STATUS.md`,
    `LAB_NOTEBOOK.md`, the memory file; the labelling discipline (kernel-checked = the `yX` theorems only).
 
 ## Non-goals / anti-goals
@@ -123,7 +124,8 @@ aligned checker, witness pipeline), kernel-checked instances within a measured `
 - No parameter valuations, simultaneous splits or order links (refuted as unnecessary by the spike).
 - No change to `Templates.lean`'s definitions or theorems (the new module imports it); no re-emission of the Stage
   437–439 instance files unless the coercion fallback is triggered.
-- Not the 15 remaining `y` (tree-exponential skeletons and fuel: a wall for tree-shaped `STerm`); noted as the frontier.
+- Not the 15 remaining `y` (tree-exponential skeletons and fuel (measured: 12 `big`, 2 `too-many`, 1 `not-closed`/timeout): a wall for
+  tree-shaped `STerm`); noted as the frontier.
 - No figure presented as kernel-checked unless it is a `yX` theorem of `Sawtooth2Ctx.lean`.
 
 ## Constraints
