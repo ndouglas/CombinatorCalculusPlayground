@@ -110,8 +110,8 @@ a3       735   8651         3290      4066    1295  {'levels': 1295}
 # i9_h8.jsonl's in every run.
 # CYCLES. No run's canonical path revisits a node (hash-consed equality): 'cycle' never fires.
 # LEVEL CAP. Of the 7,605 runs stopped by the 10-level cap, 7,451 have |u_10| > |u_1| (the level nodes grow).
-# A random sample of 300 of them (seed 444) re-run with a 40-level cap: nf 141, absorbed (item) 45, budget (settle)
-# 49, still undecided at 40 levels 65; the decided ones end at levels 11-40 (mode 12) -- the level tail is long, not
+# A random sample of 300 of them (seed 444) re-run with a 40-level cap (one-off; that script was not kept):
+# hnf-exposure 141, absorbed (item) 45, budget (settle) 49, still undecided at 40 levels 65; the decided ones end at levels 11-40 (mode 12) -- the level tail is long, not
 # a small fixed bound.
 # VERDICT. No candidate is a C32-deep handle: shape rank, item leaves, residual copies, shallowest-residual depth and
 # node size each increase in thousands of level-to-level transitions (5,824 / 57,187 / 52,791 / 36,440 / 80,942 of

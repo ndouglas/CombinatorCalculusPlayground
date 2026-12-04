@@ -9940,7 +9940,8 @@ separation stands; `stage425_pairs16w40_4m.out`).
   17,987 / 4,799, rnd 8,965 / 10,347 / 2,722, a3 3,290 / 4,066 / 1,295; hnf-exposures at every level 1–10; 7,605 runs
   at the 10-level cap (40-level re-run of 300: 65 undecided); no node repeats; no candidate measure monotone over
   153,103 transitions (increases: shape 5,824, leaves 57,187, copies 52,791, depth 36,440, node size 80,942).
-  VERDICT: C32-deep has no level-to-level handle; it needs a whole-recursion invariant.
+  VERDICT (scratch): C32-deep has no level-to-level handle among the five tested measures; it would need a
+  whole-recursion invariant.
 - Write-up (Task 4): CONJECTURES (C32 split into C32-L1 and C32-deep; the Stage 444 entry; a pointer at the C32
   registration), notes §37 (marker in §36), STATUS, spec Status. RELABEL: the probe's outcome printed `nf` is printed
   `hnf-exposure` (the carrying path settles; the other arguments are not normalised, so it is an upper bound on

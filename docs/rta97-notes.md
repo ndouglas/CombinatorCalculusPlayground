@@ -2682,7 +2682,8 @@ theorem exposure_level1 (O : HnfOracle) (htop : TopTerm) {y : Term} (hy : KFree 
 
 **(5) What it says, and what it does not.** This is **C32-L1**: the "held in the engine forever" exclusion — the
 general form of C32's sentence — at level 1, for every K-free inert `y`, now a theorem modulo `HnfOracle` and
-`TopTerm`. It is **not C32**: the twin form's branch (b) needs a peel path ending at a *normal form* that exposes the
+`TopTerm`. It speaks of the occurrence as a whole: either every residual copy is eventually applied (Absorbed) or at
+least one copy reaches a permanent item (Exposed); other copies may stay in the operator part forever. It is **not C32**: the twin form's branch (b) needs a peel path ending at a *normal form* that exposes the
 twin as E0/E1/E2, and C32-L1 says nothing about the carrying item's eventual shape (an exposed item may be
 head-divergent and hold the residual again, or be R-shaped and apply it). It is **not C30**. The remainder is
 **C32-deep** (open): apply C32-L1 to the exposed item when it is head-divergent, peel its hnf into its carrying

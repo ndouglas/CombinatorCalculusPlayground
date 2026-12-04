@@ -11245,7 +11245,8 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    counterexample shape.
    (Stage 444: C32 is SPLIT. **C32-L1** — the "held in the engine forever" exclusion at level 1, for any K-free inert
    `y`: absorbed, or a permanent item carries the residual (E0 or an unapplied occurrence; the shape clause "as E0, E1
-   or E2" is not part of it) — is a THEOREM modulo `HnfOracle` + `TopTerm`, `exposure_level1`. **C32-deep** — the level
+   or E2" is not part of it) — is a THEOREM modulo `HnfOracle` + `TopTerm`, `exposure_level1`. It is about the occurrence as a whole: all copies
+   applied, or at least one copy reaches an item; other copies may remain in the operator. **C32-deep** — the level
    recursion ends — stays OPEN. See the Stage 444 entry.)
    *What it gives:* C30 for every pair of the form `C[y₁]` vs `C[y₂]`; it kills the twin route to a C30
    counterexample. *What it does not give:* C30 in general — pairs differing by non-twin subterms are untouched.
@@ -11383,7 +11384,8 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    root step. The sketch's gap (rounds with zero root steps, and round boundaries, where the engine changes and `|p|` is
    not comparable) is closed by this change; the rounds come from the stream, not from root-step recurrence.
  · MEANING. C32-L1 is the "held in the engine forever" exclusion — the general form's sentence of C32 (Stage 442) at
-   level 1, for ANY K-free inert `y` — now a theorem modulo `HnfOracle` and `TopTerm`. It is NOT C32 (the twin form;
+   level 1, for ANY K-free inert `y` — now a theorem modulo `HnfOracle` and `TopTerm`. It is about the occurrence as a
+   whole (all copies applied, or at least one copy carried by an item; other copies may remain in the operator). It is NOT C32 (the twin form;
    branch (b) needs a normal form exposing the twin) and NOT C30. It says nothing about the shape of the carrying item
    at a normal form ("as E0, E1 or E2" in the general form is not part of C32-L1): the exposed item may be head-divergent
    and hold the residual again, or apply it.
