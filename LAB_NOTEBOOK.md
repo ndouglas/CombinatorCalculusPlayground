@@ -9853,3 +9853,32 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Commits (`unfold-engines`): `64c31c5` design; `92a4ae8`, `196e9c4`, `2514fe5` checkCertE; `5e89087`, `097e3f9`,
   `6874480` twin; `7038584` spec ruling; `e96a1d4`, `6108b21` fix rounds; `030fc04` Sawtooth2Unfold; `0ada042`
   censuses. Write-up: notes §34 (marker in §33), CONJECTURES, STATUS, spec Status.
+
+## 2026-12-04 — Stage 442: twins (the first machine-checked content on the C30 side; C32 registered)
+
+- Design `docs/superpowers/specs/2026-12-04-twins-design.md` (the (F6) reconnaissance and the (G7) spike, committed
+  verbatim as `docs/rta97-f6-recon-2026-12-04.md`, `docs/rta97-g7-spike-2026-12-04.md`; prototypes under
+  `probes/prototypes/stage442/`; Python-only scratch). Branch `twins` on `main` 5e42fd8. Why: the sawtooth campaign
+  (Stages 431–441) closed the recurrence route for one engine family and added no proof content to C30; F6 found
+  **twins** (distinct normal forms with `y₁ v ⟶* N ⟵* y₂ v`), the only known source of C30-relevant pairs, and G7's
+  sweep found no twin-built counterexample — every unapplied twin is exposed or the context is certified.
+- Lean (Task 1): `Universality/Twins.lean` — P1 `twin₁ = S (S (S S) S) (S S S)`, `twin₂ = S (S S (S S S)) (S (S S S) S)`,
+  `twinN a = a W (a W (S a W))` (`twinW`); `twin₁_app`/`twin₂_app` (10 / 14 contractions, generic in `a`),
+  `twin_app_joinable` (no axioms), `twin₁_nf`/`twin₂_nf` (`stepOnce_none_normal rfl`), `twin_ne_term` (`decide`),
+  `twin_ne` (`[propext, Quot.sound]`), `Ctx`/`fill`/`AppliedHoles`, `Joinable.congApp` (new), `twin_fill_joinable`
+  (`[propext]`; `Joinable.trans` reused from `ItemGrowth.lean`); P2–P4 analogues proved, not pinned. Audit pins the
+  actual footprints (smaller than the spec's expected `[propext, Quot.sound]`). Correction to G7 §A: P3's common
+  normal form is `v A B C` too (not only P4's).
+- Probe (Task 2): `probes/stage442_twins.py` (own tuple terms, LO reducer, caps 3,000 steps / 20,000 leaves),
+  `test_stage442_twins.py` (7 tests, 68 MB, 1.8 s): `twinN` against the Lean literal; census ≤ 10 none, ≤ 11 {P1};
+  applied-hole contexts join, unapplied ones separate. Scratch census to 13: P1, P2, P4, `S S P1`, `S P1 S` (as G7).
+- Write-up (Task 3): C32 (twin rigidity / exposure lemma) registered in CONJECTURES as a conjecture with the G7
+  evidence (9 classes ≤ 14; 1,580 engine + 21,518 small contexts; 12,806 exposures, 12,794 verified; E0 5,171 / E1
+  6,775 / E2 855 + 5; the depth law `b + 3 + [j = 0]` / `b + 4 + [j = 0]`; the 12^depth lazy-comparison caveat; 68 + 1
+  undetermined), all scratch; notes §35 (the open content restated after F6 §A; marker in §34); STATUS; spec Status;
+  a header sentence in `Twins.lean` saying C32 itself is not proved there (comment only).
+- Queue (replaces Stage 441's): the INF-screened deep reduct-spiral search for C31; optional Stage 443
+  `saw2F_twin_sep`; the exposure lemma's residual tracking. Deprioritised: `of_conv`, `EWitness.pre`, 13 leaves.
+  RTA #97, C30, C31, C32 open.
+- Commits (`twins`): `2d2d56b` design; `7258b9d`, `9dfeafa`, `426132e` Twins.lean; `a8b7835` probe. Write-up: notes
+  §35 (marker in §34), CONJECTURES, STATUS, spec Status, `Twins.lean` header.

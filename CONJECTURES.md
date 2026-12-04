@@ -11196,3 +11196,86 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    census by conversion class; `EWitness.pre` (per-set `decide` declarations) to admit the heaviest context instances
    and the 188 template-only `y` at scale; the 13-leaf census on lefford (69,138 round-property `y`). The general
    C30/C31 remain open. Notes §34.
+
+### Stage 442: TWINS — THE FIRST MACHINE-CHECKED CONTENT ON THE C30 SIDE; C32 (TWIN RIGIDITY / EXPOSURE LEMMA) REGISTERED
+
+ · Sources: the (F6) strategic reconnaissance and the (G7) twin-search spike (`docs/rta97-f6-recon-2026-12-04.md`,
+   `docs/rta97-g7-spike-2026-12-04.md`, committed verbatim; scripts under `probes/prototypes/stage442/`). Every figure
+   below that is not a named theorem is **Python-only scratch** (G7 or F6 measurements, or the Stage 442 probe), not
+   kernel-checked.
+ · **Twins.** Distinct S normal forms `y₁ ≠ y₂` with `y₁ v ⟶* N ⟵* y₂ v` for an inert atom `v`; reduction is stable
+   under substitution, so `y₁ a ~ y₂ a` for every closed `a`, and `C[y₁]`, `C[y₂]` can differ only through
+   **unapplied** occurrences. Among all S normal forms with ≤ 12 leaves there is exactly one twin pair (F6, G7 §A;
+   re-measured to ≤ 11 leaves by the committed probe): **P1** `y₁ = S (S (S S) S) (S S S)` (8 leaves),
+   `y₂ = S (S S (S S S)) (S (S S S) S)` (11 leaves). Twins are the only *known* source of C30-relevant pairs; nothing
+   says they are the only route to a C30 counterexample.
+ · **THEOREMS** (`Universality/Twins.lean`; Stage 442 pins in `Audit.lean`; no `sorry`, `native_decide`,
+   `Classical`): `twin₁_app`, `twin₂_app` — `app twinᵢ a ⟶* twinN a` for every `a` (10 and 14 explicit S
+   contractions, generic in `a`; `twinN a = a W (a W (S a W))`, `W = a (S a) (S a (S a))`); **`twin_app_joinable`**
+   (depends on no axioms); `twin₁_nf`, `twin₂_nf` (by `stepOnce_none_normal rfl`), `twin_ne_term` (`decide`),
+   **`twin_ne : ¬ Joinable twin₁ twin₂`** (`[propext, Quot.sound]`; distinct normal forms cannot join); the
+   certificate theorem **`twin_fill_joinable`** (`[propext]`): for a hole context `C : Ctx` with `AppliedHoles C`
+   (every hole is the function of an application), `Joinable (fill C twin₁) (fill C twin₂)` — branch (a) of C32 below,
+   for **syntactic** applied-hole contexts only (C32's "Y-certified" is wider: it lets a head reduct split; that
+   generalisation is not proved). Also proved, **not pinned in Audit**: the analogues `twinP{2,3,4}_app_joinable`,
+   `twinP{2,3,4}_ne` for the three other primitive pairs P2–P4 (literals as in G7 §A). Correction to G7 §A: the common
+   normal form is `v A B` for P1, P2 and `v A B C` for P3 **and** P4 (G7 names only P4).
+ · Probe `probes/stage442_twins.py` (+ `test_stage442_twins.py`, 7 tests): recomputes `twinN` and checks it against the
+   Lean literal; twin census over `S a b` normal forms: ≤ 10 leaves none, ≤ 11 exactly {P1} (tests), ≤ 13 the five
+   pairs P1, P2, P4, `S S P1`, `S P1 S` (scratch run, matches G7 §A); applied-hole contexts join, unapplied ones
+   separate (twin-only evidence for `twin_fill_joinable` and the E0 exposure).
+ · Registered: **C32 (twin rigidity / exposure lemma)** — a CONJECTURE, not proved. Statement (G7 §C):
+   *Setup.* `y₁ ≠ y₂` S normal forms with `y₁ v ⟶* N ⟵* y₂ v`. Work in `S ∪ {Y}` with the derived rule `Y x → N[x]`
+   (a faithful model of both twins, since `N` is `v`-headed), and let `C[Y]` be any term with `NoHnf (C[y₁])`. A
+   **peel path** π is a finite sequence of moves, each from a `NoHnf` node `E c₁ ⋯ c_k` to a permanent item `cᵢ` (the
+   step `joinable_app_iff_of_noHnf` licenses) or from a node with hnf `S a₁ ⋯ a_m` to some `aᵢ`. `C[Y]` is
+   **Y-certified** if some head reduct is `P a₁ ⋯ aₙ` with no unapplied `Y` in `P` and every `aᵢ` Y-certified (a normal
+   form is certified when it has no unapplied `Y`). *Statement.* Exactly one of:
+   (a) `C[Y]` is Y-certified, and then `C[y₁] ~ C[y₂]`;
+   (b) some peel path π makes `C[Y]|π` normalise to an `{S, Y}` normal form with `Y` as a direct spine argument —
+   `Y` itself (E0), `S Y ⋯` (E1) or `S a Y` (E2) — and then `C[y₁]|π`, `C[y₂]|π` have distinct normal forms, so
+   `¬ C[y₁] ~ C[y₂]` and the INFs differ at depth `|π|`.
+   *General form* (no twins): a residual of an inert subterm that is never applied cannot stay in the operator
+   (non-permanent) part of a head-divergent term forever; it reaches a permanent item as E0, E1 or E2. The excluded
+   third case — held in the engine forever while every emitted copy is eventually applied — is exactly the F6
+   counterexample shape.
+   *What it gives:* C30 for every pair of the form `C[y₁]` vs `C[y₂]`; it kills the twin route to a C30
+   counterexample. *What it does not give:* C30 in general — pairs differing by non-twin subterms are untouched.
+ · EVIDENCE for C32 (all **G7 scratch, Python-only**, `[M]` in G7 §A–§C; nothing kernel-checked):
+   - Twin census to 14 leaves (41,834 `S a b` normal forms): **9 twin classes**, all pairs, all proved by a common
+     `v`-headed normal form — primitive P1 (≤ 12), P2 and P4 (13), P3 (14), plus the derived `S S P1`, `S P1 S` (13)
+     and `S (S S) P1`, `S P1 (S S)`, `S (S P1) S` (14). No non-normalising twins (120 candidate pairs, all differing
+     within ≤ 9 lazy nodes); 255 terms undetermined at the node cap. Arity-2 twins not censused beyond F6's ≤ 11.
+   - **1,580 engine contexts** (395 per pair × P1–P4: `saw2F`, `saw2W`, the 3-leaf family, the 15 eight-leaf no-hnf
+     terms in 14 contexts each; `j, b ≤ 3`): 1,195 exposed and all verified on the real twins (1,189 by the search,
+     6 by the law), 132 Y-certified, 240 twin-free, 12 with an hnf, 1 undetermined (P4 `F(1,0,S S Y)`, search timeout).
+   - **21,518 small contexts** over `{S, □}` (P1: all 19,937 with ≤ 7 leaves; P2–P4: 527 each with ≤ 5): 11,611
+     exposed (11,599 verified on real terms; 12 `Y (…)`-headed ones whose real item does not normalise within the caps
+     stay symbolic), the rest hnf/nf, twin-free or Y-certified, 68 undetermined at the 1.5 M node cap.
+   - In all: **12,806 exposures, 12,794 verified on real terms**; 68 + 1 undetermined; **no pair agrees deeply and
+     fails to join**.
+   - Exposure shapes (G7 taxonomy): **E0 5,171** (646 engines + 4,525 contexts), **E1 6,775** (212 + 6,563), **E2 855**
+     (332 + 523), + 5 engine exposures not classified by the taxonomy run (the sawtooth law's exposures have the E2
+     shape `S S □`). No other shape; every exposure starts at a permanent item.
+   - **The sawtooth depth law** (j ≤ 3, b ≤ 4, and j = 0, b ≤ 6 for P1; all four pairs; every case verified on the
+     real terms): `F(j,b,y₁)` and `F(j,b,y₂)` are INF-separated at depth exactly `b + 3 + [j = 0]` (P1, P3) or
+     `b + 4 + [j = 0]` (P2, P4), at the normal form `S (S S y) (S (S S y))` (the `W(0) = c y Z` reset). Finite for
+     each `b`, unbounded across the family.
+   - **Caveat (breadth-first lazy comparison):** `stage416_hc.lazy_compare` costs ≈ 12^depth, so "agrees to N lazy
+     nodes" means agreement to depth ≈ log₁₂ N (≈ 4.6 at 10⁵). `F(0,3,y₁)` vs `F(0,3,y₂)` "agrees to 10⁵ nodes" and
+     `conv` fails, yet it is separated at depth 7. Node counts are not evidence of deep agreement (also F6's "agree to
+     600 nodes" cases, depth ≈ 2.6). The exposure DFS gives exact shallowest depths only up to 4; deeper ones (cap 14)
+     are upper bounds; contexts cover ≤ 7 leaves (P1) and ≤ 5 (P2–P4) only.
+ · WHAT A PROOF NEEDS (G7 §C): (1) residual / marked-occurrence tracking — `Term` has no variables; `Bracket.lean`'s
+   `TermV` has `subst` but no reduction-under-substitution lemma (≈ 1–2 weeks of infrastructure); (2) an idea for the
+   "held forever" exclusion — none exists. The only structural handle is the one-step observation: in a root step
+   `S x w z ⋯ ⟶ x z (w z) ⋯` only the `z` occurrence is copied, bare (future E0) and as `w z` (future E1/E2), so a copy
+   unapplied forever in the operator must be the `z` of infinitely many root steps; it does not show that some copy
+   settles unapplied. Theorem B and `RootChain.subterm` do not decide applied vs unapplied.
+ · Scope: **proved** — the twin facts for P1 (and P2–P4, unpinned) and branch (a) of C32 for syntactic applied-hole
+   contexts; **conjectured** — C32 itself (the dichotomy, branch (b), the general exposure lemma). RTA #97, C30, C31
+   and C32 open. Next-stage queue (2026-12-04, replaces Stage 441's): the INF-screened deep reduct-spiral search for
+   C31 (F6 rank 2); optionally Stage 443 `saw2F_twin_sep` (the first machine-checked separation of a family with
+   unbounded INF-agreement depth; proof plan G7 §C); the exposure lemma's infrastructure (residual tracking); the
+   Stage 441 engineering queue (`Layer2Slots.of_conv`, `EWitness.pre`, 13 leaves) explicitly deprioritised (≈ 0
+   toward RTA #97, F6 §D). Notes §35.

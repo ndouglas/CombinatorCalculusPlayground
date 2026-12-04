@@ -1,6 +1,8 @@
 # Stage 442: Twins — the first machine-checked content on the C30 side (design)
 
-Status: proposed (branch `twins` on `main` 5e42fd8). Written by the controller under the Stage 433 autonomy ruling
+Status: implemented (Stage 442, branch `twins` on `main` 5e42fd8; Tasks 1–3 done; write-up notes §35, C32 registered
+as a conjecture; P1 pinned, P2–P4 proved but unpinned; branch (a) of C32 proved for syntactic applied-hole contexts
+only). Written by the controller under the Stage 433 autonomy ruling
 and the user's standing instructions ("always merge when done"). Sources: the (F6) strategic reconnaissance
 (`docs/rta97-f6-recon-2026-12-04.md`) and the (G7) C30 twin-search spike (`docs/rta97-g7-spike-2026-12-04.md`;
 scripts under `probes/prototypes/stage442/`). Every figure quoted is Python-only scratch unless it is a theorem below.

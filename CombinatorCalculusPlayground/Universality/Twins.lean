@@ -15,7 +15,9 @@
 -- application (`twin_app_joinable`), while the bare twins are not convertible (`twin_ne`: distinct
 -- normal forms cannot join, by confluence). The certificate theorem (`twin_fill_joinable`): in a
 -- context where every hole is applied, the two fillings are convertible — branch (a) of the C32
--- rigidity dichotomy, for syntactic applied-hole contexts. The Python twin is `probes/stage442_twins.py`.
+-- rigidity dichotomy, for syntactic applied-hole contexts. C32 itself (the dichotomy, and in particular
+-- its branch (b): an unapplied twin is exposed at a finite INF depth) is NOT proved here; it is a
+-- conjecture (`CONJECTURES.md`, Stage 442). The Python twin is `probes/stage442_twins.py`.
 import CombinatorCalculusPlayground.Universality.ItemGrowth
 import CombinatorCalculusPlayground.Census.Eval
 

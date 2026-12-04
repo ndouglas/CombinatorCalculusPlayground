@@ -2378,7 +2378,8 @@ inside the streams of the closed divergent sub-engines, i.e. in the sub-engine z
 adds is conceptual as much as numerical: the certificate language now sees the engines' rounds, and a certificate is
 a statement about every admissible valuation of a growing table, not about two fixed opaque atoms.
 
-**Next stages (recorded 2026-12-04; replaces the queue of §33).**
+**Next stages (recorded 2026-12-04; replaces the queue of §33; superseded by §35 — Stage 442 turned to the C30 side
+(twins, C32), and these engineering items are now explicitly deprioritised: ≈ 0 toward RTA #97).**
 - **`Layer2Slots.of_conv`** (conversion invariance in `y`: `wbase` mentions only `y`, and `saw2F`/`saw2W` are
   applicative contexts in it; D4 §A) and a census by conversion class (the 15 were 4 classes; 7,991 classes (scratch) for the
   19,138 normalising `y` at 12 leaves) — kernel coverage per class rather than per `y`.
@@ -2396,3 +2397,108 @@ a statement about every admissible valuation of a growing table, not about two f
 `census-e`, `lean_cert` for the new rules in `stage437_templates.py`; data `stage441_list15.txt`,
 `stage441_rerun15.jsonl`, `stage441_unfold.out` (headings and census totals hand-written). No `sorry`, no
 `native_decide`, no `Classical`.
+
+## 35. Twins: the open content restated, and the first proof content on the C30 side (Stage 442)
+
+Sources: the (F6) reconnaissance and the (G7) spike (`docs/rta97-f6-recon-2026-12-04.md`,
+`docs/rta97-g7-spike-2026-12-04.md`, committed verbatim). Every figure below that is not a named theorem is
+**Python-only scratch** (F6/G7, or the Stage 442 probe), never kernel-checked.
+
+**(1) The open content, in one page (after F6 §A).** RTA #97 (Barendregt 1975; Q30 of *Dance of the Starlings*)
+asks whether convertibility `t ~ u` of closed S-terms is decidable. Normalising pairs compare normal forms; a pair
+with an hnf peels into smaller pairs; the open core is pairs of head-divergent (`NoHnf`) terms (§1).
+*The proved chain* (footprints `[propext, Quot.sound]` per STATUS):
+- the necessity kernel of `t ~ u ⟹ INF t = INF u`, the peeling lemma `joinable_app_iff_of_noHnf` (`InfSpine.lean`;
+  `INF` itself — Waldmann's unique infinitary normal form, from top termination — is paper-level, not defined in Lean);
+- the descent: `exists_stream` (`Descent.lean`, relative to an `HnfOracle` and `TopTerm`) makes every K-free `NoHnf`
+  term the engine of an `IsStream` with head-divergent engines;
+- recurrence ⟹ self-prefixing ⟹ reduct-spiral: `engine_recurrence`, `selfEmbed_of_selfPrefix` (`SelfPrefix.lean`);
+- Theorem C, `IsStream.periodic_of_recurrence`: recurrence makes the stream periodic up to `~`
+  (`IsStream.recurrence_needs_divergent_item`, modulo BEKW Thm 14, adds a divergent item per period); Theorem B,
+  `IsStream.items_unbounded` (modulo Thm 14);
+- the sawtooth families never recur: `sawtooth_no_recurrence` (Theorem S, `T₀`, `y = S`) and `saw2_no_recurrence`
+  (Theorems S′/S″, generic in `y` under `Layer2Round`/`Layer2Slots`; all 794 open sawtooths of rows 12–16 by
+  `rows12_16_no_recurrence`).
+Every one of these is about **one** term's own stream. Together they close the Y/Θ (recurrence) route to a C30
+counterexample for the proved sawtooth engines, and say nothing about the convertibility of two *different* terms.
+*C30* (`INF t = INF u ⟹ t ~ u`) is open because a counterexample descends forever through pairs and nothing known
+decreases along the descent (§5–§6: leaf count, DAG size, minimal representative all fail; two induction schemes
+refuted). Its evidence (206,226 INF-equal divergent pairs, all join) lies at sizes where two different engines do not
+fit (§3). *C31* (no reduct-spiral) is open because the operator chain of a reduct-spiral is an infinite reduction with
+nested but different contexts, so Waldmann's right-spine labels are unbounded (§9).
+*What a counterexample must look like.* Convertibility is r.e.; with W3, INF-inequality is r.e. (witnessed at a finite
+depth). So undecidability needs a non-r.e. set of INF-equal non-convertible pairs: a computable family `(t_M, u_M)`
+with equal INFs and `t_M ~ u_M` iff `M` halts. By non-erasure the difference must be carried in the engine (operator)
+part forever, never emitted into a permanent item in a form INF can see, and dischargeable by a finite reduction once
+`M` halts — the "halting self-reproducing head" of C29; Stage 411 excludes every *Simulation* hosting `M`, leaving the
+bare equational cell, which is RTA #97.
+*What settles it.* Positively: C30 + W3 (regular hnf set, WST 1999) ⟹ decidable (two parallel semi-decisions); C30
+does not need C31, but must handle the non-recurrent descent (a measure or a rigidity theorem). Negatively: one explicit
+INF-equal non-convertible pair refutes C30 and kills this decision procedure, but does **not** prove undecidability;
+that needs the halting-parametrised family. The sawtooth campaign settles neither direction: it removed candidates and
+added no proof content to C30.
+*The non-round `y` (F6 §B, scratch).* `round:limit` (28,353 `y` ≤ 12) is **not** a new engine: `y` (or `y Z`) is
+itself head-divergent, `Z` and `W` sink in as cargo, and the stream of `F(j+1,b,y)` is `W, Z` then `y`'s own stream,
+so recurrence reduces to the smaller `y`. `round:Whead` (13,449: a W-countdown per round) and `slots:noH` (7,582: no
+slot reaches `Z`) are genuine engine families no theorem covers. 3-leaf-layer engines: 0 of the 794 open terms of rows
+12–16 are instances (their recurrence was refuted only at bounded periods and starts).
+
+**(2) The twin finding, and what this stage proves.** F6 found the only known *source* of C30-relevant pairs:
+**twins**, distinct S normal forms `y₁ ≠ y₂` with `y₁ v ⟶* N ⟵* y₂ v`, hence `y₁ a ~ y₂ a` for every `a`, so
+`C[y₁]`, `C[y₂]` differ only through unapplied occurrences (the only known source, not a proved only route). Through
+12 leaves there is exactly one pair, **P1** `y₁ = S (S (S S) S) (S S S)` (8), `y₂ = S (S S (S S S)) (S (S S S) S)`
+(11). G7 (scratch) found 9 classes ≤ 14 leaves, all pairs, all with a `v`-headed common normal form: primitive P1
+(≤ 12), P2 and P4 (13), P3 (14), and five derived from P1 (`S S P1`, `S P1 S`, `S (S S) P1`, `S P1 (S S)`,
+`S (S P1) S`). A twin-built C30 counterexample would be a head-divergent `C[y]` whose engine holds an unapplied twin
+forever while every emitted copy is eventually applied. The sweep found none (C32 below).
+*Proved* (`Universality/Twins.lean`; pins in `Audit.lean`):
+- `twin₁_app`, `twin₂_app`: `app twinᵢ a ⟶* twinN a` for every `a`, with `twinN a = a W (a W (S a W))`,
+  `W = a (S a) (S a (S a))` — 10 and 14 explicit S contractions that never inspect `a`;
+- `twin_app_joinable` (no axioms): the twins are joinable under any application;
+- `twin_ne` (`[propext, Quot.sound]`): the bare twins are not convertible (`twin₁_nf`, `twin₂_nf` by
+  `stepOnce_none_normal`, `twin_ne_term` by `decide`, then `Joinable.steps_nf`);
+- `twin_fill_joinable` (`[propext]`): for a hole context `C : Ctx` with `AppliedHoles C` (every hole is the function of
+  an application), `Joinable (fill C twin₁) (fill C twin₂)` — by induction on `C`, via `Joinable.congApp` (new) and
+  `Joinable.trans` (`ItemGrowth.lean`, from confluence);
+- unpinned: `twinP{2,3,4}_app_joinable`, `twinP{2,3,4}_ne` for P2–P4. (The common normal forms are `v A B` for P1, P2
+  and `v A B C` for P3 and P4; G7 §A named only P4.)
+Exactly that much: branch (a) of C32 for **syntactic** applied-hole contexts. Nothing about unapplied occurrences,
+head reducts that split (G7's wider "Y-certified"), or any engine. The probe (`probes/stage442_twins.py`, 7 tests)
+recomputes `twinN` against the Lean literal and re-measures the census: none ≤ 10 leaves, {P1} ≤ 11 (tested), and
+P1, P2, P4, `S S P1`, `S P1 S` ≤ 13 (scratch run, as G7).
+
+**(3) C32 (twin rigidity / exposure lemma), registered as a conjecture** (`CONJECTURES.md`, Stage 442; statement from
+G7 §C). For twins and any `C[Y]` with `NoHnf (C[y₁])`, under the derived rule `Y x → N[x]`, exactly one of: (a)
+`C[Y]` is Y-certified (a head reduct `P a⃗` with no unapplied `Y` in `P`, every `aᵢ` certified), so `C[y₁] ~ C[y₂]`;
+(b) a peel path π exposes the unapplied twin as E0 `Y`, E1 `S Y ⋯` or E2 `S a Y`, so `¬ C[y₁] ~ C[y₂]` and the INFs
+differ at depth `|π|`. General form: an unapplied inert residual cannot stay in the operator part of a head-divergent
+term forever. It would give C30 for every pair `C[y₁]`/`C[y₂]` and kill the twin route; it is **not** C30. Evidence
+(G7, scratch): 1,580 engine contexts and 21,518 small contexts over P1–P4 — 12,806 exposures (12,794 verified on real
+terms; E0 5,171, E1 6,775, E2 855 + 5 unclassified), the rest Y-certified, twin-free or with an hnf, 68 + 1
+undetermined; the sawtooth depth law `b + 3 + [j = 0]` (P1, P3) / `b + 4 + [j = 0]` (P2, P4) at `S (S S y) (S (S S y))`,
+unbounded across the family. Caveat: breadth-first lazy comparison costs ≈ 12^depth, so `F(0,3,y₁)` vs `F(0,3,y₂)`
+"agrees to 10⁵ nodes" (depth ≈ 4.6) yet separates at depth 7; node counts are not evidence of deep agreement.
+
+**(4) Next stages (recorded 2026-12-04; replaces the queue of §34).**
+- **The INF-screened deep reduct-spiral search for C31** (F6 rank 2, Python only, ≤ 1 day): for every no-hnf `t`
+  ≤ 11 leaves (≤ 12 on lefford), walk ~400 head states with `stage416_hc` (freeze/reset per term), intern every
+  subterm `s`, keep `s` with spine ≥ 3 and no hnf in 300 steps, screen by `lazy_compare(t, s)` (2,000, then 10⁵),
+  and send survivors to `conv`/`joinable_bfs`. It reaches reducts far beyond `|t| + 24` and tests convertible, not
+  only literal, embeddings. A joinable `(t, s)` refutes C31 (pin it by `decide`); near-misses concentrated in one
+  family suggest a family-level no-spiral lemma.
+- **Optional Stage 443, `saw2F_twin_sep : ∀ j b, ¬ Joinable (saw2F j b y₁) (saw2F j b y₂)`** (3–5 days): a peel
+  chain of length `b + 3 + [j = 0]` along the law's path — `joinable_app_iff_of_noHnf`, `joinable_apps_of_noHnf`,
+  `saw2F_round`, `saw2F_noHnf`, `saw2W`, a `Layer2Round y₁` instance (`ok:shift`, `q = 3`, by `decide`), induction on
+  `b` for the W countdown, and a `twin_ne`-style normal-form mismatch at `S (S S y) (S (S S y))`. The first
+  machine-checked separation of a family whose INF-agreement depth is unbounded: a C30 *instance* family, not C30.
+- **The exposure lemma (C32) itself** needs (1) residual / marked-occurrence tracking (`Term` has no variables;
+  `TermV` in `Bracket.lean` lacks a reduction-under-substitution lemma; ≈ 1–2 weeks) and (2) an idea for the "held
+  forever" exclusion, which does not exist yet; the one-step `z`-copy observation is the only handle.
+- **Deprioritised explicitly** (≈ 0 toward RTA #97, F6 §D): `Layer2Slots.of_conv` and the census by conversion
+  class, `EWitness.pre`, the 13-leaf `y`-census on lefford. W3 in Lean is deferred until C30 has a route.
+RTA #97, C30, C31 and C32 remain open.
+
+**Footprint.** `Universality/Twins.lean` (P1 and P2–P4; pins `twin_app_joinable`, `twin_ne`, `twin_fill_joinable`);
+root import; probes `stage442_twins.py`, `test_stage442_twins.py`; the F6 and G7 reports and their scripts
+(`probes/prototypes/stage442/`). No `sorry`, no `native_decide`, no `Classical`; no existing module changed beyond the
+root import and `Audit.lean`.
