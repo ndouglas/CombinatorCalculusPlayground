@@ -453,3 +453,237 @@ theorem UA_of_hnf_shape {p q g : Ctx} (hp : Carries p = true) (hq : q = .app g p
 
 theorem UA_of_hnf_shape' {p q g : Ctx} (hp : UA p = true) (hq : q = .app g p) : UA q = true :=
   UA_of_hnf_shape (by simp [Carries, hp]) hq
+
+-- ## Stage 444 Task 2: congruence of marked reductions, unmarking keeps `UA`
+
+/-- Unmarking the head never changes `UA`: a head hole is never an argument. -/
+theorem UA_unmarkHead_eq (y : Term) (C : Ctx) : UA (unmarkHead y C) = UA C := by
+  induction C with
+  | hole => exact UA_ofS y
+  | S => rfl
+  | app f x ih _ => simp only [unmarkHead, UA_app, ih]
+
+/-- A blocking-hole step of `U` is one of `U x` (no new root redex appears: `U` has three spine
+arguments already). -/
+theorem cHeadStep?_app {U D : Ctx} (x : Ctx) (h : cHeadStep? U = some D) :
+    cHeadStep? (.app U x) = some (.app D x) := by
+  rcases U with _ | _ | ⟨U', g⟩
+  · simp [cHeadStep?] at h
+  · simp [cHeadStep?] at h
+  · rcases U' with _ | _ | ⟨U'', g'⟩
+    · simp [cHeadStep?] at h
+    · simp [cHeadStep?] at h
+    · rcases U'' with _ | _ | ⟨a, b⟩
+      · simp [cHeadStep?] at h
+      · simp [cHeadStep?] at h
+      · have e : cHeadStep? (.app (.app (.app (.app a b) g') g) x) =
+            (cHeadStep? (.app (.app (.app a b) g') g)).map (fun u => .app u x) := rfl
+        rw [e, h]
+        rfl
+
+theorem mHeadStep?_app {y : Term} {C D : Ctx} (x : Ctx) (h : mHeadStep? y C = some D) :
+    mHeadStep? y (.app C x) = some (.app D x) := by
+  simp only [mHeadStep?, unmarkHead] at h ⊢
+  exact cHeadStep?_app x h
+
+theorem MHeadSteps.single {y : Term} {C D : Ctx} (h : mHeadStep? y C = some D) : MHeadSteps y C D :=
+  MHeadSteps.tail h (MHeadSteps.refl D)
+
+theorem MHeadSteps.trans {y : Term} {C D : Ctx} (h1 : MHeadSteps y C D) :
+    ∀ {E : Ctx}, MHeadSteps y D E → MHeadSteps y C E := by
+  induction h1 with
+  | refl => intro _ h2; exact h2
+  | tail s _ ih => intro _ h2; exact MHeadSteps.tail s (ih h2)
+
+theorem MHeadSteps.congArg {y : Term} {C D : Ctx} (x : Ctx) (h : MHeadSteps y C D) :
+    MHeadSteps y (.app C x) (.app D x) := by
+  induction h with
+  | refl => exact MHeadSteps.refl _
+  | tail s _ ih => exact MHeadSteps.tail (mHeadStep?_app x s) ih
+
+/-- `Ctx.apps C [a₁, …, aₙ] = C a₁ ⋯ aₙ` (marked `apps`). -/
+def Ctx.apps : Ctx → List Ctx → Ctx
+  | C, [] => C
+  | C, a :: as => Ctx.apps (.app C a) as
+
+theorem MHeadSteps.congApps {y : Term} {C D : Ctx} (h : MHeadSteps y C D) :
+    ∀ as : List Ctx, MHeadSteps y (Ctx.apps C as) (Ctx.apps D as) := by
+  intro as
+  induction as generalizing C D with
+  | nil => exact h
+  | cons a as ih => exact ih (h.congArg a)
+
+theorem fill_apps (y : Term) : ∀ (C : Ctx) (as : List Ctx),
+    fill (Ctx.apps C as) y = apps (fill C y) (as.map (fill · y))
+  | _, [] => rfl
+  | C, a :: as => by simp only [Ctx.apps, fill_apps y _ as, List.map_cons, apps_cons, fill]
+
+/-- `UA` of an application spine: the head's, or a carrying argument. -/
+theorem UA_apps : ∀ (C : Ctx) (as : List Ctx), UA (Ctx.apps C as) = (UA C || as.any Carries)
+  | C, [] => by simp [Ctx.apps]
+  | C, a :: as => by simp only [Ctx.apps, UA_apps _ as, UA_app, List.any_cons, Bool.or_assoc]
+
+-- ## Lemma R: the bottom of a round is a right-spine subterm of the round's last bottom
+
+/-- Right-spine subterm: `b'` is `b` with arguments `q` wrapped around it on the right. -/
+inductive RSub : Ctx → Ctx → Prop
+  | refl (b : Ctx) : RSub b b
+  | app {b b' : Ctx} (q : Ctx) : RSub b b' → RSub b (.app q b')
+
+/-- **The marked round**: `MRootChain y G b G' b'` — the marked engine `G b` becomes `G' b'` through
+root steps, each after the operator marked-head-reduces to `M` whose unmarked form is `S p q`;
+the root step is then `(G, b) ↦ (p b, q b)`. -/
+inductive MRootChain (y : Term) : Ctx → Ctx → Ctx → Ctx → Prop
+  | refl (G b : Ctx) : MRootChain y G b G b
+  | step {G b M p q G' b' : Ctx} : MHeadSteps y G M → unmarkHead y M = .app (.app .S p) q →
+      MRootChain y (.app p b) (.app q b) G' b' → MRootChain y G b G' b'
+
+theorem RSub.trans {a b c : Ctx} (h1 : RSub a b) (h2 : RSub b c) : RSub a c := by
+  induction h2 with
+  | refl => exact h1
+  | app q _ ih => exact RSub.app q ih
+
+/-- **Lemma R (bottom carry)**: each root step replaces the bottom `b` by `q b`, so the round's first
+bottom is a right-spine subterm of its last (sharpening `RootChain.subterm`). -/
+theorem MRootChain.rsub {y : Term} {G b G' b' : Ctx} (h : MRootChain y G b G' b') : RSub b b' := by
+  induction h with
+  | refl => exact RSub.refl _
+  | @step G b M p q G' b' _ _ _ ih => exact RSub.trans (RSub.app q (RSub.refl b)) ih
+
+/-- A carrying bottom carries to the end of the round: an unapplied residual in `b` (or `b` the bare
+hole) is one inside every `q (⋯ b)`. -/
+theorem Carries_rsub {b b' : Ctx} (h : RSub b b') (hb : Carries b = true) : Carries b' = true := by
+  induction h with
+  | refl => exact hb
+  | app q _ ih =>
+    rw [Carries, UA_app, ih]
+    simp
+
+/-- **`UA_rsub`**: an unapplied residual in the bottom is one in the round's last bottom. -/
+theorem UA_rsub {b b' : Ctx} (h : RSub b b') (hb : UA b = true) : UA b' = true := by
+  cases h with
+  | refl => exact hb
+  | app q h' => simp [UA_app, Carries_rsub h' (by simp [Carries, hb])]
+
+/-- The marked root step: after unmarking the head the root redex fires. -/
+theorem mHeadStep?_root {y : Term} {M p q : Ctx} (b : Ctx) (hM : unmarkHead y M = .app (.app .S p) q) :
+    mHeadStep? y (.app M b) = some (.app (.app p b) (.app q b)) := by
+  simp only [mHeadStep?, unmarkHead, hM, cHeadStep?]
+
+/-- A marked round is a marked head reduction of the engine. -/
+theorem MRootChain.mheadSteps {y : Term} {G b G' b' : Ctx} (h : MRootChain y G b G' b') :
+    MHeadSteps y (.app G b) (.app G' b') := by
+  induction h with
+  | refl => exact MHeadSteps.refl _
+  | step hs hM _ ih =>
+    exact (hs.congArg _).trans (MHeadSteps.tail (mHeadStep?_root _ hM) ih)
+
+/-- **The lift of a round**: every real `RootChain` from `fill G y`, `fill b y` is the filling of a
+marked one. -/
+theorem RootChain.mlift {y : Term} (hy : KFree y) {G b G' b' : Term} (h : RootChain G b G' b') :
+    ∀ {Gm bm : Ctx}, fill Gm y = G → fill bm y = b →
+      ∃ Gm' bm', MRootChain y Gm bm Gm' bm' ∧ fill Gm' y = G' ∧ fill bm' y = b' := by
+  induction h with
+  | refl => intro Gm bm hG hb; exact ⟨Gm, bm, MRootChain.refl _ _, hG, hb⟩
+  | @step G b p q G' b' hs _ ih =>
+    intro Gm bm hG hb
+    subst hG hb
+    obtain ⟨M, hM, hfM⟩ := MHeadSteps.lift hy hs
+    have hu := headHole_unmarkHead y M
+    have hfu : fill (unmarkHead y M) y = Term.app (Term.app Term.S p) q := by rw [fill_unmarkHead hy, hfM]
+    obtain ⟨pm, qm, hpq⟩ := eq_SS_of_fill hu hfu
+    rw [hpq] at hfu
+    simp only [fill, Term.app.injEq] at hfu
+    obtain ⟨⟨_, hp⟩, hq⟩ := hfu
+    obtain ⟨Gm', bm', hc, h1, h2⟩ :=
+      ih (Gm := .app pm bm) (bm := .app qm bm) (by simp [fill, hp]) (by simp [fill, hq])
+    exact ⟨Gm', bm', MRootChain.step hM hpq hc, h1, h2⟩
+
+-- ## Fact (b): the measure
+
+/-- The measure: leaves of the function part of an application (`0` for an atom). -/
+def Ctx.fnSize : Ctx → Nat
+  | .app f _ => f.leafCount
+  | _ => 0
+
+theorem Ctx.leafCount_pos (C : Ctx) : 0 < C.leafCount := by
+  induction C with
+  | hole => decide
+  | S => decide
+  | app f x ihf _ => simp only [leafCount]; omega
+
+theorem Ctx.fnSize_lt (C : Ctx) : C.fnSize < C.leafCount := by
+  cases C with
+  | hole => decide
+  | S => decide
+  | app f x => simp only [fnSize, Ctx.leafCount]; have := Ctx.leafCount_pos x; omega
+
+/-- **Fact (b)** (`root_measure_dec`): consecutive literal root steps — the operator `p b` of the
+new engine is literally a two-argument form `h p' q'` — make `p = h p'`, so `|p'| < |p|`. -/
+theorem root_measure_dec {p b h p' q' : Ctx} (he : Ctx.app p b = .app (.app h p') q') :
+    p'.leafCount < p.leafCount := by
+  simp only [Ctx.app.injEq] at he
+  obtain ⟨rfl, _⟩ := he
+  simp only [Ctx.leafCount]; have := Ctx.leafCount_pos h; omega
+
+/-- **The root case**: if the operator `G` marked-head-reduces to `M` with unmarked form `S p q` and
+`p` has an unapplied residual, then either the approach was non-literal and `q` has one too
+(fact (a)), or `G` is literally `h p q` and `|p| < fnSize G` (fact (b)). -/
+theorem root_case {y : Term} {G M p q : Ctx} (hs : MHeadSteps y G M)
+    (hM : unmarkHead y M = .app (.app .S p) q) (hp : UA p = true) :
+    UA q = true ∨ p.leafCount < G.fnSize := by
+  have hpo : ∀ {t : Term}, ofS t = .app .S p → False := by
+    intro t ht
+    have h0 := UA_ofS t
+    rw [ht] at h0
+    simp [hp, UA] at h0
+  rcases M with _ | _ | ⟨M1, qm⟩
+  · simp only [unmarkHead] at hM
+    have h0 := UA_ofS y
+    rw [hM] at h0
+    simp [hp, UA] at h0
+  · simp [unmarkHead] at hM
+  · simp only [unmarkHead, Ctx.app.injEq] at hM
+    obtain ⟨hM1, rfl⟩ := hM
+    rcases M1 with _ | _ | ⟨h, pm⟩
+    · exact (hpo hM1).elim
+    · simp [unmarkHead] at hM1
+    · simp only [unmarkHead, Ctx.app.injEq] at hM1
+      obtain ⟨hh, rfl⟩ := hM1
+      have hha : h.isApp = false := by
+        cases h with
+        | app _ _ => simp [unmarkHead] at hh
+        | _ => rfl
+      rcases hs.hnf_shape hha rfl with rfl | ⟨g, hg⟩
+      · right
+        simp only [fnSize, Ctx.leafCount]; have := Ctx.leafCount_pos h; omega
+      · exact Or.inl (UA_of_hnf_shape' hp hg)
+
+/-- **The round's three outcomes** (marked): starting with a non-carrying bottom, at the end of a
+marked round either no unapplied residual is left in the engine (absorbed), or the last bottom
+carries (Lemma R carried a useful root step's `q b` to the end), or the measure did not grow. -/
+theorem MRootChain.outcome {y : Term} {G b G' b' : Ctx} (h : MRootChain y G b G' b') :
+    Carries b = false →
+      UA (.app G' b') = false ∨ Carries b' = true ∨ G'.fnSize ≤ G.fnSize := by
+  induction h with
+  | refl => intro _; exact Or.inr (Or.inr (Nat.le_refl _))
+  | @step G b M p q G' b' hs hM hc ih =>
+    intro hb
+    cases hE : UA (.app (.app p b) (.app q b)) with
+    | false => exact Or.inl (MHeadSteps.UA_absorbing hc.mheadSteps hE)
+    | true =>
+      cases hqb : Carries (.app q b) with
+      | true => exact Or.inr (Or.inl (Carries_rsub hc.rsub hqb))
+      | false =>
+        have hpU : UA p = true := by
+          simp only [UA_app, hb, hqb, Bool.or_false] at hE; exact hE
+        have hq : UA q = false := by
+          rw [Carries, UA_app, hb] at hqb; simpa [isHole] using hqb
+        rcases root_case hs hM hpU with hq' | hlt
+        · rw [hq] at hq'; cases hq'
+        · rcases ih hqb with h1 | h2 | h3
+          · exact Or.inl h1
+          · exact Or.inr (Or.inl h2)
+          · right; right
+            have e : (Ctx.app p b).fnSize = p.leafCount := rfl
+            omega
