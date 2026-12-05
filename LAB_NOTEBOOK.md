@@ -10028,3 +10028,31 @@ separation stands; `stage425_pairs16w40_4m.out`).
   plus residual / latent-copy data). C31 open; `round:Whead` / `slots:noH` and the H8 13-leaf run deprioritised.
 - Commits (`c30cex`): `4b51723` design + W13; `1764e22`, `a4ff75a` Task 1; `c9cd875` Task 2; `3ac24f2`, `cb9ccbb`
   Task 3; `242c2aa` Task 4. Write-up: notes §39, CONJECTURES, STATUS, LAB_NOTEBOOK, spec Status, prototypes README.
+
+## 2026-12-05 — Stage 447: regular separability (C33 / C33′ registered; the generic separator as a tested probe; no new Lean)
+
+- Design `docs/superpowers/specs/2026-12-05-separate-design.md`; the L14 reconnaissance and the M15 adversarial pass
+  committed verbatim (`docs/rta97-l14-recon-2026-12-04.md`, `docs/rta97-m15-adversary-2026-12-05.md`; scripts under
+  `probes/prototypes/stage447/`, Python-only scratch). Branch `separate` on `main` 1ff3175. Why: Stage 446 left RTA #97
+  needing a decision procedure not through INF equality; its non-convertibility half was an automaton certificate, and
+  L14 found a generic separator that handles every known non-convertible pair once reducts are allowed.
+- Task 1 (Python): `probes/stage447_sep.py` — G0–G4 completion + value ladder under one `Budget`, the C33′ ladder
+  (direct / 4–8–16 leftmost-outermost reducts / hnf lifting with a universal state; certificates record their redex
+  paths), an independent checker `check` (closedS, reachClosed, acceptance, `(q₁, q₂) ∉ reach`, shares no code with
+  the completion); `probes/test_stage447_sep.py` (11 tests, 5.1 s / 63 MB); census `probes/stage447_sep.out`
+  (raw `probes/prototypes/stage447/census/*.jsonl`): candidate 1 G0 32 / 99; refuted 318 / 318 (284 direct, 34 at
+  k = 4); sawtooth 85 / 85; twin contexts 107 / 110 (3 convertible); controls 0 / 575; `F(j, b)` 79 / 80 with gaps 6–8
+  new, the 80th by M15 Prop. 3. Review: approved with Minors (bundled in Task 2).
+- Task 2 (write-up): CONJECTURES (Stage 447 entry registering **C33** and **C33′**, forward pointer in the Stage 446
+  entry), notes §40, STATUS, spec Status, `probes/prototypes/stage447/README.md`. Minors: the shape-separation test
+  comment names the right terms; the reducts-rung `assert check(...)` is an explicit raise; the `.out` comparison
+  names the 5 controls that join only under the larger BFS budget (maxsize 400 / maxn 20000, re-checked: all 5 join)
+  and the 11 applied-twin controls that rest on the twin lemmas, not BFS.
+- Wording: **C33 / C33′ are CONJECTURES**; if C33′ holds, convertibility in CL(S) is decidable (paper); CL(S, K) is
+  undecidable, so a proof needs S-specific structure; M15's facts (residual finiteness, normalising members separable,
+  no {S, C} transfer, a counterexample needs a comparator of growing numerals) are paper; the census is Python-checked
+  scratch; nothing new is kernel-checked. RTA #97 OPEN; C31 open.
+- Queue (replaces Stage 446's): lefford census at 12 leaves and on G7's 19,937 twin contexts; persist the `F(j, b)`
+  gap 6–8 certificates; a pure-S loop law (C29 analogue); a lockstep two-counter engine search; Lean re-emit of
+  candidate 1's certificate from the 32-state G0 automaton.
+- Commits (`separate`): `80e80c2` design + L14 / M15; `c8170ca` Task 1; write-up (this entry).

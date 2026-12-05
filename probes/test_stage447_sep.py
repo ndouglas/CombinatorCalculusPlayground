@@ -111,7 +111,8 @@ def test_ladder_hnf_lifting():
 
 
 def test_shape_separation():
-    # S S (an hnf with 1 argument) vs S S S S S, whose hnf has 2 arguments: separated by hnf arity alone
+    # S (S S) (an hnf with 1 argument) vs S S S (S S), whose hnf S (S S) (S (S S)) (one step) has 2 arguments:
+    # separated by hnf arity alone
     t, u = X.parse('S (S S)'), X.parse('S S S (S S)')
     verdict, steps, cert = X.ladder(t, u, 0, X.Budget(g_levels=(), v_levels=(), ks=()))
     assert verdict == 'hnf' and cert.level == 'shape'

@@ -1,6 +1,6 @@
 # Stage 447: regular separability — C33 registered, the generic separator as a tested probe (design)
 
-Status: design (branch `separate` on `main` 1ff3175). Written by the controller under the Stage 433 autonomy ruling and
+Status: implemented (branch `separate` on `main` 1ff3175; probe + census c8170ca; C33/C33′ registered as conjectures; write-up notes §40). Written by the controller under the Stage 433 autonomy ruling and
 the user's standing instructions ("always merge when done"). Sources: the L14 reconnaissance
 (`docs/rta97-l14-recon-2026-12-04.md`, scripts under `probes/prototypes/stage447/l14/`) and the M15 adversarial pass
 (`docs/rta97-m15-adversary-2026-12-05.md`, scripts under `probes/prototypes/stage447/m15/`). Every figure is Python-only

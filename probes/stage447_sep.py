@@ -647,7 +647,8 @@ def ladder(t, u, k=4, budget=None):
         c = separate(t2, u2, bud)
         if c is not None:
             c = c._replace(steps_t=tuple(st), steps_u=tuple(su))
-            assert check(c, t, u)
+            if not check(c, t, u):
+                raise AssertionError('reducts certificate (k = %d) rejected by the independent checker' % kk)
             return 'reducts', kk, c
     c = hnf_separate(t, u, bud)
     if c is not None:

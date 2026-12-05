@@ -2946,3 +2946,93 @@ have the same Böhm tree but are not convertible; here the unapplied twin copies
 **Footprint.** `Universality/TreeAut.lean`, `InfAgree.lean`, `TwinInf.lean` (new); root import; `Audit.lean`
 (Stage 446 block); `probes/stage446_autgen.py`; the W13 report and the prototype scripts. No existing module changed
 beyond the root import and `Audit.lean`.
+
+## 40. Regular separability: C33 and C33′ registered; if C33′ holds, convertibility in CL(S) is decidable (Stage 447)
+
+Sources: the L14 reconnaissance (`docs/rta97-l14-recon-2026-12-04.md`), the M15 adversarial pass
+(`docs/rta97-m15-adversary-2026-12-05.md`; scripts of both under `probes/prototypes/stage447/`, README there), the
+probe `probes/stage447_sep.py` and its census `probes/stage447_sep.out`. No new Lean. Labels: **kernel-checked** (a
+named Lean theorem; here only Stage 446's `TreeAut.not_joinable_of_cert`), **paper** (argued, not formalised), **[M]**
+(Python-only scratch; every certificate re-checked by the probe's independent Python checker, not by Lean).
+
+**(1) The idea.** §39 left RTA #97 needing a decision procedure not through INF equality, and its non-convertibility
+half was a tree-automaton certificate. Turn the method into the procedure: search for a common reduct in parallel
+with a search for a separating automaton. The question is whether the second search always halts on a
+non-convertible pair.
+
+**(2) The conjectures.** `t`, `u` are *regularly separable* if an automaton in the `TreeAut.lean` format (`Aut`: one
+leaf state `sv`, transitions, a claimed pair list `reach`) has `closedS`, `reachClosed`, `t ↦ q₁`, `u ↦ q₂`,
+`(q₁, q₂) ∉ reach` — the hypotheses of `not_joinable_of_cert` (kernel-checked: then `¬ Joinable t u`, so by confluence
+`t ≁ u`). Paper (L14 §C.1): equivalently, `t`, `u` lie in disjoint, reduction-closed, regular languages (⇐ by a
+preorder automaton on the Myhill–Nerode classes of the pair; the only leaf rule `S ↦ [S]`, `(c₁, c₂) ↦ c` for
+`c ≤ [c₁ c₂]`).
+- **C33** (conjecture): every non-convertible pair of S-terms is regularly separable.
+- **C33′** (conjecture, weaker, enough): every non-convertible pair has reducts `t ⟶* t′`, `u ⟶* u′` that are
+  regularly separable.
+
+**(3) The decidability argument** (paper). Given `t`, `u`, run (i) breadth-first enumeration of reducts until a
+common one appears, and (ii) enumeration of triples (a reduction sequence from `t`, one from `u`, a finite `Aut`),
+each checked against the four finite conditions above. (i) halts iff `t ~ u` (Church–Rosser); (ii) halts only if
+`t ≁ u` (soundness: `not_joinable_of_cert` + confluence), and halts on every non-convertible pair iff C33′ holds. So
+**C33′ ⟹ convertibility in CL(S) is decidable**, i.e. RTA #97 — by a procedure that never mentions INF. The same
+template is McKinsey's / Mal'cev's algorithm for residually finite finitely presented algebras (M15 §1). Not a proof
+route on its own: in CL(S, K) convertibility is undecidable and both searches are still r.e., so the CL(S, K) analogue
+of C33′ is false; a proof must use S-specific structure (non-erasure, size monotonicity, top-termination).
+
+**(4) The paper facts** (M15; not formalised).
+- *Residual finiteness* (Prop. 1): separable ⟺ some finite-index congruence `≡` keeps the `(⟶ ∪ ≡)`-closures of `t`
+  and `u` disjoint. If `[t]` is regular, `t` separates from every `u ≁ t`.
+- *Normalising members are always separable*: `S x y z → x z (y z)` changes the leaf count by `|z| − 1 ≥ 0`, so pure-S
+  reduction never shrinks a term; every member of a normal form's class reduces to it and is no larger; normal-form
+  classes are finite, hence regular. C33 lives entirely among non-WN pairs.
+- *The {S, C} equality tester does not transfer*: `sc_wn_not_regular` (Stages 399–406) uses `scEq`, which
+  normalises to one fixed normal form exactly on equal numerals — possible only because `C` deletes a leaf.
+- *Pumping template* (Thm 2): a reduct family whose numerals collide modulo every period refutes C33. With copy
+  independence and the coset regime of inert numerals (proved for an abstract model), **a counterexample needs a
+  divergent engine that repeatedly compares two growing numerals** and branches on a non-coset relation. None is
+  known in pure S.
+
+**(5) The census** [M] (`probes/stage447_sep.out`; ladder: the pair, then 4 / 8 / 16 leftmost-outermost steps per
+side, then hnf lifting; caps per level: states, transitions, configurations, 5 s):
+
+| set | pairs | separated |
+|---|---|---|
+| candidate 1 | 1 | 1 (G0, 32 states / 99 transitions; `autK4` has 83 / 372) |
+| Stage 413 refuted, ≤ 11 leaves | 318 | 318 (284 direct, 34 after 4 steps) |
+| sawtooth twin pairs (+ large) | 80 + 5 | 85 (G0, 26–42 states) |
+| twin contexts with an unapplied hole | 110 | 107 (the 3 others are convertible) |
+| convertible controls | 575 | 0 |
+| `F(j, b)`, gaps 1–8, `b ≤ 4` | 80 | 79 (25 direct, 39 reducts, 15 hnf) |
+
+The family `F(j, b) = T_j c (T_{b+1} c) S` resists every direct separator on same-b pairs. M15 Prop. 3 (paper; `Φ_b`
+is a never-root-reduced hnf) gives `F(j+k, b) ~ F(j, b) ⟺ F(k, b) ~ F(0, b)`; with the ladder, every gap ≤ 8 at
+`b ≤ 4` is separated — gaps 6–8 new — and the one ladder miss, `F(7, 4)` vs `F(1, 4)`, descends to the separated
+`F(6, 4)` vs `F(0, 4)`. Status: Python-checked certificates [M] + Prop. 3 [paper]; not kernel-checked. The level a
+pair reaches (not soundness) depends on wall-time caps (L14: 273 direct on the refuted set, here 284).
+
+**(6) What a proof needs** (conjectural; L14 §C.3, M15 §3, §5).
+- *Regular hulls*: (H1) around every term (or a reduct) a regular reduction-closed language on which INF to depth `n`
+  is constant — a regular `NoHnf` invariant for one engine; (H2) persistence of unapplied occurrences modulo a finite
+  quotient (why G0 works: its fresh states are indexed by the originating subterm; the automaton form of `Latent` /
+  `Certified`, §38).
+- *A pure-S loop law*, the analogue of C29 for {S, C}: loop maps on inert or engine-held numerals are copy pumps,
+  self-metered maps or rotations — which would forbid the comparator of (4) and, with a reduction of divergent pairs
+  to that regime, give C33′.
+- *The other way*: a lockstep two-counter engine search. An engine incrementing two inert numerals together would
+  make a class non-regular (refuting RC, "every class is regular", stronger than C33, not registered); a comparator
+  on top would threaten C33 itself.
+
+**(7) Queue** (2026-12-05; replaces §39 (7), which this stage answers in part).
+- The separator census on lefford at 12 leaves (the 8,905 + 1,418 refuted pairs, the 12,625 cross-size pairs) and on
+  G7's 19,937 P1 twin contexts; target "0 failures after the ladder", or a concrete failure set.
+- Persist the `F(j, b)` gap 6–8 certificates (the census keeps only verdicts); try gaps ≥ 9 and a `k`-uniform
+  certificate for `(F(k, b), F(0, b))`.
+- (S1): a pure-S loop law; a census of loop maps on `(S S)`-tower numerals inside divergent engines.
+- The lockstep two-counter engine search (cheap; settles RC either way).
+- Lean: re-emit candidate 1's certificate from G0's 32-state automaton (cuts `TreeAut.lean`'s 9.6 s / 2.30 GB
+  `decide`); optionally formalise L14 §C.1 (⇒ needs Myhill–Nerode for trees).
+- Unchanged: the INF link of §39 (5); C31 open; RTA #97 OPEN.
+
+**Footprint.** `probes/stage447_sep.py`, `probes/test_stage447_sep.py`, `probes/stage447_sep.out`,
+`probes/prototypes/stage447/` (L14 and M15 scripts and inputs, `fjb.txt`, `census/*.jsonl`, README); the L14 and M15
+reports. No Lean module changed.
