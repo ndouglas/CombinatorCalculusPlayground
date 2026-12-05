@@ -2919,7 +2919,8 @@ facts used: Waldmann's top-termination of CL(S) (Thesis II, Thm 7.3.6 + 7.5.10; 
 converges) and uniqueness of infinitary normal forms for orthogonal non-collapsing systems (Kennaway–Klop–Sleep–de
 Vries 1995). W13 §d; `InfAgree.lean` module docstring.
 
-**(6) Consequences.**
+**(6) Consequences.** (The phenomenon has a classical analogue: in the λ-calculus Curry's `Y` and Turing's `Θ`
+have the same Böhm tree but are not convertible; here the unapplied twin copies sink one level per level.)
 - **C30 is REFUTED modulo the paper link** (§5); both halves are kernel-checked (`c30_counterexample`).
 - **The route "RTA #97 = C30 + W3" (§2, where C30 is "C3") is dead**, modulo the same link. In finite terms, with no link: the procedure
   "joinability search ∥ finite-depth InfAgree difference" does not halt on `(t₁, t₂)`.

@@ -20,10 +20,11 @@ the disjunct one would have to unfold such a pair forever (e.g. when it normalis
 convertible but reach no common hnf shape in the allotted depth). With it, `InfAgree.of_joinable` gives agreement at
 every depth by a one-line argument, with no case analysis and no `Classical`.
 
-**Soundness (paper only, NOT formalised).** The claim is: if `∀ n, InfAgree n t u` then `INF(t) = INF(u)`. Argument:
+**Soundness (paper only, NOT formalised).** For K-free terms (closed under reduction), i.e. CL(S) — CL(S, K) is
+collapsing and not top-terminating — the claim is: if `∀ n, InfAgree n t u` then `INF(t) = INF(u)`. Argument:
 the five disjuncts are exactly the head-normalisation steps of the infinitary rewriting system (hnf `S`, `S a`,
-`S a b`, and the root-active case, whose spine head `E` never reaches an hnf so it is a meaningless/root-stable
-prefix preserved by `Steps.app_of_noHnf`), each of which preserves the INF; by Waldmann's top-termination of
+`S a b`, and the root-stable case: `E` never reaches an hnf, so no reduct of `E c` is a root redex
+(`Steps.app_of_noHnf`) and `INF (E c) = @(INF E, INF c)`; CL(S) has no root-active terms, by Waldmann), each of which preserves the INF; by Waldmann's top-termination of
 `S`-reduction the limit is reached along a fair strategy, and by the uniqueness of infinitary normal forms (KKSV)
 agreeing observations at all finite depths force equal limits. The project has no INF in Lean, so this link is
 not formalised; this file proves only the finite-depth, purely first-order facts below (closure under reduction,

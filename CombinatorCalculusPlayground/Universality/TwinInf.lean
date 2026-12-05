@@ -598,7 +598,7 @@ theorem twin_ctx_noHnf {tw : Term} (htw : IsTwin tw) : NoHnf (fill C₀ tw) := b
 certificate; by confluence they are not convertible), yet they agree at every finite INF depth (`twin_ctx_infAgree`).
 The step from `∀ n, InfAgree n t₁ t₂` to `INF(t₁) = INF(t₂)` is paper-level (Waldmann's top-termination and the
 uniqueness of infinitary normal forms; see `InfAgree`'s module docstring), so C30 ("INF-equal ⟹ convertible") is refuted
-modulo that link. In finite terms: no procedure that searches for a common reduct in parallel with a finite-depth
-`InfAgree` difference halts on `(t₁, t₂)`. -/
+modulo that link. In finite terms: the procedure "search for a common reduct in parallel with a finite-depth `InfAgree`
+difference" does not halt on `(t₁, t₂)`. -/
 theorem c30_counterexample : ¬ Joinable t₁ t₂ ∧ ∀ n, InfAgree n t₁ t₂ :=
   ⟨twin_ctx_not_joinable, twin_ctx_infAgree⟩

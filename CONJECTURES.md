@@ -11512,7 +11512,7 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    there), the design `docs/superpowers/specs/2026-12-04-c30cex-design.md`, `Universality/TreeAut.lean`,
    `Universality/InfAgree.lean`, `Universality/TwinInf.lean`, the generator `probes/stage446_autgen.py`. Labels:
    **kernel-checked** = a named Lean theorem (Stage 446 pins in `Audit.lean`; no `sorry`, `native_decide`,
-   `Classical`; `decide` only on the finite certificate); **paper** = an argument on paper, not formalised;
+   `Classical`; `decide` only on closed finite data); **paper** = an argument on paper, not formalised;
    **[M]** = Python-only scratch measurement.
  · **THE THEOREM (kernel-checked, `[propext, Quot.sound]`).** With `C₀ = S S S (S (S (S □))) (S (S S))`,
    `t₁ = C₀[twin₁] = S S S (S (S (S (S (S (S S) S) (S S S))))) (S (S S))`,
