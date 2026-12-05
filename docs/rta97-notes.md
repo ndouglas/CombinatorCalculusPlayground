@@ -3116,7 +3116,7 @@ every certificate passed `stage447_sep.check`.
 | convertible controls | 575 | 0 |
 
 With Prop. 3 (paper): `F(j, b) ≁ F(j′, b)` for `1 ≤ |j − j′| ≤ 24`, `b ≤ 4` — Python-checked, not kernel-checked;
-outputs and certificates not persisted. N16's **DESC-G0** ("C36": every non-convertible pair is separated by G0 at
+outputs and inputs committed (`probes/prototypes/stage448/`), certificates not persisted. N16's **DESC-G0** ("C36": every non-convertible pair is separated by G0 at
 some node of a finite INF-prefix descent; ⟹ C33′) is **not registered**: the descent and G0 are still capped scratch
 code, so the statement is not yet precise.
 

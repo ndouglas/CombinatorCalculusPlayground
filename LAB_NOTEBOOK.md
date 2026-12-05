@@ -10080,7 +10080,7 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Wording: **C34 REFUTED (kernel-checked)**; "not regular" via the subset construction and the K-free restriction is
   paper; C33, C33′, C35 CONJECTURES; the layer-index word `1² 2³ 3⁴ …`, the lockstep search (0 growing head loops
   ≤ 12 leaves) and N16's separator census (Stage 447 sets as before; `F(k, b)` vs `F(0, b)` to `k = 24` at `b ≤ 4`;
-  `b = 8` fails within caps; 0 / 575 controls) are Python-only scratch, outputs not persisted. RTA #97 OPEN; C31 open.
+  `b = 8` fails within caps; 0 / 575 controls) are Python-only scratch (outputs and inputs committed under `probes/prototypes/stage448/`; certificates not persisted). RTA #97 OPEN; C31 open.
 - Queue (replaces Stage 447's): DESC-G0 as a deterministic, cap-free probe with persisted certificates, run on lefford
   (12-leaf refuted and cross-size pairs, G7's P1 contexts, `F(k, b)` to `b ≤ 10`, `k ≤ 32`), the `b = 8` frontier,
   then DESC-G0 registered precisely; a pure-S loop law; a smaller Lean certificate for candidate 1.

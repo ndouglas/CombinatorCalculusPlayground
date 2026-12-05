@@ -17,8 +17,9 @@ argument and read either a `stage447_sep` set name (`refuted`, `cand`, `twins`, 
 **Not committed.** The outputs (`lock_le9/10/11.jsonl`, `lock_12.jsonl`, `classes_N9.json`, `classes_N10.json`,
 `sep3_*.jsonl`, `sep3b_*.jsonl`, `sep3_fjbbig.jsonl`, `sep3_fjbb8.jsonl`) and the two extra pair lists
 (`fjb_big.txt`: `F(k, b)` vs `F(0, b)` for `k ∈ {9, 12, 16, 24}`, `b ∈ {0, 2, 4, 8}`; `fjb_b8.txt`: `k ∈ {9, 24}`,
-`b = 8`) stayed in the
-scratchpad. The separator records keep verdicts and state counts, not the certificates.
+`b = 8`) were first left in the
+scratchpad and are now committed here (see the last section). The separator records keep verdicts and state counts,
+not the certificates.
 
 ## The scripts
 

@@ -11744,8 +11744,8 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    0 false separations on the 575 convertible controls (388 + 150 + 37 applied twins; N16's headline "538" omits the
    37). With Prop. 3 (paper) this gives `F(j, b) ≁ F(j′, b)` for `1 ≤ |j − j′| ≤ 24`, `b ≤ 4` — Python-checked
    certificates + paper, not kernel-checked (Stage 447 reached gap ≤ 8). The run outputs (`sep3b_*.jsonl`,
-   `sep3_fjbbig.jsonl`, `sep3_fjbb8.jsonl`) stayed in N16's session scratchpad and are not committed; the certificates
-   were not persisted.
+   `sep3_fjbbig.jsonl`, `sep3_fjbb8.jsonl`) and inputs are committed under `probes/prototypes/stage448/`; the
+   certificates themselves were not persisted (the records keep verdicts and state counts).
  · **DESC-G0 (N16's proposed "C36") is NOT registered.** N16 states it as "for every non-convertible pair there is an
    `n` and a depth-`n` INF-prefix descent at whose nodes G0 separates" (⟹ C33′, since G0 is total and the descent a
    finite search). It is not yet precise: the descent and G0 exist only as capped scratch code (`sep3.py`, the
