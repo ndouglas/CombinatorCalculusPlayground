@@ -257,4 +257,302 @@ theorem tf_chain : ∀ {k : Kind} {t : Ctx}, Gr k t → k = .tf → ∀ {s : Ctx
     exact ⟨.app E r', c, s, CSteps.congL hst, .gqMore hE hr', hc, hs⟩
   | _ => intro hk; cases hk
 
+/-! ## The Q-spine head cycle (filled world) -/
+
+/-- `T = S (S S)`, filled. -/
+def Tf : Term := app S (app S S)
+
+/-- The block `Q_j`, filled with `tw`. -/
+def Qf (tw : Term) (j : Nat) : Term := fill (Qc j) tw
+
+theorem Qf_succ (tw : Term) (j : Nat) : Qf tw (j + 1) = app Tf (Qf tw j) := rfl
+
+/-- Filled Q-chains: a block, or a block applied to a Q-chain and arbitrary further arguments. -/
+inductive QHf (tw : Term) : Term → Prop
+  | blk (m : Nat) : QHf tw (Qf tw m)
+  | gq (m : Nat) {x : Term} (xs : List Term) : QHf tw x → QHf tw (apps (Qf tw m) (x :: xs))
+
+/-- Filled Q-headed terms (at least one argument, the first a Q-chain). -/
+def GQf (tw x : Term) : Prop := ∃ m x' xs, x = apps (Qf tw m) (x' :: xs) ∧ QHf tw x'
+
+/-- Filled hole arguments: Q-headed, or `T x c` with `x` Q-headed. -/
+def YAf (tw u : Term) : Prop := GQf tw u ∨ ∃ x c, u = app (app Tf x) c ∧ GQf tw x
+
+/-- **The P-states** (W13 §b): `Q_j x r⃗` with `QH x` and `j = 0 ∨ r⃗ ≠ []`. -/
+def Pf (tw s : Term) : Prop := ∃ j x rs, s = apps (Qf tw j) (x :: rs) ∧ QHf tw x ∧ (j = 0 ∨ rs ≠ [])
+
+/-- The Y-states: `twin u r⃗` with `YA u`. -/
+def Yf (tw s : Term) : Prop := ∃ u rs, s = apps (app tw u) rs ∧ YAf tw u
+
+/-- The head-cycle invariant. -/
+def Inv (tw s : Term) : Prop := Pf tw s ∨ Yf tw s
+
+/-- At least one head step. -/
+def HeadPlus (t u : Term) : Prop := ∃ t₁, HeadStep t t₁ ∧ HeadSteps t₁ u
+
+theorem HeadPlus.apps {t u : Term} (h : HeadPlus t u) (l : List Term) : HeadPlus (apps t l) (apps u l) :=
+  let ⟨_, h1, h2⟩ := h
+  ⟨_, h1.apps l, h2.congApps l⟩
+
+theorem HeadPlus.trans {t u v : Term} (h : HeadPlus t u) (h' : HeadPlus u v) : HeadPlus t v :=
+  let ⟨_, h1, h2⟩ := h
+  let ⟨_, h1', h2'⟩ := h'
+  ⟨_, h1, h2.trans (.tail h1' h2')⟩
+
+/-- The twin-specific input: `tw u` head-reduces (at least one step) to `u Z X`. -/
+def TwinHead (tw : Term) : Prop := ∀ u, ∃ Z X, HeadPlus (app tw u) (app (app u Z) X)
+
+/-- `twin₁ u ⟶ₕ⁵ u Z (X Z)` with `X = S S S u`, `Z = u (S u) X` (the first steps of `twin₁_app`). -/
+theorem twin₁_head : TwinHead twin₁ := fun u =>
+  ⟨_, _, _, HeadStep.root _ _ u,
+    .tail (.arg _ (.root _ _ _)) (.tail (.arg _ (.root _ _ _))
+      (.tail (.root _ _ _) (.tail (.root _ _ _) (.refl _))))⟩
+
+/-- `twin₂ u ⟶ₕ³ u Y' (S S S u Y')` with `Y' = S (S S S) S u` (the first steps of `twin₂_app`). -/
+theorem twin₂_head : TwinHead twin₂ := fun u =>
+  ⟨_, _, _, HeadStep.root _ _ u, .tail (.arg _ (.root _ _ _)) (.tail (.root _ _ _) (.refl _))⟩
+
+theorem kFree_twin₁ : KFree twin₁ := kFree_iff.mp rfl
+theorem kFree_twin₂ : KFree twin₂ := kFree_iff.mp rfl
+
+theorem IsTwin.head {tw : Term} (h : IsTwin tw) : TwinHead tw := by
+  rcases h with rfl | rfl
+  · exact twin₁_head
+  · exact twin₂_head
+
+theorem IsTwin.kFree {tw : Term} (h : IsTwin tw) : KFree tw := by
+  rcases h with rfl | rfl
+  · exact kFree_twin₁
+  · exact kFree_twin₂
+
+/-- Fillings of a K-free term are K-free. -/
+theorem kFree_fill {tw : Term} (h : KFree tw) : ∀ C : Ctx, KFree (fill C tw)
+  | .hole => h
+  | .S => KFree.S
+  | .app f x => KFree.app (kFree_fill h f) (kFree_fill h x)
+
+/-- A Q-headed term under further (at least one) arguments is a P-state. -/
+theorem gqf_apps {tw x : Term} (hx : GQf tw x) {l : List Term} (hl : l ≠ []) : Pf tw (apps x l) := by
+  obtain ⟨m, x', xs, rfl, h⟩ := hx
+  exact ⟨m, x', xs ++ l, (apps_append _ (x' :: xs) l).symm, h,
+    Or.inr (fun he => hl (List.append_eq_nil_iff.mp he).2)⟩
+
+theorem gqf_app {tw x : Term} (hx : GQf tw x) (r : Term) : GQf tw (app x r) := by
+  obtain ⟨m, x', xs, rfl, h⟩ := hx
+  exact ⟨m, x', xs ++ [r], (apps_append _ (x' :: xs) [r]).symm, h⟩
+
+/-- `T x c Z L ⟶ₕ³ x c Z (c (x c) Z) L`. -/
+theorem tStep3 (x c Z : Term) (L : List Term) :
+    HeadPlus (apps (app (app (app Tf x) c) Z) L) (apps x (c :: Z :: app (app c (app x c)) Z :: L)) :=
+  HeadPlus.apps ⟨_, .arg _ (.root _ _ _), .tail (.arg _ (.root _ _ _)) (.tail (.root _ _ _) (.refl _))⟩ L
+
+/-- A Y-state reaches a P-state in at least one head step. -/
+theorem yf_next {tw : Term} (ht : TwinHead tw) {u : Term} (hu : YAf tw u) (L : List Term) :
+    ∃ s, HeadPlus (apps (app tw u) L) s ∧ Pf tw s := by
+  obtain ⟨Z, X, h⟩ := ht u
+  have h1 := h.apps L
+  rcases hu with hg | ⟨x, c, rfl, hx⟩
+  · exact ⟨_, h1, gqf_apps hg (l := Z :: X :: L) (List.cons_ne_nil _ _)⟩
+  · exact ⟨_, h1.trans (tStep3 x c Z (X :: L)), gqf_apps hx (List.cons_ne_nil _ _)⟩
+
+/-- `Q₀ x L ⟶ₕ⁴ tw u₀ (c₀ u₀) L`, filled. -/
+theorem q0_step (tw x : Term) (L : List Term) :
+    HeadPlus (apps (Qf tw 0) (x :: L))
+      (apps (app tw (app (app Tf x) (app x (app Tf x)))) (app (app x (app Tf x)) (app (app Tf x) (app x (app Tf x))) :: L)) :=
+  HeadPlus.apps ⟨_, .root _ _ _, .tail (.root _ _ _) (.tail (.root _ _ _) (.tail (.root _ _ _) (.refl _)))⟩ L
+
+/-- `Q_{j+1} x r L ⟶ₕ³ Q_j x r (x (Q_j x) r) L`, filled. -/
+theorem qsucc_step (tw : Term) (j : Nat) (x r : Term) (L : List Term) :
+    HeadPlus (apps (Qf tw (j + 1)) (x :: r :: L))
+      (apps (Qf tw j) (x :: r :: app (app x (app (Qf tw j) x)) r :: L)) :=
+  HeadPlus.apps (t := app (app (Qf tw (j + 1)) x) r)
+    ⟨_, .arg _ (.root _ _ _), .tail (.arg _ (.root _ _ _)) (.tail (.root _ _ _) (.refl _))⟩ L
+
+/-- `u₀ = T x c₀` is a filled hole argument for every filled Q-chain `x`. -/
+theorem yaf_u0 {tw x : Term} (hx : QHf tw x) : YAf tw (app (app Tf x) (app x (app Tf x))) := by
+  cases hx with
+  | blk m =>
+    exact Or.inl ⟨m + 1, app (Qf tw m) (Qf tw (m + 1)), [], rfl, QHf.gq m [] (QHf.blk (m + 1))⟩
+  | gq m xs h => exact Or.inr ⟨_, _, rfl, ⟨m, _, xs, rfl, h⟩⟩
+
+/-- **The head cycle**: every invariant state re-enters the invariant after at least one head step. -/
+theorem inv_next {tw : Term} (ht : TwinHead tw) {s : Term} (hs : Inv tw s) :
+    ∃ s', HeadPlus s s' ∧ Inv tw s' := by
+  rcases hs with ⟨j, x, rs, rfl, hx, hj⟩ | ⟨u, rs, rfl, hu⟩
+  · cases j with
+    | zero => exact ⟨_, q0_step tw x rs, Or.inr ⟨_, _, rfl, yaf_u0 hx⟩⟩
+    | succ j =>
+      cases rs with
+      | nil => simp at hj
+      | cons r L =>
+        exact ⟨_, qsucc_step tw j x r L, Or.inl ⟨j, x, _, rfl, hx, Or.inr (List.cons_ne_nil _ _)⟩⟩
+  · obtain ⟨s', h, hP⟩ := yf_next ht hu rs
+    exact ⟨s', h, Or.inl hP⟩
+
+/-- **NoHnf of every invariant state** (`NoHnf.of_headCycle`). -/
+theorem noHnf_of_inv {tw : Term} (ht : TwinHead tw) {s : Term} (hK : KFree s) (hs : Inv tw s) : NoHnf s :=
+  NoHnf.of_headCycle hK (Inv tw)
+    (fun _ h => let ⟨s', ⟨s₁, h1, h2⟩, h'⟩ := inv_next ht h; ⟨s₁, s', h1, h2, h'⟩) hs
+
+/-! ## From the marked grammar to the filled invariant -/
+
+theorem fill_gr {tw : Term} : ∀ {k : Kind} {C : Ctx}, Gr k C →
+    (k = .qh → QHf tw (fill C tw)) ∧ (k = .gq → GQf tw (fill C tw)) := by
+  intro k C h
+  induction h with
+  | qblk m => exact ⟨fun _ => QHf.blk m, (fun h => by cases h)⟩
+  | qgq _ ih =>
+    refine ⟨fun _ => ?_, fun h => by cases h⟩
+    obtain ⟨m, x', xs, he, h⟩ := ih.2 rfl
+    exact he ▸ QHf.gq m xs h
+  | gq1 m _ ih => exact ⟨(fun h => by cases h), fun _ => ⟨m, _, [], rfl, ih.1 rfl⟩⟩
+  | gqMore _ _ ih _ => exact ⟨(fun h => by cases h), fun _ => gqf_app (ih.2 rfl) _⟩
+  | _ => exact ⟨(fun h => by cases h), (fun h => by cases h)⟩
+
+theorem qh_fill {tw : Term} {x : Ctx} (h : QH x) : QHf tw (fill x tw) := (fill_gr h).1 rfl
+
+theorem gq_fill {tw : Term} {x : Ctx} (h : GQ x) : GQf tw (fill x tw) := (fill_gr h).2 rfl
+
+theorem ya_fill {tw : Term} {u : Ctx} (h : YA u) : YAf tw (fill u tw) := by
+  cases h with
+  | yaGQ h => exact Or.inl (gq_fill h)
+  | yaT hx _ => exact Or.inr ⟨_, _, rfl, gq_fill hx⟩
+
+theorem yf_fill {tw : Term} : ∀ {k : Kind} {t : Ctx}, Gr k t → k = .yf → Yf tw (fill t tw) := by
+  intro k t h
+  induction h with
+  | yf0 hu => exact fun _ => ⟨_, [], rfl, ya_fill hu⟩
+  | @yfMore t r _ _ ih =>
+    intro _
+    obtain ⟨u, rs, he, hu⟩ := ih rfl
+    refine ⟨u, rs ++ [fill r tw], ?_, hu⟩
+    show app (fill t tw) (fill r tw) = _
+    rw [apps_append, he]; rfl
+  | _ => intro hk; cases hk
+
+/-! ## NoHnf of the split heads (cases 6Q, 7Q, 8Q0, 9Y, 10Y) -/
+
+/-- **A Q-headed term under one more argument has no hnf** (split heads of 6Q, 7Q with ≥ 2 arguments, 10Y). -/
+theorem noHnf_gq_app {tw : Term} (htw : IsTwin tw) {t : Ctx} (ht : GQ t) (r : Ctx) :
+    NoHnf (fill (.app t r) tw) :=
+  noHnf_of_inv htw.head (kFree_fill htw.kFree _)
+    (Or.inl (gqf_apps (gq_fill ht) (l := [fill r tw]) (List.cons_ne_nil _ _)))
+
+/-- **`Q₀ x` has no hnf** (split head of 7Q with `j = 0` and one argument). -/
+theorem noHnf_q0 {tw : Term} (htw : IsTwin tw) {x : Ctx} (hx : QH x) : NoHnf (fill (.app (Qc 0) x) tw) :=
+  noHnf_of_inv htw.head (kFree_fill htw.kFree _) (Or.inl ⟨0, _, [], rfl, qh_fill hx, Or.inl rfl⟩)
+
+/-- **A Y-headed term has no hnf** (split heads of 8Q0, 9Y). -/
+theorem noHnf_yf {tw : Term} (htw : IsTwin tw) {t : Ctx} (ht : YF t) : NoHnf (fill t tw) :=
+  noHnf_of_inv htw.head (kFree_fill htw.kFree _) (Or.inr (yf_fill ht rfl))
+
+/-! ## The peel: every `Good` context is applied-hole, an hnf, or splits -/
+
+/-- `D` reduces by marked S steps to an hnf `S a b` with `Good` components. -/
+def Hnf2 (D : Ctx) : Prop := ∃ a b, CSteps D (.app (.app .S a) b) ∧ Good a ∧ Good b
+
+/-- **The no-hnf split**: both fillings of `D` reduce to `E c` with `Good E`, `Good c`, and both fillings of
+`E` head-divergent. -/
+def Splits (D : Ctx) : Prop :=
+  ∃ E c : Ctx, (∀ tw, IsTwin tw → fill D tw ⟶* fill (.app E c) tw) ∧ Good E ∧ Good c ∧
+    ∀ tw, IsTwin tw → NoHnf (fill E tw)
+
+theorem Splits.of_csteps {D E c : Ctx} (h : CSteps D (.app E c)) (hE : Good E) (hc : Good c)
+    (hN : ∀ tw, IsTwin tw → NoHnf (fill E tw)) : Splits D :=
+  ⟨E, c, fun tw _ => h.fill tw, hE, hc, hN⟩
+
+theorem Splits.of_fill_steps {D D' : Ctx} (h : ∀ tw, IsTwin tw → fill D tw ⟶* fill D' tw) (h' : Splits D') :
+    Splits D :=
+  let ⟨E, c, hs, hE, hc, hN⟩ := h'
+  ⟨E, c, fun tw htw => (h tw htw).trans (hs tw htw), hE, hc, hN⟩
+
+/-- **3T** `T x c ⟶² S (x c) (c (x c))`. -/
+theorem hnf2_3T {x c : Ctx} (hx : GQ x) (hc : GQ c) : Hnf2 (.app (.app Tc x) c) :=
+  have hxc : GQ (.app x c) := .gqMore hx (.gGQ hc)
+  ⟨_, _, chain_3T x c, .gGQ hxc, .gGQ (.gqMore hc (.gGQ hxc))⟩
+
+/-- **5Q** `Q_{j+1} x ⟶² S (Q_j x) (x (Q_j x))`. -/
+theorem hnf2_5Q (j : Nat) {x : Ctx} (hx : QH x) : Hnf2 (.app (Qc (j + 1)) x) :=
+  have hq : GQ (.app (Qc j) x) := .gq1 j hx
+  ⟨_, _, chain_5Q j x, .gGQ hq, .gGQ (gq_app hx hq)⟩
+
+/-- **4T** (then 7Q): `T x c r⃗ s` splits. -/
+theorem splits_4T {t s : Ctx} (ht : TF t) (hs : Good s) : Splits (.app t s) :=
+  let ⟨_, _, _, hst, hE, hr, hc⟩ := tf_chain ht rfl hs
+  Splits.of_csteps hst (.gGQ (.gqMore hE hr)) hc (fun _ htw => noHnf_gq_app htw hE _)
+
+/-- **6Q**: `Q_{j+1} x r ⟶³ Q_j x r | x (Q_j x) r`. -/
+theorem splits_6Q (j : Nat) {x r : Ctx} (hx : QH x) (hr : Good r) : Splits (.app (.app (Qc (j + 1)) x) r) :=
+  have hq : GQ (.app (Qc j) x) := .gq1 j hx
+  Splits.of_csteps (chain_6Q j x r) (.gGQ (.gqMore hq hr)) (.gGQ (.gqMore (gq_app hx hq) hr))
+    (fun _ htw => noHnf_gq_app htw hq _)
+
+/-- **7Q** (`≥ 2` arguments before the last): `t r | s` with `GQ t`. -/
+theorem splits_7Q {t r s : Ctx} (ht : GQ t) (hr : Good r) (hs : Good s) : Splits (.app (.app t r) s) :=
+  Splits.of_csteps (.refl _) (.gGQ (.gqMore ht hr)) hs (fun _ htw => noHnf_gq_app htw ht _)
+
+/-- **7Q** (`j = 0`, one argument before the last): `Q₀ x | s`. -/
+theorem splits_7Q0 {x s : Ctx} (hx : QH x) (hs : Good s) : Splits (.app (.app (Qc 0) x) s) :=
+  Splits.of_csteps (.refl _) (.gGQ (.gq1 0 hx)) hs (fun _ htw => noHnf_q0 htw hx)
+
+/-- **8Q0**: `Q₀ x ⟶⁴ Y u₀ | c₀ u₀`. -/
+theorem splits_8Q0 {x : Ctx} (hx : QH x) : Splits (.app (Qc 0) x) :=
+  have hu : YA (u0 x) := ya_u0 hx
+  Splits.of_csteps (chain_8Q0 x) (.gYF (.yf0 hu)) (.gGQ (.gqMore (gq_c0 hx) (good_of_ya hu)))
+    (fun _ htw => noHnf_yf htw (.yf0 hu))
+
+/-- **9Y**: `Y u r⃗ | s`. -/
+theorem splits_9Y {t s : Ctx} (ht : YF t) (hs : Good s) : Splits (.app t s) :=
+  Splits.of_csteps (.refl _) (.gYF ht) hs (fun _ htw => noHnf_yf htw ht)
+
+/-- **10Y**: `Y u ⟶δ u W (u W (S u W))`, then `u W | X` (`u` Q-headed) or 4T (`u = T x c`). -/
+theorem splits_10Y {u : Ctx} (hu : YA u) : Splits (.app .hole u) := by
+  refine Splits.of_fill_steps (fun _ htw => delta_fill htw u) ?_
+  have gu : Good u := good_of_ya hu
+  cases hu with
+  | yaGQ hq =>
+    have hW : Good (twinWC u) := .gGQ (.gqMore (.gqMore hq (.s1 gu)) (.s2 gu (.s1 gu)))
+    exact Splits.of_csteps (.refl _) (.gGQ (.gqMore hq hW)) (.gGQ (.gqMore (.gqMore hq hW) (.s2 gu hW)))
+      (fun _ htw => noHnf_gq_app htw hq _)
+  | yaT hx hc =>
+    have hW : Good (twinWC _) := .gTF (.tfMore (.tfMore (.tf0 hx hc) (.s1 gu)) (.s2 gu (.s1 gu)))
+    exact splits_4T (.tfMore (.tf0 hx hc) hW) (.gTF (.tfMore (.tfMore (.tf0 hx hc) hW) (.s2 gu hW)))
+
+/-- The outcome of one peel of a `Good` context. -/
+def Peel (D : Ctx) : Prop :=
+  AppliedHoles D ∨ (∃ a, CSteps D (.app .S a) ∧ Good a) ∨ Hnf2 D ∨ Splits D
+
+/-- **The W13 peel**: case analysis on the `Good` derivation (no recursion on the derivation, no term
+inversion): 1J, 2S, 3T, 4T, 5Q, 6Q, 7Q, 8Q0, 9Y, 10Y. -/
+theorem good_peel {D : Ctx} (h : Good D) : Peel D := by
+  cases h with
+  | ah h => exact Or.inl h
+  | s1 ha => exact Or.inr (Or.inl ⟨_, .refl _, ha⟩)
+  | s2 ha hb => exact Or.inr (Or.inr (Or.inl ⟨_, _, .refl _, ha, hb⟩))
+  | gGQ h =>
+    refine Or.inr (Or.inr ?_)
+    cases h with
+    | gq1 m hx =>
+      cases m with
+      | zero => exact Or.inr (splits_8Q0 hx)
+      | succ j => exact Or.inl (hnf2_5Q j hx)
+    | gqMore ht hr =>
+      refine Or.inr ?_
+      cases ht with
+      | gq1 m hx =>
+        cases m with
+        | zero => exact splits_7Q0 hx hr
+        | succ j => exact splits_6Q j hx hr
+      | gqMore ht' hr' => exact splits_7Q ht' hr' hr
+  | gTF h =>
+    refine Or.inr (Or.inr ?_)
+    cases h with
+    | tf0 hx hc => exact Or.inl (hnf2_3T hx hc)
+    | tfMore ht hr => exact Or.inr (splits_4T ht hr)
+  | gYF h =>
+    refine Or.inr (Or.inr (Or.inr ?_))
+    cases h with
+    | yf0 hu => exact splits_10Y hu
+    | yfMore ht hr => exact splits_9Y ht hr
+
 end TwinInf

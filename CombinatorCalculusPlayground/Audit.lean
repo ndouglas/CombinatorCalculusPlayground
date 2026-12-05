@@ -2149,3 +2149,16 @@ import CombinatorCalculusPlayground.Universality.TwinInf
 #guard_msgs in #print axioms TwinInf.root_chain
 /-- info: 'TwinInf.tf_chain' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinInf.tf_chain
+-- Stage 446: the Q-spine head cycle (NoHnf of every split head) and the W13 peel of a Good context.
+/-- info: 'TwinInf.inv_next' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinInf.inv_next
+/-- info: 'TwinInf.noHnf_of_inv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInf.noHnf_of_inv
+/-- info: 'TwinInf.noHnf_gq_app' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInf.noHnf_gq_app
+/-- info: 'TwinInf.noHnf_q0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInf.noHnf_q0
+/-- info: 'TwinInf.noHnf_yf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInf.noHnf_yf
+/-- info: 'TwinInf.good_peel' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInf.good_peel
