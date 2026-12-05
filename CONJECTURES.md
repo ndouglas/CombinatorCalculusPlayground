@@ -11604,7 +11604,7 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    presented algebras with "finite quotient" read as "reduction-closed finite-index congruence" (M15 §1).
  · **Any proof needs S-specific structure (paper).** In CL(S, K) convertibility is undecidable (Church / Curry;
    standard), and both searches are r.e. there too, so the CL(S, K) analogue of C33′ is false; left-linearity alone
-   (Genet's completeness theorem, FSCD 2018, Thm 32) does not give it. Candidates: non-erasure / size monotonicity,
+   (Genet's completeness theorem, FSCD 2018, Thm 32 [cited-memory]) does not give it. Candidates: non-erasure / size monotonicity,
    top-termination, no ground loops.
  · **M15's paper facts** (proved in `docs/rta97-m15-adversary-2026-12-05.md`; not formalised):
    - *Residual-finiteness form* (Prop. 1): `(t, u)` is separable iff some finite-index congruence `≡` keeps the
@@ -11619,8 +11619,9 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    - *Pumping template* (Thm 2): a reduct family whose numerals collide modulo every period refutes C33 (a version
      with a never-dying generator refutes C33′). Given copy independence (§3b), the coset regime for inert numerals
      moved by uniform engines (§3c, proved for an abstract model) and the finiteness of normalising twin families
-     (§3d): **a counterexample must be a pair of non-WN terms whose divergent engine repeatedly compares two growing
-     numerals** and branches on a non-coset relation (order, equality, ratio) — strictly more than the {S, C} tester,
+     (§3d), a heuristic (not a necessary condition — Thm 2 is a sufficient criterion for non-separability, and (§3c) is
+     proved only for an abstract model): **a counterexample of the pumping-template kind would be a pair of non-WN
+     terms whose divergent engine repeatedly compares two growing numerals** and branches on a non-coset relation (order, equality, ratio) — strictly more than the {S, C} tester,
      which compares fixed numerals once. Nothing like it is known in pure S.
  · **EVIDENCE [M]** (`probes/stage447_sep.out`; the C33′ ladder: the pair, then 4 / 8 / 16 leftmost-outermost steps on
    each side, then head-normal-form lifting (M15 §4.2); every SEP re-checked by `check()`, which shares no code with

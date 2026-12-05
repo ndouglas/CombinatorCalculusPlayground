@@ -120,8 +120,8 @@ fjb [fjb]: 80 pairs; direct 25, after reducts 39, hnf lifting 15, unseparated 1 
 #  twin contexts: 107 / 110 unapplied separated, all G0, 12-36 states; the 3 failures #79, #81 (joined by BFS) and #83
 #    (`S y y S`, convertible by twin_fill_joinable) -- identical to L14. Applied controls: 0 / 37 separated.
 #  controls: 0 / 388 (383 joined by the census BFS, maxsize 60 / maxn 400; the other 5 -- #267, #357, #360, #375, #385,
-#    convertible by construction -- join under the larger BFS budget maxsize 400 / maxn 20000, re-checked in the
-#    write-up), 0 / 150 (Stage 413 joined; all 150 joined by BFS here), 0 / 37 applied twin contexts (26 joined by BFS;
+#    convertible by construction -- join under the larger BFS budget maxsize 400 / maxn 20000 (committed record:
+#    prototypes/stage447/ctrl_rejoin.py -> ctrl_rejoin.out)), 0 / 150 (Stage 413 joined; all 150 joined by BFS here), 0 / 37 applied twin contexts (26 joined by BFS;
 #    the other 11 -- 8 P1, one each P2-P4 -- rest on the twin lemmas, not on BFS: `twin_fill_joinable` for P1, built on
 #    `twin_app_joinable`; for P2-P4 the unpinned `twinP{2,3,4}_app_joinable` plus closure of reduction under contexts)
 #    -- identical to L14: no false separation (575 controls).

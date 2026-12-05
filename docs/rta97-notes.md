@@ -2990,8 +2990,9 @@ of C33′ is false; a proof must use S-specific structure (non-erasure, size mon
 - *The {S, C} equality tester does not transfer*: `sc_wn_not_regular` (Stages 399–406) uses `scEq`, which
   normalises to one fixed normal form exactly on equal numerals — possible only because `C` deletes a leaf.
 - *Pumping template* (Thm 2): a reduct family whose numerals collide modulo every period refutes C33. With copy
-  independence and the coset regime of inert numerals (proved for an abstract model), **a counterexample needs a
-  divergent engine that repeatedly compares two growing numerals** and branches on a non-coset relation. None is
+  independence and the coset regime of inert numerals (proved for an abstract model), heuristically **a counterexample of the pumping-template kind needs a
+  divergent engine that repeatedly compares two growing numerals** (a heuristic, not a necessary condition: Thm 2 is
+  only a sufficient criterion) and branches on a non-coset relation. None is
   known in pure S.
 
 **(5) The census** [M] (`probes/stage447_sep.out`; ladder: the pair, then 4 / 8 / 16 leftmost-outermost steps per
@@ -3009,7 +3010,8 @@ side, then hnf lifting; caps per level: states, transitions, configurations, 5 s
 The family `F(j, b) = T_j c (T_{b+1} c) S` resists every direct separator on same-b pairs. M15 Prop. 3 (paper; `Φ_b`
 is a never-root-reduced hnf) gives `F(j+k, b) ~ F(j, b) ⟺ F(k, b) ~ F(0, b)`; with the ladder, every gap ≤ 8 at
 `b ≤ 4` is separated — gaps 6–8 new — and the one ladder miss, `F(7, 4)` vs `F(1, 4)`, descends to the separated
-`F(6, 4)` vs `F(0, 4)`. Status: Python-checked certificates [M] + Prop. 3 [paper]; not kernel-checked. The level a
+`F(6, 4)` vs `F(0, 4)`. Status: Python-checked certificates [M] + Prop. 3 [paper]; not kernel-checked; the gap 6–8 certificates are not yet
+persisted (the census keeps verdicts only), so re-verification means re-running them. The level a
 pair reaches (not soundness) depends on wall-time caps (L14: 273 direct on the refuted set, here 284).
 
 **(6) What a proof needs** (conjectural; L14 §C.3, M15 §3, §5).

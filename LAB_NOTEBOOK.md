@@ -10050,7 +10050,7 @@ separation stands; `stage425_pairs16w40_4m.out`).
   and the 11 applied-twin controls that rest on the twin lemmas, not BFS.
 - Wording: **C33 / C33′ are CONJECTURES**; if C33′ holds, convertibility in CL(S) is decidable (paper); CL(S, K) is
   undecidable, so a proof needs S-specific structure; M15's facts (residual finiteness, normalising members separable,
-  no {S, C} transfer, a counterexample needs a comparator of growing numerals) are paper; the census is Python-checked
+  no {S, C} transfer, and, as a heuristic only, a pumping-template counterexample needs a comparator of growing numerals) are paper; the census is Python-checked
   scratch; nothing new is kernel-checked. RTA #97 OPEN; C31 open.
 - Queue (replaces Stage 446's): lefford census at 12 leaves and on G7's 19,937 twin contexts; persist the `F(j, b)`
   gap 6–8 certificates; a pure-S loop law (C29 analogue); a lockstep two-counter engine search; Lean re-emit of

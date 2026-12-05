@@ -1,5 +1,10 @@
 # M15: trying to refute C33 / C33′ (regular separability of non-convertible S-terms), 2026-12-04
 
+> Editor's note (Stage 447 final review): the conclusion "a counterexample must be a divergent engine comparing two
+> growing numerals" (§3, Verdict) is a heuristic, not a necessary condition: Theorem 2 is a sufficient criterion for
+> non-separability, and the coset regime (§3c) is proved only for an abstract model. Read it as "a counterexample of
+> the pumping-template kind".
+
 Scope: paper plus Python scratch under `scratchpad/m15/`. No commits, no edits to tracked files, no subagents. Every run
 was one local Python process under `memguard.sh 3000` (peak 484 MB, in `e7d.py`; everything else ≤ 120 MB). No lefford use. No processes are left running.
 
