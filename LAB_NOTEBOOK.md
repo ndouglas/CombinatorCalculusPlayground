@@ -10056,3 +10056,32 @@ separation stands; `stage425_pairs16w40_4m.out`).
   gap 6–8 certificates; a pure-S loop law (C29 analogue); a lockstep two-counter engine search; Lean re-emit of
   candidate 1's certificate from the 32-state G0 automaton.
 - Commits (`separate`): `80e80c2` design + L14 / M15; `c8170ca` Task 1; write-up (this entry).
+
+## 2026-12-05 — Stage 448: C34 (regular convertibility classes) refuted in Lean (`c34_refuted`)
+
+- Design `docs/superpowers/specs/2026-12-05-c34-design.md`; the N16 reconnaissance committed
+  (`docs/rta97-n16-recon-2026-12-05.md`; scripts under `probes/prototypes/stage448/`, Python-only scratch). Branch
+  `c34` on `main` 570ef32. Why: Stage 447 registered C33; the stronger C34 (every class `[t]~` regular) would imply it,
+  and N16 refuted C34 on paper by pumping a numeral that head reduction reads back — cheap to kernel-check, since
+  every ingredient (`Steps.hnf2_shape`, `NoHnf.of_headCycle`, `not_joinable_of_noHnf_hnf2`, `sc_pigeonhole`) existed.
+- Task 1 (Lean): `Universality/SClass.lean` — `c`, `T`, `F`, `Φ`; U1 / U2 / P / W as head steps generic in all indices
+  and arguments; `noHnf_cSF` by `NoHnf.of_headCycle` on "an F-term under ≥ 1 argument" (N16's ≥ 2 not needed).
+  146 jobs, 385 MB. Review: approved.
+- Task 2 (Lean): `joinable_hnf2` (H), `bump_not_joinable`, `wrap` + `joinable_of_wrap`, `members` (`F(0,0) ⟶*` a
+  term whose innermost layer is `Φ_{b+1}(F(b+1, b+1))`, every `b`), `bump_wrap_not_joinable`; `SAut` (deterministic,
+  complete, `K` leaf state) with compositionality lemmas and `numeral_collision`; `c34_refuted`
+  `[propext, Quot.sound]`; 6 Audit pins. The bump is at the innermost layer, so one H-descent lemma suffices. 146 jobs,
+  449 MB. Review: approved (Minor: say subset construction is paper and the K-free restriction loses nothing — done in
+  the write-up).
+- Task 3 (write-up): CONJECTURES (Stage 448 entry: C34 registered and REFUTED, kernel-checked, with its exact scope;
+  C35 "regular class ⟹ rational INF" registered as a conjecture; DESC-G0 / N16's "C36" not registered — not yet
+  precise; forward pointer in the Stage 447 entry), notes §41 (pointer at the end of §40), STATUS, spec Status,
+  `probes/prototypes/stage448/README.md`.
+- Wording: **C34 REFUTED (kernel-checked)**; "not regular" via the subset construction and the K-free restriction is
+  paper; C33, C33′, C35 CONJECTURES; the layer-index word `1² 2³ 3⁴ …`, the lockstep search (0 growing head loops
+  ≤ 12 leaves) and N16's separator census (Stage 447 sets as before; `F(k, b)` vs `F(0, b)` to `k = 24` at `b ≤ 4`;
+  `b = 8` fails within caps; 0 / 575 controls) are Python-only scratch, outputs not persisted. RTA #97 OPEN; C31 open.
+- Queue (replaces Stage 447's): DESC-G0 as a deterministic, cap-free probe with persisted certificates, run on lefford
+  (12-leaf refuted and cross-size pairs, G7's P1 contexts, `F(k, b)` to `b ≤ 10`, `k ≤ 32`), the `b = 8` frontier,
+  then DESC-G0 registered precisely; a pure-S loop law; a smaller Lean certificate for candidate 1.
+- Commits (`c34`): `99a5ca1` design + N16; `f577d19` Task 1; `b98d633`, `9239214` Task 2; write-up (this entry).

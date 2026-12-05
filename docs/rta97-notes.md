@@ -3040,3 +3040,93 @@ pair reaches (not soundness) depends on wall-time caps (L14: 273 direct on the r
 **Footprint.** `probes/stage447_sep.py`, `probes/test_stage447_sep.py`, `probes/stage447_sep.out`,
 `probes/prototypes/stage447/` (L14 and M15 scripts and inputs, `fjb.txt`, `census/*.jsonl`, README); the L14 and M15
 reports. No Lean module changed.
+
+(Stage 448, §41: RC is registered as C34 and refuted, kernel-checked; no lockstep engine was needed.)
+
+## 41. Convertibility classes need not be regular: C34 refuted in Lean (Stage 448)
+
+Sources: the N16 reconnaissance (`docs/rta97-n16-recon-2026-12-05.md`; scripts under `probes/prototypes/stage448/`,
+README there), the design `docs/superpowers/specs/2026-12-05-c34-design.md`, the module `Universality/SClass.lean`.
+Labels: **kernel-checked** (a named Lean theorem, pinned), **paper** (argued, not formalised), **[M]** (Python-only
+scratch).
+
+**(1) The question.** §40 registered C33 (non-convertible pairs are regularly separable). The stronger statement
+**C34** — every convertibility class `[t]~` of CL(S) is a regular tree language — would give C33 at once (paper: a
+class and its complement are disjoint and both reduction-closed). §40 (6) expected that refuting it ("RC") needs a
+lockstep two-counter engine. It does not.
+
+**(2) The family.** `c = S (S S) (S S)`, `T_n x = (S S)ⁿ x`, `F(j, b) = T_j c (T_{b+1} c) S`,
+`Φ_a X = S X (T_a c S X)` (an hnf). Head-step identities, generic in every index and argument (kernel-checked,
+`SClass`): U1 `F(j+1, b) ⟶ₕ⁴ Φ_b(F(j, b))`; U2 `F(0, b) ⟶ₕ⁵ Φ_{b+1}(F(b+1, b+1))`; P
+`T_{n+1} c S X ⟶ₕ² S X (T_n c S X)`; W `c S X ⟶ₕ⁵ X W′ (S X W′)`, `W′ = S (S S S) X`.
+
+**(3) The two clashes.**
+- *NoHnf* (`noHnf_cSF`): `c S (F j b)` is head-divergent. W puts an F-term at the head under two arguments; U1/U2 are
+  head steps of the F-term alone, so they persist under arguments and end in `S G Y r r⃗`, and one root step gives
+  `G r (Y r) r⃗` — again an F-term under ≥ 1 argument. `NoHnf.of_headCycle` on that invariant (N16 used ≥ 2).
+- *The bump* (`bump_not_joinable`): `T_{a+p} c S X ≁ T_a c S X` for `p ≥ 1`, `X = F(j, b)`. P turns both sides into
+  hnfs `S X (T_{·−1} c S X)`; H (`joinable_hnf2`: convertible `S a b`, `S a′ b′` agree componentwise, by confluence
+  and `Steps.hnf2_shape`) peels `a` layers; then `T_p c S X` reaches an hnf while `c S X` has none
+  (`not_joinable_of_noHnf_hnf2`).
+
+**(4) The members.** `members b`: `F(0,0) ⟶* wrap (Φ_{b+1}(F(b+1, b+1))) Ys`, `wrap L [Y₁, …, Y_k] =
+S (… (S L Y₁) …) Y_k` — U2 at the core, U1 iterated in the left component, by induction on `b`. So the class of
+`F(0,0)` contains terms with an hnf layer of every index; N16 measured the indices along the left path as the word
+`1² 2³ 3⁴ 4⁵ …` [M]. `bump_wrap_not_joinable`: H down the left path lifts the bump through any outer layers.
+
+**(5) The theorem.** `SAut`: `n` states, leaf states for `S` and `K`, `step : Fin n → Fin n → Fin n`, `accept`; `run`
+bottom-up. `c34_refuted : ¬ ∃ A : SAut, ∀ t, KFree t → (A.accept (A.run t) = true ↔ Joinable t F00)`, axioms
+`[propext, Quot.sound]`. Proof: pigeonhole (`sc_pigeonhole`, reused from `SigmaDance.lean`) gives `T_i c`, `T_j c`, `i < j`,
+in one state, hence `T_{i+1} c`, `T_{j+1} c`; the member `wrap (Φ_{i+1} X) Ys` is accepted, its bump to `Φ_{j+1}`
+has the same state (compositionality) and is K-free, so is accepted, so is joinable with `F(0,0)` and hence with the
+member — contradicting `bump_wrap_not_joinable`. Paper, standard, not formalised: regular tree languages are exactly
+those of deterministic complete bottom-up automata (subset construction); `Term` has `K` and `⟶` its rule, but
+K-free terms reduce only to K-free terms, so between them `Joinable` is S-convertibility, and the CL(S) class is the
+`Term`-level class intersected with the regular set of K-free terms. Hence **`[F(0,0)]` is not regular: C34 is
+refuted.** The general principle (N16, paper): a class containing an unbounded pumpable family `N_a` whose every bump
+leaves the class is not regular; here head reduction reads the numeral back as an hnf-vs-NoHnf clash. This is the
+project's second non-regularity theorem and the first in pure S (the first, `sc_wn_not_regular`, is for {S, C}).
+
+**(6) What it does and does not say.**
+- C33 / C33′ are untouched: they ask for disjoint reduction-closed regular *over-approximations*. The bump pairs
+  separate [M] (63–122 states; members vs bumps 80 / 118).
+- Paper: "regular classes ⟹ separable" (M15 Cor. 1a) is dead; any separator over-approximates, and reads a counter
+  such as the layer index only modulo a period above a threshold. M15 Thm 2's condition "two non-regular classes" is
+  now satisfiable; whether the F-classes realise its template is conjectural (their INF words differ at a fixed
+  finite position).
+- **C35** (registered, conjecture; N16): if `[t]~` is regular then `INF(t)` is a rational infinite tree. INF is
+  paper-level (no INF in Lean); for `F(0,0)` the index word above is not ultimately periodic [M].
+
+**(7) The lockstep search** [M] (N16 §2, `lock.py`). 82,500 terms ≤ 12 leaves, head runs ≤ 1,500 steps with hnf
+components to depth 2, towers and runs of equal spine arguments abstracted to heights: **0** full-state growing head
+loops `E(v) ⟶⁺ E(v + d)`. Prefix recurrences (4,294 at 11 leaves) are sawtooth artefacts with a growing argument
+stack. N16's law "no pure-S term head-reduces to its own skeleton with grown towers" is not registered.
+
+**(8) A sharper separator** [M] (N16 §3, `sep3.py`): shallowest-hnf-difference-first descent (iterative deepening;
+arity clash, else recurse into differing components, lifting through the hnf layer), G0 at the nodes, no value ladder;
+every certificate passed `stage447_sep.check`.
+
+| set | pairs | separated |
+|---|---|---|
+| Stage 413 refuted ≤ 11 | 318 | 318 (204 by arity alone) |
+| candidate 1 + sawtooth | 86 | 86 |
+| twin contexts, unapplied hole | 110 | 107 (3 convertible) |
+| `F(j, b)`, gaps 1–8, `b ≤ 4` | 80 | 79 (the miss descends by Prop. 3 to a separated pair) |
+| `F(k, b)` vs `F(0, b)`, `k ∈ {9, 12, 16, 24}`, `b ∈ {0, 2, 4}` | 12 | 12 (51–78 states); `b = 8`: 0 of 4 within caps |
+| convertible controls | 575 | 0 |
+
+With Prop. 3 (paper): `F(j, b) ≁ F(j′, b)` for `1 ≤ |j − j′| ≤ 24`, `b ≤ 4` — Python-checked, not kernel-checked;
+outputs and certificates not persisted. N16's **DESC-G0** ("C36": every non-convertible pair is separated by G0 at
+some node of a finite INF-prefix descent; ⟹ C33′) is **not registered**: the descent and G0 are still capped scratch
+code, so the statement is not yet precise.
+
+**(9) Queue** (2026-12-05; replaces §40 (7)).
+- Probe stage: DESC-G0 as a deterministic, cap-free procedure with persisted certificates; lefford census on the
+  8,905 + 1,418 refuted 12-leaf pairs, the 12,625 cross-size pairs, G7's 19,937 P1 contexts, `F(k, b)` for `b ≤ 10`,
+  `k ≤ 32`; push `b = 8` (depth `b + 2`); then register DESC-G0 precisely.
+- A pure-S loop law (S1); a smaller Lean certificate for candidate 1.
+- Deprioritised: lockstep / comparator enumeration ≤ 13 leaves; Myhill–Nerode tests of finite class approximants.
+- Unchanged: C33, C33′, C35 conjectures; C31 open; RTA #97 OPEN.
+
+**Footprint.** `Universality/SClass.lean` (new, 357 lines); root import; `Audit.lean` (Stage 448 block, 6 pins); the
+N16 report and `probes/prototypes/stage448/`. No existing module changed beyond the root import and `Audit.lean`.

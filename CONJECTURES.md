@@ -11666,6 +11666,8 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    pairs to that regime. The cheapest decisive experiment the other way: a lockstep two-counter engine search (a
    pure-S engine incrementing two inert numerals together would make a class non-regular — refuting RC, "every class
    is regular", which is stronger than C33 and not registered — and a comparator on top would threaten C33).
+   (Stage 448: RC is now registered as **C34** and **REFUTED, kernel-checked** (`SClass.c34_refuted`) — without any
+   lockstep engine; the search itself found none ≤ 12 leaves [M]. C33 / C33′ are untouched; see the Stage 448 entry.)
  · Scope: **kernel-checked** — nothing new (the certificate format and `not_joinable_of_cert` are Stage 446's);
    **paper** — the equivalence with disjoint closed regular languages, the decidability consequence, M15's Prop. 1,
    size monotonicity, the transfer failure of the {S, C} tester, the pumping template, the counterexample shape,
@@ -11674,3 +11676,88 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    (8,905 + 1,418 refuted pairs, the 12,625 cross-size pairs) and on G7's 19,937 P1 contexts; persist the `F(j, b)`
    gap 6–8 certificates; a pure-S loop law (S1); a lockstep two-counter engine search; Lean: re-emit candidate 1's
    certificate from the 32-state G0 automaton (cut `TreeAut.lean`'s 9.6 s / 2.30 GB `decide`). Notes §40.
+
+### Stage 448: C34 (EVERY CONVERTIBILITY CLASS IS REGULAR) REGISTERED AND REFUTED — THE CLASS OF `F(0,0)` IS NOT A REGULAR TREE LANGUAGE (KERNEL-CHECKED, `c34_refuted`); C33 / C33′ UNTOUCHED; C35 (INF RATIONALITY) REGISTERED
+
+ · Sources: the N16 reconnaissance (`docs/rta97-n16-recon-2026-12-05.md`; §1.1 Theorem R, §2 the lockstep search, §3
+   the separator), its scripts under `probes/prototypes/stage448/` (README there), the design
+   `docs/superpowers/specs/2026-12-05-c34-design.md`, and the new module `Universality/SClass.lean`. Labels:
+   **kernel-checked** = a named Lean theorem pinned in `Audit.lean`; **paper** = argued, not formalised; **[M]** =
+   Python-only scratch (N16's scripts; separator certificates re-checked by `stage447_sep.check`, not by Lean).
+ · **C34 (regular classes; "RC" in M15 / N16 and in the Stage 447 entry), registered.** Every convertibility class
+   `[t]~` of CL(S) is a regular tree language. C34 ⟹ C33 (paper): a class and its complement are both
+   reduction-closed, so for `t ≁ u` the class `[t]~` and its complement are disjoint, reduction-closed, regular
+   languages containing `t` and `u` — exactly regular separability (Stage 447, L14 §C.1).
+ · **C34 is REFUTED — kernel-checked.** `SClass.c34_refuted : ¬ ∃ A : SAut, ∀ t, KFree t → (A.accept (A.run t) = true ↔
+   Joinable t F00)`, axioms `[propext, Quot.sound]`, where `F00 = F(0,0) = c (T₁ c) S`, `c = S (S S) (S S)`,
+   `T_n x = (S S)ⁿ x` (13 leaves; M15's numeral reader). **Exact scope:** `SAut` is a deterministic, complete, finite
+   bottom-up tree automaton (`n` states, leaf states for `S` and `K`, a binary `step`, an `accept` flag); the theorem
+   says no such automaton accepts, among K-free terms, exactly the terms joinable with `F(0,0)`; `Joinable` is
+   convertibility by confluence (kernel-checked `confluence`). Reading it as "`[F(0,0)]` is not a regular tree
+   language" uses two standard facts that are **not formalised**: every regular tree language is recognised by a
+   deterministic complete bottom-up automaton (subset construction); and restricting to K-free terms loses nothing —
+   C34 is about CL(S), i.e. terms over `{S, @}`; `Term` also has `K` (and `⟶` its rule), but K-free terms reduce only
+   to K-free terms, so between K-free terms `Joinable` is S-convertibility, a `{S, @}`-automaton extends to an `SAut`
+   by a `K` leaf state, and the class in CL(S) is the `Term`-level class intersected with the regular set of K-free
+   terms.
+ · **The proof** (N16 Theorem R, as kernel-checked): the head-step identities U1 `F(j+1, b) ⟶ₕ⁴ Φ_b(F(j, b))`,
+   U2 `F(0, b) ⟶ₕ⁵ Φ_{b+1}(F(b+1, b+1))`, P `T_{n+1} c S X ⟶ₕ² S X (T_n c S X)`, W `c S X ⟶ₕ⁵ X W′ (S X W′)`
+   (`Φ_a X = S X (T_a c S X)`; generic in all indices and arguments); `noHnf_cSF` (`c S (F j b)` is head-divergent, by
+   `NoHnf.of_headCycle` on the invariant "an F-term under ≥ 1 argument"; N16 used ≥ 2); `joinable_hnf2` (H:
+   convertible `S a b`, `S a′ b′` are componentwise convertible); `bump_not_joinable` (`T_{a+p} c S X ≁ T_a c S X` for
+   `p ≥ 1`, `X = F(j, b)`: peel `a` layers, then hnf vs head-divergent); `members` (for every `b`, `F(0,0)` reduces to
+   a term whose innermost hnf layer is `Φ_{b+1}(F(b+1, b+1))` under left-nested layers — layer indices are
+   unbounded); `bump_wrap_not_joinable` (bumping that layer leaves the class); and pumping: two numerals `T_i c`,
+   `T_j c` (`i < j`) share a state (`sc_pigeonhole`), so the bumped member has the member's state but is not in the
+   class. Pins: `SClass.U2` (no axioms), `noHnf_cSF`, `members` (no axioms), `bump_not_joinable`,
+   `bump_wrap_not_joinable`, `c34_refuted`. No lockstep engine is needed: one counter, written into the hnf tree and
+   read back by head reduction as an hnf-vs-NoHnf clash, suffices (correcting M15 §5.3 / notes §40 (6)).
+ · **Consequences.**
+   - C33 and C33′ are **untouched** (they ask for disjoint reduction-closed regular *supersets*; the bump pairs
+     themselves separate [M], N16 §1.1: crux pairs 63–122 states, full members vs bumps 80 / 118 states). They remain
+     CONJECTURES; RTA #97 remains OPEN.
+   - (paper) The route "regular classes ⟹ separable" (M15 Cor. 1a) is dead: any separator must over-approximate the
+     classes, and (pumping) its automata can read a counter such as the layer index only modulo a period above a
+     threshold.
+   - (paper) M15 Thm 2's necessary condition "two non-regular classes" is now satisfiable, so its pumping template is no
+     longer excluded by class regularity; whether the F-classes realise it is conjectural (N16: their INF words differ
+     at a fixed finite position, below every pumping threshold; [M] they separate).
+ · **C35 (INF rationality of regular classes), registered — a CONJECTURE** (N16 §1.1). If `[t]~` is a regular tree
+   language, then `INF(t)` (the infinitary normal form of `t`, Stage 413; paper-level, no INF in Lean) is a rational
+   (regular) infinite tree. Consistent with C34's refutation: for `F(0,0)` the layer indices read along the left path
+   of the head-normalised class members are `1² 2³ 3⁴ 4⁵ …` [M] (`c34.py`), not ultimately periodic. No converse is
+   claimed.
+ · **The lockstep two-counter engine search [M]** (N16 §2, `lock.py`; the Stage 447 queue item): no term ≤ 12 leaves
+   (82,500 terms; ≤ 1,500 head steps, states ≤ 50,000 nodes, hnf components to depth 2; right towers and runs of equal
+   spine arguments abstracted to heights) has a full-state growing head loop `E(v) ⟶⁺ E(v + d)` — single counter or
+   lockstep, 0 found. Prefix "lockstep" recurrences (19 / 153 / 892 / 4,294 at ≤ 8 / 9 / 10 / 11 leaves) are sawtooth
+   artefacts: the argument stack grows, so they never connect grid points of one class. N16's candidate law (no pure-S
+   term head-reduces to its own skeleton with grown towers) is **not registered**.
+ · **N16's sharper separator [M]** (§3, `sep3.py` / `sep3n.py`): iterative-deepening descent — head-normalise both
+   sides, separate by hnf arity if it differs, else recurse into differing components (shallowest INF difference
+   first), lifting a component certificate through the hnf layer (`stage447_sep.lift`) — with G0 origin-naming
+   automata at the nodes and no value ladder. Every certificate passed `stage447_sep.check`. Stage 413 refuted 318 /
+   318 (204 by arity alone); candidate 1 + sawtooth pairs 86 / 86; twin contexts with an unapplied hole 107 / 110 (the
+   3 others convertible); `F(j, b)` gaps 1–8, `b ≤ 4`, 79 / 80 (the miss `F(2,4)` vs `F(1,4)` reduces by M15 Prop. 3 to
+   the separated `F(1,4)` vs `F(0,4)`); `F(k, b)` vs `F(0, b)` for `k ∈ {9, 12, 16, 24}`, `b ∈ {0, 2, 4}` all separated
+   (51–78 states, state count ≈ subterm count, descent depth ≈ `b`), `b = 8` fails within the caps (cause unknown);
+   0 false separations on the 575 convertible controls (388 + 150 + 37 applied twins; N16's headline "538" omits the
+   37). With Prop. 3 (paper) this gives `F(j, b) ≁ F(j′, b)` for `1 ≤ |j − j′| ≤ 24`, `b ≤ 4` — Python-checked
+   certificates + paper, not kernel-checked (Stage 447 reached gap ≤ 8). The run outputs (`sep3b_*.jsonl`,
+   `sep3_fjbbig.jsonl`, `sep3_fjbb8.jsonl`) stayed in N16's session scratchpad and are not committed; the certificates
+   were not persisted.
+ · **DESC-G0 (N16's proposed "C36") is NOT registered.** N16 states it as "for every non-convertible pair there is an
+   `n` and a depth-`n` INF-prefix descent at whose nodes G0 separates" (⟹ C33′, since G0 is total and the descent a
+   finite search). It is not yet precise: the descent and G0 exist only as capped scratch code (`sep3.py`, the
+   wall-clock-capped `stage447_sep.separate`); the next stage must first fix them as a deterministic, cap-free
+   procedure. It is queued, not a conjecture.
+ · Scope: **kernel-checked** — `SClass.c34_refuted` and its ingredients (pinned); **paper** — DFTA = regular (subset
+   construction), the K-free restriction, C34 ⟹ C33, the consequences for separators and M15 Thm 2, Prop. 3;
+   **conjectural** — C35, DESC-G0; **[M]** — the layer-index word, the lockstep search, the separator census and the
+   `F(k, b)` gaps to 24. C34 REFUTED; C33, C33′, C35 CONJECTURES; C31 open; RTA #97 OPEN. Next-stage queue
+   (2026-12-05, replaces Stage 447's): a probe stage making DESC-G0 a deterministic, cap-free procedure with persisted
+   certificates (`probes/stage448_desc.py` or in `stage447_sep.py`), run on lefford over the 8,905 + 1,418 refuted
+   12-leaf pairs, the 12,625 cross-size pairs, G7's 19,937 P1 contexts and `F(k, b)` for `b ≤ 10`, `k ≤ 32`; push the
+   `b = 8` frontier (depth `b + 2`, more nodes); then register DESC-G0 precisely with that evidence; a pure-S loop law
+   (S1); a smaller Lean certificate for candidate 1. Deprioritised: further lockstep / comparator enumeration ≤ 13
+   leaves; Myhill–Nerode tests of finite class approximants (uninformative, N16 §1.2). Notes §41.
