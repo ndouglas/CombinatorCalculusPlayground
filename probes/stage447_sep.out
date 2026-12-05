@@ -1,0 +1,128 @@
+# Stage 447: the regular separator census (probes/stage447_sep.py), 2026-12-05. SCRATCH evidence (Python only, no Lean).
+#
+# Reproduce (one process at a time, each chunk under memguard.sh 3000 timeout 900; chunks that hit the 900 s timeout
+# were re-run for the missing indices; every JSONL is sorted by index and complete):
+#   python3 stage447_sep.py gen-fjb prototypes/stage447/fjb.txt
+#   python3 stage447_sep.py census SET START COUNT prototypes/stage447/census/SET.jsonl     (SET in cand refuted saw
+#       sawbig twins ctrl joinedctrl fjb; inputs prototypes/stage447/l14/*.txt and prototypes/stage447/fjb.txt)
+#   python3 stage447_sep.py summary prototypes/stage447/census/*.jsonl
+# Budget (Budget() defaults, k = 16): G0..G4 (<= 4000 states), then K1 K2 K1W K2W K3 K3W K4W K2Wall K3Wall (<= 3000
+#   states); <= 40,000 transitions, <= 1,000,000 S-configurations and <= 5 s wall time per level; reducts: 4, 8, 16
+#   leftmost-outermost steps on each side (size <= 400); hnf lifting: <= 3000 head steps, size <= 5000, depth <= 12,
+#   <= 40 nodes, 120 s, base levels G0 G1 K2W K2Wall K3Wall at 3 s. Wall-time caps make the level reached slightly
+#   machine-dependent (not the soundness: every SEP below was re-checked by the independent check()).
+# Verdicts: direct = the pair itself; reducts@k = k leftmost-outermost steps on each side (positions recorded in the
+#   certificate); hnf = head-normal-form lifting (level X^i^j... = base level X, then lifted through components i, j,
+#   ...; 'shape' = hnf arity clash). Peak memory over all chunks: 151 MB. Total wall time about 2.5 h on the laptop.
+#
+cand [cand1]: 1 pairs; direct 1, after reducts 0, hnf lifting 0, unseparated 0 (joined by BFS 0)
+    states min/median/max 32 / 32 / 32; transitions max 99; all re-checked: True; seconds max 0.0
+    levels: direct:G0 1
+refuted [refuted413]: 318 pairs; direct 284, after reducts 34, hnf lifting 0, unseparated 0 (joined by BFS 0)
+    states min/median/max 20 / 40 / 554; transitions max 31625; all re-checked: True; seconds max 23.1
+    levels: direct:G0 44, direct:G1 60, direct:G2 11, direct:G3 28, direct:K2W 12, direct:K2Wall 15, direct:K3W 35, direct:K3Wall 11, direct:K4W 68, reducts:G0@k=4 21, reducts:G1@k=4 7, reducts:G2@k=4 1, reducts:G3@k=4 3, reducts:K1W@k=4 1, reducts:K3W@k=4 1
+saw [saw P1]: 20 pairs; direct 20, after reducts 0, hnf lifting 0, unseparated 0 (joined by BFS 0)
+    states min/median/max 26 / 28 / 30; transitions max 145; all re-checked: True; seconds max 0.0
+    levels: direct:G0 20
+saw [saw P2]: 20 pairs; direct 20, after reducts 0, hnf lifting 0, unseparated 0 (joined by BFS 0)
+    states min/median/max 26 / 28 / 30; transitions max 145; all re-checked: True; seconds max 0.0
+    levels: direct:G0 20
+saw [saw P3]: 20 pairs; direct 20, after reducts 0, hnf lifting 0, unseparated 0 (joined by BFS 0)
+    states min/median/max 26 / 28 / 30; transitions max 145; all re-checked: True; seconds max 0.0
+    levels: direct:G0 20
+saw [saw P4]: 20 pairs; direct 20, after reducts 0, hnf lifting 0, unseparated 0 (joined by BFS 0)
+    states min/median/max 31 / 33 / 35; transitions max 156; all re-checked: True; seconds max 0.0
+    levels: direct:G0 20
+sawbig [saw P1]: 5 pairs; direct 5, after reducts 0, hnf lifting 0, unseparated 0 (joined by BFS 0)
+    states min/median/max 34 / 38 / 42; transitions max 253; all re-checked: True; seconds max 0.0
+    levels: direct:G0 5
+twins [P1:applied]: 22 pairs; direct 0, after reducts 0, hnf lifting 0, unseparated 22 (joined by BFS 14)
+    unseparated #2 P1:applied join=True
+    unseparated #5 P1:applied join=True
+    unseparated #7 P1:applied join=True
+    unseparated #9 P1:applied join=None
+    unseparated #14 P1:applied join=True
+    unseparated #19 P1:applied join=True
+    unseparated #21 P1:applied join=True
+    unseparated #23 P1:applied join=None
+    unseparated #28 P1:applied join=True
+    unseparated #32 P1:applied join=True
+    unseparated #34 P1:applied join=None
+    unseparated #36 P1:applied join=None
+    unseparated #38 P1:applied join=None
+    unseparated #40 P1:applied join=True
+    unseparated #44 P1:applied join=None
+    unseparated #49 P1:applied join=True
+    unseparated #55 P1:applied join=True
+    unseparated #57 P1:applied join=None
+    unseparated #66 P1:applied join=True
+    unseparated #70 P1:applied join=True
+    unseparated #74 P1:applied join=None
+    unseparated #85 P1:applied join=True
+twins [P1:unapplied]: 71 pairs; direct 68, after reducts 0, hnf lifting 0, unseparated 3 (joined by BFS 2)
+    states min/median/max 12 / 24 / 36; transitions max 169; all re-checked: True; seconds max 77.5
+    levels: direct:G0 68
+    unseparated #79 P1:unapplied join=True
+    unseparated #81 P1:unapplied join=True
+    unseparated #83 P1:unapplied join=None
+twins [P2:applied]: 5 pairs; direct 0, after reducts 0, hnf lifting 0, unseparated 5 (joined by BFS 4)
+    unseparated #95 P2:applied join=True
+    unseparated #98 P2:applied join=True
+    unseparated #100 P2:applied join=True
+    unseparated #102 P2:applied join=None
+    unseparated #107 P2:applied join=True
+twins [P2:unapplied]: 13 pairs; direct 13, after reducts 0, hnf lifting 0, unseparated 0 (joined by BFS 0)
+    states min/median/max 12 / 20 / 28; transitions max 113; all re-checked: True; seconds max 0.0
+    levels: direct:G0 13
+twins [P3:applied]: 5 pairs; direct 0, after reducts 0, hnf lifting 0, unseparated 5 (joined by BFS 4)
+    unseparated #113 P3:applied join=True
+    unseparated #116 P3:applied join=True
+    unseparated #118 P3:applied join=True
+    unseparated #120 P3:applied join=None
+    unseparated #125 P3:applied join=True
+twins [P3:unapplied]: 13 pairs; direct 13, after reducts 0, hnf lifting 0, unseparated 0 (joined by BFS 0)
+    states min/median/max 13 / 21 / 29; transitions max 116; all re-checked: True; seconds max 0.0
+    levels: direct:G0 13
+twins [P4:applied]: 5 pairs; direct 0, after reducts 0, hnf lifting 0, unseparated 5 (joined by BFS 4)
+    unseparated #131 P4:applied join=True
+    unseparated #134 P4:applied join=True
+    unseparated #136 P4:applied join=True
+    unseparated #138 P4:applied join=None
+    unseparated #143 P4:applied join=True
+twins [P4:unapplied]: 13 pairs; direct 13, after reducts 0, hnf lifting 0, unseparated 0 (joined by BFS 0)
+    states min/median/max 17 / 25 / 33; transitions max 135; all re-checked: True; seconds max 0.0
+    levels: direct:G0 13
+ctrl [ctrl]: 388 pairs; direct 0, after reducts 0, hnf lifting 0, unseparated 388 (joined by BFS 383)
+joinedctrl [ctrl]: 150 pairs; direct 0, after reducts 0, hnf lifting 0, unseparated 150 (joined by BFS 150)
+fjb [fjb]: 80 pairs; direct 25, after reducts 39, hnf lifting 15, unseparated 1 (joined by BFS 0)
+    states min/median/max 39 / 96 / 337; transitions max 6139; all re-checked: True; seconds max 158.0
+    levels: direct:K3Wall 25, hnf:G0^1^1^1^1^0^0^0^0^0^0^0 2, hnf:G0^1^1^1^1^0^0^0^0^0^0^0^0 1, hnf:G0^1^1^1^1^1^0^0^0^0^0^0^0 2, hnf:K3Wall^0 4, hnf:K3Wall^0^0 4, hnf:K3Wall^0^0^0 2, reducts:G3@k=16 3, reducts:G3@k=4 3, reducts:G3@k=8 5, reducts:K3Wall@k=4 28
+    unseparated #77 F(7,4) vs F(1,4) gap=6 join=None
+    F(j, b) grid (row b, column gap = j - j0; entry verdict/level/states):
+      j0=0 b=0  D/K3Wall/39  D/K3Wall/59  D/K3Wall/82  D/K3Wall/108  D/K3Wall/137  R/G3/96  R/G3/99  R/G3/100
+      j0=0 b=1  D/K3Wall/45  D/K3Wall/47  D/K3Wall/70  D/K3Wall/96  D/K3Wall/125  R/K3Wall/130  R/G3/175  R/G3/176
+      j0=0 b=2  D/K3Wall/51  D/K3Wall/53  D/K3Wall/55  D/K3Wall/81  D/K3Wall/110  R/K3Wall/115  H/K3Wall^0/121  H/K3Wall^0^0/126
+      j0=0 b=3  D/K3Wall/57  D/K3Wall/59  D/K3Wall/61  D/K3Wall/63  D/K3Wall/92  R/K3Wall/97  H/K3Wall^0/103  H/K3Wall^0^0/108
+      j0=0 b=4  D/K3Wall/63  D/K3Wall/65  D/K3Wall/67  D/K3Wall/69  D/K3Wall/71  H/G0^1^1^1^1^1^0^0^0^0^0^0^0/101  H/G0^1^1^1^1^1^0^0^0^0^0^0^0/101  H/G0^1^1^1^1^0^0^0^0^0^0^0/97
+      j0=1 b=0  R/K3Wall/45  R/K3Wall/65  R/K3Wall/88  R/K3Wall/114  R/K3Wall/143  R/G3/183  R/G3/184  R/G3/183
+      j0=1 b=1  R/K3Wall/51  R/K3Wall/53  R/K3Wall/76  R/K3Wall/102  R/K3Wall/131  R/G3/335  R/G3/336  R/G3/337
+      j0=1 b=2  R/K3Wall/57  R/K3Wall/59  R/K3Wall/61  R/K3Wall/87  R/K3Wall/116  H/K3Wall^0/121  H/K3Wall^0^0/126  H/K3Wall^0^0^0/131
+      j0=1 b=3  R/K3Wall/63  R/K3Wall/65  R/K3Wall/67  R/K3Wall/69  R/K3Wall/98  H/K3Wall^0/103  H/K3Wall^0^0/108  H/K3Wall^0^0^0/113
+      j0=1 b=4  R/K3Wall/69  R/K3Wall/71  R/K3Wall/73  R/K3Wall/75  R/K3Wall/77  -/-/-  H/G0^1^1^1^1^0^0^0^0^0^0^0/97  H/G0^1^1^1^1^0^0^0^0^0^0^0^0/102
+
+# Comparison with L14 (docs/rta97-l14-recon-2026-12-04.md §B.2) and M15 (docs/rta97-m15-adversary-2026-12-05.md §4)
+#  candidate 1: G0, 32 states / 99 transitions -- identical to L14. Cross-checked by stage446_autgen's closedS /
+#    reachClosed / runs (test_candidate1_cross_checked_by_stage446_checks).
+#  refuted (318): 284 direct + 34 after 4 steps = 318 / 318 (L14: 273 direct, the 45 others all at k = 4). The 11 extra
+#    direct separations are K-levels finishing within the per-level wall-time cap here (L14 also measured 8 of the 45 at
+#    a bigger budget); level mix otherwise matches (G0 44, G1 60, G2 11, G3 28 identical). Unseparated: 0.
+#  sawtooth (80 + 5): all G0, 26-35 states (+ 34-42 for sawbig) -- identical to L14.
+#  twin contexts: 107 / 110 unapplied separated, all G0, 12-36 states; the 3 failures #79, #81 (joined by BFS) and #83
+#    (`S y y S`, convertible by twin_fill_joinable) -- identical to L14. Applied controls: 0 / 37 separated.
+#  controls: 0 / 388 (383 joined by BFS; 5 convertible by construction), 0 / 150 (Stage 413 joined; all 150 joined by
+#    BFS here), 0 / 37 applied twin contexts -- identical to L14: no false separation (575 controls).
+#  F(j, b) (M15 §4.2): j0 = 0, gaps 1-5: direct K3Wall with the same sizes as M15's e7e frontier (39-137 states).
+#    NEW: gaps 6-8, which M15 left open (K3Wall capped, no join), are separated here for every b <= 4 -- after 4-16
+#    leftmost-outermost steps (G3 / K3Wall) or by hnf lifting. j0 = 1: all gaps separated except F(7,4) vs F(1,4);
+#    by M15 Proposition 3 (descent) F(7,4) ~ F(1,4) iff F(6,4) ~ F(0,4), which IS separated (hnf, 101 states), so
+#    every same-b pair with gap <= 8 and b <= 4 is non-convertible [proved mod Python-checked certificate + Prop. 3].

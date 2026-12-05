@@ -1,0 +1,5 @@
+{"set": "sawbig", "i": 0, "label": "saw P1 j=0 b=8", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 34, "trans": 181, "nsteps": [0, 0], "checked": true}
+{"set": "sawbig", "i": 1, "label": "saw P1 j=0 b=16", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 42, "trans": 253, "nsteps": [0, 0], "checked": true}
+{"set": "sawbig", "i": 2, "label": "saw P1 j=4 b=12", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 38, "trans": 198, "nsteps": [0, 0], "checked": true}
+{"set": "sawbig", "i": 3, "label": "saw P1 j=8 b=8", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 34, "trans": 170, "nsteps": [0, 0], "checked": true}
+{"set": "sawbig", "i": 4, "label": "saw P1 j=8 b=16", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 42, "trans": 234, "nsteps": [0, 0], "checked": true}

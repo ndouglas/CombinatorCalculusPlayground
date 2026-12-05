@@ -1,0 +1,147 @@
+{"set": "twins", "i": 0, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 12, "trans": 11, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 1, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 14, "trans": 13, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 2, "label": "P1:applied", "verdict": "unseparated", "steps": null, "sec": 0.36, "join": true}
+{"set": "twins", "i": 3, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 20, "trans": 65, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 4, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 16, "trans": 15, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 5, "label": "P1:applied", "verdict": "unseparated", "steps": null, "sec": 0.33, "join": true}
+{"set": "twins", "i": 6, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 22, "trans": 67, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 7, "label": "P1:applied", "verdict": "unseparated", "steps": null, "sec": 59.23, "join": true}
+{"set": "twins", "i": 8, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 22, "trans": 73, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 9, "label": "P1:applied", "verdict": "unseparated", "steps": null, "sec": 34.24, "join": null}
+{"set": "twins", "i": 10, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 28, "trans": 98, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 11, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 14, "trans": 13, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 12, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 16, "trans": 15, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 13, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 16, "trans": 15, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 14, "label": "P1:applied", "verdict": "unseparated", "steps": null, "sec": 34.52, "join": true}
+{"set": "twins", "i": 15, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 28, "trans": 109, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 16, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 22, "trans": 67, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 17, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 22, "trans": 67, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 18, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 18, "trans": 17, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 19, "label": "P1:applied", "verdict": "unseparated", "steps": null, "sec": 0.44, "join": true}
+{"set": "twins", "i": 20, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 24, "trans": 69, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 21, "label": "P1:applied", "verdict": "unseparated", "steps": null, "sec": 58.67, "join": true}
+{"set": "twins", "i": 22, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 24, "trans": 75, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 23, "label": "P1:applied", "verdict": "unseparated", "steps": null, "sec": 38.2, "join": null}
+{"set": "twins", "i": 24, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 30, "trans": 100, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 25, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 16, "trans": 15, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 26, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 18, "trans": 17, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 27, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 18, "trans": 17, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 28, "label": "P1:applied", "verdict": "unseparated", "steps": null, "sec": 42.72, "join": true}
+{"set": "twins", "i": 29, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 30, "trans": 111, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 30, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 24, "trans": 69, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 31, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 24, "trans": 69, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 32, "label": "P1:applied", "verdict": "unseparated", "steps": null, "sec": 86.87, "join": true}
+{"set": "twins", "i": 33, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 24, "trans": 81, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 34, "label": "P1:applied", "verdict": "unseparated", "steps": null, "sec": 31.74, "join": null}
+{"set": "twins", "i": 35, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 30, "trans": 111, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 36, "label": "P1:applied", "verdict": "unseparated", "steps": null, "sec": 72.07, "join": null}
+{"set": "twins", "i": 37, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 30, "trans": 106, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 38, "label": "P1:applied", "verdict": "unseparated", "steps": null, "sec": 54.6, "join": null}
+{"set": "twins", "i": 39, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 36, "trans": 131, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 40, "label": "P1:applied", "verdict": "unseparated", "steps": null, "sec": 3.77, "join": true}
+{"set": "twins", "i": 41, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 22, "trans": 71, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 42, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 24, "trans": 73, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 43, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 24, "trans": 73, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 44, "label": "P1:applied", "verdict": "unseparated", "steps": null, "sec": 60.15, "join": null}
+{"set": "twins", "i": 45, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 36, "trans": 142, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 46, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 30, "trans": 100, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 47, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 30, "trans": 100, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 48, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 16, "trans": 15, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 49, "label": "P1:applied", "verdict": "unseparated", "steps": null, "sec": 0.33, "join": true}
+{"set": "twins", "i": 50, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 22, "trans": 67, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 51, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 16, "trans": 15, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 52, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 16, "trans": 15, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 53, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 24, "trans": 49, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 54, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 24, "trans": 69, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 55, "label": "P1:applied", "verdict": "unseparated", "steps": null, "sec": 18.31, "join": true}
+{"set": "twins", "i": 56, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 30, "trans": 117, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 57, "label": "P1:applied", "verdict": "unseparated", "steps": null, "sec": 73.3, "join": null}
+{"set": "twins", "i": 58, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 36, "trans": 151, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 59, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 22, "trans": 67, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 60, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 24, "trans": 69, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 61, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 30, "trans": 101, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 62, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 22, "trans": 67, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 63, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 14, "trans": 13, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 64, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 18, "trans": 17, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 65, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 18, "trans": 17, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 66, "label": "P1:applied", "verdict": "unseparated", "steps": null, "sec": 0.44, "join": true}
+{"set": "twins", "i": 67, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 24, "trans": 49, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 68, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 24, "trans": 69, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 69, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 24, "trans": 69, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 70, "label": "P1:applied", "verdict": "unseparated", "steps": null, "sec": 61.27, "join": true}
+{"set": "twins", "i": 71, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 28, "trans": 123, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 72, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 24, "trans": 75, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 73, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 24, "trans": 75, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 74, "label": "P1:applied", "verdict": "unseparated", "steps": null, "sec": 61.75, "join": null}
+{"set": "twins", "i": 75, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 30, "trans": 97, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 76, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 30, "trans": 100, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 77, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 30, "trans": 100, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 78, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 18, "trans": 19, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 79, "label": "P1:unapplied", "verdict": "unseparated", "steps": null, "sec": 3.0, "join": true}
+{"set": "twins", "i": 80, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 22, "trans": 43, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 81, "label": "P1:unapplied", "verdict": "unseparated", "steps": null, "sec": 24.19, "join": true}
+{"set": "twins", "i": 82, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 24, "trans": 73, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 83, "label": "P1:unapplied", "verdict": "unseparated", "steps": null, "sec": 77.46, "join": null}
+{"set": "twins", "i": 84, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 24, "trans": 73, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 85, "label": "P1:applied", "verdict": "unseparated", "steps": null, "sec": 37.91, "join": true}
+{"set": "twins", "i": 86, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 36, "trans": 169, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 87, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 30, "trans": 111, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 88, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 30, "trans": 111, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 89, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 24, "trans": 69, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 90, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 24, "trans": 69, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 91, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 24, "trans": 69, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 92, "label": "P1:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 24, "trans": 69, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 93, "label": "P2:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 12, "trans": 11, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 94, "label": "P2:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 14, "trans": 13, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 95, "label": "P2:applied", "verdict": "unseparated", "steps": null, "sec": 6.9, "join": true}
+{"set": "twins", "i": 96, "label": "P2:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 20, "trans": 69, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 97, "label": "P2:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 16, "trans": 15, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 98, "label": "P2:applied", "verdict": "unseparated", "steps": null, "sec": 6.94, "join": true}
+{"set": "twins", "i": 99, "label": "P2:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 22, "trans": 71, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 100, "label": "P2:applied", "verdict": "unseparated", "steps": null, "sec": 28.07, "join": true}
+{"set": "twins", "i": 101, "label": "P2:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 22, "trans": 77, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 102, "label": "P2:applied", "verdict": "unseparated", "steps": null, "sec": 180.94, "join": null}
+{"set": "twins", "i": 103, "label": "P2:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 28, "trans": 109, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 104, "label": "P2:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 14, "trans": 13, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 105, "label": "P2:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 16, "trans": 15, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 106, "label": "P2:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 16, "trans": 15, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 107, "label": "P2:applied", "verdict": "unseparated", "steps": null, "sec": 46.29, "join": true}
+{"set": "twins", "i": 108, "label": "P2:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 28, "trans": 113, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 109, "label": "P2:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 22, "trans": 71, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 110, "label": "P2:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 22, "trans": 71, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 111, "label": "P3:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 13, "trans": 12, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 112, "label": "P3:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 15, "trans": 14, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 113, "label": "P3:applied", "verdict": "unseparated", "steps": null, "sec": 4.88, "join": true}
+{"set": "twins", "i": 114, "label": "P3:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 21, "trans": 72, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 115, "label": "P3:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 17, "trans": 16, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 116, "label": "P3:applied", "verdict": "unseparated", "steps": null, "sec": 5.36, "join": true}
+{"set": "twins", "i": 117, "label": "P3:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 23, "trans": 74, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 118, "label": "P3:applied", "verdict": "unseparated", "steps": null, "sec": 60.85, "join": true}
+{"set": "twins", "i": 119, "label": "P3:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 23, "trans": 80, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 120, "label": "P3:applied", "verdict": "unseparated", "steps": null, "sec": 7.35, "join": null}
+{"set": "twins", "i": 121, "label": "P3:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 29, "trans": 112, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 122, "label": "P3:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 15, "trans": 14, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 123, "label": "P3:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 17, "trans": 16, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 124, "label": "P3:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 17, "trans": 16, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 125, "label": "P3:applied", "verdict": "unseparated", "steps": null, "sec": 16.07, "join": true}
+{"set": "twins", "i": 126, "label": "P3:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 29, "trans": 116, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 127, "label": "P3:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 23, "trans": 74, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 128, "label": "P3:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 23, "trans": 74, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 129, "label": "P4:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 17, "trans": 16, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 130, "label": "P4:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 19, "trans": 18, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 131, "label": "P4:applied", "verdict": "unseparated", "steps": null, "sec": 55.09, "join": true}
+{"set": "twins", "i": 132, "label": "P4:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 25, "trans": 81, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 133, "label": "P4:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 21, "trans": 20, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 134, "label": "P4:applied", "verdict": "unseparated", "steps": null, "sec": 60.87, "join": true}
+{"set": "twins", "i": 135, "label": "P4:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 27, "trans": 83, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 136, "label": "P4:applied", "verdict": "unseparated", "steps": null, "sec": 70.02, "join": true}
+{"set": "twins", "i": 137, "label": "P4:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 27, "trans": 89, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 138, "label": "P4:applied", "verdict": "unseparated", "steps": null, "sec": 87.99, "join": null}
+{"set": "twins", "i": 139, "label": "P4:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 33, "trans": 130, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 140, "label": "P4:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 19, "trans": 18, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 141, "label": "P4:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 21, "trans": 20, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 142, "label": "P4:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 21, "trans": 20, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 143, "label": "P4:applied", "verdict": "unseparated", "steps": null, "sec": 62.51, "join": true}
+{"set": "twins", "i": 144, "label": "P4:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 33, "trans": 135, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 145, "label": "P4:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 27, "trans": 83, "nsteps": [0, 0], "checked": true}
+{"set": "twins", "i": 146, "label": "P4:unapplied", "verdict": "direct", "steps": 0, "sec": 0.0, "level": "G0", "states": 27, "trans": 83, "nsteps": [0, 0], "checked": true}
