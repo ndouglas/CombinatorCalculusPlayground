@@ -11498,7 +11498,8 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
  · Scope: **proved** — `CSteps.fill`, `twin_certified_joinable`, `latent_certified`, `twin_latent_joinable`;
    **Python-checked** — non-convertibility of candidate 1; **paper / [H]** — the #6321 refutation of the general form
    of C32-deep, Invariant J; **conjectured / unproved** — INF(t₁) = INF(t₂), C32 (twin form), C32-deep (twin form),
-   C30, C31. RTA #97 open. Next-stage queue (2026-12-04, replaces Stage 444's): **Stage 446** — the Lean port of the
+   C30, C31 (C30 and C32: superseded by Stage 446 — refuted modulo the paper INF link). RTA #97 open. Next-stage
+   queue (2026-12-04, replaces Stage 444's): **Stage 446** — the Lean port of the
    automaton certificate (`¬ Joinable t₁ t₂` by `decide` over a checked closure) and a finite-observation INF-equality
    theorem (`∀ n, InfAgree n t₁ t₂`; design in progress); then the hard residue (55 all-hard terms; #6321's sibling
    family) and the `round:Whead` / `slots:noH` engine families; the H8 13-leaf run on lefford; deprioritised as before.
@@ -11541,10 +11542,9 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    procedure "joinability search ∥ finite-depth InfAgree difference" does not halt on `(t₁, t₂)` — no common reduct
    exists (`twin_ctx_not_joinable`) and no depth `n` has `¬ InfAgree n t₁ t₂` (`twin_ctx_infAgree`).
  · **C32 (twin form; Stage 445 wording) on candidate 1.** The hypothesis `NoHnf t₁` follows from named lemmas
-   (`noHnf_yf` on `fill Droot twin₁`, `root_chain`, `NoHnf.of_joinable`; not stated as a theorem).
+   (`twin_ctx_noHnf`, kernel-checked: `noHnf_yf` on `fill Droot twin`, `root_chain`, `NoHnf.of_joinable`).
    - **(a) fails, kernel-level, no link:** `twin_certified_joinable : Certified C → Joinable (fill C twin₁) (fill C
-     twin₂)` and `twin_ctx_not_joinable` give `¬ Certified C₀` (one-line contrapositive, `t_i = fill C₀ twin_i` by
-     definition; not stated as a theorem).
+     twin₂)` and `twin_ctx_not_joinable` give `¬ Certified C₀` (`twin_ctx_not_certified`, kernel-checked, `[propext, Quot.sound]`).
    - **(b) fails modulo the same INF link:** an exposure on some peel branch would give distinct normal forms at a
      finite peel depth, hence distinct INFs (C32 (b)'s own consequence), against `INF(t₁) = INF(t₂)`.
    - So **C32 (twin form) is refuted modulo that link** — the same link as C30's, not a second one. C32-deep (twin

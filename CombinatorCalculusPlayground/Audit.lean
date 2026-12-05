@@ -2172,3 +2172,7 @@ import CombinatorCalculusPlayground.Universality.TwinInf
 #guard_msgs in #print axioms twin_ctx_infAgree
 /-- info: 'c30_counterexample' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms c30_counterexample
+/-- info: 'twin_ctx_not_certified' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms twin_ctx_not_certified
+/-- info: 'twin_ctx_noHnf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms twin_ctx_noHnf

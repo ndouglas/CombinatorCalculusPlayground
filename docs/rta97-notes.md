@@ -2924,8 +2924,8 @@ Vries 1995). W13 §d; `InfAgree.lean` module docstring.
 - **The route "RTA #97 = C30 + W3" (§2, where C30 is "C3") is dead**, modulo the same link. In finite terms, with no link: the procedure
   "joinability search ∥ finite-depth InfAgree difference" does not halt on `(t₁, t₂)`.
 - **C32 (twin form, §38 (3))** on candidate 1: its hypothesis `NoHnf t₁` follows from `noHnf_yf`, `root_chain` and
-  `NoHnf.of_joinable` (not stated as a theorem); (a) fails at kernel level with no link — `twin_certified_joinable`
-  and `twin_ctx_not_joinable` give `¬ Certified C₀`; (b) fails modulo the same link — an exposure would give distinct
+  `NoHnf.of_joinable` (`twin_ctx_noHnf`); (a) fails at kernel level with no link — `twin_certified_joinable`
+  and `twin_ctx_not_joinable` give `¬ Certified C₀` (`twin_ctx_not_certified`); (b) fails modulo the same link — an exposure would give distinct
   INFs. So C32 (twin form) is refuted modulo that link; C32-L1 (§37) is unaffected.
 - **RTA #97 remains OPEN.** It now needs a decision procedure not through INF equality.
 - *Why INF misses the difference* ([M], V12 §3): each item's head phase applies its exposed twin copies, and the

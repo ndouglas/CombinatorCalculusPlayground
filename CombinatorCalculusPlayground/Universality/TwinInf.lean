@@ -578,6 +578,21 @@ context `Droot`, whose fillings agree by `good_infAgree`; `InfAgree.back` transp
 theorem twin_ctx_infAgree (n : Nat) : InfAgree n t₁ t₂ :=
   InfAgree.back (root_chain.fill twin₁) (root_chain.fill twin₂) n (good_infAgree n Droot root_good)
 
+open TwinInf in
+/-- **`C₀` is not certified**: a certified context joins the twins (`twin_certified_joinable`), and `t₁`, `t₂` do not
+join (`twin_ctx_not_joinable`). Branch (a) of C32's dichotomy fails for `C₀` (kernel-checked, no INF link). -/
+theorem twin_ctx_not_certified : ¬ Certified C₀ :=
+  fun h => twin_ctx_not_joinable (twin_certified_joinable h)
+
+open TwinInf in
+/-- `t₁` and `t₂` have no head normal form: `C₀` reaches the `YF` context `Droot` (`root_chain`), whose fillings are in
+the head cycle (`noHnf_yf`); `NoHnf` passes back along the reduction (`NoHnf.of_joinable`, K-free). -/
+theorem twin_ctx_noHnf {tw : Term} (htw : IsTwin tw) : NoHnf (fill C₀ tw) := by
+  have hu : GQ (.app (Qc 0) (Qc 1)) := .gq1 0 (.qblk 1)
+  have hY : YF Droot := .yfMore (.yf0 (.yaGQ hu)) (.gGQ (.gq1 1 (.qgq hu)))
+  exact NoHnf.of_joinable (kFree_fill htw.kFree C₀) (noHnf_yf htw hY)
+    ⟨fill Droot tw, Steps.refl _, root_chain.fill tw⟩
+
 /-- **The C30 counterexample (kernel part).** `t₁ = S S S (S (S (S twin₁))) (S (S S))` and
 `t₂ = S S S (S (S (S twin₂))) (S (S S))` have no common reduct (`twin_ctx_not_joinable`, the tree-automaton
 certificate; by confluence they are not convertible), yet they agree at every finite INF depth (`twin_ctx_infAgree`).
