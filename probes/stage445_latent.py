@@ -25,21 +25,27 @@
 #   certify 400 contractions / 400 states, exposure search: <= 120 explored nodes, <= 4 permanent items per node,
 #   <= 40 settle runs per item, <= 40 levels, nodes with no live copy pruned as dead leaves (J10); store cap 200,000
 #   nodes (a term that overflows it is skipped: verdict 'hard', level 'nodes'); one fresh Store per item (reset).
+# classify's second element: 'latent' / 'certified' = the level l (1-based) of the node that satisfies latent / was
+# certified; 'exposed' = 1 (the search starts at the root and does not record the depth); 'hard' = the number of level
+# nodes tried (or 'nodes' when the store cap was hit).  A latent/certified verdict at level l > 1 certifies the
+# level-l node; the link from that node back to the root term goes through the peel (the Stage 444 argument) and is
+# ASSUMED here, not proved.
 # Precedence is the order above; later tests run only if earlier ones fail (so 'exposed' does not record whether the
 # run was also certifiable: J10 found 4 of 330 live terms with both).
 #
 # Usage (single process; run every chunk of <= 200 rows under memguard):
 #   python3 probes/stage445_latent.py census LIST START COUNT OUT [CHUNKLOG]   -> jsonl rows appended to OUT
 #   python3 probes/stage445_latent.py summary OUT... -- J10_HARD                -> the table of stage445_latent.out
-# LIST rows are `set<TAB>tid<TAB>path` (j10_und.tsv); terms come from the Stage 444 data files in the session
-# scratchpad (h8_nohnf11.tsv, i9_rnd14.tsv, a3_terms.txt; override the directory with CCP_TERMS_DIR).
+# LIST rows are `set<TAB>tid<TAB>path` (j10_und.tsv); terms come from the committed prototypes/stage445/j10_terms.tsv
+# (CCP_TERMS_DIR=<dir> overrides with the Stage 444 data files h8_nohnf11.tsv, i9_rnd14.tsv, a3_terms.txt).
 import sys, os, json, time, gc, resource
 from collections import deque, Counter
 import stage444_deep as D
 from stage444_deep import Store, run, absorbed, first_item, settle, measures, at, replace_at, Budget, Y, S, NATOMS
 
-TERMS_DIR = os.environ.get('CCP_TERMS_DIR', '/private/tmp/claude-502/-Users-nathan-Projects-CombinatorCalculusPlayground/'
-                                           '275420a7-9609-450d-887c-4841de8d7503/scratchpad')
+HERE = os.path.dirname(os.path.abspath(__file__))
+TERMS_FILE = os.path.join(HERE, 'prototypes', 'stage445', 'j10_terms.tsv')
+TERMS_DIR = os.environ.get('CCP_TERMS_DIR')   # override: read the three Stage 444 data files from this directory
 
 
 # ---- latent (the Boolean twin of Latent.lean) ------------------------------------------------------------------
@@ -253,9 +259,15 @@ def classify(term, pos, levels=40, cert_steps=400, bfs_nodes=120, max_nodes=200_
 # ---- census / summary ------------------------------------------------------------------------------------------
 
 def load_terms():
+    """tid -> term string: the committed j10_terms.tsv (tid TAB term, a3 names normalised v<N> -> v1), or, when
+    CCP_TERMS_DIR is set, the three Stage 444 data files in that directory"""
     T = {}
-    for kind, f in (('h8', 'h8_nohnf11.tsv'), ('rnd', 'i9_rnd14.tsv'), ('a3', 'a3_terms.txt')):
-        for tid, t in D.load(kind, os.path.join(TERMS_DIR, f)): T[tid] = t
+    if TERMS_DIR:
+        for kind, f in (('h8', 'h8_nohnf11.tsv'), ('rnd', 'i9_rnd14.tsv'), ('a3', 'a3_terms.txt')):
+            for tid, t in D.load(kind, os.path.join(TERMS_DIR, f)): T[tid] = t
+    else:
+        for l in open(TERMS_FILE):
+            tid, t = l.rstrip('\n').split('\t'); T[tid] = t
     return T
 
 

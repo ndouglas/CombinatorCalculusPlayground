@@ -40,3 +40,25 @@ def test_1472_latent():
 def test_6321_hard():
     r = L.classify('S (S S S) (S S) (S (S S)) S', 'LR', levels=8, cert_steps=60, bfs_nodes=10)
     assert r[0] == 'hard'
+
+
+def test_6321_hard_and_1472_latent_at_small_budget():
+    # positive control at the same small budget
+    r = L.classify('S (S S (S S)) S (S S S)', 'LLRRR', levels=8, cert_steps=60, bfs_nodes=10)
+    assert r[0] == 'latent'
+
+
+def test_all_und_tids_resolve():
+    T = L.load_terms()
+    tids = {l.split('\t')[1] for l in open(L.os.path.join(L.HERE, 'prototypes', 'stage445', 'j10_und.tsv'))}
+    assert len(tids) == 672 and all(t in T and T[t] for t in tids)
+
+
+def test_latent_iff_no_live_copies():
+    # latent(u) == (live_copies(u) == 0) on every level node of a sample of the census runs
+    rows = [l.rstrip('\n').split('\t') for l in open(L.os.path.join(L.HERE, 'prototypes', 'stage445', 'j10_und.tsv'))]
+    T = L.load_terms()
+    for s, tid, path in rows[::90]:
+        st, o = L.trace_nodes(T[tid], path, 12)
+        for u in o['U']:
+            assert L.latent(st, u) == (L.live_copies(st, u) == 0), (tid, path)
