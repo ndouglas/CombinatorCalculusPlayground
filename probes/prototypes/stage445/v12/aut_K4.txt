@@ -1,0 +1,458 @@
+# leaf: S -> q0 ; accepting: t1 at q1, t2 at q2
+# states: name : (exact twin-subterm tag?, depth-4 truncation with T1/T2 markers, unapplied-T1 flag, unapplied-T2 flag)
+q0 : tag=twin-subterm trunc=S U1=False U2=False
+q1 : tag=- trunc=@(@(@(@(*,*),S),@(S,@(*,*))),@(S,@(S,S))) U1=True U2=False
+q2 : tag=- trunc=@(@(@(@(*,*),S),@(S,@(*,*))),@(S,@(S,S))) U1=False U2=True
+q3 : tag=twin-subterm trunc=@(S,S) U1=False U2=False
+q4 : tag=twin-subterm trunc=@(S,@(S,S)) U1=False U2=False
+q5 : tag=twin-subterm trunc=@(@(S,S),S) U1=False U2=False
+q6 : tag=twin-subterm trunc=@(S,@(@(S,S),S)) U1=False U2=False
+q7 : tag=twin-subterm trunc=@(@(S,S),@(@(S,S),S)) U1=False U2=False
+q8 : tag=twin-subterm trunc=@(S,@(@(S,S),@(@(*,*),S))) U1=False U2=False
+q9 : tag=twin-subterm trunc=@(@(S,@(S,S)),S) U1=False U2=False
+q10 : tag=twin-subterm trunc=@(S,@(@(S,@(*,*)),S)) U1=False U2=False
+q11 : tag=twin-subterm trunc=T2 U1=False U2=True
+q12 : tag=- trunc=@(S,T2) U1=False U2=True
+q13 : tag=twin-subterm trunc=T1 U1=True U2=False
+q14 : tag=- trunc=@(S,T1) U1=True U2=False
+q15 : tag=- trunc=@(S,@(S,T1)) U1=True U2=False
+q16 : tag=- trunc=@(S,@(S,T2)) U1=False U2=True
+q17 : tag=- trunc=@(S,@(S,@(S,T1))) U1=True U2=False
+q18 : tag=- trunc=@(S,@(S,@(S,T2))) U1=False U2=True
+q19 : tag=- trunc=@(S,@(S,@(S,@(*,*)))) U1=True U2=False
+q20 : tag=- trunc=@(S,@(S,@(S,@(*,*)))) U1=False U2=True
+q21 : tag=- trunc=@(S,@(@(@(*,*),@(*,*)),@(@(*,*),@(*,*)))) U1=True U2=False
+q22 : tag=- trunc=@(S,@(S,@(@(*,*),@(*,*)))) U1=True U2=False
+q23 : tag=- trunc=@(@(@(S,@(*,*)),@(S,@(*,*))),@(@(S,@(*,*)),@(@(*,*),@(*,*)))) U1=False U2=True
+q24 : tag=- trunc=@(S,@(@(@(*,*),@(*,*)),@(@(*,*),@(*,*)))) U1=False U2=True
+q25 : tag=- trunc=@(@(@(S,@(*,*)),@(S,@(*,*))),@(@(S,@(*,*)),@(@(*,*),@(*,*)))) U1=True U2=False
+q26 : tag=- trunc=@(@(@(S,@(*,*)),@(S,@(*,*))),@(@(@(*,*),@(*,*)),@(@(*,*),@(*,*)))) U1=False U2=True
+q27 : tag=- trunc=@(@(@(S,@(*,*)),@(S,@(*,*))),@(@(@(*,*),@(*,*)),@(@(*,*),@(*,*)))) U1=True U2=False
+q28 : tag=- trunc=@(@(@(S,@(*,*)),@(@(*,*),@(*,*))),@(@(S,@(*,*)),@(@(*,*),@(*,*)))) U1=False U2=True
+q29 : tag=- trunc=@(@(@(S,@(*,*)),@(@(*,*),@(*,*))),@(@(S,@(*,*)),@(@(*,*),@(*,*)))) U1=True U2=False
+q30 : tag=- trunc=@(@(@(S,@(*,*)),@(@(*,*),@(*,*))),@(@(@(*,*),@(*,*)),@(@(*,*),@(*,*)))) U1=False U2=True
+q31 : tag=- trunc=@(@(@(S,@(*,*)),@(@(*,*),@(*,*))),@(@(@(*,*),@(*,*)),@(@(*,*),@(*,*)))) U1=True U2=False
+q32 : tag=- trunc=@(@(@(@(*,*),@(*,*)),@(@(*,*),@(*,*))),@(@(S,@(*,*)),@(@(*,*),@(*,*)))) U1=False U2=True
+q33 : tag=- trunc=@(@(@(@(*,*),@(*,*)),@(@(*,*),@(*,*))),@(@(S,@(*,*)),@(@(*,*),@(*,*)))) U1=True U2=False
+q34 : tag=- trunc=@(@(@(@(*,*),@(*,*)),@(@(*,*),@(*,*))),@(@(@(*,*),@(*,*)),@(@(*,*),@(*,*)))) U1=False U2=True
+q35 : tag=- trunc=@(@(@(@(*,*),@(*,*)),@(@(*,*),@(*,*))),@(@(@(*,*),@(*,*)),@(@(*,*),@(*,*)))) U1=True U2=False
+q36 : tag=- trunc=@(@(S,@(S,S)),@(@(S,@(*,*)),@(@(*,*),@(*,*)))) U1=False U2=True
+q37 : tag=- trunc=@(@(S,S),@(@(S,@(*,*)),@(@(*,*),@(*,*)))) U1=False U2=True
+q38 : tag=- trunc=@(@(S,@(S,S)),@(@(S,@(*,*)),@(@(*,*),@(*,*)))) U1=True U2=False
+q39 : tag=- trunc=@(@(S,S),@(@(S,@(*,*)),@(@(*,*),@(*,*)))) U1=True U2=False
+q40 : tag=- trunc=@(@(S,S),@(@(@(*,*),@(*,*)),@(@(*,*),@(*,*)))) U1=False U2=True
+q41 : tag=- trunc=@(@(S,S),@(@(@(*,*),@(*,*)),@(@(*,*),@(*,*)))) U1=True U2=False
+q42 : tag=- trunc=@(@(S,@(S,S)),@(@(S,@(*,*)),@(S,@(*,*)))) U1=False U2=True
+q43 : tag=- trunc=@(@(S,@(S,S)),@(@(S,@(*,*)),@(S,@(*,*)))) U1=True U2=False
+q44 : tag=- trunc=@(@(S,@(S,@(*,*))),@(S,@(S,S))) U1=False U2=True
+q45 : tag=- trunc=@(@(S,@(S,@(*,*))),@(S,@(S,S))) U1=True U2=False
+q46 : tag=- trunc=@(@(S,@(S,S)),@(@(@(*,*),@(*,*)),@(@(*,*),@(*,*)))) U1=False U2=True
+q47 : tag=- trunc=@(@(S,@(S,S)),@(@(@(*,*),@(*,*)),@(@(*,*),@(*,*)))) U1=True U2=False
+q48 : tag=twin-subterm trunc=@(@(S,@(@(*,*),S)),S) U1=False U2=False
+q49 : tag=- trunc=@(@(@(S,S),S),@(S,@(S,@(*,*)))) U1=True U2=False
+q50 : tag=- trunc=@(@(@(S,S),S),@(S,@(S,@(*,*)))) U1=False U2=True
+q51 : tag=- trunc=@(@(@(S,S),S),@(@(@(*,*),@(*,*)),@(@(*,*),@(*,*)))) U1=False U2=True
+q52 : tag=- trunc=@(@(@(S,S),S),@(@(@(*,*),@(*,*)),@(@(*,*),@(*,*)))) U1=True U2=False
+q53 : tag=- trunc=@(@(@(S,S),@(@(*,*),S)),@(@(@(*,*),@(*,*)),@(@(*,*),@(*,*)))) U1=False U2=True
+q54 : tag=- trunc=@(@(@(S,@(*,*)),S),@(@(@(*,*),@(*,*)),@(@(*,*),@(*,*)))) U1=True U2=False
+q55 : tag=- trunc=@(@(@(S,@(*,*)),S),@(@(@(*,*),@(*,*)),@(@(*,*),@(*,*)))) U1=False U2=True
+q56 : tag=- trunc=@(T2,@(@(@(*,*),@(*,*)),@(@(*,*),@(*,*)))) U1=False U2=True
+q57 : tag=- trunc=@(T1,@(@(@(*,*),@(*,*)),@(@(*,*),@(*,*)))) U1=True U2=False
+q58 : tag=- trunc=@(@(S,T1),@(@(S,@(*,*)),@(@(*,*),@(*,*)))) U1=True U2=False
+q59 : tag=- trunc=@(@(S,T1),@(@(@(*,*),@(*,*)),@(@(*,*),@(*,*)))) U1=True U2=False
+q60 : tag=- trunc=@(@(S,T2),@(@(S,@(*,*)),@(@(*,*),@(*,*)))) U1=False U2=True
+q61 : tag=- trunc=@(@(S,T2),@(@(@(*,*),@(*,*)),@(@(*,*),@(*,*)))) U1=False U2=True
+q62 : tag=- trunc=@(@(S,@(S,T1)),@(@(S,@(*,*)),@(@(*,*),@(*,*)))) U1=True U2=False
+q63 : tag=- trunc=@(@(S,@(S,T1)),@(@(S,@(*,*)),@(S,@(*,*)))) U1=True U2=False
+q64 : tag=- trunc=@(@(S,@(S,T1)),@(@(@(*,*),@(*,*)),@(@(*,*),@(*,*)))) U1=True U2=False
+q65 : tag=- trunc=@(@(S,@(S,T2)),@(@(S,@(*,*)),@(@(*,*),@(*,*)))) U1=False U2=True
+q66 : tag=- trunc=@(@(S,@(S,T2)),@(@(S,@(*,*)),@(S,@(*,*)))) U1=False U2=True
+q67 : tag=- trunc=@(@(S,@(S,T2)),@(@(@(*,*),@(*,*)),@(@(*,*),@(*,*)))) U1=False U2=True
+q68 : tag=- trunc=@(@(S,@(S,@(*,*))),@(@(S,@(*,*)),@(@(*,*),@(*,*)))) U1=True U2=False
+q69 : tag=- trunc=@(@(S,@(S,@(*,*))),@(@(S,@(*,*)),@(S,@(*,*)))) U1=True U2=False
+q70 : tag=- trunc=@(@(S,@(S,@(*,*))),@(@(@(*,*),@(*,*)),@(@(*,*),@(*,*)))) U1=True U2=False
+q71 : tag=- trunc=@(@(S,@(S,@(*,*))),@(@(S,@(*,*)),@(@(*,*),@(*,*)))) U1=False U2=True
+q72 : tag=- trunc=@(@(S,@(S,@(*,*))),@(@(S,@(*,*)),@(S,@(*,*)))) U1=False U2=True
+q73 : tag=- trunc=@(@(S,@(S,@(*,*))),@(@(@(*,*),@(*,*)),@(@(*,*),@(*,*)))) U1=False U2=True
+q74 : tag=- trunc=@(@(@(@(*,*),@(*,*)),@(@(*,*),@(*,*))),@(S,@(@(*,*),@(*,*)))) U1=True U2=False
+q75 : tag=- trunc=@(@(S,@(@(*,*),@(*,*))),@(@(@(*,*),S),@(@(*,*),@(*,*)))) U1=False U2=True
+q76 : tag=- trunc=@(@(S,@(@(*,*),@(*,*))),@(@(@(*,*),S),@(@(*,*),@(*,*)))) U1=True U2=False
+q77 : tag=- trunc=@(@(@(@(*,*),@(*,*)),@(S,@(*,*))),@(@(@(*,*),S),@(@(*,*),@(*,*)))) U1=True U2=False
+q78 : tag=- trunc=@(@(S,@(@(*,*),@(*,*))),@(@(@(*,*),@(*,*)),@(@(*,*),@(*,*)))) U1=True U2=False
+q79 : tag=- trunc=@(@(@(@(*,*),S),@(@(*,*),@(*,*))),@(@(@(*,*),S),@(@(*,*),@(*,*)))) U1=False U2=True
+q80 : tag=- trunc=@(@(@(@(*,*),S),@(@(*,*),@(*,*))),@(@(@(*,*),@(*,*)),@(@(*,*),@(*,*)))) U1=True U2=False
+q81 : tag=- trunc=@(@(@(@(*,*),@(*,*)),@(@(*,*),@(*,*))),@(S,@(@(*,*),@(*,*)))) U1=False U2=True
+q82 : tag=- trunc=@(@(@(@(*,*),@(*,*)),@(@(*,*),@(*,*))),@(@(@(*,*),S),@(@(*,*),@(*,*)))) U1=False U2=True
+# transitions @(p,q) -> r
+q0 q0 -> q3
+q0 q3 -> q4
+q0 q5 -> q6
+q0 q7 -> q8
+q0 q9 -> q10
+q0 q11 -> q12
+q0 q13 -> q14
+q0 q14 -> q15
+q0 q12 -> q16
+q0 q15 -> q17
+q0 q16 -> q18
+q0 q17 -> q19
+q0 q18 -> q20
+q0 q21 -> q22
+q0 q23 -> q24
+q0 q25 -> q21
+q0 q26 -> q24
+q0 q27 -> q21
+q0 q28 -> q24
+q0 q29 -> q21
+q0 q30 -> q24
+q0 q31 -> q21
+q0 q32 -> q24
+q0 q33 -> q21
+q0 q34 -> q24
+q0 q35 -> q21
+q3 q0 -> q5
+q3 q5 -> q7
+q3 q36 -> q37
+q3 q38 -> q39
+q3 q23 -> q40
+q3 q25 -> q41
+q3 q28 -> q40
+q3 q29 -> q41
+q3 q31 -> q41
+q3 q32 -> q40
+q3 q33 -> q41
+q4 q0 -> q9
+q4 q42 -> q36
+q4 q43 -> q38
+q4 q36 -> q36
+q4 q38 -> q38
+q4 q44 -> q42
+q4 q45 -> q43
+q4 q23 -> q46
+q4 q25 -> q47
+q4 q28 -> q46
+q4 q29 -> q47
+q4 q32 -> q46
+q4 q33 -> q47
+q6 q0 -> q48
+q8 q48 -> q11
+q10 q5 -> q13
+q5 q17 -> q49
+q5 q18 -> q50
+q5 q23 -> q51
+q5 q25 -> q52
+q5 q28 -> q51
+q5 q29 -> q52
+q5 q30 -> q51
+q5 q31 -> q52
+q5 q32 -> q51
+q5 q33 -> q52
+q7 q23 -> q53
+q7 q28 -> q53
+q7 q30 -> q53
+q7 q32 -> q53
+q9 q25 -> q54
+q9 q29 -> q54
+q9 q31 -> q54
+q9 q33 -> q54
+q48 q23 -> q55
+q48 q28 -> q55
+q48 q30 -> q55
+q48 q32 -> q55
+q11 q23 -> q56
+q11 q28 -> q56
+q11 q30 -> q56
+q11 q32 -> q56
+q13 q25 -> q57
+q13 q29 -> q57
+q13 q31 -> q57
+q13 q33 -> q57
+q14 q43 -> q58
+q14 q38 -> q58
+q14 q47 -> q58
+q14 q25 -> q59
+q14 q29 -> q59
+q14 q33 -> q59
+q12 q42 -> q60
+q12 q36 -> q60
+q12 q46 -> q60
+q12 q23 -> q61
+q12 q28 -> q61
+q12 q32 -> q61
+q15 q43 -> q62
+q15 q38 -> q62
+q15 q47 -> q62
+q15 q45 -> q63
+q15 q25 -> q64
+q15 q29 -> q64
+q15 q33 -> q64
+q16 q42 -> q65
+q16 q36 -> q65
+q16 q46 -> q65
+q16 q44 -> q66
+q16 q23 -> q67
+q16 q28 -> q67
+q16 q32 -> q67
+q17 q4 -> q45
+q17 q43 -> q68
+q17 q38 -> q68
+q17 q45 -> q69
+q17 q25 -> q70
+q17 q29 -> q70
+q17 q33 -> q70
+q18 q4 -> q44
+q18 q42 -> q71
+q18 q36 -> q71
+q18 q44 -> q72
+q18 q23 -> q73
+q18 q28 -> q73
+q18 q32 -> q73
+q20 q4 -> q44
+q20 q20 -> q50
+q19 q4 -> q45
+q19 q19 -> q49
+q22 q74 -> q54
+q24 q24 -> q51
+q24 q51 -> q53
+q24 q55 -> q75
+q24 q30 -> q28
+q24 q32 -> q30
+q24 q34 -> q30
+q21 q21 -> q52
+q21 q52 -> q76
+q21 q31 -> q29
+q21 q77 -> q78
+q21 q33 -> q31
+q21 q35 -> q31
+q57 q31 -> q25
+q57 q31 -> q27
+q57 q31 -> q1
+q57 q35 -> q25
+q57 q35 -> q27
+q57 q35 -> q1
+q56 q30 -> q23
+q56 q30 -> q26
+q56 q30 -> q2
+q56 q34 -> q23
+q56 q34 -> q26
+q56 q34 -> q2
+q37 q23 -> q28
+q37 q28 -> q28
+q37 q32 -> q28
+q39 q25 -> q29
+q39 q29 -> q29
+q39 q33 -> q29
+q40 q26 -> q30
+q40 q30 -> q30
+q40 q32 -> q30
+q40 q34 -> q30
+q41 q21 -> q54
+q41 q27 -> q31
+q41 q31 -> q31
+q41 q33 -> q31
+q41 q35 -> q31
+q58 q25 -> q1
+q58 q29 -> q25
+q58 q33 -> q27
+q59 q31 -> q25
+q59 q31 -> q27
+q59 q31 -> q1
+q60 q23 -> q2
+q60 q28 -> q23
+q60 q32 -> q26
+q61 q30 -> q23
+q61 q30 -> q26
+q61 q30 -> q2
+q42 q36 -> q28
+q42 q23 -> q30
+q42 q28 -> q30
+q42 q32 -> q30
+q43 q38 -> q29
+q43 q25 -> q31
+q43 q29 -> q31
+q43 q33 -> q31
+q36 q36 -> q28
+q36 q23 -> q30
+q36 q28 -> q30
+q36 q32 -> q30
+q38 q38 -> q29
+q38 q25 -> q31
+q38 q29 -> q31
+q38 q33 -> q31
+q46 q36 -> q28
+q46 q23 -> q30
+q46 q28 -> q30
+q46 q32 -> q30
+q47 q38 -> q29
+q47 q25 -> q31
+q47 q29 -> q31
+q47 q33 -> q31
+q63 q43 -> q1
+q62 q38 -> q25
+q62 q25 -> q1
+q62 q29 -> q25
+q62 q33 -> q27
+q64 q47 -> q27
+q66 q42 -> q2
+q65 q36 -> q23
+q65 q23 -> q2
+q65 q28 -> q23
+q65 q32 -> q26
+q67 q46 -> q26
+q44 q42 -> q23
+q44 q36 -> q23
+q44 q44 -> q2
+q44 q23 -> q26
+q44 q28 -> q26
+q44 q32 -> q26
+q45 q43 -> q25
+q45 q38 -> q25
+q45 q45 -> q1
+q45 q25 -> q27
+q45 q29 -> q27
+q45 q33 -> q27
+q72 q42 -> q2
+q69 q43 -> q1
+q71 q36 -> q23
+q68 q38 -> q25
+q73 q46 -> q26
+q70 q47 -> q27
+q76 q77 -> q57
+q50 q4 -> q2
+q49 q4 -> q1
+q51 q24 -> q55
+q51 q55 -> q79
+q52 q77 -> q80
+q53 q55 -> q56
+q54 q52 -> q57
+q23 q24 -> q81
+q23 q36 -> q32
+q23 q46 -> q32
+q23 q55 -> q82
+q23 q23 -> q34
+q23 q26 -> q34
+q23 q28 -> q34
+q23 q30 -> q34
+q23 q32 -> q34
+q23 q34 -> q34
+q25 q21 -> q74
+q25 q38 -> q33
+q25 q47 -> q33
+q25 q25 -> q35
+q25 q27 -> q35
+q25 q29 -> q35
+q25 q31 -> q35
+q25 q77 -> q35
+q25 q33 -> q35
+q25 q35 -> q35
+q26 q24 -> q81
+q26 q36 -> q32
+q26 q46 -> q32
+q26 q55 -> q82
+q26 q23 -> q34
+q26 q26 -> q34
+q26 q28 -> q34
+q26 q30 -> q34
+q26 q32 -> q34
+q26 q34 -> q34
+q27 q21 -> q74
+q27 q38 -> q33
+q27 q47 -> q33
+q27 q25 -> q35
+q27 q27 -> q35
+q27 q29 -> q35
+q27 q31 -> q35
+q27 q77 -> q35
+q27 q33 -> q35
+q27 q35 -> q35
+q28 q24 -> q81
+q28 q36 -> q32
+q28 q46 -> q32
+q28 q55 -> q82
+q28 q23 -> q34
+q28 q26 -> q34
+q28 q28 -> q34
+q28 q30 -> q34
+q28 q32 -> q34
+q28 q34 -> q34
+q29 q21 -> q74
+q29 q38 -> q33
+q29 q47 -> q33
+q29 q25 -> q35
+q29 q27 -> q35
+q29 q29 -> q35
+q29 q31 -> q35
+q29 q77 -> q35
+q29 q33 -> q35
+q29 q35 -> q35
+q30 q24 -> q81
+q30 q36 -> q32
+q30 q46 -> q32
+q30 q55 -> q82
+q30 q23 -> q34
+q30 q26 -> q34
+q30 q28 -> q34
+q30 q30 -> q34
+q30 q32 -> q34
+q30 q34 -> q34
+q31 q21 -> q74
+q31 q38 -> q33
+q31 q47 -> q33
+q31 q25 -> q35
+q31 q27 -> q35
+q31 q29 -> q35
+q31 q31 -> q35
+q31 q77 -> q35
+q31 q33 -> q35
+q31 q35 -> q35
+q81 q51 -> q55
+q81 q81 -> q81
+q74 q52 -> q77
+q74 q74 -> q74
+q32 q24 -> q81
+q32 q36 -> q32
+q32 q46 -> q32
+q32 q55 -> q82
+q32 q23 -> q34
+q32 q26 -> q34
+q32 q28 -> q34
+q32 q30 -> q34
+q32 q32 -> q32
+q32 q32 -> q34
+q32 q34 -> q34
+q33 q21 -> q74
+q33 q38 -> q33
+q33 q47 -> q33
+q33 q25 -> q35
+q33 q27 -> q35
+q33 q29 -> q35
+q33 q31 -> q35
+q33 q77 -> q35
+q33 q33 -> q33
+q33 q33 -> q35
+q33 q35 -> q35
+q82 q75 -> q79
+q82 q79 -> q56
+q82 q82 -> q82
+q34 q24 -> q81
+q34 q36 -> q32
+q34 q46 -> q32
+q34 q55 -> q82
+q34 q23 -> q34
+q34 q26 -> q34
+q34 q28 -> q34
+q34 q30 -> q34
+q34 q32 -> q34
+q34 q34 -> q34
+q35 q21 -> q74
+q35 q38 -> q33
+q35 q47 -> q33
+q35 q78 -> q80
+q35 q25 -> q35
+q35 q27 -> q35
+q35 q29 -> q35
+q35 q31 -> q35
+q35 q80 -> q57
+q35 q77 -> q35
+q35 q33 -> q35
+q35 q35 -> q35
