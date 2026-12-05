@@ -86,6 +86,7 @@ def test_candidate1_desc_gf(cand_desc):
     t, u = _cand()
     assert cand_desc.verdict == 'separated'
     assert cand_desc.stats['leaf_kind'] == 'GF-root' and cand_desc.cert.path == ()
+    assert G.LEAF_KINDS == D.LEAF_KINDS + ('GF-root',) and cand_desc.stats['leaf_kind'] in G.LEAF_KINDS
     assert D.recheck(cand_desc.cert.to_json(), t, u)
 
 
@@ -225,3 +226,35 @@ def test_cli_run_and_recheck(tmp_path):
     recs[0]['i'], recs[1]['i'] = 1, 0                           # bound to the wrong rows
     out.write_text(''.join(json.dumps(r) + '\n' for r in recs))
     assert G.recheck_file(str(out)) == (3, 2)
+
+
+# --- fix round 1: DESC-GF contains DESC-G0 ----------------------------------------------------------------------------
+def _g0_sample():
+    """DESC-G0 separations from Stage 449's sets: 20 refuted12 rows (a fixed stride), F(k, b) and F(j, b) rows"""
+    ref = P.read_set(os.path.join(HERE, 'prototypes', 'stage449', 'refuted12.txt'))
+    fkb = P.read_set(os.path.join(HERE, 'prototypes', 'stage449', 'fkb.txt'))
+    rows = [(P.parse(a), P.parse(b)) for a, b, _ in ref[::len(ref) // 20][:20]]
+    rows += [(P.parse(a), P.parse(b)) for a, b, lab in fkb if lab in ('F(1,0) vs F(0,0)', 'F(3,1) vs F(0,1)',
+                                                                       'F(2,2) vs F(0,2)')]
+    rows += [(P.fjb(1, 4), P.fjb(0, 4)), (P.fjb(2, 3), P.fjb(0, 3))]
+    return rows
+
+
+def test_desc_gf_contains_desc_g0_on_stage449_separations():
+    rows = _g0_sample()
+    assert len(rows) == 25
+    for t, u in rows:
+        r0 = D.desc_g0_dovetail(t, u, max_round=2)
+        assert r0.verdict == 'separated', P.show(t)
+        r1 = G.desc_gf_dovetail(t, u, max_round=r0.stats['round'])
+        assert r1.verdict == 'separated' and r1.stats['round'] <= r0.stats['round'], P.show(t)
+        assert D.recheck(r1.cert.to_json(), t, u)
+
+
+def test_desc_gf_returns_desc_g0_certificate_when_root_gf_fails():
+    t, u = P.fjb(1, 4), P.fjb(0, 4)
+    b = G.bounds_for(1)
+    assert G.gf_separate(t, u, bounds=b).verdict != 'separated'
+    r = G.desc_gf(t, u, b)
+    assert r.stats['phase'] == 'G0'
+    assert r.cert.to_json() == D.desc_g0(t, u, D.bounds_for(1)).cert.to_json()

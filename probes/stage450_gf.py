@@ -29,13 +29,24 @@
 #   returns the first separation.
 # * `gf_separate(t, u, watch=None, bounds=None, ladder=None)`: GF on the given pair (watch None = the generic rule);
 #   a GFResult ('separated' with a checked stage447_sep.Cert, or 'undecided' with the bounds hit: gf_states,
-#   gf_trans, gf_configs for capped rungs, gf_rungs when the ladder was exhausted).
-# * `desc_gf(t, u, bounds)`: GF on the ORIGINAL pair first (leaf kind 'GF-root', empty path); then Stage 449's DESC
-#   (stage449_desc._Search, imported, unmodified) with the leaf separator "G0, else the GF ladder" at every node
-#   (the leaf kinds stay L2 / L3-hnf / L3-div; the leaf's `level` says G0 or GF<h>.<K>). Certificates are Stage 449's
-#   JSON format (stage449_desc.Cert, FORMAT 'stage449-desc-g0/1'), so stage449_desc.recheck re-checks them; every
-#   `separated` is re-checked by stage447_sep.check on the ORIGINAL pair before it is returned; `convertible` only via
-#   a replayed common reduct; otherwise undecided(bounds hit).
+#   gf_trans, gf_configs for capped rungs, and ALWAYS gf_rungs when no rung separated -- a longer ladder might).
+# * `desc_gf(t, u, bounds)`: three phases, the first decision wins (stats['phase']):
+#     'GF-root': GF on the ORIGINAL pair (leaf kind 'GF-root', empty path);
+#     'G0':      exactly DESC-G0's search (stage449_desc._Search, imported, unmodified, the same pass loop);
+#     'GF':      the same descent with the leaf separator "G0, else the GF ladder" at every node (_GFSearch; the
+#                pure memo tables of phase G0 are shared). Leaf kinds stay L2 / L3-hnf / L3-div; the leaf's `level`
+#                says G0 or GF<h>.<K>; LEAF_KINDS = stage449_desc.LEAF_KINDS + ('GF-root',).
+#   CONTAINMENT: desc_gf(t, u, b) returns `separated` whenever desc_g0(t, u, b) does (same bounds, hence the same
+#   dovetail round or an earlier one), because phase G0 IS desc_g0's search: a GF leaf can never pre-empt a DESC-G0
+#   descent (in phase GF a GF leaf returns before descending, and if a parent lift then rejects it the branch is lost
+#   there -- but phase G0 has already run that descent). If desc_g0 is convertible, desc_gf is convertible or
+#   separated by GF-root (the latter only on a genuinely non-joinable pair, since every certificate is checked).
+#   Hence C36 (DESC-G0) implies C36-GF. Tested on 25 Stage 449 DESC-G0 separations, and desc_gf returns desc_g0's
+#   byte-identical certificate when GF-root fails.
+#   Certificates are Stage 449's JSON format (stage449_desc.Cert, FORMAT 'stage449-desc-g0/1'), so
+#   stage449_desc.recheck re-checks them; every `separated` is re-checked by stage447_sep.check on the ORIGINAL pair
+#   before it is returned; `convertible` only via a replayed common reduct; otherwise undecided(bounds hit). Since a
+#   failed gf_separate reports gf_rungs, desc_gf on t != u never returns `exhausted` (only undecided).
 # * `desc_gf_dovetail(t, u, max_round=None)`: desc_gf(t, u, bounds_for(B)) for B = 1, 2, ...; bounds_for extends
 #   stage449_desc.bounds_for with GF caps, every bound strictly increasing in B (B = 1: O17's 8 rungs and 20,000
 #   states).
@@ -56,6 +67,7 @@ import stage449_desc as D
 
 WATCH_CAP = 8
 O17_LADDER = ((0, 0), (0, 1), (1, 0), (0, 2), (1, 2), (2, 0), (2, 2), (3, 0))
+LEAF_KINDS = D.LEAF_KINDS + ('GF-root',)
 GF_BOUND_NAMES = ('gf_rungs', 'gf_states', 'gf_trans', 'gf_configs')
 BOUND_NAMES = tuple(x for x in D.BOUND_NAMES if x != 'max_round') + GF_BOUND_NAMES + ('max_round',)
 
@@ -248,35 +260,58 @@ def _sep_result(cert, t, u, c, stats):
     return D.Result('separated', (), cert, stats)
 
 
-def desc_gf(t, u, bounds=None):
-    """DESC-GF on (t, u): a stage449_desc.Result; a 'separated' certificate has been re-checked on (t, u)"""
-    b = bounds or Bounds()
-    ts, us = P.show(t), P.show(u)
-    stats = {'passes': 0}
-    root_hit = ()
-    if t != u:
-        g = gf_separate(t, u, None, b)
-        if g.verdict == 'separated':
-            cert = D.Cert(ts, us, 'separated', (), D._leaf_record(g.cert, 'GF-root', 0), None)
-            stats.update(nodes=0, g0_runs=0, gf_runs=1)
-            return _sep_result(cert, t, u, g.cert, stats)
-        root_hit = g.bounds_hit
-    S = _GFSearch(b)
-    S.gf_memo[(t, u)] = (None, root_hit)
+def _passes(S, t, u, b, stats):
+    """the pass loop of stage449_desc.desc_g0 (iterative deepening n = 1 .. max_depth) on the search S"""
     res = None
     for n in range(1, b.max_depth + 1):
-        stats['passes'] = n
+        stats['passes'] = stats.get('passes', 0) + 1
         res = S.run_pass(t, u, n)
         if res is not None:
             break
         if not S.depth_limited and 'max_nodes' not in S.hit:
             break                                   # a deeper pass would visit exactly the same nodes
-    stats.update(nodes=S.nodes, g0_runs=S.g0_runs, gf_runs=1 + S.gf_runs if t != u else S.gf_runs)
+    return res
+
+
+def _hit(S, b):
+    hit = set(S.hit) - {'lift_rejected'}
+    if S.depth_limited and S.n >= b.max_depth:
+        hit.add('max_depth')
+    return hit
+
+
+def desc_gf(t, u, bounds=None):
+    """DESC-GF on (t, u): a stage449_desc.Result; a 'separated' certificate has been re-checked on (t, u).
+    Phases: 'GF-root' (GF on the original pair), 'G0' (exactly DESC-G0's search), 'GF' (the descent with GF at every
+    node); stats['phase'] names the phase that decided."""
+    b = bounds or Bounds()
+    ts, us = P.show(t), P.show(u)
+    stats = {'passes': 0, 'gf_runs': 0}
+    root_hit = ()
+    if t != u:
+        g = gf_separate(t, u, None, b)
+        stats['gf_runs'] = 1
+        if g.verdict == 'separated':
+            cert = D.Cert(ts, us, 'separated', (), D._leaf_record(g.cert, 'GF-root', 0), None)
+            stats.update(phase='GF-root', nodes=0, g0_runs=0)
+            return _sep_result(cert, t, u, g.cert, stats)
+        root_hit = g.bounds_hit
+    S0 = D._Search(b)                               # phase G0: DESC-G0 itself (containment of DESC-G0)
+    res = _passes(S0, t, u, b, stats)
+    hit = _hit(S0, b)
+    stats.update(phase='G0', nodes=S0.nodes, g0_runs=S0.g0_runs)
+    lift_rejected = 'lift_rejected' in S0.hit
+    if res is None and t != u:
+        S = _GFSearch(b)                            # phase GF: shares the pure memo tables of phase G0
+        S.hnf_memo, S.g0_memo, S.split_memo = S0.hnf_memo, S0.g0_memo, S0.split_memo
+        S.gf_memo[(t, u)] = (None, root_hit)
+        res = _passes(S, t, u, b, stats)
+        hit |= _hit(S, b) | set(root_hit)
+        stats.update(phase='GF', nodes=S0.nodes + S.nodes, g0_runs=S0.g0_runs + S.g0_runs,
+                     gf_runs=stats['gf_runs'] + S.gf_runs)
+        lift_rejected = lift_rejected or 'lift_rejected' in S.hit
     if res is None:
-        hit = (set(S.hit) | set(root_hit)) - {'lift_rejected'}
-        if S.depth_limited and S.n >= b.max_depth:
-            hit.add('max_depth')
-        stats['lift_rejected'] = 'lift_rejected' in S.hit
+        stats['lift_rejected'] = lift_rejected
         hit = tuple(x for x in BOUND_NAMES if x in hit)
         return D.Result('undecided' if hit else 'exhausted', hit, None, stats)
     if res[0] == 'eq':
