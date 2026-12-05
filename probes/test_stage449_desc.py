@@ -158,3 +158,90 @@ def test_cli_run_and_recheck(tmp_path):
     assert [r['verdict'] for r in recs] == ['separated', 'separated', 'convertible']
     assert all(r['checked'] for r in recs)
     assert D.recheck_file(str(out)) == (3, 0)
+
+
+# --- fix round 1: argument descent at head-divergent splits; the dovetailed procedure; recheck bound to set rows ----
+ENGINE = CAND[0]                                                # head-divergent (no hnf within 3,000 head steps)
+
+
+def test_argument_descent_at_divergent_split():
+    # E F(1,4) vs E F(0,4), E a head-divergent engine: G0 at the root fails, the pair differs only in the last
+    # argument, and the separation of the arguments is lifted through the application (comp 1)
+    E = P.parse(ENGINE)
+    assert P.head_normalise(E, 3000, 5000)[0] is None
+    t, u = (E, P.fjb(1, 4)), (E, P.fjb(0, 4))
+    assert P.separate(t, u, P.Budget(tmax=float('inf')), g_levels=(0,), v_levels=()) is None
+    r = D.desc_g0(t, u, D.Bounds())
+    assert r.verdict == 'separated'
+    assert r.cert.path[0]['op'] == 'app' and r.cert.path[0]['comp'] == 1
+    assert D.recheck(r.cert.to_json(), t, u)
+    assert P.check(r.cert.root(), t, u)
+
+
+def test_function_descent_at_divergent_split():
+    # (E F(1,4)) x vs (E F(0,4)) x: the function parts differ under a common argument -> comp 0 (lift_app), then the
+    # argument split inside it -> comp 1 (lift_arg)
+    E, x = P.parse(ENGINE), P.parse('S S')
+    t, u = ((E, P.fjb(1, 4)), x), ((E, P.fjb(0, 4)), x)
+    r = D.desc_g0(t, u, D.Bounds())
+    assert r.verdict == 'separated'
+    assert [(e['op'], e['comp']) for e in r.cert.path[:2]] == [('app', 0), ('app', 1)]
+    assert D.recheck(r.cert.to_json(), t, u)
+
+
+def test_lift_app_checked():
+    t, u = _cand()
+    c = P.separate(t, u, P.Budget(tmax=float('inf')), g_levels=(0,), v_levels=())
+    lifted = D.lift_app(c, (), ())
+    assert P.check(lifted, (t, P.S), (u, P.S))
+
+
+def test_bounds_for_monotone():
+    prev = None
+    for B in range(1, 8):
+        bd = D.bounds_for(B)
+        if prev is not None:
+            assert all(x > y for x, y in zip(bd, prev))
+        prev = bd
+    assert D.bounds_for(1).split_max >= 64
+
+
+def test_dovetail_candidate1():
+    t, u = _cand()
+    r = D.desc_g0_dovetail(t, u, max_round=2)
+    assert r.verdict == 'separated' and r.stats['round'] == 1
+    assert D.recheck(r.cert.to_json(), t, u)
+
+
+def test_dovetail_control():
+    t, u = P.parse(CONTROLS[2][0]), P.parse(CONTROLS[2][1])
+    r = D.desc_g0_dovetail(t, u, max_round=2)
+    assert r.verdict == 'convertible'
+    assert P.replay(t, r.cert.witness[0]) == P.replay(u, r.cert.witness[1])
+
+
+def test_dovetail_round_cap_is_undecided():
+    r = D.desc_g0_dovetail(P.fjb(1, 4), P.fjb(0, 4), max_round=0)
+    assert r.verdict == 'undecided' and 'max_round' in r.bounds_hit
+
+
+def test_recheck_catches_recursion_error(cand_result, monkeypatch):
+    t, u = _cand()
+    js = cand_result.cert.to_json()
+
+    def boom(*a):
+        raise RecursionError()
+    monkeypatch.setattr(P, 'check', boom)
+    assert D.recheck(js, t, u) is False
+
+
+def test_recheck_file_binds_set_row(tmp_path):
+    inp = tmp_path / 'pairs.txt'
+    inp.write_text('%s | %s | cand1\nS (S S) | S S S (S S) | shape\n' % CAND)
+    out = tmp_path / 'out.jsonl'
+    D.main(['run', str(inp), '0', '2', str(out), '--max-depth', '4'])
+    assert D.recheck_file(str(out)) == (2, 0)
+    recs = [json.loads(x) for x in out.read_text().splitlines()]
+    recs[0]['i'], recs[1]['i'] = 1, 0                            # each certificate is valid, but for the other row
+    out.write_text(''.join(json.dumps(r) + '\n' for r in recs))
+    assert D.recheck_file(str(out)) == (2, 2)
