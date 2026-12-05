@@ -41,6 +41,7 @@ import CombinatorCalculusPlayground.Universality.Latent
 import CombinatorCalculusPlayground.Universality.TreeAut
 import CombinatorCalculusPlayground.Universality.InfAgree
 import CombinatorCalculusPlayground.Universality.TwinInf
+import CombinatorCalculusPlayground.Universality.SClass
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -2176,3 +2177,16 @@ import CombinatorCalculusPlayground.Universality.TwinInf
 #guard_msgs in #print axioms twin_ctx_not_certified
 /-- info: 'twin_ctx_noHnf' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms twin_ctx_noHnf
+-- Stage 448: C34 REFUTED — the convertibility class of F(0,0) is not a regular tree language (N16 Theorem R).
+/-- info: 'SClass.U2' does not depend on any axioms -/
+#guard_msgs in #print axioms SClass.U2
+/-- info: 'SClass.noHnf_cSF' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SClass.noHnf_cSF
+/-- info: 'SClass.members' does not depend on any axioms -/
+#guard_msgs in #print axioms SClass.members
+/-- info: 'SClass.bump_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SClass.bump_not_joinable
+/-- info: 'SClass.bump_wrap_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SClass.bump_wrap_not_joinable
+/-- info: 'SClass.c34_refuted' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SClass.c34_refuted

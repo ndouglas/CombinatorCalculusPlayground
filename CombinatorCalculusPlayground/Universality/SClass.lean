@@ -16,7 +16,19 @@
 -- says ≥ 2, but one suffices). U1/U2 are head steps of `F j b` alone, so under the arguments they take
 -- `F j b r r⃗` to `S G Y r r⃗` (`G` an F-term), and one more head step gives `G r (Y r) r⃗` — again in `Inv`
 -- (`inv_next`). `NoHnf.of_headCycle` concludes (`noHnf_of_inv`); `c S X` reaches `X W' (S X W')` by W.
+--
+-- **The refutation** (`c34_refuted`). H (`joinable_hnf2`): convertible `S a b`, `S a' b'` are componentwise
+-- convertible. Bump (`bump_not_joinable`): `T_{a+p} c S X ≁ T_a c S X` for `p ≥ 1`, `X = F j b` (peel `a`
+-- layers by P + H; then `T_p c S X` has an hnf, `c S X` none). Members (`members`): for every `b`,
+-- `F(0,0) ⟶* wrap (Φ_{b+1}(F(b+1,b+1))) Ys` (U2 at the core, U1 iterated in the left component), where
+-- `wrap L [Y₁,…,Y_k] = S (… (S L Y₁) …) Y_k`; H down the left path lifts the bump (`bump_wrap_not_joinable`).
+-- Pumping: a deterministic complete bottom-up automaton (`SAut`) gives two numerals `T_i c`, `T_j c`
+-- (`i < j`) one state (`sc_pigeonhole`); bumping the member's innermost index `i+1 ↦ j+1` keeps the state
+-- but leaves the class. Regular tree languages are exactly those of such automata (subset construction,
+-- standard, not formalised), so the class of `F(0,0)` (among K-free terms) is not regular; `Joinable` is
+-- convertibility by confluence.
 import CombinatorCalculusPlayground.Universality.Sawtooth
+import CombinatorCalculusPlayground.Universality.SigmaDance
 
 open Term
 
@@ -261,5 +273,85 @@ theorem members (b : Nat) : ∃ Ys, F00 ⟶* wrap (Phi (b + 1) (F (b + 1) (b + 1
 theorem bump_wrap_not_joinable (j b a p : Nat) (hp : 1 ≤ p) (Ys : List Term) :
     ¬ Joinable (wrap (Phi (a + p) (F j b)) Ys) (wrap (Phi a (F j b)) Ys) := fun h =>
   bump_not_joinable j b a p hp (joinable_hnf2 (joinable_of_wrap h)).2
+
+/-! ## Bottom-up tree automata and the pumping -/
+
+/-- A deterministic, complete, finite bottom-up tree automaton over `Term` (`K` gets a state too, so
+`run` is total; the theorem below only consults K-free terms). Regular tree languages are exactly the
+languages of such automata (subset construction; standard, not formalised). -/
+structure SAut where
+  n : Nat
+  leafS : Fin n
+  leafK : Fin n
+  step : Fin n → Fin n → Fin n
+  accept : Fin n → Bool
+
+/-- The automaton's run: the state it assigns to a term, bottom-up. -/
+def SAut.run (A : SAut) : Term → Fin A.n
+  | .S => A.leafS
+  | .K => A.leafK
+  | .app t u => A.step (A.run t) (A.run u)
+
+/-- Compositionality through the layers: the state of `wrap L Ys` depends on `L` only via its state. -/
+theorem SAut.run_wrap (A : SAut) {L L' : Term} (h : A.run L = A.run L') :
+    ∀ Ys, A.run (wrap L Ys) = A.run (wrap L' Ys)
+  | [] => h
+  | Y :: Ys => A.run_wrap (L := app (app S L) Y) (L' := app (app S L') Y)
+      (by show A.step (A.step A.leafS (A.run L)) (A.run Y) = A.step (A.step A.leafS (A.run L')) (A.run Y)
+          rw [h]) Ys
+
+/-- Compositionality in a layer: `Φ_a X` depends on `T_a c` only via its state. -/
+theorem SAut.run_Phi (A : SAut) {a a' : Nat} (X : Term) (h : A.run (T a c) = A.run (T a' c)) :
+    A.run (Phi a X) = A.run (Phi a' X) := by
+  show A.step (A.step A.leafS (A.run X)) (A.step (A.step (A.run (T a c)) A.leafS) (A.run X)) =
+    A.step (A.step A.leafS (A.run X)) (A.step (A.step (A.run (T a' c)) A.leafS) (A.run X))
+  rw [h]
+
+/-- The states of the numerals `T_a c` propagate: equal at `i` and `j` gives equal at `i + k`, `j + k`. -/
+theorem SAut.run_T_shift (A : SAut) {i j : Nat} (h : A.run (T i c) = A.run (T j c)) :
+    ∀ k, A.run (T (i + k) c) = A.run (T (j + k) c)
+  | 0 => h
+  | k + 1 => by
+    show A.step (A.step A.leafS A.leafS) (A.run (T (i + k) c)) =
+      A.step (A.step A.leafS A.leafS) (A.run (T (j + k) c))
+    rw [A.run_T_shift h k]
+
+/-- **The pigeonhole** (`sc_pigeonhole`): two numerals `T_i c`, `T_j c` (`i < j`) share a state. -/
+theorem SAut.numeral_collision (A : SAut) :
+    ∃ i j, i < j ∧ A.run (T i c) = A.run (T j c) := by
+  obtain ⟨i, j, hij, _, h⟩ := sc_pigeonhole A.n (fun i => (A.run (T i c)).val) (fun i _ => (A.run (T i c)).isLt)
+  exact ⟨i, j, hij, Fin.ext h⟩
+
+/-- **C34 REFUTED** (N16 Theorem R): no deterministic complete finite bottom-up tree automaton
+recognises, among K-free terms, the convertibility class of `F(0,0)` (`Joinable` is convertibility, by
+confluence). So the class `[F(0,0)]` is not a regular tree language.
+
+Proof: the pigeonhole gives `i < j` with `T_i c`, `T_j c` in one state, hence `T_{i+1} c` and
+`T_{j+1} c` too. `members i` gives a reduct `m = wrap (Φ_{i+1} X) Ys` of `F(0,0)`; bumping its innermost
+layer to `Φ_{j+1} X` keeps the state, so the automaton accepts the bump, which is K-free — but the bump
+is not convertible with `m` (`bump_wrap_not_joinable`), hence not with `F(0,0)`. -/
+theorem c34_refuted : ¬ ∃ A : SAut, ∀ t, KFree t → (A.accept (A.run t) = true ↔ Joinable t F00) := by
+  intro ⟨A, hA⟩
+  obtain ⟨i, j, hij, hq⟩ := A.numeral_collision
+  have hq1 : A.run (T (i + 1) c) = A.run (T (j + 1) c) := A.run_T_shift hq 1
+  obtain ⟨Ys, hm⟩ := members i
+  have hKF : KFree F00 := kFree_F 0 0
+  have hKm := hKF.of_steps hm
+  have hp : 1 ≤ j - i := by omega
+  have hj : j + 1 = (i + 1) + (j - i) := by omega
+  -- the bumped member: same state, K-free
+  have hrun : A.run (wrap (Phi (j + 1) (F (i + 1) (i + 1))) Ys) =
+      A.run (wrap (Phi (i + 1) (F (i + 1) (i + 1))) Ys) :=
+    A.run_wrap (A.run_Phi _ hq1.symm) Ys
+  have hKb : KFree (wrap (Phi (j + 1) (F (i + 1) (i + 1))) Ys) :=
+    kFree_wrap_swap (Ys := Ys) (L := Phi (i + 1) (F (i + 1) (i + 1)))
+      (.app (.app .S (kFree_F _ _)) (.app (.app (kFree_T kFree_c _) .S) (kFree_F _ _))) hKm
+  have hacc : A.accept (A.run (wrap (Phi (i + 1) (F (i + 1) (i + 1))) Ys)) = true :=
+    (hA _ hKm).mpr (Joinable.of_steps hm).symm
+  rw [← hrun] at hacc
+  have hJ := (hA _ hKb).mp hacc
+  rw [hj] at hJ
+  exact bump_wrap_not_joinable (i + 1) (i + 1) (i + 1) (j - i) hp Ys
+    (hJ.trans (Joinable.of_steps hm))
 
 end SClass
