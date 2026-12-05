@@ -156,4 +156,110 @@ theorem noHnf_cSF (j b : Nat) : NoHnf (app (app c S) (F j b)) := by
   exact NoHnf.of_headSteps_to hK hW
     (noHnf_of_inv (hK.of_steps hW.steps) ⟨j, b, Wt (F j b), [app (app S (F j b)) (Wt (F j b))], rfl⟩)
 
+/-! ## H: hnf layers compare componentwise -/
+
+/-- **H**: two convertible spine-two `S`-terms are componentwise convertible (confluence +
+`Steps.hnf2_shape`, through `hnf2_of_joinable`). -/
+theorem joinable_hnf2 {a b a' b' : Term} (h : Joinable (app (app S a) b) (app (app S a') b')) :
+    Joinable a a' ∧ Joinable b b' := by
+  obtain ⟨a'', b'', hu, ha, hb⟩ := hnf2_of_joinable h (Steps.refl _)
+  obtain ⟨a₂, b₂, heq, ha₂, hb₂⟩ := Steps.hnf2_shape hu
+  cases heq
+  exact ⟨ha.trans (Joinable.of_steps ha₂).symm, hb.trans (Joinable.of_steps hb₂).symm⟩
+
+/-! ## The bump lemma -/
+
+/-- **The bump**: for `X = F j b` and `p ≥ 1`, `T_{a+p} c S X` and `T_a c S X` are not convertible.
+Peel `a` layers with P and H; then `T_p c S X` reaches the hnf `S X (T_{p-1} c S X)` while `c S X`
+is head-divergent (`noHnf_cSF`), so `not_joinable_of_noHnf_hnf2` applies. -/
+theorem bump_not_joinable (j b : Nat) : ∀ (a p : Nat), 1 ≤ p →
+    ¬ Joinable (app (app (T (a + p) c) S) (F j b)) (app (app (T a c) S) (F j b))
+  | 0, p, hp => by
+    obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, by omega⟩
+    intro h
+    have hK : KFree (app (app (T (0 + (q + 1)) c) S) (F j b)) :=
+      .app (.app (kFree_T kFree_c _) .S) (kFree_F j b)
+    rw [Nat.zero_add] at hK h
+    exact not_joinable_of_noHnf_hnf2 hK (noHnf_cSF j b) (P q (F j b)) h.symm
+  | a + 1, p, hp => by
+    intro h
+    rw [show a + 1 + p = (a + p) + 1 from by omega] at h
+    have h' : Joinable (app (app S (F j b)) (app (app (T (a + p) c) S) (F j b)))
+        (app (app S (F j b)) (app (app (T a c) S) (F j b))) :=
+      ((Joinable.of_steps (P (a + p) (F j b))).symm.trans h).trans (Joinable.of_steps (P a (F j b)))
+    exact bump_not_joinable j b a p hp (joinable_hnf2 h').2
+
+/-! ## Left-nested layers -/
+
+/-- `wrap L [Y₁, …, Y_k] = S (… (S (S L Y₁) Y₂) …) Y_k`: `L` under left-nested hnf layers. -/
+def wrap : Term → List Term → Term
+  | L, [] => L
+  | L, Y :: Ys => wrap (app (app S L) Y) Ys
+
+theorem wrap_append (L : Term) (Zs : List Term) : ∀ Ys, wrap L (Zs ++ Ys) = wrap (wrap L Zs) Ys := by
+  induction Zs generalizing L with
+  | nil => intro Ys; rfl
+  | cons Z Zs ih => intro Ys; exact ih _ Ys
+
+theorem Steps.wrap {L L' : Term} (h : L ⟶* L') : ∀ Ys, wrap L Ys ⟶* wrap L' Ys
+  | [] => h
+  | _ :: Ys => Steps.wrap (Steps.congL (Steps.congR h)) Ys
+
+/-- **H down the left path**: convertible wrappings of the same layers have convertible cores. -/
+theorem joinable_of_wrap {L L' : Term} : ∀ {Ys}, Joinable (wrap L Ys) (wrap L' Ys) → Joinable L L'
+  | [], h => h
+  | _ :: _, h => (joinable_hnf2 (joinable_of_wrap h)).1
+
+theorem kFree_of_wrap : ∀ {L : Term} {Ys : List Term}, KFree (wrap L Ys) → KFree L
+  | _, [], h => h
+  | L, Y :: Ys, h => by
+    have h' : KFree (app (app S L) Y) := kFree_of_wrap (Ys := Ys) h
+    cases h' with
+    | app h1 _ => cases h1 with
+      | app _ hL => exact hL
+
+theorem kFree_wrap_swap : ∀ {L L' : Term} {Ys : List Term}, KFree L' → KFree (wrap L Ys) →
+    KFree (wrap L' Ys)
+  | _, _, [], hL', _ => hL'
+  | L, _, Y :: Ys, hL', h => by
+    have h' : KFree (app (app S L) Y) := kFree_of_wrap (Ys := Ys) h
+    cases h' with
+    | app _ hY => exact kFree_wrap_swap (L := app (app S L) Y) (Ys := Ys) (.app (.app .S hL') hY) h
+
+/-! ## Members of the class of `F(0,0)` -/
+
+/-- `F00 = F(0,0) = c (T₁ c) S`. -/
+def F00 : Term := F 0 0
+
+/-- U1 iterated in the left component: `F j b ⟶*` `F 0 b` under `j` layers. -/
+theorem F_to_F0 (b : Nat) : ∀ j, ∃ Zs, F j b ⟶* wrap (F 0 b) Zs
+  | 0 => ⟨[], Steps.refl _⟩
+  | j + 1 => by
+    obtain ⟨Zs, hZ⟩ := F_to_F0 b j
+    refine ⟨Zs ++ [app (app (T b c) S) (F j b)], (U1 j b).trans ?_⟩
+    rw [wrap_append]
+    exact Steps.wrap hZ [_]
+
+/-- `F(0,0) ⟶*` `F(0, b)` under layers, for every `b` (U2 at the core, then U1 iterated). -/
+theorem F00_to_F0 : ∀ b, ∃ Ys, F00 ⟶* wrap (F 0 b) Ys
+  | 0 => ⟨[], Steps.refl _⟩
+  | b + 1 => by
+    obtain ⟨Ys, hY⟩ := F00_to_F0 b
+    obtain ⟨Zs, hZ⟩ := F_to_F0 (b + 1) (b + 1)
+    refine ⟨Zs ++ app (app (T (b + 1) c) S) (F (b + 1) (b + 1)) :: Ys,
+      hY.trans ((Steps.wrap (U2 b) Ys).trans ?_)⟩
+    rw [wrap_append]
+    exact Steps.wrap hZ (_ :: Ys)
+
+/-- **The members**: for every `b`, a reduct of `F(0,0)` (hence a member of its convertibility class)
+whose innermost layer is `Φ_{b+1}(F(b+1, b+1)) = S X (T_{b+1} c S X)` — layer indices are unbounded. -/
+theorem members (b : Nat) : ∃ Ys, F00 ⟶* wrap (Phi (b + 1) (F (b + 1) (b + 1))) Ys := by
+  obtain ⟨Ys, hY⟩ := F00_to_F0 b
+  exact ⟨Ys, hY.trans (Steps.wrap (U2 b) Ys)⟩
+
+/-- **The bump lifted through the layers**: bumping the innermost layer index leaves the class. -/
+theorem bump_wrap_not_joinable (j b a p : Nat) (hp : 1 ≤ p) (Ys : List Term) :
+    ¬ Joinable (wrap (Phi (a + p) (F j b)) Ys) (wrap (Phi a (F j b)) Ys) := fun h =>
+  bump_not_joinable j b a p hp (joinable_hnf2 (joinable_of_wrap h)).2
+
 end SClass
