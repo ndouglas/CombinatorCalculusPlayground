@@ -10085,3 +10085,34 @@ separation stands; `stage425_pairs16w40_4m.out`).
   (12-leaf refuted and cross-size pairs, G7's P1 contexts, `F(k, b)` to `b ≤ 10`, `k ≤ 32`), the `b = 8` frontier,
   then DESC-G0 registered precisely; a pure-S loop law; a smaller Lean certificate for candidate 1.
 - Commits (`c34`): `99a5ca1` design + N16; `f577d19` Task 1; `b98d633`, `9239214` Task 2; write-up (this entry).
+
+## 2026-12-05 — Stage 449: DESC-G0, the canonical separator; C36 registered with its counter-evidence (no new Lean)
+
+- Design `docs/superpowers/specs/2026-12-05-descg0-design.md`. Branch `descg0` on `main` f88fe82. Why: Stage 448
+  queued N16's DESC-G0 ("C36") as not yet precise — capped scratch code (`sep3.py`, a wall-clock-capped G0). C36 would
+  give C33′ for one canonical abstraction, and a failure at scale would be the first concrete candidate against C33′.
+- Task 1 (probe): `probes/stage449_desc.py` + `probes/test_stage449_desc.py` — `desc_g0` (iterative INF-prefix
+  descent, G0 at every node, leaves L1 / L2 / L3-hnf / L3-div), bound-explicit verdicts, JSON certificates re-checked by
+  `stage447_sep.check`. Review: (1) no argument descent at divergent splits, (2) the unbounded procedure was not
+  well-defined; fixed by `lift_arg` and `desc_g0_dovetail` / `bounds_for`, plus `recheck` bound to set rows. 23 tests.
+- Task 2 (census, lefford, `poolguard.Pool`, ≤ 30 workers, nothing left running): `probes/stage449_census.py`,
+  `probes/stage449_desc.out`. Stage 447 sets byte-identical to the local smoke; `F(k, b)` vs `F(0, b)` 352 / 352 for
+  `b ≤ 10`, `k ≤ 32` (law: states `max(41 + 5b, 38 + 4b + k)`, depth `b`, round `max(1, b − 3)`); Stage 413 refuted
+  ≤ 12 leaves 13,675 / 14,043 (regenerated deterministically); G7 P1 contexts 16,798 separated / 155 convertible /
+  2,984 undecided; 32,155 certificates re-checked locally, all accepted; 0 false separations. 772 pairs not known
+  convertible undecided at every bound (`prototypes/stage449/undecided_open.txt`). Pitfalls: an `imap` +
+  `maxtasksperchild=1` pool deadlocked after a stray SIGTERM (switched to `apply_async`); `pkill -f` over ssh kills
+  the ssh session (kill by PID). Review: approved with minors (fixed a609b7a).
+- Task 3 (write-up): CONJECTURES (Stage 449 entry: **C36 (DESC-G0)** registered, stated on `desc_g0_dovetail`;
+  C36 ⟹ C33′ paper, given the checker; support and counter-evidence; forward pointer in the Stage 448 entry), notes §42
+  (pointer at the end of §41), STATUS, spec Status, `probes/prototypes/stage449/README.md`.
+- Wording: C36 is a CONJECTURE, **weakly supported on structured families and under direct pressure from 32 G7 twin
+  contexts whose INFs differ** (genuinely non-convertible) that DESC-G0 cannot decide; the 368 Stage 413 residue pairs
+  are non-convertible only modulo Stage 413's 300-head-step heuristic; every residue pair has an exploding head
+  normalisation and G0 fails there with no cap hit (N16's H1 / H2). All census figures are Python-only scratch. C33,
+  C33′, C35, C36 CONJECTURES; RTA #97 OPEN; C31 open.
+- Queue (replaces Stage 448's): the 32 INF-different twin contexts as the test set for a separator with an abstract
+  engine node (H1 / H2); head-divergence of the 368 exploding sides; a `k`-uniform `F(k, b)` certificate; a pure-S loop
+  law; a smaller Lean certificate for candidate 1.
+- Commits (`descg0`): `98c5067` design; `000924e`, `f2681f3` Task 1; `6a223fd`, `a609b7a` Task 2; write-up (this
+  entry).

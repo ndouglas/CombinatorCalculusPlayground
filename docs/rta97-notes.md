@@ -3130,3 +3130,85 @@ code, so the statement is not yet precise.
 
 **Footprint.** `Universality/SClass.lean` (new, 357 lines); root import; `Audit.lean` (Stage 448 block, 6 pins); the
 N16 report and `probes/prototypes/stage448/`. No existing module changed beyond the root import and `Audit.lean`.
+
+(Stage 449, §42: DESC-G0 is made deterministic and bound-explicit and registered as C36, with the counter-evidence.)
+
+## 42. DESC-G0, the canonical separator: C36 registered, weakly supported, under pressure (Stage 449)
+
+Sources: the design `docs/superpowers/specs/2026-12-05-descg0-design.md`, N16 §3–§4, the probe
+`probes/stage449_desc.py` (23 tests), the driver `probes/stage449_census.py`, the census `probes/stage449_desc.out`,
+`probes/prototypes/stage449/` (README there). Labels: **kernel-checked**, **paper**, **[M]** (Python-only scratch,
+certificates re-checked by `stage447_sep.check`, not by Lean). No Lean in this stage.
+
+**(1) The procedure.** `desc_g0(t, u, bounds)`: iterative deepening over INF-prefix depth `n`; at depth `n` a
+canonical pre-order descent. At a node: equal sides close it; else head-normalise both sides. Different hnf arity →
+**L1**. Same arity → G0 on the hnfs (**L3-hnf**), then the differing components in index order, lifted through the hnf
+layer. hnf vs head-divergent → G0 (**L2**), no descent. Both head-divergent → G0 (**L3-div**), then N16's top split
+`E c` / `F d` at head-divergent function parts (`joinable_app_iff_of_noHnf`), lifted by `lift_app` / `lift_arg`. G0 is
+the Stage 447 completion with deterministic caps instead of a clock. Every `separated` certificate is lifted to the
+root and re-checked by `check`; every `convertible` verdict replays to a common reduct. Verdicts are bound-explicit:
+`undecided(bounds hit)` names the bounds, never a timeout. `desc_g0_dovetail` runs `desc_g0(bounds_for(B))` for
+`B = 1, 2, …` with every bound strictly increasing in `B` (depth `4B`, sizes and caps `∝ 2^B`) and returns the first
+deciding round. Certificates are JSON (descent path + leaf automaton) and re-check independently (`recheck`), bound to
+their input row; runs on Linux and macOS are byte-identical [M].
+
+**(2) C36 (DESC-G0), registered (conjecture).** For every non-convertible pair `(t, u)` of S-terms,
+`desc_g0_dovetail(t, u)` halts with `separated` (equivalently `∃ B, desc_g0(t, u, bounds_for(B)) = separated`).
+**C36 ⟹ C33′ (paper):** a separation is an automaton over recorded reducts `t′`, `u′` that `check` accepts, and `check`
+tests exactly the hypotheses of the kernel-checked `not_joinable_of_cert` (`closedS`, `reachClosed`, acceptance,
+`(q₁, q₂) ∉ reach`); the link is the Python checker's faithfulness, not formalised. So C36 would decide convertibility
+in CL(S) (dovetail ∥ common-reduct search; the procedure's own `convertible` is incomplete). C36 is stronger than C33′:
+it fixes the abstraction (subterms × origin).
+
+**(3) Support** [M] (lefford, `poolguard.Pool`).
+
+| set | pairs | separated | note |
+|---|---|---|---|
+| Stage 447 sets (cand, saw, sawbig, refuted, fjb) | 484 | 484 | fjb 80 / 80 (N16 79) |
+| Stage 447 twin contexts | 147 | 107 | 6 convertible; 34 undecided, all known convertible |
+| controls (ctrl, joinedctrl) | 538 | **0** | 418 convertible, 120 undecided (all convertible) |
+| `F(k, b)` vs `F(0, b)`, `b ≤ 10`, `k ≤ 32` (dovetail 8) | 352 | **352** | law below |
+| Stage 413 refuted ≤ 12 leaves | 14,043 | 13,675 | 368 undecided |
+| G7 P1 twin contexts ≤ 7 leaves | 19,937 | 16,798 | 155 convertible; 2,984 undecided |
+
+- **The `F(k, b)` law** (all 352 entries): states `= max(41 + 5b, 38 + 4b + k)`, leaf depth `= b`, separating round
+  `= max(1, b − 3)`; every leaf L3-hnf. N16's `b = 8` failure was the caps: `b = 8, 9, 10` separate at rounds 5, 6, 7
+  (≤ 22.6 s per pair). With M15 Prop. 3 (paper): `F(j, b) ≁ F(j′, b)` for `1 ≤ |j − j′| ≤ 32`, `b ≤ 10`
+  (Python-checked + paper). [conj] The law suggests a `k`-uniform certificate of depth `b`.
+- 0 false separations; none of G7's certified-convertible contexts separated, none of its exposed ones called
+  convertible; 32,155 certificates re-checked, all accepted.
+
+**(4) Counter-evidence** [M] (`probes/prototypes/stage449/undecided_open.txt`). **772 pairs not known convertible are
+undecided at every bound tried** (dovetail rounds 3–4; 16-fold bounds decide none):
+- 368 Stage 413 pairs, all with a 12-leaf side, non-convertible only **modulo Stage 413's 300-head-step divergence
+  heuristic**: 327 fail at L2 (hnf vs exploding), 41 at explode-vs-explode nodes;
+- **32 G7 twin contexts with different INFs** — **genuinely non-convertible**, the sharpest candidates against C36;
+  all explode-vs-explode;
+- 372 other twin contexts of unknown convertibility (59 G7-budget, 313 hnf-or-nf), explode-vs-explode.
+
+In each, head normalisation of at least one side outgrows the term bound (`S (S (S S S)) (S S) S`: 10⁶ nodes after
+5,379 head steps; its partner `S (S S) S S S S` has an hnf in 9) and G0 at that node **terminates without separating,
+no G0 cap hit**. Undecided is not refuted: these are candidates at the bounds tried.
+
+**(5) Reading** (conjectural). DESC-G0 works on concrete terms and has no answer to head-normalisation blow-up: G0
+names subterms of the concrete reducts, and an exploding engine has no finite stock of them. C36 is weakly supported on
+structured families and under direct pressure from the 32 INF-different twin contexts. N16's two lemma targets are
+exactly where it fails:
+- **H1** (L2 leaves, 327 of the residue): a regular, forward-closed over-approximation of the reducts of a
+  head-divergent term that excludes hnf-reaching terms (a regular `NoHnf` invariant);
+- **H2** (L3-div leaves, 445): origin tracking modulo a finite quotient preserves a latent difference (the automaton
+  form of `Latent` / `Certified`).
+An improved separator would abstract the divergent engine (its symbolic description, e.g. Stage 437 head-cycle
+templates) rather than its reducts; the 32 contexts are its test set.
+
+**(6) Queue** (2026-12-05; replaces §41 (9)).
+- The 32 INF-different twin contexts: decide them by any sound route (an abstract-engine node for H1 / H2), or find one
+  that no natural regular certificate separates (pressure on C33′ itself).
+- The 368 Stage 413 pairs: settle head-divergence of the exploding sides (`NoHnf` by templates).
+- A `k`-uniform `F(k, b)` certificate from the measured law; a pure-S loop law (S1); a smaller Lean certificate for
+  candidate 1.
+- Unchanged: C33, C33′, C35 conjectures; C31 open; RTA #97 OPEN.
+
+**Footprint.** `probes/stage449_desc.py`, `probes/test_stage449_desc.py`, `probes/stage449_census.py`,
+`probes/stage449_desc.out`, `probes/prototypes/stage449/` (inputs, 96 frontier certificates, the 772-row residue,
+README). No Lean module changed.

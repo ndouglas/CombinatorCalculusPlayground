@@ -1,6 +1,6 @@
 # Stage 449: DESC-G0, the canonical separator — a deterministic procedure, a census at scale, C36 (design)
 
-Status: design (branch `descg0` on `main` f88fe82). Written by the controller under the Stage 433 autonomy ruling and
+Status: implemented (branch `descg0` on `main` f88fe82; probe 000924e, f2681f3; census 6a223fd, a609b7a; C36 registered as a conjecture with its counter-evidence — 772 undecided pairs not known convertible, 32 of them non-convertible G7 twin contexts; write-up notes §42). Written by the controller under the Stage 433 autonomy ruling and
 the user's standing instructions ("always merge when done"). Source: N16 §3–§4 (`docs/rta97-n16-recon-2026-12-05.md`;
 prototype `probes/prototypes/stage448/sep3.py`, `sep3n.py`). Figures are Python-only scratch.
 

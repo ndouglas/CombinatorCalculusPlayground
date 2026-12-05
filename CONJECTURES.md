@@ -11750,7 +11750,9 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    `n` and a depth-`n` INF-prefix descent at whose nodes G0 separates" (⟹ C33′, since G0 is total and the descent a
    finite search). It is not yet precise: the descent and G0 exist only as capped scratch code (`sep3.py`, the
    wall-clock-capped `stage447_sep.separate`); the next stage must first fix them as a deterministic, cap-free
-   procedure. It is queued, not a conjecture.
+   procedure. It is queued, not a conjecture. (Stage 449: made deterministic and bound-explicit, and registered as
+   **C36** — a conjecture with support on structured families and 32 non-convertible twin contexts it cannot decide;
+   see the Stage 449 entry.)
  · Scope: **kernel-checked** — `SClass.c34_refuted` and its ingredients (pinned); **paper** — DFTA = regular (subset
    construction), the K-free restriction, C34 ⟹ C33, the consequences for separators and M15 Thm 2, Prop. 3;
    **conjectural** — C35, DESC-G0; **[M]** — the layer-index word, the lockstep search, the separator census and the
@@ -11761,3 +11763,87 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    `b = 8` frontier (depth `b + 2`, more nodes); then register DESC-G0 precisely with that evidence; a pure-S loop law
    (S1); a smaller Lean certificate for candidate 1. Deprioritised: further lockstep / comparator enumeration ≤ 13
    leaves; Myhill–Nerode tests of finite class approximants (uninformative, N16 §1.2). Notes §41.
+
+### Stage 449: C36 (DESC-G0) REGISTERED — A DETERMINISTIC, BOUND-EXPLICIT SEPARATOR WHOSE UNBOUNDED FORM WOULD GIVE C33′; WEAK SUPPORT ON STRUCTURED FAMILIES (`F(k, b)` TO `b = 10`), DIRECT PRESSURE FROM 32 NON-CONVERTIBLE TWIN CONTEXTS IT CANNOT DECIDE (SCRATCH)
+
+ · Sources: the design `docs/superpowers/specs/2026-12-05-descg0-design.md`; N16 §3–§4
+   (`docs/rta97-n16-recon-2026-12-05.md`, prototype `probes/prototypes/stage448/sep3.py`); the probe
+   `probes/stage449_desc.py` (+ `probes/test_stage449_desc.py`, 23 tests); the census driver
+   `probes/stage449_census.py` and its output `probes/stage449_desc.out`; inputs, frontier certificates and the open
+   residue under `probes/prototypes/stage449/` (README there). **No new Lean in this stage.** Labels: **kernel-checked**
+   = a named Lean theorem (here only the existing `TreeAut.not_joinable_of_cert`, Stage 446); **paper** = argued, not
+   formalised; **[M]** = Python-only scratch, every certificate re-checked by `stage447_sep.check` (not by Lean).
+ · **The procedure (Stage 449, `probes/stage449_desc.py`).** `desc_g0(t, u, bounds)`: iterative deepening over the
+   INF-prefix depth `n = 1, 2, …, max_depth`; at depth `n`, a canonical pre-order descent from the root pair. At each
+   node `(a, b)`: identical sides close the node; else head-normalise both sides (head steps only); both hnf with
+   different arity → leaf **L1** (shape certificate); both hnf, same arity → G0 on the hnfs (**L3-hnf**), then the
+   differing components in index order, lifted through the hnf layer (`stage447_sep.lift`); one hnf, one
+   head-divergent within the bounds → G0 (**L2**), no descent; both head-divergent → G0 (**L3-div**), then N16's top
+   split `E c` / `F d` at head-divergent function parts (Lean: `joinable_app_iff_of_noHnf`), function pair then
+   argument pair, lifted by `lift_app` / `lift_arg`, each lift accepted only if `check` passes there. G0 is the
+   Stage 447 G0 completion with the wall-clock cap removed and deterministic state / transition / configuration caps
+   instead. The first separating leaf is lifted to the root and re-checked by `stage447_sep.check` on the original pair.
+   Verdicts: `separated` (certificate), `convertible` (a replayed common reduct), `undecided(bounds hit)`,
+   `exhausted` (never observed). No verdict depends on timing; Linux / macOS runs are byte-identical [M].
+   `desc_g0_dovetail(t, u)` is the **unbounded** procedure: `desc_g0(t, u, bounds_for(B))` for `B = 1, 2, …`
+   (every bound strictly increasing in `B`: depth `4B`, head steps `1500·2^B`, term size `2500·2^B`, G0 states
+   `2000·2^B`, transitions `20000·2^B`, configurations `500000·2^B`, nodes `20·2^B`, split steps `4^(B+2)`), returning
+   the first `separated` or `convertible` round. `desc_g0` need not be monotone in `B`; the dovetail only needs some
+   round to decide.
+ · **C36 (DESC-G0), registered — a CONJECTURE.** For every non-convertible pair `(t, u)` of S-terms,
+   `desc_g0_dovetail(t, u)` halts with `separated`; equivalently, there is a `B` with
+   `desc_g0(t, u, bounds_for(B)) = separated`. (The precise form of N16's proposed "C36": "for every non-convertible
+   pair there are `n` and a depth-`n` INF-prefix descent at whose nodes G0 separates"; Stage 448 queued it as not yet
+   precise.)
+ · **C36 ⟹ C33′ (paper).** A `separated` verdict carries reduction sequences `t ⟶* t′`, `u ⟶* u′` and a root
+   automaton that the independent checker accepts; `check` tests exactly `closedS`, `reachClosed`, acceptance of `t′`,
+   `u′` and `(q₁, q₂) ∉ reach` — the hypotheses of the kernel-checked `not_joinable_of_cert` — so `t′`, `u′` are
+   regularly separable and (confluence) `t ≁ u`. The implication rests on the Python checker implementing those
+   conditions faithfully; it is not formalised. With C33′'s consequence (Stage 447), C36 would make convertibility in
+   CL(S) decidable: run `desc_g0_dovetail` in parallel with a common-reduct search (the procedure's own `convertible`
+   verdict is not complete: 120 of the 538 ctrl / joinedctrl controls, all convertible, stay undecided [M]). C36 is strictly a statement about one
+   canonical abstraction (subterms × origin, G0) and is stronger than C33′; C33′ could hold with C36 false.
+ · **SUPPORT [M]** (`probes/stage449_desc.out`; lefford, `poolguard.Pool`, ≤ 30 workers):
+   - Every Stage 447 set reproduced, deterministically: candidate 1 + sawtooth pairs 86 / 86, Stage 413 refuted ≤ 11
+     leaves 318 / 318, `F(j, b)` gaps 80 / 80 (N16: 79), twin contexts 107 separated; **0 false separations** on the
+     controls (ctrl 388, joinedctrl 150, applied twins; every undecided control is known convertible).
+   - **`F(k, b)` vs `F(0, b)`, `b ≤ 10`, `k ≤ 32`: 352 / 352 separated** by the dovetail, every leaf L3-hnf, with the
+     measured law **states = max(41 + 5b, 38 + 4b + k), leaf depth = b, separating round = max(1, b − 3)** (all 352
+     entries). N16's `b = 8` failure is gone (`b = 8, 9, 10` at rounds 5, 6, 7). With M15 Prop. 3 (paper):
+     `F(j, b) ≁ F(j′, b)` for `1 ≤ |j − j′| ≤ 32`, `b ≤ 10` — Python-checked certificates + paper, not kernel-checked.
+   - **Stage 413 refuted pairs ≤ 12 leaves** (regenerated deterministically: 12,625 'refuted' + 1,418 'inf-differs' =
+     14,043): **13,675 separated** (L3-hnf 12,648, L3-div 962, L2 65; states median 38, max 235).
+   - **G7's P1 twin contexts ≤ 7 leaves** (19,937): **16,798 separated**, 155 convertible; none of G7's certified-
+     convertible contexts separated, none of its exposed contexts called convertible.
+   - **32,155 certificates** (separated + convertible) re-checked locally, bound to their input rows: all accepted.
+ · **COUNTER-EVIDENCE [M]** (`probes/prototypes/stage449/undecided_open.txt`, 772 rows): **772 pairs not known
+   convertible stay undecided at every bound tried** (dovetail rounds 3–4, i.e. 8–16 × the base bounds; raising the
+   bounds 16-fold decides none):
+   - 368 Stage 413 pairs ≤ 12 leaves (none ≤ 11 / 11 leaves; 295 'refuted', 73 'inf-differs'), non-convertible only
+     **modulo Stage 413's caps** (a term without an hnf within 300 head steps is treated as head-divergent); 327 fail
+     at an L2 node (one side has an hnf, the other's head normalisation explodes), 41 at nodes where both explode;
+   - **32 G7 twin contexts whose INFs differ** (G7's symbolic exposure), hence **genuinely non-convertible** — the
+     sharpest candidates against C36; all fail where both sides explode;
+   - 372 other twin contexts of unknown convertibility (59 G7-budget, 313 G7 hnf-or-nf), all explode-vs-explode.
+
+   In every one, head normalisation of at least one side outgrows the term-size bound (e.g. `S (S (S S S)) (S S) S`
+   passes 10⁶ nodes after 5,379 head steps; its partner `S (S S) S S S S` has an hnf in 9 steps), and G0 fails at the
+   node **without hitting any G0 cap**: the G0 completion terminates and does not separate. Undecided is not refuted:
+   these are candidates at the bounds tried, not counterexamples.
+ · **Reading (conjectural).** DESC-G0 works on concrete terms and has no answer to head-normalisation blow-up: its
+   abstraction is the subterms of the concrete reducts, and on an exploding engine neither more depth nor more nodes
+   helps. **C36 is weakly supported on structured families** (`F(k, b)`, sawtooths, ≤ 11-leaf refuted pairs) **and
+   under direct pressure from the 32 INF-different twin contexts**, the natural test set for C36 and for any improved
+   separator — e.g. one that abstracts the divergent engine rather than its concrete reducts. N16's lemma targets
+   locate the gap: **H1** (L2 leaves: a regular, forward-closed over-approximation of the reducts of a head-divergent
+   term excluding hnf-reaching terms — a regular `NoHnf` invariant) and **H2** (L3-div leaves: origin tracking modulo
+   a finite quotient preserves a latent difference — the automaton form of `Latent` / `Certified`). The census failures
+   are exactly H1-shaped (327) and H2-shaped (445).
+ · Scope: **kernel-checked** — nothing new; **paper** — C36 ⟹ C33′ (given the checker), the decidability
+   consequence, M15 Prop. 3; **conjectural** — C36, the reading above; **[M]** — the census, the `F(k, b)` law and
+   certificates, the 772-pair residue. C36, C33, C33′, C35 CONJECTURES; C31 open; RTA #97 OPEN. Next-stage queue
+   (2026-12-05, replaces Stage 448's): the 32 INF-different twin contexts as the test set — decide them by any sound
+   route (a separator with an abstract engine node: H1 / H2 as automaton constructions on the engine's symbolic
+   description, e.g. the Stage 437 templates), or find one that no regular certificate of a natural class separates;
+   settle the head-divergence of the 368 Stage 413 pairs' exploding sides; a `k`-uniform `F(k, b)` certificate from
+   the measured law; a pure-S loop law (S1); a smaller Lean certificate for candidate 1. Notes §42.
