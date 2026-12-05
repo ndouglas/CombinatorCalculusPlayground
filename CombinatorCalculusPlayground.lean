@@ -62,3 +62,4 @@ import CombinatorCalculusPlayground.Universality.Latent
 import CombinatorCalculusPlayground.Universality.TreeAut
 import CombinatorCalculusPlayground.Universality.InfAgree
 import CombinatorCalculusPlayground.Universality.TwinInf
+import CombinatorCalculusPlayground.Universality.SClass
