@@ -1,0 +1,71 @@
+# Stage 445 latent probe -- stage445_latent.py census over the 1,815 J10-undecided runs (prototypes/stage445/j10_und.tsv)
+# All numbers are [M] (measured in Python, never kernel-checked).  `latent` mirrors Latent.lean `latent`.
+#
+# Bounds: canonical path 40 levels; 3,000 head steps per head run; certify = 400 contractions (innermost-first
+#   development, every level node) + 400-state any-position breadth-first search (levels 1-2 only); exposure search
+#   (copied from J10 j10_bfs): <= 120 explored nodes, <= 4 permanent items per node, <= 40 settle runs, <= 40 levels,
+#   nodes with no live copy pruned; Store cap 200,000 nodes, one fresh Store per run (reset); precedence
+#   latent > certified > exposed > hard (a run is tested for the later class only if the earlier ones fail).
+# 'exposed' has the Stage 444 meaning: hnf-exposure (an upper bound on literal normal-form exposure).
+# 'latent' level = first level node u_l (u_1 = the marked term) satisfying `latent`.
+# Run as 19 chunks of <= 100 rows, one process at a time, each under memguard 2500 / timeout 900; no chunk was killed.
+
+runs 1815 terms 672
+| verdict | runs | terms |
+|---|---|---|
+| latent | 764 | 435 |
+| certified | 382 | 226 |
+| exposed | 389 | 128 |
+| hard | 280 | 144 |
+latent level [(1, 224), (2, 486), (3, 17), (4, 9), (5, 6), (6, 3), (9, 8), (10, 6), (11, 2), (13, 1), (14, 1), (15, 1)]
+certified level [(1, 169), (2, 105), (3, 28), (4, 1), (5, 11), (6, 39), (7, 3), (8, 14), (9, 4), (11, 2), (15, 3), (22, 2), (26, 1)]
+J10 hard rows 66 ours 280 both 66
+J10 hard rows now not hard: []
+hard rows not in J10 hard: 214 first 8: [('h8', '16289', 'LRR'), ('h8', '16324', 'LR'), ('h8', '16324', 'LRR'), ('h8', '16324', 'R'), ('h8', '16327', 'LR'), ('h8', '16344', 'LLR'), ('h8', '16344', 'LR'), ('h8', '16344', 'LRR')]
+term level (a term = its runs): some run hard 144; every run hard 55
+J10 hard terms (one representative run each) 66; every run hard in ours 49; some run decided in ours 17
+extra hard rows in terms that have a decided run: 145 ; in J10 hard terms: 86
+slowest rows [(5.21, ('rnd', 'r353', 'LLRRR')), (5.09, ('rnd', 'r353', 'LLRLRRR')), (4.8, ('h8', '21713', 'LLRRR')), (4.78, ('h8', '21713', 'LLRRRR')), (4.75, ('h8', '21713', 'LLRR'))]
+
+## Comparison with J10 (docs/rta97-j10-recon-2026-12-04.md)
+- Latent: 764 runs / 435 terms, EXACTLY J10's 764 / 435.  J10 counted runs whose last node has 0 live copies;
+  `latent` (Lean) and the live-copy count are the same predicate on these terms, and 0 live copies persists, so the
+  first-latent-level rule gives the same set.  Levels: 224 at level 1, 486 at level 2 (J10: latent from level <= 2 on).
+- Hard: every one of J10's 66 hard rows is hard here (0 rows decided).  We report 280 hard RUNS (144 terms), not 66,
+  for three reasons.  (1) J10's j10_hard.tsv is per TERM, one representative run each (66 rows, 66 distinct terms),
+  and J10 judged only the 330 live terms that had j10_abs records (absorb covered 1,472 of 1,815 runs, three chunks
+  timed out); here every non-latent run is judged.  (2) Here a TERM is hard only if all its runs are: 55 terms; of
+  J10's 66 terms, 49 have every run hard and 17 have some run decided (certified / exposed / latent), which J10's
+  single representative run could not see.  (3) 214 extra hard rows: 145 sit in terms that have another decided run
+  (per-run, not per-term, classification), 69 in terms with all runs hard (the 6 terms beyond the 49 are in 55).
+  No J10 verdict was contradicted.
+- Certified (382 runs) is greedy innermost-first development (+ bounded search at levels 1-2), the same family as J10
+  `absorbable` (leftmost-outermost, any level to 40); exposed (389 runs) is J10's bfs on the root, 120 nodes.  J10's
+  live runs: 280/838 absorbable, 117/419 exposed on a representative run; ours (non-latent runs, 1,051): 382 certified
+  (precedence), 389 exposed among the remainder -- not directly comparable (different denominators, precedence).
+- Context only (not re-run): K11 (docs/rta97-k11-recon-2026-12-04.md §4) found 8 of the 66 decided at levels 41-43,
+  beyond this probe's 40-level cap.
+
+## Peak RSS per chunk (self-reported ru_maxrss MB; memguard sampled tree peak MB)
+0+100 time 63.2 s, RSS 48 memguard 92
+100+100 time 62.5 s, RSS 51 memguard 95
+200+100 time 39.6 s, RSS 40 memguard 75
+300+100 time 61.8 s, RSS 74 memguard 113
+400+100 time 80.1 s, RSS 49 memguard 94
+500+100 time 77.5 s, RSS 51 memguard 99
+600+100 time 40.2 s, RSS 52 memguard 92
+700+100 time 64.6 s, RSS 51 memguard 98
+800+100 time 82.5 s, RSS 51 memguard 98
+900+100 time 64.5 s, RSS 51 memguard 98
+1000+100 time 73.4 s, RSS 53 memguard 102
+1100+100 time 73.8 s, RSS 53 memguard 102
+1200+100 time 66.8 s, RSS 76 memguard 139
+1300+100 time 56.3 s, RSS 33 memguard 60
+1400+100 time 70.6 s, RSS 51 memguard 98
+1500+100 time 61.8 s, RSS 53 memguard 93
+1600+100 time 70.7 s, RSS 52 memguard 100
+1700+100 time 30.7 s, RSS 51 memguard 99
+1800+100 time 3.1 s, RSS 26 memguard 49
+
+## Test profile
+python3 -m pytest -q probes/test_stage445_latent.py : 5 passed, /usr/bin/time -l maximum resident set size 41.7 MB (< 1.5 GB).
