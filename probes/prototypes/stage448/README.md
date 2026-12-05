@@ -48,3 +48,7 @@ scratchpad. The separator records keep verdicts and state counts, not the certif
   `stage447_sep.check` (a failure prints `CHECK FAILURE` on stderr).
 - `sep3n.py` — `sep3.py` with larger caps (terms ≤ 20,000 nodes, ≤ 400 descent nodes); used for the `b = 8` frontier
   (`fjb_b8.txt`), which still fails.
+
+## Inputs and outputs committed by the controller (Stage 448)
+
+`fjb_big.txt` and `fjb_b8.txt` (the `F(k, b)` vs `F(0, b)` inputs for k ≤ 24 and b = 8) and N16's result files under `out/` (`sep3b_*.jsonl`, `sep3_fjbbig.jsonl`, `sep3_fjbb8.jsonl`) are committed here so the measured figures can be re-tallied from the repo.
