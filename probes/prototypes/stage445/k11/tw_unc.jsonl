@@ -1,0 +1,110 @@
+{"ctx": "S S (S S) S S H S", "path": "LR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S S S S H S", "path": "LR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S (S (S H)) (S (S S))", "path": "LRRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S (S S) S S H S S", "path": "LLR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S S S S H S S", "path": "LLR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S (S (S H)) (S (S (S S)))", "path": "LRRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S (S (S (S H))) (S (S S))", "path": "LRRRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S (S S) (S (S H)) (S (S S))", "path": "LRRR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S S (S (S H)) (S (S S))", "path": "LRRR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S (S S) S S H S (S S)", "path": "LLR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S S S S H S (S S)", "path": "LLR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S (S (S H)) (S (S S)) S", "path": "LLRRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S (S (S S)) (S (S S)) (S S) H", "path": "R", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S (S S (S S S) S H) S S", "path": "LLRR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S (S S (S S) S S H) S S", "path": "LLRR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S (S S S S S S H) S S", "path": "LLRR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S (S S (S S) S S) H S", "path": "LR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S (S S S S S S) H S", "path": "LR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S (S S (S S) S) S H S", "path": "LR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S (S S S S S) S H S", "path": "LR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S (S S (S S)) S S H S", "path": "LR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S (S S S S) S S H S", "path": "LR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S (S S S) S S S H S", "path": "LR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S (S S) S S H S S S", "path": "LLLR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S (S S) S S S S H S", "path": "LR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S S S S H S S S", "path": "LLLR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S S S S S S H S", "path": "LR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S (S H) (S S S (S (S S)))", "path": "LRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S (S H) (S (S S) S (S S))", "path": "LRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S (S H) (S (S (S S)) S S)", "path": "LRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S (S (S H)) (S (S (S (S S))))", "path": "LRRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S (S (S H)) (S (S (S S S)))", "path": "LRRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S (S (S H)) (S (S S (S S)))", "path": "LRRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S (S (S H)) (S (S (S S) S))", "path": "LRRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S (S (S H)) (S (S S S S))", "path": "LRRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S (S (S H)) (S S (S (S S)))", "path": "LRRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S (S (S (S H))) (S (S (S S)))", "path": "LRRRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S (S S) (S (S H)) (S (S (S S)))", "path": "LRRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S S (S (S H)) (S (S (S S)))", "path": "LRRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S (S (S (S (S H)))) (S (S S))", "path": "LRRRRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S (S (S (S H S))) (S (S S))", "path": "LRRRLR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S (S (S (S S H))) (S (S S))", "path": "LRRRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S (S (S S (S H))) (S (S S))", "path": "LRRRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S (S S) (S (S (S H))) (S (S S))", "path": "LRRRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S (S S) S (S (S (S H))) (S (S S))", "path": "LRRRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S S (S (S (S H))) (S (S S))", "path": "LRRRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S (S (S S)) (S (S H)) (S (S S))", "path": "LRRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S (S S S) (S (S H)) (S (S S))", "path": "LRRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S (S S) S (S (S H)) (S (S S))", "path": "LRRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S S S (S (S H)) (S (S S))", "path": "LRRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S (S S S (S (S H))) S (S (S S))", "path": "LLRRRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S (S S) S S H S (S (S S))", "path": "LLR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S (S S) S S H S (S S S)", "path": "LLR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S S S S H S (S (S S))", "path": "LLR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S S S S H S (S S S)", "path": "LLR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S (S S (S S)) (S (S (S S))) (S H)", "path": "RR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S (S S (S S)) (S S (S S)) (S H)", "path": "RR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S (S S (S S)) (S S S S) (S H)", "path": "RR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S (S S S S) (S (S (S S))) (S H)", "path": "RR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S (S S S S) (S S (S S)) (S H)", "path": "RR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S (S S S S) (S S S S) (S H)", "path": "RR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S (S (S S)) (S S (S S)) (S H)", "path": "RR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S (S (S S)) (S S S S) (S H)", "path": "RR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S (S (S H)) (S (S S)) (S S)", "path": "LLRRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S (S (S S S (S (S H)))) S (S S)", "path": "LLRRRRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S (S S) S S H S S (S S)", "path": "LLLR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S S S S H S S (S S)", "path": "LLLR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S (S S) (S S) (S (S S) (S S)) H", "path": "R", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S (S S) (S S (S S) H) S", "path": "LRR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S (S S) (S S S S H) S", "path": "LRR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S (S S) S S (S S (S S) H) S", "path": "LRR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S (S S) S S (S S S S H) S", "path": "LRR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S (S (S H)) (S (S (S S))) S", "path": "LLRRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S (S (S (S H))) (S (S S)) S", "path": "LLRRRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S (S (S S)) (S (S H)) (S (S S)) S", "path": "LLRRR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S (S S S) (S (S H)) (S (S S)) S", "path": "LLRRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S (S S) (S (S H)) (S (S S)) S", "path": "LLRRR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S S (S (S H)) (S (S S)) S", "path": "LLRRR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S (S S S S (S S H)) (S S) S", "path": "LLRRR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S (S S (S S S) S H) (S S) S", "path": "LLRR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S (S S (S S) S S H) (S S) S", "path": "LLRR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S (S S S S S S H) (S S) S", "path": "LLRR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S (S (S S)) (S S (S S)) (S H) S", "path": "LRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S (S (S S)) (S S S S) (S H) S", "path": "LRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S (S S) S S H S (S S) S", "path": "LLLR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S S S S H S (S S) S", "path": "LLLR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S (S (S (S S S (S (S H))))) S S", "path": "LLRRRRRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S (S S (S S) S S H S) S S", "path": "LLRLR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S (S S S S S S H S) S S", "path": "LLRLR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S (S S) (S S (S (S S))) S H", "path": "R", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S S (S S (S (S S))) S H", "path": "R", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S (S (S H)) (S (S S)) S S", "path": "LLLRRR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S (S S) S S (S S H) S S", "path": "LLRR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S S S S (S S H) S S", "path": "LLRR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S (S (S S)) (S (S S)) (S S) H S", "path": "LR", "why": "levels", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S (S S S S (S S H)) S S S", "path": "LLLRRR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S (S S (S S S) S H) S S S", "path": "LLLRR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S (S S (S S) S S H) S S S", "path": "LLLRR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S (S S S S S S H) S S S", "path": "LLLRR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S (S S (S S) S S) H S S", "path": "LLR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S (S S S S S S) H S S", "path": "LLR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S (S S (S S) S) S H S S", "path": "LLR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S (S S S S S) S H S S", "path": "LLR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S (S S (S S)) S S H S S", "path": "LLR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S (S S S S) S S H S S", "path": "LLR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S (S S S) S S S H S S", "path": "LLR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S (S S) S S H S S S S", "path": "LLLLR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S (S S) S S S S H S S", "path": "LLR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S S S S H S S S S", "path": "LLLLR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}
+{"ctx": "S S S S S S S S H S S", "path": "LLR", "why": "settle", "cert": false, "outcome": "budget", "levels": 0}

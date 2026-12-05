@@ -1,0 +1,5 @@
+walks 2000 ends {'depth': 2000}
+end depth histogram {60: 2000}
+exposures (first 10): []
+time 193.3 peak RSS 22 MB
+MEMGUARD peak ~42 MB (sampled every 2 s) killed=0
