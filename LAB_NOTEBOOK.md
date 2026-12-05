@@ -9955,3 +9955,43 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Commits (`exposure`): `6dbceb0` design + I9 report; `f9d5e21`, `01f539f` Task 1; `48093af`, `2a137b4`, `84e3a38`
   Task 2; `4b82df4` Task 3. Write-up: notes §37, CONJECTURES, STATUS, LAB_NOTEBOOK, spec Status, the probe relabel,
   `Exposure.lean` comments.
+
+## 2026-12-04 — Stage 445: latent residuals are certified; C32-deep restated (certified or exposed), its general form refuted; a C30 counterexample candidate (non-convertibility Python-checked, INF equality unproved)
+
+- Design `docs/superpowers/specs/2026-12-04-latent-design.md` (the (J10) reconnaissance committed verbatim as
+  `docs/rta97-j10-recon-2026-12-04.md`; scripts and inputs under `probes/prototypes/stage445/`; Python-only scratch).
+  Branch `latent` on `main` 08fb5dd. Why: J10 found Stage 444's C32-deep wording vacuous ("absorbed along SOME path")
+  and 764 of the 1,815 runs undecided at 40 levels *latent* (every unapplied copy the 1st/2nd argument of an S-spine
+  with ≥ 3 arguments), absorbed by targeted non-head reduction in 634 / 634 checked.
+- Task 1 (Lean): `Universality/Latent.lean` — `CStep` / `CSteps` (any-position marked S steps), `CSteps.fill` (every
+  filling, no axioms), `Certified`, `twin_certified_joinable` (`[propext]`), `LatentAt k` / `Latent` / `latent`
+  (`latent_iff`), **`latent_certified`** and `twin_latent_joinable` (`[propext, Quot.sound]`): structural recursion
+  with pending certified arguments, innermost first; no oracle, no `TopTerm`, no finite developments. Review: approved
+  with Minors (parked: more non-latent `decide` examples, the unused `Exposure` import, the namespace name).
+- K11 (reconnaissance, in parallel; `docs/rta97-k11-recon-2026-12-04.md`, `probes/prototypes/stage445/k11/`): h8 #6321
+  `S (S S S) (S S) (S (S S)) S`, y = S (S S) at `LR`, refutes the GENERAL form of C32-deep (Invariant I [H]: no branch
+  exposes; the Y-inert normal form keeps unapplied copies [H]; scratch-checked). Twin planting there is exposed (E1).
+  The twin census ≤ 11 leaves leaves one family; **candidate 1** `C = S S S (S (S (S □))) (S (S S))`: not certified,
+  not exposed (Invariant J [H]), "U never decreases" [M] — a C30 lead.
+- V12 (independent verification, unanchored; `docs/rta97-v12-verify-2026-12-04.md`, `probes/prototypes/stage445/v12/`):
+  `C[twin₁]`, `C[twin₂]` **not convertible** by a tree-automaton certificate (83 states, 372 transitions; 613
+  configurations, 0 incompatible; `L(q₁) ∩ L(q₂) = ∅`), Python-checked by an independent checker, re-run by the
+  controller (identical); INF equality measured to item level 7, UNPROVED. V12 notes K11's "barring coincidence"
+  joinability gap; the pure-S certificate makes it moot.
+- Task 2 (Python): `probes/stage445_latent.py`, `test_stage445_latent.py` (8 tests, 45 MB), `stage445_latent.out`:
+  latent 764 (435 terms; = J10) / certified by search 382 / exposed 389 / hard 280 runs (55 all-hard terms, 49 of
+  J10's 66). Fix round: `j10_terms.tsv` committed (no scratchpad path), root-link caveat, latent == live-copies test.
+- Write-up (Task 3): CONJECTURES (Stage 445 entry; pointers at C30's registration, at the C32 registration and at
+  Stage 444's C32-deep), notes §38 (pointers in §37 (5), (8)), STATUS, spec Status, `probes/prototypes/stage445/README.md`.
+  Wording: **C32-deep (twin form)** = (a) certified or (b) exposed at a normal form on some peel branch; the general
+  form is refuted (paper, hand invariants; scratch-checked) and retired; **C30 has a counterexample candidate:
+  non-convertibility proved (Python-checked certificate, Lean port pending), INF equality unproved**; candidate 1 is
+  not certified (theorem modulo the certificate, via `twin_certified_joinable`) and refutes C32 (twin form) once
+  non-exposure (the INF-equality side) is proved. The V12 rerun is `python3 -B check.py aut_K4.pkl` from `v12/`
+  (`-I` drops the script directory, so the `sk` import fails).
+- Queue (replaces Stage 444's): Stage 446 — the Lean port of the automaton certificate (`¬ Joinable t₁ t₂` by `decide`
+  over a checked closure) and a finite-observation INF-equality theorem (`∀ n, InfAgree n t₁ t₂`; design in
+  progress); then the hard residue and `round:Whead` / `slots:noH`; the H8 13-leaf run on lefford. RTA #97, C30, C31,
+  C32 (twin form), C32-deep (twin form) open.
+- Commits (`latent`): `cd41fae` design + J10 report; `6c27e0f`, `da05580` Task 1; `7d5ea3b` K11; `1b54483` V12;
+  `7f71e53`, `5574e0e` Task 2. Write-up: notes §38, CONJECTURES, STATUS, LAB_NOTEBOOK, spec Status, prototypes README.

@@ -1,6 +1,10 @@
 # Stage 445: latent residuals are certified — `latent_certified` and the C32-deep restatement (design)
 
-Status: design (branch `latent` on `main` 08fb5dd). Written by the controller under the Stage 433 autonomy ruling and the
+Status: implemented (Stage 445, branch `latent` on `main` 08fb5dd; Tasks 1–3 done). Goals 1–2 delivered as
+`latent_certified`, `twin_certified_joinable` (no oracle, no `TopTerm`); Goal 3 as `probes/stage445_latent.py`; Goal 4
+extended by K11/V12: the general form of C32-deep is refuted (paper, hand invariants; scratch-checked) by #6321, and C30
+has a counterexample candidate (non-convertibility Python-checked, Lean port pending; INF equality unproved) — notes §38.
+Written at design time by the controller under the Stage 433 autonomy ruling and the
 user's standing instructions ("always merge when done"). Source: the (J10) reconnaissance
 (`docs/rta97-j10-recon-2026-12-04.md`; scripts and inputs under `probes/prototypes/stage445/`). Every figure quoted is
 Python-only scratch unless it is a theorem below.
