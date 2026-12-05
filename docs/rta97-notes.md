@@ -3157,7 +3157,7 @@ their input row; runs on Linux and macOS are byte-identical [M].
 **C36 ⟹ C33′ (paper):** a separation is an automaton over recorded reducts `t′`, `u′` that `check` accepts, and `check`
 tests exactly the hypotheses of the kernel-checked `not_joinable_of_cert` (`closedS`, `reachClosed`, acceptance,
 `(q₁, q₂) ∉ reach`); the link is the Python checker's faithfulness, not formalised. So C36 would decide convertibility
-in CL(S) (dovetail ∥ common-reduct search; the procedure's own `convertible` is incomplete). C36 is stronger than C33′:
+in CL(S) (dovetail ∥ common-reduct search, which semi-decides convertibility since by confluence convertible = joinable; the procedure's own `convertible` is incomplete). C36 is stronger than C33′:
 it fixes the abstraction (subterms × origin).
 
 **(3) Support** [M] (lefford, `poolguard.Pool`).

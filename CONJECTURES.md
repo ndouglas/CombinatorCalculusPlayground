@@ -11800,7 +11800,7 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    `u′` and `(q₁, q₂) ∉ reach` — the hypotheses of the kernel-checked `not_joinable_of_cert` — so `t′`, `u′` are
    regularly separable and (confluence) `t ≁ u`. The implication rests on the Python checker implementing those
    conditions faithfully; it is not formalised. With C33′'s consequence (Stage 447), C36 would make convertibility in
-   CL(S) decidable: run `desc_g0_dovetail` in parallel with a common-reduct search (the procedure's own `convertible`
+   CL(S) decidable: run `desc_g0_dovetail` in parallel with a common-reduct search (by confluence, convertible = joinable; the procedure's own `convertible`
    verdict is not complete: 120 of the 538 ctrl / joinedctrl controls, all convertible, stay undecided [M]). C36 is strictly a statement about one
    canonical abstraction (subterms × origin, G0) and is stronger than C33′; C33′ could hold with C36 false.
  · **SUPPORT [M]** (`probes/stage449_desc.out`; lefford, `poolguard.Pool`, ≤ 30 workers):
