@@ -40,6 +40,7 @@ import CombinatorCalculusPlayground.Universality.Exposure
 import CombinatorCalculusPlayground.Universality.Latent
 import CombinatorCalculusPlayground.Universality.TreeAut
 import CombinatorCalculusPlayground.Universality.InfAgree
+import CombinatorCalculusPlayground.Universality.TwinInf
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -2143,3 +2144,8 @@ import CombinatorCalculusPlayground.Universality.InfAgree
 #guard_msgs in #print axioms InfAgree.mono
 /-- info: 'InfAgree.split' depends on axioms: [propext] -/
 #guard_msgs in #print axioms InfAgree.split
+-- Stage 446: TwinInf — the W13 grammar of marked twin contexts, the block chains, the root chain.
+/-- info: 'TwinInf.root_chain' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinInf.root_chain
+/-- info: 'TwinInf.tf_chain' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinInf.tf_chain

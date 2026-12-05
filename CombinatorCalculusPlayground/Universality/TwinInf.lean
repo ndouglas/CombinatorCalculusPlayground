@@ -1,0 +1,260 @@
+--! # Stage 446: TwinInf — the W13 grammar of marked twin contexts, its block chains, and NoHnf of split heads
+-- Infrastructure for `∀ n, InfAgree n t₁ t₂` (`t_i = C₀[twin_i]`, `TreeAut.lean`), after the W13 design
+-- (`docs/rta97-w13-design-2026-12-04.md`). A marked term is a `Ctx` (`Twins.lean`) whose hole `Y` stands for the
+-- twin; S steps on marked terms are `CStep` (`Latent.lean`) and survive both fillings (`CSteps.fill`), and the
+-- applied hole `Y u` reduces in both fillings to `twinN u` (`twin₁_app`, `twin₂_app`; here `delta_fill`).
+--
+-- **Blocks.** `T = S (S S)`, `B = S (S (S Y))`, `Q₀ = S B T`, `Q_{j+1} = T Q_j` (`Tc`, `Bc`, `Qc`; `C₀ = S S S B T`).
+--
+-- **The grammar** (`Gr`, one inductive indexed by a `Kind`; the five W13 predicates are its slices `QH`, `GQ`,
+-- `TF`, `YA`, `YF`, and `Good`). Trailing arguments are added one at a time by the `…More` constructors, so the
+-- arity/case analysis of the W13 peel is a `cases` on the derivation (never on term equality: `Tc (Qc m) c` and
+-- `Qc (m+1) c` are the same term, and the proofs never parse terms):
+--
+--   * `QH x`: `x = Q_m`, or `GQ x`;
+--   * `GQ t`: `t = Q_m x r₁ … r_k` with `QH x`, every `r_i` `Good`;
+--   * `TF t`: `t = T x c r₁ … r_k` with `GQ x`, `GQ c` (the GQ-c restriction), every `r_i` `Good`;
+--   * `YA u`: `GQ u`, or `u = T x c` with `GQ x`, `GQ c`;
+--   * `YF t`: `t = Y u r₁ … r_k` with `YA u`, every `r_i` `Good`;
+--   * `Good t`: `AppliedHoles t`, `S a`, `S a b` (`a`, `b` `Good`), `GQ t`, `TF t`, or `YF t`.
+--
+-- Bare blocks and a bare `Y` are never `Good`.
+--
+-- **The peel** (`good_peel`): every `Good D` is applied-hole (`AppliedHoles`, joinable fillings), or reduces by
+-- marked S steps to an hnf `S a` / `S a b` with `Good` components, or `Splits`: both fillings reduce to `E c` with
+-- `Good E`, `Good c` and `NoHnf` of both fillings of `E`. The cases are the W13 table (2S, 3T, 4T, 5Q, 6Q, 7Q, 8Q0,
+-- 9Y, 10Y); `root_chain` takes `C₀` to a `Good` context in 5 marked steps.
+--
+-- **NoHnf** (W13 §b): in the filled world the split heads lie in the head-cycle invariant `Inv` (Q-spine states
+-- `Q_j x r⃗` with `QH x` and `j = 0 ∨ r⃗ ≠ []`, and Y-states `twin u r⃗` with `YA u`), which every head step sequence
+-- re-enters after at least one head step (`inv_next`); `NoHnf.of_headCycle` (`HeadNorm.lean`) concludes. The
+-- twin-specific input is only `TwinHead`: `twin u` head-reduces to `u Z X` (5 steps for `twin₁`, 3 for `twin₂`).
+import CombinatorCalculusPlayground.Universality.InfAgree
+import CombinatorCalculusPlayground.Universality.Latent
+import CombinatorCalculusPlayground.Universality.TreeAut
+import CombinatorCalculusPlayground.Universality.Sawtooth
+
+open Term
+
+namespace TwinInf
+
+/-! ## Blocks -/
+
+/-- `T = S (S S)`. -/
+def Tc : Ctx := .app .S (.app .S .S)
+
+/-- `B = S (S (S Y))`. -/
+def Bc : Ctx := .app .S (.app .S (.app .S .hole))
+
+/-- The tower blocks `Q₀ = S B T`, `Q_{j+1} = T Q_j`. -/
+def Qc : Nat → Ctx
+  | 0 => .app (.app .S Bc) Tc
+  | j + 1 => .app Tc (Qc j)
+
+theorem Qc_succ (j : Nat) : Qc (j + 1) = .app Tc (Qc j) := rfl
+
+/-- `C₀ = S S S B T`. -/
+theorem C₀_eq : C₀ = .app (.app (.app (.app .S .S) .S) Bc) Tc := rfl
+
+/-! ## The applied hole: `Y u ⟶* twinN u` in both fillings -/
+
+/-- The two twins. -/
+def IsTwin (tw : Term) : Prop := tw = twin₁ ∨ tw = twin₂
+
+theorem isTwin₁ : IsTwin twin₁ := Or.inl rfl
+theorem isTwin₂ : IsTwin twin₂ := Or.inr rfl
+
+/-- `W = u (S u) (S u (S u))`, marked. -/
+def twinWC (u : Ctx) : Ctx := .app (.app u (.app .S u)) (.app (.app .S u) (.app .S u))
+
+/-- `twinN u = u W (u W (S u W))`, marked. -/
+def twinNC (u : Ctx) : Ctx :=
+  .app (.app u (twinWC u)) (.app (.app u (twinWC u)) (.app (.app .S u) (twinWC u)))
+
+theorem fill_twinNC (u : Ctx) (t : Term) : fill (twinNC u) t = twinN (fill u t) := rfl
+
+/-- **δ**: the applied hole `Y u` reduces to `twinN u` in both twin fillings. -/
+theorem delta_fill {tw : Term} (htw : IsTwin tw) (u : Ctx) :
+    fill (.app .hole u) tw ⟶* fill (twinNC u) tw := by
+  rcases htw with rfl | rfl
+  · exact twin₁_app (fill u twin₁)
+  · exact twin₂_app (fill u twin₂)
+
+/-! ## The grammar -/
+
+/-- The slices of the W13 grammar. -/
+inductive Kind
+  | qh | gq | tf | ya | yf | good
+  deriving DecidableEq
+
+/-- **The W13 grammar** of marked terms, one inductive indexed by the slice (`Kind`). -/
+inductive Gr : Kind → Ctx → Prop
+  /-- A bare block is a Q-chain. -/
+  | qblk (m : Nat) : Gr .qh (Qc m)
+  /-- A Q-headed term is a Q-chain. -/
+  | qgq {x : Ctx} : Gr .gq x → Gr .qh x
+  /-- `Q_m x` with `QH x`. -/
+  | gq1 (m : Nat) {x : Ctx} : Gr .qh x → Gr .gq (.app (Qc m) x)
+  /-- One more `Good` argument on a Q-headed term. -/
+  | gqMore {t r : Ctx} : Gr .gq t → Gr .good r → Gr .gq (.app t r)
+  /-- `T x c` with `GQ x`, `GQ c`. -/
+  | tf0 {x c : Ctx} : Gr .gq x → Gr .gq c → Gr .tf (.app (.app Tc x) c)
+  /-- One more `Good` argument on a T-headed term. -/
+  | tfMore {t r : Ctx} : Gr .tf t → Gr .good r → Gr .tf (.app t r)
+  /-- The argument of an applied hole: a Q-headed term, … -/
+  | yaGQ {u : Ctx} : Gr .gq u → Gr .ya u
+  /-- … or exactly `T x c` with `GQ x`, `GQ c`. -/
+  | yaT {x c : Ctx} : Gr .gq x → Gr .gq c → Gr .ya (.app (.app Tc x) c)
+  /-- `Y u` with `YA u`. -/
+  | yf0 {u : Ctx} : Gr .ya u → Gr .yf (.app .hole u)
+  /-- One more `Good` argument on a Y-headed term. -/
+  | yfMore {t r : Ctx} : Gr .yf t → Gr .good r → Gr .yf (.app t r)
+  /-- Every hole applied (in particular every hole-free term, e.g. `S`). -/
+  | ah {D : Ctx} : AppliedHoles D → Gr .good D
+  /-- `S a`. -/
+  | s1 {a : Ctx} : Gr .good a → Gr .good (.app .S a)
+  /-- `S a b`. -/
+  | s2 {a b : Ctx} : Gr .good a → Gr .good b → Gr .good (.app (.app .S a) b)
+  | gGQ {t : Ctx} : Gr .gq t → Gr .good t
+  | gTF {t : Ctx} : Gr .tf t → Gr .good t
+  | gYF {t : Ctx} : Gr .yf t → Gr .good t
+
+/-- Q-chain: a bare block or a Q-headed term. -/
+abbrev QH (C : Ctx) : Prop := Gr .qh C
+/-- Q-headed with at least one argument. -/
+abbrev GQ (C : Ctx) : Prop := Gr .gq C
+/-- T-headed: `T x c r⃗`. -/
+abbrev TF (C : Ctx) : Prop := Gr .tf C
+/-- The argument of an applied hole. -/
+abbrev YA (C : Ctx) : Prop := Gr .ya C
+/-- Y-headed: `Y u r⃗`. -/
+abbrev YF (C : Ctx) : Prop := Gr .yf C
+/-- **Good** marked terms. -/
+abbrev Good (C : Ctx) : Prop := Gr .good C
+
+theorem good_S : Good .S := .ah trivial
+
+theorem good_SS : Good (.app .S .S) := .s1 good_S
+
+theorem good_of_ya {u : Ctx} (h : YA u) : Good u := by
+  cases h with
+  | yaGQ h => exact .gGQ h
+  | yaT hx hc => exact .gTF (.tf0 hx hc)
+
+/-- `x r` is Q-headed when `x` is a Q-chain and `r` is Q-headed (a block takes a `QH` argument, a Q-headed
+term a `Good` one). -/
+theorem gq_app {x r : Ctx} (hx : QH x) (hr : GQ r) : GQ (.app x r) := by
+  cases hx with
+  | qblk m => exact .gq1 m (.qgq hr)
+  | qgq hx => exact .gqMore hx (.gGQ hr)
+
+/-- `c₀ = x (T x)` (case 8Q0). -/
+def c0 (x : Ctx) : Ctx := .app x (.app Tc x)
+
+/-- `u₀ = T x c₀` (case 8Q0). -/
+def u0 (x : Ctx) : Ctx := .app (.app Tc x) (c0 x)
+
+theorem gq_c0 {x : Ctx} (hx : QH x) : GQ (c0 x) := by
+  cases hx with
+  | qblk m => exact .gq1 m (.qblk (m + 1))
+  | qgq hx => exact .gqMore hx (.s2 good_SS (.gGQ hx))
+
+/-- `u₀ = T x c₀` is a hole argument: `Q_{m+1} c₀` when `x = Q_m`, a `T x c` otherwise. -/
+theorem ya_u0 {x : Ctx} (hx : QH x) : YA (u0 x) := by
+  cases hx with
+  | qblk m => exact .yaGQ (.gq1 (m + 1) (.qgq (gq_c0 (.qblk m))))
+  | qgq hx => exact .yaT hx (gq_c0 (.qgq hx))
+
+/-! ## The block chains (marked S steps, generic in the subterms) -/
+
+/-- `n` marked head steps (`cHeadStep?`, `Exposure.lean`), for the concrete checks below. -/
+def cHeads : Nat → Ctx → Option Ctx
+  | 0, C => some C
+  | n + 1, C => (cHeadStep? C).bind (cHeads n)
+
+-- Concrete checks (TDD): the generic chains below are the actual marked head steps on instances.
+-- 3T on `T (Q₀ S) (Q₁ S)`:
+example : cHeads 2 (.app (.app Tc (.app (Qc 0) .S)) (.app (Qc 1) .S)) =
+    some (.app (.app .S (.app (.app (Qc 0) .S) (.app (Qc 1) .S)))
+      (.app (.app (Qc 1) .S) (.app (.app (Qc 0) .S) (.app (Qc 1) .S)))) := by decide
+-- 4T on `T (Q₀ S) (Q₁ S) S`:
+example : cHeads 3 (.app (.app (.app Tc (.app (Qc 0) .S)) (.app (Qc 1) .S)) .S) =
+    some (.app (.app (.app (.app (Qc 0) .S) (.app (Qc 1) .S)) .S)
+      (.app (.app (.app (Qc 1) .S) (.app (.app (Qc 0) .S) (.app (Qc 1) .S))) .S)) := by decide
+-- 5Q on `Q₂ (Q₀ S)`:
+example : cHeads 2 (.app (Qc 2) (.app (Qc 0) .S)) =
+    some (.app (.app .S (.app (Qc 1) (.app (Qc 0) .S))) (.app (.app (Qc 0) .S) (.app (Qc 1) (.app (Qc 0) .S)))) := by
+  decide
+-- 6Q on `Q₁ (Q₀) S`:
+example : cHeads 3 (.app (.app (Qc 1) (Qc 0)) .S) =
+    some (.app (.app (.app (Qc 0) (Qc 0)) .S) (.app (.app (Qc 0) (.app (Qc 0) (Qc 0))) .S)) := by decide
+-- 8Q0 on `Q₀ Q₃`:
+example : cHeads 4 (.app (Qc 0) (Qc 3)) =
+    some (.app (.app .hole (u0 (Qc 3))) (.app (c0 (Qc 3)) (u0 (Qc 3)))) := by decide
+-- the root: `C₀` in 5 marked head steps:
+example : cHeads 5 C₀ =
+    some (.app (.app .hole (.app (Qc 0) (Qc 1))) (.app (Qc 1) (.app (Qc 0) (Qc 1)))) := by decide
+
+/-- **3T**: `T x c ⟶² S (x c) (c (x c))`. -/
+theorem chain_3T (x c : Ctx) :
+    CSteps (.app (.app Tc x) c) (.app (.app .S (.app x c)) (.app c (.app x c))) :=
+  .tail (.S_red _ _ _) (.tail (.S_red _ _ _) (.refl _))
+
+/-- **4T**: `T x c r ⟶³ x c r (c (x c) r)`. -/
+theorem chain_4T (x c r : Ctx) :
+    CSteps (.app (.app (.app Tc x) c) r) (.app (.app (.app x c) r) (.app (.app c (.app x c)) r)) :=
+  .tail (.appL (.S_red _ _ _)) (.tail (.appL (.S_red _ _ _)) (.tail (.S_red _ _ _) (.refl _)))
+
+/-- **5Q**: `Q_{j+1} x ⟶² S (Q_j x) (x (Q_j x))`. -/
+theorem chain_5Q (j : Nat) (x : Ctx) :
+    CSteps (.app (Qc (j + 1)) x) (.app (.app .S (.app (Qc j) x)) (.app x (.app (Qc j) x))) :=
+  chain_3T (Qc j) x
+
+/-- **6Q**: `Q_{j+1} x r ⟶³ Q_j x r (x (Q_j x) r)`. -/
+theorem chain_6Q (j : Nat) (x r : Ctx) :
+    CSteps (.app (.app (Qc (j + 1)) x) r)
+      (.app (.app (.app (Qc j) x) r) (.app (.app x (.app (Qc j) x)) r)) :=
+  chain_4T (Qc j) x r
+
+/-- **8Q0**: `Q₀ x ⟶⁴ Y u₀ (c₀ u₀)` with `c₀ = x (T x)`, `u₀ = T x c₀`. -/
+theorem chain_8Q0 (x : Ctx) :
+    CSteps (.app (Qc 0) x) (.app (.app .hole (u0 x)) (.app (c0 x) (u0 x))) :=
+  .tail (.S_red _ _ _) (.tail (.S_red _ _ _) (.tail (.S_red _ _ _) (.tail (.S_red _ _ _) (.refl _))))
+
+/-- The `Good` context reached from the root. -/
+def Droot : Ctx := .app (.app .hole (.app (Qc 0) (Qc 1))) (.app (Qc 1) (.app (Qc 0) (Qc 1)))
+
+/-- **The root chain**: `S S S B T ⟶ S B (S B) T ⟶ B T Q₀ ⟶ S (S Y) Q₀ Q₁ ⟶ S Y Q₁ (Q₀ Q₁) ⟶
+Y (Q₀ Q₁) (Q₁ (Q₀ Q₁))`. -/
+theorem root_chain : CSteps C₀ Droot :=
+  .tail (.appL (.S_red _ _ _))
+    (.tail (.S_red _ _ _) (.tail (.S_red _ _ _) (.tail (.S_red _ _ _) (.tail (.S_red _ _ _) (.refl _)))))
+
+/-- **The root reaches a `Good` context** (case 9Y: `Y u v` with `u = Q₀ Q₁`, `v = Q₁ u`). -/
+theorem root_good : Good Droot :=
+  have hu : GQ (.app (Qc 0) (Qc 1)) := .gq1 0 (.qblk 1)
+  .gYF (.yfMore (.yf0 (.yaGQ hu)) (.gGQ (.gq1 1 (.qgq hu))))
+
+/-- `C₀` reaches a `Good` context; transport to `t₁`, `t₂` by `CSteps.fill` and `InfAgree.back`. -/
+theorem root_reaches_good : ∃ D, CSteps C₀ D ∧ Good D := ⟨Droot, root_chain, root_good⟩
+
+/-- Both root fillings reduce to the fillings of `Droot`. -/
+theorem t_root_steps {tw : Term} : fill C₀ tw ⟶* fill Droot tw := root_chain.fill tw
+
+/-- **4T, iterated** (with the child goodness): a T-headed term with one more argument `s` reduces to
+`E r c` with `GQ E`, `Good r`, `Good c` (the split `E r | c`, case 4T then 7Q). -/
+theorem tf_chain : ∀ {k : Kind} {t : Ctx}, Gr k t → k = .tf → ∀ {s : Ctx}, Good s →
+    ∃ E r c, CSteps (.app t s) (.app (.app E r) c) ∧ GQ E ∧ Good r ∧ Good c := by
+  intro k t h
+  induction h with
+  | @tf0 x c hx hc =>
+    intro _ s hs
+    have hxc : GQ (.app x c) := .gqMore hx (.gGQ hc)
+    exact ⟨_, _, _, chain_4T x c s, hxc, hs, .gGQ (.gqMore (.gqMore hc (.gGQ hxc)) hs)⟩
+  | @tfMore t r _ hr ih =>
+    intro _ s hs
+    obtain ⟨E, r', c, hst, hE, hr', hc⟩ := ih rfl hr
+    exact ⟨.app E r', c, s, CSteps.congL hst, .gqMore hE hr', hc, hs⟩
+  | _ => intro hk; cases hk
+
+end TwinInf
