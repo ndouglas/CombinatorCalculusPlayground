@@ -68,4 +68,4 @@ slowest rows [(5.21, ('rnd', 'r353', 'LLRRR')), (5.09, ('rnd', 'r353', 'LLRLRRR'
 1800+100 time 3.1 s, RSS 26 memguard 49
 
 ## Test profile
-python3 -m pytest -q probes/test_stage445_latent.py : 5 passed, /usr/bin/time -l maximum resident set size 41.7 MB (< 1.5 GB).
+python3 -m pytest -q probes/test_stage445_latent.py : 8 passed (after fix round 1; 5 before), /usr/bin/time -l maximum resident set size 45.4 MB (< 1.5 GB).

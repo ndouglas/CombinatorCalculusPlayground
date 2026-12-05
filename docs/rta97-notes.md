@@ -2690,7 +2690,7 @@ head-divergent and hold the residual again, or be R-shaped and apply it). It is 
 **C32-deep** (open): apply C32-L1 to the exposed item when it is head-divergent, peel its hnf into its carrying
 arguments when it has one, and so on; C32-deep says this recursion ends (along some peel path the residual is
 absorbed or reaches a normal-form node as E0/E1/E2). Nothing bounds the number of levels.
-(Updated by §38: C32-deep is restated as "certified, or exposed on some peel branch"; its general form is refuted.)
+(Updated by §38: C32-deep is restated as "certified, or exposed on some peel branch"; its general form is refuted on paper — hand invariants, scratch-checked, not machine-checked.)
 
 **(6) The I9 census** (scratch; the general twin-free form: a pure-S normal-form occurrence marked inert, unmarked at
 the head; ≤ 12 positions per term; the three sets of (7); 3,000 head steps). 68,601 runs, **0 held** within the cap;
@@ -2779,9 +2779,9 @@ are two-counter (epoch, countdown) templates over towers of one context (≥ 90 
 - **Why no oracle.** Unlike `exposure_level1` (§37), nothing here builds a stream: certification is any-position
   reduction of the marked term and joining is `twin_fill_joinable`. No `HnfOracle`, no `TopTerm`.
 
-**(3) C32-deep restated** (the twin form). For a marked `C` with `NoHnf (fill C twin₁)`, exactly one of
+**(3) C32-deep restated** (the twin form). For a marked `C` with `NoHnf (fill C twin₁)`, one of
 (a) `Certified C` (then `fill C twin₁ ~ fill C twin₂`, proved), or (b) some peel branch exposes the residual at a
-normal form as E0/E1/E2 (then distinct normal forms at a finite peel depth: not convertible, INFs differ).
+normal form as E0/E1/E2 (then distinct normal forms at a finite peel depth: not convertible, INFs differ). The two branches are exclusive; that one of them holds is the conjecture.
 `Latent` is a sufficient condition for (a), not a characterisation.
 
 **(4) The general form is refuted** (K11 §1; **paper, hand invariants; scratch-checked** — not a theorem). For any
@@ -2812,13 +2812,13 @@ certified nor exposed by search [M]. Candidate 1: `C = S S S (S (S (S □))) (S 
 - **INF(t₁) = INF(t₂): unproved.** [M] equal to item level 7 (width 4) and binary depth 8, no twin head or bare twin,
   under an empirical permanence criterion (V12 §3); [H] Invariant J (K11 §3.3: with `T = S (S S)`, `Q_k = T^k Q_0`,
   every bare block is the 1st argument of a Q-headed spine; head steps only, transient states not written out).
-- **C30.** C30 has a counterexample candidate: non-convertibility proved (Python-checked certificate, Lean port
-  pending), INF equality unproved. If INF equality is proved, C30 is false and the route "RTA #97 = C30 + W3" (§2,
+- **C30.** C30 has a counterexample candidate: non-convertibility Python-checked (automaton certificate; Lean port
+  pending), INF equality unproved. If INF equality is proved (with `NoHnf` of both terms, currently measured only), C30 is false and the route "RTA #97 = C30 + W3" (§2,
   where C30 is "C3"; §35) dies; RTA #97 itself (the word problem for S) remains open.
 - **C32 (twin form).** (a) fails for candidate 1: `twin_certified_joinable` gives `Certified C → Joinable t₁ t₂`, so
   `¬ Certified C` follows from the Python-checked non-joinability — a theorem modulo that certificate only. (b)
   (non-exposure) is the INF-equality side: Invariant J [H], and it would follow from INF equality (exposure gives
-  distinct INFs). Candidate 1 refutes C32 (twin form) once non-exposure is proved; until then C32 is live, under direct
+  distinct INFs). Candidate 1 refutes C32 (twin form) once non-exposure is proved (the same open fact as INF equality, not a second one); until then C32 is live, under direct
   threat.
 
 **(6) The latent probe** ([M]; `stage445_latent.py` mirrors `latent` and `Certified`; 40 levels, 3,000 head steps,
@@ -2836,7 +2836,7 @@ Latent equals J10's 764 / 435 exactly (latent at level 1: 224, level 2: 486). 55
 J10's 66 hard terms; 17 of the 66 have a decided run, which J10's single representative run could not see); no J10
 verdict is contradicted. Caveats: a verdict at level `l > 1` concerns the level-`l` node, and its link to the root
 through the peel is assumed; "exposed" is an upper bound (Stage 444's hnf-exposure). K11 §4 on J10's 66: 8 decided at
-levels 41–43; 9 follow two-tower templates of #6321's type; 49 other shapes. Peak RSS ≤ 139 MB per chunk, tests 45 MB.
+levels 41–43; 9 follow two-tower templates of #6321's type; 49 other shapes. Peak RSS ≤ 139 MB per chunk; the test file (8 tests) 45 MB.
 
 **(7) Next stages (recorded 2026-12-04; replaces §37 (8)).**
 - **Stage 446**: the Lean port of the automaton certificate (`¬ Joinable t₁ t₂` by `decide` over a checked closure),
@@ -2845,7 +2845,7 @@ levels 41–43; 9 follow two-tower templates of #6321's type; 49 other shapes. P
 - Then the hard residue (55 all-hard terms; #6321's sibling family `F = S Y (S (S S))`) and the `round:Whead` /
   `slots:noH` engine families; the H8 13-leaf run on lefford. Deprioritised as before (`Layer2Slots.of_conv`,
   `EWitness.pre`, the 13-leaf `y`-census).
-RTA #97, C30, C31, C32 (twin form) and C32-deep (twin form) remain open; the general form of C32-deep is refuted (paper).
+RTA #97, C30, C31, C32 (twin form) and C32-deep (twin form) remain open; the general form of C32-deep is refuted on paper (hand invariants, scratch-checked; not machine-checked).
 
 **Footprint.** `Universality/Latent.lean` (new); root import; `Audit.lean` (Stage 445 block); probe
 `probes/stage445_latent.py`, `test_stage445_latent.py`, `stage445_latent.out`; the J10, K11 and V12 reports and the

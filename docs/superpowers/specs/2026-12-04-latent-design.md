@@ -64,7 +64,7 @@ latent prune.
 
 - No proof of C32-deep, C32 or C30. `Latent` is a sufficient condition for certification, not a characterisation.
 - No change to existing modules beyond the root import and Audit.
-- No claim that #6321 is a counterexample. A separate scratch pass (deeper peel-tree search, twin planting) decides it.
+- No claim that #6321 is a counterexample. A separate scratch pass (deeper peel-tree search, twin planting) decides it. (Superseded by K11: the general form is refuted on paper, hand invariants, not machine-checked.)
 
 ## Constraints
 

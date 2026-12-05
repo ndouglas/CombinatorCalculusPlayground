@@ -10537,7 +10537,7 @@ and §7.6 "infinite normal forms" (downloaded from the author's page; `scratchpa
    pair of no-hnf terms (hnf pairs peel to smaller pairs; normalizing pairs compare nf's). Consequence if C30 holds, with
    head normalization decidable (Waldmann WST 1999, title only — text not obtained): THE WORD PROBLEM FOR S IS DECIDABLE
    (parallel semi-decisions: joinability search vs. finite-depth INF difference). RTA #97 = C30 + W3.
-   (Stage 445: C30 has a counterexample candidate — non-convertibility proved (Python-checked certificate, Lean port
+   (Stage 445: C30 has a counterexample candidate — non-convertibility Python-checked (automaton certificate; Lean port
    pending), INF equality unproved; see the Stage 445 entry.)
  · EVIDENCE (probes `stage413_inf.py`, `stage413_par.py` on lefford, `stage413_unknowns.py`, `stage413_full.py`):
    exhaustive over closed S-terms. ≤ 9 leaves: 319 divergent, 225 INF_4 classes, 176 INF-equal pairs, ALL joined (but
@@ -11446,9 +11446,9 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    *Why no oracle:* certification is any-position reduction of the marked term, lifted by `CSteps.fill`, and joining
    is `twin_fill_joinable`; no stream, no head normalisation, no top termination is involved.
  · **C32-DEEP RESTATED** (the twin form; replaces Stage 444's wording). For a marked context `C` with
-   `NoHnf (fill C twin₁)`, exactly one of: **(a)** `C` is certified (`Certified C`; then the fillings join,
+   `NoHnf (fill C twin₁)`, one of: **(a)** `C` is certified (`Certified C`; then the fillings join,
    `twin_certified_joinable`), or **(b)** some peel branch exposes the residual at a normal form (E0/E1/E2; then the
-   fillings have distinct normal forms at a finite peel depth, are not convertible, and their INFs differ).
+   fillings have distinct normal forms at a finite peel depth, are not convertible, and their INFs differ). The branches are exclusive; that one of them holds is the conjecture.
    - DROPPED: Stage 444's "along some peel path absorbed or exposed" — one absorbed branch says nothing about the
      others, so for the twin form it is vacuous (J10 §B).
    - The canonical recursion can be INFINITE and the context still certified: h8 #1472 `S (S S (S S)) S (S S S)`, y = S
@@ -11474,8 +11474,8 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    - **INF(t₁) = INF(t₂): UNPROVED.** Measured equal to item level 7 (width 4) and binary depth 8, no twin head or bare
      twin [M V12 §3, empirical permanence criterion]; K11 Invariant J [H, head steps only, transient states not written
      out] says no peel branch exposes the twin; the copies "sink one level per level" [M].
-   - **C30 status:** **C30 has a counterexample candidate: non-convertibility proved (Python-checked certificate, Lean
-     port pending), INF equality unproved.** If INF equality is proved, C30 is false, and the route "RTA #97 = C30 + W3"
+   - **C30 status:** **C30 has a counterexample candidate: non-convertibility Python-checked (automaton certificate; Lean
+     port pending), INF equality unproved.** If INF equality is proved (with `NoHnf` of both terms, currently measured only), C30 is false, and the route "RTA #97 = C30 + W3"
      (Stage 413) dies. RTA #97 itself remains OPEN.
    - **C32 (twin form) on candidate 1.** (a) fails: by `twin_certified_joinable`, `Certified C → Joinable t₁ t₂`, so
      the Python-checked non-joinability gives `¬ Certified C` — a theorem modulo the Python certificate only. (b), non-

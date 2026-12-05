@@ -9985,7 +9985,7 @@ separation stands; `stage425_pairs16w40_4m.out`).
   Stage 444's C32-deep), notes §38 (pointers in §37 (5), (8)), STATUS, spec Status, `probes/prototypes/stage445/README.md`.
   Wording: **C32-deep (twin form)** = (a) certified or (b) exposed at a normal form on some peel branch; the general
   form is refuted (paper, hand invariants; scratch-checked) and retired; **C30 has a counterexample candidate:
-  non-convertibility proved (Python-checked certificate, Lean port pending), INF equality unproved**; candidate 1 is
+  non-convertibility Python-checked (automaton certificate; Lean port pending), INF equality unproved**; candidate 1 is
   not certified (theorem modulo the certificate, via `twin_certified_joinable`) and refutes C32 (twin form) once
   non-exposure (the INF-equality side) is proved. The V12 rerun is `python3 -B check.py aut_K4.pkl` from `v12/`
   (`-I` drops the script directory, so the `sk` import fails).
