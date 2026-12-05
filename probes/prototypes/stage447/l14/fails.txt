@@ -1,0 +1,45 @@
+S (S (S (S (S S) S S S S))) | S (S (S (S (S S S (S S)) S S))) | fail7
+S (S (S (S (S S) S S S S))) | S (S (S (S (S (S S) S S) S S))) | fail9
+S (S (S (S (S S) S S S S))) | S (S (S (S S S (S S S) S S))) | fail10
+S (S (S (S (S S) S S S S))) | S (S (S (S (S S) (S S) S S S))) | fail12
+S (S (S (S (S S) S S S S))) | S (S (S (S S S (S S) S (S S)))) | fail20
+S (S (S (S (S S) S S S S))) | S (S (S (S (S S) S S S (S S)))) | fail22
+S (S (S (S S S (S S) S S))) | S (S (S (S (S (S (S S S))) S S))) | fail26
+S (S (S (S S S (S S) S S))) | S (S (S (S (S S S (S S)) S S))) | fail29
+S (S (S (S S S (S S) S S))) | S (S (S (S (S (S S) S S) S S))) | fail31
+S (S (S (S S S (S S) S S))) | S (S (S (S S S (S S S) S S))) | fail32
+S (S (S (S S S (S S) S S))) | S (S (S (S (S (S S S)) S (S S)))) | fail39
+S (S (S (S S S (S S) S S))) | S (S (S (S S S (S S) S (S S)))) | fail42
+S (S (S (S S S (S S) S S))) | S (S (S (S (S S) S S S (S S)))) | fail44
+S (S (S (S (S (S S)) S (S S) S))) | S (S (S (S (S (S S) S S) S S))) | fail52
+S (S (S (S (S (S S)) S (S S) S))) | S (S (S (S (S S) (S S) S S S))) | fail55
+S (S (S (S (S (S (S S S))) S S))) | S (S (S (S (S S S (S S)) S S))) | fail71
+S (S (S (S (S (S (S S S))) S S))) | S (S (S (S (S (S S) S S) S S))) | fail73
+S (S (S (S (S (S (S S S))) S S))) | S (S (S (S S S (S S) S (S S)))) | fail84
+S (S (S (S (S (S (S S S))) S S))) | S (S (S (S (S S) S S S (S S)))) | fail86
+S (S (S (S (S (S S) (S S)) S S))) | S (S (S (S (S (S S) S S) S S))) | fail112
+S (S (S (S (S (S S) (S S)) S S))) | S (S (S (S (S S) (S (S S)) S S))) | fail113
+S (S (S (S (S (S S) (S S)) S S))) | S (S (S (S (S S) S S S (S S)))) | fail124
+S (S (S (S (S S S (S S)) S S))) | S (S (S (S S S (S S S) S S))) | fail130
+S (S (S (S (S S S (S S)) S S))) | S (S (S (S (S S S) S (S (S S))))) | fail133
+S (S (S (S (S S S (S S)) S S))) | S (S (S (S (S (S S S)) S (S S)))) | fail137
+S (S (S (S (S (S (S S)) S) S S))) | S (S (S (S (S S) (S (S S)) S S))) | fail145
+S (S (S (S (S (S (S S)) S) S S))) | S (S (S (S (S S) (S S) S S S))) | fail148
+S (S (S (S (S (S S) S S) S S))) | S (S (S (S (S S) (S (S S)) S S))) | fail160
+S (S (S (S (S (S S) S S) S S))) | S (S (S (S (S (S (S S))) S S S))) | fail162
+S (S (S (S (S (S S) S S) S S))) | S (S (S (S (S S) (S S) S S S))) | fail163
+S (S (S (S (S (S S) S S) S S))) | S (S (S (S (S S) (S S) S (S S)))) | fail170
+S (S (S (S (S (S S) S S) S S))) | S (S (S (S (S S) S (S (S S)) S))) | fail174
+S (S (S (S (S S) (S (S S)) S S))) | S (S (S (S (S S) (S S) S S S))) | fail177
+S (S (S (S (S S) (S (S S)) S S))) | S (S (S (S (S (S S) S) S (S S)))) | fail183
+S (S (S (S (S S) (S (S S)) S S))) | S (S (S (S (S S) (S S) S (S S)))) | fail184
+S (S (S (S (S S) (S (S S)) S S))) | S (S (S (S (S S) S S S (S S)))) | fail187
+S (S (S (S (S (S (S S))) S S S))) | S (S (S (S (S S) (S S) S S S))) | fail204
+S (S (S (S (S S) (S S) S S S))) | S (S (S (S (S S) S (S S) (S S)))) | fail221
+S (S (S (S (S S) (S S) S S S))) | S (S (S (S (S S) (S S) S (S S)))) | fail224
+S (S (S (S (S S) (S S) S S S))) | S (S (S (S (S (S S)) S S (S S)))) | fail226
+S (S (S (S (S S) (S S) S S S))) | S (S (S (S (S S) S S S (S S)))) | fail227
+S (S (S (S (S S) (S S) S S S))) | S (S (S (S (S S) S (S (S S)) S))) | fail230
+S (S (S (S (S S S) S (S (S S))))) | S (S (S (S S S (S S) S (S S)))) | fail237
+S (S (S (S (S (S S S)) S (S S)))) | S (S (S (S S S (S S) S (S S)))) | fail273
+S (S (S (S (S S) (S S) S (S S)))) | S (S (S (S (S S) S S S (S S)))) | fail288

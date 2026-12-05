@@ -1,0 +1,147 @@
+(S (S (S S) S) (S S S)) | (S (S S (S S S)) (S (S S S) S)) | P1:unapplied
+(S (S (S (S S) S) (S S S))) | (S (S (S S (S S S)) (S (S S S) S))) | P1:unapplied
+((S (S (S S) S) (S S S)) S) | ((S (S S (S S S)) (S (S S S) S)) S) | P1:applied
+((S (S (S S) S) (S S S)) (S (S (S S) S) (S S S))) | ((S (S S (S S S)) (S (S S S) S)) (S (S S (S S S)) (S (S S S) S))) | P1:unapplied
+(S (S (S (S (S S) S) (S S S)))) | (S (S (S (S S (S S S)) (S (S S S) S)))) | P1:unapplied
+(S ((S (S (S S) S) (S S S)) S)) | (S ((S (S S (S S S)) (S (S S S) S)) S)) | P1:applied
+(S ((S (S (S S) S) (S S S)) (S (S (S S) S) (S S S)))) | (S ((S (S S (S S S)) (S (S S S) S)) (S (S S (S S S)) (S (S S S) S)))) | P1:unapplied
+((S (S (S S) S) (S S S)) (S S)) | ((S (S S (S S S)) (S (S S S) S)) (S S)) | P1:applied
+((S (S (S S) S) (S S S)) (S (S (S (S S) S) (S S S)))) | ((S (S S (S S S)) (S (S S S) S)) (S (S (S S (S S S)) (S (S S S) S)))) | P1:unapplied
+((S (S (S S) S) (S S S)) ((S (S (S S) S) (S S S)) S)) | ((S (S S (S S S)) (S (S S S) S)) ((S (S S (S S S)) (S (S S S) S)) S)) | P1:applied
+((S (S (S S) S) (S S S)) ((S (S (S S) S) (S S S)) (S (S (S S) S) (S S S)))) | ((S (S S (S S S)) (S (S S S) S)) ((S (S S (S S S)) (S (S S S) S)) (S (S S (S S S)) (S (S S S) S)))) | P1:unapplied
+((S S) (S (S (S S) S) (S S S))) | ((S S) (S (S S (S S S)) (S (S S S) S))) | P1:unapplied
+((S (S (S (S S) S) (S S S))) S) | ((S (S (S S (S S S)) (S (S S S) S))) S) | P1:unapplied
+((S (S (S (S S) S) (S S S))) (S (S (S S) S) (S S S))) | ((S (S (S S (S S S)) (S (S S S) S))) (S (S S (S S S)) (S (S S S) S))) | P1:unapplied
+(((S (S (S S) S) (S S S)) S) S) | (((S (S S (S S S)) (S (S S S) S)) S) S) | P1:applied
+(((S (S (S S) S) (S S S)) S) (S (S (S S) S) (S S S))) | (((S (S S (S S S)) (S (S S S) S)) S) (S (S S (S S S)) (S (S S S) S))) | P1:unapplied
+(((S (S (S S) S) (S S S)) (S (S (S S) S) (S S S))) S) | (((S (S S (S S S)) (S (S S S) S)) (S (S S (S S S)) (S (S S S) S))) S) | P1:unapplied
+(((S (S (S S) S) (S S S)) (S (S (S S) S) (S S S))) (S (S (S S) S) (S S S))) | (((S (S S (S S S)) (S (S S S) S)) (S (S S (S S S)) (S (S S S) S))) (S (S S (S S S)) (S (S S S) S))) | P1:unapplied
+(S (S (S (S (S (S S) S) (S S S))))) | (S (S (S (S (S S (S S S)) (S (S S S) S))))) | P1:unapplied
+(S (S ((S (S (S S) S) (S S S)) S))) | (S (S ((S (S S (S S S)) (S (S S S) S)) S))) | P1:applied
+(S (S ((S (S (S S) S) (S S S)) (S (S (S S) S) (S S S))))) | (S (S ((S (S S (S S S)) (S (S S S) S)) (S (S S (S S S)) (S (S S S) S))))) | P1:unapplied
+(S ((S (S (S S) S) (S S S)) (S S))) | (S ((S (S S (S S S)) (S (S S S) S)) (S S))) | P1:applied
+(S ((S (S (S S) S) (S S S)) (S (S (S (S S) S) (S S S))))) | (S ((S (S S (S S S)) (S (S S S) S)) (S (S (S S (S S S)) (S (S S S) S))))) | P1:unapplied
+(S ((S (S (S S) S) (S S S)) ((S (S (S S) S) (S S S)) S))) | (S ((S (S S (S S S)) (S (S S S) S)) ((S (S S (S S S)) (S (S S S) S)) S))) | P1:applied
+(S ((S (S (S S) S) (S S S)) ((S (S (S S) S) (S S S)) (S (S (S S) S) (S S S))))) | (S ((S (S S (S S S)) (S (S S S) S)) ((S (S S (S S S)) (S (S S S) S)) (S (S S (S S S)) (S (S S S) S))))) | P1:unapplied
+(S ((S S) (S (S (S S) S) (S S S)))) | (S ((S S) (S (S S (S S S)) (S (S S S) S)))) | P1:unapplied
+(S ((S (S (S (S S) S) (S S S))) S)) | (S ((S (S (S S (S S S)) (S (S S S) S))) S)) | P1:unapplied
+(S ((S (S (S (S S) S) (S S S))) (S (S (S S) S) (S S S)))) | (S ((S (S (S S (S S S)) (S (S S S) S))) (S (S S (S S S)) (S (S S S) S)))) | P1:unapplied
+(S (((S (S (S S) S) (S S S)) S) S)) | (S (((S (S S (S S S)) (S (S S S) S)) S) S)) | P1:applied
+(S (((S (S (S S) S) (S S S)) S) (S (S (S S) S) (S S S)))) | (S (((S (S S (S S S)) (S (S S S) S)) S) (S (S S (S S S)) (S (S S S) S)))) | P1:unapplied
+(S (((S (S (S S) S) (S S S)) (S (S (S S) S) (S S S))) S)) | (S (((S (S S (S S S)) (S (S S S) S)) (S (S S (S S S)) (S (S S S) S))) S)) | P1:unapplied
+(S (((S (S (S S) S) (S S S)) (S (S (S S) S) (S S S))) (S (S (S S) S) (S S S)))) | (S (((S (S S (S S S)) (S (S S S) S)) (S (S S (S S S)) (S (S S S) S))) (S (S S (S S S)) (S (S S S) S)))) | P1:unapplied
+((S (S (S S) S) (S S S)) (S (S S))) | ((S (S S (S S S)) (S (S S S) S)) (S (S S))) | P1:applied
+((S (S (S S) S) (S S S)) (S (S (S (S (S S) S) (S S S))))) | ((S (S S (S S S)) (S (S S S) S)) (S (S (S (S S (S S S)) (S (S S S) S))))) | P1:unapplied
+((S (S (S S) S) (S S S)) (S ((S (S (S S) S) (S S S)) S))) | ((S (S S (S S S)) (S (S S S) S)) (S ((S (S S (S S S)) (S (S S S) S)) S))) | P1:applied
+((S (S (S S) S) (S S S)) (S ((S (S (S S) S) (S S S)) (S (S (S S) S) (S S S))))) | ((S (S S (S S S)) (S (S S S) S)) (S ((S (S S (S S S)) (S (S S S) S)) (S (S S (S S S)) (S (S S S) S))))) | P1:unapplied
+((S (S (S S) S) (S S S)) ((S (S (S S) S) (S S S)) (S S))) | ((S (S S (S S S)) (S (S S S) S)) ((S (S S (S S S)) (S (S S S) S)) (S S))) | P1:applied
+((S (S (S S) S) (S S S)) ((S (S (S S) S) (S S S)) (S (S (S (S S) S) (S S S))))) | ((S (S S (S S S)) (S (S S S) S)) ((S (S S (S S S)) (S (S S S) S)) (S (S (S S (S S S)) (S (S S S) S))))) | P1:unapplied
+((S (S (S S) S) (S S S)) ((S (S (S S) S) (S S S)) ((S (S (S S) S) (S S S)) S))) | ((S (S S (S S S)) (S (S S S) S)) ((S (S S (S S S)) (S (S S S) S)) ((S (S S (S S S)) (S (S S S) S)) S))) | P1:applied
+((S (S (S S) S) (S S S)) ((S (S (S S) S) (S S S)) ((S (S (S S) S) (S S S)) (S (S (S S) S) (S S S))))) | ((S (S S (S S S)) (S (S S S) S)) ((S (S S (S S S)) (S (S S S) S)) ((S (S S (S S S)) (S (S S S) S)) (S (S S (S S S)) (S (S S S) S))))) | P1:unapplied
+((S (S (S S) S) (S S S)) ((S S) S)) | ((S (S S (S S S)) (S (S S S) S)) ((S S) S)) | P1:applied
+((S (S (S S) S) (S S S)) ((S S) (S (S (S S) S) (S S S)))) | ((S (S S (S S S)) (S (S S S) S)) ((S S) (S (S S (S S S)) (S (S S S) S)))) | P1:unapplied
+((S (S (S S) S) (S S S)) ((S (S (S (S S) S) (S S S))) S)) | ((S (S S (S S S)) (S (S S S) S)) ((S (S (S S (S S S)) (S (S S S) S))) S)) | P1:unapplied
+((S (S (S S) S) (S S S)) ((S (S (S (S S) S) (S S S))) (S (S (S S) S) (S S S)))) | ((S (S S (S S S)) (S (S S S) S)) ((S (S (S S (S S S)) (S (S S S) S))) (S (S S (S S S)) (S (S S S) S)))) | P1:unapplied
+((S (S (S S) S) (S S S)) (((S (S (S S) S) (S S S)) S) S)) | ((S (S S (S S S)) (S (S S S) S)) (((S (S S (S S S)) (S (S S S) S)) S) S)) | P1:applied
+((S (S (S S) S) (S S S)) (((S (S (S S) S) (S S S)) S) (S (S (S S) S) (S S S)))) | ((S (S S (S S S)) (S (S S S) S)) (((S (S S (S S S)) (S (S S S) S)) S) (S (S S (S S S)) (S (S S S) S)))) | P1:unapplied
+((S (S (S S) S) (S S S)) (((S (S (S S) S) (S S S)) (S (S (S S) S) (S S S))) S)) | ((S (S S (S S S)) (S (S S S) S)) (((S (S S (S S S)) (S (S S S) S)) (S (S S (S S S)) (S (S S S) S))) S)) | P1:unapplied
+((S (S (S S) S) (S S S)) (((S (S (S S) S) (S S S)) (S (S (S S) S) (S S S))) (S (S (S S) S) (S S S)))) | ((S (S S (S S S)) (S (S S S) S)) (((S (S S (S S S)) (S (S S S) S)) (S (S S (S S S)) (S (S S S) S))) (S (S S (S S S)) (S (S S S) S)))) | P1:unapplied
+((S S) (S (S (S (S S) S) (S S S)))) | ((S S) (S (S (S S (S S S)) (S (S S S) S)))) | P1:unapplied
+((S S) ((S (S (S S) S) (S S S)) S)) | ((S S) ((S (S S (S S S)) (S (S S S) S)) S)) | P1:applied
+((S S) ((S (S (S S) S) (S S S)) (S (S (S S) S) (S S S)))) | ((S S) ((S (S S (S S S)) (S (S S S) S)) (S (S S (S S S)) (S (S S S) S)))) | P1:unapplied
+((S (S (S (S S) S) (S S S))) (S S)) | ((S (S (S S (S S S)) (S (S S S) S))) (S S)) | P1:unapplied
+((S (S (S (S S) S) (S S S))) (S (S (S (S S) S) (S S S)))) | ((S (S (S S (S S S)) (S (S S S) S))) (S (S (S S (S S S)) (S (S S S) S)))) | P1:unapplied
+((S (S (S (S S) S) (S S S))) ((S (S (S S) S) (S S S)) S)) | ((S (S (S S (S S S)) (S (S S S) S))) ((S (S S (S S S)) (S (S S S) S)) S)) | P1:unapplied
+((S (S (S (S S) S) (S S S))) ((S (S (S S) S) (S S S)) (S (S (S S) S) (S S S)))) | ((S (S (S S (S S S)) (S (S S S) S))) ((S (S S (S S S)) (S (S S S) S)) (S (S S (S S S)) (S (S S S) S)))) | P1:unapplied
+(((S (S (S S) S) (S S S)) S) (S S)) | (((S (S S (S S S)) (S (S S S) S)) S) (S S)) | P1:applied
+(((S (S (S S) S) (S S S)) S) (S (S (S (S S) S) (S S S)))) | (((S (S S (S S S)) (S (S S S) S)) S) (S (S (S S (S S S)) (S (S S S) S)))) | P1:unapplied
+(((S (S (S S) S) (S S S)) S) ((S (S (S S) S) (S S S)) S)) | (((S (S S (S S S)) (S (S S S) S)) S) ((S (S S (S S S)) (S (S S S) S)) S)) | P1:applied
+(((S (S (S S) S) (S S S)) S) ((S (S (S S) S) (S S S)) (S (S (S S) S) (S S S)))) | (((S (S S (S S S)) (S (S S S) S)) S) ((S (S S (S S S)) (S (S S S) S)) (S (S S (S S S)) (S (S S S) S)))) | P1:unapplied
+(((S (S (S S) S) (S S S)) (S (S (S S) S) (S S S))) (S S)) | (((S (S S (S S S)) (S (S S S) S)) (S (S S (S S S)) (S (S S S) S))) (S S)) | P1:unapplied
+(((S (S (S S) S) (S S S)) (S (S (S S) S) (S S S))) (S (S (S (S S) S) (S S S)))) | (((S (S S (S S S)) (S (S S S) S)) (S (S S (S S S)) (S (S S S) S))) (S (S (S S (S S S)) (S (S S S) S)))) | P1:unapplied
+(((S (S (S S) S) (S S S)) (S (S (S S) S) (S S S))) ((S (S (S S) S) (S S S)) S)) | (((S (S S (S S S)) (S (S S S) S)) (S (S S (S S S)) (S (S S S) S))) ((S (S S (S S S)) (S (S S S) S)) S)) | P1:unapplied
+(((S (S (S S) S) (S S S)) (S (S (S S) S) (S S S))) ((S (S (S S) S) (S S S)) (S (S (S S) S) (S S S)))) | (((S (S S (S S S)) (S (S S S) S)) (S (S S (S S S)) (S (S S S) S))) ((S (S S (S S S)) (S (S S S) S)) (S (S S (S S S)) (S (S S S) S)))) | P1:unapplied
+((S (S S)) (S (S (S S) S) (S S S))) | ((S (S S)) (S (S S (S S S)) (S (S S S) S))) | P1:unapplied
+((S (S (S (S (S S) S) (S S S)))) S) | ((S (S (S (S S (S S S)) (S (S S S) S)))) S) | P1:unapplied
+((S (S (S (S (S S) S) (S S S)))) (S (S (S S) S) (S S S))) | ((S (S (S (S S (S S S)) (S (S S S) S)))) (S (S S (S S S)) (S (S S S) S))) | P1:unapplied
+((S ((S (S (S S) S) (S S S)) S)) S) | ((S ((S (S S (S S S)) (S (S S S) S)) S)) S) | P1:applied
+((S ((S (S (S S) S) (S S S)) S)) (S (S (S S) S) (S S S))) | ((S ((S (S S (S S S)) (S (S S S) S)) S)) (S (S S (S S S)) (S (S S S) S))) | P1:unapplied
+((S ((S (S (S S) S) (S S S)) (S (S (S S) S) (S S S)))) S) | ((S ((S (S S (S S S)) (S (S S S) S)) (S (S S (S S S)) (S (S S S) S)))) S) | P1:unapplied
+((S ((S (S (S S) S) (S S S)) (S (S (S S) S) (S S S)))) (S (S (S S) S) (S S S))) | ((S ((S (S S (S S S)) (S (S S S) S)) (S (S S (S S S)) (S (S S S) S)))) (S (S S (S S S)) (S (S S S) S))) | P1:unapplied
+(((S (S (S S) S) (S S S)) (S S)) S) | (((S (S S (S S S)) (S (S S S) S)) (S S)) S) | P1:applied
+(((S (S (S S) S) (S S S)) (S S)) (S (S (S S) S) (S S S))) | (((S (S S (S S S)) (S (S S S) S)) (S S)) (S (S S (S S S)) (S (S S S) S))) | P1:unapplied
+(((S (S (S S) S) (S S S)) (S (S (S (S S) S) (S S S)))) S) | (((S (S S (S S S)) (S (S S S) S)) (S (S (S S (S S S)) (S (S S S) S)))) S) | P1:unapplied
+(((S (S (S S) S) (S S S)) (S (S (S (S S) S) (S S S)))) (S (S (S S) S) (S S S))) | (((S (S S (S S S)) (S (S S S) S)) (S (S (S S (S S S)) (S (S S S) S)))) (S (S S (S S S)) (S (S S S) S))) | P1:unapplied
+(((S (S (S S) S) (S S S)) ((S (S (S S) S) (S S S)) S)) S) | (((S (S S (S S S)) (S (S S S) S)) ((S (S S (S S S)) (S (S S S) S)) S)) S) | P1:applied
+(((S (S (S S) S) (S S S)) ((S (S (S S) S) (S S S)) S)) (S (S (S S) S) (S S S))) | (((S (S S (S S S)) (S (S S S) S)) ((S (S S (S S S)) (S (S S S) S)) S)) (S (S S (S S S)) (S (S S S) S))) | P1:unapplied
+(((S (S (S S) S) (S S S)) ((S (S (S S) S) (S S S)) (S (S (S S) S) (S S S)))) S) | (((S (S S (S S S)) (S (S S S) S)) ((S (S S (S S S)) (S (S S S) S)) (S (S S (S S S)) (S (S S S) S)))) S) | P1:unapplied
+(((S (S (S S) S) (S S S)) ((S (S (S S) S) (S S S)) (S (S (S S) S) (S S S)))) (S (S (S S) S) (S S S))) | (((S (S S (S S S)) (S (S S S) S)) ((S (S S (S S S)) (S (S S S) S)) (S (S S (S S S)) (S (S S S) S)))) (S (S S (S S S)) (S (S S S) S))) | P1:unapplied
+(((S S) S) (S (S (S S) S) (S S S))) | (((S S) S) (S (S S (S S S)) (S (S S S) S))) | P1:unapplied
+(((S S) (S (S (S S) S) (S S S))) S) | (((S S) (S (S S (S S S)) (S (S S S) S))) S) | P1:unapplied
+(((S S) (S (S (S S) S) (S S S))) (S (S (S S) S) (S S S))) | (((S S) (S (S S (S S S)) (S (S S S) S))) (S (S S (S S S)) (S (S S S) S))) | P1:unapplied
+(((S (S (S (S S) S) (S S S))) S) S) | (((S (S (S S (S S S)) (S (S S S) S))) S) S) | P1:unapplied
+(((S (S (S (S S) S) (S S S))) S) (S (S (S S) S) (S S S))) | (((S (S (S S (S S S)) (S (S S S) S))) S) (S (S S (S S S)) (S (S S S) S))) | P1:unapplied
+(((S (S (S (S S) S) (S S S))) (S (S (S S) S) (S S S))) S) | (((S (S (S S (S S S)) (S (S S S) S))) (S (S S (S S S)) (S (S S S) S))) S) | P1:unapplied
+(((S (S (S (S S) S) (S S S))) (S (S (S S) S) (S S S))) (S (S (S S) S) (S S S))) | (((S (S (S S (S S S)) (S (S S S) S))) (S (S S (S S S)) (S (S S S) S))) (S (S S (S S S)) (S (S S S) S))) | P1:unapplied
+((((S (S (S S) S) (S S S)) S) S) S) | ((((S (S S (S S S)) (S (S S S) S)) S) S) S) | P1:applied
+((((S (S (S S) S) (S S S)) S) S) (S (S (S S) S) (S S S))) | ((((S (S S (S S S)) (S (S S S) S)) S) S) (S (S S (S S S)) (S (S S S) S))) | P1:unapplied
+((((S (S (S S) S) (S S S)) S) (S (S (S S) S) (S S S))) S) | ((((S (S S (S S S)) (S (S S S) S)) S) (S (S S (S S S)) (S (S S S) S))) S) | P1:unapplied
+((((S (S (S S) S) (S S S)) S) (S (S (S S) S) (S S S))) (S (S (S S) S) (S S S))) | ((((S (S S (S S S)) (S (S S S) S)) S) (S (S S (S S S)) (S (S S S) S))) (S (S S (S S S)) (S (S S S) S))) | P1:unapplied
+((((S (S (S S) S) (S S S)) (S (S (S S) S) (S S S))) S) S) | ((((S (S S (S S S)) (S (S S S) S)) (S (S S (S S S)) (S (S S S) S))) S) S) | P1:unapplied
+((((S (S (S S) S) (S S S)) (S (S (S S) S) (S S S))) S) (S (S (S S) S) (S S S))) | ((((S (S S (S S S)) (S (S S S) S)) (S (S S (S S S)) (S (S S S) S))) S) (S (S S (S S S)) (S (S S S) S))) | P1:unapplied
+((((S (S (S S) S) (S S S)) (S (S (S S) S) (S S S))) (S (S (S S) S) (S S S))) S) | ((((S (S S (S S S)) (S (S S S) S)) (S (S S (S S S)) (S (S S S) S))) (S (S S (S S S)) (S (S S S) S))) S) | P1:unapplied
+((((S (S (S S) S) (S S S)) (S (S (S S) S) (S S S))) (S (S (S S) S) (S S S))) (S (S (S S) S) (S S S))) | ((((S (S S (S S S)) (S (S S S) S)) (S (S S (S S S)) (S (S S S) S))) (S (S S (S S S)) (S (S S S) S))) (S (S S (S S S)) (S (S S S) S))) | P1:unapplied
+(S (S (S S) S) (S (S S) S)) | (S (S S (S (S S) S)) (S (S S (S S)) S)) | P2:unapplied
+(S (S (S (S S) S) (S (S S) S))) | (S (S (S S (S (S S) S)) (S (S S (S S)) S))) | P2:unapplied
+((S (S (S S) S) (S (S S) S)) S) | ((S (S S (S (S S) S)) (S (S S (S S)) S)) S) | P2:applied
+((S (S (S S) S) (S (S S) S)) (S (S (S S) S) (S (S S) S))) | ((S (S S (S (S S) S)) (S (S S (S S)) S)) (S (S S (S (S S) S)) (S (S S (S S)) S))) | P2:unapplied
+(S (S (S (S (S S) S) (S (S S) S)))) | (S (S (S (S S (S (S S) S)) (S (S S (S S)) S)))) | P2:unapplied
+(S ((S (S (S S) S) (S (S S) S)) S)) | (S ((S (S S (S (S S) S)) (S (S S (S S)) S)) S)) | P2:applied
+(S ((S (S (S S) S) (S (S S) S)) (S (S (S S) S) (S (S S) S)))) | (S ((S (S S (S (S S) S)) (S (S S (S S)) S)) (S (S S (S (S S) S)) (S (S S (S S)) S)))) | P2:unapplied
+((S (S (S S) S) (S (S S) S)) (S S)) | ((S (S S (S (S S) S)) (S (S S (S S)) S)) (S S)) | P2:applied
+((S (S (S S) S) (S (S S) S)) (S (S (S (S S) S) (S (S S) S)))) | ((S (S S (S (S S) S)) (S (S S (S S)) S)) (S (S (S S (S (S S) S)) (S (S S (S S)) S)))) | P2:unapplied
+((S (S (S S) S) (S (S S) S)) ((S (S (S S) S) (S (S S) S)) S)) | ((S (S S (S (S S) S)) (S (S S (S S)) S)) ((S (S S (S (S S) S)) (S (S S (S S)) S)) S)) | P2:applied
+((S (S (S S) S) (S (S S) S)) ((S (S (S S) S) (S (S S) S)) (S (S (S S) S) (S (S S) S)))) | ((S (S S (S (S S) S)) (S (S S (S S)) S)) ((S (S S (S (S S) S)) (S (S S (S S)) S)) (S (S S (S (S S) S)) (S (S S (S S)) S)))) | P2:unapplied
+((S S) (S (S (S S) S) (S (S S) S))) | ((S S) (S (S S (S (S S) S)) (S (S S (S S)) S))) | P2:unapplied
+((S (S (S (S S) S) (S (S S) S))) S) | ((S (S (S S (S (S S) S)) (S (S S (S S)) S))) S) | P2:unapplied
+((S (S (S (S S) S) (S (S S) S))) (S (S (S S) S) (S (S S) S))) | ((S (S (S S (S (S S) S)) (S (S S (S S)) S))) (S (S S (S (S S) S)) (S (S S (S S)) S))) | P2:unapplied
+(((S (S (S S) S) (S (S S) S)) S) S) | (((S (S S (S (S S) S)) (S (S S (S S)) S)) S) S) | P2:applied
+(((S (S (S S) S) (S (S S) S)) S) (S (S (S S) S) (S (S S) S))) | (((S (S S (S (S S) S)) (S (S S (S S)) S)) S) (S (S S (S (S S) S)) (S (S S (S S)) S))) | P2:unapplied
+(((S (S (S S) S) (S (S S) S)) (S (S (S S) S) (S (S S) S))) S) | (((S (S S (S (S S) S)) (S (S S (S S)) S)) (S (S S (S (S S) S)) (S (S S (S S)) S))) S) | P2:unapplied
+(((S (S (S S) S) (S (S S) S)) (S (S (S S) S) (S (S S) S))) (S (S (S S) S) (S (S S) S))) | (((S (S S (S (S S) S)) (S (S S (S S)) S)) (S (S S (S (S S) S)) (S (S S (S S)) S))) (S (S S (S (S S) S)) (S (S S (S S)) S))) | P2:unapplied
+(S (S (S S) (S S)) (S S (S S))) | (S (S (S S) (S S (S S))) (S (S S S) (S S))) | P3:unapplied
+(S (S (S (S S) (S S)) (S S (S S)))) | (S (S (S (S S) (S S (S S))) (S (S S S) (S S)))) | P3:unapplied
+((S (S (S S) (S S)) (S S (S S))) S) | ((S (S (S S) (S S (S S))) (S (S S S) (S S))) S) | P3:applied
+((S (S (S S) (S S)) (S S (S S))) (S (S (S S) (S S)) (S S (S S)))) | ((S (S (S S) (S S (S S))) (S (S S S) (S S))) (S (S (S S) (S S (S S))) (S (S S S) (S S)))) | P3:unapplied
+(S (S (S (S (S S) (S S)) (S S (S S))))) | (S (S (S (S (S S) (S S (S S))) (S (S S S) (S S))))) | P3:unapplied
+(S ((S (S (S S) (S S)) (S S (S S))) S)) | (S ((S (S (S S) (S S (S S))) (S (S S S) (S S))) S)) | P3:applied
+(S ((S (S (S S) (S S)) (S S (S S))) (S (S (S S) (S S)) (S S (S S))))) | (S ((S (S (S S) (S S (S S))) (S (S S S) (S S))) (S (S (S S) (S S (S S))) (S (S S S) (S S))))) | P3:unapplied
+((S (S (S S) (S S)) (S S (S S))) (S S)) | ((S (S (S S) (S S (S S))) (S (S S S) (S S))) (S S)) | P3:applied
+((S (S (S S) (S S)) (S S (S S))) (S (S (S (S S) (S S)) (S S (S S))))) | ((S (S (S S) (S S (S S))) (S (S S S) (S S))) (S (S (S (S S) (S S (S S))) (S (S S S) (S S))))) | P3:unapplied
+((S (S (S S) (S S)) (S S (S S))) ((S (S (S S) (S S)) (S S (S S))) S)) | ((S (S (S S) (S S (S S))) (S (S S S) (S S))) ((S (S (S S) (S S (S S))) (S (S S S) (S S))) S)) | P3:applied
+((S (S (S S) (S S)) (S S (S S))) ((S (S (S S) (S S)) (S S (S S))) (S (S (S S) (S S)) (S S (S S))))) | ((S (S (S S) (S S (S S))) (S (S S S) (S S))) ((S (S (S S) (S S (S S))) (S (S S S) (S S))) (S (S (S S) (S S (S S))) (S (S S S) (S S))))) | P3:unapplied
+((S S) (S (S (S S) (S S)) (S S (S S)))) | ((S S) (S (S (S S) (S S (S S))) (S (S S S) (S S)))) | P3:unapplied
+((S (S (S (S S) (S S)) (S S (S S)))) S) | ((S (S (S (S S) (S S (S S))) (S (S S S) (S S)))) S) | P3:unapplied
+((S (S (S (S S) (S S)) (S S (S S)))) (S (S (S S) (S S)) (S S (S S)))) | ((S (S (S (S S) (S S (S S))) (S (S S S) (S S)))) (S (S (S S) (S S (S S))) (S (S S S) (S S)))) | P3:unapplied
+(((S (S (S S) (S S)) (S S (S S))) S) S) | (((S (S (S S) (S S (S S))) (S (S S S) (S S))) S) S) | P3:applied
+(((S (S (S S) (S S)) (S S (S S))) S) (S (S (S S) (S S)) (S S (S S)))) | (((S (S (S S) (S S (S S))) (S (S S S) (S S))) S) (S (S (S S) (S S (S S))) (S (S S S) (S S)))) | P3:unapplied
+(((S (S (S S) (S S)) (S S (S S))) (S (S (S S) (S S)) (S S (S S)))) S) | (((S (S (S S) (S S (S S))) (S (S S S) (S S))) (S (S (S S) (S S (S S))) (S (S S S) (S S)))) S) | P3:unapplied
+(((S (S (S S) (S S)) (S S (S S))) (S (S (S S) (S S)) (S S (S S)))) (S (S (S S) (S S)) (S S (S S)))) | (((S (S (S S) (S S (S S))) (S (S S S) (S S))) (S (S (S S) (S S (S S))) (S (S S S) (S S)))) (S (S (S S) (S S (S S))) (S (S S S) (S S)))) | P3:unapplied
+(S (S (S (S S)) S) (S (S S) S)) | (S (S (S S (S S)) S) (S (S (S S S)) S)) | P4:unapplied
+(S (S (S (S (S S)) S) (S (S S) S))) | (S (S (S (S S (S S)) S) (S (S (S S S)) S))) | P4:unapplied
+((S (S (S (S S)) S) (S (S S) S)) S) | ((S (S (S S (S S)) S) (S (S (S S S)) S)) S) | P4:applied
+((S (S (S (S S)) S) (S (S S) S)) (S (S (S (S S)) S) (S (S S) S))) | ((S (S (S S (S S)) S) (S (S (S S S)) S)) (S (S (S S (S S)) S) (S (S (S S S)) S))) | P4:unapplied
+(S (S (S (S (S (S S)) S) (S (S S) S)))) | (S (S (S (S (S S (S S)) S) (S (S (S S S)) S)))) | P4:unapplied
+(S ((S (S (S (S S)) S) (S (S S) S)) S)) | (S ((S (S (S S (S S)) S) (S (S (S S S)) S)) S)) | P4:applied
+(S ((S (S (S (S S)) S) (S (S S) S)) (S (S (S (S S)) S) (S (S S) S)))) | (S ((S (S (S S (S S)) S) (S (S (S S S)) S)) (S (S (S S (S S)) S) (S (S (S S S)) S)))) | P4:unapplied
+((S (S (S (S S)) S) (S (S S) S)) (S S)) | ((S (S (S S (S S)) S) (S (S (S S S)) S)) (S S)) | P4:applied
+((S (S (S (S S)) S) (S (S S) S)) (S (S (S (S (S S)) S) (S (S S) S)))) | ((S (S (S S (S S)) S) (S (S (S S S)) S)) (S (S (S (S S (S S)) S) (S (S (S S S)) S)))) | P4:unapplied
+((S (S (S (S S)) S) (S (S S) S)) ((S (S (S (S S)) S) (S (S S) S)) S)) | ((S (S (S S (S S)) S) (S (S (S S S)) S)) ((S (S (S S (S S)) S) (S (S (S S S)) S)) S)) | P4:applied
+((S (S (S (S S)) S) (S (S S) S)) ((S (S (S (S S)) S) (S (S S) S)) (S (S (S (S S)) S) (S (S S) S)))) | ((S (S (S S (S S)) S) (S (S (S S S)) S)) ((S (S (S S (S S)) S) (S (S (S S S)) S)) (S (S (S S (S S)) S) (S (S (S S S)) S)))) | P4:unapplied
+((S S) (S (S (S (S S)) S) (S (S S) S))) | ((S S) (S (S (S S (S S)) S) (S (S (S S S)) S))) | P4:unapplied
+((S (S (S (S (S S)) S) (S (S S) S))) S) | ((S (S (S (S S (S S)) S) (S (S (S S S)) S))) S) | P4:unapplied
+((S (S (S (S (S S)) S) (S (S S) S))) (S (S (S (S S)) S) (S (S S) S))) | ((S (S (S (S S (S S)) S) (S (S (S S S)) S))) (S (S (S S (S S)) S) (S (S (S S S)) S))) | P4:unapplied
+(((S (S (S (S S)) S) (S (S S) S)) S) S) | (((S (S (S S (S S)) S) (S (S (S S S)) S)) S) S) | P4:applied
+(((S (S (S (S S)) S) (S (S S) S)) S) (S (S (S (S S)) S) (S (S S) S))) | (((S (S (S S (S S)) S) (S (S (S S S)) S)) S) (S (S (S S (S S)) S) (S (S (S S S)) S))) | P4:unapplied
+(((S (S (S (S S)) S) (S (S S) S)) (S (S (S (S S)) S) (S (S S) S))) S) | (((S (S (S S (S S)) S) (S (S (S S S)) S)) (S (S (S S (S S)) S) (S (S (S S S)) S))) S) | P4:unapplied
+(((S (S (S (S S)) S) (S (S S) S)) (S (S (S (S S)) S) (S (S S) S))) (S (S (S (S S)) S) (S (S S) S))) | (((S (S (S S (S S)) S) (S (S (S S S)) S)) (S (S (S S (S S)) S) (S (S (S S S)) S))) (S (S (S S (S S)) S) (S (S (S S S)) S))) | P4:unapplied

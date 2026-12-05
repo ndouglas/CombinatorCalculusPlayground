@@ -1,0 +1,318 @@
+S (S (S S S (S (S (S S))) S)) | S (S (S (S S S) S (S (S (S S)))))| refuted413
+S (S (S S S (S (S (S S))) S)) | S (S (S S S (S (S (S S))) (S S)))| refuted413
+S (S (S (S S S) S (S (S (S S))))) | S (S (S S S (S (S (S S))) (S S)))| refuted413
+S (S (S (S (S S) S S S S))) | S (S (S (S (S (S S)) S (S S) S)))| refuted413
+S (S (S (S (S S) S S S S))) | S (S (S (S (S (S (S S S))) S S)))| refuted413
+S (S (S (S (S S) S S S S))) | S (S (S (S (S (S (S S) S)) S S)))| refuted413
+S (S (S (S (S S) S S S S))) | S (S (S (S (S (S S) (S S)) S S)))| refuted413
+S (S (S (S (S S) S S S S))) | S (S (S (S (S S S (S S)) S S)))| refuted413
+S (S (S (S (S S) S S S S))) | S (S (S (S (S (S (S S)) S) S S)))| refuted413
+S (S (S (S (S S) S S S S))) | S (S (S (S (S (S S) S S) S S)))| refuted413
+S (S (S (S (S S) S S S S))) | S (S (S (S S S (S S S) S S)))| refuted413
+S (S (S (S (S S) S S S S))) | S (S (S (S (S (S (S S))) S S S)))| refuted413
+S (S (S (S (S S) S S S S))) | S (S (S (S (S S) (S S) S S S)))| refuted413
+S (S (S (S (S S) S S S S))) | S (S (S (S (S S S) S (S (S S)))))| refuted413
+S (S (S (S (S S) S S S S))) | S (S (S (S S S (S (S S)) (S S))))| refuted413
+S (S (S (S (S S) S S S S))) | S (S (S (S S S (S S S) (S S))))| refuted413
+S (S (S (S (S S) S S S S))) | S (S (S (S (S S) S (S S) (S S))))| refuted413
+S (S (S (S (S S) S S S S))) | S (S (S (S (S (S S S)) S (S S))))| refuted413
+S (S (S (S (S S) S S S S))) | S (S (S (S (S (S S) S) S (S S))))| refuted413
+S (S (S (S (S S) S S S S))) | S (S (S (S (S S) (S S) S (S S))))| refuted413
+S (S (S (S (S S) S S S S))) | S (S (S (S S S (S S) S (S S))))| refuted413
+S (S (S (S (S S) S S S S))) | S (S (S (S (S (S S)) S S (S S))))| refuted413
+S (S (S (S (S S) S S S S))) | S (S (S (S (S S) S S S (S S))))| refuted413
+S (S (S (S (S S) S S S S))) | S (S (S (S S S (S (S (S S))) S)))| refuted413
+S (S (S (S (S S) S S S S))) | S (S (S (S (S S) S (S (S S)) S)))| refuted413
+S (S (S (S S S (S S) S S))) | S (S (S (S (S (S S)) S (S S) S)))| refuted413
+S (S (S (S S S (S S) S S))) | S (S (S (S (S (S (S S S))) S S)))| refuted413
+S (S (S (S S S (S S) S S))) | S (S (S (S (S (S (S S) S)) S S)))| refuted413
+S (S (S (S S S (S S) S S))) | S (S (S (S (S (S S) (S S)) S S)))| refuted413
+S (S (S (S S S (S S) S S))) | S (S (S (S (S S S (S S)) S S)))| refuted413
+S (S (S (S S S (S S) S S))) | S (S (S (S (S (S (S S)) S) S S)))| refuted413
+S (S (S (S S S (S S) S S))) | S (S (S (S (S (S S) S S) S S)))| refuted413
+S (S (S (S S S (S S) S S))) | S (S (S (S S S (S S S) S S)))| refuted413
+S (S (S (S S S (S S) S S))) | S (S (S (S (S (S (S S))) S S S)))| refuted413
+S (S (S (S S S (S S) S S))) | S (S (S (S (S S) (S S) S S S)))| refuted413
+S (S (S (S S S (S S) S S))) | S (S (S (S (S S S) S (S (S S)))))| refuted413
+S (S (S (S S S (S S) S S))) | S (S (S (S S S (S (S S)) (S S))))| refuted413
+S (S (S (S S S (S S) S S))) | S (S (S (S S S (S S S) (S S))))| refuted413
+S (S (S (S S S (S S) S S))) | S (S (S (S (S S) S (S S) (S S))))| refuted413
+S (S (S (S S S (S S) S S))) | S (S (S (S (S (S S S)) S (S S))))| refuted413
+S (S (S (S S S (S S) S S))) | S (S (S (S (S (S S) S) S (S S))))| refuted413
+S (S (S (S S S (S S) S S))) | S (S (S (S (S S) (S S) S (S S))))| refuted413
+S (S (S (S S S (S S) S S))) | S (S (S (S S S (S S) S (S S))))| refuted413
+S (S (S (S S S (S S) S S))) | S (S (S (S (S (S S)) S S (S S))))| refuted413
+S (S (S (S S S (S S) S S))) | S (S (S (S (S S) S S S (S S))))| refuted413
+S (S (S (S S S (S S) S S))) | S (S (S (S S S (S (S (S S))) S)))| refuted413
+S (S (S (S S S (S S) S S))) | S (S (S (S (S S) S (S (S S)) S)))| refuted413
+S (S (S (S (S (S S)) S (S S) S))) | S (S (S (S (S (S (S S S))) S S)))| refuted413
+S (S (S (S (S (S S)) S (S S) S))) | S (S (S (S (S (S (S S) S)) S S)))| refuted413
+S (S (S (S (S (S S)) S (S S) S))) | S (S (S (S (S (S S) (S S)) S S)))| refuted413
+S (S (S (S (S (S S)) S (S S) S))) | S (S (S (S (S S S (S S)) S S)))| refuted413
+S (S (S (S (S (S S)) S (S S) S))) | S (S (S (S (S (S (S S)) S) S S)))| refuted413
+S (S (S (S (S (S S)) S (S S) S))) | S (S (S (S (S (S S) S S) S S)))| refuted413
+S (S (S (S (S (S S)) S (S S) S))) | S (S (S (S (S S) (S (S S)) S S)))| refuted413
+S (S (S (S (S (S S)) S (S S) S))) | S (S (S (S S S (S S S) S S)))| refuted413
+S (S (S (S (S (S S)) S (S S) S))) | S (S (S (S (S S) (S S) S S S)))| refuted413
+S (S (S (S (S (S S)) S (S S) S))) | S (S (S (S (S S S) S (S (S S)))))| refuted413
+S (S (S (S (S (S S)) S (S S) S))) | S (S (S (S S S (S (S S)) (S S))))| refuted413
+S (S (S (S (S (S S)) S (S S) S))) | S (S (S (S S S (S S S) (S S))))| refuted413
+S (S (S (S (S (S S)) S (S S) S))) | S (S (S (S (S S) S (S S) (S S))))| refuted413
+S (S (S (S (S (S S)) S (S S) S))) | S (S (S (S (S (S S S)) S (S S))))| refuted413
+S (S (S (S (S (S S)) S (S S) S))) | S (S (S (S (S (S S) S) S (S S))))| refuted413
+S (S (S (S (S (S S)) S (S S) S))) | S (S (S (S (S S) (S S) S (S S))))| refuted413
+S (S (S (S (S (S S)) S (S S) S))) | S (S (S (S S S (S S) S (S S))))| refuted413
+S (S (S (S (S (S S)) S (S S) S))) | S (S (S (S (S (S S)) S S (S S))))| refuted413
+S (S (S (S (S (S S)) S (S S) S))) | S (S (S (S (S S) S S S (S S))))| refuted413
+S (S (S (S (S (S S)) S (S S) S))) | S (S (S (S S S (S (S (S S))) S)))| refuted413
+S (S (S (S (S (S S)) S (S S) S))) | S (S (S (S S S (S (S S) S) S)))| refuted413
+S (S (S (S (S (S S)) S (S S) S))) | S (S (S (S (S S) S (S (S S)) S)))| refuted413
+S (S (S (S (S (S (S S S))) S S))) | S (S (S (S (S (S (S S) S)) S S)))| refuted413
+S (S (S (S (S (S (S S S))) S S))) | S (S (S (S (S (S S) (S S)) S S)))| refuted413
+S (S (S (S (S (S (S S S))) S S))) | S (S (S (S (S S S (S S)) S S)))| refuted413
+S (S (S (S (S (S (S S S))) S S))) | S (S (S (S (S (S (S S)) S) S S)))| refuted413
+S (S (S (S (S (S (S S S))) S S))) | S (S (S (S (S (S S) S S) S S)))| refuted413
+S (S (S (S (S (S (S S S))) S S))) | S (S (S (S (S S) (S (S S)) S S)))| refuted413
+S (S (S (S (S (S (S S S))) S S))) | S (S (S (S S S (S S S) S S)))| refuted413
+S (S (S (S (S (S (S S S))) S S))) | S (S (S (S (S (S (S S))) S S S)))| refuted413
+S (S (S (S (S (S (S S S))) S S))) | S (S (S (S (S S) (S S) S S S)))| refuted413
+S (S (S (S (S (S (S S S))) S S))) | S (S (S (S (S S S) S (S (S S)))))| refuted413
+S (S (S (S (S (S (S S S))) S S))) | S (S (S (S S S (S (S S)) (S S))))| refuted413
+S (S (S (S (S (S (S S S))) S S))) | S (S (S (S S S (S S S) (S S))))| refuted413
+S (S (S (S (S (S (S S S))) S S))) | S (S (S (S (S S) S (S S) (S S))))| refuted413
+S (S (S (S (S (S (S S S))) S S))) | S (S (S (S (S (S S) S) S (S S))))| refuted413
+S (S (S (S (S (S (S S S))) S S))) | S (S (S (S (S S) (S S) S (S S))))| refuted413
+S (S (S (S (S (S (S S S))) S S))) | S (S (S (S S S (S S) S (S S))))| refuted413
+S (S (S (S (S (S (S S S))) S S))) | S (S (S (S (S (S S)) S S (S S))))| refuted413
+S (S (S (S (S (S (S S S))) S S))) | S (S (S (S (S S) S S S (S S))))| refuted413
+S (S (S (S (S (S (S S S))) S S))) | S (S (S (S S S (S (S (S S))) S)))| refuted413
+S (S (S (S (S (S (S S S))) S S))) | S (S (S (S S S (S (S S) S) S)))| refuted413
+S (S (S (S (S (S (S S S))) S S))) | S (S (S (S (S S) S (S (S S)) S)))| refuted413
+S (S (S (S (S (S (S S) S)) S S))) | S (S (S (S (S (S S) (S S)) S S)))| refuted413
+S (S (S (S (S (S (S S) S)) S S))) | S (S (S (S (S S S (S S)) S S)))| refuted413
+S (S (S (S (S (S (S S) S)) S S))) | S (S (S (S (S (S (S S)) S) S S)))| refuted413
+S (S (S (S (S (S (S S) S)) S S))) | S (S (S (S (S (S S) S S) S S)))| refuted413
+S (S (S (S (S (S (S S) S)) S S))) | S (S (S (S (S S) (S (S S)) S S)))| refuted413
+S (S (S (S (S (S (S S) S)) S S))) | S (S (S (S S S (S S S) S S)))| refuted413
+S (S (S (S (S (S (S S) S)) S S))) | S (S (S (S (S (S (S S))) S S S)))| refuted413
+S (S (S (S (S (S (S S) S)) S S))) | S (S (S (S (S S) (S S) S S S)))| refuted413
+S (S (S (S (S (S (S S) S)) S S))) | S (S (S (S (S S S) S (S (S S)))))| refuted413
+S (S (S (S (S (S (S S) S)) S S))) | S (S (S (S S S (S (S S)) (S S))))| refuted413
+S (S (S (S (S (S (S S) S)) S S))) | S (S (S (S S S (S S S) (S S))))| refuted413
+S (S (S (S (S (S (S S) S)) S S))) | S (S (S (S (S S) S (S S) (S S))))| refuted413
+S (S (S (S (S (S (S S) S)) S S))) | S (S (S (S (S (S S S)) S (S S))))| refuted413
+S (S (S (S (S (S (S S) S)) S S))) | S (S (S (S (S S) (S S) S (S S))))| refuted413
+S (S (S (S (S (S (S S) S)) S S))) | S (S (S (S S S (S S) S (S S))))| refuted413
+S (S (S (S (S (S (S S) S)) S S))) | S (S (S (S (S (S S)) S S (S S))))| refuted413
+S (S (S (S (S (S (S S) S)) S S))) | S (S (S (S (S S) S S S (S S))))| refuted413
+S (S (S (S (S (S (S S) S)) S S))) | S (S (S (S S S (S (S (S S))) S)))| refuted413
+S (S (S (S (S (S (S S) S)) S S))) | S (S (S (S S S (S (S S) S) S)))| refuted413
+S (S (S (S (S (S (S S) S)) S S))) | S (S (S (S (S S) S (S (S S)) S)))| refuted413
+S (S (S (S (S (S S) (S S)) S S))) | S (S (S (S (S S S (S S)) S S)))| refuted413
+S (S (S (S (S (S S) (S S)) S S))) | S (S (S (S (S (S (S S)) S) S S)))| refuted413
+S (S (S (S (S (S S) (S S)) S S))) | S (S (S (S (S (S S) S S) S S)))| refuted413
+S (S (S (S (S (S S) (S S)) S S))) | S (S (S (S (S S) (S (S S)) S S)))| refuted413
+S (S (S (S (S (S S) (S S)) S S))) | S (S (S (S S S (S S S) S S)))| refuted413
+S (S (S (S (S (S S) (S S)) S S))) | S (S (S (S (S (S (S S))) S S S)))| refuted413
+S (S (S (S (S (S S) (S S)) S S))) | S (S (S (S (S S) (S S) S S S)))| refuted413
+S (S (S (S (S (S S) (S S)) S S))) | S (S (S (S (S S S) S (S (S S)))))| refuted413
+S (S (S (S (S (S S) (S S)) S S))) | S (S (S (S S S (S (S S)) (S S))))| refuted413
+S (S (S (S (S (S S) (S S)) S S))) | S (S (S (S (S S) S (S S) (S S))))| refuted413
+S (S (S (S (S (S S) (S S)) S S))) | S (S (S (S (S (S S S)) S (S S))))| refuted413
+S (S (S (S (S (S S) (S S)) S S))) | S (S (S (S (S (S S) S) S (S S))))| refuted413
+S (S (S (S (S (S S) (S S)) S S))) | S (S (S (S S S (S S) S (S S))))| refuted413
+S (S (S (S (S (S S) (S S)) S S))) | S (S (S (S (S (S S)) S S (S S))))| refuted413
+S (S (S (S (S (S S) (S S)) S S))) | S (S (S (S (S S) S S S (S S))))| refuted413
+S (S (S (S (S (S S) (S S)) S S))) | S (S (S (S S S (S (S (S S))) S)))| refuted413
+S (S (S (S (S (S S) (S S)) S S))) | S (S (S (S S S (S (S S) S) S)))| refuted413
+S (S (S (S (S (S S) (S S)) S S))) | S (S (S (S (S S) S (S (S S)) S)))| refuted413
+S (S (S (S (S S S (S S)) S S))) | S (S (S (S (S (S (S S)) S) S S)))| refuted413
+S (S (S (S (S S S (S S)) S S))) | S (S (S (S (S S) (S (S S)) S S)))| refuted413
+S (S (S (S (S S S (S S)) S S))) | S (S (S (S S S (S S S) S S)))| refuted413
+S (S (S (S (S S S (S S)) S S))) | S (S (S (S (S (S (S S))) S S S)))| refuted413
+S (S (S (S (S S S (S S)) S S))) | S (S (S (S (S S) (S S) S S S)))| refuted413
+S (S (S (S (S S S (S S)) S S))) | S (S (S (S (S S S) S (S (S S)))))| refuted413
+S (S (S (S (S S S (S S)) S S))) | S (S (S (S S S (S (S S)) (S S))))| refuted413
+S (S (S (S (S S S (S S)) S S))) | S (S (S (S S S (S S S) (S S))))| refuted413
+S (S (S (S (S S S (S S)) S S))) | S (S (S (S (S S) S (S S) (S S))))| refuted413
+S (S (S (S (S S S (S S)) S S))) | S (S (S (S (S (S S S)) S (S S))))| refuted413
+S (S (S (S (S S S (S S)) S S))) | S (S (S (S (S (S S) S) S (S S))))| refuted413
+S (S (S (S (S S S (S S)) S S))) | S (S (S (S (S S) (S S) S (S S))))| refuted413
+S (S (S (S (S S S (S S)) S S))) | S (S (S (S (S (S S)) S S (S S))))| refuted413
+S (S (S (S (S S S (S S)) S S))) | S (S (S (S S S (S (S (S S))) S)))| refuted413
+S (S (S (S (S S S (S S)) S S))) | S (S (S (S S S (S (S S) S) S)))| refuted413
+S (S (S (S (S S S (S S)) S S))) | S (S (S (S (S S) S (S (S S)) S)))| refuted413
+S (S (S (S (S (S (S S)) S) S S))) | S (S (S (S (S (S S) S S) S S)))| refuted413
+S (S (S (S (S (S (S S)) S) S S))) | S (S (S (S (S S) (S (S S)) S S)))| refuted413
+S (S (S (S (S (S (S S)) S) S S))) | S (S (S (S S S (S S S) S S)))| refuted413
+S (S (S (S (S (S (S S)) S) S S))) | S (S (S (S (S (S (S S))) S S S)))| refuted413
+S (S (S (S (S (S (S S)) S) S S))) | S (S (S (S (S S) (S S) S S S)))| refuted413
+S (S (S (S (S (S (S S)) S) S S))) | S (S (S (S (S S S) S (S (S S)))))| refuted413
+S (S (S (S (S (S (S S)) S) S S))) | S (S (S (S S S (S (S S)) (S S))))| refuted413
+S (S (S (S (S (S (S S)) S) S S))) | S (S (S (S S S (S S S) (S S))))| refuted413
+S (S (S (S (S (S (S S)) S) S S))) | S (S (S (S (S (S S S)) S (S S))))| refuted413
+S (S (S (S (S (S (S S)) S) S S))) | S (S (S (S (S (S S) S) S (S S))))| refuted413
+S (S (S (S (S (S (S S)) S) S S))) | S (S (S (S (S S) (S S) S (S S))))| refuted413
+S (S (S (S (S (S (S S)) S) S S))) | S (S (S (S S S (S S) S (S S))))| refuted413
+S (S (S (S (S (S (S S)) S) S S))) | S (S (S (S (S S) S S S (S S))))| refuted413
+S (S (S (S (S (S (S S)) S) S S))) | S (S (S (S S S (S (S (S S))) S)))| refuted413
+S (S (S (S (S (S (S S)) S) S S))) | S (S (S (S S S (S (S S) S) S)))| refuted413
+S (S (S (S (S (S (S S)) S) S S))) | S (S (S (S (S S) S (S (S S)) S)))| refuted413
+S (S (S (S (S (S S) S S) S S))) | S (S (S (S (S S) (S (S S)) S S)))| refuted413
+S (S (S (S (S (S S) S S) S S))) | S (S (S (S S S (S S S) S S)))| refuted413
+S (S (S (S (S (S S) S S) S S))) | S (S (S (S (S (S (S S))) S S S)))| refuted413
+S (S (S (S (S (S S) S S) S S))) | S (S (S (S (S S) (S S) S S S)))| refuted413
+S (S (S (S (S (S S) S S) S S))) | S (S (S (S (S S S) S (S (S S)))))| refuted413
+S (S (S (S (S (S S) S S) S S))) | S (S (S (S S S (S (S S)) (S S))))| refuted413
+S (S (S (S (S (S S) S S) S S))) | S (S (S (S S S (S S S) (S S))))| refuted413
+S (S (S (S (S (S S) S S) S S))) | S (S (S (S (S S) S (S S) (S S))))| refuted413
+S (S (S (S (S (S S) S S) S S))) | S (S (S (S (S (S S S)) S (S S))))| refuted413
+S (S (S (S (S (S S) S S) S S))) | S (S (S (S (S (S S) S) S (S S))))| refuted413
+S (S (S (S (S (S S) S S) S S))) | S (S (S (S (S S) (S S) S (S S))))| refuted413
+S (S (S (S (S (S S) S S) S S))) | S (S (S (S (S (S S)) S S (S S))))| refuted413
+S (S (S (S (S (S S) S S) S S))) | S (S (S (S S S (S (S (S S))) S)))| refuted413
+S (S (S (S (S (S S) S S) S S))) | S (S (S (S S S (S (S S) S) S)))| refuted413
+S (S (S (S (S (S S) S S) S S))) | S (S (S (S (S S) S (S (S S)) S)))| refuted413
+S (S (S (S (S S) (S (S S)) S S))) | S (S (S (S S S (S S S) S S)))| refuted413
+S (S (S (S (S S) (S (S S)) S S))) | S (S (S (S (S (S (S S))) S S S)))| refuted413
+S (S (S (S (S S) (S (S S)) S S))) | S (S (S (S (S S) (S S) S S S)))| refuted413
+S (S (S (S (S S) (S (S S)) S S))) | S (S (S (S (S S S) S (S (S S)))))| refuted413
+S (S (S (S (S S) (S (S S)) S S))) | S (S (S (S S S (S (S S)) (S S))))| refuted413
+S (S (S (S (S S) (S (S S)) S S))) | S (S (S (S S S (S S S) (S S))))| refuted413
+S (S (S (S (S S) (S (S S)) S S))) | S (S (S (S (S S) S (S S) (S S))))| refuted413
+S (S (S (S (S S) (S (S S)) S S))) | S (S (S (S (S (S S S)) S (S S))))| refuted413
+S (S (S (S (S S) (S (S S)) S S))) | S (S (S (S (S (S S) S) S (S S))))| refuted413
+S (S (S (S (S S) (S (S S)) S S))) | S (S (S (S (S S) (S S) S (S S))))| refuted413
+S (S (S (S (S S) (S (S S)) S S))) | S (S (S (S S S (S S) S (S S))))| refuted413
+S (S (S (S (S S) (S (S S)) S S))) | S (S (S (S (S (S S)) S S (S S))))| refuted413
+S (S (S (S (S S) (S (S S)) S S))) | S (S (S (S (S S) S S S (S S))))| refuted413
+S (S (S (S (S S) (S (S S)) S S))) | S (S (S (S S S (S (S (S S))) S)))| refuted413
+S (S (S (S (S S) (S (S S)) S S))) | S (S (S (S (S S) S (S (S S)) S)))| refuted413
+S (S (S (S S S (S S S) S S))) | S (S (S (S (S (S (S S))) S S S)))| refuted413
+S (S (S (S S S (S S S) S S))) | S (S (S (S (S S S) S (S (S S)))))| refuted413
+S (S (S (S S S (S S S) S S))) | S (S (S (S S S (S (S S)) (S S))))| refuted413
+S (S (S (S S S (S S S) S S))) | S (S (S (S S S (S S S) (S S))))| refuted413
+S (S (S (S S S (S S S) S S))) | S (S (S (S (S S) S (S S) (S S))))| refuted413
+S (S (S (S S S (S S S) S S))) | S (S (S (S (S (S S S)) S (S S))))| refuted413
+S (S (S (S S S (S S S) S S))) | S (S (S (S (S (S S) S) S (S S))))| refuted413
+S (S (S (S S S (S S S) S S))) | S (S (S (S (S S) (S S) S (S S))))| refuted413
+S (S (S (S S S (S S S) S S))) | S (S (S (S S S (S S) S (S S))))| refuted413
+S (S (S (S S S (S S S) S S))) | S (S (S (S (S (S S)) S S (S S))))| refuted413
+S (S (S (S S S (S S S) S S))) | S (S (S (S (S S) S S S (S S))))| refuted413
+S (S (S (S S S (S S S) S S))) | S (S (S (S S S (S (S (S S))) S)))| refuted413
+S (S (S (S S S (S S S) S S))) | S (S (S (S S S (S (S S) S) S)))| refuted413
+S (S (S (S S S (S S S) S S))) | S (S (S (S (S S) S (S (S S)) S)))| refuted413
+S (S (S (S (S (S (S S))) S S S))) | S (S (S (S (S S) (S S) S S S)))| refuted413
+S (S (S (S (S (S (S S))) S S S))) | S (S (S (S (S S S) S (S (S S)))))| refuted413
+S (S (S (S (S (S (S S))) S S S))) | S (S (S (S S S (S (S S)) (S S))))| refuted413
+S (S (S (S (S (S (S S))) S S S))) | S (S (S (S S S (S S S) (S S))))| refuted413
+S (S (S (S (S (S (S S))) S S S))) | S (S (S (S (S S) S (S S) (S S))))| refuted413
+S (S (S (S (S (S (S S))) S S S))) | S (S (S (S (S (S S S)) S (S S))))| refuted413
+S (S (S (S (S (S (S S))) S S S))) | S (S (S (S (S (S S) S) S (S S))))| refuted413
+S (S (S (S (S (S (S S))) S S S))) | S (S (S (S (S S) (S S) S (S S))))| refuted413
+S (S (S (S (S (S (S S))) S S S))) | S (S (S (S S S (S S) S (S S))))| refuted413
+S (S (S (S (S (S (S S))) S S S))) | S (S (S (S (S (S S)) S S (S S))))| refuted413
+S (S (S (S (S (S (S S))) S S S))) | S (S (S (S (S S) S S S (S S))))| refuted413
+S (S (S (S (S (S (S S))) S S S))) | S (S (S (S S S (S (S (S S))) S)))| refuted413
+S (S (S (S (S (S (S S))) S S S))) | S (S (S (S S S (S (S S) S) S)))| refuted413
+S (S (S (S (S (S (S S))) S S S))) | S (S (S (S (S S) S (S (S S)) S)))| refuted413
+S (S (S (S (S S) (S S) S S S))) | S (S (S (S (S S S) S (S (S S)))))| refuted413
+S (S (S (S (S S) (S S) S S S))) | S (S (S (S S S (S (S S)) (S S))))| refuted413
+S (S (S (S (S S) (S S) S S S))) | S (S (S (S S S (S S S) (S S))))| refuted413
+S (S (S (S (S S) (S S) S S S))) | S (S (S (S (S S) S (S S) (S S))))| refuted413
+S (S (S (S (S S) (S S) S S S))) | S (S (S (S (S (S S S)) S (S S))))| refuted413
+S (S (S (S (S S) (S S) S S S))) | S (S (S (S (S (S S) S) S (S S))))| refuted413
+S (S (S (S (S S) (S S) S S S))) | S (S (S (S (S S) (S S) S (S S))))| refuted413
+S (S (S (S (S S) (S S) S S S))) | S (S (S (S S S (S S) S (S S))))| refuted413
+S (S (S (S (S S) (S S) S S S))) | S (S (S (S (S (S S)) S S (S S))))| refuted413
+S (S (S (S (S S) (S S) S S S))) | S (S (S (S (S S) S S S (S S))))| refuted413
+S (S (S (S (S S) (S S) S S S))) | S (S (S (S S S (S (S (S S))) S)))| refuted413
+S (S (S (S (S S) (S S) S S S))) | S (S (S (S S S (S (S S) S) S)))| refuted413
+S (S (S (S (S S) (S S) S S S))) | S (S (S (S (S S) S (S (S S)) S)))| refuted413
+S (S (S (S (S S S) S (S (S S))))) | S (S (S (S S S (S (S S)) (S S))))| refuted413
+S (S (S (S (S S S) S (S (S S))))) | S (S (S (S S S (S S S) (S S))))| refuted413
+S (S (S (S (S S S) S (S (S S))))) | S (S (S (S (S S) S (S S) (S S))))| refuted413
+S (S (S (S (S S S) S (S (S S))))) | S (S (S (S (S (S S S)) S (S S))))| refuted413
+S (S (S (S (S S S) S (S (S S))))) | S (S (S (S (S (S S) S) S (S S))))| refuted413
+S (S (S (S (S S S) S (S (S S))))) | S (S (S (S (S S) (S S) S (S S))))| refuted413
+S (S (S (S (S S S) S (S (S S))))) | S (S (S (S S S (S S) S (S S))))| refuted413
+S (S (S (S (S S S) S (S (S S))))) | S (S (S (S (S (S S)) S S (S S))))| refuted413
+S (S (S (S (S S S) S (S (S S))))) | S (S (S (S (S S) S S S (S S))))| refuted413
+S (S (S (S (S S S) S (S (S S))))) | S (S (S (S S S (S (S (S S))) S)))| refuted413
+S (S (S (S (S S S) S (S (S S))))) | S (S (S (S S S (S (S S) S) S)))| refuted413
+S (S (S (S (S S S) S (S (S S))))) | S (S (S (S (S S) S (S (S S)) S)))| refuted413
+S (S (S (S S S (S (S S)) (S S)))) | S (S (S (S S S (S S S) (S S))))| refuted413
+S (S (S (S S S (S (S S)) (S S)))) | S (S (S (S (S S) S (S S) (S S))))| refuted413
+S (S (S (S S S (S (S S)) (S S)))) | S (S (S (S (S (S S S)) S (S S))))| refuted413
+S (S (S (S S S (S (S S)) (S S)))) | S (S (S (S (S (S S) S) S (S S))))| refuted413
+S (S (S (S S S (S (S S)) (S S)))) | S (S (S (S (S S) (S S) S (S S))))| refuted413
+S (S (S (S S S (S (S S)) (S S)))) | S (S (S (S S S (S S) S (S S))))| refuted413
+S (S (S (S S S (S (S S)) (S S)))) | S (S (S (S (S (S S)) S S (S S))))| refuted413
+S (S (S (S S S (S (S S)) (S S)))) | S (S (S (S (S S) S S S (S S))))| refuted413
+S (S (S (S S S (S (S S)) (S S)))) | S (S (S (S S S (S (S (S S))) S)))| refuted413
+S (S (S (S S S (S (S S)) (S S)))) | S (S (S (S S S (S (S S) S) S)))| refuted413
+S (S (S (S S S (S (S S)) (S S)))) | S (S (S (S (S S) S (S (S S)) S)))| refuted413
+S (S (S (S S S (S S S) (S S)))) | S (S (S (S (S S) S (S S) (S S))))| refuted413
+S (S (S (S S S (S S S) (S S)))) | S (S (S (S (S (S S S)) S (S S))))| refuted413
+S (S (S (S S S (S S S) (S S)))) | S (S (S (S (S (S S) S) S (S S))))| refuted413
+S (S (S (S S S (S S S) (S S)))) | S (S (S (S S S (S S) S (S S))))| refuted413
+S (S (S (S S S (S S S) (S S)))) | S (S (S (S (S (S S)) S S (S S))))| refuted413
+S (S (S (S S S (S S S) (S S)))) | S (S (S (S (S S) S S S (S S))))| refuted413
+S (S (S (S S S (S S S) (S S)))) | S (S (S (S S S (S (S (S S))) S)))| refuted413
+S (S (S (S S S (S S S) (S S)))) | S (S (S (S S S (S (S S) S) S)))| refuted413
+S (S (S (S S S (S S S) (S S)))) | S (S (S (S (S S) S (S (S S)) S)))| refuted413
+S (S (S (S (S S) S (S S) (S S)))) | S (S (S (S (S (S S S)) S (S S))))| refuted413
+S (S (S (S (S S) S (S S) (S S)))) | S (S (S (S (S (S S) S) S (S S))))| refuted413
+S (S (S (S (S S) S (S S) (S S)))) | S (S (S (S (S S) (S S) S (S S))))| refuted413
+S (S (S (S (S S) S (S S) (S S)))) | S (S (S (S S S (S S) S (S S))))| refuted413
+S (S (S (S (S S) S (S S) (S S)))) | S (S (S (S (S S) S S S (S S))))| refuted413
+S (S (S (S (S S) S (S S) (S S)))) | S (S (S (S S S (S (S (S S))) S)))| refuted413
+S (S (S (S (S S) S (S S) (S S)))) | S (S (S (S S S (S (S S) S) S)))| refuted413
+S (S (S (S (S S) S (S S) (S S)))) | S (S (S (S (S S) S (S (S S)) S)))| refuted413
+S (S (S (S (S (S S S)) S (S S)))) | S (S (S (S (S (S S) S) S (S S))))| refuted413
+S (S (S (S (S (S S S)) S (S S)))) | S (S (S (S (S S) (S S) S (S S))))| refuted413
+S (S (S (S (S (S S S)) S (S S)))) | S (S (S (S S S (S S) S (S S))))| refuted413
+S (S (S (S (S (S S S)) S (S S)))) | S (S (S (S (S (S S)) S S (S S))))| refuted413
+S (S (S (S (S (S S S)) S (S S)))) | S (S (S (S (S S) S S S (S S))))| refuted413
+S (S (S (S (S (S S S)) S (S S)))) | S (S (S (S S S (S (S (S S))) S)))| refuted413
+S (S (S (S (S (S S S)) S (S S)))) | S (S (S (S S S (S (S S) S) S)))| refuted413
+S (S (S (S (S (S S S)) S (S S)))) | S (S (S (S (S S) S (S (S S)) S)))| refuted413
+S (S (S (S (S (S S) S) S (S S)))) | S (S (S (S (S S) (S S) S (S S))))| refuted413
+S (S (S (S (S (S S) S) S (S S)))) | S (S (S (S S S (S S) S (S S))))| refuted413
+S (S (S (S (S (S S) S) S (S S)))) | S (S (S (S (S (S S)) S S (S S))))| refuted413
+S (S (S (S (S (S S) S) S (S S)))) | S (S (S (S (S S) S S S (S S))))| refuted413
+S (S (S (S (S (S S) S) S (S S)))) | S (S (S (S S S (S (S (S S))) S)))| refuted413
+S (S (S (S (S (S S) S) S (S S)))) | S (S (S (S S S (S (S S) S) S)))| refuted413
+S (S (S (S (S (S S) S) S (S S)))) | S (S (S (S (S S) S (S (S S)) S)))| refuted413
+S (S (S (S (S S) (S S) S (S S)))) | S (S (S (S S S (S S) S (S S))))| refuted413
+S (S (S (S (S S) (S S) S (S S)))) | S (S (S (S (S (S S)) S S (S S))))| refuted413
+S (S (S (S (S S) (S S) S (S S)))) | S (S (S (S (S S) S S S (S S))))| refuted413
+S (S (S (S (S S) (S S) S (S S)))) | S (S (S (S S S (S (S (S S))) S)))| refuted413
+S (S (S (S (S S) (S S) S (S S)))) | S (S (S (S S S (S (S S) S) S)))| refuted413
+S (S (S (S (S S) (S S) S (S S)))) | S (S (S (S (S S) S (S (S S)) S)))| refuted413
+S (S (S (S S S (S S) S (S S)))) | S (S (S (S (S (S S)) S S (S S))))| refuted413
+S (S (S (S S S (S S) S (S S)))) | S (S (S (S S S (S (S (S S))) S)))| refuted413
+S (S (S (S S S (S S) S (S S)))) | S (S (S (S S S (S (S S) S) S)))| refuted413
+S (S (S (S S S (S S) S (S S)))) | S (S (S (S (S S) S (S (S S)) S)))| refuted413
+S (S (S (S (S (S S)) S S (S S)))) | S (S (S (S (S S) S S S (S S))))| refuted413
+S (S (S (S (S (S S)) S S (S S)))) | S (S (S (S S S (S (S (S S))) S)))| refuted413
+S (S (S (S (S (S S)) S S (S S)))) | S (S (S (S S S (S (S S) S) S)))| refuted413
+S (S (S (S (S (S S)) S S (S S)))) | S (S (S (S (S S) S (S (S S)) S)))| refuted413
+S (S (S (S (S S) S S S (S S)))) | S (S (S (S S S (S (S (S S))) S)))| refuted413
+S (S (S (S (S S) S S S (S S)))) | S (S (S (S S S (S (S S) S) S)))| refuted413
+S (S (S (S (S S) S S S (S S)))) | S (S (S (S (S S) S (S (S S)) S)))| refuted413
+S (S (S (S S S (S (S (S S))) S))) | S (S (S (S S S (S (S S) S) S)))| refuted413
+S (S (S (S S S (S (S (S S))) S))) | S (S (S (S (S S) S (S (S S)) S)))| refuted413
+S (S (S (S S S (S (S S) S) S))) | S (S (S (S (S S) S (S (S S)) S)))| refuted413
+S (S (S (S S S) S S S (S S))) | S (S (S (S (S S) (S S)) S (S S)))| refuted413
+S (S (S (S S S) S S S (S S))) | S (S (S (S (S (S S) (S S))) S S))| refuted413
+S (S (S (S (S S) (S S)) S (S S))) | S (S (S S (S S) (S S) S (S S)))| refuted413
+S (S (S (S (S S) (S S)) S (S S))) | S (S (S S S S (S S) S (S S)))| refuted413
+S (S (S (S (S S) (S S)) S (S S))) | S (S (S (S S (S S) (S S)) S S))| refuted413
+S (S (S (S (S S) (S S)) S (S S))) | S (S (S (S S S S (S S)) S S))| refuted413
+S (S (S (S (S S) (S S)) S (S S))) | S (S (S (S (S S S) S S) S S))| refuted413
+S (S (S S (S S) (S S) S (S S))) | S (S (S (S (S (S S) (S S))) S S))| refuted413
+S (S (S S S S (S S) S (S S))) | S (S (S (S (S (S S) (S S))) S S))| refuted413
+S (S (S (S (S (S S) (S S))) S S)) | S (S (S (S S (S S) (S S)) S S))| refuted413
+S (S (S (S (S (S S) (S S))) S S)) | S (S (S (S S S S (S S)) S S))| refuted413
+S (S (S (S (S (S S) (S S))) S S)) | S (S (S (S (S S S) S S) S S))| refuted413

@@ -1,0 +1,388 @@
+S S (S S) S S | S S (S S S) S | ctrl:t-vs-reduct
+S S (S S S) S | S S (S S S S) | ctrl:two-reducts
+S S (S (S S)) S | S S (S (S S) S) | ctrl:t-vs-reduct
+S S (S S S S) | S S (S S (S S)) | ctrl:t-vs-reduct
+S (S (S S S S)) | S (S (S S (S S))) | ctrl:t-vs-reduct
+S S S (S (S S)) | S (S (S S)) (S (S (S S))) | ctrl:t-vs-reduct
+S S S S (S S) | S (S S) (S S (S S)) | ctrl:t-vs-reduct
+S (S (S S) S S) | S (S (S S) (S (S S))) | ctrl:t-vs-reduct
+S (S S) S S S | S (S S) (S (S S)) S | ctrl:t-vs-reduct
+S (S S) (S (S S)) S | S (S (S S) S) (S (S (S S) S)) | ctrl:two-reducts
+S (S S S (S S)) | S (S (S S) (S (S S))) | ctrl:t-vs-reduct
+S (S S (S S) S) | S (S S (S S S)) | ctrl:t-vs-reduct
+S (S S) S (S S) | S (S (S S)) (S S (S (S S))) | ctrl:t-vs-reduct
+S S S (S S) S | S (S (S S) S) (S (S (S S) S)) | ctrl:t-vs-reduct
+S S (S S S) S | S S (S S (S S)) | ctrl:t-vs-reduct
+S S S (S S S) | S (S S S) (S (S S S)) | ctrl:t-vs-reduct
+S (S S S S) S | S (S S (S S)) S | ctrl:t-vs-reduct
+S (S S) (S S) S | S S S (S S S) | ctrl:t-vs-reduct
+S S S (S S S) | S (S S S) (S (S S S)) | ctrl:two-reducts
+S (S S S S S) | S (S S (S S S)) | ctrl:t-vs-reduct
+S S (S S) (S S) | S (S S) (S S (S S)) | ctrl:t-vs-reduct
+S (S (S S)) S S | S S (S S) (S (S S)) | ctrl:t-vs-reduct
+S S (S S) (S (S S)) | S (S S) S (S S) | ctrl:two-reducts
+S (S S S) S S | S (S S) (S S (S S)) | ctrl:t-vs-reduct
+S (S S) (S S (S S)) | S S (S S) (S S) | ctrl:two-reducts
+S S S S S S | S S (S S) S S | ctrl:t-vs-reduct
+S S (S S) S S | S S (S S (S S)) | ctrl:two-reducts
+S S (S (S S S S)) | S S (S (S S (S S))) | ctrl:t-vs-reduct
+S S (S S S) S S | S S (S S (S S S)) | ctrl:t-vs-reduct
+S S S (S S S S) | S (S S (S S)) (S (S S (S S))) | ctrl:t-vs-reduct
+S (S S S) S (S S) | S (S (S S) (S (S S))) (S (S S) (S (S S) (S (S S)))) | ctrl:t-vs-reduct
+S (S S S) S S S | S S S S (S S) S | ctrl:t-vs-reduct
+S S S S (S S) S | S S (S S) (S S) S | ctrl:two-reducts
+S (S S (S S S) S) | S (S S (S S (S S))) | ctrl:t-vs-reduct
+S (S S S S (S S)) | S (S (S S) (S S (S S))) | ctrl:t-vs-reduct
+S S S (S (S S S)) | S (S (S S S)) (S (S (S S S))) | ctrl:t-vs-reduct
+S (S (S S) S S) S | S (S (S S) (S (S S))) S | ctrl:t-vs-reduct
+S (S S S (S S) S) | S (S (S (S S) S) (S (S (S S) S))) | ctrl:t-vs-reduct
+S (S (S (S S) S) (S (S (S S) S))) | S (S (S S) (S (S S)) S) | ctrl:two-reducts
+S S S (S (S S) S) | S (S (S S) S) (S (S (S S) S)) | ctrl:t-vs-reduct
+S (S (S S S S) S) | S (S (S S (S S)) S) | ctrl:t-vs-reduct
+S (S (S S S S S)) | S (S (S S (S S) S)) | ctrl:t-vs-reduct
+S (S (S S (S S) S)) | S (S (S S (S S S))) | ctrl:two-reducts
+S S (S (S (S S))) S | S S (S (S (S S)) S) | ctrl:t-vs-reduct
+S (S (S S (S S) S)) | S (S (S S (S S S))) | ctrl:t-vs-reduct
+S (S (S S) (S S) S) | S (S (S S S) (S (S S S))) | ctrl:t-vs-reduct
+S (S (S S S) (S (S S S))) | S (S S S (S S S)) | ctrl:two-reducts
+S (S S) (S S S) S | S (S S S S) (S (S S S S)) | ctrl:t-vs-reduct
+S (S S S S) (S (S S S S)) | S (S S (S S)) (S (S S (S S))) | ctrl:two-reducts
+S (S (S S)) (S S) S | S (S (S S S)) (S (S (S S S)) (S (S (S S S)))) | ctrl:t-vs-reduct
+S (S (S S S)) (S (S (S S S)) (S (S (S S S)))) | S (S S) S (S S S) | ctrl:two-reducts
+S (S (S S S S)) S | S (S (S S (S S))) S | ctrl:t-vs-reduct
+S S (S S) S (S S) | S (S S) (S (S S) (S (S S))) | ctrl:t-vs-reduct
+S (S S) (S (S S) (S (S S))) | S S (S S S) (S S) | ctrl:two-reducts
+S S S S (S S S) | S (S S S) (S S (S S S)) | ctrl:t-vs-reduct
+S S S (S (S S)) S | S (S (S (S (S S)) S)) (S (S S) (S (S (S (S S)) S)) (S (S (S (S (S S)) S)))) | ctrl:t-vs-reduct
+S (S (S (S (S S)) S)) (S (S S) (S (S (S (S S)) S)) (S (S (S (S (S S)) S)))) | S S (S (S (S S)) S) (S (S (S (S S)) S)) | ctrl:two-reducts
+S S (S (S S) S S) | S S (S (S S) (S (S S))) | ctrl:t-vs-reduct
+S S S (S (S (S S))) | S (S (S (S S))) (S (S (S (S S)))) | ctrl:t-vs-reduct
+S (S (S (S S))) S S | S (S S (S (S S))) (S (S S) (S S (S (S S)))) | ctrl:t-vs-reduct
+S (S S (S (S S))) (S (S S) (S S (S (S S)))) | S (S (S S)) S (S S) | ctrl:two-reducts
+S (S S S (S (S S))) | S (S (S (S S)) (S (S (S S)))) | ctrl:t-vs-reduct
+S (S S (S S) S S) | S (S S (S S S) S) | ctrl:t-vs-reduct
+S (S S (S S S) S) | S (S S (S S S S)) | ctrl:two-reducts
+S (S (S S S)) S S | S (S (S S) (S (S S))) (S (S S) (S (S S) (S (S S)))) | ctrl:t-vs-reduct
+S (S (S S) (S (S S))) (S (S S) (S (S S) (S (S S)))) | S S (S (S S)) (S (S S) (S (S S))) | ctrl:two-reducts
+S S (S S S S S) | S S (S S (S S S)) | ctrl:t-vs-reduct
+S S (S S (S S) S) | S S (S S (S S S)) | ctrl:t-vs-reduct
+S (S (S (S S) S S)) | S (S (S S S (S S))) | ctrl:t-vs-reduct
+S (S (S S S (S S))) | S (S (S (S S) (S (S S)))) | ctrl:two-reducts
+S S (S S) (S S) S | S (S S (S S S)) (S (S S (S S S))) | ctrl:t-vs-reduct
+S (S S) (S S S S) | S (S S) (S S (S S)) | ctrl:t-vs-reduct
+S S (S S S (S S)) | S S (S (S S) (S (S S))) | ctrl:t-vs-reduct
+S (S S S S) S S | S (S S) (S (S S) (S (S S))) | ctrl:t-vs-reduct
+S (S (S S S (S S))) | S (S (S (S S) (S (S S)))) | ctrl:t-vs-reduct
+S (S S) S (S (S S)) | S (S (S (S S))) (S (S S) (S (S (S S)))) | ctrl:t-vs-reduct
+S (S S (S S S S)) | S (S S (S S (S S))) | ctrl:t-vs-reduct
+S (S (S S) S) S S | S S S (S S) (S S) | ctrl:t-vs-reduct
+S S S (S S) (S S) | S (S (S S) (S S)) (S S (S (S S) (S S))) | ctrl:two-reducts
+S S (S (S S)) S S | S S (S (S S) (S (S S))) | ctrl:t-vs-reduct
+S (S S) (S S) S S S | S (S S S) S S (S S (S S S S (S S))) | ctrl:t-vs-reduct
+S (S S S) S S (S S (S S S S (S S))) | S (S (S S S) S) (S S (S (S S S) S)) S | ctrl:two-reducts
+S S S (S S (S S)) S | S S (S S) S (S (S S (S S)) S) | ctrl:t-vs-reduct
+S S (S S) S (S (S S (S S)) S) | S (S S (S S)) (S (S S (S S))) S | ctrl:two-reducts
+S S (S S) (S S S S) | S (S S (S S)) (S S (S S S S)) | ctrl:t-vs-reduct
+S (S S (S S)) (S S (S S S S)) | S (S S (S S)) (S S (S S (S S))) | ctrl:two-reducts
+S (S (S S)) (S (S S)) S | S (S (S (S S) S)) (S (S S) S (S (S (S S) S))) | ctrl:t-vs-reduct
+S (S (S (S S) S)) (S (S S) S (S (S (S S) S))) | S (S (S (S S) S)) (S (S (S (S (S S) S))) (S (S (S S) S) (S (S (S (S S) S))))) | ctrl:two-reducts
+S S S (S S) S (S S) | S (S (S S) S) (S (S (S S) S)) (S S) | ctrl:t-vs-reduct
+S S S (S (S (S (S S)))) | S (S (S (S (S S)))) (S (S (S (S (S S))))) | ctrl:t-vs-reduct
+S (S S) (S S) (S (S S)) | S (S S (S (S S))) (S (S S) (S S (S (S S)))) | ctrl:t-vs-reduct
+S (S S) (S S S (S S)) | S (S S) (S (S S) (S (S S))) | ctrl:t-vs-reduct
+S S (S S S (S S S)) | S S (S (S S S) (S (S S S))) | ctrl:t-vs-reduct
+S S (S S (S S)) (S S) | S (S S) (S (S S) (S S (S S))) | ctrl:t-vs-reduct
+S (S S) (S (S S) (S S (S S))) | S (S S) (S S (S S) (S S)) | ctrl:two-reducts
+S (S (S S S (S (S S)))) | S (S (S (S (S S)) (S (S (S S))))) | ctrl:t-vs-reduct
+S (S (S S) S) S (S S) | S S (S S) (S (S S)) (S (S S)) | ctrl:t-vs-reduct
+S S (S S) (S (S S)) (S (S S)) | S (S S) S (S S) (S (S S)) | ctrl:two-reducts
+S S (S S S) (S S S) | S (S S S) (S (S S S) (S (S S S))) | ctrl:t-vs-reduct
+S S S (S (S S)) S S | S (S (S S)) (S (S (S S))) S S | ctrl:t-vs-reduct
+S (S (S S)) (S (S (S S))) S S | S (S S) (S (S (S S)) S (S (S (S (S S)) S)) S) (S (S (S (S S)) S (S (S (S (S S)) S)) S)) (S (S (S (S S)) S (S (S (S (S S)) S)) S)) | ctrl:two-reducts
+S (S S S S S S S) | S (S S (S S (S S) S)) | ctrl:t-vs-reduct
+S S S (S (S S S) S) | S (S (S S S) S) (S (S (S S S) S)) | ctrl:t-vs-reduct
+S (S S (S S S (S S))) | S (S S (S (S S) (S (S S)))) | ctrl:t-vs-reduct
+S (S (S S S (S S)) S) | S (S (S (S S) (S (S S))) S) | ctrl:t-vs-reduct
+S S (S S S S (S S)) | S S (S (S S) (S S (S S))) | ctrl:t-vs-reduct
+S (S (S (S (S S) S S))) | S (S (S (S (S S) (S (S S))))) | ctrl:t-vs-reduct
+S (S (S S S S)) (S S) | S (S (S S (S S))) (S S) | ctrl:t-vs-reduct
+S S (S (S (S S) S S)) | S S (S (S (S S) (S (S S)))) | ctrl:t-vs-reduct
+S (S (S S) S S) (S S) | S (S (S S) (S (S S))) (S S) | ctrl:t-vs-reduct
+S (S S S) (S S) S S | S S S S (S S S) S | ctrl:t-vs-reduct
+S S S S (S S S) S | S S (S S) (S S S) S | ctrl:two-reducts
+S (S (S S S) S S S) | S (S (S S (S S S)) (S (S S (S S S)))) | ctrl:t-vs-reduct
+S (S S S S (S (S S))) | S (S (S (S S)) (S S (S (S S)))) | ctrl:t-vs-reduct
+S (S (S (S S)) (S S (S (S S)))) | S (S S (S S) (S (S S))) | ctrl:two-reducts
+S (S (S (S S)) S) S S | S S (S S) (S (S S)) (S S) | ctrl:t-vs-reduct
+S S (S S) (S (S S)) (S S) | S (S (S S)) (S S (S (S S))) (S S) | ctrl:two-reducts
+S (S (S S (S S) S) S) | S (S (S S (S S S)) S) | ctrl:t-vs-reduct
+S (S S S S (S S) S) | S (S (S S (S S) S) (S (S S (S S) S))) | ctrl:t-vs-reduct
+S (S (S S (S S) S) (S (S S (S S) S))) | S (S (S S (S S S)) (S (S S (S S S)))) | ctrl:two-reducts
+S (S (S (S S)) S S S) | S (S (S S) S (S S) S) | ctrl:t-vs-reduct
+S (S S (S S (S S)) S) | S (S S (S S (S S) S)) | ctrl:t-vs-reduct
+S (S S (S S (S S) S)) | S (S S (S S (S S S))) | ctrl:two-reducts
+S (S (S (S S) S S)) S | S (S (S (S S) (S (S S)))) S | ctrl:t-vs-reduct
+S S (S (S (S S)) S) S | S S (S (S (S S)) (S S (S (S S)))) | ctrl:t-vs-reduct
+S S (S (S (S S)) S S) | S S (S (S S) S (S S)) | ctrl:t-vs-reduct
+S S (S (S S) S (S S)) | S S (S (S (S S)) (S S (S (S S)))) | ctrl:two-reducts
+S (S S) S (S (S S)) S | S (S (S S)) S (S S S (S (S (S S)) S)) | ctrl:t-vs-reduct
+S (S (S S)) S (S S S (S (S (S S)) S)) | S S (S (S S)) (S (S (S S))) S | ctrl:two-reducts
+S (S (S S (S S))) S S | S (S (S (S S)) (S S (S (S S)))) (S (S S) (S (S (S S)) (S S (S (S S))))) | ctrl:t-vs-reduct
+S (S S S S) S (S S) | S (S (S (S S)) (S S (S (S S)))) (S (S S) (S (S (S S)) (S S (S (S S))))) | ctrl:t-vs-reduct
+S (S (S (S S)) (S S (S (S S)))) (S (S S) (S (S (S S)) (S S (S (S S))))) | S (S S (S S) (S (S S))) (S (S S) (S S (S S) (S (S S)))) | ctrl:two-reducts
+S (S (S S S (S S))) S | S (S (S (S S) (S (S S)))) S | ctrl:t-vs-reduct
+S S (S S S) (S S) S | S S S (S (S (S S) S) (S (S (S S) S))) | ctrl:t-vs-reduct
+S S S (S (S (S S) S) (S (S (S S) S))) | S (S (S S) (S (S S)) S) (S (S (S S) (S (S S)) S)) | ctrl:two-reducts
+S S (S S (S S)) S S | S S (S S (S S S)) S | ctrl:t-vs-reduct
+S S (S S (S S S)) S | S S (S S (S S (S S))) | ctrl:two-reducts
+S (S (S (S (S S)))) S S | S (S (S S) (S S (S (S S)))) (S S (S (S S)) (S (S S) (S S (S (S S))))) | ctrl:t-vs-reduct
+S (S (S S) (S S (S (S S)))) (S S (S (S S)) (S (S S) (S S (S (S S))))) | S S (S S (S (S S))) (S (S S) (S S (S (S S)))) | ctrl:two-reducts
+S (S S (S (S S)) (S S)) | S (S (S S) (S (S S) (S S))) | ctrl:t-vs-reduct
+S (S (S S (S S) S S)) S | S (S (S S (S S (S S)))) S | ctrl:t-vs-reduct
+S (S S S (S S S)) S S | S (S (S S S) S) (S S (S (S S S) S)) (S S) | ctrl:t-vs-reduct
+S (S (S S S) S) (S S (S (S S S) S)) (S S) | S S S (S S) (S (S S)) (S (S S) (S (S S S) S (S S))) | ctrl:two-reducts
+S (S S (S (S S) S) S S) | S (S S (S (S S) S S) S) | ctrl:t-vs-reduct
+S (S S (S (S S) S S) S) | S (S S (S S S (S S)) S) | ctrl:two-reducts
+S (S S) (S S) (S (S (S S))) | S (S S (S (S (S S)))) (S (S (S S)) (S S (S (S (S S))))) | ctrl:t-vs-reduct
+S (S S (S (S (S S)))) (S (S (S S)) (S S (S (S (S S))))) | S S (S (S (S S))) (S S (S (S (S S)))) | ctrl:two-reducts
+S S (S (S S) S (S (S S))) | S S (S (S (S (S S))) (S (S S) (S (S (S S))))) | ctrl:t-vs-reduct
+S (S (S S S S)) (S S S) | S (S (S S (S S))) (S S S) | ctrl:t-vs-reduct
+S (S S S S (S S) S) S | S (S (S S (S S S)) (S (S S (S S) S))) S | ctrl:t-vs-reduct
+S (S (S S (S S S)) (S (S S (S S) S))) S | S (S (S S (S S S)) (S (S S (S S S)))) S | ctrl:two-reducts
+S S (S (S (S (S (S S))))) S | S S (S (S (S (S (S S)))) S) | ctrl:t-vs-reduct
+S S S (S (S S) S S S) | S (S (S S) (S (S S)) S) (S (S S S (S (S S) S))) | ctrl:t-vs-reduct
+S (S (S S) (S (S S)) S) (S (S S S (S (S S) S))) | S (S S S (S (S S) S)) (S (S S S (S (S S) S))) | ctrl:two-reducts
+S (S S) S S S S (S S) | S (S S) S S (S (S (S S) S) S) (S S) | ctrl:t-vs-reduct
+S (S S) S S (S (S (S S) S) S) (S S) | S S S (S (S S) S) S (S S) | ctrl:two-reducts
+S S S S S (S (S S)) S | S (S S) S (S (S (S S)) (S (S (S S))) S) | ctrl:t-vs-reduct
+S (S S) S (S (S (S S)) (S (S (S S))) S) | S (S (S S)) (S S S (S (S S))) S | ctrl:two-reducts
+S (S (S S S (S (S S) S))) | S (S (S (S (S S) S) (S (S (S S) S)))) | ctrl:t-vs-reduct
+S (S (S S) (S (S S))) S S | S (S S) S (S S) (S (S (S S) S) (S S)) | ctrl:t-vs-reduct
+S (S S) S (S S) (S (S (S S) S) (S S)) | S S S (S (S S) S) (S S) | ctrl:two-reducts
+S (S (S (S S S))) S (S S) | S (S S) (S S (S (S S))) (S (S S (S (S S))) (S (S S) (S S (S (S S))))) (S S (S (S S (S (S S))) (S (S S) (S S (S (S S))))) (S (S S) (S S (S (S S))) (S (S S (S (S S))) (S (S S) (S S (S (S S))))))) | ctrl:t-vs-reduct
+S (S S) (S S (S (S S))) (S (S S (S (S S))) (S (S S) (S S (S (S S))))) (S S (S (S S (S (S S))) (S (S S) (S S (S (S S))))) (S (S S) (S S (S (S S))) (S (S S (S (S S))) (S (S S) (S S (S (S S))))))) | S (S (S S) (S S (S (S S)))) (S (S S) (S (S S) (S S (S (S S))))) (S (S S (S (S S))) (S (S S) (S S (S (S S))))) | ctrl:two-reducts
+S (S S) S (S S S (S S)) | S (S (S (S S) (S (S S)))) (S (S (S S) (S (S (S S) (S (S S))))) (S (S (S S) (S (S S))) (S (S S) (S (S (S S) (S (S S))))))) | ctrl:t-vs-reduct
+S S (S (S S) (S (S S)) S) | S S (S (S (S S) S) (S (S (S S) S))) | ctrl:t-vs-reduct
+S (S (S S S) (S S S S)) | S (S (S S S) (S S (S S))) | ctrl:t-vs-reduct
+S (S (S S (S S) S) (S S)) | S (S (S S (S S S)) (S S)) | ctrl:t-vs-reduct
+S (S (S (S S)) (S S) S S) | S (S (S (S (S S S)) (S (S (S S S))) S) (S (S (S (S S S)) (S (S (S S S))) S)) (S (S (S S S) S (S (S (S S S)) S)))) | ctrl:t-vs-reduct
+S (S (S (S (S S S)) (S (S (S S S))) S) (S (S (S (S S S)) (S (S (S S S))) S)) (S (S (S S S) S (S (S (S S S)) S)))) | S (S S (S S S) (S (S S S)) S) | ctrl:two-reducts
+S (S (S S S (S (S S)) S)) | S (S (S (S (S (S (S S)) S)) (S (S (S S)) S (S (S (S (S S)) S))))) | ctrl:t-vs-reduct
+S (S (S S S)) S S S S | S S S (S S) (S (S S)) S S | ctrl:t-vs-reduct
+S S S (S S) (S (S S)) S S | S S (S (S S)) (S (S S) (S (S S))) S S | ctrl:two-reducts
+S (S S (S (S S)) S (S S)) | S (S S (S (S S) S) (S S)) | ctrl:t-vs-reduct
+S (S S (S (S S) S) (S S)) | S (S (S S) (S (S (S S)) (S S (S (S S))))) | ctrl:two-reducts
+S S (S (S (S (S S S S)))) | S S (S (S (S (S S (S S))))) | ctrl:t-vs-reduct
+S (S S S) S S S (S S) | S S S (S S (S S) S) (S S) | ctrl:t-vs-reduct
+S S S (S S (S S) S) (S S) | S S S S (S S) S (S S) | ctrl:two-reducts
+S S (S S (S (S S))) (S S) | S (S S) (S (S S) (S (S S) (S S))) | ctrl:t-vs-reduct
+S (S S) (S (S S) (S (S S) (S S))) | S (S S) (S S (S (S S)) (S S)) | ctrl:two-reducts
+S (S (S S S) (S S) S) S | S (S (S S S) (S S (S S S))) S | ctrl:t-vs-reduct
+S (S S) S S (S S S S) | S (S S) S S (S S (S S)) | ctrl:t-vs-reduct
+S (S S) S S (S S (S S)) | S (S (S S) (S S (S S))) (S (S (S S) (S S (S S))) (S S (S (S S) (S S (S S))))) | ctrl:two-reducts
+S (S (S S (S (S (S S))) S)) | S (S (S S (S (S (S S)) S))) | ctrl:t-vs-reduct
+S (S (S S) S (S (S (S S)))) | S (S (S (S (S (S S)))) (S (S (S S)) (S (S (S (S S)))))) | ctrl:t-vs-reduct
+S (S S) (S S) (S S S S) | S S (S S S S) (S S (S S S S)) | ctrl:t-vs-reduct
+S (S S (S (S S) S) S) S | S (S S (S (S S) S S)) S | ctrl:t-vs-reduct
+S (S S (S (S S) S S)) S | S (S S (S (S S) (S (S S)))) S | ctrl:two-reducts
+S S S (S S) S (S (S S)) | S (S (S S) S) (S (S (S S) S)) (S (S S)) | ctrl:t-vs-reduct
+S (S (S S) S) (S (S (S S) S)) (S (S S)) | S (S S) (S (S S)) S (S (S S)) | ctrl:two-reducts
+S (S (S S S (S S)) (S S)) | S (S (S (S S) (S (S S))) (S S)) | ctrl:t-vs-reduct
+S S (S (S (S (S S)))) (S S) | S (S S) (S (S (S (S S))) (S S)) | ctrl:t-vs-reduct
+S S (S (S (S S) S (S S))) | S S (S (S (S (S S)) (S S (S (S S))))) | ctrl:t-vs-reduct
+S S (S (S (S (S S)) (S S (S (S S))))) | S S (S (S S (S S) (S (S S)))) | ctrl:two-reducts
+S (S S (S S S S S) S) | S (S S (S S (S S (S S)))) | ctrl:t-vs-reduct
+S (S (S (S (S S) (S S) S))) | S (S (S (S (S S S) (S (S S S))))) | ctrl:t-vs-reduct
+S S (S S) (S (S S)) S S | S (S (S S (S (S S) S))) (S (S (S S (S (S S) S))) (S (S S) S (S (S S (S (S S) S))))) S | ctrl:t-vs-reduct
+S (S (S S (S (S S) S))) (S (S (S S (S (S S) S))) (S (S S) S (S (S S (S (S S) S))))) S | S (S S) S (S S (S (S S)) S) S | ctrl:two-reducts
+S S (S (S S (S S) (S S))) | S S (S (S (S S) (S S (S S)))) | ctrl:t-vs-reduct
+S (S (S S) S (S S)) S S | S (S S) S (S S (S (S S)) S) (S S) | ctrl:t-vs-reduct
+S (S S) S (S S (S (S S)) S) (S S) | S (S (S S (S (S S) S))) (S S (S (S S)) S (S (S S (S (S S) S)))) (S S) | ctrl:two-reducts
+S S (S (S S S S)) S S | S S (S (S S S S) S S) | ctrl:t-vs-reduct
+S S (S (S S S S) S S) | S S (S (S S) (S (S S) (S (S S)))) | ctrl:two-reducts
+S (S S) S (S (S S S)) S | S (S S S) (S (S S S) (S (S (S S S))) S) (S (S (S S S) (S (S (S S S))) S)) | ctrl:t-vs-reduct
+S (S S S) (S (S S S) (S (S (S S S))) S) (S (S (S S S) (S (S (S S S))) S)) | S (S (S S S)) S (S S S S (S (S (S S S)) S)) | ctrl:two-reducts
+S S (S S (S (S S))) S S | S S (S S (S (S S)) S S) | ctrl:t-vs-reduct
+S S (S (S S S (S S))) S | S S (S (S (S S) (S (S S))) S) | ctrl:t-vs-reduct
+S S (S (S (S S) (S (S S))) S) | S S (S (S S S (S S)) S) | ctrl:two-reducts
+S (S (S (S (S S S S)) S)) | S (S (S (S (S S (S S))) S)) | ctrl:t-vs-reduct
+S (S S) (S S S (S S)) S | S (S (S S) (S (S S)) S) (S (S (S (S S) S) (S (S (S S) S)))) | ctrl:t-vs-reduct
+S (S (S S) (S (S S)) S) (S (S (S (S S) S) (S (S (S S) S)))) | S S S (S S S (S (S S) S)) | ctrl:two-reducts
+S (S (S S)) (S S) (S S S) | S (S (S S (S S S)) (S (S S (S S S)))) (S (S (S S (S S S)) (S (S S (S S S)))) (S (S (S S (S S S)) (S (S S (S S S)))) (S (S (S S (S S S)) (S (S S (S S S))))))) | ctrl:t-vs-reduct
+S (S (S S (S S S)) (S (S S (S S S)))) (S (S (S S (S S S)) (S (S S (S S S)))) (S (S (S S (S S S)) (S (S S (S S S)))) (S (S (S S (S S S)) (S (S S (S S S))))))) | S (S S) (S S S) (S S (S S S)) | ctrl:two-reducts
+S (S (S (S (S S)))) S (S S) | S (S S) (S S (S (S S))) (S (S S) (S S (S (S S)))) | ctrl:t-vs-reduct
+S (S S) (S S (S (S S))) (S (S S) (S S (S (S S)))) | S S (S (S S) (S S (S (S S)))) (S S (S (S S)) (S (S S) (S S (S (S S))))) | ctrl:two-reducts
+S (S (S S (S S)) S S S) S | S (S (S (S S) (S (S S)) S) (S (S (S (S S) S) (S (S (S S) S))))) S | ctrl:t-vs-reduct
+S (S (S (S S) (S (S S)) S) (S (S (S (S S) S) (S (S (S S) S))))) S | S (S S S (S S S (S S) S)) S | ctrl:two-reducts
+S S S (S S S) (S S S S) | S (S S S) (S (S S S)) (S S (S S)) | ctrl:t-vs-reduct
+S (S S S) (S (S S S)) (S S (S S)) | S (S S S) (S S (S S)) (S (S S (S S)) (S (S S S) (S S (S S)))) (S (S (S S (S S)) (S (S S S) (S S (S S)))) (S (S S S) (S S (S S)) (S (S S (S S)) (S (S S S) (S S (S S)))))) | ctrl:two-reducts
+S (S S S (S S (S S) (S S))) | S (S (S (S S) (S S (S S))) (S (S (S S) (S S (S S))))) | ctrl:t-vs-reduct
+S (S (S S)) S S S (S S S) | S (S S) S (S S (S (S S)) S) (S S S) | ctrl:t-vs-reduct
+S (S S) S (S S (S (S S)) S) (S S S) | S S (S S) (S (S S)) S (S S S) | ctrl:two-reducts
+S (S (S (S (S S S) S))) S S | S S S (S (S S)) (S (S (S S))) (S S (S (S S))) | ctrl:t-vs-reduct
+S S S (S (S S)) (S (S (S S))) (S S (S (S S))) | S S (S (S (S S)) (S (S (S S)))) (S (S (S S)) (S (S (S S)) (S (S (S S))))) (S S (S (S S))) | ctrl:two-reducts
+S (S (S (S S) (S S S S))) S | S (S (S (S S) (S S (S S)))) S | ctrl:t-vs-reduct
+S (S S S S (S (S S)) (S S)) | S (S (S S (S S (S (S S)) (S S))) (S S (S (S S)) (S S) (S S (S (S S) (S (S S) (S S)))))) | ctrl:t-vs-reduct
+S (S (S S (S S (S (S S)) (S S))) (S S (S (S S)) (S S) (S S (S (S S) (S (S S) (S S)))))) | S (S (S S (S (S S) (S (S S) (S S)))) (S S (S S (S (S S) (S (S S) (S S)))) (S (S S) (S S) (S S (S (S S) (S (S S) (S S))))))) | ctrl:two-reducts
+S (S (S S (S S S) S S S)) | S (S (S S (S S (S S (S S))))) | ctrl:t-vs-reduct
+S (S (S S (S S (S S (S S))))) | S (S (S S (S S S S S S))) | ctrl:two-reducts
+S (S (S S (S S) S) S S S) | S (S S S (S S (S S) (S S) S)) | ctrl:t-vs-reduct
+S (S S S (S S (S S) (S S) S)) | S (S (S S) (S S (S S) (S S)) S) | ctrl:two-reducts
+S (S S (S S (S S) S S S)) | S (S S (S S (S S (S S S)))) | ctrl:t-vs-reduct
+S (S S (S S (S S (S S S)))) | S (S S (S S (S S S) S S)) | ctrl:two-reducts
+S S (S S) S (S S S S S) | S S (S S) S (S S (S S S)) | ctrl:t-vs-reduct
+S S (S S) S (S S (S S S)) | S (S S (S S S)) (S (S S (S S S)) (S (S S (S S S)))) | ctrl:two-reducts
+S (S (S S (S S) (S (S S)) S)) | S (S (S S (S S (S (S S)) S) (S (S S (S (S S)) S)))) | ctrl:t-vs-reduct
+S (S (S S (S S (S (S S)) S) (S (S S (S (S S)) S)))) | S (S (S (S (S S (S (S S)) S)) (S S (S (S S) S) (S (S S (S (S S)) S))))) | ctrl:two-reducts
+S (S (S S (S S (S S)) S) S) | S (S (S S (S S (S S S))) S) | ctrl:t-vs-reduct
+S (S (S (S S) S S) S) (S S) | S (S (S (S S) (S (S S))) S) (S S) | ctrl:t-vs-reduct
+S (S (S S S S)) S S S S | S (S S (S S) (S (S S))) (S (S S) (S S (S S) (S (S S)))) S S | ctrl:t-vs-reduct
+S (S S (S S) (S (S S))) (S (S S) (S S (S S) (S (S S)))) S S | S S (S S) (S S) (S (S S)) S S | ctrl:two-reducts
+S (S S S S (S S S S) S) | S (S S S S S (S S (S S S S) S)) | ctrl:t-vs-reduct
+S (S S S S S (S S (S S S S) S)) | S (S S (S S S) (S S (S S (S S) S))) | ctrl:two-reducts
+S (S (S (S (S S (S S) S S)))) | S (S (S (S (S S (S S (S S)))))) | ctrl:t-vs-reduct
+S (S (S S) S S (S (S S))) S | S (S (S (S S) (S (S S))) (S (S S) (S (S S) (S (S S))))) S | ctrl:t-vs-reduct
+S (S (S S) (S S S) S S) S | S (S (S S S S) (S (S S (S S))) S) S | ctrl:t-vs-reduct
+S (S (S S S S) (S (S S (S S))) S) S | S (S S S (S S S S) S) S | ctrl:two-reducts
+S S S (S S S (S S S)) S | S S S (S S S) S (S (S (S S S) (S (S S S))) S) | ctrl:t-vs-reduct
+S S S (S S S) S (S (S (S S S) (S (S S S))) S) | S (S S S) S (S (S (S S S) (S (S S S))) S) (S S (S (S S S) S) (S (S (S S S) (S (S S S))) S)) | ctrl:two-reducts
+S (S S (S S) (S S)) (S S) S | S S S (S (S S (S S S)) (S S S)) (S S S (S S S) (S (S S (S S S)) (S S S))) | ctrl:t-vs-reduct
+S S S (S (S S (S S S)) (S S S)) (S S S (S S S) (S (S S (S S S)) (S S S))) | S (S S) (S S (S S)) S (S S S) | ctrl:two-reducts
+S S (S S S) (S (S S S) S) | S (S (S S S) S) (S (S (S S S) S) (S (S (S S S) S))) | ctrl:t-vs-reduct
+S S (S S) (S S (S S (S S))) | S (S S (S S (S S))) (S S (S S (S S (S S)))) | ctrl:t-vs-reduct
+S S S (S S (S (S (S (S S))))) | S (S S (S (S (S (S S))))) (S (S S (S (S (S (S S)))))) | ctrl:t-vs-reduct
+S S S S (S S (S S S S)) | S S (S S) (S S (S S (S S))) | ctrl:t-vs-reduct
+S S (S S) (S S (S S (S S))) | S (S S (S S (S S))) (S S (S S (S S (S S)))) | ctrl:two-reducts
+S (S S) S S S S S S S | S (S S) S S (S (S (S S) S) S) S S S | ctrl:t-vs-reduct
+S (S S) S S (S (S (S S) S) S) S S S | S S (S (S (S S) S) S) (S (S S) (S (S (S S) S) S)) S S S | ctrl:two-reducts
+S (S (S S) S) (S (S (S S))) S | S (S (S S) (S (S (S S)) S)) (S S (S (S (S S) (S (S (S S)) S))) (S S (S (S (S S) (S (S (S S)) S))) (S (S (S S)) S (S (S (S S) (S (S (S S)) S)))))) | ctrl:t-vs-reduct
+S (S (S S) (S (S (S S)) S)) (S S (S (S (S S) (S (S (S S)) S))) (S S (S (S (S S) (S (S (S S)) S))) (S (S (S S)) S (S (S (S S) (S (S (S S)) S)))))) | S (S S) S S (S (S (S S)) S) | ctrl:two-reducts
+S (S (S (S (S (S (S S S S)))))) | S (S (S (S (S (S (S S (S S))))))) | ctrl:t-vs-reduct
+S (S (S S) (S (S S) S)) S S | S S S (S (S S) (S (S S))) (S S) | ctrl:t-vs-reduct
+S S S (S (S S) (S (S S))) (S S) | S (S S) (S (S S) S) S (S S) | ctrl:two-reducts
+S (S (S (S S S (S S (S S))))) | S (S (S (S (S S (S S)) (S (S S (S S)))))) | ctrl:t-vs-reduct
+S (S S S (S S)) S (S (S S)) | S (S S) (S (S S)) (S (S (S S))) (S (S (S S) (S (S S)) (S (S (S S)))) (S (S (S S)) (S (S S) (S (S S)) (S (S (S S)))))) | ctrl:t-vs-reduct
+S (S S) (S (S S)) (S (S (S S))) (S (S (S S) (S (S S)) (S (S (S S)))) (S (S (S S)) (S (S S) (S (S S)) (S (S (S S)))))) | S S (S (S (S S))) (S (S S) (S (S (S S)))) (S S (S (S (S S))) (S (S S) (S (S S)) (S (S (S S))))) | ctrl:two-reducts
+S (S S (S (S (S S) S)) (S S)) | S (S (S S) (S (S (S S) S) (S S))) | ctrl:t-vs-reduct
+S (S (S (S (S S)))) (S S) (S S) | S (S S) (S S (S S (S S))) (S S (S S) (S S (S S (S S)))) | ctrl:t-vs-reduct
+S (S S) (S S (S S (S S))) (S S (S S) (S S (S S (S S)))) | S (S S (S S (S S)) (S S (S S) (S S (S S (S S))))) (S S (S S (S S)) (S S (S S (S S)) (S S (S S) (S S (S S (S S))))) (S S (S S (S S (S S))) (S S (S S (S S)) (S (S S (S S (S S))) (S S (S S (S S (S S)))))))) | ctrl:two-reducts
+S (S (S S) S S S S) (S S) | S (S (S S) S S (S (S (S S) S) S)) (S S) | ctrl:t-vs-reduct
+S (S (S S) S S (S (S (S S) S) S)) (S S) | S (S S (S (S (S S) S) S) (S (S S) (S (S (S S) S) S))) (S S) | ctrl:two-reducts
+S (S S (S S) (S S S S)) S | S (S (S S (S S)) (S S (S S (S S)))) S | ctrl:t-vs-reduct
+S (S (S S (S S)) (S S (S S (S S)))) S | S (S S (S S) (S S (S S))) S | ctrl:two-reducts
+S S (S (S S)) (S (S (S (S S)))) | S (S (S (S (S S)))) (S (S S) (S (S (S (S S))))) | ctrl:t-vs-reduct
+S S (S (S S S S)) (S S S) | S (S S S) (S (S S (S S)) (S S S)) | ctrl:t-vs-reduct
+S (S S) S S S (S S (S S)) | S (S S (S S)) (S (S (S S) S) (S S (S S))) (S S (S S) (S (S S (S S))) (S (S (S S) S) (S S (S S)))) | ctrl:t-vs-reduct
+S (S S (S S)) (S (S (S S) S) (S S (S S))) (S S (S S) (S (S S (S S))) (S (S (S S) S) (S S (S S)))) | S (S S) S (S S (S S)) (S (S (S S) S) (S S (S S))) | ctrl:two-reducts
+S (S (S S (S S S) (S (S S)))) | S (S (S (S (S S)) (S (S (S S)) (S (S (S S)))))) | ctrl:t-vs-reduct
+S S S (S (S (S (S S))) (S S)) | S (S (S (S (S S))) (S S)) (S (S (S (S (S S))) (S S))) | ctrl:t-vs-reduct
+S (S (S (S S (S S)) S S) S) | S (S (S (S S) (S (S S) (S (S S)))) S) | ctrl:t-vs-reduct
+S S S S (S (S S) (S (S S))) | S (S (S S) (S (S S))) (S S (S (S S) (S (S S)))) | ctrl:t-vs-reduct
+S (S S S) (S (S S S)) S S | S (S S S) S S (S S (S (S S S) S S)) | ctrl:t-vs-reduct
+S (S S S) S S (S S (S (S S S) S S)) | S (S (S S S) S) (S S (S (S S S) S)) S | ctrl:two-reducts
+S S (S S (S (S S (S S))) S) | S S (S S (S (S S (S S)) S)) | ctrl:t-vs-reduct
+S S S (S S) S (S (S S)) S | S (S S) (S (S S)) S (S (S S)) S | ctrl:t-vs-reduct
+S S (S S S S S) S S S | S S (S S S S S S S S) | ctrl:t-vs-reduct
+S S (S S S S S S S S) | S S (S S (S S) S) S S S | ctrl:two-reducts
+S (S S S (S (S S) (S S))) S | S (S (S (S S) (S S)) (S (S (S S) (S S)))) S | ctrl:t-vs-reduct
+S (S S (S (S S) S (S S))) S | S (S S (S (S (S S)) (S S (S (S S))))) S | ctrl:t-vs-reduct
+S S S (S (S S (S S)) S) (S S) | S S (S S) (S S) (S (S S)) (S (S (S S (S S)) S) (S S)) | ctrl:t-vs-reduct
+S S (S S) (S S) (S (S S)) (S (S (S S (S S)) S) (S S)) | S (S S (S S)) S (S S) (S (S (S S (S S)) S) (S S)) | ctrl:two-reducts
+S (S S) (S S (S (S (S S)) S)) S | S (S S (S (S (S S)) S S)) (S (S S (S (S S) S (S S)))) | ctrl:t-vs-reduct
+S (S S (S (S (S S)) S S)) (S (S S (S (S S) S (S S)))) | S (S S (S (S (S S)) S S)) (S (S S (S S (S S) (S (S S))))) | ctrl:two-reducts
+S (S (S S)) S (S (S (S S) (S S))) | S (S (S (S S) (S S)) (S (S (S (S S) (S S))))) (S (S (S (S S) (S S))) (S (S (S S) (S S)) (S (S (S (S S) (S S)))))) | ctrl:t-vs-reduct
+S S (S S S (S S (S S)) S) S | S S (S (S (S S (S S)) S) (S (S (S S (S S)) S) (S (S (S S (S S)) S))) S) | ctrl:t-vs-reduct
+S S (S (S (S S (S S)) S) (S (S (S S (S S)) S) (S (S (S S (S S)) S))) S) | S S (S S (S S) S (S (S S (S S)) S)) S | ctrl:two-reducts
+S (S S) (S (S (S S)) S (S S S)) | S (S S) (S (S (S (S S S)) (S (S (S S S)))) (S (S S S) (S (S (S S S)) (S (S (S S S)))))) | ctrl:t-vs-reduct
+S (S (S S (S (S S)) S S (S S))) | S (S (S (S S) (S S S (S S) (S S)))) | ctrl:t-vs-reduct
+S (S (S (S S) (S S S (S S) (S S)))) | S (S (S S (S (S S) S) S (S S))) | ctrl:two-reducts
+S (S (S (S S) (S (S S)) S S)) S | S (S (S (S S) (S (S S)) (S (S (S S) S) S))) S | ctrl:t-vs-reduct
+S (S (S (S S) (S (S S)) (S (S (S S) S) S))) S | S (S (S (S (S S) (S (S (S S) S) S)) (S (S (S S) S) S (S (S S) (S (S (S S) S) S))))) S | ctrl:two-reducts
+S (S (S S (S S)) (S S S)) S S | S (S S (S S)) (S S S) S (S S) | ctrl:t-vs-reduct
+S (S S (S S)) (S S S) S (S S) | S S (S S S) (S S S S) (S S) | ctrl:two-reducts
+S (S S S S) (S (S S S S) S) | S (S S (S S)) (S (S S (S S)) S) | ctrl:t-vs-reduct
+S (S (S S) S S (S S S S)) S | S (S S S (S S) (S S S S)) S | ctrl:t-vs-reduct
+S (S S S (S S) (S S S S)) S | S (S (S S) (S (S S)) (S S (S S))) S | ctrl:two-reducts
+S (S S (S S (S S) S (S S)) S) | S (S S (S (S S S (S (S S) S)) (S (S (S S) (S (S S)) S)))) | ctrl:t-vs-reduct
+S (S S (S (S S S (S (S S) S)) (S (S (S S) (S (S S)) S)))) | S (S S (S (S S S (S (S S) S)) (S (S S S (S (S S) S))))) | ctrl:two-reducts
+S (S (S S)) (S S S (S S) S S) | S (S (S S)) (S (S S) S S (S (S (S S) S) S)) | ctrl:t-vs-reduct
+S (S (S S)) (S (S S) S S (S (S (S S) S) S)) | S (S (S S)) (S S (S (S (S S) S) S) (S (S S) (S (S (S S) S) S))) | ctrl:two-reducts
+S S S S (S S (S S (S S S))) | S (S S (S S (S S S))) (S S (S S (S S (S S S)))) | ctrl:t-vs-reduct
+S (S S) (S (S (S (S S) S S) S)) | S (S S) (S (S (S (S S) (S (S S))) S)) | ctrl:t-vs-reduct
+S S S S S (S (S (S (S S) S))) | S (S (S (S (S S) S))) (S (S (S (S (S S) S))) (S (S (S (S (S S) S))))) | ctrl:t-vs-reduct
+S (S (S (S (S S) S))) (S (S (S (S (S S) S))) (S (S (S (S (S S) S))))) | S (S (S (S (S S) S))) (S S S (S (S (S (S S) S)))) | ctrl:two-reducts
+S (S S S (S S) (S S (S S) S)) | S (S (S (S S) (S S (S S S))) (S (S (S S) (S S (S S S))) (S (S (S S) (S S (S S S))) (S (S (S S) (S S (S S S))))))) | ctrl:t-vs-reduct
+S (S (S (S S) (S S (S S S))) (S (S (S S) (S S (S S S))) (S (S (S S) (S S (S S S))) (S (S (S S) (S S (S S S))))))) | S (S (S (S S) (S S (S S S))) (S S (S S S) (S (S S) (S S (S S S))))) | ctrl:two-reducts
+S S (S S S) (S (S S) (S (S S))) | S (S (S S) (S (S S))) (S (S (S S) (S (S S))) (S (S (S S) (S (S S))))) | ctrl:t-vs-reduct
+S (S S S (S S S) S (S S S)) | S (S (S (S S S) S) (S S (S (S S S) S)) (S S S)) | ctrl:t-vs-reduct
+S (S (S (S S S) S) (S S (S (S S S) S)) (S S S)) | S (S (S S S) (S (S S S)) S (S S S)) | ctrl:two-reducts
+S (S (S S (S S))) S (S (S S)) S | S (S (S (S S))) (S S (S (S (S S)))) (S (S S) (S (S (S S)))) S | ctrl:t-vs-reduct
+S (S (S (S S))) (S S (S (S (S S)))) (S (S S) (S (S (S S)))) S | S S (S (S S) (S (S (S S))) (S S (S (S (S S))) (S (S S) (S (S (S S)))))) (S S (S (S (S S))) (S (S S) (S (S (S S)))) (S (S S) (S (S (S S))) (S S (S (S (S S))) (S (S S) (S (S (S S))))))) S | ctrl:two-reducts
+S (S S (S S (S S) (S S S S))) | S (S S (S (S S (S S)) (S S (S S (S S))))) | ctrl:t-vs-reduct
+S (S (S S (S S (S S S)) (S S))) | S (S (S (S S) (S (S S) (S (S S) (S (S S)))))) | ctrl:t-vs-reduct
+S (S (S (S S) (S (S S) (S (S S) (S (S S)))))) | S (S (S (S S) (S S (S S S) (S S)))) | ctrl:two-reducts
+S S (S S (S S S S S) S S) | S S (S S (S S (S S) S S) S) | ctrl:t-vs-reduct
+S S (S S (S S (S S) S S) S) | S S (S S (S S (S S (S S) S))) | ctrl:two-reducts
+S (S S) (S (S S S)) (S S S S) | S (S (S S S) (S S (S S))) (S (S (S S S) (S S (S S))) (S S (S (S S S) (S S (S S))))) | ctrl:t-vs-reduct
+S (S S) (S (S S S (S S)) S) S | S S S (S (S S) (S (S S)) S (S S)) | ctrl:t-vs-reduct
+S S S (S (S S) (S (S S)) S (S S)) | S (S (S (S S) (S (S S))) S S) (S (S (S (S S) (S (S S))) S S)) | ctrl:two-reducts
+S (S (S S S S) S S) (S S) S | S (S S) (S (S S) (S (S S))) S (S S S) | ctrl:t-vs-reduct
+S (S S) (S (S S) (S (S S))) S (S S S) | S S (S S) S (S S) S (S S S) | ctrl:two-reducts
+S (S S S) (S S (S S) S (S S)) | S (S S S) (S (S S) (S (S S) (S (S S)))) | ctrl:t-vs-reduct
+S (S S S) (S (S S) (S (S S) (S (S S)))) | S (S S S) (S (S S) (S S S (S S))) | ctrl:two-reducts
+S (S S (S S) (S (S S (S S)) S)) | S (S (S (S S (S S)) S) (S S (S (S S (S S)) S))) | ctrl:t-vs-reduct
+S (S (S S) (S S) (S S (S S S))) | S (S (S S (S S (S S S))) (S (S S (S S (S S S))) (S S S (S S (S S (S S S)))))) | ctrl:t-vs-reduct
+S (S (S S (S S (S S S))) (S (S S (S S (S S S))) (S S S (S S (S S (S S S)))))) | S (S S (S S (S S S)) (S S (S S (S S S)))) | ctrl:two-reducts
+S S (S S (S S S (S S S)) S) | S S (S S (S S (S S) (S (S S S) S))) | ctrl:t-vs-reduct
+S S (S S (S S (S S) (S (S S S) S))) | S S (S S (S (S S S) (S (S S S)) S)) | ctrl:two-reducts
+S (S (S (S (S S)) (S S) (S S))) S | S (S (S (S S (S S (S S))) (S (S S (S S (S S))) (S S (S S (S S (S S))))))) S | ctrl:t-vs-reduct
+S (S (S (S S (S S (S S))) (S (S S (S S (S S))) (S S (S S (S S (S S))))))) S | S (S (S (S S (S S (S S))) (S S (S S) (S S (S S (S S)))))) S | ctrl:two-reducts
+S S (S S (S (S S)) S) (S S) S | S S S (S (S S) (S (S S) S (S S)) S) | ctrl:t-vs-reduct
+S S S (S (S S) (S (S S) S (S S)) S) | S S S (S (S S) (S S (S S) (S (S S))) S) | ctrl:two-reducts
+S (S S) (S S (S S (S (S S))) S) | S (S S) (S S (S S (S (S S) S))) | ctrl:t-vs-reduct
+S (S (S S S) (S S S (S S))) S | S (S (S S S) (S (S S) (S (S S)))) S | ctrl:t-vs-reduct
+S (S (S (S (S S) (S S) (S S))) S) | S (S (S (S (S S (S S)) (S S (S S (S S))))) S) | ctrl:t-vs-reduct
+S (S (S S S)) S S S S (S S) | S S S (S (S S) S) (S (S S) (S (S S) (S (S S))) S) S (S S) | ctrl:t-vs-reduct
+S (S S (S (S (S (S (S S)))))) S S | S S (S (S (S (S (S S))))) S (S S) | ctrl:t-vs-reduct
+S S (S (S (S (S (S S))))) S (S S) | S (S S) (S (S S) (S S (S (S S))) (S (S S) (S S (S (S S))))) | ctrl:two-reducts
+S S S (S (S (S S)) S S S S) | S (S (S (S S)) S S S S) (S (S (S S) S (S S (S (S S)) S) S)) | ctrl:t-vs-reduct
+S (S (S (S S)) S S S S) (S (S (S S) S (S S (S (S S)) S) S)) | S (S (S (S S)) S S S S) (S (S (S (S S)) S S S S)) | ctrl:two-reducts
+S S (S (S (S (S S)))) (S S) (S S) | S (S (S (S S)) (S S) (S S (S S))) (S S (S (S S (S S) (S S (S S (S S)))) (S S (S S (S S)) (S S (S S) (S S (S S (S S))))))) | ctrl:t-vs-reduct
+S (S (S (S S)) (S S) (S S (S S))) (S S (S (S S (S S) (S S (S S (S S)))) (S S (S S (S S)) (S S (S S) (S S (S S (S S))))))) | S (S (S (S S)) (S S) (S S (S S))) (S S (S (S (S (S S))) (S S) (S S))) | ctrl:two-reducts
+S S (S (S (S (S S S) S))) (S S) | S (S S) (S (S (S (S S S) S)) (S S)) | ctrl:t-vs-reduct
+S (S (S S) S) (S S) (S S) S S | S (S S) (S S (S S)) (S S (S (S S)) (S S (S S))) S S | ctrl:t-vs-reduct
+S (S S) (S S (S S)) (S S (S (S S)) (S S (S S))) S S | S (S S (S S) (S (S S (S S)) (S (S S) (S S (S S))))) (S (S S (S S)) (S (S S) (S S (S S))) (S S (S S) (S (S S (S S)) (S (S S) (S S (S S)))))) S S | ctrl:two-reducts
+S (S S (S S) S) (S S) (S (S S)) | S S (S S) S (S (S S)) (S S (S (S S))) | ctrl:t-vs-reduct
+S S (S S) S (S (S S)) (S S (S (S S))) | S S (S S S (S (S S)) (S S (S (S S)))) (S S (S (S S)) (S S S (S (S S)) (S S (S (S S))))) | ctrl:two-reducts
+S S (S (S S S S (S S)) (S S)) | S S (S (S (S S) (S S (S S))) (S S)) | ctrl:t-vs-reduct
+S S (S S (S S S) S) (S S) S | S (S S S (S S (S S) (S S) S)) (S (S S S (S S (S S) (S S) S))) | ctrl:t-vs-reduct
+S (S S S (S S (S S) (S S) S)) (S (S S S (S S (S S) (S S) S))) | S (S S S (S S S S (S S) S)) (S (S S S (S S (S S) (S S) S))) | ctrl:two-reducts
+S (S S S (S (S (S S))) (S S) S) | S (S S (S S (S (S (S (S S))) (S S))) (S (S (S (S S))) (S S) (S S (S (S (S (S S))) (S S)))) S) | ctrl:t-vs-reduct
+S (S S (S S (S (S (S (S S))) (S S))) (S (S (S (S S))) (S S) (S S (S (S (S (S S))) (S S)))) S) | S (S S (S S (S (S (S (S S))) (S S))) (S S (S S (S (S (S (S S))) (S S)) (S S (S S (S (S (S (S S))) (S S))))) (S S (S S (S (S (S (S S))) (S S))) (S S (S (S (S (S S))) (S S)) (S S (S S (S (S (S (S S))) (S S))))))) S) | ctrl:two-reducts
+S (S (S (S S S S))) (S S S S) | S (S (S (S S (S S)))) (S S (S S)) | ctrl:t-vs-reduct
+S (S (S (S S (S S)))) (S S (S S)) | S (S (S (S S S S))) (S S (S S)) | ctrl:two-reducts
+S (S S (S S) (S (S S S))) S S | S (S (S S S)) (S S (S (S S S))) S (S S) | ctrl:t-vs-reduct
+S (S (S S S)) (S S (S (S S S))) S (S S) | S S S (S S (S (S S S)) S) (S (S S (S (S S S) S))) (S S) | ctrl:two-reducts
+S S (S (S S) S S S) (S (S S)) | S (S (S S)) (S S (S (S S)) (S (S (S S))) (S (S (S S) S) (S (S S)))) | ctrl:t-vs-reduct
+S (S (S S)) (S S (S (S S)) (S (S (S S))) (S (S (S S) S) (S (S S)))) | S (S (S S)) (S (S (S (S S))) (S (S S) (S (S (S S)))) (S (S (S S) S) (S (S S)))) | ctrl:two-reducts
+S (S S (S (S S S S S S S))) | S (S S (S (S S (S S (S S S))))) | ctrl:t-vs-reduct
+S (S S (S (S S (S S (S S S))))) | S (S S (S (S S (S S (S S) S)))) | ctrl:two-reducts
+S S (S (S S S (S (S (S S S))))) | S S (S (S (S (S (S S S))) (S (S (S (S S S)))))) | ctrl:t-vs-reduct
+S (S S (S (S S (S (S S))) S S)) | S (S S (S (S S) (S (S (S S)) (S S (S (S S)))))) | ctrl:t-vs-reduct
+S (S S (S (S S) (S (S (S S)) (S S (S (S S)))))) | S (S S (S S (S (S S)) S (S S))) | ctrl:two-reducts
+S (S (S S (S S) S S S (S S))) | S (S (S S (S S (S S S)) (S S))) | ctrl:t-vs-reduct
+S (S (S S (S S (S S S)) (S S))) | S (S (S (S S) (S (S S) (S (S S) (S (S S)))))) | ctrl:two-reducts
+S (S (S S)) (S (S (S S))) (S S S) | S (S (S (S (S S)) (S S S)) (S (S (S (S S)) (S S S)))) (S (S S) (S (S (S (S S)) (S S S)) (S (S (S (S S)) (S S S)))) (S S S (S (S (S (S S)) (S S S)) (S (S (S (S S)) (S S S)))))) | ctrl:t-vs-reduct
+S (S (S (S (S S)) (S S S)) (S (S (S (S S)) (S S S)))) (S (S S) (S (S (S (S S)) (S S S)) (S (S (S (S S)) (S S S)))) (S S S (S (S (S (S S)) (S S S)) (S (S (S (S S)) (S S S)))))) | S (S (S (S (S S)) (S S S)) (S (S (S (S S)) (S S S)))) (S S (S S S (S (S (S (S S)) (S S S)) (S (S (S (S S)) (S S S))))) (S (S (S (S S)) (S S S)) (S (S (S (S S)) (S S S))) (S (S (S (S (S S)) (S S S)) (S (S (S (S S)) (S S S)))) (S (S (S (S (S S)) (S S S)) (S (S (S (S S)) (S S S)))))))) | ctrl:two-reducts
+S (S S) (S (S (S S (S S)))) S S | S S (S (S S)) (S S (S S) (S (S S))) (S (S (S (S S (S S))) S) S) | ctrl:t-vs-reduct
+S S (S (S S)) (S S (S S) (S (S S))) (S (S (S (S S (S S))) S) S) | S S S (S (S (S S (S S))) S) S | ctrl:two-reducts
+S (S (S (S (S (S S) S (S S))))) S | S (S (S (S (S (S (S S)) (S S (S (S S))))))) S | ctrl:t-vs-reduct
+S (S (S S (S S (S S) (S S)))) S | S (S (S S (S (S S) (S S (S S))))) S | ctrl:t-vs-reduct
+S S (S S (S S S) S (S S S)) | S S (S (S S S) (S (S S S) (S S (S S S)))) | ctrl:t-vs-reduct
+S S (S (S S S) (S (S S S) (S S (S S S)))) | S S (S (S S S) (S S (S S) (S S S))) | ctrl:two-reducts
+S (S (S (S (S S S S))) (S S) S) | S (S S (S S) (S (S S S)) (S S S (S (S S S)))) | ctrl:t-vs-reduct
+S (S S (S S) (S (S S S)) (S S S (S (S S S)))) | S (S S (S S) (S (S S S)) (S (S (S S S)) (S (S (S S S))))) | ctrl:two-reducts
+S S S (S (S (S (S (S (S S) S) (S S S))))) (S (S S)) | S (S (S (S (S (S (S S) S) (S S S))))) (S (S (S (S (S (S (S S) S) (S S S)))))) (S (S S)) | ctrl:t-vs-reduct
+S (S (S (S (S (S (S S) S) (S S S))))) (S (S (S (S (S (S (S S) S) (S S S)))))) (S (S S)) | S (S S) S (S (S (S (S (S (S S) S) (S S S)))) (S (S S) (S (S (S (S (S (S (S S) S) (S S S))))) (S (S S)))) (S (S S) (S (S S) (S (S (S (S (S (S (S S) S) (S S S))))) (S (S S)))))) (S S S (S (S (S (S (S (S S) S) (S S S)))) (S (S S) (S (S (S (S (S (S (S S) S) (S S S))))) (S (S S)))) (S (S S) (S (S S) (S (S (S (S (S (S (S S) S) (S S S))))) (S (S S))))))) (S (S S) (S (S (S (S (S (S (S S) S) (S S S))))) (S (S S))) (S (S (S (S (S (S (S S) S) (S S S))))) (S (S S)) (S (S S) (S (S (S (S (S (S (S S) S) (S S S))))) (S (S S)))))) | ctrl:two-reducts
+S S S (S (S (S (S (S S (S S S)) (S (S S S) S))))) (S (S S)) | S (S (S (S S (S S S)) (S (S S S) S))) (S (S (S (S (S (S S (S S S)) (S (S S S) S))))) (S (S S))) (S (S S) (S (S (S (S (S (S S (S S S)) (S (S S S) S))))) (S (S S)))) | ctrl:t-vs-reduct
+S (S (S (S S (S S S)) (S (S S S) S))) (S (S (S (S (S (S S (S S S)) (S (S S S) S))))) (S (S S))) (S (S S) (S (S (S (S (S (S S (S S S)) (S (S S S) S))))) (S (S S)))) | S (S (S (S (S (S S (S S S)) (S (S S S) S))))) (S (S (S (S (S (S S (S S S)) (S (S S S) S)))))) (S (S S)) | ctrl:two-reducts

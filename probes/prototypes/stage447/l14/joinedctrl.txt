@@ -1,0 +1,150 @@
+S (S (S S) (S S) S (S (S S))) | S (S S S (S S S) (S (S S)))| ctrl:joined413
+S (S (S (S (S S)) S) (S S) S) | S (S S S S (S (S S)) (S S S))| ctrl:joined413
+S (S (S (S (S S) S)) S S) | S (S S S S (S (S S)) (S (S S)))| ctrl:joined413
+S (S (S (S S S) S S) S S) | S (S S S (S S (S S) S) (S S))| ctrl:joined413
+S (S S S (S (S S) S) S) | S (S S S (S S) S S)| ctrl:joined413
+S (S (S (S S)) (S S) S S) | S (S S (S S S) (S (S S S)) S)| ctrl:joined413
+S (S S S (S S S) S S) | S (S S S S (S (S S S) S) S)| ctrl:joined413
+S S (S (S (S S) S S) S) S | S S (S (S (S S) (S (S S)))) S S| ctrl:joined413
+S S (S (S (S (S S)) S) S) S | S S (S (S (S (S S)) S)) S S| ctrl:joined413
+S (S (S (S S) S (S S) S S)) | S (S (S (S (S S)) S S S S))| ctrl:joined413
+S (S S (S S) (S (S S)) S (S S)) | S (S (S S (S S) (S (S S))) S S)| ctrl:joined413
+S S (S (S S) (S (S S)) S) S | S S (S (S S) S) S S S| ctrl:joined413
+S (S S (S S S (S S) S S)) | S (S S (S (S S) S S) S S)| ctrl:joined413
+S S (S S S (S S S) S) S | S S (S (S S) (S S) S) S S| ctrl:joined413
+S (S S S (S S S) (S (S S S))) | S (S (S S) (S S) S (S (S S S)))| ctrl:joined413
+S (S (S S S) S (S S) S S) | S (S (S S) S S (S (S S)) S S)| ctrl:joined413
+S (S (S S S S) S S S S) | S (S (S S) (S S S (S S)) S S)| ctrl:joined413
+S S (S (S (S S)) S S) S S | S S (S S S S (S (S S))) S S| ctrl:joined413
+S S (S S) (S (S S)) (S (S S)) | S (S S) S (S S) (S (S S))| ctrl:joined413
+S (S S S (S S)) S S | S (S (S S) (S (S S))) S S| ctrl:joined413
+S (S S (S S)) S (S (S S)) | S (S S) S (S S) (S (S (S S)))| ctrl:joined413
+S (S S) (S (S S)) S S | S S S (S S) (S (S (S S) S) S)| ctrl:joined413
+S S S S (S S S) (S (S S S)) | S S (S S) (S S S) (S (S S S))| ctrl:joined413
+S S (S S S) (S (S S S)) S | S S S S S (S (S S S)) S| ctrl:joined413
+S S S S (S S) S (S S) | S (S S) (S S (S S)) S (S S)| ctrl:joined413
+S (S S) S (S S) S (S S) | S S (S S) (S (S S)) S (S S)| ctrl:joined413
+S (S S S) S (S S) S S | S (S S) S S (S (S S)) S S| ctrl:joined413
+S (S S S S) S (S S) S | S (S (S S (S S))) S S S| ctrl:joined413
+S S (S (S S) (S S) S) (S S) | S (S S (S (S S) (S S))) S S| ctrl:joined413
+S (S (S S)) S S S (S S S) | S (S (S S) S (S S)) (S S) S| ctrl:joined413
+S S (S (S S) S S) S (S S) | S (S S (S (S S) S S)) S S| ctrl:joined413
+S (S S (S (S S)) S S) S S | S (S S) (S (S S) S S S (S S))| ctrl:joined413
+S S (S (S S) S (S S)) (S S) | S S (S S (S S) (S (S S))) (S S)| ctrl:joined413
+S (S (S S) S S) (S S S) S | S (S (S S) (S (S S))) (S S S) S| ctrl:joined413
+S (S S) (S S) (S (S S)) S | S S (S (S S)) (S S (S (S S))) S| ctrl:joined413
+S (S S S (S S) S S) S | S (S (S S) S S S S) S| ctrl:joined413
+S (S S (S S S)) S (S (S S)) | S (S S S S S) S (S (S S))| ctrl:joined413
+S S (S S) S (S S S) (S S) | S S S S S (S S S) (S S)| ctrl:joined413
+S S S (S S) (S (S S) S S) | S (S S) S S (S (S S) S S)| ctrl:joined413
+S S (S S) (S S) S S (S S) | S S S S (S S) S S (S S)| ctrl:joined413
+S (S (S S) S S S) S S | S (S (S S) (S (S S)) S) S S| ctrl:joined413
+S (S (S (S (S S)) S S)) S S | S (S S S S (S (S S))) S (S S)| ctrl:joined413
+S (S (S (S S S S S))) S S | S (S S S S S) (S S) (S (S S))| ctrl:joined413
+S (S (S (S S S S) S)) S S | S (S S (S S)) S (S S) (S (S S))| ctrl:joined413
+S (S (S S S) (S S S)) S S | S (S S S) (S S S) S (S S)| ctrl:joined413
+S (S (S S) (S (S S)) S) S (S S) | S (S (S S S (S (S S) S))) S S| ctrl:joined413
+S (S (S S)) S S (S S) (S S) | S (S (S (S S)) S) S S (S S)| ctrl:joined413
+S (S (S (S S) S S) S) S S | S S S (S (S S) S) (S S) (S S)| ctrl:joined413
+S (S (S (S (S (S (S S)))))) S S | S (S (S (S (S S)))) (S S) (S (S S))| ctrl:joined413
+S S (S (S S) S) S (S S) S | S S S (S (S S) S S (S S) S)| ctrl:joined413
+S (S S) (S (S S) S S) S (S S) | S (S (S S) (S S S (S S))) S S| ctrl:joined413
+S S (S S) (S (S S (S S))) S | S S S S (S (S S (S S))) S| ctrl:joined413
+S (S (S (S S S S) S (S S S))) | S (S (S (S (S S (S S))) (S S) S))| ctrl:joined413
+S (S (S S) S S) (S S) (S S) | S (S S) S S (S S) (S S (S S))| ctrl:joined413
+S (S S (S (S (S S) S) S (S S))) | S (S S (S (S (S (S S) S)) S) S)| ctrl:joined413
+S (S S (S (S S S) S (S S) S)) | S (S S (S (S S S) S (S S)) S)| ctrl:joined413
+S (S S (S (S S) S S S S) S) | S (S S (S (S S)) S S S S S)| ctrl:joined413
+S (S S (S (S (S S)) S S) S S) | S (S S (S (S (S S))) S S S S)| ctrl:joined413
+S (S (S (S S)) S S (S (S S) S)) | S (S (S (S (S S)) S) (S (S S)) S)| ctrl:joined413
+S S S S (S S S) (S S) S | S S (S S) (S S S) (S S) S| ctrl:joined413
+S S S (S (S (S S)) S (S S) S) | S (S S) (S (S (S S)) S (S S)) S| ctrl:joined413
+S (S S) (S S S S) (S S) S | S S (S S) (S S S S (S S)) S| ctrl:joined413
+S (S (S S (S S)) (S S S) (S S)) | S (S (S S S S) (S S S) (S S))| ctrl:joined413
+S (S (S S) S (S S) (S S) (S S)) | S (S (S (S (S S)) S) S S (S S))| ctrl:joined413
+S (S (S (S (S (S (S S))))) S (S S)) | S (S (S (S (S (S (S (S S)))))) S S)| ctrl:joined413
+S S S (S S S S (S S) S) S | S (S S) (S S S S (S S)) S S| ctrl:joined413
+S (S (S (S (S S) S S) S S) S) | S (S (S S S (S S) S (S S)) S)| ctrl:joined413
+S (S (S (S S S S) S S) S S) | S (S (S S S S S (S S)) S S)| ctrl:joined413
+S (S S S S) S S (S (S S)) S | S S (S S) S (S S) (S (S S)) S| ctrl:joined413
+S (S (S (S (S S))) S S S (S S)) | S (S (S (S (S S)) S (S S)) S S)| ctrl:joined413
+S S S S (S (S S S)) S S | S S (S S) (S (S S S)) S S| ctrl:joined413
+S (S S S (S S) (S S) (S S) S) | S (S (S S) S S (S S) (S S) S)| ctrl:joined413
+S S (S (S (S S S (S S)) S S)) | S S (S (S (S (S S) S S) S S))| ctrl:joined413
+S S (S (S (S (S (S S)) S) S S)) | S S (S (S (S S) S (S S) (S S)))| ctrl:joined413
+S S (S S (S S S (S S) S) S) | S S (S S (S (S S)) S S) S S| ctrl:joined413
+S S (S S (S (S S)) S S S S) | S S (S S (S (S S) S S S)) S| ctrl:joined413
+S S (S S (S (S S)) S S S) S | S S (S S (S (S S)) S) S S S| ctrl:joined413
+S S (S (S S) (S S S) S (S S)) | S S (S (S (S S) (S S S)) S S)| ctrl:joined413
+S S (S (S S) S (S S) (S S S)) | S S (S (S (S S)) S S (S S S))| ctrl:joined413
+S (S S S S (S S)) S S S | S (S (S S) (S S (S S))) S S S| ctrl:joined413
+S S (S S S (S (S S (S S))) S) | S S (S S S (S (S S (S S)))) S| ctrl:joined413
+S S (S (S (S (S S (S S)))) S S) | S S (S (S (S (S S (S S)))) S) S| ctrl:joined413
+S S (S S (S S) (S S) S (S S)) | S S (S (S S (S S) (S S)) S) S| ctrl:joined413
+S S (S (S (S S)) S S S (S S)) | S S (S (S (S S) S (S S))) S S| ctrl:joined413
+S S (S (S (S S)) S S S) S S | S S (S (S S) S (S S)) S S S| ctrl:joined413
+S S (S (S S) (S (S (S S))) S S) | S S (S (S S) (S (S (S S))) S) S| ctrl:joined413
+S S (S S S (S S) (S S S) S) | S S (S (S (S S) S) (S S) S S)| ctrl:joined413
+S (S (S S)) (S S) (S S) S S | S (S S) (S S) (S S (S S)) S S| ctrl:joined413
+S S (S S (S S) (S S) S) S S | S S (S S S S (S S) S) S S| ctrl:joined413
+S S (S (S S S) S S (S S) S) | S S (S (S (S S S) S) S S S)| ctrl:joined413
+S S (S (S (S S S S)) S S S) | S S (S (S (S S (S S))) S) S S| ctrl:joined413
+S S (S (S S) S) (S (S S S) S) | S S (S (S S)) S (S (S S S) S)| ctrl:joined413
+S S (S (S (S S)) (S S) S S S) | S S (S (S S) S (S S S) S) S| ctrl:joined413
+S S (S (S (S S) (S S)) S S) S | S S (S (S (S S) (S S))) S S S| ctrl:joined413
+S S (S (S (S (S S))) S S S S) | S S (S (S (S S)) S (S S) S) S| ctrl:joined413
+S S (S (S S) S S S (S S)) S | S S (S S S (S S) S (S S)) S| ctrl:joined413
+S (S S) S S (S (S S S S) S) | S (S (S S) S) (S (S S S S)) S| ctrl:joined413
+S S (S S (S S) S (S S) S S) | S S (S S (S S) S (S S)) S S| ctrl:joined413
+S S (S S (S S) S (S S) S) S | S S (S (S S (S S)) S S) S S| ctrl:joined413
+S S (S S S S S (S S)) S S | S S (S (S S (S S))) S S S S| ctrl:joined413
+S (S S S) S (S (S S) S S S) | S (S (S S S)) (S (S S) S S) S| ctrl:joined413
+S S (S (S (S S)) S S) (S (S S)) | S S (S (S (S S))) S S (S (S S))| ctrl:joined413
+S S (S S) S (S S) (S (S S) S) | S (S S S S) S S (S (S S) S)| ctrl:joined413
+S S S S (S S) S (S (S S) S) | S (S S (S S) (S S)) (S (S S)) S| ctrl:joined413
+S S (S (S S) S) S S (S (S S)) | S S (S (S S)) S S S (S (S S))| ctrl:joined413
+S (S S) (S S) S S (S S S S) | S (S (S S) (S S) S) (S S S) S| ctrl:joined413
+S (S S S) S S S (S S S S) | S (S S S S (S S)) (S S S) S| ctrl:joined413
+S S (S (S (S S)) S (S S)) (S S) | S S (S (S (S (S S)))) S S (S S)| ctrl:joined413
+S (S S (S (S S))) S S (S S S) | S S (S (S S) S) (S S) (S S S)| ctrl:joined413
+S (S (S S)) S S S S (S S S) | S (S (S S) S (S S) S) (S S) S| ctrl:joined413
+S S (S S S S (S S)) S (S S) | S S (S (S S S) S S) S (S S)| ctrl:joined413
+S (S (S S (S S))) S (S (S (S S))) | S (S (S S S S)) S (S (S (S S)))| ctrl:joined413
+S S (S S S (S S) S) S (S S) | S S (S (S S) S S) S S (S S)| ctrl:joined413
+S (S S (S (S S)) S S S) S S | S (S S (S S S (S S)) S) S S| ctrl:joined413
+S (S S (S S) S S) S (S S S) | S (S (S S (S S S S))) (S S) S| ctrl:joined413
+S (S S S S) S S S (S S S) | S (S S S S S (S S)) (S S) S| ctrl:joined413
+S S (S S) S (S S S S) (S S) | S (S (S S S S) (S S S)) S S| ctrl:joined413
+S (S S (S S) (S S)) S (S S S) | S (S (S S S S (S S))) (S S) S| ctrl:joined413
+S (S (S (S S S S) S)) S (S S) | S (S (S (S (S S (S S)) S))) S S| ctrl:joined413
+S (S S (S (S S) S) S) S (S S) | S (S S (S (S S) S S)) S (S S)| ctrl:joined413
+S S (S S S) S (S S S) (S S) | S (S (S S (S S S)) (S S)) S S| ctrl:joined413
+S (S (S S)) (S S) S (S S) (S S) | S (S (S (S S)) (S S)) S S (S S)| ctrl:joined413
+S (S (S (S (S S S S)))) S (S S) | S (S (S (S (S (S S (S S)))))) S S| ctrl:joined413
+S (S (S S S S S) S) S (S S) | S (S (S (S S S S S) S)) S S| ctrl:joined413
+S (S (S (S (S S)))) S (S S) (S S) | S (S (S (S (S (S (S S))))) S) S S| ctrl:joined413
+S S S (S (S S)) S (S S) (S S) | S (S S S (S (S S))) S S (S S)| ctrl:joined413
+S (S S (S S S (S S) S S)) S | S (S S (S (S S) S S S) S) S| ctrl:joined413
+S (S (S (S S) S (S S) (S S))) S | S (S (S (S (S S)) S S (S S))) S| ctrl:joined413
+S (S S (S S) S) (S (S S)) (S S) | S (S S S S S) (S (S S)) (S S)| ctrl:joined413
+S (S S (S S) (S (S S) S) S) S | S (S (S S S) (S (S S)) S S) S| ctrl:joined413
+S (S S S (S S S) S S) S S | S (S (S S) (S S) S S S) S S| ctrl:joined413
+S S (S S) (S (S S) S) S (S S) | S (S S (S S) (S (S S) S)) S S| ctrl:joined413
+S (S (S S S S) S S S) S S | S (S S (S S) S (S S) S) S S| ctrl:joined413
+S (S S) S S S (S S) S (S S) | S (S (S S S (S S)) S S) S S| ctrl:joined413
+S (S S (S S S)) S S S (S S) | S (S S (S S S) S (S S)) S S| ctrl:joined413
+S (S S S (S S S) (S S)) S S | S (S (S (S S) (S S)) S S) S S| ctrl:joined413
+S (S (S (S S)) S) S S S (S S) | S (S (S (S (S S)) S) S S) S S| ctrl:joined413
+S (S S) (S (S S) S) S S (S S) | S (S (S S) (S (S S) S) S) S S| ctrl:joined413
+S (S (S (S S)) S S) S S (S S) | S (S (S (S S) S (S S)) S) S S| ctrl:joined413
+S S (S (S S S) S) (S S S) S | S (S S (S (S S S))) (S S) S S| ctrl:joined413
+S S (S (S S (S S))) S (S S) S | S (S S (S (S S (S S)))) S S S| ctrl:joined413
+S (S S S) S S S (S S S) S | S (S S S S (S S)) (S S) S S| ctrl:joined413
+S (S (S S S S) S) S (S S) S | S (S (S (S S (S S)) S)) S S S| ctrl:joined413
+S S (S (S S) S) S S (S S) S | S (S S (S (S S) S S)) S S S| ctrl:joined413
+S (S S S S) S S S (S S) S | S (S S S S S (S S)) S S S| ctrl:joined413
+S (S S) (S S) S (S S) (S S) S | S S S (S S S) (S S) (S S) S| ctrl:joined413
+S (S (S S) S S) S S (S S) S | S (S (S (S S) S S) S) S S S| ctrl:joined413
+S S (S S) S (S (S S)) (S S) S | S S S S S (S (S S)) (S S) S| ctrl:joined413
+S S (S S) (S (S (S S S))) S S | S S S S (S (S (S S S))) S S| ctrl:joined413
+S (S S (S S) S) S (S S) S S | S (S (S S (S S S))) S S S S| ctrl:joined413
