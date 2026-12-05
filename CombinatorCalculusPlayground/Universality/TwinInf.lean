@@ -555,4 +555,36 @@ theorem good_peel {D : Ctx} (h : Good D) : Peel D := by
     | yf0 hu => exact splits_10Y hu
     | yfMore ht hr => exact splits_9Y ht hr
 
+-- ## The main induction and the C30 counterexample
+
+/-- **Every Good context's two twin fillings agree at every finite INF depth.** Induction on `n`; the case is read off
+the `Good` derivation by `good_peel` (no case split on hnf versus no-hnf, no `Classical`). -/
+theorem good_infAgree : ∀ n D, Good D → InfAgree n (fill D twin₁) (fill D twin₂) := by
+  intro n
+  induction n with
+  | zero => intro _ _; trivial
+  | succ n ih =>
+    intro D hD
+    rcases good_peel hD with h | ⟨a, hs, ha⟩ | ⟨a, b, hs, ha, hb⟩ | ⟨E, c, hs, hE, hc, hN⟩
+    · exact InfAgree.of_joinable (twin_fill_joinable D h) _
+    · exact InfAgree.hnf1 (hs.fill twin₁) (hs.fill twin₂) (ih a ha)
+    · exact InfAgree.hnf2 (hs.fill twin₁) (hs.fill twin₂) (ih a ha) (ih b hb)
+    · exact InfAgree.split (hs _ isTwin₁) (hs _ isTwin₂) (hN _ isTwin₁) (hN _ isTwin₂) (ih E hE) (ih c hc)
+
 end TwinInf
+
+open TwinInf in
+/-- **`t₁ = C₀[twin₁]` and `t₂ = C₀[twin₂]` agree at every finite INF depth**: `C₀` reduces in five S-steps to the Good
+context `Droot`, whose fillings agree by `good_infAgree`; `InfAgree.back` transports this to `t₁`, `t₂`. -/
+theorem twin_ctx_infAgree (n : Nat) : InfAgree n t₁ t₂ :=
+  InfAgree.back (root_chain.fill twin₁) (root_chain.fill twin₂) n (good_infAgree n Droot root_good)
+
+/-- **The C30 counterexample (kernel part).** `t₁ = S S S (S (S (S twin₁))) (S (S S))` and
+`t₂ = S S S (S (S (S twin₂))) (S (S S))` have no common reduct (`twin_ctx_not_joinable`, the tree-automaton
+certificate; by confluence they are not convertible), yet they agree at every finite INF depth (`twin_ctx_infAgree`).
+The step from `∀ n, InfAgree n t₁ t₂` to `INF(t₁) = INF(t₂)` is paper-level (Waldmann's top-termination and the
+uniqueness of infinitary normal forms; see `InfAgree`'s module docstring), so C30 ("INF-equal ⟹ convertible") is refuted
+modulo that link. In finite terms: no procedure that searches for a common reduct in parallel with a finite-depth
+`InfAgree` difference halts on `(t₁, t₂)`. -/
+theorem c30_counterexample : ¬ Joinable t₁ t₂ ∧ ∀ n, InfAgree n t₁ t₂ :=
+  ⟨twin_ctx_not_joinable, twin_ctx_infAgree⟩

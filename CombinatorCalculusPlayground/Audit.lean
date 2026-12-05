@@ -2162,3 +2162,13 @@ import CombinatorCalculusPlayground.Universality.TwinInf
 #guard_msgs in #print axioms TwinInf.noHnf_yf
 /-- info: 'TwinInf.good_peel' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinInf.good_peel
+/-- info: 'TwinInf.root_good' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinInf.root_good
+/-- info: 'TwinInf.good_infAgree' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInf.good_infAgree
+-- Stage 446: THE C30 COUNTEREXAMPLE (kernel part): C₀[twin₁], C₀[twin₂] are not joinable, yet agree at every finite
+-- INF depth. INF equality itself is the paper-level link (InfAgree module docstring).
+/-- info: 'twin_ctx_infAgree' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms twin_ctx_infAgree
+/-- info: 'c30_counterexample' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms c30_counterexample
