@@ -39,6 +39,7 @@ import CombinatorCalculusPlayground.Universality.TwinSep
 import CombinatorCalculusPlayground.Universality.Exposure
 import CombinatorCalculusPlayground.Universality.Latent
 import CombinatorCalculusPlayground.Universality.TreeAut
+import CombinatorCalculusPlayground.Universality.InfAgree
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -2132,3 +2133,13 @@ import CombinatorCalculusPlayground.Universality.TreeAut
 #guard_msgs in #print axioms TreeAut.autK4_check
 /-- info: 'twin_ctx_not_joinable' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms twin_ctx_not_joinable
+-- Stage 446: InfAgree — finite-depth INF agreement (Joinable base, both-sided NoHnf split); closure under reduction,
+-- monotone in depth. The soundness link to INF equality is paper-level only.
+/-- info: 'InfAgree.of_joinable' depends on axioms: [propext] -/
+#guard_msgs in #print axioms InfAgree.of_joinable
+/-- info: 'InfAgree.back' depends on axioms: [propext] -/
+#guard_msgs in #print axioms InfAgree.back
+/-- info: 'InfAgree.mono' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms InfAgree.mono
+/-- info: 'InfAgree.split' depends on axioms: [propext] -/
+#guard_msgs in #print axioms InfAgree.split

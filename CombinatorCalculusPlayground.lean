@@ -60,3 +60,4 @@ import CombinatorCalculusPlayground.Universality.TwinSep
 import CombinatorCalculusPlayground.Universality.Exposure
 import CombinatorCalculusPlayground.Universality.Latent
 import CombinatorCalculusPlayground.Universality.TreeAut
+import CombinatorCalculusPlayground.Universality.InfAgree
