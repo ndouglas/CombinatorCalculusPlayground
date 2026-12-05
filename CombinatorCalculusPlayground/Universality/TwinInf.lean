@@ -85,7 +85,6 @@ theorem delta_fill {tw : Term} (htw : IsTwin tw) (u : Ctx) :
 /-- The slices of the W13 grammar. -/
 inductive Kind
   | qh | gq | tf | ya | yf | good
-  deriving DecidableEq
 
 /-- **The W13 grammar** of marked terms, one inductive indexed by the slice (`Kind`). -/
 inductive Gr : Kind → Ctx → Prop

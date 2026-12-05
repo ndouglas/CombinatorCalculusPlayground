@@ -7,10 +7,15 @@
 #   * states renumbered to Nat by name: q<i> -> i (so sv = 0, t1 at 1, t2 at 2);
 #   * `trans` indexed by first state: trans[a] = sorted list of (b, r) with "qa qb -> qr";
 #   * `reach`: the least set of state pairs containing (sv, sv) and closed under paired transitions (the pairs of states
-#     a single term can be in at once), computed by fixpoint here and only CHECKED for closure in Lean.
+#     a single term can be in at once), computed by fixpoint here and only CHECKED for closure in Lean (any closed
+#     superset would do: Lean's soundness proof never uses minimality).
 # Then it re-parses the emitted literal (the Lean list syntax is a Python literal) and re-runs, on that parsed data,
 # exactly the Boolean checks of TreeAut.lean: closedS (every S-configuration (sv,qx,p2),(p2,qy,p1),(p1,qz,q) has a
 # contractum run x z (y z) -> q), reachClosed, (1, 2) not in reach, and the runs of t1 / t2 (1 in runs t1, 2 in runs t2).
+# These re-checks RE-IMPLEMENT THE SAME ALGORITHM as the Lean checks (same author, same reading of the certificate), so
+# they guard against transcription errors, not against a shared misreading. The independent cross-check of the
+# certificate is V12's own checker, probes/prototypes/stage445/v12/check.py (written without this generator; run
+# `python3 -B check.py aut_K4.pkl` from that folder). The kernel check in TreeAut.lean is what the theorem rests on.
 # Deterministic; single process; tiny (no memguard needed: < 1 MB).
 #
 # Usage: python3 -B probes/stage446_autgen.py [--write]   (--write splices the block into the Lean file; default only re-checks the block on disk)
@@ -116,7 +121,8 @@ def emit(n, sv, trip, rows, reach):
     out.append('/-- The V12 tree automaton (`probes/prototypes/stage445/v12/aut_K4.txt`), states renumbered q<i> ↦ i')
     out.append(f'(leaf state `sv = 0`; `t₁` is accepted at 1, `t₂` at 2): {n} states, {len(trip)} transitions indexed by first')
     out.append(f'state, and the {len(reach)}-pair common-term set `reach` (the least set containing `(0, 0)` closed under paired')
-    out.append('transitions, computed by the generator; Lean only checks it). -/')
+    out.append('transitions, computed by the generator; Lean only checks that it is closed — any closed superset would')
+    out.append('do, minimality is not used). -/')
     out.append('def autK4 : Aut where')
     out.append(f'  sv := {sv}')
     out.append('  trans := [')

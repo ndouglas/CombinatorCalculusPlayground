@@ -2815,6 +2815,7 @@ certified nor exposed by search [M]. Candidate 1: `C = S S S (S (S (S □))) (S 
 - **C30.** C30 has a counterexample candidate: non-convertibility Python-checked (automaton certificate; Lean port
   pending), INF equality unproved. If INF equality is proved (with `NoHnf` of both terms, currently measured only), C30 is false and the route "RTA #97 = C30 + W3" (§2,
   where C30 is "C3"; §35) dies; RTA #97 itself (the word problem for S) remains open.
+  (Stage 446, §39: both halves kernel-checked; C30 REFUTED modulo the paper INF link.)
 - **C32 (twin form).** (a) fails for candidate 1: `twin_certified_joinable` gives `Certified C → Joinable t₁ t₂`, so
   `¬ Certified C` follows from the Python-checked non-joinability — a theorem modulo that certificate only. (b)
   (non-exposure) is the INF-equality side: Invariant J [H], and it would follow from INF equality (exposure gives
@@ -2846,7 +2847,101 @@ levels 41–43; 9 follow two-tower templates of #6321's type; 49 other shapes. P
   `slots:noH` engine families; the H8 13-leaf run on lefford. Deprioritised as before (`Layer2Slots.of_conv`,
   `EWitness.pre`, the 13-leaf `y`-census).
 RTA #97, C30, C31, C32 (twin form) and C32-deep (twin form) remain open; the general form of C32-deep is refuted on paper (hand invariants, scratch-checked; not machine-checked).
+(Stage 446, §39: done — `c30_counterexample` kernel-checked; C30 and C32 (twin form) REFUTED modulo the paper link
+`∀ n InfAgree ⟹ INF equal`.)
 
 **Footprint.** `Universality/Latent.lean` (new); root import; `Audit.lean` (Stage 445 block); probe
 `probes/stage445_latent.py`, `test_stage445_latent.py`, `stage445_latent.out`; the J10, K11 and V12 reports and the
 prototype scripts. No existing module changed beyond the root import and `Audit.lean`.
+
+## 39. C30 refuted modulo the paper INF link: both halves of the candidate-1 counterexample kernel-checked (Stage 446)
+
+Sources: the V12 certificate (`docs/rta97-v12-verify-2026-12-04.md`), the W13 proof design
+(`docs/rta97-w13-design-2026-12-04.md`; scripts `probes/prototypes/stage446/`, README there),
+`Universality/TreeAut.lean`, `Universality/InfAgree.lean`, `Universality/TwinInf.lean`, the generator
+`probes/stage446_autgen.py`. Labels: **kernel-checked** (a named Lean theorem, pinned in `Audit.lean`, `[propext,
+Quot.sound]` or fewer; no `sorry`, `native_decide`, `Classical`), **paper** (argued, not formalised), **[M]** (Python-only
+scratch).
+
+**(1) The theorem** (kernel-checked). With `C₀ = S S S (S (S (S □))) (S (S S))`, `t₁ = C₀[twin₁]`, `t₂ = C₀[twin₂]`
+(§38 (5)):
+
+    theorem c30_counterexample : ¬ Joinable t₁ t₂ ∧ ∀ n, InfAgree n t₁ t₂
+
+Hypotheses: none. `t₁`, `t₂` are closed pure S-terms (17 and 20 leaves: the P1 twins of §35, 8 and 11 leaves, in a
+9-leaf context).
+
+**(2) Non-joinability: a tree-automaton certificate** (`TreeAut.lean`). An automaton `Aut` over `{S, app}`: one leaf
+state `sv`, transitions `(a, b, r)` indexed by first state, and a claimed common-term pair list `reach`. `Acc A t q`
+(inductive; `K` is in no state). Two Boolean checks, each proved sound:
+- `closedS`: every chain realising `S x y z ↦ q` from `qx, qy, qz` has a contractum run `x z (y z) ↦ q`. Since the S
+  rule is left-linear and `S` has only the leaf derivation, inverting `Acc` on `S x y z` gives `Acc.step`: every
+  accepted set is closed under an S-step at any position (K-steps are vacuous).
+- `reachClosed`: `(sv, sv) ∈ reach` and `reach` is closed under paired transitions; then a term in `q` and in `q'`
+  gives `(q, q') ∈ reach` (`Acc.pair_mem_reach`). Any closed superset works; minimality is never used.
+
+`not_joinable_of_cert`: a checked automaton with `t ↦ q₁`, `u ↦ q₂`, `(q₁, q₂) ∉ reach` refutes joinability (a common
+reduct would be in both states). The concrete `autK4` (83 states, 372 transitions, 613 S-configurations, 99 reach
+pairs) is generated from V12's `aut_K4.txt` by `probes/stage446_autgen.py` and checked by `decide`; the file builds in
+9.6 s, peak 2.30 GB. `twin_ctx_not_joinable : ¬ Joinable t₁ t₂`; by confluence, `t₁ ≁ t₂`. Nothing about INF here.
+
+**(3) `InfAgree`** (`InfAgree.lean`): `InfAgree 0 = True`; `InfAgree (n+1) t u` iff `Joinable t u`, or both reduce to
+`S`, or to `S a` / `S b` with `InfAgree n a b`, or to `S a b` / `S c d` with the components agreeing at `n`, or to
+`E c` / `F d` with `NoHnf E ∧ NoHnf F` (both sides) and `InfAgree n E F ∧ InfAgree n c d`. The Joinable base (W13 §d)
+makes convertible pairs agree at every depth with no case analysis (`InfAgree.of_joinable`); `InfAgree.back` (closure
+under `⟶*` on both sides), `mono`, the introduction lemmas.
+
+**(4) INF agreement of the twin pair** (`TwinInf.lean`, kernel-checked). Marked terms are `Ctx` (hole `Y` = the twin);
+marked S-steps `CSteps` lift to both fillings (`CSteps.fill`, §38), and `Y u` reduces in both fillings to `twinN u`
+(`delta_fill`). Blocks `T = S (S S)`, `B = S (S (S Y))`, `Q₀ = S B T`, `Q_{j+1} = T Q_j`; `C₀ = S S S B T`.
+- **The grammar** `Gr : Kind → Ctx → Prop`, one inductive indexed by the slices `QH`, `GQ`, `TF`, `YA`, `YF`, `Good`
+  (W13 §a.1); trailing arguments are added one at a time, so the peel is a `cases` on the derivation and never parses
+  terms (`T (Q_m) c` and `Q_{m+1} c` are the same term). Bare blocks and a bare `Y` are never `Good`.
+- **The peel** `good_peel`: a `Good D` is applied-hole (`twin_fill_joinable`), or reduces by marked S-steps to an hnf
+  `S a` / `S a b` with `Good` parts, or `Splits` (both fillings reduce to `E c`, `Good E`, `Good c`, `NoHnf` of both
+  fillings of `E`) — the W13 cases 2S, 3T, 4T, 5Q, 6Q, 7Q, 8Q0, 9Y, 10Y, each a 2–5 step chain generic in its parts.
+- **The root**: `root_chain : CSteps C₀ Droot` (5 steps), `root_good : Good Droot` (case 9Y).
+- **NoHnf by a head cycle**: in the filled world, `Inv tw s` holds for the Q-spine states `Q_j x r⃗` (`QH x`,
+  `j = 0 ∨ r⃗ ≠ []`) and the Y-states `twin u r⃗` (`YA u`); `inv_next`: every `Inv` state re-enters `Inv` after ≥ 1
+  head step (the twin-specific input is `TwinHead`: `twin₁ u` / `twin₂ u` head-reduce in 5 / 3 steps to `u Z X`);
+  `noHnf_of_inv` by `NoHnf.of_headCycle`. *Design vs code:* W13 §b planned `NoHnf.of_headSteps_to` for the Y-headed
+  split heads (9Y, 8Q0); the code puts the Y-states into the invariant instead, so the head cycle alone covers every
+  split head.
+- **The induction** `good_infAgree : ∀ n D, Good D → InfAgree n (fill D twin₁) (fill D twin₂)`, on `n`, the case
+  read off `good_peel` (no hnf-vs-NoHnf decision, no `Classical`); `twin_ctx_infAgree` by `InfAgree.back` along the
+  root chain. The file builds in 0.34 s, peak 423 MB.
+
+**(5) The paper link** (not formalised; no INF in Lean): `∀ n, InfAgree n t u ⟹ INF(t) = INF(u)`. By induction,
+`InfAgree n t u` makes `INF(t)`, `INF(u)` agree at tree depth `< n`: joinable pairs have equal INF (necessity, §1);
+hnf shapes are preserved by reduction (`Steps.app_S_shape`, `Steps.hnf2_shape`); for `E c` with `NoHnf E` every reduct
+is `E' c'` (`Steps.app_of_noHnf`), so the root is never contracted and `INF(E c) = @(INF E, INF c)`. The infinitary
+facts used: Waldmann's top-termination of CL(S) (Thesis II, Thm 7.3.6 + 7.5.10; every infinite reduction strongly
+converges) and uniqueness of infinitary normal forms for orthogonal non-collapsing systems (Kennaway–Klop–Sleep–de
+Vries 1995). W13 §d; `InfAgree.lean` module docstring.
+
+**(6) Consequences.**
+- **C30 is REFUTED modulo the paper link** (§5); both halves are kernel-checked (`c30_counterexample`).
+- **The route "RTA #97 = C30 + W3" (§2, where C30 is "C3") is dead**, modulo the same link. In finite terms, with no link: the procedure
+  "joinability search ∥ finite-depth InfAgree difference" does not halt on `(t₁, t₂)`.
+- **C32 (twin form, §38 (3))** on candidate 1: its hypothesis `NoHnf t₁` follows from `noHnf_yf`, `root_chain` and
+  `NoHnf.of_joinable` (not stated as a theorem); (a) fails at kernel level with no link — `twin_certified_joinable`
+  and `twin_ctx_not_joinable` give `¬ Certified C₀`; (b) fails modulo the same link — an exposure would give distinct
+  INFs. So C32 (twin form) is refuted modulo that link; C32-L1 (§37) is unaffected.
+- **RTA #97 remains OPEN.** It now needs a decision procedure not through INF equality.
+- *Why INF misses the difference* ([M], V12 §3): each item's head phase applies its exposed twin copies, and the
+  unapplied copies sink one level per level, so no finite INF depth sees a twin; the automaton sees them because it
+  reads the whole term, not a head-observable prefix.
+
+**(7) Next stages (recorded 2026-12-04; replaces §38 (7)).** Conjectural throughout.
+- Decide whether to formalise the link: an INF (or a Böhm-like tree) in Lean, or — cheaper and enough for C32 — a
+  finite shape-clash lemma `exposure ⟹ ¬ InfAgree n` (W13 §d's transitivity sketch).
+- The automaton method as a candidate decision route: does "joinability search ∥ separating tree-automaton
+  certificate search" halt on every non-convertible pair? Probe it on the hard residue (55 all-hard terms) and on
+  random non-convertible pairs; a negative answer would need a pair whose separation is not regular.
+- A refined invariant: INF plus residual / latent-copy data (`Latent`, `Certified`, §38).
+- Unchanged and still open: C31 (its role as a lemma toward C30 lapses); W3 / head normalisation as tools.
+- Deprioritised: the `round:Whead` / `slots:noH` engine families; the H8 13-leaf run.
+
+**Footprint.** `Universality/TreeAut.lean`, `InfAgree.lean`, `TwinInf.lean` (new); root import; `Audit.lean`
+(Stage 446 block); `probes/stage446_autgen.py`; the W13 report and the prototype scripts. No existing module changed
+beyond the root import and `Audit.lean`.
