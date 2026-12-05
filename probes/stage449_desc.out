@@ -1,0 +1,146 @@
+Stage 449, Task 2: the DESC-G0 census on lefford (2026-12-05)
+=================================================================
+
+Procedure: probes/stage449_desc.py (desc_g0, desc_g0_dovetail / bounds_for(B)); driver probes/stage449_census.py.
+Server: lefford (Linux, Python 3.11.2), workspace ~/ccp/s449/ (probes/ synced from branch descg0; outputs in
+~/ccp/s449/out/*.jsonl, *.log). Pools: poolguard.Pool, <= 30 workers concurrent, mem_cap 2.5 GB / worker, nice 10;
+no memory cap tripped. Nothing left running (pgrep -fa stage449 / s449: empty).
+
+Bounds. "fixed" = stage449_desc.Bounds() (max_depth 12, head_steps 3000, max_term 5000, max_states 4000,
+max_trans 40000, max_configs 1e6, max_nodes 40, split_max 64). "dovetail R" = desc_g0(bounds_for(B)) for B = 1..R,
+stopping at the first separated / convertible round; bounds_for(B): max_depth 4B, head_steps 1500*2^B,
+max_term 2500*2^B, max_states 2000*2^B, max_trans 20000*2^B, max_configs 500000*2^B, max_nodes 20*2^B,
+split_max 4^(B+2). Every record carries its bounds; undecided(...) lists the bounds that were hit. No verdict depends
+on time ('sec' is reported only).
+
+Certificates. Every separated / convertible record was re-checked in the worker (recheck, 'checked': true for all),
+and again locally, one process under memguard, by `python3 stage449_desc.py recheck FILE` (bound to the input-set
+row): 1 + 80 + 5 + 318 + 113 + 321 + 97 + 80 (Stage 447 sets) + 160 (fkb fixed) + 352 (fkb dovetail) + 13,675
+(refuted12) + 16,953 (ctx7) = 32,155 certificates, ALL ACCEPTED, 0 rejected (peak 1.7 GB, refuted12 57 s).
+Determinism: the eight Stage 447 runs on lefford (Linux, pool of 4) are byte-identical, certificate for certificate,
+to Task 1's local single-process smoke (macOS): 1,169 rows, 0 verdict or certificate differences.
+
+(a) The Stage 447 sets, fixed bounds (deterministic re-run)
+-----------------------------------------------------------
+| set        | pairs | separated | convertible | undecided                                   | leaf kinds        | states med/max | N16 sep3b |
+|------------|-------|-----------|-------------|---------------------------------------------|-------------------|----------------|-----------|
+| cand       |     1 |         1 |           0 | 0                                           | L3-div 1          | 32 / 32        | 1         |
+| saw        |    80 |        80 |           0 | 0                                           | L3-div 80         | 29 / 35        | 80        |
+| sawbig     |     5 |         5 |           0 | 0                                           | L3-div 5          | 38 / 42        | 5         |
+| refuted    |   318 |       318 |           0 | 0                                           | L3-hnf 318        | 34 / 48        | 318       |
+| fjb        |    80 |        80 |           0 | 0                                           | L3-hnf 80         | 55.5 / 67      | 79        |
+| twins      |   147 |       107 |           6 | 34 (max_depth,max_nodes,max_term)           | L3-hnf 52, div 55 | 23 / 36        | 107       |
+| ctrl       |   388 |         0 |         321 | 67 (31 depth,term; 35 depth,nodes,term; 1 depth,nodes) | -      | -              | 0         |
+| joinedctrl |   150 |         0 |          97 | 53 (max_depth,max_term)                     | -                 | -              | 0         |
+Wall (pool of 4): 1 + 4 + 0 + 11 + 6 + 135 + 35 + 10 s.
+twins undecided: 32 P1-P4:applied (convertible: Twins.lean twin_fill_joinable for P1 [kernel]; P2-P4 by G7's
+common-normal-form-under-application [Python]) and 2 P1:unapplied, rows 81, 83:
+S Y S S and S Y Y S with Y the P1 twin -> Y S (S S) / Y S (Y S) after one head step, every twin occurrence
+applied: convertible by twin_app_joinable (and congruence).
+Dovetail rounds 1-6 on those 2: undecided(max_depth,max_nodes,max_term,max_round), 2,167 s / 2,365 s
+(round 6 alone ~1,600 s). No undecided twin pair is non-convertible.
+ctrl / joinedctrl: no separation (soundness controls); every undecided row is a known convertible pair.
+
+(b) F(k, b) vs F(0, b), b = 0..10, k = 1..32 (352 pairs; prototypes/stage449/fkb.txt, `stage449_census.py gen-fkb`)
+-------------------------------------------------------------------------------------------------------------------
+Fixed bounds: 160 separated (all b <= 4), 192 undecided(max_depth,max_nodes) (all b >= 5); 77 s wall (4 workers).
+Dovetail 8: ALL 352 SEPARATED, every leaf L3-hnf at leaf depth exactly b; separating round 1 for b <= 4 and b - 3 for
+b >= 5 (b = 8: round 5, b = 10: round 7); 353 s wall (4 workers); max per pair 22.6 s (b = 10).
+Frontier table (root automaton states / separating round):
+k \ b | b=0 | b=1 | b=2 | b=3 | b=4 | b=5 | b=6 | b=7 | b=8 | b=9 | b=10
+    1 | 41/r1 | 46/r1 | 51/r1 | 56/r1 | 61/r1 | 66/r2 | 71/r3 | 76/r4 | 81/r5 | 86/r6 | 91/r7
+    2 | 41/r1 | 46/r1 | 51/r1 | 56/r1 | 61/r1 | 66/r2 | 71/r3 | 76/r4 | 81/r5 | 86/r6 | 91/r7
+    3 | 41/r1 | 46/r1 | 51/r1 | 56/r1 | 61/r1 | 66/r2 | 71/r3 | 76/r4 | 81/r5 | 86/r6 | 91/r7
+    4 | 42/r1 | 46/r1 | 51/r1 | 56/r1 | 61/r1 | 66/r2 | 71/r3 | 76/r4 | 81/r5 | 86/r6 | 91/r7
+    5 | 43/r1 | 47/r1 | 51/r1 | 56/r1 | 61/r1 | 66/r2 | 71/r3 | 76/r4 | 81/r5 | 86/r6 | 91/r7
+    6 | 44/r1 | 48/r1 | 52/r1 | 56/r1 | 61/r1 | 66/r2 | 71/r3 | 76/r4 | 81/r5 | 86/r6 | 91/r7
+    7 | 45/r1 | 49/r1 | 53/r1 | 57/r1 | 61/r1 | 66/r2 | 71/r3 | 76/r4 | 81/r5 | 86/r6 | 91/r7
+    8 | 46/r1 | 50/r1 | 54/r1 | 58/r1 | 62/r1 | 66/r2 | 71/r3 | 76/r4 | 81/r5 | 86/r6 | 91/r7
+    9 | 47/r1 | 51/r1 | 55/r1 | 59/r1 | 63/r1 | 67/r2 | 71/r3 | 76/r4 | 81/r5 | 86/r6 | 91/r7
+   10 | 48/r1 | 52/r1 | 56/r1 | 60/r1 | 64/r1 | 68/r2 | 72/r3 | 76/r4 | 81/r5 | 86/r6 | 91/r7
+   11 | 49/r1 | 53/r1 | 57/r1 | 61/r1 | 65/r1 | 69/r2 | 73/r3 | 77/r4 | 81/r5 | 86/r6 | 91/r7
+   12 | 50/r1 | 54/r1 | 58/r1 | 62/r1 | 66/r1 | 70/r2 | 74/r3 | 78/r4 | 82/r5 | 86/r6 | 91/r7
+   13 | 51/r1 | 55/r1 | 59/r1 | 63/r1 | 67/r1 | 71/r2 | 75/r3 | 79/r4 | 83/r5 | 87/r6 | 91/r7
+   14 | 52/r1 | 56/r1 | 60/r1 | 64/r1 | 68/r1 | 72/r2 | 76/r3 | 80/r4 | 84/r5 | 88/r6 | 92/r7
+   15 | 53/r1 | 57/r1 | 61/r1 | 65/r1 | 69/r1 | 73/r2 | 77/r3 | 81/r4 | 85/r5 | 89/r6 | 93/r7
+   16 | 54/r1 | 58/r1 | 62/r1 | 66/r1 | 70/r1 | 74/r2 | 78/r3 | 82/r4 | 86/r5 | 90/r6 | 94/r7
+   17 | 55/r1 | 59/r1 | 63/r1 | 67/r1 | 71/r1 | 75/r2 | 79/r3 | 83/r4 | 87/r5 | 91/r6 | 95/r7
+   18 | 56/r1 | 60/r1 | 64/r1 | 68/r1 | 72/r1 | 76/r2 | 80/r3 | 84/r4 | 88/r5 | 92/r6 | 96/r7
+   19 | 57/r1 | 61/r1 | 65/r1 | 69/r1 | 73/r1 | 77/r2 | 81/r3 | 85/r4 | 89/r5 | 93/r6 | 97/r7
+   20 | 58/r1 | 62/r1 | 66/r1 | 70/r1 | 74/r1 | 78/r2 | 82/r3 | 86/r4 | 90/r5 | 94/r6 | 98/r7
+   21 | 59/r1 | 63/r1 | 67/r1 | 71/r1 | 75/r1 | 79/r2 | 83/r3 | 87/r4 | 91/r5 | 95/r6 | 99/r7
+   22 | 60/r1 | 64/r1 | 68/r1 | 72/r1 | 76/r1 | 80/r2 | 84/r3 | 88/r4 | 92/r5 | 96/r6 | 100/r7
+   23 | 61/r1 | 65/r1 | 69/r1 | 73/r1 | 77/r1 | 81/r2 | 85/r3 | 89/r4 | 93/r5 | 97/r6 | 101/r7
+   24 | 62/r1 | 66/r1 | 70/r1 | 74/r1 | 78/r1 | 82/r2 | 86/r3 | 90/r4 | 94/r5 | 98/r6 | 102/r7
+   25 | 63/r1 | 67/r1 | 71/r1 | 75/r1 | 79/r1 | 83/r2 | 87/r3 | 91/r4 | 95/r5 | 99/r6 | 103/r7
+   26 | 64/r1 | 68/r1 | 72/r1 | 76/r1 | 80/r1 | 84/r2 | 88/r3 | 92/r4 | 96/r5 | 100/r6 | 104/r7
+   27 | 65/r1 | 69/r1 | 73/r1 | 77/r1 | 81/r1 | 85/r2 | 89/r3 | 93/r4 | 97/r5 | 101/r6 | 105/r7
+   28 | 66/r1 | 70/r1 | 74/r1 | 78/r1 | 82/r1 | 86/r2 | 90/r3 | 94/r4 | 98/r5 | 102/r6 | 106/r7
+   29 | 67/r1 | 71/r1 | 75/r1 | 79/r1 | 83/r1 | 87/r2 | 91/r3 | 95/r4 | 99/r5 | 103/r6 | 107/r7
+   30 | 68/r1 | 72/r1 | 76/r1 | 80/r1 | 84/r1 | 88/r2 | 92/r3 | 96/r4 | 100/r5 | 104/r6 | 108/r7
+   31 | 69/r1 | 73/r1 | 77/r1 | 81/r1 | 85/r1 | 89/r2 | 93/r3 | 97/r4 | 101/r5 | 105/r6 | 109/r7
+   32 | 70/r1 | 74/r1 | 78/r1 | 82/r1 | 86/r1 | 90/r2 | 94/r3 | 98/r4 | 102/r5 | 106/r6 | 110/r7
+Law (measured on all 352 entries): states = max(41 + 5b, 38 + 4b + k); leaf depth = b; separating round
+= max(1, b - 3).
+vs N16 (sep3_fjbbig, k = 9/12/16/24, b = 0/2/4): equal at b = 2 and b = 4 (e.g. k = 9: 55, 63), 4 fewer states at
+b = 0 (47/50/54/62 vs 51/54/58/66). N16's b = 8 "fail" (even at 400 nodes, terms <= 20,000) is now SEPARATED for all
+k <= 32 at round 5 (max_depth 20, max_nodes 640, max_term 80,000), and b = 9, 10 at rounds 6, 7.
+Committed: the 96 frontier certificates (b >= 8) in prototypes/stage449/fkb_frontier_certs.jsonl (1.4 MB; 'sec'
+dropped, history without seconds), re-checked: 96 / 96 accepted. All 352 are on lefford: ~/ccp/s449/out/fkb_dt.jsonl.
+
+(c) The Stage 413 refuted pairs <= 12 leaves (14,043 pairs; prototypes/stage449/refuted12.txt)
+-----------------------------------------------------------------------------------------------
+Regenerated deterministically on lefford by `stage449_census.py gen-refuted12 OUT 28` (stage413_inf / stage413_lazy;
+no alarms; 4,160 s with 28 workers): all divergent terms <= 12 leaves (37,968 of 82,500), INF_4 classes (17,946;
+8,492 with >= 2 terms), and within every class the pairs that Stage 413's sound tests call non-convertible:
+'refuted' (conv fuel 24 = False) 12,625 and 'inf-differs@n' (600-node lazy INF comparison) 1,418 -- exactly the
+docs/rta97-notes.md figures (12,625 + 1,418 = 14,043). It contains all 318 Stage 447 'refuted' pairs.
+Caveat inherited from Stage 413: "non-convertible" there is modulo its caps (nf: 3,000 LO steps / size 400; hnf: 300
+head steps), i.e. a term with no hnf within 300 head steps is TREATED as head-divergent.
+Fixed bounds (28 workers, 50 s wall, 1,034 s summed): 13,675 SEPARATED (refuted 12,330 / 12,625; inf-differs
+1,345 / 1,418), leaf kinds L3-hnf 12,648, L3-div 962, L2 65; states median 38, max 235; 368 undecided
+(351 undecided(max_term), 17 undecided(max_depth,max_nodes,max_term)).
+Dovetail 4 on the 368 (12 workers, 352 s): 0 decided; 351 undecided(max_term,max_round), 17
+undecided(max_depth,max_nodes,max_term,max_round). By size: 267 refuted 12/12, 60 inf-differs 12/12, 28 refuted
+11/12, 13 inf-differs 11/12 (none <= 11/11).
+Failure anatomy (last pass, bounds_for(2)): 327 have an L2 node where one side has an hnf and the other's head
+normalisation EXPLODES past max_term (e.g. S (S S) S S S S, hnf in 9 steps, vs S (S (S S S)) (S S) S, which passes
+10^6 nodes after 5,379 head steps) and G0 does not separate them without hitting any G0 cap; 41 fail only at nodes
+where both sides explode. (N16's H1 / H2 targets, respectively.)
+
+(d) G7's twin contexts: ALL 19,937 P1 contexts <= 7 leaves (prototypes/stage449/ctx7.txt, NOT committed: 4.6 MB;
+regenerate with `stage449_census.py gen-ctx prototypes/stage449/ctx7.txt`, sha256 9e3d38f4...ccc606)
+-------------------------------------------------------------------------------------------------------------------
+Fixed bounds (28 workers, 390 s wall, 10,390 s summed): 16,798 SEPARATED (all P1:unapplied), 155 convertible,
+2,984 undecided (2,974 (max_depth,max_nodes,max_term), 10 (max_term)); leaf kinds L3-div 10,884, L3-hnf 5,914;
+states median 36, max 274.
+Against G7's classes (scratch g7_ctx_P1.jsonl, matched by context):
+| G7 class              | n      | separated | convertible | undecided |
+|-----------------------|--------|-----------|-------------|-----------|
+| exposed (INF differs) | 10,891 | 10,859    | 0           | 32        |
+| hnf-or-nf             |  7,163 |  5,935    | 155         | 1,073 (760 applied, 313 unapplied) |
+| no-unapplied-twin     |  1,237 |      0    | 0           | 1,237 (convertible) |
+| certified-convertible |    577 |      0    | 0           | 577 (convertible) |
+| NOT-EXPOSED (cert. conv.) | 6  |      0    | 0           | 6 (convertible) |
+| budget (G7 node cap)  |     63 |      4    | 0           | 59        |
+No separation of a pair G7 certified convertible; no G7-exposed pair called convertible.
+Dovetail on the undecided unapplied, not-known-convertible ones: exposed + budget (91; rounds 1-4; 4 workers,
+2,193 s): 0 decided; hnf-or-nf (all 1,073 incl. applied; rounds 1-3; 14 workers, 1,745 s): 0 decided.
+Failure anatomy: every one of the 404 fails only at nodes where BOTH sides explode past max_term (no L2 node).
+
+Undecided pairs NOT known convertible (the candidates against C36 at these bounds)
+------------------------------------------------------------------------------------
+prototypes/stage449/undecided_open.txt (772 rows, a stage447_sep set file; label = source row, verdict after the
+dovetail, failure kind):
+  * refuted12: 368 (non-convertible modulo Stage 413's caps): 327 L2 hnf-vs-explode, 41 explode-vs-explode;
+  * ctx7 G7-exposed: 32 (non-convertible: INF differs, G7's symbolic exposure): all explode-vs-explode;
+  * ctx7 G7-budget: 59 (status unknown): all explode-vs-explode;
+  * ctx7 G7 hnf-or-nf, unapplied: 313 (status unknown; they reduce to component pairs): all explode-vs-explode.
+Every other undecided pair in the census is known convertible (ctrl, joinedctrl, applied twins, the 2 S Y S S twins,
+G7 certified / twin-free contexts).
+Reading: the F(k, b) family supports C36 to b = 10 with a clean law (round b - 3, depth b, states linear); the
+12-leaf and twin-context residues are NOT resolved by raising DESC-G0's bounds 16-fold (rounds 3-4): the obstruction is
+the exploding head reduction (G0 at an L2 or L3-div node fails outright, no cap hit), not depth or node count.
+
+Comparison with N16 / Stage 447: every N16 separation reproduced (cand+saw 86, refuted 318, twins 107, controls 0);
+fjb 80 vs 79; F(k, b) b = 8 frontier pushed to b = 10. Stage 447's ladder never ran the 12-leaf set or the contexts.
