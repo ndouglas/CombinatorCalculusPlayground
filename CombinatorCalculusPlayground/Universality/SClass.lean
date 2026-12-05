@@ -324,7 +324,8 @@ theorem SAut.numeral_collision (A : SAut) :
 
 /-- **C34 REFUTED** (N16 Theorem R): no deterministic complete finite bottom-up tree automaton
 recognises, among K-free terms, the convertibility class of `F(0,0)` (`Joinable` is convertibility, by
-confluence). So the class `[F(0,0)]` is not a regular tree language.
+confluence). So the class `[F(0,0)]` in CL(S) is not a regular tree language (paper step: subset construction plus the K-free
+restriction).
 
 Proof: the pigeonhole gives `i < j` with `T_i c`, `T_j c` in one state, hence `T_{i+1} c` and
 `T_{j+1} c` too. `members i` gives a reduct `m = wrap (Φ_{i+1} X) Ys` of `F(0,0)`; bumping its innermost
