@@ -139,7 +139,7 @@ dovetail, failure kind):
 Every other undecided pair in the census is known convertible (ctrl, joinedctrl, applied twins, the 2 S Y S S twins,
 G7 certified / twin-free contexts).
 Reading: the F(k, b) family supports C36 to b = 10 with a clean law (round b - 3, depth b, states linear); the
-12-leaf and twin-context residues are NOT resolved by raising DESC-G0's bounds 16-fold (rounds 3-4): the obstruction is
+12-leaf and twin-context residues are NOT resolved by raising DESC-G0's bounds to rounds 3-4 (4-8x the fixed bounds): the obstruction is
 the exploding head reduction (G0 at an L2 or L3-div node fails outright: no G0 cap is hit, only head normalisation's max_term), not depth or node count.
 
 Comparison with N16 / Stage 447: every N16 separation reproduced (cand+saw 86, refuted 318, twins 107, controls 0);

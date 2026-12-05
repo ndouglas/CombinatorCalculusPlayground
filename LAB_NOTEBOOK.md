@@ -10107,7 +10107,7 @@ separation stands; `stage425_pairs16w40_4m.out`).
   C36 ⟹ C33′ paper, given the checker; support and counter-evidence; forward pointer in the Stage 448 entry), notes §42
   (pointer at the end of §41), STATUS, spec Status, `probes/prototypes/stage449/README.md`.
 - Wording: C36 is a CONJECTURE, **weakly supported on structured families and under direct pressure from 32 G7 twin
-  contexts whose INFs differ** (genuinely non-convertible) that DESC-G0 cannot decide; the 368 Stage 413 residue pairs
+  contexts whose INFs differ** (genuinely non-convertible: G7 symbolic exposure [M], INF-differs ⇒ ≁) that DESC-G0 cannot decide; the 368 Stage 413 residue pairs
   are non-convertible only modulo Stage 413's 300-head-step heuristic; every residue pair has an exploding head
   normalisation and G0 fails there with no cap hit (N16's H1 / H2). All census figures are Python-only scratch. C33,
   C33′, C35, C36 CONJECTURES; RTA #97 OPEN; C31 open.

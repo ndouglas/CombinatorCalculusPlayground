@@ -321,6 +321,8 @@ class _Search:
                     continue
                 pre = _hnf_prefix(arity, i)
                 if r[0] == 'sep':
+                    # internal invariant: the hnf lift is sound on paper; it is checked only at the root
+                    # (desc_g0's final assertion), where a failure raises instead of yielding a verdict.
                     c = P.lift(r[3], arity, i, sa, sb)
                     layer = {'op': 'hnf', 'arity': arity, 'comp': i, 'steps_t': list(sa), 'steps_u': list(sb)}
                     return ('sep', [layer] + r[1], r[2], c)

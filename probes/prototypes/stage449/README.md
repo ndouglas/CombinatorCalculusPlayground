@@ -37,3 +37,5 @@ Re-check the committed certificates (96 / 96 accepted, ≈ 5 s, 38 MB):
 `undecided_open.txt`: 368 `refuted12` (327 L2 hnf-vs-explode, 41 explode-vs-explode), 32 `ctx7` G7-exposed (INFs
 differ: genuinely non-convertible), 59 G7-budget and 313 G7 hnf-or-nf (unknown status), all explode-vs-explode; dovetail
 rounds 3–4 decide none. These are the candidates against C36 at the bounds tried, not counterexamples.
+
+`g7_exposed32.jsonl`: the G7 records (class, exposure) of the 32 INF-different twin contexts in `undecided_open.txt`, extracted from G7's scratch `g7_ctx_P1.jsonl` by context string.

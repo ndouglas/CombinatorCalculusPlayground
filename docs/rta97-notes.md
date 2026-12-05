@@ -3179,10 +3179,10 @@ it fixes the abstraction (subterms × origin).
   convertible; 32,155 certificates re-checked, all accepted.
 
 **(4) Counter-evidence** [M] (`probes/prototypes/stage449/undecided_open.txt`). **772 pairs not known convertible are
-undecided at every bound tried** (dovetail rounds 3–4; 16-fold bounds decide none):
+undecided at every bound tried** (dovetail rounds 3–4, i.e. 4–8× the fixed bounds; no raise tried decided any):
 - 368 Stage 413 pairs, all with a 12-leaf side, non-convertible only **modulo Stage 413's 300-head-step divergence
   heuristic**: 327 fail at L2 (hnf vs exploding), 41 at explode-vs-explode nodes;
-- **32 G7 twin contexts with different INFs** — **genuinely non-convertible**, the sharpest candidates against C36;
+- **32 G7 twin contexts with different INFs** — **genuinely non-convertible** (G7 symbolic exposure [M]; INF-differs ⇒ ≁; records in `probes/prototypes/stage449/g7_exposed32.jsonl`), the sharpest candidates against C36;
   all explode-vs-explode;
 - 372 other twin contexts of unknown convertibility (59 G7-budget, 313 hnf-or-nf), explode-vs-explode.
 

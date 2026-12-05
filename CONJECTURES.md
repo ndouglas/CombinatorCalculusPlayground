@@ -11817,12 +11817,12 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
      convertible contexts separated, none of its exposed contexts called convertible.
    - **32,155 certificates** (separated + convertible) re-checked locally, bound to their input rows: all accepted.
  · **COUNTER-EVIDENCE [M]** (`probes/prototypes/stage449/undecided_open.txt`, 772 rows): **772 pairs not known
-   convertible stay undecided at every bound tried** (dovetail rounds 3–4, i.e. 8–16 × the base bounds; raising the
-   bounds 16-fold decides none):
+   convertible stay undecided at every bound tried** (dovetail rounds 3–4, i.e. 4–8× the fixed bounds; no raise tried
+   decided any):
    - 368 Stage 413 pairs ≤ 12 leaves (none ≤ 11 / 11 leaves; 295 'refuted', 73 'inf-differs'), non-convertible only
      **modulo Stage 413's caps** (a term without an hnf within 300 head steps is treated as head-divergent); 327 fail
      at an L2 node (one side has an hnf, the other's head normalisation explodes), 41 at nodes where both explode;
-   - **32 G7 twin contexts whose INFs differ** (G7's symbolic exposure), hence **genuinely non-convertible** — the
+   - **32 G7 twin contexts whose INFs differ** (G7's symbolic exposure [M]; INF-differs ⇒ ≁; records in `g7_exposed32.jsonl`), hence **genuinely non-convertible** — the
      sharpest candidates against C36; all fail where both sides explode;
    - 372 other twin contexts of unknown convertibility (59 G7-budget, 313 G7 hnf-or-nf), all explode-vs-explode.
 
