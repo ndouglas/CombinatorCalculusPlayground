@@ -2947,6 +2947,8 @@ have the same Böhm tree but are not convertible; here the unapplied twin copies
 (Stage 446 block); `probes/stage446_autgen.py`; the W13 report and the prototype scripts. No existing module changed
 beyond the root import and `Audit.lean`.
 
+(Stage 447, §40: the open question is now registered as C33/C33′, regular separability.)
+
 ## 40. Regular separability: C33 and C33′ registered; if C33′ holds, convertibility in CL(S) is decidable (Stage 447)
 
 Sources: the L14 reconnaissance (`docs/rta97-l14-recon-2026-12-04.md`), the M15 adversarial pass
