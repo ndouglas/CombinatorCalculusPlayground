@@ -125,6 +125,7 @@ def gen_refuted12(outp, W, N=12):
     from poolguard import Pool
     from stage412_conv_probe import terms, show as show412, leaves
     t0 = time.time()
+    W = min(int(W), MAX_WORKERS)
     allt = [t for n in range(1, N + 1) for t in terms(n)]
     with Pool(W, mem_cap=MEM_CAP) as p:
         divs = [t for t, n in zip(allt, p.map(I.nf, allt, chunksize=200)) if n is None]
@@ -188,8 +189,12 @@ def _task(args):
     return rec
 
 
+MAX_WORKERS = 32  # lefford cap (<= 32 workers)
+
+
 def run(setname, outp, W, start=0, count=None, R=None, bounds=None):
     from poolguard import Pool
+    W = min(int(W), MAX_WORKERS)
     rows = P.read_set(setname)
     idx = range(start, len(rows) if count is None else min(len(rows), start + count))
     bounds = bounds or D.Bounds()

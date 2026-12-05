@@ -109,7 +109,7 @@ normalisation EXPLODES past max_term (e.g. S (S S) S S S S, hnf in 9 steps, vs S
 where both sides explode. (N16's H1 / H2 targets, respectively.)
 
 (d) G7's twin contexts: ALL 19,937 P1 contexts <= 7 leaves (prototypes/stage449/ctx7.txt, NOT committed: 4.6 MB;
-regenerate with `stage449_census.py gen-ctx prototypes/stage449/ctx7.txt`, sha256 9e3d38f4...ccc606)
+regenerate with `stage449_census.py gen-ctx prototypes/stage449/ctx7.txt`, sha256 9e3d38f465e7918add4a1fde527f7b6e7c17e4a53aac1a4b715637b179ccc606)
 -------------------------------------------------------------------------------------------------------------------
 Fixed bounds (28 workers, 390 s wall, 10,390 s summed): 16,798 SEPARATED (all P1:unapplied), 155 convertible,
 2,984 undecided (2,974 (max_depth,max_nodes,max_term), 10 (max_term)); leaf kinds L3-div 10,884, L3-hnf 5,914;
@@ -140,7 +140,7 @@ Every other undecided pair in the census is known convertible (ctrl, joinedctrl,
 G7 certified / twin-free contexts).
 Reading: the F(k, b) family supports C36 to b = 10 with a clean law (round b - 3, depth b, states linear); the
 12-leaf and twin-context residues are NOT resolved by raising DESC-G0's bounds 16-fold (rounds 3-4): the obstruction is
-the exploding head reduction (G0 at an L2 or L3-div node fails outright, no cap hit), not depth or node count.
+the exploding head reduction (G0 at an L2 or L3-div node fails outright: no G0 cap is hit, only head normalisation's max_term), not depth or node count.
 
 Comparison with N16 / Stage 447: every N16 separation reproduced (cand+saw 86, refuted 318, twins 107, controls 0);
 fjb 80 vs 79; F(k, b) b = 8 frontier pushed to b = 10. Stage 447's ladder never ran the 12-leaf set or the contexts.
