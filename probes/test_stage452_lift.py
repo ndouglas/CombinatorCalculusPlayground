@@ -58,6 +58,18 @@ def test_default_path_byte_identical(i):
     assert (r2.label(), r2.cert.to_json()) == (ref['fast']['verdict'], ref['fast']['cert'])
 
 
+@pytest.mark.parametrize('i', [0, 9, 16, 31])
+def test_default_desc_gf_branch_of_the_fast_lane_byte_identical(i, monkeypatch):
+    # every reference row is decided by the fast pass, so force it undecided: desc_gf_fast(lift='g0') must then be
+    # exactly the reference desc_gf(bounds_for(1)) certificate (the lift='g0' -> stage450_gf.desc_gf branch)
+    t, u, _ = _sample(i)
+    ref = _ref()[i]
+    monkeypatch.setattr(F, 'fast_pass', lambda *a: G.GFResult('undecided', ('fast_K',), None, {'tries': []}))
+    r = F.desc_gf_fast(t, u, 1)
+    assert r.stats['phase'] != 'GF-fast'
+    assert (r.label(), r.cert.to_json()) == (ref['desc_gf']['verdict'], ref['desc_gf']['cert'])
+
+
 @pytest.mark.parametrize('i', range(0, 33, 4))
 def test_gf_lift_variants_agree_with_the_default_where_it_decides(i):
     # the new descent only adds phases AFTER desc_gf / desc_g0 failed, so a decided default is returned unchanged
@@ -164,6 +176,31 @@ def test_corrupted_lift_certificates_rejected(lifted282):
         assert not F.recheck(json.dumps(o), t, u), o.get('path')
     assert not F.recheck(js, u, t)
     assert obj['format'] == F.LIFT_FORMAT
+
+
+def test_recheck_refuses_a_rung_beyond_fn_max(lifted282):
+    t, u, r = lifted282
+    o = json.loads(r.cert.to_json())
+    _layer_with_fn(o)['fn'] = [0, F.FN_MAX + 1]
+    assert not F.recheck(json.dumps(o), t, u)
+
+
+def test_recheck_rebuilds_under_finite_caps(lifted282, monkeypatch):
+    t, u, r = lifted282
+    js = r.cert.to_json()
+    assert F.recheck(js, t, u)
+    monkeypatch.setattr(F, 'RECHECK_BOUNDS', G.Bounds(gf_max_states=5, gf_max_trans=5, gf_max_configs=5))
+    assert not F.recheck(js, t, u)                               # the rebuild hits the cap -> False, no exception
+
+
+def test_lift_limits_enforced():
+    t, u, _ = _regress(282)
+    with pytest.raises(ValueError):
+        F.desc_gf_lift(t, u, B1, fn_K=F.FN_MAX + 1)
+    with pytest.raises(ValueError):
+        F.desc_gf_lift(t, u, G.bounds_for(F.LIFT_MAX_ROUND + 1), fn_K=6)
+    with pytest.raises(ValueError):                              # refused up front, before the fast pass
+        F.desc_gf_fast(t, u, F.LIFT_MAX_ROUND + 1, lift='gf')
 
 
 def test_recheck_delegates_the_stage449_format():

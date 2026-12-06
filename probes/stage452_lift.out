@@ -70,19 +70,26 @@ Stage 452, Task 3: lift_arg with a GF function part -- stage452_fast.desc_gf_lif
   * Not run to a verdict (budget stop, UNDECIDED, no record): engine.txt 954 (yT02 n=3 p=1; killed by the 900 s
     timeout of its chunk, then > 240 s alone), engine_ext.txt 1102 (yT00 n=6 p=2), 1138 (yT02 n=6 p=2) (> 240 s each).
     So 25 of the 28 census U rows have a round-1 record.
-  * Diagnosis of (C): on every one of the 25 rows lift_rejected = False -- no argument lift was ever ATTEMPTED, so
-    the H1 hole is not what stops the descent on engine-state pairs. Anatomy (top split after 4-16 head steps):
-    E c vs F d with BOTH E != F and c != d, all four head-divergent (engine states again). The descent needs a
-    separation of one of the sub-pairs first; DESC-GF's round-1 node separators (G0, GF rungs <= (0,2)/(3,0)) find
-    none, so lift_arg (default or GF) is never reached. The engine-pair obstruction is the node SEPARATOR depth
-    (truncation K >= 4, as in the fast lane), not the lift.
+  * Cut-offs: the three rows above have no record. engine.txt 180 (y10 n=0 p=1) DID finish, at 240.32 s, inside its
+    chunk's 900 s timeout; under the later per-row 240 s guard it would have been cut off too. So "> 240 s" in the
+    previous bullet is the per-row guard of the second chunk, not a uniform exclusion mark.
+  * (C), observation: at round 1, on all 25 rows with a record, no argument lift was reached (lift_rejected = False,
+    so the lift phases never ran); every verdict is undecided(max_depth, max_term, gf_rungs), phase GF.
+  * (C), anatomy (prototypes/stage452/lift_anat_r1.jsonl, `stage452_lift.py anatomy`; all 28 U rows): the round-1
+    top split (stage449_desc._Search.split at bounds_for(1)) succeeds on every row after 4 or 16 head steps on each
+    side, giving E c vs F d with E != F AND c != d on 28 / 28 rows, and none of E, F, c, d has an hnf within the
+    round-1 head-step / term caps (an observation within the caps, not a head-divergence proof).
+  * (C), hypothesis (NOT tested): the descent stops because DESC-GF's round-1 node separators (G0, the first 8 GF
+    rungs) separate neither sub-pair (E, F) nor (c, d), so no argument separation exists to lift; if so, the
+    limiting factor for engine-state pairs is the node separators' truncation depth (the fast lane needs K >= 4),
+    not the function part of lift_arg. A test would be the descent with (0, K) rungs as node separators.
   * (Q): every one of the 29 rows is decided in phase G0L (the G0 descent with the GF function part): the argument
     leaf is the L1 shape certificate (S vs S S, ...), lifted through each F-engine application with GF(0, 3);
-    G0, GF(0, 1), GF(0, 2) all admit an S x y form in the function part, GF(0, 3) does not. G-nest3 also uses one
-    default ('^arg') lift through its cSF layer. Each certificate is a LiftCert (format stage452-desc-lift/1),
+    every GF lift chose rung (0, 3), i.e. admits_sxy held for G0, GF(0, 1), GF(0, 2) on those function parts and
+    not for GF(0, 3). G-nest3 also has one default ('^arg') lift on a middle layer. Each certificate is a LiftCert (format stage452-desc-lift/1),
     rebuilt from JSON and re-checked by stage447_sep.check (stage452_fast.recheck).
   * Default path: stage449_desc / stage450_gf are unmodified; stage452_fast's default lift='g0' reproduces the
     pre-Task-3 reference byte for byte (prototypes/stage452/lift_ref.jsonl.gz, 33 rows that separate through the
     default lift_arg; test_stage452_lift.py).
-  * Records: prototypes/stage452/lift_q19_r1.jsonl, lift_census_r1.jsonl (local, single process, memguard 3000 MB;
+  * Records: prototypes/stage452/lift_q19_r1.jsonl, lift_census_r1.jsonl, lift_anat_r1.jsonl (local, single process, memguard 3000 MB;
     'sec' reported only).

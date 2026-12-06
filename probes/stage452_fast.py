@@ -34,12 +34,19 @@
 #   sound only if the function part's over-approximation of the reducts of E, F has no S x y form (an S-configuration
 #   sv.x -> p, p.y -> qE), and Q19 found G0 has one on every F-engine head (the H1 hole). `lift_arg_gf` takes the
 #   function part from the GF completion gf_complete(E, F, h, K, W = ()) instead (stage450_gf; origin names plus the
-#   depth-K truncation, still closed under S-rewriting); `admits_sxy` is the exact closure obstruction for the lifted
-#   automaton. The descent searches `_G0Lift` / `_GFLift` (stage449_desc._Search / stage450_gf._GFSearch with
-#   lift_arg overridden) keep the DEFAULT lift wherever G0 has no S x y form (so whatever the default accepts is
-#   reproduced exactly) and otherwise try the rungs (0, K), K = 1 .. fn_K; the first without an S x y form wins
-#   (level suffix '^argGF0.K'). The lifted certificate is still accepted only if stage447_sep.check passes at that
-#   node, and again on the original pair at the root.
+#   depth-K truncation, still closed under S-rewriting). `admits_sxy` is a sufficient rejection heuristic, not an
+#   exact criterion: an S x y form in the function part breaks closure of the lifted automaton unless a coincidental
+#   transition into Q1 repairs it, and stage447_sep.check alone gates soundness. The descent searches `_G0Lift` /
+#   `_GFLift` (stage449_desc._Search / stage450_gf._GFSearch with lift_arg overridden) keep the DEFAULT lift
+#   wherever G0 has no S x y form (so whatever the default accepts is reproduced exactly) and otherwise try the
+#   rungs (0, K), K = 1 .. fn_K; the first without an S x y form wins (level suffix '^argGF0.K'). The lifted
+#   certificate is still accepted only if stage447_sep.check passes at that node, and again on the original pair at
+#   the root. The rung chosen for (E, F) is memoised; if its lift then fails `check`, higher rungs are NOT retried
+#   for that pair.
+#   Recheck resources: a LiftCert may name h, K <= FN_MAX = fast_K(LIFT_MAX_ROUND) = 12, and LiftCert.root rebuilds
+#   each GF function part under the finite caps RECHECK_BOUNDS = stage450_gf.bounds_for(LIFT_MAX_ROUND) (a cap ->
+#   recheck False). So the lift phases accept fn_K <= FN_MAX and GF caps <= RECHECK_BOUNDS only (lift='gf' is
+#   supported for rounds B <= LIFT_MAX_ROUND = 4; ValueError beyond).
 #     `desc_g0_lift(t, u, bounds, fn_K)`: desc_g0, then (only if it is undecided with a rejected lift) phase 'G0L'.
 #     `desc_gf_lift(t, u, bounds, fn_K)`: stage450_gf.desc_gf, then (only if it is undecided with a rejected lift)
 #       phase 'G0L' (the G0 descent with the GF lift), then phase 'GFL' (the GF descent with the GF lift). A decided
@@ -127,6 +134,8 @@ def desc_gf_fast(t, u, B, done=None, lift='g0'):
     desc_gf_lift(t, u, stage450_gf.bounds_for(B), fast_K(B)) (lift='gf'); a stage449_desc.Result"""
     if lift not in LIFTS:
         raise ValueError('lift must be one of %r, not %r' % (LIFTS, lift))
+    if lift == 'gf' and B > LIFT_MAX_ROUND:
+        raise ValueError('lift=\'gf\' is supported for rounds B <= %d (recheck limits)' % LIFT_MAX_ROUND)
     g = fast_pass(t, u, B, done)
     fast = {'B': B, 'K_max': fast_K(B), 'tries': g.stats['tries']}
     if g.verdict == 'separated':
@@ -189,7 +198,10 @@ def desc_gf_join_fast_dovetail(t, u, max_round=None, lift='g0'):
 
 # --- Task 3: lift_arg with a GF function part -------------------------------------------------------------------------
 _UNCAPPED = G.Bounds(gf_max_states=10**9, gf_max_trans=10**9, gf_max_configs=10**12)
-_FN_MAX = 64                                            # largest h or K a LiftCert may name (recheck refuses more)
+LIFT_MAX_ROUND = 4                                      # lift='gf' rounds whose certificates recheck can rebuild
+FN_MAX = 4 + 2 * LIFT_MAX_ROUND                         # = fast_K(LIFT_MAX_ROUND): largest h or K a LiftCert may name
+RECHECK_BOUNDS = G.bounds_for(LIFT_MAX_ROUND)           # GF caps for rebuilding a function part (a cap -> False)
+_GF_CAPS = ('gf_max_states', 'gf_max_trans', 'gf_max_configs')
 
 
 def fn_rungs(fn_K):
@@ -199,8 +211,10 @@ def fn_rungs(fn_K):
 
 def admits_sxy(C, sv, qs):
     """True iff the completion C has transitions sv.x -> p and p.y -> q with q in qs: then q's language (an
-    over-approximation of the reducts) has an S x y form, and the argument lift built on q is not closed under
-    S-rewriting (the configuration sv.x -> p, p.y -> q, q.c -> Q1 has no reduct transition into Q1)"""
+    over-approximation of the reducts) has an S x y form, and the argument lift built on q is in general not closed
+    under S-rewriting (the configuration sv.x -> p, p.y -> q, q.c -> Q1 needs a reduct transition into Q1, which the
+    lift adds only coincidentally). A sufficient rejection heuristic, not an exact criterion: stage447_sep.check
+    decides validity."""
     qs = set(qs)
     for (a, _), ps in C.D.items():
         if a != sv:
@@ -243,8 +257,9 @@ def lift_arg_gf(cert, E1, E2, steps_t, steps_u, h, K, bounds=None):
 class _LiftMixin:
     """lift_arg override for a descent search: the DEFAULT (stage449_desc.lift_arg, G0) wherever G0's function part
     has no S x y form or its completion is capped (the default then reports the cap), else the first rung of
-    fn_rungs(fn_K) whose GF function part has none. The choice is memoised per (E, F) (a pure function of the terms
-    and the caps); the bounds it hit are re-reported on every use, since the hit set is per pass."""
+    fn_rungs(fn_K) whose GF function part has none (admits_sxy, a heuristic; check decides). The choice is memoised
+    per (E, F) (a pure function of the terms and the caps); a chosen rung whose lift then fails `check` is not
+    retried with a higher rung. The bounds it hit are re-reported on every use, since the hit set is per pass."""
 
     def _setup_lift(self, fn_K, fn_bounds):
         self.fn_K, self.fn_bounds = fn_K, fn_bounds
@@ -352,9 +367,9 @@ class LiftCert(D.Cert):
             else:
                 fn = e['fn']
                 if not (isinstance(fn, list) and len(fn) == 2 and
-                        all(type(x) is int and 0 <= x <= _FN_MAX for x in fn)):
+                        all(type(x) is int and 0 <= x <= FN_MAX for x in fn)):
                     raise ValueError('bad function part %r' % (fn,))
-                c = lift_arg_gf(c, a[0], b[0], e['steps_t'], e['steps_u'], fn[0], fn[1])
+                c = lift_arg_gf(c, a[0], b[0], e['steps_t'], e['steps_u'], fn[0], fn[1], RECHECK_BOUNDS)
         return c
 
 
@@ -446,6 +461,13 @@ def _lift_phases(t, u, b, r, phases, fn_K, fn_bounds):
     return G._sep_result(cls(ts, us, 'separated', tuple(path), leaf, None), t, u, c, stats)
 
 
+def _check_lift_limits(fn_K, fn_bounds):
+    """the lift phases may only make certificates LiftCert.root can rebuild under RECHECK_BOUNDS"""
+    if fn_K > FN_MAX or any(getattr(fn_bounds, f) > getattr(RECHECK_BOUNDS, f) for f in _GF_CAPS):
+        raise ValueError('GF lift limits exceed what recheck rebuilds (fn_K <= %d, GF caps <= bounds_for(%d))'
+                         % (FN_MAX, LIFT_MAX_ROUND))
+
+
 def _needs_lift(r):
     return r.verdict in ('undecided', 'exhausted') and r.stats.get('lift_rejected')
 
@@ -454,16 +476,19 @@ def desc_g0_lift(t, u, bounds=None, fn_K=6, fn_bounds=None):
     """stage449_desc.desc_g0; if it is undecided with a rejected argument lift, phase 'G0L' (the same descent with
     the GF function-part lift, rungs fn_rungs(fn_K), GF caps fn_bounds, default stage450_gf.Bounds())"""
     b = bounds or D.Bounds()
+    fn_bounds = fn_bounds or G.Bounds()
+    _check_lift_limits(fn_K, fn_bounds)
     r = D.desc_g0(t, u, b)
     if not _needs_lift(r):
         return r
-    return _lift_phases(t, u, b, r, [('G0L', _G0Lift)], fn_K, fn_bounds or G.Bounds())
+    return _lift_phases(t, u, b, r, [('G0L', _G0Lift)], fn_K, fn_bounds)
 
 
 def desc_gf_lift(t, u, bounds=None, fn_K=6):
     """stage450_gf.desc_gf; if it is undecided with a rejected argument lift, phases 'G0L' then 'GFL' (the G0 and GF
     descents with the GF function-part lift, rungs fn_rungs(fn_K), the bounds' GF caps)"""
     b = bounds or G.Bounds()
+    _check_lift_limits(fn_K, b)
     r = G.desc_gf(t, u, b)
     if not _needs_lift(r):
         return r

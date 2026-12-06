@@ -20,6 +20,7 @@
 #     sample OUT_TXT OUT_REF            write the sample set file and its reference records
 #     q19 OUT [--round B]               run_rows on the 29 Q19 rows of the regression set
 #     rows SET OUT I... [--round B]     run_rows on rows I of SET
+#     anatomy OUT [--round B]           the top split of the 28 census U rows (JSONL; `anatomy()`)
 #     report OUT Q19.jsonl CENSUS.jsonl... [NOTES.notes]   the stage452_lift.out text
 #
 # Memory: single process; run under memguard.sh 3000 timeout 900.
@@ -139,6 +140,36 @@ def run_rows(setname, outp, idx, B=1):
             print(i, lab, rec['verdict'], rec['phase'], rec['root_level'], rec['sec'], flush=True)
 
 
+CENSUS_U = (('prototypes/stage452/engine.txt', (0, 30, 31, 32, 33, 34, 35, 37, 39, 60, 61, 62, 63, 64, 65, 67, 69,
+                                                 90, 180, 750, 954)),
+            ('prototypes/stage452/engine_ext.txt', (3, 237, 240, 543, 546, 1102, 1138)))
+
+
+def anatomy(outp, B=1):
+    """the top split of each census U row as DESC-GF's round-B search sees it (stage449_desc._Search.split /
+    .hnf at stage450_gf.bounds_for(B)): head steps, whether the function parts / the arguments differ, and whether
+    each of the four parts has an hnf within the caps; one JSONL record per row (an observation, not a proof of
+    head-divergence)"""
+    with open(outp, 'w') as f:
+        for setname, idx in CENSUS_U:
+            rows = P.read_set(os.path.join(HERE, setname))
+            for i in idx:
+                a, b, lab = rows[i]
+                t, u = P.parse(a), P.parse(b)
+                S = D._Search(G.bounds_for(B))
+                (a2, s1), (b2, s2) = S.split(t), S.split(u)
+                rec = {'set': setname, 'i': i, 'label': lab, 'round': B}
+                if a2 is None or b2 is None:
+                    rec['split'] = None
+                else:
+                    rec.update(split=[len(s1), len(s2)], fn_differ=a2[0] != b2[0], arg_differ=a2[1] != b2[1],
+                               hnf=[S.hnf(x)[0] is not None for x in (a2[0], b2[0], a2[1], b2[1])],
+                               sizes=[P.size(x) for x in (a2[0], b2[0], a2[1], b2[1])])
+                f.write(json.dumps(rec, sort_keys=True) + '\n')
+                print(setname, i, rec.get('split'), rec.get('fn_differ'), rec.get('arg_differ'), rec.get('hnf'),
+                      flush=True)
+
+
 def _load(path):
     return [json.loads(x) for x in open(path) if x.strip()]
 
@@ -195,6 +226,8 @@ def main(argv):
         run_rows(REGRESS, argv[1], q19_rows(), B)
     elif argv and argv[0] == 'rows' and len(argv) >= 4:
         run_rows(argv[1], argv[2], [int(x) for x in argv[3:]], B)
+    elif argv and argv[0] == 'anatomy' and len(argv) == 2:
+        anatomy(argv[1], B)
     elif argv and argv[0] == 'report' and len(argv) >= 4:
         notes = open(argv[-1]).read().splitlines() if argv[-1].endswith('.notes') else ()
         paths = argv[3:-1] if notes else argv[3:]
