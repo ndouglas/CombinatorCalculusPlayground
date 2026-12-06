@@ -653,6 +653,7 @@ A. DEPENDENCY LIST (grep lazy_compare / stage413_lazy / .node( / LZ_ in probes/*
   F6 / G7 / H8 scratch (not in repo)                                                                       -> 21, 23
 
 B. CLAIMS
+(file:line references are as of main b13364a)
  #  claim (as recorded)                                source (file:line)                     status        notes
 --- -------------------------------------------------- -------------------------------------- ------------- -----------------------------------------------------
  1  Stage 413 <= 11: "18 separated by the lazy         CONJECTURES.md:10566-10568             RECHECKED     non-convertibility: 18/18 Stage 450 DESC-GF certificates

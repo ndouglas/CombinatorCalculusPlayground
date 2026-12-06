@@ -114,8 +114,9 @@ have distinct INFs; no pair is open.
 only on the number of permanent items found in a fixed window (§44 (3)). Of the 14,043 pairs ≤ 12 above called
 "depth-4 collisions with provably different INFs", **17 are CONVERTIBLE** (replayed common reducts; 8 of them among the
 1,108 exactly-12-leaf "separated" pairs): "separated" / "provably different INFs" is false for those 17. The other
-14,026 are non-convertible by DESC-GF certificate (Stage 450). So the INF-equal pairs ≤ 12 number 51,823 (not 51,806;
-at exactly 12, 32,863 joined, not 32,855), all convertible, and none is open. The INF halves ("re-checked to have a
+14,026 are non-convertible by DESC-GF certificate (Stage 450). So 51,823 pairs ≤ 12 (not 51,806;
+at exactly 12, 32,863 joined, not 32,855) are known INF-equal (convertible); the other 14,026 differ in INF only by the
+screened comparison; none is open. The INF halves ("re-checked to have a
 different INF") are only screened by the corrected comparison, still heuristic. At exactly 13 leaves the 44,213 lazy
 separations, the INF half of the 209,559 refuted pairs and so "zero persistent" are UNVERIFIED (rest on the flawed
 comparison; no pair list committed); the 154,420 joins stand.
@@ -363,7 +364,7 @@ The 12-leaf row is pending (lefford).
 **Correction (Stage 451, 2026-12-06; §44; text above kept).** The table rows are cumulative, so the CONJECTURES /
 STATUS figures "4,984 no-hnf terms ≤ 11" and "160 coarse candidates" counted the ≤ 10 row twice: the figures are 4,092
 and 136 (203 candidates `(s, p)`). "Every coarse candidate is separated by the lazy comparison" is re-checked: the
-corrected comparison reproduces every separation (4 candidates only at a later pair) — screened; 155 of the 203
+corrected comparison reproduces every separation (12 at a later node, 4 only at a later pair) — screened; 155 of the 203
 candidates have a certificate-separated pair, and 111 of the 136 terms have every candidate period certified.
 
 **Where this leaves C30.** The only mechanism known to produce "equal infinite normal form, not convertible" — descent
@@ -2462,7 +2463,7 @@ slot reaches `Z`) are genuine engine families no theorem covers. 3-leaf-layer en
 **(2) The twin finding, and what this stage proves.** F6 found the only known *source* of C30-relevant pairs:
 **twins**, distinct S normal forms `y₁ ≠ y₂` with `y₁ v ⟶* N ⟵* y₂ v`, hence `y₁ a ~ y₂ a` for every `a`, so
 `C[y₁]`, `C[y₂]` differ only through unapplied occurrences (the only known source, not a proved only route). Through
-12 leaves there is exactly one pair among the `S a b` normal forms whose `y v` normalises (F6/G7, scratch); the non-normalising candidates were all separated at ≤ 9 lazy nodes, with 255 terms undetermined at the node cap (11 of them at 12 leaves): **P1** `y₁ = S (S (S S) S) (S S S)` (8), `y₂ = S (S S (S S S)) (S (S S S) S)`
+12 leaves there is exactly one pair among the `S a b` normal forms whose `y v` normalises (Stage 451: may undercount; rests on `lazy_compare`; notes §44 (5)) (F6/G7, scratch); the non-normalising candidates were all separated at ≤ 9 lazy nodes, with 255 terms undetermined at the node cap (11 of them at 12 leaves): **P1** `y₁ = S (S (S S) S) (S S S)` (8), `y₂ = S (S S (S S S)) (S (S S S) S)`
 (11). G7 (scratch) found 9 classes ≤ 14 leaves, all pairs, all with a `v`-headed common normal form: primitive P1
 (≤ 12), P2 and P4 (13), P3 (14), and five derived from P1 (`S S P1`, `S P1 S`, `S (S S) P1`, `S P1 (S S)`,
 `S (S P1) S`). A twin-built C30 counterexample would be a head-divergent `C[y]` whose engine holds an unapplied twin
@@ -3423,7 +3424,8 @@ split claims counted once, by their weakest load-bearing part).
 | dependency statement | 1 | 18: Stage 424's inheritance note |
 
 - **No claim turned false except through the 17 P18 pairs** (22, and 3 / 4 in part). All 14,043 refuted12 rows are
-  settled: 14,026 by certificate, 17 by join; the INF-equal pairs ≤ 12 now number 51,823, all convertible.
+  settled: 14,026 by certificate, 17 by join; 51,823 pairs ≤ 12 are now known INF-equal (convertible);
+  the other 14,026 differ in INF only by the screened comparison.
 - Screens: 0 of the 7,501 deep, 7,994 period-1 and 13,915 budget pairs is an artefact. At ≤ 12 leaves 20 of the
   1,075 verify-stage candidates were rejected by an artefact verdict at their first pair; all 20 differ at a later pair.
 - Certificates: no Stage 416 candidate, Stage 422 survivor pair or over-budget pair joined; 0 certificates were

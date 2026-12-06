@@ -10628,8 +10628,8 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    "1,418 separated lazily" (notes §3: "14,043 … with provably different INFs") is FALSE for 17 pairs (11 / 12 leaves):
    they are CONVERTIBLE (Stage 451 joiner, replayed common reducts; their lazy "difference" was the item-count artefact,
    see the Stage 413 correction). All 14,043 rows are now settled: 14,026 non-convertible by DESC-GF certificate
-   (Stage 450, re-checked there; 13,965 at round 1 + 61 at round 2) and 17 convertible. So the INF-equal pairs ≤ 12
-   leaves number 51,823 (not 51,806), ALL convertible: "C30 unrefuted on every pair of divergent S-terms with at most 12
+   (Stage 450, re-checked there; 13,965 at round 1 + 61 at round 2) and 17 convertible. So 51,823 pairs ≤ 12 leaves
+   (not 51,806) are known INF-equal, being convertible; the other 14,026 differ in INF only by the screened comparison: "C30 unrefuted on every pair of divergent S-terms with at most 12
    leaves" stands, with 17 more supporting pairs. The "refuted ⟹ INF differs" check holds under the corrected
    comparison (SCREENED, heuristic). **13 leaves exact: UNVERIFIED (rests on `lazy_compare`).** No pair list is
    committed (regenerating = the 4 h 41 min lefford census); the 154,420 joins are certificates and stand, but the
@@ -10662,10 +10662,10 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
  · Consequence: a periodic permanent stream together with "no reduct-spiral" would be a COUNTEREXAMPLE to C30; a
    periodic-stream term that fails to self-prefix is one outright. Two direct hunts, both empty: no reduct-spiral for
    any S-term ≤ 13 leaves among reducts ≤ |t|+16 (11,784,779 reducts) nor ≤ 12 leaves among reducts ≤ |t|+24
-   (9,097,314); no lazy-periodic permanent stream among the 4,092 (corrected Stage 451; earlier text said 4,984, counting the ≤ 10 row
-   twice) no-hnf terms ≤ 11 leaves (136 (corrected Stage 451; earlier text said 160, counting the ≤ 10 row twice)
-   coarse-candidate terms, all
-   separated, the deepest at lazy node 2,043; streams are quasi-periodic with drifting sizes — the spiral-with-growth shape, not a cycle).
+   (9,097,314); no lazy-periodic permanent stream among the 4,092 (corrected Stage 451; earlier text said 4,984,
+   counting the ≤ 10 row twice) no-hnf terms ≤ 11 leaves (136 (corrected Stage 451; earlier text said 160, counting
+   the ≤ 10 row twice) coarse-candidate terms, all separated, the deepest at lazy node 2,043; streams are
+   quasi-periodic with drifting sizes — the spiral-with-growth shape, not a cycle).
    `probes/stage416_selfembed.py`, `stage416_hc.py` (hash-consed terms), `stage416_verify.py`; notes §9.
  · LITERATURE CORRECTION: *Dance of the Starlings* Theorem 14 (Waldmann 2000) proves there is NO spiralling S-term
    (`t ⟶⁺ C[t]`), by right-spine labels and a recursive path order. That closes the Stage 36–39 question "is
@@ -11266,7 +11266,7 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    kernel-checked.
  · **Twins.** Distinct S normal forms `y₁ ≠ y₂` with `y₁ v ⟶* N ⟵* y₂ v` for an inert atom `v`; reduction is stable
    under substitution, so `y₁ a ~ y₂ a` for every closed `a`, and `C[y₁]`, `C[y₂]` can differ only through
-   **unapplied** occurrences. Through 12 leaves there is exactly one pair among the `S a b` normal forms whose `y v` normalises (F6/G7, scratch); the non-normalising candidates were all separated at ≤ 9 lazy nodes, with 255 terms undetermined at the node cap (11 of them at 12 leaves) (F6, G7 §A;
+   **unapplied** occurrences. Through 12 leaves there is exactly one pair among the `S a b` normal forms whose `y v` normalises (Stage 451: may undercount; rests on `lazy_compare`; notes §44 (5)) (F6/G7, scratch); the non-normalising candidates were all separated at ≤ 9 lazy nodes, with 255 terms undetermined at the node cap (11 of them at 12 leaves) (F6, G7 §A;
    the committed probe re-measures to ≤ 11 leaves, covers only `y v` that normalise within 3,000 steps / 20,000 leaves and
    silently drops the rest — measured drops 5 / 19 / 85 / 323 at exactly 10 / 11 / 12 / 13 leaves; `twin_census` now
    returns the count): **P1** `y₁ = S (S (S S) S) (S S S)` (8 leaves),
@@ -11317,7 +11317,7 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
  · EVIDENCE for C32 (all **G7 scratch, Python-only**, `[M]` in G7 §A–§C; nothing kernel-checked):
    - Twin census to 14 leaves (41,834 `S a b` normal forms): **9 twin classes**, all pairs, all proved by a common
      `v`-headed normal form — primitive P1 (≤ 12), P2 and P4 (13), P3 (14), plus the derived `S S P1`, `S P1 S` (13)
-     and `S (S S) P1`, `S P1 (S S)`, `S (S P1) S` (14). No non-normalising twins (120 candidate pairs, all differing
+     and `S (S S) P1`, `S P1 (S S)`, `S (S P1) S` (14). No non-normalising twins (Stage 451: may undercount; rests on `lazy_compare`; notes §44 (5)) (120 candidate pairs, all differing
      within ≤ 9 lazy nodes); 255 terms undetermined at the node cap. Arity-2 twins not censused beyond F6's ≤ 11.
    - **1,580 engine contexts** (395 per pair × P1–P4: `saw2F`, `saw2W`, the 3-leaf family, the 15 eight-leaf no-hnf
      terms in 14 contexts each; `j, b ≤ 3`): 1,195 exposed and all verified on the real twins (1,189 by the search,
@@ -12100,7 +12100,8 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
      (Stage 416 entry, STATUS).
  · **Corrections attached** (dated forward-pointer notes, old text kept): Stage 413 addendum, Stage 414, Stage 416,
    Stage 422 (with 423), Stage 429 (closure, rows 13–16), Stage 449, Stage 450; notes §3, §9, §42, §43; STATUS.
- · **Reading.** C30's small-size evidence is intact and slightly larger (51,823 INF-equal pairs ≤ 12, all convertible);
+ · **Reading.** C30's small-size evidence is intact and slightly larger (51,823 known INF-equal, i.e. convertible, pairs ≤ 12;
+   the other 14,026 depth-4 collisions differ in INF only by the screened comparison);
    C30 remains REFUTED modulo the paper INF link (Stage 446) — nothing here bears on that. C36-GF: no known
    non-convertible pair in the census sets is undecided (except the 8 `F(k, 10)` rows contained on paper); the H2
    regime has no known non-convertible undecided pair, so C36-GF has lost its sharpest apparent pressure without

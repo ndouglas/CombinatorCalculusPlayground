@@ -133,6 +133,11 @@ Undecided pairs NOT known convertible (the candidates against C36 at these bound
 prototypes/stage449/undecided_open.txt (772 rows, a stage447_sep set file; label = source row, verdict after the
 dovetail, failure kind):
   * refuted12: 368 (non-convertible modulo Stage 413's caps): 327 L2 hnf-vs-explode, 41 explode-vs-explode;
+    CORRECTION (Stage 451, 2026-12-06): of these 368, 351 are non-convertible by DESC-GF certificate (Stage 450:
+    327 L2 + 24 explode-vs-explode, probes/stage450_gf.out) and 17 are CONVERTIBLE (replayed common reducts,
+    probes/stage451_join.out (1); their "inf-differs@7 / @8" labels were lazy_compare's item-count artefact,
+    probes/stage451_audit.out claim 22). Likewise the 372 twin contexts of unknown status below are 3 non-convertible
+    (Stage 450 certificates) and 369 CONVERTIBLE (stage451_join.out (1)).
   * ctx7 G7-exposed: 32 (non-convertible: INF differs, G7's symbolic exposure): all explode-vs-explode;
   * ctx7 G7-budget: 59 (status unknown): all explode-vs-explode;
   * ctx7 G7 hnf-or-nf, unapplied: 313 (status unknown; they reduce to component pairs): all explode-vs-explode.
