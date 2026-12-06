@@ -1,0 +1,355 @@
+Stage 451 (Task 2): audit of claims resting on stage413_lazy.lazy_compare / stage416_hc.lazy_compare
+=====================================================================================================
+
+THE FLAW (P18, docs/rta97-p18-recon-2026-12-05.md (1c)). Both comparisons label a node with no hnf ('L', m), m = the
+number of permanent items found within a fixed head-step horizon (120), capped at 12, and report 'differs' when only m
+differs. m is the phase of the head run, not an INF property, so such a 'differs' is unsound: 17 Stage 413 pairs
+'differ' that way and are CONVERTIBLE (Task 1: replayed common reducts, prototypes/stage451/join_resid.jsonl.gz).
+THE FIX: stage413_lazy.lazy_compare_shared (new; the old function is kept, with a warning docstring, so committed
+outputs stay reproducible) and its hash-consed port stage451_audit.hc_compare(shared=True): two L-nodes are compared on
+their COMMON item prefix only. It agrees on the 17 to the full 600-node budget and still differs on certificate-
+separated pairs (probes/test_stage451_audit.py, 5 tests).
+THE SCREEN (exact): the two comparisons run the same breadth-first queue, so the corrected one returns the SAME first
+difference exactly when the old first difference was not an L-vs-L count mismatch ('unaffected'); otherwise it goes on
+('artefact-still-differs' at a later node, or 'artefact-agrees' to the budget = the old verdict was the artefact).
+A screened verdict is still the old HEURISTIC (nf caps 3,000 steps / 400 leaves, 'no hnf' = none within 300 head
+steps); only a DESC-GF certificate (stage450_gf, re-checked by stage449_desc.recheck) or a replayed join
+(stage451_join) settles a pair. 'N vs N' (two different normal forms) is sound by confluence.
+
+KERNEL-CHECKED LEAN THEOREMS ARE NOT AFFECTED by this audit: none uses lazy_compare (Lean never runs the Python
+comparison). Theorems S / S' / S'' (sawtooth_no_recurrence, holdout_/companion_no_recurrence, rows12_16_no_recurrence),
+Theorems B / C and the census-certificate lemmas IsStream.no_recurrence_of_not_joinable / _of_nf_ne stand as stated;
+the audit only concerns Python evidence that fed the hypotheses of those lemmas.
+
+Status key:  KERNEL = superseded by a kernel-checked theorem;  RECHECKED = re-checked now by certificates / replayed
+joins (method and counts given);  SCREENED = the corrected comparison reproduces the verdict, still uncertified
+heuristic;  UNVERIFIED = rests on lazy_compare, not re-checked;  FALSE = re-checking refuted the claim;
+NOT-DEPENDENT = grep hit, but the claim does not rest on a lazy 'differs'.
+
+A. DEPENDENCY LIST (grep lazy_compare / stage413_lazy / .node( / LZ_ in probes/*.py)
+  stage413_lazy.py            defines lazy_compare (flawed; kept) and lazy_compare_shared (new)
+  stage416_hc.py:245-264      the port (flawed; kept; corrected port = stage451_audit.hc_compare(shared=True))
+  stage413_full.py:24,36      Stage 413 census triage ('separated by the lazy comparison' buckets)        -> claims 1-5
+  stage413_refuted_check.py   'refuted => INF differs' consistency check                                  -> claims 2-4
+  stage449_census.py:107-117  gen-refuted12 (the 'inf-differs@n' labels of prototypes/stage449/refuted12.txt) -> 1-4, 22
+  stage414_descent.py:29      class membership by lazy 'agree' (a false 'differs' hides members)           -> claim 6
+  stage414_minreps.py         imports lazy_compare, never calls it                                        -> claim 7
+  stage416_verify.py:46       lazy-periodic check of coarse candidates (rows 10-16)                       -> 8, 12-16
+  stage416_candidate.py:23    single-term deep examination (NOT imported: argv at import, unbounded BFS)  -> 8, 9
+  stage422_deep.py:20         SEPARATED / OPEN verdicts of the lazy-periodic survivors (rows 12-16)        -> 9, 13-16
+  stage422_fastfamily.py      normal-form inequality only (no lazy call)                                  -> 11
+  stage423_family/pairs/period1.py, stage425_budget.py, stage425_jumps.py (emits pairs), stage427_p5_*,
+  stage430_window/zcompare/towers.py, stage431_reading.py (H.node kinds)                                  -> 10-18
+  stage433_engine2.py:136-144 + test_stage433_engine2.py:91-96 (reading sanity asserts 'differs')         -> claim 19
+  stage434_certs / 437_templates / 441_unfold set HC_LZ_* only (no lazy verdict used)                     -> claim 20
+  F6 / G7 / H8 scratch (not in repo)                                                                       -> 21, 23
+
+B. CLAIMS
+ #  claim (as recorded)                                source (file:line)                     status        notes
+--- -------------------------------------------------- -------------------------------------- ------------- -----------------------------------------------------
+ 1  Stage 413 <= 11: "18 separated by the lazy         CONJECTURES.md:10566-10568             RECHECKED     18/18 Stage 450 DESC-GF certificates (v450_verdicts);
+    comparison" (depth-4 collisions, INFs differ)      docs/rta97-notes.md:86-87                            screen: 18/18 unaffected (not the artefact).
+ 2  Stage 413 <= 11: "318 proved non-convertible";     CONJECTURES.md:10566-10570             RECHECKED     non-convertibility: 318/318 DESC-GF certificates (Stage 413's
+    "318/318 differ under the lazy comparison"         docs/rta97-notes.md:85-89                            conv -> False was itself heuristic). INF half: SCREENED,
+    (necessity-theorem consistency check)                                                                   318/318 unaffected (heuristic).
+ 3  Stage 413 = 12: 8,905 refuted, "EVERY ONE with a   CONJECTURES.md:10574-10579             RECHECKED     8,905/8,905 certificates; INF half SCREENED (8,850
+    different INF"; 1,108 separated lazily; 32,855     docs/rta97-notes.md:91-96                            unaffected + 55 differ later). Of the 1,108: 1,100
+    join; zero open                                                                          + FALSE (8)   certificate-separated, 8 CONVERTIBLE (replayed joins) --
+                                                                                                            "separated" is FALSE for 8; they are INF-equal and join,
+                                                                                                            so "zero open" stands and the join count becomes 32,863.
+ 4  Stage 414 cross-size <= 12: 12,625 refuted (each   CONJECTURES.md:10594-10597             RECHECKED     All 14,043 rows of prototypes/stage449/refuted12.txt
+    with a different INF), 1,418 separated lazily,     docs/rta97-notes.md:96-100             + FALSE (17)  settled: 14,026 DESC-GF certificates (Stage 450; 13,965
+    "14,043 ... with provably different INFs",         STATUS.md:581-582                                    round 1 + 61 round 2) + 17 CONVERTIBLE (Stage 451 joiner,
+    51,806 ALL JOIN, zero open, C30 unrefuted <= 12                                                         replayed). Corrected screen: 1,383 + 18 inf-differs and
+                                                                                                            12,569 + 56 refuted still differ; the 17 agree to 600.
+                                                                                                            "1,418 separated" / "provably different INFs" is FALSE
+                                                                                                            for 17 (11/12 leaves); INF-equal pairs <= 12 = 51,823,
+                                                                                                            ALL convertible -- C30's <= 12 evidence is intact (17
+                                                                                                            more supporting pairs), and its "refuted => INF differs"
+                                                                                                            check holds under the corrected screen (heuristic).
+ 5  Stage 413 = 13 exact: 209,559 refuted ("each with  CONJECTURES.md:10600-10604             UNVERIFIED    No pair list is committed; regenerating = the 4 h 41 min
+    a different INF"), 44,213 separated lazily,        docs/rta97-notes.md:102-113                          lefford census. The 154,420 joins are real (unaffected);
+    154,420 ALL JOIN, zero open; cumulative 206,226 /  STATUS.md:581-582                                    the 44,213 lazy separations, the INF half of the 209,559,
+    222,184                                                                                                  conv -> False, and so "zero open" at 13 rest on
+                                                                                                            lazy_compare (expect a few artefacts, ~1.2 % at 12).
+ 6  Stage 414 induction scheme 2 FAILS at 10 leaves:   CONJECTURES.md:10589-10592             SCREENED      Re-run with lazy_compare_shared as the membership test
+    0 of 501 head-divergent classes descend to         docs/rta97-notes.md:175-196                          (descent414 10 8 1, lefford): 0 / 501 again. Both
+    smaller classes                                                                                          comparisons are heuristic here ('agree' = membership).
+ 7  Stage 414 induction scheme 1 FAILS at 9 leaves     CONJECTURES.md:10587-10588             NOT-DEPENDENT stage414_minreps imports lazy_compare but never calls it.
+ 8  Stage 416 (C31 evidence): no lazy-periodic stream  CONJECTURES.md:10638-10640             RECHECKED     Recomputed (cand416 12 24, lefford): 136 coarse-candidate
+    among the no-hnf terms <= 11 leaves ("160 coarse   docs/rta97-notes.md:334-345            (partly)      terms <= 11 (203 candidates (s, p)) -- Stage 416's 160 =
+    candidates, all separated, the deepest at lazy     STATUS.md:589-590                    + SCREENED      24 + 136 counts the <= 10 row twice, as does "4,984" =
+    node 2,043")                                                                                            892 + 4,092 (the table rows are cumulative: 4,092 no-hnf
+                                                                                                            terms <= 11). Screen: 187 candidates unaffected, 12 differ
+                                                                                                            at a later node, 4 were artefact verdicts at the first
+                                                                                                            pair and differ at a later pair; 3 terms reach the deep
+                                                                                                            stage (period-3 family) and separate there. Certificates
+                                                                                                            (joiner + DESC-GF, rounds 1-2, any pair): 155 of the 203 candidates have a
+                                                                                                            certificate-separated pair (79 at round 1, 76 more at round
+                                                                                                            2); 37 undecided or timed out at round 2, 11 skipped (an
+                                                                                                            item > 1,200 leaves); 111 of the 136 terms have every
+                                                                                                            candidate period certified.
+                                                                                                            No candidate became a join (no periodic stream found).
+ 9  Stage 422: 12-leaf row, 29 lazy-periodic           CONJECTURES.md:10743-10752             RECHECKED 14  Screen: 25/25 unaffected (same first-difference nodes as
+    survivors, "25 SEPARATED (1,289 ... 8,504)"        docs/rta97-notes.md:584-590            + SCREENED 11 recorded). Certificates: 14/25 certificate-separated (1 at round
+                                                                                                            1, 13 at round 2); 11 undecided at round 2 (SCREENED only)..
+10  Stage 422/423: the 4 open period-4 terms           CONJECTURES.md:10756-10767             KERNEL        rows12_16_no_recurrence (Sawtooth2Terms.lean; Row12 =
+    (jumps at 24,496 / 272,902); the wrapper period-1  docs/rta97-notes.md:603-641                          these 4 terms; the 13-leaf wrapper candidate is in Row13):
+    candidate (separates at 51-1,899)                                                                        no engine recurrence for any start and period.
+11  Over-budget terms, rows 12-16 (40 / 151 / 575 /    CONJECTURES.md:10760-10763,10785-10787 RECHECKED     Normal-form inequality (stage422_fastfamily): NOT-DEPENDENT
+    2,158 / 7,994 cumulative), "all refuted for        10816, 10822-10823, 10879-10880       (13,911 +      (two different normal forms, sound by confluence; kernel
+    periods 1-8"                                       docs/rta97-notes.md:630, 688-690       7,994 pairs)  IsStream.no_recurrence_of_nf_ne). Period 1 (stage423_period1):
+                                                                                                            7,994/7,994 pairs certificate-separated. Budget closer
+                                                                                                            (stage425_budget): 13,911 of 13,915 pairs certified; 4 left
+                                                                                                            (3 undecided + 1 timeout; rows 15-16) are SCREENED only.
+                                                                                                            Rows <= 12: all 40 terms fully certified.
+12  Stage 423: "the 12-leaf row is closed" (no engine  CONJECTURES.md:10760-10763             SCREENED      = 9 + 10 + 11 + the verify-stage rejections of 651
+    recurrence among the 16,822 no-hnf terms <= 12 at  docs/rta97-notes.md:619-631                          flagged terms (cand416 <= 12: all 1,075 candidates (s, p)
+    the examined starts and periods)                                                                         still separated by the corrected screen, 20 of them only
+                                                                                                            at a later pair). Certificates for the 12-leaf verify
+                                                                                                            stage: not run (cost); <= 11 see 8.
+13  Stage 425: 13-leaf row closed (102 separate in     CONJECTURES.md:10776-10791             KERNEL /      15 open: KERNEL (rows12_16_no_recurrence), incl. the new
+    blocks; 15 open, 5 streams, 63,297 / 741,223;      docs/rta97-notes.md:660-708            SCREENED /    period-3 stream (741,223). Deep separations: SCREENED (all
+    151 over budget)                                                                         UNVERIFIED    unaffected). Over budget: 11. Verify-stage rejections of
+                                                                                                            the 2,730 candidates: UNVERIFIED (not recorded).
+14  Stage 427: 14-leaf row closed (458 separate; 64    CONJECTURES.md:10803-10818             KERNEL /      Open terms incl. the period-5 stream: KERNEL
+    open; period-5 pairs (25,30) 1,729, (45,50)        docs/rta97-notes.md:742-806            SCREENED /    (companion_no_recurrence, Theorem S'; rows12_16). Deep
+    18,351, (26,31) 13,552,813; 575 over budget)                                             UNVERIFIED    separations SCREENED; over budget 11; verify stage
+                                                                                                            UNVERIFIED.
+15  Stage 428: 15-leaf row closed (1,875 separate;     CONJECTURES.md:10819-10834             KERNEL /      224 open incl. period-2 (43,361) and period-8 (34,522 /
+    224 open; 2,158 over budget)                       docs/rta97-notes.md:807-861            SCREENED /    144): KERNEL (rows12_16_no_recurrence). Deep separations
+                                                                                             UNVERIFIED    SCREENED; over budget 11 (1 pair timeout, 1 undecided);
+                                                                                                            verify stage UNVERIFIED.
+16  Stage 429: 16-leaf row closed; hold-out (42,45)    CONJECTURES.md:10879-10894             KERNEL /      794 open + hold-out: KERNEL (rows12_16_no_recurrence,
+    separates at 609,297; "the recurrence route is     docs/rta97-notes.md:1027-1097          SCREENED /    holdout_no_recurrence). 7,501 deep separations (all rows
+    exhausted through 16 leaves"                                                             UNVERIFIED    <= 16): SCREENED, 7,501/7,501 unaffected; a 1-in-375
+                                                                                                            sample (21 pairs) at DESC-GF round 1: 3 certified, 18
+                                                                                                            undecided (max_depth) -- certifying them is not cheap.
+                                                                                                            Over budget 11. Verify-stage rejections of 158,455
+                                                                                                            candidates: UNVERIFIED.
+17  Stage 430: the sawtooth count is invisible to a    CONJECTURES.md:10836-10850             KERNEL        Theorem S (sawtooth_nonperiodic, sawtooth_no_recurrence)
+    12-item window; a 40-item window separates at      docs/rta97-notes.md:862-909            + SCREENED    for T0. The recorded difference is hnf vs no-hnf (not the
+    ~2,900 nodes; "the verdicts stand"                                                                      artefact type); "the verdicts stand": SCREENED (16 above).
+18  Stage 424: the not-joinable contrapositive         CONJECTURES.md:10769-10774             (statement)   Correct as a dependency statement; this audit is its
+    "inherits the necessity theorem and the hnf cap    docs/rta97-notes.md:643-659                          follow-up (the artefact was a third inheritance).
+    from the lazy comparison"
+19  Stage 433: reading sanity / x11 law (W-reading     docs/rta97-notes.md:1186-1191, 1245    KERNEL        Non-joinability: saw2_wreading / saw2_same_cycle and the
+    depths 15, 415, 4,874, 54,609; 27, 171, 1,729,     probes/stage433_engine2.out            + SCREENED    holdout_ / companion_ instances (Theorem S'). The depths:
+    18,351; same-cycle 9,333 / 8,553); test asserts    test_stage433_engine2.py:91-96                       16/16 test pairs unaffected (engine2.log).
+20  Stage 434 recon: "all 2,648 failing slot pairs     CONJECTURES.md:10945-10952             UNVERIFIED    Scratch, not re-run (its own caveat names this flaw).
+    separate concretely"                                                                                    Superseded in substance by the Stage 437-441 certificate
+                                                                                                            census (twin-level 100 %, 38 y kernel-checked).
+21  F6 / G7 twin census: "the non-normalising          CONJECTURES.md:11212-11215, 11264-11266 UNVERIFIED   Scratch (not in repo). A false 'differs' can only HIDE
+    candidates were all separated at <= 9 lazy nodes"  docs/rta97-notes.md:2447-2450                        twins: "exactly one pair <= 12" may undercount.
+22  Stage 449 / 450: "17 Stage 413 pairs non-          CONJECTURES.md:11823-11825,11926-11929 FALSE         All 17 CONVERTIBLE (Task 1: stage451_join witnesses,
+    convertible modulo Stage 413's heuristic -- the    docs/rta97-notes.md:3289-3292                        replayed; join_resid.jsonl.gz). Their 'inf-differs@7/8'
+    sharpest pressure on C36-GF"                       prototypes/stage449/refuted12.txt                    labels are the artefact (corrected compare: agree to 600).
+23  H8 C31 deep spiral search (222,980,814 pairs, 0    CONJECTURES.md:11330-11345             NOT-DEPENDENT Its filters discard only on hnf-vs-divergent, arity, or
+    survive depth 6)                                   docs/rta97-notes.md:2563-2600                        distinct normal forms -- never on an item count.
+
+TALLY (23 claims; split claims counted once, by their weakest load-bearing part):
+  KERNEL (wholly)                                    1   [10]
+  KERNEL for non-joinability, figures SCREENED       2   [17, 19]
+  RECHECKED (certificates / replayed joins)          3   [1, 2, 11 (21,905 of 21,909 pairs; 4 SCREENED)]
+  RECHECKED, and FALSE in part                        2   [3, 4: the same 17 pairs (8 of them at 12 leaves)]
+  RECHECKED in part, rest SCREENED                   2   [8 (155 / 203 candidates), 9 (14 / 25)]
+  SCREENED only                                      2   [6, 12]
+  KERNEL / SCREENED / UNVERIFIED (row closures)      4   [13, 14, 15, 16: open terms kernel, deep separations
+                                                          screened, over-budget certified, verify stage unverified]
+  UNVERIFIED (rests on lazy_compare)                 3   [5, 20, 21]
+  FALSE                                              1   [22]
+  NOT-DEPENDENT                                      2   [7, 23]
+  dependency statement                               1   [18]
+  No claim turned FALSE except through the 17 P18 pairs (22; and 3/4 in part). No candidate stream, survivor pair or
+  over-budget pair became a join; 0 certificates were rejected on re-check.
+
+C. COMMANDS (records under probes/prototypes/stage451/audit/, compacted by `stage451_audit.py compact`, item strings
+   dropped; lefford ~/ccp/s451, poolguard.Pool, nothing left running)
+  local  : python3 stage451_audit.py buckets413 OUT                      (also run on lefford, 227 s, single process)
+  lefford: python3 stage451_audit.py screen stage423_period1_16.out period1 1 12 OUT     (39 s)
+           python3 stage451_audit.py screen stage425_budget_16.out budget 1 12 OUT       (49 s)
+           python3 stage451_audit.py screen stage422_deep_16.out deep 1 24 OUT           (1,609 s)
+           python3 stage451_audit.py cand416 12 24 OUT                                    (3,586 s)
+           python3 stage451_audit.py descent414 10 8 1                                    (1,827 s)
+           AUDIT_CERT_SEC=900 python3 stage451_audit.py cert IN OUT 1 1200 W     (period1: 1,892 s, W 8, no guard;
+                     budget: two runs, 2,881 + 11,034 pairs, W 8; cand416 <= 11: 1,179 s, W 24; deep <= 12: 326 s)
+           AUDIT_CERT_SEC=1800 python3 stage451_audit.py cert IN OUT 2 1200 22   (round 2 on what round 1 left)
+  local  : python3 stage451_audit.py engine2 ; python3 stage451_audit.py cert <sample> OUT 1 1200 (deep sample)
+           python3 stage451_audit.py table > stage451_audit.out
+  tests  : python3 -m pytest -q test_stage451_audit.py   (5 passed, 8 s, peak 81 MB)
+
+D. DATA (computed by `stage451_audit.py table` from the records; commands in C)
+
+refuted12 rows: (group, Stage 413 label, Stage 450 verdict, Stage 451 joiner, corrected-compare screen) -> rows:
+  ('12,12', 'inf-differs', 'v450=separated', 'not-joined', 'artefact-still-differs')                                  14
+  ('12,12', 'inf-differs', 'v450=separated', 'not-joined', 'unaffected')                                            1086
+  ('12,12', 'inf-differs', 'v450=undecided', 'joined', 'artefact-agrees')                                              8
+  ('12,12', 'refuted', 'v450=separated', 'not-joined', 'artefact-still-differs')                                      55
+  ('12,12', 'refuted', 'v450=separated', 'not-joined', 'unaffected')                                                8850
+  ('<=11', 'inf-differs', 'v450=separated', 'not-joined', 'unaffected')                                               18
+  ('<=11', 'refuted', 'v450=separated', 'not-joined', 'unaffected')                                                  318
+  ('cross<12,12', 'inf-differs', 'v450=separated', 'not-joined', 'artefact-still-differs')                             4
+  ('cross<12,12', 'inf-differs', 'v450=separated', 'not-joined', 'unaffected')                                       279
+  ('cross<12,12', 'inf-differs', 'v450=undecided', 'joined', 'artefact-agrees')                                        9
+  ('cross<12,12', 'refuted', 'v450=separated', 'not-joined', 'artefact-still-differs')                                 1
+  ('cross<12,12', 'refuted', 'v450=separated', 'not-joined', 'unaffected')                                          3401
+
+Stage 416 lazy-periodic check recomputed <= 12: (leaves, item) -> count:
+  (10, 'cand verify unaffected')                                                                                      29
+  (10, 'term BUDGET')                                                                                                  2
+  (10, 'term flagged')                                                                                                22
+  (11, 'cand corrected pair found')                                                                                    4
+  (11, 'cand deep unaffected')                                                                                        16
+  (11, 'cand verify artefact-agrees')                                                                                  4
+  (11, 'cand verify artefact-still-differs')                                                                          12
+  (11, 'cand verify unaffected')                                                                                     140
+  (11, 'term BUDGET')                                                                                                  6
+  (11, 'term flagged')                                                                                               112
+  (12, 'cand corrected pair found')                                                                                   16
+  (12, 'cand deep OPEN')                                                                                              14
+  (12, 'cand deep unaffected')                                                                                        51
+  (12, 'cand verify artefact-agrees')                                                                                 16
+  (12, 'cand verify artefact-still-differs')                                                                          48
+  (12, 'cand verify unaffected')                                                                                     743
+  (12, 'term BUDGET')                                                                                                 32
+  (12, 'term flagged')                                                                                               544
+  (9, 'cand verify unaffected')                                                                                        2
+  (9, 'term flagged')                                                                                                  2
+
+cert on the cand416 separating pairs <= 11, round 1: (leaves, item, verdict) -> pairs:
+  (10, 'cand', 'separated')                                                                                           15
+  (10, 'cand', 'skipped')                                                                                              1
+  (10, 'cand', 'undecided')                                                                                           13
+  (11, 'cand', 'separated')                                                                                           62
+  (11, 'cand', 'skipped')                                                                                              9
+  (11, 'cand', 'timeout')                                                                                              4
+  (11, 'cand', 'undecided')                                                                                           97
+  (11, 'cand-new', 'separated')                                                                                        2
+  (11, 'cand-new', 'undecided')                                                                                        2
+  (9, 'cand', 'separated')                                                                                             1
+  (9, 'cand', 'skipped')                                                                                               1
+
+the same, round 2 on the candidates left: (leaves, item, verdict) -> pairs:
+  (10, 'cand', 'separated')                                                                                           10
+  (10, 'cand', 'skipped')                                                                                              1
+  (10, 'cand', 'timeout')                                                                                              2
+  (10, 'cand', 'undecided')                                                                                            1
+  (11, 'cand', 'separated')                                                                                           66
+  (11, 'cand', 'skipped')                                                                                              9
+  (11, 'cand', 'timeout')                                                                                             12
+  (11, 'cand', 'undecided')                                                                                           22
+  (11, 'cand-new', 'undecided')                                                                                        2
+  (9, 'cand', 'skipped')                                                                                               1
+
+cert per Stage 416 candidate (s, p) <= 11 (any pair, rounds 1-2): (leaves, verdict) -> candidates:
+  (10, 'separated')                                                                                                   25
+  (10, 'skipped')                                                                                                      1
+  (10, 'undecided')                                                                                                    3
+  (11, 'separated')                                                                                                  129
+  (11, 'skipped')                                                                                                      9
+  (11, 'undecided')                                                                                                   34
+  (9, 'separated')                                                                                                     1
+  (9, 'skipped')                                                                                                       1
+
+cert per Stage 422 separated term <= 12 (rounds 1-2): verdict -> terms:
+  separated                                                                                                           14
+  undecided                                                                                                           11
+
+screen stage422_deep_16 SEPARATED pairs: (row, class) -> pairs:
+  (11, 'unaffected')                                                                                                   3
+  (12, 'unaffected')                                                                                                  22
+  (13, 'unaffected')                                                                                                  77
+  (14, 'unaffected')                                                                                                 356
+  (15, 'unaffected')                                                                                                1394
+  (15, 'unaffected (N vs N)')                                                                                         23
+  (16, 'unaffected')                                                                                                5561
+  (16, 'unaffected (N vs N)')                                                                                         65
+
+cert on the stage422_deep pairs of rows <= 12, round 1: (row, item, verdict) -> pairs:
+  (11, 'pair', 'undecided')                                                                                            3
+  (12, 'pair', 'separated')                                                                                            1
+  (12, 'pair', 'undecided')                                                                                           21
+
+the same, round 2 on the pairs left: (row, item, verdict) -> pairs:
+  (11, 'pair', 'separated')                                                                                            3
+  (12, 'pair', 'separated')                                                                                           10
+  (12, 'pair', 'undecided')                                                                                           11
+
+cert on a 1-in-375 sample of the stage422_deep pairs (round 1): (row, item, verdict) -> pairs:
+  (12, 'pair', 'undecided')                                                                                            1
+  (14, 'pair', 'undecided')                                                                                            1
+  (15, 'pair', 'undecided')                                                                                            4
+  (16, 'pair', 'separated')                                                                                            3
+  (16, 'pair', 'undecided')                                                                                           12
+
+screen stage423_period1_16 pairs: (row, class) -> pairs:
+  (10, 'unaffected')                                                                                                   2
+  (11, 'unaffected')                                                                                                   6
+  (12, 'unaffected')                                                                                                  31
+  (12, 'unaffected (N vs N)')                                                                                          1
+  (13, 'unaffected')                                                                                                 100
+  (13, 'unaffected (N vs N)')                                                                                         11
+  (14, 'unaffected')                                                                                                 366
+  (14, 'unaffected (N vs N)')                                                                                         58
+  (15, 'unaffected')                                                                                                1261
+  (15, 'unaffected (N vs N)')                                                                                        322
+  (16, 'unaffected')                                                                                                4420
+  (16, 'unaffected (N vs N)')                                                                                       1416
+
+cert on the stage423_period1_16 pairs: (row, item, verdict) -> pairs:
+  (10, 'pair', 'separated')                                                                                            2
+  (11, 'pair', 'separated')                                                                                            6
+  (12, 'pair', 'separated')                                                                                           32
+  (13, 'pair', 'separated')                                                                                          111
+  (14, 'pair', 'separated')                                                                                          424
+  (15, 'pair', 'separated')                                                                                         1583
+  (16, 'pair', 'separated')                                                                                         5836
+
+screen stage425_budget_16 pairs: (row, class) -> pairs:
+  (10, 'unaffected')                                                                                                   2
+  (11, 'unaffected')                                                                                                   6
+  (12, 'unaffected')                                                                                                  53
+  (13, 'unaffected')                                                                                                 189
+  (14, 'unaffected')                                                                                                 754
+  (14, 'unaffected (N vs N)')                                                                                          1
+  (15, 'unaffected')                                                                                                2802
+  (15, 'unaffected (N vs N)')                                                                                          6
+  (16, 'unaffected')                                                                                               10068
+  (16, 'unaffected (N vs N)')                                                                                         34
+
+cert on the stage425_budget_16 pairs: (row, item, verdict) -> pairs:
+  (10, 'pair', 'separated')                                                                                            2
+  (11, 'pair', 'separated')                                                                                            6
+  (12, 'pair', 'separated')                                                                                           53
+  (13, 'pair', 'separated')                                                                                          189
+  (14, 'pair', 'separated')                                                                                          755
+  (15, 'pair', 'separated')                                                                                         2806
+  (15, 'pair', 'timeout')                                                                                              1
+  (15, 'pair', 'undecided')                                                                                            1
+  (16, 'pair', 'separated')                                                                                        10100
+  (16, 'pair', 'undecided')                                                                                            2
+
+descent414.log:
+descent414 <= 10 (lazy_compare_shared): 916 classes, 501 head-divergent; descent lands in smaller classes for 0 / 501 (1827s)
+(lefford, 8 workers; the original-compare reproduction 'descent414 10 8 0' was stopped unfinished to free workers; Stage 414's own figure with lazy_compare is 0 / 501, CONJECTURES.md Stage 414)
+
+engine2.log:
+engine2 S (S (S (S S))) S slot 0 vs d=1: unaffected old=['differs', 3, ['L', 12], ['H', 1]] new=['differs', 3, ['L', 12], ['H', 1]]
+engine2 S (S (S (S S))) S slot 0 vs d=2: unaffected old=['differs', 3, ['L', 12], ['H', 2]] new=['differs', 3, ['L', 12], ['H', 2]]
+engine2 S (S (S (S S))) S Z vs Zp W: unaffected old=['differs', 15, ['H', 2], ['L', 12]] new=['differs', 15, ['H', 2], ['L', 12]]
+engine2 S (S (S (S S))) S W-reading b=0: unaffected old=['differs', 15, ['L', 12], ['H', 2]] new=['differs', 15, ['L', 12], ['H', 2]]
+engine2 S (S (S (S S))) S W-reading b=1: unaffected old=['differs', 415, ['L', 12], ['H', 2]] new=['differs', 415, ['L', 12], ['H', 2]]
+engine2 S (S (S (S S))) S W-reading b=2: unaffected old=['differs', 4874, ['L', 12], ['H', 2]] new=['differs', 4874, ['L', 12], ['H', 2]]
+engine2 S (S (S (S S))) S F(2,1) vs F(1,1): unaffected old=['differs', 9333, ['L', 12], ['H', 2]] new=['differs', 9333, ['L', 12], ['H', 2]]
+engine2 S S S (S (S S) (S S)) slot 0 vs d=1: unaffected old=['differs', 2, ['H', 2], ['L', 12]] new=['differs', 2, ['H', 2], ['L', 12]]
+engine2 S S S (S (S S) (S S)) slot 0 vs d=2: unaffected old=['differs', 2, ['H', 2], ['L', 12]] new=['differs', 2, ['H', 2], ['L', 12]]
+engine2 S S S (S (S S) (S S)) slot 0 vs d=3: unaffected old=['differs', 2, ['H', 2], ['L', 12]] new=['differs', 2, ['H', 2], ['L', 12]]
+engine2 S S S (S (S S) (S S)) slot 0 vs d=4: unaffected old=['differs', 2, ['H', 2], ['L', 12]] new=['differs', 2, ['H', 2], ['L', 12]]
+engine2 S S S (S (S S) (S S)) Z vs Zp W: unaffected old=['differs', 27, ['H', 2], ['L', 12]] new=['differs', 27, ['H', 2], ['L', 12]]
+engine2 S S S (S (S S) (S S)) W-reading b=0: unaffected old=['differs', 27, ['L', 12], ['H', 2]] new=['differs', 27, ['L', 12], ['H', 2]]
+engine2 S S S (S (S S) (S S)) W-reading b=1: unaffected old=['differs', 171, ['L', 12], ['H', 2]] new=['differs', 171, ['L', 12], ['H', 2]]
+engine2 S S S (S (S S) (S S)) W-reading b=2: unaffected old=['differs', 1729, ['L', 12], ['H', 2]] new=['differs', 1729, ['L', 12], ['H', 2]]
+engine2 S S S (S (S S) (S S)) F(2,1) vs F(1,1): unaffected old=['differs', 8553, ['L', 12], ['H', 2]] new=['differs', 8553, ['L', 12], ['H', 2]]
+engine2: {'unaffected': 16}
+MEMGUARD peak ~177 MB (sampled every 2 s) killed=0
+MEMGUARD peak ~63 MB (sampled every 2 s) killed=0

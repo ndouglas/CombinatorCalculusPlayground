@@ -17,6 +17,11 @@ def node(t):
     items = I.permanent_items(t, HORIZON)[:ITEMS]
     return ('L', len(items)), items
 def lazy_compare(t, u, budget):
+    """Stage 413's lazy INF comparison. WARNING (Stage 451 audit, probes/stage451_audit.out): its 'differs' is NOT
+    sound. A no-hnf node's kind ('L', m) carries m = the number of permanent items found within HORIZON head steps
+    (capped at ITEMS), a timing artefact of the head run's phase, not an INF property; two convertible terms can
+    'differ' only in m (P18: 17 Stage 413 refuted12 pairs, all convertible by replayed witnesses). Kept unchanged so
+    committed outputs stay reproducible; new code should call lazy_compare_shared."""
     q = deque([(t, u)]); n = 0
     while q and n < budget:
         x, y = q.popleft(); n += 1
@@ -24,6 +29,21 @@ def lazy_compare(t, u, budget):
         kx, cx = node(x); ky, cy = node(y)
         if kx != ky: return ('differs', n, kx if kx[0] != 'N' else ('N', show(kx[1])[:60]), ky if ky[0] != 'N' else ('N', show(ky[1])[:60]))
         q.extend(zip(cx, cy))
+    return ('agree', n)
+def lazy_compare_shared(t, u, budget):
+    """Stage 451: the corrected lazy INF comparison. As lazy_compare, but two no-hnf nodes are compared on their COMMON
+    prefix of permanent items only (bottom first), so the item count found within the horizon never decides.
+    'differs' only on a kind mismatch (nf / hnf / no-hnf), different normal forms, or different hnf arities -- still
+    heuristic (nf and hnf caps of stage413_inf; no-hnf means 'no hnf within HCAP head steps'), NOT a certificate.
+    Returns ('differs', node_index, kind_t, kind_u) or ('agree', nodes_compared)."""
+    q = deque([(t, u)]); n = 0
+    while q and n < budget:
+        x, y = q.popleft(); n += 1
+        if x == y: continue
+        kx, cx = node(x); ky, cy = node(y)
+        if kx[0] != ky[0] or (kx[0] != 'L' and kx != ky):
+            return ('differs', n, kx if kx[0] != 'N' else ('N', show(kx[1])[:60]), ky if ky[0] != 'N' else ('N', show(ky[1])[:60]))
+        q.extend(zip(cx, cy))   # L-nodes: zip stops at the shorter item list = the common prefix
     return ('agree', n)
 class TO(Exception): pass
 def _alarm(signum, frame): raise TO()

@@ -1,0 +1,18 @@
+engine2 S (S (S (S S))) S slot 0 vs d=1: unaffected old=['differs', 3, ['L', 12], ['H', 1]] new=['differs', 3, ['L', 12], ['H', 1]]
+engine2 S (S (S (S S))) S slot 0 vs d=2: unaffected old=['differs', 3, ['L', 12], ['H', 2]] new=['differs', 3, ['L', 12], ['H', 2]]
+engine2 S (S (S (S S))) S Z vs Zp W: unaffected old=['differs', 15, ['H', 2], ['L', 12]] new=['differs', 15, ['H', 2], ['L', 12]]
+engine2 S (S (S (S S))) S W-reading b=0: unaffected old=['differs', 15, ['L', 12], ['H', 2]] new=['differs', 15, ['L', 12], ['H', 2]]
+engine2 S (S (S (S S))) S W-reading b=1: unaffected old=['differs', 415, ['L', 12], ['H', 2]] new=['differs', 415, ['L', 12], ['H', 2]]
+engine2 S (S (S (S S))) S W-reading b=2: unaffected old=['differs', 4874, ['L', 12], ['H', 2]] new=['differs', 4874, ['L', 12], ['H', 2]]
+engine2 S (S (S (S S))) S F(2,1) vs F(1,1): unaffected old=['differs', 9333, ['L', 12], ['H', 2]] new=['differs', 9333, ['L', 12], ['H', 2]]
+engine2 S S S (S (S S) (S S)) slot 0 vs d=1: unaffected old=['differs', 2, ['H', 2], ['L', 12]] new=['differs', 2, ['H', 2], ['L', 12]]
+engine2 S S S (S (S S) (S S)) slot 0 vs d=2: unaffected old=['differs', 2, ['H', 2], ['L', 12]] new=['differs', 2, ['H', 2], ['L', 12]]
+engine2 S S S (S (S S) (S S)) slot 0 vs d=3: unaffected old=['differs', 2, ['H', 2], ['L', 12]] new=['differs', 2, ['H', 2], ['L', 12]]
+engine2 S S S (S (S S) (S S)) slot 0 vs d=4: unaffected old=['differs', 2, ['H', 2], ['L', 12]] new=['differs', 2, ['H', 2], ['L', 12]]
+engine2 S S S (S (S S) (S S)) Z vs Zp W: unaffected old=['differs', 27, ['H', 2], ['L', 12]] new=['differs', 27, ['H', 2], ['L', 12]]
+engine2 S S S (S (S S) (S S)) W-reading b=0: unaffected old=['differs', 27, ['L', 12], ['H', 2]] new=['differs', 27, ['L', 12], ['H', 2]]
+engine2 S S S (S (S S) (S S)) W-reading b=1: unaffected old=['differs', 171, ['L', 12], ['H', 2]] new=['differs', 171, ['L', 12], ['H', 2]]
+engine2 S S S (S (S S) (S S)) W-reading b=2: unaffected old=['differs', 1729, ['L', 12], ['H', 2]] new=['differs', 1729, ['L', 12], ['H', 2]]
+engine2 S S S (S (S S) (S S)) F(2,1) vs F(1,1): unaffected old=['differs', 8553, ['L', 12], ['H', 2]] new=['differs', 8553, ['L', 12], ['H', 2]]
+engine2: {'unaffected': 16}
+MEMGUARD peak ~177 MB (sampled every 2 s) killed=0

@@ -1,0 +1,2 @@
+descent414 <= 10 (lazy_compare_shared): 916 classes, 501 head-divergent; descent lands in smaller classes for 0 / 501 (1827s)
+(lefford, 8 workers; the original-compare reproduction 'descent414 10 8 0' was stopped unfinished to free workers; Stage 414's own figure with lazy_compare is 0 / 501, CONJECTURES.md Stage 414)
