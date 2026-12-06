@@ -53,7 +53,7 @@ def test_the_17_witnesses_replay(w17):
 
 def test_the_17_reach_one_common_term(w17):
     commons = {P.show(P.replay(t, w.steps_t)) for t, _, w in w17}
-    assert len(commons) == 1                                    # P18: all 8 terms reach one 1,675-leaf term
+    assert len(commons) == 1                                    # the joiner: all 8 terms meet in one 27,421-leaf term
 
 
 # --- the Stage 450 residue -------------------------------------------------------------------------------------------
@@ -74,6 +74,13 @@ def test_twin_rows_need_an_application_rule():
     assert w is not None and w.rule in ('generic', 'twin')
 
 
+def test_twin_mode_alone_produces_a_witness():
+    a, b, _ = _residue()[TWIN_ROWS[0] - 1]
+    t, u = P.parse(a), P.parse(b)
+    w = J.join(t, u, J.Bounds(rules=('twin',)))
+    assert w is not None and w.rule == 'twin' and _replays(t, u, w)
+
+
 # --- separated pairs never join --------------------------------------------------------------------------------------
 @pytest.mark.parametrize('setname,i', [('cand', 0), ('refuted', 0), ('refuted', 1), ('saw', 0)])
 def test_separated_pairs_never_join(setname, i):
@@ -90,13 +97,15 @@ def test_check_accepts_witness(w17):
     assert J.check(t, u, J.Witness.from_json(w.to_json()))
 
 
-@pytest.mark.parametrize('how', ['drop', 'bad-path', 'swap', 'other-pair'])
+@pytest.mark.parametrize('how', ['drop', 'bad-path', 'swap', 'other-pair', 'bad-char'])
 def test_corrupted_witness_rejected(w17, how):
     t, u, w = w17[0]
     if how == 'drop':
         w = w._replace(steps_t=w.steps_t[:-1])
     elif how == 'bad-path':
         w = w._replace(steps_u=w.steps_u[:5] + ('RRRRRRRRRRRRRRRRRRRRRRRRRRRR',) + w.steps_u[6:])
+    elif how == 'bad-char':
+        w = w._replace(steps_t=('X',) + w.steps_t)
     elif how == 'swap':
         w = w._replace(steps_t=w.steps_u, steps_u=w.steps_t)
     else:
@@ -176,3 +185,12 @@ def test_cli_dovetail_and_recheck(tmp_path):
     out2 = str(tmp_path / 'c.jsonl')
     J.main(['census', 'joinedctrl', out2, '--start', '0', '--count', '5'])
     assert J.recheck(out2) == (5, 5, 5)
+
+
+def test_committed_control_records_crosstab():
+    tab = J.crosstab(os.path.join(HERE, 'prototypes', 'stage451', 'join_controls.jsonl.gz'),
+                     os.path.join(HERE, 'prototypes', 'stage451', 'v450_verdicts.tsv.gz'))
+    joined_sep = sum(n for c in tab.values() for (v, j), n in c.items() if v.startswith('separated') and j == 'joined')
+    undecided_not = sum(n for c in tab.values() for (v, j), n in c.items() if v == 'undecided' and j == 'not')
+    sep = sum(n for c in tab.values() for (v, j), n in c.items() if v.startswith('separated'))
+    assert (joined_sep, undecided_not, sep) == (0, 0, 30966)

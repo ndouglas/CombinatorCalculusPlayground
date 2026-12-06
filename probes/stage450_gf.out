@@ -109,6 +109,11 @@ here: the cost of rounds 4-6's phase GF is prohibitive.
 | union                                                          | 3,255 |     **0** |         398 | 2,857 |
 (The controls ran at round 1 (ctrl, joinedctrl, twins, ctx7); a convertible pair can only ever be undecided or
 convertible, since every separation is certificate-checked.)
+#   CORRECTION (Stage 451, 2026-12-06): the union row above (3,255 / 398 / 2,857) cannot be reproduced from this
+#   census's per-row records. It mixes the per-row sets with O17's overlapping lists (not in the repo). From the
+#   records: known-convertible controls = 388 + 150 + 40 + 2,124 + 611 (ctx7 P1:unapplied undecided outside the
+#   residue: 577 + 6 + 28) = 3,313; 0 separated, 405 convertible (306 + 97 + 1 + 1), 2,908 undecided. Stage 451's
+#   joiner decides all 2,908 convertible with replayed witnesses (probes/stage451_join.out (2), (5)).
 
 (4) O17's separations that round 1 does not separate
 ----------------------------------------------------

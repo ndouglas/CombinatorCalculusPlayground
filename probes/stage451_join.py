@@ -40,6 +40,8 @@
 #                                             joined, rule, n_t, n_u, common_size, witness (compact JSON)}
 #     dovetail SET OUT R [--start N --count N] desc_gf_join_dovetail(t, u, R) on every row: JSONL {set, i, label,
 #                                             verdict, round, phase, join, checked}
+#     compact OUT_GZ NAME=JSONL...            census records without witnesses, set renamed NAME (gzip, mtime 0)
+#     crosstab JOIN_GZ V450_GZ                joined / not joined per Stage 450 verdict (labels must agree)
 #     summ OUT...                             per-file tallies (joined / not joined, by rule, by label group)
 #     recheck OUT                             re-check every witness in OUT (JSONL, or .gz) against its set row by
 #                                             replay (a relative set path is resolved against probes/)
@@ -57,6 +59,8 @@ import stage447_sep as P
 import stage449_desc as D
 import stage450_gf as G
 
+# Global, deliberately (as stage447_sep does at 100,000): the store's from447/to447, rewrite/inst and the replay of
+# stage447_sep recurse along term depth (hnf_size <= 200,000 leaves at round 1). Importers inherit the higher limit.
 sys.setrecursionlimit(200000)
 
 FORMAT = 'stage451-join/1'
@@ -105,6 +109,9 @@ class Witness(NamedTuple):
         return Witness(obj['t'], obj['u'], obj['rule'], tuple(obj['steps_t']), tuple(obj['steps_u']))
 
 
+_LR = frozenset('LR')
+
+
 def check(t, u, w):
     """True iff w is bound to (t, u) and replays both sides to one term"""
     try:
@@ -113,6 +120,8 @@ def check(t, u, w):
         if isinstance(u, str):
             u = P.parse(u)
         if w.t != P.show(t) or w.u != P.show(u):
+            return False
+        if not all(isinstance(p, str) and set(p) <= _LR for p in tuple(w.steps_t) + tuple(w.steps_u)):
             return False
         return P.replay(t, w.steps_t) == P.replay(u, w.steps_u)
     except (ValueError, KeyError, TypeError, IndexError, AttributeError, RecursionError):
@@ -531,7 +540,9 @@ def join(t, u, bounds=None):
 # --- DESC-GF with the joiner as its convertible half -----------------------------------------------------------------
 def desc_gf_join_dovetail(t, u, max_round=None):
     """per round B = 1, 2, ...: the joiner at bounds_for(B), then desc_gf(t, u, stage450_gf.bounds_for(B)); the first
-    'separated' / 'convertible' verdict (round in stats['round']); a finite max_round gives undecided(..., max_round)"""
+    'separated' / 'convertible' verdict (round in stats['round']); a finite max_round gives undecided(..., max_round).
+    The joiner's round-B work precedes desc_gf's: it cannot change a verdict (sound + Church-Rosser), only delay a
+    separation by the joiner's cost (bounded by bounds_for(B); seconds at B = 1 on every set tried)."""
     r = D.Result('undecided', (), None, {'round': 0})
     B = 0
     while max_round is None or B < max_round:
@@ -632,6 +643,38 @@ def summ(path):
     return out
 
 
+def compact(outp, pairs):
+    """pairs = [(set name, census JSONL)]: one gzip JSONL of {set, i, label, joined, rule, why} (no witnesses)"""
+    with gzip.GzipFile(outp, 'wb', mtime=0) as g:
+        for name, path in pairs:
+            for r in load(path):
+                rec = {'set': name, 'i': r['i'], 'label': r['label'], 'joined': r['joined'], 'rule': r.get('rule'),
+                       'why': r['why']}
+                g.write((json.dumps(rec, sort_keys=True) + '\n').encode())
+
+
+def crosstab(join_gz, v450_gz):
+    """{set: Counter((stage450 verdict, joined))} over the rows of join_gz; labels must agree with v450_gz"""
+    v = {}
+    with gzip.open(v450_gz, 'rt') as f:
+        for line in f:
+            if line.startswith('#'):
+                continue
+            s, i, verd, src, si, lab = line.rstrip('\n').split('\t')
+            if verd == 'separated-r2':
+                v[(s, int(i))] = ('separated-r2', v[(s, int(i))][1])
+            else:
+                v[(s, int(i))] = (verd, lab)
+    out = {}
+    for r in load(join_gz):
+        verd, lab = v[(r['set'], r['i'])]
+        if lab != r['label']:
+            raise AssertionError('label mismatch at %s #%d' % (r['set'], r['i']))
+        grp = r['set'] + (' ' + lab.split()[0] if r['set'] == 'ctx7' else '')
+        out.setdefault(grp, Counter())[(verd, 'joined' if r['joined'] else 'not')] += 1
+    return out
+
+
 def main(argv):
     if argv and argv[0] == 'census' and len(argv) in (3, 5, 7):
         kw = {}
@@ -643,6 +686,11 @@ def main(argv):
         for i in range(4, len(argv), 2):
             kw[{'--start': 'start', '--count': 'count'}[argv[i]]] = int(argv[i + 1])
         dovetail(argv[1], argv[2], int(argv[3]), **kw)
+    elif argv and argv[0] == 'compact' and len(argv) >= 3:
+        compact(argv[1], [tuple(x.split('=', 1)) for x in argv[2:]])
+    elif argv and argv[0] == 'crosstab' and len(argv) == 3:
+        for grp, c in crosstab(argv[1], argv[2]).items():
+            print(grp, sum(c.values()), dict(sorted(c.items())))
     elif argv and argv[0] == 'summ' and len(argv) >= 2:
         for p in argv[1:]:
             print(os.path.basename(p), json.dumps(summ(p), sort_keys=True))
@@ -652,7 +700,7 @@ def main(argv):
         if ok != k:
             raise SystemExit(1)
     else:
-        raise SystemExit('usage: census SET OUT [--start N --count N] | dovetail SET OUT R [--start N --count N] | summ OUT... | recheck OUT')
+        raise SystemExit('usage: census SET OUT [--start N --count N] | dovetail SET OUT R [--start N --count N] | summ OUT... | recheck OUT | compact OUT_GZ NAME=JSONL... | crosstab JOIN_GZ V450_GZ')
 
 
 if __name__ == '__main__':
