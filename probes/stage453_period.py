@@ -125,9 +125,11 @@ def period_separate(t, u, K, m, thr=1, caps=None):
     info = {'states': len(C.V), 'trans': C.ntr}
     if q1 == q2:
         return 'same', info
-    cert = C.cert(sv, q1, q2, 'period:K=%d,m=%d,thr=%d' % (K, m, thr))
-    if (q1, q2) in set(cert.reach):
+    reach = C.common_pairs(sv)                  # decide 'merged' before building the certificate
+    if (q1, q2) in reach:
         return 'merged', info
+    trans = tuple(sorted((a, b, r) for (a, b), rs in C.D.items() for r in rs))     # = C.cert, reach computed once
+    cert = P.Cert(sv, trans, tuple(sorted(reach)), q1, q2, (), (), 'period:K=%d,m=%d,thr=%d' % (K, m, thr), len(C.V))
     if P.check(cert, t, u) is not True:
         return 'rejected', info
     info['cert'] = cert
@@ -146,13 +148,15 @@ def period_fast(t, u, ladder=PERIOD_LADDER, caps=None):
     return dict(verdict=verdict, K=None, m=None, states=None, cert=None, tries=tries)
 
 
-def tamper(cert, t):
-    """the certificate with ONE transition edited: t's root transition redirected to a fresh state (test helper)"""
-    fresh = max(max(a, b, r) for (a, b, r) in cert.trans) + 1
+def tamper(cert):
+    """the certificate with ONE transition edited (test helper): the first transition into q1 is redirected to the
+    EXISTING state q2 (a wrong state, not a fresh one)"""
     trans = list(cert.trans)
     i = next(k for k, (a, b, r) in enumerate(trans) if r == cert.q1)
     a, b, _ = trans[i]
-    trans[i] = (a, b, fresh)
+    if (a, b, cert.q2) in cert.trans:
+        raise ValueError('tamper: (%d, %d, q2) already present; the edit would delete a transition' % (a, b))
+    trans[i] = (a, b, cert.q2)
     return cert._replace(trans=tuple(sorted(trans)))
 
 

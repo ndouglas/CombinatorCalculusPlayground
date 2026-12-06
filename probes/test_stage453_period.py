@@ -13,8 +13,10 @@ import stage453_period as R
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RESIDUE = os.path.join(HERE, 'prototypes', 'stage450', 'undecided_open.txt')
-CONTROLS = (0, 1, 2, 3, 5)
-Y06_ROW = 120                       # stage452_kcensus.rows() index of y06 n = 0, p = 1          # 0-based Stage 450 residue rows (11 / 12 leaves; Stage 451: all convertible)
+CONTROLS = (0, 1, 2, 3, 5)          # 0-based Stage 450 residue rows (11 / 12 leaves; Stage 451: all convertible)
+CONTROL_RUNGS = [(4, 2), (4, 3), (6, 5)]   # the default control matrix; STAGE453_FULL=1 adds every PERIOD_LADDER rung
+FULL = os.environ.get('STAGE453_FULL') == '1'
+Y06_ROW = 120                       # stage452_kcensus.rows() index of y06 n = 0, p = 1
 
 
 def _engine(y, sa, sb):
@@ -82,7 +84,36 @@ def test_y06_33_13_separated_at_K4_m3(y06_33_13):
 # --- certificates are never trusted unchecked -------------------------------------------------------------------------
 def test_tampered_certificate_is_rejected(sep42, y06_11_01):
     t, u = y06_11_01
-    assert P.check(R.tamper(sep42[1]['cert'], t), t, u) is False
+    assert P.check(R.tamper(sep42[1]['cert']), t, u) is False
+
+
+def test_tamper_edits_one_transition_into_an_existing_state(sep42):
+    c = sep42[1]['cert']
+    d = R.tamper(c)
+    states = {x for tr in c.trans for x in tr}
+    diff = set(c.trans) ^ set(d.trans)
+    assert len(diff) == 2 and {x for tr in diff for x in tr} <= states
+
+
+@pytest.fixture
+def tampering(monkeypatch):
+    """every certificate the completion builds comes out tampered"""
+    real = P.Cert
+
+    def bad(*a, **k):
+        return R.tamper(real(*a, **k))
+    monkeypatch.setattr(R.P, 'Cert', bad)
+
+
+def test_tampered_period_separate_is_rejected(tampering, y06_11_01):
+    t, u = y06_11_01
+    v, info = R.period_separate(t, u, 4, 2)
+    assert (v, 'cert' in info) == ('rejected', False)
+
+
+def test_tampered_period_fast_is_rejected(tampering, y06_11_01):
+    t, u = y06_11_01
+    assert R.period_fast(t, u, ladder=[(4, 2)])['verdict'] == 'rejected'
 
 
 def test_separated_only_after_check(monkeypatch, y06_11_01):
@@ -111,10 +142,18 @@ def test_control_is_convertible(controls, row):
     assert J.join(*controls[row]) is not None
 
 
-# one test per (row, rung) keeps each under 60 s; together they are period_fast over the whole PERIOD_LADDER
-@pytest.mark.parametrize('rung', R.PERIOD_LADDER, ids=lambda r: 'K%d-m%d' % r)
+# one test per (row, rung) keeps each under 60 s (K = 6 rungs take ~13 s each)
+@pytest.mark.parametrize('rung', CONTROL_RUNGS, ids=lambda r: 'K%d-m%d' % r)
 @pytest.mark.parametrize('row', CONTROLS)
 def test_convertible_control_never_separated(controls, row, rung):
+    assert R.period_fast(*controls[row], ladder=[rung])['verdict'] == 'merged'
+
+
+# the full sweep: with the tests above, period_fast over the whole PERIOD_LADDER (~4 min)
+@pytest.mark.skipif(not FULL, reason='full 12-rung control sweep: set STAGE453_FULL=1')
+@pytest.mark.parametrize('rung', [r for r in R.PERIOD_LADDER if r not in CONTROL_RUNGS], ids=lambda r: 'K%d-m%d' % r)
+@pytest.mark.parametrize('row', CONTROLS)
+def test_convertible_control_never_separated_full(controls, row, rung):
     assert R.period_fast(*controls[row], ladder=[rung])['verdict'] == 'merged'
 
 
