@@ -629,8 +629,8 @@ comparison). Theorems S / S' / S'' (sawtooth_no_recurrence, holdout_/companion_n
 Theorems B / C and the census-certificate lemmas IsStream.no_recurrence_of_not_joinable / _of_nf_ne stand as stated;
 the audit only concerns Python evidence that fed the hypotheses of those lemmas.
 
-Status key:  KERNEL = superseded by a kernel-checked theorem;  RECHECKED = re-checked now by certificates / replayed
-joins (method and counts given);  SCREENED = the corrected comparison reproduces the verdict, still uncertified
+Status key:  KERNEL = superseded by a kernel-checked theorem;  RECHECKED = settled by DESC-GF certificates / replayed
+joins, either run now or Stage 450 certificates re-checked there (method, provenance and counts given);  SCREENED = the corrected comparison reproduces the verdict, still uncertified
 heuristic;  UNVERIFIED = rests on lazy_compare, not re-checked;  FALSE = re-checking refuted the claim;
 NOT-DEPENDENT = grep hit, but the claim does not rest on a lazy 'differs'.
 
@@ -655,18 +655,20 @@ A. DEPENDENCY LIST (grep lazy_compare / stage413_lazy / .node( / LZ_ in probes/*
 B. CLAIMS
  #  claim (as recorded)                                source (file:line)                     status        notes
 --- -------------------------------------------------- -------------------------------------- ------------- -----------------------------------------------------
- 1  Stage 413 <= 11: "18 separated by the lazy         CONJECTURES.md:10566-10568             RECHECKED     18/18 Stage 450 DESC-GF certificates (v450_verdicts);
-    comparison" (depth-4 collisions, INFs differ)      docs/rta97-notes.md:86-87                            screen: 18/18 unaffected (not the artefact).
- 2  Stage 413 <= 11: "318 proved non-convertible";     CONJECTURES.md:10566-10570             RECHECKED     non-convertibility: 318/318 DESC-GF certificates (Stage 413's
-    "318/318 differ under the lazy comparison"         docs/rta97-notes.md:85-89                            conv -> False was itself heuristic). INF half: SCREENED,
-    (necessity-theorem consistency check)                                                                   318/318 unaffected (heuristic).
- 3  Stage 413 = 12: 8,905 refuted, "EVERY ONE with a   CONJECTURES.md:10574-10579             RECHECKED     8,905/8,905 certificates; INF half SCREENED (8,850
+ 1  Stage 413 <= 11: "18 separated by the lazy         CONJECTURES.md:10566-10568             RECHECKED     non-convertibility: 18/18 Stage 450 DESC-GF certificates
+    comparison" (depth-4 collisions, INFs differ)      docs/rta97-notes.md:86-87              + SCREENED    (re-checked there; v450_verdicts). INF half: SCREENED,
+                                                                                                            18/18 unaffected (heuristic; not the artefact).
+ 2  Stage 413 <= 11: "318 proved non-convertible";     CONJECTURES.md:10566-10570             RECHECKED     non-convertibility: 318/318 Stage 450 DESC-GF certificates
+    "318/318 differ under the lazy comparison"         docs/rta97-notes.md:85-89              + SCREENED    (re-checked there; Stage 413's conv -> False was itself
+    (necessity-theorem consistency check)                                                                   heuristic). INF half: SCREENED, 318/318 unaffected.
+ 3  Stage 413 = 12: 8,905 refuted, "EVERY ONE with a   CONJECTURES.md:10574-10579             RECHECKED     8,905/8,905 Stage 450 certificates; INF half SCREENED (8,850
     different INF"; 1,108 separated lazily; 32,855     docs/rta97-notes.md:91-96                            unaffected + 55 differ later). Of the 1,108: 1,100
     join; zero open                                                                          + FALSE (8)   certificate-separated, 8 CONVERTIBLE (replayed joins) --
                                                                                                             "separated" is FALSE for 8; they are INF-equal and join,
                                                                                                             so "zero open" stands and the join count becomes 32,863.
  4  Stage 414 cross-size <= 12: 12,625 refuted (each   CONJECTURES.md:10594-10597             RECHECKED     All 14,043 rows of prototypes/stage449/refuted12.txt
-    with a different INF), 1,418 separated lazily,     docs/rta97-notes.md:96-100             + FALSE (17)  settled: 14,026 DESC-GF certificates (Stage 450; 13,965
+    with a different INF), 1,418 separated lazily,     docs/rta97-notes.md:96-100             + FALSE (17)  settled: 14,026 Stage 450 DESC-GF certificates (re-checked
+                                                                                                            there; 13,965
     "14,043 ... with provably different INFs",         STATUS.md:581-582                                    round 1 + 61 round 2) + 17 CONVERTIBLE (Stage 451 joiner,
     51,806 ALL JOIN, zero open, C30 unrefuted <= 12                                                         replayed). Corrected screen: 1,383 + 18 inf-differs and
                                                                                                             12,569 + 56 refuted still differ; the 17 agree to 600.
@@ -700,7 +702,7 @@ B. CLAIMS
                                                                                                             No candidate became a join (no periodic stream found).
  9  Stage 422: 12-leaf row, 29 lazy-periodic           CONJECTURES.md:10743-10752             RECHECKED 14  Screen: 25/25 unaffected (same first-difference nodes as
     survivors, "25 SEPARATED (1,289 ... 8,504)"        docs/rta97-notes.md:584-590            + SCREENED 11 recorded). Certificates: 14/25 certificate-separated (1 at round
-                                                                                                            1, 13 at round 2); 11 undecided at round 2 (SCREENED only)..
+                                                                                                            1, 13 at round 2); 11 undecided at round 2 (SCREENED only).
 10  Stage 422/423: the 4 open period-4 terms           CONJECTURES.md:10756-10767             KERNEL        rows12_16_no_recurrence (Sawtooth2Terms.lean; Row12 =
     (jumps at 24,496 / 272,902); the wrapper period-1  docs/rta97-notes.md:603-641                          these 4 terms; the 13-leaf wrapper candidate is in Row13):
     candidate (separates at 51-1,899)                                                                        no engine recurrence for any start and period.
@@ -712,10 +714,11 @@ B. CLAIMS
                                                                                                             (3 undecided + 1 timeout; rows 15-16) are SCREENED only.
                                                                                                             Rows <= 12: all 40 terms fully certified.
 12  Stage 423: "the 12-leaf row is closed" (no engine  CONJECTURES.md:10760-10763             SCREENED      = 9 + 10 + 11 + the verify-stage rejections of 651
-    recurrence among the 16,822 no-hnf terms <= 12 at  docs/rta97-notes.md:619-631                          flagged terms (cand416 <= 12: all 1,075 candidates (s, p)
-    the examined starts and periods)                                                                         still separated by the corrected screen, 20 of them only
-                                                                                                            at a later pair). Certificates for the 12-leaf verify
-                                                                                                            stage: not run (cost); <= 11 see 8.
+    recurrence among the 16,822 no-hnf terms <= 12 at  docs/rta97-notes.md:619-631                          flagged terms (cand416 <= 12, 1,075 candidates (s, p):
+    the examined starts and periods)                                                                         1,061 separated by the corrected screen, 20 of them only
+                                                                                                            at a later pair; 14 OPEN = the 4 terms of claim 10,
+                                                                                                            KERNEL). Certificates for the 12-leaf verify stage: not
+                                                                                                            run (cost); <= 11 see 8.
 13  Stage 425: 13-leaf row closed (102 separate in     CONJECTURES.md:10776-10791             KERNEL /      15 open: KERNEL (rows12_16_no_recurrence), incl. the new
     blocks; 15 open, 5 streams, 63,297 / 741,223;      docs/rta97-notes.md:660-708            SCREENED /    period-3 stream (741,223). Deep separations: SCREENED (all
     151 over budget)                                                                         UNVERIFIED    unaffected). Over budget: 11. Verify-stage rejections of
@@ -758,9 +761,10 @@ B. CLAIMS
 TALLY (23 claims; split claims counted once, by their weakest load-bearing part):
   KERNEL (wholly)                                    1   [10]
   KERNEL for non-joinability, figures SCREENED       2   [17, 19]
-  RECHECKED (certificates / replayed joins)          3   [1, 2, 11 (21,905 of 21,909 pairs; 4 SCREENED)]
+  RECHECKED non-convertibility, INF half SCREENED   2   [1, 2 (Stage 450 certificates, re-checked there)]
   RECHECKED, and FALSE in part                        2   [3, 4: the same 17 pairs (8 of them at 12 leaves)]
-  RECHECKED in part, rest SCREENED                   2   [8 (155 / 203 candidates), 9 (14 / 25)]
+  RECHECKED in part, rest SCREENED                   3   [8 (155 / 203 candidates), 9 (14 / 25),
+                                                          11 (21,905 of 21,909 pairs; 4 SCREENED)]
   SCREENED only                                      2   [6, 12]
   KERNEL / SCREENED / UNVERIFIED (row closures)      4   [13, 14, 15, 16: open terms kernel, deep separations
                                                           screened, over-budget certified, verify stage unverified]
@@ -771,8 +775,11 @@ TALLY (23 claims; split claims counted once, by their weakest load-bearing part)
   No claim turned FALSE except through the 17 P18 pairs (22; and 3/4 in part). No candidate stream, survivor pair or
   over-budget pair became a join; 0 certificates were rejected on re-check.
 
-C. COMMANDS (records under probes/prototypes/stage451/audit/, compacted by `stage451_audit.py compact`, item strings
-   dropped; lefford ~/ccp/s451, poolguard.Pool, nothing left running)
+C. COMMANDS (records under probes/prototypes/stage451/audit/, compacted by `stage451_audit.py compact`; lefford
+   ~/ccp/s451, poolguard.Pool, nothing left running). The compaction DROPS THE ITEM STRINGS, so the cert runs cannot
+   be replayed from committed data alone: rerun the screen / cand416 command first (it rebuilds the items), then cert.
+   The wall-clock guard (AUDIT_CERT_SEC) can only LOWER the separated counts (a 'timeout' pair might separate with more
+   time); the soundness of each verdict is guard-independent (every 'separated' is a re-checked certificate).
   local  : python3 stage451_audit.py buckets413 OUT                      (also run on lefford, 227 s, single process)
   lefford: python3 stage451_audit.py screen stage423_period1_16.out period1 1 12 OUT     (39 s)
            python3 stage451_audit.py screen stage425_budget_16.out budget 1 12 OUT       (49 s)
@@ -784,7 +791,7 @@ C. COMMANDS (records under probes/prototypes/stage451/audit/, compacted by `stag
            AUDIT_CERT_SEC=1800 python3 stage451_audit.py cert IN OUT 2 1200 22   (round 2 on what round 1 left)
   local  : python3 stage451_audit.py engine2 ; python3 stage451_audit.py cert <sample> OUT 1 1200 (deep sample)
            python3 stage451_audit.py table > stage451_audit.out
-  tests  : python3 -m pytest -q test_stage451_audit.py   (5 passed, 8 s, peak 81 MB)
+  tests  : python3 -m pytest -q test_stage451_audit.py   (5 passed, 8.5 s, peak 205 MB; all 17 pairs in both 17-tests)
 """
 
 

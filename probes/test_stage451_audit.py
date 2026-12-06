@@ -41,7 +41,9 @@ def _v450_refuted12():
 
 
 def test_old_compare_differs_on_the_17():
-    for a, b in _pairs17()[:3]:
+    P = _pairs17()
+    assert len(P) == 17
+    for a, b in P:
         r = L.lazy_compare(A.parse412(a), A.parse412(b), 600); I.reset()
         assert r[0] == 'differs' and r[2][0] == 'L' and r[3][0] == 'L' and r[2] != r[3]
 

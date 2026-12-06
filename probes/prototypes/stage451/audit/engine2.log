@@ -15,4 +15,3 @@ engine2 S S S (S (S S) (S S)) W-reading b=1: unaffected old=['differs', 171, ['L
 engine2 S S S (S (S S) (S S)) W-reading b=2: unaffected old=['differs', 1729, ['L', 12], ['H', 2]] new=['differs', 1729, ['L', 12], ['H', 2]]
 engine2 S S S (S (S S) (S S)) F(2,1) vs F(1,1): unaffected old=['differs', 8553, ['L', 12], ['H', 2]] new=['differs', 8553, ['L', 12], ['H', 2]]
 engine2: {'unaffected': 16}
-MEMGUARD peak ~177 MB (sampled every 2 s) killed=0
