@@ -2190,3 +2190,6 @@ import CombinatorCalculusPlayground.Universality.SClass
 #guard_msgs in #print axioms SClass.bump_wrap_not_joinable
 /-- info: 'SClass.c34_refuted' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SClass.c34_refuted
+-- Stage 452: a native-NF engine pair, F 0 0 S S ≁ F 0 0 S (S S) (peel the head-divergent operator, distinct NFs).
+/-- info: 'SClass.F00_SS_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SClass.F00_SS_not_joinable

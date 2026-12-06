@@ -355,4 +355,25 @@ theorem c34_refuted : ¬ ∃ A : SAut, ∀ t, KFree t → (A.accept (A.run t) = 
   exact bump_wrap_not_joinable (i + 1) (i + 1) (i + 1) (j - i) hp Ys
     (hJ.trans (Joinable.of_steps hm))
 
+/-! ## Stage 452: a native-NF engine pair -/
+
+/-- `S S` is normal: `S` takes three arguments and has none of its two subterms' redexes. -/
+theorem normalForm_SS : NormalForm (app S S) := by
+  rintro ⟨u, h⟩
+  cases h with
+  | appL h => cases h
+  | appR h => cases h
+
+/-- **`F 0 0 S S ≁ F 0 0 S (S S)`** (16 leaves). The common operator `F 0 0 S` is head-divergent
+(`noHnf_F_apps`), so joinability peels to the arguments (`joinable_app_iff_of_noHnf`), and the
+arguments `S`, `S S` are distinct normal forms. -/
+theorem F00_SS_not_joinable : ¬ Joinable (app (app (F 0 0) S) S) (app (app (F 0 0) S) (app S S)) := by
+  intro h
+  have hE : NoHnf (app (F 0 0) S) := noHnf_F_apps (rs := []) (.app (kFree_F 0 0) .S)
+  obtain ⟨w, h1, h2⟩ := ((joinable_app_iff_of_noHnf hE hE).mp h).2
+  have hS : NormalForm S := by rintro ⟨u, h⟩; cases h
+  have hw : w = S := hS.steps_eq h1
+  subst hw
+  exact absurd (normalForm_SS.steps_eq h2) (by decide)
+
 end SClass
