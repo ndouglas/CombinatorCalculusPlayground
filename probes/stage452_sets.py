@@ -22,6 +22,8 @@
 # CLI (from probes/):
 #   python3 stage452_sets.py write engine   prototypes/stage452/engine.txt    (84 y x n <= 4 x p <= 3 = 1,260 rows)
 #   python3 stage452_sets.py write regress  prototypes/stage452/regress.txt   (1,262 rows)
+#   python3 stage452_sets.py write engine-ext prototypes/stage452/engine_ext.txt (84 y x n = 5..10 x p <= 3 = 1,512
+#                                                    rows; Stage 452 Task 2: with engine.txt, n <= 10, b <= 4)
 import os
 import re
 import sys
@@ -318,7 +320,17 @@ def regression_rows():
 HEADERS = {
     'engine': '# Stage 452 engine-state set (Theorem S\'): python3 stage452_sets.py write engine OUT\n',
     'regress': '# Stage 452 regression set (Q19 argument-difference rows): python3 stage452_sets.py write regress OUT\n',
+    'engine-ext': '# Stage 452 engine-state set, n = 5..10 (Theorem S\'): python3 stage452_sets.py write engine-ext OUT\n',
 }
+EXT_NS = range(5, 11)                                # engine-ext: the first state's n; with p <= 3 every state has b <= 4
+
+
+def rows_for(kind):
+    if kind == 'engine':
+        return engine_rows()
+    if kind == 'engine-ext':
+        return engine_rows(ns=EXT_NS)
+    return regression_rows()
 
 
 def render(rows, kind):
@@ -333,12 +345,12 @@ def render(rows, kind):
 
 def main(argv):
     if len(argv) == 3 and argv[0] == 'write' and argv[1] in HEADERS:
-        rows = engine_rows() if argv[1] == 'engine' else regression_rows()
+        rows = rows_for(argv[1])
         with open(argv[2], 'w') as f:
             f.write(render(rows, argv[1]))
         print(len(rows), 'rows ->', argv[2])
     else:
-        raise SystemExit('usage: write engine|regress OUT')
+        raise SystemExit('usage: write engine|engine-ext|regress OUT')
 
 
 if __name__ == '__main__':
