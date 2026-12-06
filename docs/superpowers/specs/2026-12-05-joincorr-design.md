@@ -1,6 +1,6 @@
 # Stage 451: the convertible half — a joiner for DESC-GF, the Stage 450 residue reclassified, and an audit of the lazy comparison (design)
 
-Status: design (branch `joincorr` on `main` b13364a). Written by the controller under the Stage 433 autonomy ruling and
+Status: implemented (branch `joincorr` on `main` b13364a; joiner c1d89ce, 7a97e17, ec829d0; audit 7304ef4, b7d76e0; the 386 residue rows convertible (replayed), the 17 Stage 413 pairs a lazy-comparison artefact, 23 claims audited, corrections attached to Stages 413–450; write-up notes §44; no Lean). Written by the controller under the Stage 433 autonomy ruling and
 the user's standing instructions ("always merge when done"). Source: the P18 reconnaissance
 (`docs/rta97-p18-recon-2026-12-05.md`; scripts and witnesses under `probes/prototypes/stage451/`). Controller check:
 all 787 P18 witnesses replay (`stage447_sep.replay`, every step a genuine S-contraction) to equal terms, covering all

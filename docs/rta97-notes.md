@@ -110,6 +110,16 @@ the consistency check is what makes the refuted count usable. Cumulative: 206,22
 S-terms (all pairs ≤ 12, plus all pairs at exactly 13) have a finite common reduct; 222,184 search-refuted pairs
 have distinct INFs; no pair is open.
 
+**Correction (Stage 451, 2026-12-06; §44; text above kept).** The lazy comparison's `differs` is unsound when it rests
+only on the number of permanent items found in a fixed window (§44 (3)). Of the 14,043 pairs ≤ 12 above called
+"depth-4 collisions with provably different INFs", **17 are CONVERTIBLE** (replayed common reducts; 8 of them among the
+1,108 exactly-12-leaf "separated" pairs): "separated" / "provably different INFs" is false for those 17. The other
+14,026 are non-convertible by DESC-GF certificate (Stage 450). So the INF-equal pairs ≤ 12 number 51,823 (not 51,806;
+at exactly 12, 32,863 joined, not 32,855), all convertible, and none is open. The INF halves ("re-checked to have a
+different INF") are only screened by the corrected comparison, still heuristic. At exactly 13 leaves the 44,213 lazy
+separations, the INF half of the 209,559 refuted pairs and so "zero persistent" are UNVERIFIED (rest on the flawed
+comparison; no pair list committed); the 154,420 joins stand.
+
 **Synchronisation (corrected, ≤ 10 leaves, `stage413_sync.py`).** Among the 689 INF-equal pairs of *head-divergent*
 terms, every pair synchronises: there are `k, l ≤ 5` with `E_k`, `F_l` of equal spine length and pairwise convertible
 items. Whenever both `k, l ≥ 1` the two stacks are LITERALLY equal (349 pairs); the only non-literal matches are at
@@ -349,6 +359,12 @@ family, `S (S X) (S (S S)) (S S)` with `X ∈ {S S S S, S S (S S), S (S S S)}`, 
 block and jump by +8 every few blocks (`[51, 77, 42 | 49, 73, 40 | 57, 85, 46 | 55, 81, 44 | 53, 77, 42 | 63, 93, 50 | …]`). Literal repeats are isolated
 (one pair per stream, typically two copies of a small item such as `S` at the bottom); no stream is literally periodic.
 The 12-leaf row is pending (lefford).
+
+**Correction (Stage 451, 2026-12-06; §44; text above kept).** The table rows are cumulative, so the CONJECTURES /
+STATUS figures "4,984 no-hnf terms ≤ 11" and "160 coarse candidates" counted the ≤ 10 row twice: the figures are 4,092
+and 136 (203 candidates `(s, p)`). "Every coarse candidate is separated by the lazy comparison" is re-checked: the
+corrected comparison reproduces every separation (4 candidates only at a later pair) — screened; 155 of the 203
+candidates have a certificate-separated pair, and 111 of the 136 terms have every candidate period certified.
 
 **Where this leaves C30.** The only mechanism known to produce "equal infinite normal form, not convertible" — descent
 recurrence — would show up as a periodic stream or a reduct-spiral, and neither occurs at the sizes searched. The
@@ -3215,6 +3231,10 @@ README). No Lean module changed.
 
 (Stage 450, §43: GF and DESC-GF; C36 superseded by C36-GF; C37 registered.)
 
+(Stage 451, §44: correction — of the 772 pairs in (4), the 368 Stage 413 pairs are 351 non-convertible by certificate
+(Stage 450) and 17 CONVERTIBLE; the 372 twin contexts of unknown convertibility are 3 non-convertible and 369
+CONVERTIBLE. The 17's "inf-differs" labels were the lazy comparison's item-count artefact.)
+
 ## 43. GF, the exposure-tracking separator: C36-GF registered, C36 superseded, C37 (Stage 450)
 
 Sources: the design `docs/superpowers/specs/2026-12-05-gfsep-design.md`, the O17 report
@@ -3306,3 +3326,152 @@ GF-separated with equal INFs.
 **Footprint.** `probes/stage450_gf.py`, `probes/test_stage450_gf.py`, `probes/stage450_census.py`,
 `probes/stage450_gf.out`, `probes/prototypes/stage450/` (O17 scripts and certificates, census inputs, 61 round-2
 certificates, the 386-row residue, README), `docs/rta97-o17-recon-2026-12-05.md`. No Lean module changed.
+
+(Stage 451, §44: correction — the 386 pairs left in (5) are all CONVERTIBLE (replayed common reducts); (5)'s status
+column, (6)'s "the 17 Stage 413 pairs are the sharpest" and "the 369 twin contexts are of unknown status" are
+retracted (the 17's "inf-differs" labels were the lazy comparison's item-count artefact); the control row "3,255
+(398 convertible, 2,857 undecided)" is, by Stage 450's per-row records, 3,313 (405, 2,908), and all 2,908 now join.)
+
+## 44. The convertible half: the Stage 450 residue is convertible; the lazy comparison's item-count artefact; an audit (Stage 451)
+
+Sources: the design `docs/superpowers/specs/2026-12-05-joincorr-design.md`, the P18 report
+`docs/rta97-p18-recon-2026-12-05.md`, the joiner `probes/stage451_join.py` (47 tests) and `probes/stage451_join.out`,
+the audit driver `probes/stage451_audit.py` (5 tests) and `probes/stage451_audit.out`, `probes/prototypes/stage451/`
+(README there). Labels: **kernel-checked**, **paper**, **[M]** (Python-only scratch: common reducts replayed by
+`stage447_sep.replay`, certificates re-checked by `stage449_desc.recheck`, not by Lean). **No Lean in this stage, and
+no kernel-checked theorem is affected:** Lean never runs the Python comparison. Theorems S / S′ / S″
+(`sawtooth_no_recurrence`, `holdout_no_recurrence`, `companion_no_recurrence`, `rows12_16_no_recurrence`), Theorems B
+and C, the census-certificate lemmas `IsStream.no_recurrence_of_not_joinable` / `…_of_nf_ne`, `c30_counterexample`
+and the rest stand as stated. Only Python evidence changes — some of it fed the hypotheses of those lemmas.
+
+**(1) The convertible half (the joiner) [M].** §43 left DESC-GF with a weak convertible branch: like Stage 413's `conv`
+(fuel 24, depth 6) and its bounded BFS, it could not reach common reducts found through deep Böhm descent, nor joins
+that need the twin's argument-position steps. P18 built a lockstep joiner; `stage451_join.join` is its port:
+- leftmost-outermost nf of small normalising subterms (≤ 400 steps, ≤ 4,000 leaves);
+- head-normalise both sides and recurse into the hnf arguments;
+- on no-hnf nodes, head-offset alignment `(i, j)` with `i + j ≤ 16`, equal spine lengths, item-wise recursion;
+- if plain fails, a **generic applied-normal-form rule** (a small NF `f` whose application `f V` to an opaque variable
+  normalises within caps: rewrite `f a` to `n(a)` along the same variable-generic paths — [paper] valid for every `a`,
+  the recorded redexes never inspect `V`), then the **twin rule** (`twin₁_app` / `twin₂_app`, Twins.lean);
+- every rule step is expanded into genuine S-contractions, and a witness `(steps_t, steps_u)` is returned only after
+  `stage447_sep.replay` turns it into ONE term on the ORIGINAL pair.
+
+It is deterministic (byte-identical across `PYTHONHASHSEED`s), with bounds `bounds_for(B)` and one new cap,
+`rule_total = 20,000` rule steps per bottom-up rewrite (the generic rule duplicates its argument; without the cap it
+passed 9 GB in 2 s on Stage 447 refuted #1). Caps can only make a mode give up, never make a witness unsound.
+`desc_gf_join_dovetail(t, u, max_round)` runs the joiner and then `desc_gf` in each round; `convertible` comes with a
+certificate `stage449_desc.recheck` accepts, and `separated` behaviour is unchanged (candidate 1: same certificate,
+same round).
+
+**(2) The residue reclassified [M]** (`probes/stage451_join.out` (1)).
+
+| Stage 450 residue group | rows | joined (replayed) | mode |
+|---|---|---|---|
+| refuted12 inf-differs@7 / @8 (the "17") | 17 | 17 | plain 17 |
+| ctx7 P1:unapplied G7-budget | 59 | 59 | plain 59 |
+| ctx7 P1:unapplied G7 hnf-or-nf | 310 | 310 | plain 300, generic 10 |
+| **total** | **386** | **386** | |
+
+- 24.7 s in all; recheck 386 / 386; the integrated dovetail gives 386 / 386 `convertible` at round 1.
+- Witnesses: median 76 steps (both sides), max 34,024. The 17 pairs (8 distinct terms) all reach one common
+  27,421-leaf term; P18's hand-built witnesses reach a smaller 1,675-leaf common term. Both replay; neither is minimal.
+- **Every one of the 386 is convertible.** The "17 non-convertible modulo Stage 413's heuristic, the sharpest pressure"
+  (§43 (5), (6)) and the "369 twin contexts of unknown status" are retracted. DESC-GF made **0 false separations** on
+  them: they are now the hardest convertible controls the project has (H2: both sides' head normalisation blows up).
+- Stage 450's controls through the joiner ((2) there): by Stage 450's per-row records there are 3,313 known-convertible
+  controls (ctrl 388, joinedctrl 150, twins 40, ctx7 P1:applied 2,124, ctx7 P1:unapplied non-residue 611), 405 decided
+  convertible and 2,908 undecided by Stage 450. **All 2,908 now join.** §43 (5)'s "3,255 controls (398 convertible,
+  2,857 undecided)" is not reproducible from the records (it mixed in O17's overlapping lists); a correction note was
+  added to `probes/stage450_gf.out`.
+- Soundness cross-check: **0 joins on 30,966 certificate-separated pairs** (ctx7 16,833; twins 107; refuted12 13,965
+  at round 1 + 61 at round 2). By Church–Rosser [paper] a pair with a replayed common reduct cannot carry a valid
+  separation certificate, so this checks the consistency of the two halves; it is not new evidence for either.
+
+**(3) Why Stage 413 said "inf-differs@7 / @8" [M].** `stage413_lazy.node` gives a node with no hnf the kind
+`('L', m)`, where `m` is the number of permanent items found within a fixed head-step window (120 steps), capped at 12;
+`lazy_compare` reports `differs` whenever two kinds differ — including when only `m` differs. `m` is not an INF
+property: the spine is infinite, and how many items have become permanent by step 120 is the phase of the head run.
+At a first "difference" of the 17 the two sides find 12 vs 11 items at 120 steps, 18 vs 17 at 160, 26 vs 26 at 240 and
+47 vs 45 at 400. So the label is a **timing artefact**, and a `differs` that rests on it is unsound.
+- Fix: `stage413_lazy.lazy_compare_shared` (and `stage451_audit.hc_compare(shared=True)` for `stage416_hc` terms)
+  compares two L-nodes on their **common item prefix** only. It agrees on all 17 to the full 600-node budget and still
+  differs on certificate-separated pairs. The old function is kept, with a warning docstring, so that committed outputs
+  stay reproducible.
+- The **screen** is exact: both comparisons walk the same breadth-first queue, so the corrected one returns the same
+  first difference unless the old one was an L-vs-L count mismatch; then it goes on (`artefact-still-differs` at a later
+  node, or `artefact-agrees` = the old verdict was the artefact). A screened verdict is still the old **heuristic**
+  (nf caps, "no hnf" = none within 300 head steps). Only a DESC-GF certificate or a replayed join settles a pair.
+- Applied to the 1,418 `inf-differs` rows of `prototypes/stage449/refuted12.txt`: 1,401 differ, 17 agree — exactly
+  the 17 (P18). Applied to all 14,043 refuted12 rows: the 17 are the only `artefact-agrees`; 74 more have an L-count
+  first difference but differ later (`artefact-still-differs` 14 + 55 + 4 + 1).
+
+**(4) The audit, by status [M]** (`probes/stage451_audit.out` B; 23 claims found by `grep lazy_compare|stage413_lazy`;
+split claims counted once, by their weakest load-bearing part).
+
+| status | claims | what |
+|---|---|---|
+| KERNEL | 1 | 10: the 4 open period-4 terms and the wrapper candidate (`rows12_16_no_recurrence`) |
+| KERNEL for non-joinability, figures SCREENED | 2 | 17 (Stage 430 window), 19 (Stage 433 reading depths) |
+| RECHECKED non-convertibility, INF half SCREENED | 2 | 1, 2: Stage 413 ≤ 11 (18 lazy + 318 refuted; Stage 450 certificates) |
+| RECHECKED, and FALSE in part | 2 | 3: 12 leaves, "1,108 separated" false for 8; 4: cross-size ≤ 12, "1,418 separated / provably different INFs" false for 17 |
+| RECHECKED in part, rest SCREENED | 3 | 8: Stage 416 (155 of 203 candidates certified); 9: Stage 422 (14 of 25); 11: over-budget (21,905 of 21,909 pairs) |
+| SCREENED only | 2 | 6: Stage 414 scheme 2 (0 / 501 again); 12: "the 12-leaf row is closed" |
+| KERNEL / SCREENED / UNVERIFIED | 4 | 13–16: rows 13–16 (open terms kernel, deep separations screened, over budget certified, verify stage unverified) |
+| UNVERIFIED | 3 | 5: 13-leaf exact census; 20: Stage 434 recon; 21: F6 / G7 twin census |
+| FALSE | 1 | 22: Stage 449 / 450, "17 non-convertible modulo the heuristic — the sharpest pressure" |
+| NOT-DEPENDENT | 2 | 7 (imports, never calls), 23 (H8: filters never use an item count) |
+| dependency statement | 1 | 18: Stage 424's inheritance note |
+
+- **No claim turned false except through the 17 P18 pairs** (22, and 3 / 4 in part). All 14,043 refuted12 rows are
+  settled: 14,026 by certificate, 17 by join; the INF-equal pairs ≤ 12 now number 51,823, all convertible.
+- Screens: 0 of the 7,501 deep, 7,994 period-1 and 13,915 budget pairs is an artefact. At ≤ 12 leaves 20 of the
+  1,075 verify-stage candidates were rejected by an artefact verdict at their first pair; all 20 differ at a later pair.
+- Certificates: no Stage 416 candidate, Stage 422 survivor pair or over-budget pair joined; 0 certificates were
+  rejected on re-check. The certificate runs used a wall-clock guard (`AUDIT_CERT_SEC`); **the guard can only lower the
+  separated counts** (a pair that timed out might have separated with more time), **never make a verdict unsound**:
+  every `separated` is a re-checked certificate and every `convertible` a replayed reduct.
+- Double counts found on the way: "4,984 no-hnf terms ≤ 11" and "160 coarse candidates" (CONJECTURES Stage 416,
+  STATUS) added the cumulative ≤ 10 row of the §9 table twice; the figures are **4,092** and **136** (203 candidates
+  `(s, p)`), reproduced by the recomputation. Marked as corrections in place.
+
+**(5) What is now unverified (rests on `lazy_compare`).**
+- The 13-leaf exact census (§3): the 44,213 lazy separations, the INF half of the 209,559 refuted pairs (so the
+  cumulative "222,184 refuted pairs have distinct INFs") and "zero open" at 13. The 154,420 joins are certificates and
+  stand. No pair list is committed; regenerating it is the 4 h 41 min lefford census. At 12 leaves the artefact touched
+  about 1.2 % of the lazily separated pairs, so a few artefacts are to be expected at 13.
+- The verify-stage rejections of rows 13–16 (2,730 candidates at 13; 158,455 ≤ 16): not recorded, so not re-checkable
+  without redoing the census. Hence "the recurrence route is exhausted through 16 leaves" rests in part on unverified
+  lazy verdicts (its open terms are kernel-checked; its deep separations are screened).
+- The Stage 434 recon "all 2,648 failing slot pairs separate concretely" (scratch; superseded in substance by the
+  Stage 437–441 certificate census).
+- F6 / G7's twin census: a false `differs` can only HIDE twins, so "exactly one twin pair ≤ 12" may undercount.
+- Still SCREENED, not certified: the 11 Stage 422 terms undecided at round 2, the rows 13–16 deep separations (a 1-in-375
+  sample of 21 pairs: 3 certified at round 1, 18 undecided at `max_depth`), 4 over-budget pairs, the INF half of
+  the ≤ 12 refuted pairs, Stage 414's scheme 2.
+
+**(6) Reading.**
+- C30: its small-size evidence is intact and slightly larger (17 more INF-equal convertible pairs ≤ 12). C30 stays
+  REFUTED modulo the paper INF link (Stage 446, §39); this stage does not touch that.
+- **C36-GF:** in the census sets no known non-convertible pair remains undecided and no pair of unknown status remains
+  — every row is separated (checked certificate) or convertible (replayed witness), except the 8 `F(k, 10)` rows
+  `k = 25..32` (non-convertible; contained on paper only, not re-run). **The H2 regime has no known non-convertible
+  undecided pair.** The 17 were never pressure on C36-GF; the "sharpest pressure" of §43 (6) is withdrawn. That makes
+  the evidence cleaner, not stronger: C36-GF's direction "separates every non-convertible pair" has no new support, and
+  the H2 regime is untested on non-convertible pairs. **Testing C36-GF now needs genuinely non-convertible H2 pairs.**
+- C37: the 369 convertible twin contexts are a soundness control, like the 1,814 known-convertible ones.
+- C31 (no reduct-spiral): its lazy-periodic evidence ≤ 11 (§9) survives — 111 of the 136 coarse-candidate terms now have
+  every candidate period certificate-separated, the rest screened; no periodic stream was found.
+- C33, C33′, C35, C36, C36-GF, C37 conjectures; C31 open; RTA #97 OPEN.
+
+**(7) Queue** (2026-12-06; replaces §43 (7)).
+- Find genuinely non-convertible H2 pairs as the test set for C36-GF: the corrected-comparison `differs` sets at 13
+  leaves (regenerating the 13-leaf census with `lazy_compare_shared`, which also re-verifies (5)), G7 at a larger
+  budget. If DESC-GF fails there, try an INF-item watch or a peeling-descent separator (`joinable_app_iff_of_noHnf`).
+- A cheaper DESC-GF schedule; certify the screened row-closure separations where cheap.
+- A smaller Lean certificate for candidate 1; one of the 32 kernel-checked.
+
+**Footprint.** `probes/stage451_join.py`, `probes/test_stage451_join.py`, `probes/stage451_join.out`,
+`probes/stage451_audit.py`, `probes/test_stage451_audit.py`, `probes/stage451_audit.out`, `probes/stage413_lazy.py`
+(`lazy_compare_shared` added; `lazy_compare` unchanged but for a warning docstring), a correction note in
+`probes/stage450_gf.out`, `probes/prototypes/stage451/` (P18 scratch, witnesses, joiner and audit records, README),
+`docs/rta97-p18-recon-2026-12-05.md`. No Lean module changed.
