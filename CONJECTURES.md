@@ -11794,7 +11794,8 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    `desc_g0_dovetail(t, u)` halts with `separated`; equivalently, there is a `B` with
    `desc_g0(t, u, bounds_for(B)) = separated`. (The precise form of N16's proposed "C36": "for every non-convertible
    pair there are `n` and a depth-`n` INF-prefix descent at whose nodes G0 separates"; Stage 448 queued it as not yet
-   precise.)
+   precise; Stage 450: **SUPERSEDED by C36-GF** — not refuted; DESC-GF
+   contains DESC-G0 and separates all 32 INF-different twin contexts; see the Stage 450 entry.)
  · **C36 ⟹ C33′ (paper).** A `separated` verdict carries reduction sequences `t ⟶* t′`, `u ⟶* u′` and a root
    automaton that the independent checker accepts; `check` tests exactly `closedS`, `reachClosed`, acceptance of `t′`,
    `u′` and `(q₁, q₂) ∉ reach` — the hypotheses of the kernel-checked `not_joinable_of_cert` — so `t′`, `u′` are
@@ -11847,3 +11848,114 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    description, e.g. the Stage 437 templates), or find one that no regular certificate of a natural class separates;
    settle the head-divergence of the 368 Stage 413 pairs' exploding sides; a `k`-uniform `F(k, b)` certificate from
    the measured law; a pure-S loop law (S1); a smaller Lean certificate for candidate 1. Notes §42.
+
+### Stage 450: C36-GF REGISTERED — DESC-GF (DESC-G0 WITH THE EXPOSURE-TRACKING SEPARATOR GF AT THE ROOT AND AT EVERY NODE) SEPARATES ALL 32 INF-DIFFERENT TWIN CONTEXTS AND 386 OF THE 772-PAIR RESIDUE; C36 SUPERSEDED (NOT REFUTED); C37 (ON TWIN CONTEXTS, GF SEPARATES IFF THE INFs DIFFER) REGISTERED (SCRATCH)
+
+ · Sources: the design `docs/superpowers/specs/2026-12-05-gfsep-design.md`; the O17 reconnaissance
+   `docs/rta97-o17-recon-2026-12-05.md` (scripts under `probes/prototypes/stage450/`); the probe
+   `probes/stage450_gf.py` (+ `probes/test_stage450_gf.py`, 34 tests); the census driver `probes/stage450_census.py`
+   and its output `probes/stage450_gf.out`; census inputs, round-2 certificates and the open residue under
+   `probes/prototypes/stage450/` (README there). **No new Lean in this stage.** Labels as in Stage 449:
+   **kernel-checked** = a named Lean theorem (here only the existing `TreeAut.not_joinable_of_cert`); **paper** =
+   argued, not formalised; **[M]** = Python-only scratch, every certificate re-checked by `stage447_sep.check` (not by
+   Lean); **conjectural**.
+ · **GF (Stage 450, `probes/stage450_gf.py`; O17's abstraction with deterministic caps).** `GF(h, K, W)` is the
+   Stage 447 origin-naming completion `G_h` in product with the value automaton `α = α_{K,E,W}` (`stage447_sep._Abs`):
+   `W` a finite set of watched normal forms (`W ⊆ NF \ {S}`), `E` = all subterms of `W`,
+   `α(v) = (tag(v), trunc_K(v), flags(v))` with `tag(v) = v` iff `v ∈ E`, `trunc_K` the depth-`K` truncation with each
+   watched NF an atom, and `flags(v) ⊆ W` the watched NFs occurring in `v` **unapplied**. Fresh states of an unclosed
+   S-configuration get the origin name of `G_h` and the α-value of their contractum's parts; separated iff
+   `(q_t, q_u)` is outside the least pair set containing `(sv, sv)` closed under paired transitions — a TreeAut.lean
+   `Aut` certificate. **Watch rule** (generic, no twin knowledge): the NFs at the positions where `t`, `u` differ, are
+   both NFs and the difference branches, largest first, at most 8; else the 6 largest NFs of `sub(t) △ sub(u)`.
+   **Ladder**: `(h, K)` in O17's order `(0,0), (0,1), (1,0), (0,2), (1,2), (2,0), (2,2), (3,0)`, then by `h + K`.
+   Caps are states, transitions and S-configurations only (O17 used a 10 s clock); no verdict depends on timing.
+   Facts: the completion terminates (finite names × finite image of α) [paper]; with `W = ∅`, `K = 0` it is exactly
+   `G_h`, state for state and transition for transition [paper; tested for `h ≤ 2`].
+ · **DESC-GF.** `desc_gf(t, u, bounds)` runs three phases and returns the first decision: (1) **GF-root** — the GF
+   ladder on the ORIGINAL pair (no head normalisation, no reduct steps); (2) **G0** — exactly DESC-G0's search
+   (`stage449_desc._Search`, imported unmodified, same pass loop); (3) **GF** — the same descent with leaf separator
+   "G0, else the GF ladder" at every node. Every `separated` is re-checked by `check` on the original pair;
+   `convertible` only via a replayed common reduct; otherwise `undecided(bounds hit)`. `desc_gf_dovetail(t, u)` runs
+   `desc_gf(t, u, bounds_for(B))` for `B = 1, 2, …`, with Stage 449's `bounds_for` plus GF caps (rungs `6 + 2B`,
+   states `10000·2^B`, transitions `400000·2^B`, configurations `2000000·2^B`), every bound strictly increasing in `B`.
+   Certificates are Stage 449's JSON format and re-check with `stage449_desc.recheck`.
+ · **C36-GF, registered — a CONJECTURE.** For every non-convertible pair `(t, u)` of S-terms,
+   `desc_gf_dovetail(t, u)` halts with `separated`; equivalently, there is a `B` with
+   `desc_gf(t, u, bounds_for(B)) = separated`.
+ · **C36 ⟹ C36-GF (paper, by construction).** Phase 2 of `desc_gf` at `bounds_for(B)` is DESC-G0's search at the
+   same bounds, so `desc_gf(t, u, b) = separated` whenever `desc_g0(t, u, b) = separated` (phase 1 can only decide
+   earlier, and on a non-convertible pair no phase can return `convertible`). Hence the dovetail separates at the same
+   round or an earlier one. Argument in the module header; measured on every Stage 449 set (below).
+ · **C36-GF ⟹ C33′ (paper).** As for C36 (Stage 449): a `separated` verdict carries reduction sequences (empty for
+   GF-root) and a root automaton accepted by `check`, which tests exactly the hypotheses of the kernel-checked
+   `not_joinable_of_cert`; the link is the Python checker's faithfulness to TreeAut.lean, not formalised. With C33′'s
+   consequence (Stage 447), C36-GF would make convertibility in CL(S) decidable (dovetail ∥ common-reduct search). So
+   C36 ⟹ C36-GF ⟹ C33′; C36-GF is the weaker, better-supported target.
+ · **C36 (DESC-G0) SUPERSEDED by C36-GF — not refuted.** C36 remains an open conjecture, but it is no longer the
+   registered target: C36-GF is implied by it and has strictly better evidence. The 32 INF-different twin contexts
+   remain undecided by DESC-G0 at every bound tried (pressure on C36 itself), and are **no longer counter-evidence to
+   the refined form**: all 32 are separated by C36-GF's procedure at round 1.
+ · **C37, registered — a CONJECTURE.** On twin contexts `C[τ₁]` vs `C[τ₂]` (`(τ₁, τ₂)` a twin pair, Stage 442), GF on
+   the original pair (the generic watch rule, some rung of the ladder, some caps) separates **iff** the INFs of
+   `C[τ₁]` and `C[τ₂]` differ (G7 exposure). Evidence [M], P1 twin contexts ≤ 7 leaves only: O17 found 0
+   counterexamples in the 12,705 contexts G7 decided (all 10,891 G7-exposed separated, none of the 1,814 convertible —
+   577 certified-convertible, 1,237 no-unapplied-twin — separated); Stage 450 reproduces both deterministically at
+   round 1. The "⟸" direction would make GF complete on twin contexts; "⟹" says an INF-equal twin context is never
+   GF-separated (candidate 1 shows GF does separate INF-equal non-convertible pairs in general, so "⟹" is a twin-specific
+   claim). The 3 G7 hnf-or-nf contexts GF separates (`S (C[Y])`, `C` exposed) are consistent with it.
+ · **Materiality / prior art.** C36-GF: material — it implies C33′ and hence decidability of convertibility in CL(S)
+   (RTA #97). C37: low on its own (it does not bear on RTA #97 beyond twin contexts); it is the sharpest description of
+   what GF measures. Prior art: not checked beyond the BEKW 2017 survey (RTA #97 open there).
+ · **SUPPORT [M]** (`probes/stage450_gf.out`; lefford, `poolguard.Pool`, ≤ 32 workers, nothing left running):
+   - **The Stage 449 residue** (all 772 rows of `prototypes/stage449/undecided_open.txt`), dovetail to round 2:
+
+     | group (Stage 449 tag) | rows | sep. r1 | sep. r2 | undecided after r2 | status |
+     |---|---|---|---|---|---|
+     | refuted12 L2 hnf-vs-explode | 327 | 294 | 33 | 0 | non-conv. (now certified) |
+     | refuted12 explode-vs-explode | 41 | 22 | 2 | 17 (H2) | non-conv. modulo Stage 413's heuristic |
+     | ctx7 G7-exposed (the 32) | 32 | **32** | 0 | 0 | non-conv. (INFs differ) |
+     | ctx7 G7-budget | 59 | 0 | 0 | 59 (H2) | unknown |
+     | ctx7 G7 hnf-or-nf | 313 | 3 | 0 | 310 (H2) | unknown |
+     | **total** | **772** | **351** | **35** | **386** | |
+
+     Every separation is GF-root (GF on the original pair; round 1 = O17's 316 + 32 + 3 exactly, states median 48,
+     max 128; round 2 adds 35 with larger GF caps, not more rungs). The 351 Stage 413 pairs separated are now
+     non-convertible by checked certificate, not modulo Stage 413's 300-head-step heuristic. **No H1 row remains:**
+     every hnf-vs-blow-up pair separates. **The 386 left are all H2** — at every failing node of the last round's
+     phase-G0 search both sides' head normalisation passes `max_term`: 17 Stage 413 pairs (inf-differs@7 / @8,
+     11 / 12 leaves) non-convertible only modulo Stage 413's 300-head-step heuristic, and 369 twin contexts of unknown
+     convertibility (59 G7-budget, 310 hnf-or-nf). They are undecided **at rounds ≤ 2 only** (round 3 was started and
+     stopped: no row finished in ~25 min).
+   - **Containment, measured on every Stage 449 set:** each of Stage 449's separations is separated again at the same
+     or an earlier round, 0 lost — Stage 447 sets 591 / 591, refuted12 13,675 / 13,675 (26 at round 2), ctx7
+     16,798 / 16,798, `F(k, b)` 344 / 352 run and certified. The other 8 (`b = 10`, `k = 25..32`) were stopped in
+     round 4 (> 3.5 h) and are **uncertified in this census**; they are contained by construction (phase G0 of round 7
+     is Stage 449's round 7, which separated them). Phase GF separates `F(k, b)`, `b ≥ 5`, 1–4 rounds earlier than
+     DESC-G0.
+   - **New separations:** refuted12 +351, ctx7 +35 (the 32 + 3 hnf-or-nf); all 11,735 O17 separations reproduced at
+     round 1 (the deterministic 4M-configuration cap loses none of O17's clock-bounded ones).
+   - **0 false separations on 3,255 known-convertible controls** (ctrl 388, joinedctrl 150, 40 non-separated Stage 447
+     twins, 2,124 ctx7 P1:applied, O17's 577 + 1,237 + 6 + 450 lists); 398 convertible, 2,857 undecided.
+   - **32,550 certificates re-checked** on lefford in a fresh process, all accepted; the 61 round-2 separations
+     committed (`prototypes/stage450/round2_certs.jsonl`) and re-checked locally, 61 / 61.
+   - **Cost.** DESC-GF is much slower than DESC-G0: at every round before the deciding one, phase GF runs the ladder at
+     every node. Residue round 2: median 275 s, max 10,040 s per undecided row (round 1: median 72 s); `F(k, b)`,
+     `b = 9, 10`: 1–2.3 h for a single round 3 (DESC-G0: ≤ 22.6 s per pair at its round 7). Verdict containment holds;
+     cost containment does not.
+ · **Reading (conjectural).** GF removes the obstruction Stage 449 named for DESC-G0: on the original pair it follows
+   no head reducts, so head-normalisation blow-up is irrelevant to it, and the H1 regime (hnf vs blow-up) is gone from
+   the residue. C36-GF's remaining pressure is the **H2 regime** (both sides' head normalisation blows up and GF at the
+   root does not separate). The **17 Stage 413 pairs are the sharpest** — non-convertible modulo a heuristic and
+   resisting both G0 descent and GF at rounds ≤ 2; the 369 twin contexts are of unknown status (if convertible, they are
+   not evidence either way). DESC-G0 and GF are complementary (GF weak on counter families `F(j, b)`, `F(k, b)`; G0
+   descent strong there), which is why C36-GF is stated on their combination.
+ · Scope: **kernel-checked** — nothing new; **paper** — C36 ⟹ C36-GF (by construction), C36-GF ⟹ C33′ (given the
+   checker), GF termination and `W = ∅` ⟹ `G_h`; **conjectural** — C36-GF, C37, the reading above; **[M]** — the
+   census, containment, controls, certificates, the 386-pair residue. C33, C33′, C35, C36, C36-GF, C37 CONJECTURES;
+   C31 open; RTA #97 OPEN. Next-stage queue (2026-12-05, replaces Stage 449's): the 17 Stage 413 H2 pairs — settle
+   head-divergence of both sides (a regular `NoHnf` invariant, e.g. Stage 437 templates) or decide them by a richer α
+   (an engine / template flag); decide the 369 twin contexts' convertibility (G7 at larger budget); a cheaper dovetail
+   schedule (phase GF only after phase G0 of the same round fails, or capped node-GF); period / threshold widening in α
+   for counter families; C37 at 8 leaves and other twin pairs; a smaller Lean certificate for candidate 1 (GF:
+   32 states, 99 transitions vs `autK4`'s 83 / 372) and one of the 32 kernel-checked. Notes §43.

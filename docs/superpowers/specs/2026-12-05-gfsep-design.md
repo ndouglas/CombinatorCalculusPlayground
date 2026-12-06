@@ -1,6 +1,6 @@
 # Stage 450: GF, the exposure-tracking separator — DESC-GF and a refined C36 (design)
 
-Status: design (branch `gfsep` on `main` f2fb47a). Written by the controller under the Stage 433 autonomy ruling and the
+Status: implemented (branch `gfsep` on `main` f2fb47a; probe 3f8c073, e428b73; census 7083983, 934bba0; C36-GF registered as a conjecture, C36 superseded (not refuted), C37 registered; residue 772 → 386, all H2; write-up notes §43). Written by the controller under the Stage 433 autonomy ruling and the
 user's standing instructions ("always merge when done"). Source: the O17 reconnaissance
 (`docs/rta97-o17-recon-2026-12-05.md`, "The abstraction, stated precisely (GF)"; scripts under
 `probes/prototypes/stage450/`). Figures are Python-only scratch.

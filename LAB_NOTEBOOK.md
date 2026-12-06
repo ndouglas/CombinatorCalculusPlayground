@@ -10116,3 +10116,36 @@ separation stands; `stage425_pairs16w40_4m.out`).
   law; a smaller Lean certificate for candidate 1.
 - Commits (`descg0`): `98c5067` design; `000924e`, `f2681f3` Task 1; `6a223fd`, `a609b7a` Task 2; write-up (this
   entry).
+
+## 2026-12-05 — Stage 450: GF, the exposure-tracking separator; DESC-GF; C36-GF and C37 registered, C36 superseded (no new Lean)
+
+- Design `docs/superpowers/specs/2026-12-05-gfsep-design.md`; the O17 reconnaissance committed
+  (`docs/rta97-o17-recon-2026-12-05.md`; scripts under `probes/prototypes/stage450/`, Python-only scratch). Branch
+  `gfsep` on `main` f2fb47a. Why: Stage 449's C36 had 772 undecided pairs against it, the sharpest 32 twin contexts
+  known to be non-convertible (INFs differ) whose head normalisation blows up. O17 found GF — `G_h` × exact tags on
+  watched NFs × "which watched NFs occur unapplied" flags — which separates all 32 on the ORIGINAL pair.
+- Task 1 (probe): `probes/stage450_gf.py` + `probes/test_stage450_gf.py` — GF with deterministic caps (states,
+  transitions, S-configurations; O17's 10 s clock removed), the generic watch rule, the `(h, K)` ladder, `desc_gf`,
+  `desc_gf_dovetail`, Stage 449's certificate format and `recheck`. Empty watch set = `G_h` exactly (tested).
+  Review: Important — a GF leaf that failed to lift could end a branch DESC-G0 would have completed, so DESC-GF did
+  not contain DESC-G0; fixed by the three-phase `desc_gf` (GF-root; exactly DESC-G0; the descent with "G0, else GF"),
+  containment by construction, plus a containment test. 34 tests.
+- Task 2 (census, lefford, `poolguard.Pool`, ≤ 32 workers, nothing left running): `probes/stage450_census.py`,
+  `probes/stage450_gf.out`. The 772-pair residue: 351 separated at round 1 (= O17's 316 + 32 + 3), 35 more at round 2,
+  all GF-root; 386 left, all H2 (17 Stage 413 pairs, 369 twin contexts of unknown status), rounds ≤ 2 only. Every
+  Stage 449 separation kept at the same or an earlier round (8 `F(k, b)` rows `b = 10`, `k ≥ 25` stopped in round 4,
+  contained on paper); 0 false separations on 3,255 controls; 32,550 certificates re-checked. Cost: phase GF at every
+  node makes rounds ≥ 3 prohibitive (residue round 2 median 275 s / row; `F(k, b)` `b = 9, 10` 1–2.3 h per round 3).
+  Review: approved; two `.out` wording fixes (934bba0).
+- Task 3 (write-up): CONJECTURES (Stage 450 entry: **C36-GF** registered, C36 ⟹ C36-GF ⟹ C33′ paper; **C36
+  SUPERSEDED, not refuted**; **C37** registered; forward pointer in the Stage 449 entry), notes §43 (pointer at the end
+  of §42), STATUS, spec Status, `probes/prototypes/stage450/README.md`.
+- Wording: C36-GF and C37 are CONJECTURES; the census, containment, controls and certificates are Python-only scratch;
+  containment and both implications are paper. The 351 Stage 413 pairs now separated are non-convertible by checked
+  certificate; the 17 left are non-convertible only modulo Stage 413's 300-head-step heuristic. C33, C33′, C35, C36,
+  C36-GF, C37 CONJECTURES; RTA #97 OPEN; C31 open.
+- Queue (replaces Stage 449's): the 17 H2 Stage 413 pairs (`NoHnf` by templates, or an engine flag in α); the 369
+  twin contexts' convertibility; a cheaper DESC-GF schedule; period / threshold widening for counter families; C37 at
+  8 leaves; a smaller Lean certificate for candidate 1 (GF, 32 states) and one of the 32 kernel-checked.
+- Commits (`gfsep`): `995af68` design + O17; `3f8c073`, `e428b73` Task 1; `7083983`, `934bba0` Task 2; write-up (this
+  entry).
