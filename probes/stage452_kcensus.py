@@ -373,12 +373,19 @@ def table(paths):
         w('  %-6s %2d %2d  %s' % (y, len(rs), sum(map(decided, rs)), ' '.join(
             '%s:%s' % (_st(r), r['fast_K'] if decided(r) else '-') for r in rs)))
     w('')
-    w('(U) rows NOT decided within the budget (all %d listed): y, n, p, states, verdict, rounds finished, guard (s)'
+    w('(U) rows NOT decided within the budget (all %d listed): y, n, p, states, verdict, rounds finished, guard (s),'
       % len(und))
+    w('    run; a not-run row was stopped by its guard in an earlier run (shown) and not reached by the retry run 5')
     w('-' * 118)
+    prev = {}                                            # the latest superseded (budget-stop) record of each row
+    for o in old:
+        prev[(o['set'], o['i'])] = o
     for r in und:
-        w('  %-6s n=%-2d p=%d %s  %-40s rounds %s  guard %s  run %s' % (
-            r['y'], r['n'], r['p'], _st(r), r['verdict'], r['fast_round'], r.get('guard', '-'), r['run']))
+        o = prev.get((r['set'], r['i']))
+        was = '' if o is None else '  (before: %s, rounds %s, guard %s, run %s)' % (
+            o['verdict'], o['fast_round'], o.get('guard', '-'), o['run'])
+        w('  %-6s n=%-2d p=%d %s  %-40s rounds %s  guard %s  run %s%s' % (
+            r['y'], r['n'], r['p'], _st(r), r['verdict'], r['fast_round'], r.get('guard', '-'), r['run'], was))
     if not und:
         w('  (none)')
     w('')
