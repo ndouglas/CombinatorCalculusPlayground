@@ -1,0 +1,128 @@
+Stage 450, Task 2: the DESC-GF census on lefford (2026-12-05)
+=================================================================
+
+Procedure: probes/stage450_gf.py (desc_gf, desc_gf_dovetail / bounds_for(B)); driver probes/stage450_census.py
+(the dovetail unrolled per row so every round's label / deciding phase is kept in 'history'). Server: lefford
+(Linux, Python 3.11), FRESH workspace ~/ccp/s450/ (probes/ rsynced from branch gfsep; outputs ~/ccp/s450/out/*.jsonl,
+*.log). Pools: poolguard.Pool, <= 32 workers in total (one pool of 32, or two concurrent pools of 16), mem_cap
+3.5 GB / worker, nice 10; no memory cap tripped. Nothing left running (pgrep -fa s450 / stage450: empty).
+
+Bounds. "round B" = desc_gf(bounds_for(B)) = stage449_desc.bounds_for(B) (max_depth 4B, head_steps 1500*2^B,
+max_term 2500*2^B, max_states 2000*2^B, max_trans 20000*2^B, max_configs 500000*2^B, max_nodes 20*2^B,
+split_max 4^(B+2)) plus GF caps gf_rungs 6+2B, gf_max_states 10000*2^B, gf_max_trans 400000*2^B,
+gf_max_configs 2000000*2^B. "--dovetail R" = rounds 1..R, stopping at the first separated / convertible round.
+Phases of one round (stats.phase): GF-root (GF ladder on the original pair), G0 (exactly DESC-G0), GF (the descent
+with "G0, else GF" at every node). No verdict depends on time.
+
+Certificates. Every separated / convertible record was re-checked in the worker ('checked': true for all) and again
+on lefford in a fresh single process by `python3 stage450_gf.py recheck FILE` (bound to the input-set row):
+351 (residue r1) + 35 (residue r2) + 1 + 80 + 5 + 318 + 108 + 80 + 306 + 97 (Stage 447 sets) + 13,965 (refuted12)
++ 26 (refuted12 lagging, r2) + 16,834 (ctx7) + 344 (fkb) = 32,550 certificates, ALL ACCEPTED, 0 rejected
+(peak 1.36 GB, ctx7). The 61 round-2 separations (residue + refuted12 lagging) are committed with their inputs
+(prototypes/stage450/round2_certs.jsonl, u_res.txt, lag_r12.txt) and were re-checked locally: 61 / 61 (53 s, 39 MB).
+
+Anatomy of an undecided row (stage450_census.anatomy; classification only): one instrumented run of phase G0's
+search at the LAST round's bounds, recording every node where the leaf separator was tried and the node failed:
+H1 = some failing node has one side with an hnf and the other's head normalisation past max_term; H2 = otherwise
+some failing node with BOTH sides past max_term; other = neither (depth / node / head_steps-only failures).
+
+(1) HEADLINE: the Stage 449 residue (all 772 rows of prototypes/stage449/undecided_open.txt)
+--------------------------------------------------------------------------------------------
+Round 1, all 772 (32 workers, 2,341 s wall, 43,010 s summed); round 2 on the 421 undecided
+(prototypes/stage450/u_res.txt; --dovetail 2, i.e. rounds 1-2 re-run; 16 workers, 21,133 s wall, 272,033 s summed).
+A --dovetail 3 pass on the 421 was started first and stopped by PID after ~25 min with no row complete; in the
+--dovetail 2 pass an undecided row's round 2 took median 275 s, max 10,040 s (round 1: median 72 s, max 816 s), and
+round 3's phase GF runs up to 12 rungs x 16M configurations at each of up to 160 nodes. So max_round = 2 here.
+
+| group (Stage 449 label)       | rows | sep. r1 | sep. r2 | undecided after r2 | kind after r2   | status             |
+|-------------------------------|------|---------|---------|--------------------|-----------------|--------------------|
+| refuted12 L2 hnf-vs-explode   |  327 |     294 |      33 |  0                 | -               | non-conv. (St 413) |
+| refuted12 explode-vs-explode  |   41 |      22 |       2 | 17                 | H2 17           | non-conv. (St 413) |
+| ctx7 G7-exposed               |   32 |  **32** |       0 |  0                 | -               | non-conv. (INF)    |
+| ctx7 G7-budget                |   59 |       0 |       0 | 59                 | H2 59           | unknown            |
+| ctx7 G7 hnf-or-nf (unapplied) |  313 |       3 |       0 | 310                | H2 310          | unknown            |
+| total                         |  772 |     351 |      35 | 386                | H2 386, H1 0    |                    |
+Every separation is GF-root (GF on the ORIGINAL pair): round 1 leaf levels GF0 302 / GF1 44 / GF2 4 / GF3 1, states
+median 48, max 128; round 2 all GF0 (more GF configurations/states, not more rungs), states median 87, max 205.
+(Group = Stage 449's failing-node tag.) Round-1 anatomy of the 421: H1 28 (refuted12 L2 rows; ALL 28 separate at
+round 2), H2 393 (5 more Stage 449 L2 rows are H2 at round-1 bounds, i.e. both sides past max_term = 5,000; they and
+2 explode-vs-explode rows also separate at round 2). After round 2 NO H1 row remains: the 386 still undecided are all H2 (explode-vs-explode at every failing node; last-round
+bounds hit: max_depth, max_term, gf_rungs, mostly max_nodes, 31 also gf_configs).
+Rows (refuted12): the 17 left are inf-differs@7 (7) and inf-differs@8 (10), 11/12 leaves; by Stage 413 label the 35
+round-2 separations are 'refuted' 28 and inf-differs@5 7.
+Comparison with O17 (generic GF on original pairs, 10 s clock, 8 rungs): 351 = O17's 316 + 32 + 3 exactly; DESC-GF
+round 2 adds 35 that O17 did not separate. The still-undecided list: prototypes/stage450/undecided_open.txt (386 rows,
+Stage 449 format; label = Stage 449 label + src row, v450 = verdict after the dovetail, r = max_round, kind, failing
+node counts).
+
+(2) The Stage 449 sets: containment and new separations
+-------------------------------------------------------
+Matched to Stage 449's records (~/ccp/s449/out) by (t, u) (stage450_census.py compare). A Stage 449 fixed-bounds
+separation has no round; stage449_desc.Bounds() <= bounds_for(3) componentwise, so it is checked within rounds <= 3.
+| set               | rows   | St 449 sep. | still sep. | lost | later round | new sep. | DESC-GF verdicts                         | rounds run |
+|-------------------|--------|-------------|------------|------|-------------|----------|------------------------------------------|------------|
+| cand              |      1 |           1 |          1 | 0    | -           | 0        | sep 1 (GF-root)                          | <= 3       |
+| saw               |     80 |          80 |         80 | 0    | -           | 0        | sep 80 (GF-root)                         | <= 3       |
+| sawbig            |      5 |           5 |          5 | 0    | -           | 0        | sep 5 (GF-root)                          | <= 3       |
+| refuted           |    318 |         318 |        318 | 0    | -           | 0        | sep 318 (GF-root 292, G0 26)             | <= 3       |
+| twins             |    147 |         107 |        107 | 0    | -           | 0        | sep 107 (GF-root), conv 1, und 39        | 1          |
+| fjb               |     80 |          80 |         80 | 0    | -           | 0        | sep 80 (G0 64, GF 8, GF-root 8)          | 1          |
+| refuted12         | 14,043 |      13,675 |     13,675 | 0    | 0 (26 at r2)| 351      | sep 14,026; und 17 (the residue rows)    | 1; 2 on 26+421 |
+| ctx7              | 19,937 |      16,798 |     16,798 | 0    | 0           | 35       | sep 16,833; conv 1; und 3,103            | 1          |
+| fkb               |    352 |         352 | 344 (+8 *) | 0    | 0           | 0        | sep 344 (G0 128, GF 184, GF-root 32)     | <= 8 (*)   |
+refuted12 detail: round 1 (16 workers, ~2,440 s wall, 33,384 s summed): 13,965 separated (GF-root 12,771, G0 1,175,
+GF 19; leaf kinds GF-root 12,771, L3-hnf 1,013, L3-div 181; states median 40, max 184), 78 undecided = the 52
+residue rows + 26 rows Stage 449 separated at its fixed bounds (depth 12) but round 1 (depth 4) does not; those 26
+(prototypes/stage450/lag_r12.txt, --dovetail 3) ALL separate at round 2 by GF-root (states median 97.5, max 143).
+ctx7 (regenerated by `stage449_census.py gen-ctx`, sha256 9e3d38f465e7918add4a1fde527f7b6e7c17e4a53aac1a4b715637b179ccc606
+= Stage 449's) round 1 (16 workers, 19,266 s wall, 305,396 s summed): every one of the 16,833 separations is GF-root
+(GF0 16,814, GF1 17, GF3 2; states median 40, max 206); all 16,798 Stage 449 separations at round 1 (no lagging row);
+the 35 new = the 32 G7-exposed + 3 hnf-or-nf of (1). Undecided 3,103 = 2,123 P1:applied (convertible, Twins.lean)
++ 980 P1:unapplied = the 369 residue rows of (1) (59 G7-budget, 310 hnf-or-nf) + 577 G7 certified-convertible
++ 6 NOT-EXPOSED (certified convertible) + 28 hnf-or-nf that Stage 449 found convertible at its larger fixed bounds;
+anatomy H2 2,948, other 155; 1 convertible (Stage 449: 155 at its larger fixed bounds).
+fkb (F(k, b) vs F(0, b), b <= 10, k <= 32; --dovetail 8): 344 of 352 separated and checked (rows 0-343 in a re-run,
+16 workers, 7,021 s wall, 89,521 s summed; leaf kinds L3-hnf 312, GF-root 32; states median 157, max 541), every one
+at the same or an EARLIER round than Stage 449's DESC-G0 dovetail:
+| b                 | 0       | 1-4     | 5       | 6-8     | 9                  | 10                             |
+| DESC-GF round     | 1       | 1       | 1       | 2       | 3 (26), 2 (6)      | 4 (18), 3 (2), 2 (4); 8 not run out |
+| deciding phase    | GF-root | G0      | GF      | GF      | GF                 | GF                             |
+| Stage 449 round   | 1       | 1       | 2       | 3-5     | 6                  | 7                              |
+Phase GF (GF at the descent's nodes, leaf level GF0 / GF2) separates b >= 5 earlier than DESC-G0 does.
+(*) b = 10, k = 25..32 (rows 344-351): rounds 1-3 undecided (round 3 alone 5,600-11,500 s per row), round 4 still
+running after 3.5 h when the run was stopped by PID (no record kept; the first fkb run writes its records only at
+the end, hence the re-run of rows 0-343). Stage 449 separates them at round 7 and, by the containment of DESC-G0 in
+DESC-GF (phase G0 of round 7 is desc_g0 at bounds_for(7)), DESC-GF separates them by round 7 -- on paper, not run
+here: the cost of rounds 4-6's phase GF is prohibitive.
+
+(3) Controls: 0 false separations
+---------------------------------
+| control (known convertible)                                    | pairs | separated | convertible | undecided |
+|----------------------------------------------------------------|-------|-----------|-------------|-----------|
+| Stage 447 ctrl                                                 |   388 |     **0** |         306 |  82 (H2 73, other 9) |
+| Stage 447 joinedctrl                                           |   150 |     **0** |          97 |  53 (H2) |
+| Stage 447 twins not separated (applied P1-P4; S Y S S / S Y Y S) |  40 |     **0** |           1 |  39 |
+| ctx7 P1:applied (Twins.lean twin_fill_joinable)                | 2,124 |     **0** |           1 | 2,123 |
+| ctx7 G7 certified-convertible / no-unapplied-twin / NOT-EXPOSED (O17's lists) | 577 / 1,237 / 6 | **0 / 0 / 0** | | |
+| O17's 450 applied-hole contexts <= 6 leaves (all inside ctx7)  |   450 |     **0** |             |           |
+| union                                                          | 3,255 |     **0** |         398 | 2,857 |
+(The controls ran at round 1 (ctrl, joinedctrl, twins, ctx7); a convertible pair can only ever be undecided or
+convertible, since every separation is certificate-checked.)
+
+(4) O17's separations that round 1 does not separate
+----------------------------------------------------
+O17's gg_all.jsonl (generic GF, 8 rungs, 10 s clock; 11,735 separations) matched by normalised (t, u):
+O17 separations matched: 11,735 of 11,735 (all O17 sets are inside the census); NOT separated at round 1: 0.
+(For fkb, O17's 32 = the b = 0 rows, all GF-root at round 1.)
+So the deterministic 4M-configuration cap (round 1) loses none of O17's clock-bounded separations on these sets.
+
+What remains undecided (not known convertible), by kind
+--------------------------------------------------------
+386 pairs, all from the Stage 449 residue, all H2 (both sides' head normalisation blows up at every failing node):
+17 refuted12 (inf-differs@7 / @8, 11/12 leaves; non-convertible modulo Stage 413's caps), 59 ctx7 G7-budget and 310
+ctx7 G7 hnf-or-nf (status unknown). H1 (hnf vs blow-up): 0 -- every H1 row of Stage 449's residue is separated (327 L2
+rows: 294 at round 1, 33 at round 2). Other: 0.
+Reading: DESC-GF separates everything Stage 449 separated (same or earlier round), plus 386 of the 772 residue pairs
+(including all 32 INF-different twin contexts and every hnf-vs-explode pair); no control is separated. The remaining
+obstruction is explode-vs-explode pairs of unknown status (369) and 17 Stage 413 pairs; rounds >= 3 were not run on them
+(cost: > 30 min per row per round).
