@@ -13,11 +13,13 @@
 #   byte for byte.
 # * `q19_rows()`: the 29 Q19 rows that DESC-GF (with the Stage 451 joiner) left undecided at round 1 and separated at
 #   round 2 (prototypes/stage452/q19_r1.jsonl.gz, q19n_r1.jsonl.gz), as indices into the regression set.
+# * `run_rows(SET, OUT, idx, B)`: stage452_fast.desc_gf_lift at stage450_gf.bounds_for(B), fn_K = fast_K(B), on the
+#   given rows (NO fast pass: the point is the descent); JSONL records with the verdict, the phase that decided, the
+#   root certificate's level string (e.g. 'shape^argGF0.3'), the path (with 'fn' rungs) and stage452_fast.recheck.
 # * CLI (from probes/):
-#     sample OUT_TXT OUT_REF       write the sample set file and its reference records
-#     q19 OUT                      desc_gf_lift at round-1 bounds on the 29 rows (JSONL)
-#     census SET OUT I...          desc_gf_lift at round-1 bounds on rows I of SET (JSONL)
-#     report OUT Q19.jsonl CENSUS.jsonl...   the stage452_lift.out tables
+#     sample OUT_TXT OUT_REF            write the sample set file and its reference records
+#     q19 OUT [--round B]               run_rows on the 29 Q19 rows of the regression set
+#     rows SET OUT I... [--round B]     run_rows on rows I of SET
 #
 # Memory: single process; run under memguard.sh 3000 timeout 900.
 import gzip
@@ -108,11 +110,48 @@ def q19_rows():
     return idx
 
 
+# --- measurement ------------------------------------------------------------------------------------------------------
+def run_rows(setname, outp, idx, B=1):
+    """desc_gf_lift(t, u, stage450_gf.bounds_for(B), fast_K(B)) on rows idx of SET (no fast pass: the point is the
+    descent); one JSONL record per row, appended"""
+    rows = P.read_set(setname)
+    with open(outp, 'a') as f:
+        for i in idx:
+            a, b, lab = rows[i]
+            t, u = P.parse(a), P.parse(b)
+            t0 = time.time()
+            r = F.desc_gf_lift(t, u, G.bounds_for(B), F.fast_K(B))
+            st = r.stats
+            rec = {'set': os.path.relpath(setname, HERE), 'i': i, 'label': lab, 'round': B, 'verdict': r.label(),
+                   'phase': st.get('phase'), 'root_level': st.get('root_level'), 'leaf_level': st.get('leaf_level'),
+                   'leaf_kind': st.get('leaf_kind'), 'gf_lifts': st.get('gf_lifts'),
+                   'lift_rejected': st.get('lift_rejected'), 'states': st.get('states'),
+                   'size': [P.size(t), P.size(u)]}
+            if r.cert is not None:
+                js = r.cert.to_json()
+                rec['format'] = json.loads(js)['format']
+                rec['path'] = [[e['op'], e['comp']] + ([e['fn']] if 'fn' in e else []) for e in r.cert.path]
+                rec['checked'] = F.recheck(js, t, u)
+            rec['sec'] = round(time.time() - t0, 2)            # reported only; no verdict depends on it
+            f.write(json.dumps(rec, sort_keys=True) + '\n')
+            f.flush()
+            print(i, lab, rec['verdict'], rec['phase'], rec['root_level'], rec['sec'], flush=True)
+
+
 def main(argv):
+    B = 1
+    if '--round' in argv:
+        k = argv.index('--round')
+        B = int(argv[k + 1])
+        argv = argv[:k] + argv[k + 2:]
     if argv and argv[0] == 'sample' and len(argv) == 3:
         write_ref(argv[1], argv[2])
+    elif argv and argv[0] == 'q19' and len(argv) == 2:
+        run_rows(REGRESS, argv[1], q19_rows(), B)
+    elif argv and argv[0] == 'rows' and len(argv) >= 4:
+        run_rows(argv[1], argv[2], [int(x) for x in argv[3:]], B)
     else:
-        raise SystemExit('usage: sample OUT_TXT OUT_REF')
+        raise SystemExit('usage: sample OUT_TXT OUT_REF | q19 OUT | rows SET OUT I... [--round B]')
 
 
 if __name__ == '__main__':
