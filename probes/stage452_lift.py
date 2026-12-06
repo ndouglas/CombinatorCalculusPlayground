@@ -20,6 +20,7 @@
 #     sample OUT_TXT OUT_REF            write the sample set file and its reference records
 #     q19 OUT [--round B]               run_rows on the 29 Q19 rows of the regression set
 #     rows SET OUT I... [--round B]     run_rows on rows I of SET
+#     report OUT Q19.jsonl CENSUS.jsonl... [NOTES.notes]   the stage452_lift.out text
 #
 # Memory: single process; run under memguard.sh 3000 timeout 900.
 import gzip
@@ -138,6 +139,50 @@ def run_rows(setname, outp, idx, B=1):
             print(i, lab, rec['verdict'], rec['phase'], rec['root_level'], rec['sec'], flush=True)
 
 
+def _load(path):
+    return [json.loads(x) for x in open(path) if x.strip()]
+
+
+def report(q19_path, census_paths, notes=()):
+    """the stage452_lift.out text"""
+    from collections import Counter
+    L = ['Stage 452, Task 3: lift_arg with a GF function part -- stage452_fast.desc_gf_lift at round-1 bounds '
+         '(stage450_gf.bounds_for(1), fn_K = fast_K(1) = 6), NO fast pass',
+         '=' * 118]
+    q = _load(q19_path)
+    sep = [r for r in q if r['verdict'] == 'separated']
+    desc = [r for r in sep if r['phase'] in ('G0L', 'GFL')]
+    L.append('(Q) the 29 Q19 rows (regression set; undecided by DESC-GF + joiner at round 1, separated at round 2 by '
+             'GF-root (0, 3))')
+    L.append('  rows %d   separated %d   by the descent (phase G0L/GFL) %d   certificate rechecked %d' % (
+        len(q), len(sep), len(desc), sum(r.get('checked') is True for r in sep)))
+    L.append('  phase: %s' % ', '.join('%s %d' % kv for kv in sorted(Counter(r['phase'] for r in q).items())))
+    L.append('  root level: %s' % ', '.join('%s %d' % kv for kv in sorted(
+        Counter(r['root_level'] for r in sep).items())))
+    L.append('  certificate format: %s' % ', '.join('%s %d' % kv for kv in sorted(
+        Counter(r.get('format') for r in sep).items())))
+    L.append('  sec: total %.1f, max %.1f (reported only)' % (sum(r['sec'] for r in q), max(r['sec'] for r in q)))
+    L.append('  %-5s %-100s %-10s %-5s %s' % ('i', 'label', 'verdict', 'phase', 'root level / path'))
+    for r in q:
+        L.append('  %-5d %-100s %-10s %-5s %s %s' % (r['i'], r['label'][:100], r['verdict'][:10], r['phase'],
+                                                     r['root_level'], r.get('path')))
+    L.append('')
+    L.append('(C) Task 2 census rows undecided by the fast lane (stage452_kcensus.out: undecided(fast_K,fast_caps) at '
+             'R = 4), desc_gf_lift at round 1')
+    c = [r for path in census_paths for r in _load(path)]
+    L.append('  rows %d   verdicts: %s' % (len(c), ', '.join('%s %d' % kv for kv in sorted(
+        Counter(r['verdict'] for r in c).items()))))
+    L.append('  newly decided by the lift phases (G0L/GFL): %d   rows where a lift was attempted and rejected by '
+             'the default (lift phases ran): %d' % (sum(r['phase'] in ('G0L', 'GFL') and r['verdict'] == 'separated'
+                                                      for r in c), sum(bool(r.get('lift_rejected')) or
+                                                                       r['phase'] in ('G0L', 'GFL') for r in c)))
+    for r in c:
+        L.append('  %-38s %-5d %-62s %-6s %-6s %s %s' % (r['set'], r['i'], r['label'][:62], r['phase'],
+                                                         r.get('root_level'), r['verdict'], r['sec']))
+    L += [''] + list(notes)
+    return '\n'.join(L) + '\n'
+
+
 def main(argv):
     B = 1
     if '--round' in argv:
@@ -150,8 +195,14 @@ def main(argv):
         run_rows(REGRESS, argv[1], q19_rows(), B)
     elif argv and argv[0] == 'rows' and len(argv) >= 4:
         run_rows(argv[1], argv[2], [int(x) for x in argv[3:]], B)
+    elif argv and argv[0] == 'report' and len(argv) >= 4:
+        notes = open(argv[-1]).read().splitlines() if argv[-1].endswith('.notes') else ()
+        paths = argv[3:-1] if notes else argv[3:]
+        with open(argv[1], 'w') as f:
+            f.write(report(argv[2], paths, notes))
     else:
-        raise SystemExit('usage: sample OUT_TXT OUT_REF | q19 OUT | rows SET OUT I... [--round B]')
+        raise SystemExit('usage: sample OUT_TXT OUT_REF | q19 OUT | rows SET OUT I... [--round B] | '
+                         'report OUT Q19 CENSUS... [NOTES.notes]')
 
 
 if __name__ == '__main__':
