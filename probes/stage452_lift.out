@@ -1,0 +1,98 @@
+Stage 452, Task 3: lift_arg with a GF function part -- stage452_fast.desc_gf_lift at round-1 bounds (stage450_gf.bounds_for(1), fn_K = fast_K(1) = 6), NO fast pass
+======================================================================================================================
+(Q) the 29 Q19 rows (regression set; undecided by DESC-GF + joiner at round 1, separated at round 2 by GF-root (0, 3))
+  rows 29   separated 29   by the descent (phase G0L/GFL) 29   certificate rechecked 29
+  phase: G0L 29
+  root level: shape^argGF0.3 27, shape^argGF0.3^argGF0.3 1, shape^argGF0.3^arg^argGF0.3 1
+  certificate format: stage452-desc-lift/1 29
+  sec: total 75.3, max 6.0 (reported only)
+  i     label                                                                                                verdict    phase root level / path
+  139   E-Fpeel:0,0/0,0;S;S~SS:noHnf_F_apps+joinable_app_iff_of_noHnf+joinable_iff_nf_eq [kernel+comp]       separated  G0L   shape^argGF0.3 [['app', 1, [0, 3]]]
+  157   E-Fpeel-dup:0,0/0,0;S~SS:noHnf_F_apps+joinable_app_iff_of_noHnf+joinable_iff_nf_eq [kernel+comp]     separated  G0L   shape^argGF0.3 [['app', 1, [0, 3]]]
+  163   E-Fpeel:0,1/0,1;S;S~SS:noHnf_F_apps+joinable_app_iff_of_noHnf+joinable_iff_nf_eq [kernel+comp]       separated  G0L   shape^argGF0.3 [['app', 1, [0, 3]]]
+  181   E-Fpeel-dup:0,1/0,1;S~SS:noHnf_F_apps+joinable_app_iff_of_noHnf+joinable_iff_nf_eq [kernel+comp]     separated  G0L   shape^argGF0.3 [['app', 1, [0, 3]]]
+  272   G-nest2:S~SS:noHnf_F_apps+joinable_app_iff_of_noHnf+joinable_iff_nf_eq [kernel+comp]                 separated  G0L   shape^argGF0.3^argGF0.3 [['app', 1, [0, 3]], ['app', 1, [0, 3]]]
+  273   G-nest3:S~SS:noHnf_F_apps+noHnf_cSF+joinable_app_iff_of_noHnf+joinable_iff_nf_eq [kernel+comp]       separated  G0L   shape^argGF0.3^arg^argGF0.3 [['app', 1, [0, 3]], ['app', 1], ['app', 1, [0, 3]]]
+  282   N-peel:F00·S;S~S_S:noHnf_F_apps+joinable_app_iff_of_noHnf+joinable_iff_nf_eq [kernel+comp]           separated  G0L   shape^argGF0.3 [['app', 1, [0, 3]]]
+  283   N-peel:F00·S;S~S_(S_S):noHnf_F_apps+joinable_app_iff_of_noHnf+joinable_iff_nf_eq [kernel+comp]       separated  G0L   shape^argGF0.3 [['app', 1, [0, 3]]]
+  285   N-peel:F00·S;S~S_(S_(S_S)):noHnf_F_apps+joinable_app_iff_of_noHnf+joinable_iff_nf_eq [kernel+comp]   separated  G0L   shape^argGF0.3 [['app', 1, [0, 3]]]
+  287   N-peel:F00·S;S~S_S_(S_S):noHnf_F_apps+joinable_app_iff_of_noHnf+joinable_iff_nf_eq [kernel+comp]     separated  G0L   shape^argGF0.3 [['app', 1, [0, 3]]]
+  312   N-peel:F00·SS;S~S_S_S:noHnf_F_apps+joinable_app_iff_of_noHnf+joinable_iff_nf_eq [kernel+comp]        separated  G0L   shape^argGF0.3 [['app', 1, [0, 3]]]
+  315   N-peel:F00·SS;S~S_S_(S_S):noHnf_F_apps+joinable_app_iff_of_noHnf+joinable_iff_nf_eq [kernel+comp]    separated  G0L   shape^argGF0.3 [['app', 1, [0, 3]]]
+  316   N-peel:F00·SS;S~S_(S_S)_S:noHnf_F_apps+joinable_app_iff_of_noHnf+joinable_iff_nf_eq [kernel+comp]    separated  G0L   shape^argGF0.3 [['app', 1, [0, 3]]]
+  338   N-peel:F01·S;S~S_S:noHnf_F_apps+joinable_app_iff_of_noHnf+joinable_iff_nf_eq [kernel+comp]           separated  G0L   shape^argGF0.3 [['app', 1, [0, 3]]]
+  339   N-peel:F01·S;S~S_(S_S):noHnf_F_apps+joinable_app_iff_of_noHnf+joinable_iff_nf_eq [kernel+comp]       separated  G0L   shape^argGF0.3 [['app', 1, [0, 3]]]
+  341   N-peel:F01·S;S~S_(S_(S_S)):noHnf_F_apps+joinable_app_iff_of_noHnf+joinable_iff_nf_eq [kernel+comp]   separated  G0L   shape^argGF0.3 [['app', 1, [0, 3]]]
+  343   N-peel:F01·S;S~S_S_(S_S):noHnf_F_apps+joinable_app_iff_of_noHnf+joinable_iff_nf_eq [kernel+comp]     separated  G0L   shape^argGF0.3 [['app', 1, [0, 3]]]
+  366   N-peel:F01·SS;S~S_S:noHnf_F_apps+joinable_app_iff_of_noHnf+joinable_iff_nf_eq [kernel+comp]          separated  G0L   shape^argGF0.3 [['app', 1, [0, 3]]]
+  368   N-peel:F01·SS;S~S_S_S:noHnf_F_apps+joinable_app_iff_of_noHnf+joinable_iff_nf_eq [kernel+comp]        separated  G0L   shape^argGF0.3 [['app', 1, [0, 3]]]
+  371   N-peel:F01·SS;S~S_S_(S_S):noHnf_F_apps+joinable_app_iff_of_noHnf+joinable_iff_nf_eq [kernel+comp]    separated  G0L   shape^argGF0.3 [['app', 1, [0, 3]]]
+  372   N-peel:F01·SS;S~S_(S_S)_S:noHnf_F_apps+joinable_app_iff_of_noHnf+joinable_iff_nf_eq [kernel+comp]    separated  G0L   shape^argGF0.3 [['app', 1, [0, 3]]]
+  394   N-peel:F02·S;S~S_S:noHnf_F_apps+joinable_app_iff_of_noHnf+joinable_iff_nf_eq [kernel+comp]           separated  G0L   shape^argGF0.3 [['app', 1, [0, 3]]]
+  395   N-peel:F02·S;S~S_(S_S):noHnf_F_apps+joinable_app_iff_of_noHnf+joinable_iff_nf_eq [kernel+comp]       separated  G0L   shape^argGF0.3 [['app', 1, [0, 3]]]
+  397   N-peel:F02·S;S~S_(S_(S_S)):noHnf_F_apps+joinable_app_iff_of_noHnf+joinable_iff_nf_eq [kernel+comp]   separated  G0L   shape^argGF0.3 [['app', 1, [0, 3]]]
+  399   N-peel:F02·S;S~S_S_(S_S):noHnf_F_apps+joinable_app_iff_of_noHnf+joinable_iff_nf_eq [kernel+comp]     separated  G0L   shape^argGF0.3 [['app', 1, [0, 3]]]
+  422   N-peel:F02·SS;S~S_S:noHnf_F_apps+joinable_app_iff_of_noHnf+joinable_iff_nf_eq [kernel+comp]          separated  G0L   shape^argGF0.3 [['app', 1, [0, 3]]]
+  424   N-peel:F02·SS;S~S_S_S:noHnf_F_apps+joinable_app_iff_of_noHnf+joinable_iff_nf_eq [kernel+comp]        separated  G0L   shape^argGF0.3 [['app', 1, [0, 3]]]
+  427   N-peel:F02·SS;S~S_S_(S_S):noHnf_F_apps+joinable_app_iff_of_noHnf+joinable_iff_nf_eq [kernel+comp]    separated  G0L   shape^argGF0.3 [['app', 1, [0, 3]]]
+  428   N-peel:F02·SS;S~S_(S_S)_S:noHnf_F_apps+joinable_app_iff_of_noHnf+joinable_iff_nf_eq [kernel+comp]    separated  G0L   shape^argGF0.3 [['app', 1, [0, 3]]]
+
+(C) Task 2 census rows undecided by the fast lane (stage452_kcensus.out: undecided(fast_K,fast_caps) at R = 4), desc_gf_lift at round 1
+  rows 25   verdicts: undecided(max_depth,max_term,gf_rungs) 25
+  newly decided by the lift phases (G0L/GFL): 0   rows where a lift was attempted and rejected by the default (lift phases ran): 0
+  prototypes/stage452/engine.txt         0     K-recur:compY;s0=(1,1);n=0;p=1;1.1~0.1:saw2_no_recurrence(comp GF     None   undecided(max_depth,max_term,gf_rungs) 14.14
+  prototypes/stage452/engine.txt         30    K-recur:y00;s0=(1,1);n=0;p=1;1.1~0.1:saw2_no_recurrence(y00R,y GF     None   undecided(max_depth,max_term,gf_rungs) 9.67
+  prototypes/stage452/engine.txt         31    K-recur:y00;s0=(1,1);n=0;p=2;1.1~2.2:saw2_no_recurrence(y00R,y GF     None   undecided(max_depth,max_term,gf_rungs) 8.65
+  prototypes/stage452/engine.txt         32    K-recur:y00;s0=(1,1);n=0;p=3;1.1~1.2:saw2_no_recurrence(y00R,y GF     None   undecided(max_depth,max_term,gf_rungs) 7.88
+  prototypes/stage452/engine.txt         33    K-recur:y00;s0=(1,1);n=1;p=1;0.1~2.2:saw2_no_recurrence(y00R,y GF     None   undecided(max_depth,max_term,gf_rungs) 10.06
+  prototypes/stage452/engine.txt         34    K-recur:y00;s0=(1,1);n=1;p=2;0.1~1.2:saw2_no_recurrence(y00R,y GF     None   undecided(max_depth,max_term,gf_rungs) 12.31
+  prototypes/stage452/engine.txt         35    K-recur:y00;s0=(1,1);n=1;p=3;0.1~0.2:saw2_no_recurrence(y00R,y GF     None   undecided(max_depth,max_term,gf_rungs) 8.07
+  prototypes/stage452/engine.txt         37    K-recur:y00;s0=(1,1);n=2;p=2;2.2~0.2:saw2_no_recurrence(y00R,y GF     None   undecided(max_depth,max_term,gf_rungs) 16.52
+  prototypes/stage452/engine.txt         39    K-recur:y00;s0=(1,1);n=3;p=1;1.2~0.2:saw2_no_recurrence(y00R,y GF     None   undecided(max_depth,max_term,gf_rungs) 12.87
+  prototypes/stage452/engine.txt         60    K-recur:y02;s0=(1,1);n=0;p=1;1.1~0.1:saw2_no_recurrence(y02R,y GF     None   undecided(max_depth,max_term,gf_rungs) 7.26
+  prototypes/stage452/engine.txt         61    K-recur:y02;s0=(1,1);n=0;p=2;1.1~2.2:saw2_no_recurrence(y02R,y GF     None   undecided(max_depth,max_term,gf_rungs) 9.53
+  prototypes/stage452/engine.txt         62    K-recur:y02;s0=(1,1);n=0;p=3;1.1~1.2:saw2_no_recurrence(y02R,y GF     None   undecided(max_depth,max_term,gf_rungs) 8.07
+  prototypes/stage452/engine.txt         63    K-recur:y02;s0=(1,1);n=1;p=1;0.1~2.2:saw2_no_recurrence(y02R,y GF     None   undecided(max_depth,max_term,gf_rungs) 9.5
+  prototypes/stage452/engine.txt         64    K-recur:y02;s0=(1,1);n=1;p=2;0.1~1.2:saw2_no_recurrence(y02R,y GF     None   undecided(max_depth,max_term,gf_rungs) 10.84
+  prototypes/stage452/engine.txt         65    K-recur:y02;s0=(1,1);n=1;p=3;0.1~0.2:saw2_no_recurrence(y02R,y GF     None   undecided(max_depth,max_term,gf_rungs) 7.96
+  prototypes/stage452/engine.txt         67    K-recur:y02;s0=(1,1);n=2;p=2;2.2~0.2:saw2_no_recurrence(y02R,y GF     None   undecided(max_depth,max_term,gf_rungs) 14.35
+  prototypes/stage452/engine.txt         69    K-recur:y02;s0=(1,1);n=3;p=1;1.2~0.2:saw2_no_recurrence(y02R,y GF     None   undecided(max_depth,max_term,gf_rungs) 8.15
+  prototypes/stage452/engine.txt         90    K-recur:y04;s0=(1,1);n=0;p=1;1.1~0.1:saw2_no_recurrence(y04R,y GF     None   undecided(max_depth,max_term,gf_rungs) 14.2
+  prototypes/stage452/engine.txt         180   K-recur:y10;s0=(1,1);n=0;p=1;1.1~0.1:saw2_no_recurrence(y10R,y GF     None   undecided(max_depth,max_term,gf_rungs) 240.32
+  prototypes/stage452/engine.txt         750   K-recur:yS00;s0=(1,1);n=0;p=1;1.1~0.1:saw2_no_recurrence(yS00R GF     None   undecided(max_depth,max_term,gf_rungs) 19.27
+  prototypes/stage452/engine_ext.txt     3     K-recur:compY;s0=(1,1);n=6;p=1;2.3~1.3:saw2_no_recurrence(comp GF     None   undecided(max_depth,max_term,gf_rungs) 8.0
+  prototypes/stage452/engine_ext.txt     237   K-recur:y11;s0=(1,1);n=6;p=1;2.3~1.3:saw2_no_recurrence(y11R,y GF     None   undecided(max_depth,max_term,gf_rungs) 9.23
+  prototypes/stage452/engine_ext.txt     240   K-recur:y11;s0=(1,1);n=7;p=1;1.3~0.3:saw2_no_recurrence(y11R,y GF     None   undecided(max_depth,max_term,gf_rungs) 18.45
+  prototypes/stage452/engine_ext.txt     543   K-recur:y28;s0=(1,1);n=6;p=1;2.3~1.3:saw2_no_recurrence(y28R,y GF     None   undecided(max_depth,max_term,gf_rungs) 23.21
+  prototypes/stage452/engine_ext.txt     546   K-recur:y28;s0=(1,1);n=7;p=1;1.3~0.3:saw2_no_recurrence(y28R,y GF     None   undecided(max_depth,max_term,gf_rungs) 43.78
+
+(N) notes
+  * Not run to a verdict (budget stop, UNDECIDED, no record): engine.txt 954 (yT02 n=3 p=1; killed by the 900 s
+    timeout of its chunk, then > 240 s alone), engine_ext.txt 1102 (yT00 n=6 p=2), 1138 (yT02 n=6 p=2) (> 240 s each).
+    So 25 of the 28 census U rows have a round-1 record.
+  * Cut-offs: the three rows above have no record. engine.txt 180 (y10 n=0 p=1) DID finish, at 240.32 s, inside its
+    chunk's 900 s timeout; under the later per-row 240 s guard it would have been cut off too. So "> 240 s" in the
+    previous bullet is the per-row guard of the second chunk, not a uniform exclusion mark.
+  * (C), observation: at round 1, on all 25 rows with a record, no argument lift was reached (lift_rejected = False,
+    so the lift phases never ran); every verdict is undecided(max_depth, max_term, gf_rungs), phase GF.
+  * (C), anatomy (prototypes/stage452/lift_anat_r1.jsonl, `stage452_lift.py anatomy`; all 28 U rows): the round-1
+    top split (stage449_desc._Search.split at bounds_for(1)) succeeds on every row after 4 or 16 head steps on each
+    side, giving E c vs F d with E != F AND c != d on 28 / 28 rows, and none of E, F, c, d has an hnf within the
+    round-1 head-step / term caps (an observation within the caps, not a head-divergence proof).
+  * (C), hypothesis (NOT tested): the descent stops because DESC-GF's round-1 node separators (G0, the first 8 GF
+    rungs) separate neither sub-pair (E, F) nor (c, d), so no argument separation exists to lift; if so, the
+    limiting factor for engine-state pairs is the node separators' truncation depth (the fast lane needs K >= 4),
+    not the function part of lift_arg. A test would be the descent with (0, K) rungs as node separators.
+    Correction (Stage 452 final review, 2026-12-06; text above kept): "the fast lane needs K >= 4" should read
+    "K >= 3 (>= 4 except 10 y20 rows, which separate at first K = 3; stage452_kcensus.out)"; the round-1 node
+    separators (the first 8 GF rungs) reach only K <= 2, so the point stands.
+  * (Q): every one of the 29 rows is decided in phase G0L (the G0 descent with the GF function part): the argument
+    leaf is the L1 shape certificate (S vs S S, ...), lifted through each F-engine application with GF(0, 3);
+    every GF lift chose rung (0, 3), i.e. admits_sxy held for G0, GF(0, 1), GF(0, 2) on those function parts and
+    not for GF(0, 3). G-nest3 also has one default ('^arg') lift on a middle layer. Each certificate is a LiftCert (format stage452-desc-lift/1),
+    rebuilt from JSON and re-checked by stage447_sep.check (stage452_fast.recheck).
+  * Default path: stage449_desc / stage450_gf are unmodified; stage452_fast's default lift='g0' reproduces the
+    pre-Task-3 reference byte for byte (prototypes/stage452/lift_ref.jsonl.gz, 33 rows that separate through the
+    default lift_arg; test_stage452_lift.py).
+  * Records: prototypes/stage452/lift_q19_r1.jsonl, lift_census_r1.jsonl, lift_anat_r1.jsonl (local, single process, memguard 3000 MB;
+    'sec' reported only).

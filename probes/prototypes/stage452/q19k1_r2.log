@@ -1,0 +1,4 @@
+0 K-recur:y29;s0=(1,1);n=0;p=1;1.1~0.1:saw2_no_recurrence separated GF 2 1174.74
+1 K-recur:y29;s0=(1,1);n=1;p=1;0.1~2.2:saw2_no_recurrence separated GF 2 971.79
+2 K-recur:y29;s0=(1,1);n=2;p=1;2.2~1.2:saw2_no_recurrence undecided(max_depth,max_nodes,max_term,gf_rungs,max_round) GF 2 796.02
+poolguard: parent 1861442 received SIGTERM, terminating the pool

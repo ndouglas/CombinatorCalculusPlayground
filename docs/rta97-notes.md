@@ -3477,3 +3477,166 @@ split claims counted once, by their weakest load-bearing part).
 (`lazy_compare_shared` added; `lazy_compare` unchanged but for a warning docstring), a correction note in
 `probes/stage450_gf.out`, `probes/prototypes/stage451/` (P18 scratch, witnesses, joiner and audit records, README),
 `docs/rta97-p18-recon-2026-12-05.md`. No Lean module changed.
+
+**Note (Stage 452, 2026-12-06)** (text of §44 kept). §44 (6)'s "the H2 regime has no known non-convertible undecided
+pair" held for the census sets it names. Stage 452 supplies kernel-certified non-convertible H2 pairs (the engine-state
+family, Theorem S′), 1,085 of whose 2,772 rows are undecided within that stage's budget; see §45. §44 (7)'s first and
+second queue items are taken up there.
+
+## 45. Engine-state pairs as C36-GF's test set; a (0, K) fast lane; the K census; `lift_arg` with a GF function part (Stage 452)
+
+Sources: the design `docs/superpowers/specs/2026-12-06-kfast-design.md`; the Q19 report
+`docs/rta97-q19-recon-2026-12-06.md`; `probes/stage452_sets.py`; `probes/stage452_fast.py` (44 tests) and
+`probes/stage452_fast.out`; `probes/stage452_kcensus.py` (15 tests) and `probes/stage452_kcensus.out`;
+`probes/stage452_lift.py` (81 tests) and `probes/stage452_lift.out`; `probes/prototypes/stage452/` (README there);
+`SClass.F00_SS_not_joinable` (Universality/SClass.lean). Labels: **kernel-checked**; **[kernel]** (one kernel theorem
+applied to the exact pair); **[kernel+comp]** (kernel lemmas composed on paper; the composition is not formalised);
+**paper**; **[M]** (Python-only scratch: every `separated` a certificate re-checked by `stage447_sep.check` on the
+original pair, every `convertible` a replayed common reduct; not Lean).
+
+**(1) The test set and its certificate classes.** §44 ended with "testing C36-GF now needs genuinely non-convertible
+H2 pairs". Q19 built them from Lean theorems, never from DESC-GF:
+- **Engine-state pairs [kernel]**: `saw2E y (saw2St s₀ n)` vs `saw2E y (saw2St s₀ (n+p))`, `p ≥ 1` — two states of one
+  sawtooth stream. Theorem S′ (`Sawtooth2.saw2_no_recurrence hR hS`, generic in `s₀, n, p`) applied at the kernel
+  `Layer2Round` / `Layer2Slots` instances of `y` makes each pair non-convertible; `saw2F_noHnf` makes both sides
+  NoHnf, so each pair is H2. `stage452_sets.kernel_ys()` reads every `theorem _ : Layer2Slots Y …` in
+  `CombinatorCalculusPlayground/Universality`, pairs it with its unique `Layer2Round Y` instance (matching `l q`) and
+  parses the one-line `def Y`: **84 kernel y** (Sawtooth2Y 40, Unfold 15, Shared 11, Closed 4, Layers 4, Templates 4,
+  Ctx 4, `holdY`, `compY`). Sets: `engine.txt` (1,260 rows, `n = 0..4`, `p = 1..3`, `s₀ = (1,1)`) and
+  `engine_ext.txt` (1,512 rows, `n = 5..10`) — 2,772 rows, every state `b ≤ 4` (Q19's 105 rows over 7 y: 37–48 leaves).
+- **Argument-difference pairs** (`regress.txt`, Q19's 1,262 rows: twin exposure, twin sawtooth, candidate 1, F-head
+  peels, nested peels, deep and hard-inner differences): **85 [kernel]** (A-expose 64, C-saw2F 20, D-cand1 1) and
+  **1,177 [kernel+comp]** (e.g. `joinable_app_iff_of_noHnf` + `noHnf_F_apps` + distinct normal forms). A test checks
+  that every lemma a label names exists in the Lean sources.
+- **Lean (kernel-checked, new):** `SClass.F00_SS_not_joinable : ¬ Joinable (F 0 0 S S) (F 0 0 S (S S))` (15 / 16 leaves),
+  from `noHnf_F_apps (rs := [])`, `joinable_app_iff_of_noHnf` and the helper `SClass.normalForm_SS`; axioms
+  `[propext, Quot.sound]`, Audit pin. It is the smallest "native NF" peel row (regression row 282) as one kernel
+  theorem; the set's label keeps its [kernel+comp] class.
+
+**(2) The fast lane [M]** (`stage452_fast`). Q19's diagnosis: the engine-state pairs resist DESC-GF at rounds 1–2
+(0 / 12 y29 rows at round 1; y29 `(2,2)` vs `(1,2)` undecided at round 2 after 796 s), yet every finished row separates
+by a pure-truncation GF-root rung `(0, K)`, `K = 4–6`, in seconds. `stage450_gf.ladder()` orders rungs by `h + K`, so
+`(0, 6)` is rung 27, first reached at round 11, behind `(h, 0)` rungs that cost minutes. The obstruction was the
+schedule, not the abstraction.
+- Round `B` of `desc_gf_fast_dovetail`: GF on the ORIGINAL pair (generic watch rule) at the single rungs
+  `(0, 0), …, (0, K(B))`, **`K(B) = 4 + 2B`** (6, 8, 10, …), with caps per completion states `20,000·2^(B−1)`,
+  transitions `200,000·2^(B−1)`, configurations `500,000·2^(B−1)` (all strictly increasing); then exactly
+  `stage450_gf.desc_gf(t, u, bounds_for(B))`. A rung whose completion finished without separating does not depend on
+  the caps and is never re-run; a capped one is retried. A fast separation is a Stage 449 certificate (empty path,
+  leaf `GF-root`, level `GF0.K`) re-checked before it is returned. No verdict depends on time.
+- **Containment:** round `B` of the fast dovetail separates whenever round `B` of `desc_gf_dovetail` does.
+  `desc_gf_dovetail` and `desc_gf_join_dovetail` are unchanged.
+- **Deviation (documented in `stage452_fast.out`):** `desc_gf_join_fast_dovetail` runs the Stage 451 joiner FIRST in
+  each round, then the fast pass — not "fast pass before the existing phases" as the spec said — to match
+  `desc_gf_join_dovetail`. It costs time (~4 s per y29 row at round 1), never a verdict: a replayed join is
+  convertible, and by Church–Rosser [paper] no checked certificate can separate it.
+- **Results:** the stress case y29 `(2,2)` vs `(1,2)` is **separated at round 1** (`K = 6`, 11,494 states, 35.8 s);
+  all 15 y29 rows at round 1 (`K` = 4 / 5 / 6 on 4 / 9 / 2 rows, the same `K` as Q19's scan on every row); the
+  regression set **1,262 / 1,262 at round 1** (`K` = 0 on 959, 2 on 255, 3 on 48; Q19's 29 round-2 rows included);
+  0 joined. Controls: 35 Stage 451 convertible pairs through the fast dovetail WITHOUT the joiner: 0 separated, 23
+  convertible (replayed), 12 undecided.
+- Cost: a `(0, K)` completion is fast (0.4 s at `K = 6` on the stress case); the time goes into building and checking
+  the certificate's reach set and into "merged" rungs (up to ~40–55 s per pair on convertible controls at round 1).
+
+**(3) The K census [M]** (`probes/stage452_kcensus.out`; lefford, `poolguard.Pool`, ≤ 32 workers, runs pilot, A, 1–5
+over ~4 h, nothing left running). It ran the **fast lane alone** (`fast_pass`, `B = 1..R`, `R = 4`, 5 in the pilot
+and run A), not the full dovetail, because `desc_gf` costs 5–60 s per row at round 1 and far more later. Per-row
+guards 150–2,400 s; budget stops (guard, run deadline, memory cap) count as UNDECIDED and decide only whether a
+verdict is recorded, never which.
+- **Coverage: 1,687 of 2,772 separated** (every certificate checked); **1,085 not decided within the budget**, all
+  listed in (U) with their budget stop: not-run 867 (timed out at an earlier guard, mostly 150 s, and not reached by
+  retry run 5), timeout 177, `undecided(fast_K, fast_caps)` after `R = 4` rounds 28, memory 13. By max `b`:
+
+  | max b | separated | not decided |
+  |---|---|---|
+  | 1 | 59 | 25 |
+  | 2 | 509 | 163 |
+  | 3 | 594 | 414 |
+  | 4 | 525 | 483 |
+
+  12 y have no separated row (`holdY`, y00, y02, y14, y17, y19, y22, yL00, yS06, yU12, yX01, yX02). Their one
+  `b = 1` row (`n = 0`, `p = 1`, `1.1~0.1`) stopped as follows (.out (U)): y00 and y02
+  `undecided(fast_K, fast_caps)` after `R = 4` rounds; y14, yX01 and yX02 on the memory cap after 3 finished rounds
+  (run 1); holdY, y17, y19, y22, yL00, yS06 and yU12 not-run in retry run 5 after earlier timeouts (guard 300 s in
+  run 3, or 1,500 s in run 1 for holdY and yL00).
+- **First separating `K`:** 3..10; states 132 to 79,677. Fast round × `K`: B1 — K3 10, K4 708, K5 471, K6 225;
+  B2 — K4 10, K5 3, K6 44, K7 115, K8 50; B3 — K4 8, K5 9, K6 10, K7 2, K8 4, K9 14, K10 4. The recorded `K` is the
+  first in scan order; it is the least separating `K` only when `min_open` is empty. **21 rows** (yS02, yT03) have a
+  smaller rung that stayed capped in every round (`K*` in the .out).
+- **Rounds are upper bounds where marked.** The fast round bounds the fast dovetail's round from above: `desc_gf` at an
+  earlier round might separate first. A local `desc` pass (`desc_gf` at rounds `1..fast_round − 1`, 60 s guard per
+  row) covered 194 of the 273 rows with fast round ≥ 2, stopped by budget after 30 of their 37 y; `desc_gf` separated
+  first on 0 of them. Dovetail round: exactly 1 for 1,414 rows, exactly 2 for 127, exactly 3 for 20; **≤ 2 for 95 and
+  ≤ 3 for 31** (upper bounds only).
+
+**(4) The K law: a partial law, not a conjecture.** Coordinates: earlier state `(j₁, b₁)`, later `(j₂, b₂)`, `p`
+steps apart; every census row is same-tooth (`b₁ = b₂`) or next-tooth (`b₂ = b₁ + 1`).
+- Candidate: **same tooth `K = b + 5 − p`; next tooth `K = 4`.** (The stress case, same tooth `b = 2`, `p = 1`:
+  `K = 6`.)
+- Fit: **1,241 of 1,687** separated rows (same tooth 508 / 571, next tooth 733 / 1,116). 7 of them (yS02) fit only
+  through `min_open` (law `K = 4` stayed capped, recorded `K = 5`). **33 of the 72 measured y** have every separated
+  row exactly on the law; 11 y (y06, y16, yU00–yU07, yX03) have all 33 rows separated and on it.
+- Exceptions are y-dependent, in classes built from separated rows only: +1 on next-tooth pairs (11 y); +1 on 7
+  next-tooth pairs with `b₁ ≥ 2` (8 y) or `b₁ ≤ 2` (6 y, y29 among them); +1 on same-tooth pairs with `j₂ > 0`, plus
+  `0.3~4.4` (y01, y05, y12); +1 / +2 almost everywhere (y15, y18; yC00); −1 on next-tooth pairs (y20); +1 on `0.3~4.4`
+  only (y07, y24); individual signatures (y09, y30, y37, y39). Neither leaves nor `q` separates the classes, and the
+  deviations are not a per-y constant offset (y01 is on the law except where `j₂ > 0`).
+- Since no law fits every row, **none is registered** (spec Goal 3). Undecided rows are not fitted at all.
+
+**(5) `lift_arg` with a GF function part [M].** Q19 found that the 29 regression rows DESC-GF needed round 2 for
+(`F j b r · x` vs `F j b r · y`, `j = 0`, `x = S`) fail at round 1 because `stage449_desc.lift_arg` always takes the
+level-0 G0 automaton of the function part, which on an F-engine has an `S x y` form, so the lift is rejected (N16's
+H1 hole). `stage452_fast.lift_arg_gf` takes the function part from the GF completion `gf_complete(E, F, 0, K, W = ())`
+— the first `K ≤ fn_K` without an `S x y` form (`admits_sxy`, a sufficient rejection heuristic; `check` alone gates
+soundness) — and the descent variants `desc_g0_lift` / `desc_gf_lift` run it only where the default is undecided with
+a rejected lift, so a decided default verdict is returned unchanged (byte-identical on a 33-row reference committed
+before the change). New certificate format `stage452-desc-lift/1` (`'fn': [h, K]` on each GF-lifted layer), re-checked
+by `stage452_fast.recheck`.
+- **29 / 29 Q19 round-2 rows separated by the descent at round 1** (`desc_gf_lift` at `bounds_for(1)`, `fn_K = 6`, no
+  fast pass): phase `G0L` on all 29; every GF lift chose `(0, 3)`; 0.7–6.0 s per row.
+- **0 of the 25 fast-lane-undecided census rows it was run on newly decided:** of the 28 rows `undecided(fast_K, fast_caps)` at `R = 4`, 25 ran
+  at round 1 and all are `undecided(max_depth, max_term, gf_rungs)`; 3 were stopped by the guard and have no record.
+- **`lift='gf'` is limited to rounds 1–4** (`LIFT_MAX_ROUND = 4`; a `LiftCert` is rebuilt under finite re-check caps,
+  `stage450_gf.bounds_for(4)`, and `fn_K ≤ 12`; `ValueError` beyond). The default `lift='g0'` is the Task 1 path.
+- **Observation** (`stage452_lift.out` (N)): at round 1, on all 25 rows with a record, no argument lift was reached
+  (`lift_rejected = False`, so the lift phases never ran); every verdict is `undecided(max_depth, max_term,
+  gf_rungs)`, phase GF. The anatomy (`lift_anat_r1.jsonl`, all 28 rows): the round-1 top split succeeds after 4 or 16
+  head steps on each side and gives `E c` vs `F d` with `E ≠ F` AND `c ≠ d` on 28 / 28 rows; none of `E, F, c, d` has
+  an hnf within the round-1 caps — an observation within the caps, not a head-divergence proof.
+- **Hypothesis (NOT tested):** the descent stops because DESC-GF's round-1 node separators (G0, the first 8 GF rungs)
+  separate neither sub-pair `(E, F)` nor `(c, d)`, so no argument separation exists to lift; if so, the limiting
+  factor for engine-state pairs is the node separators' truncation depth (the fast lane needs `K ≥ 3` — `≥ 4` except
+  10 y20 rows — while the round-1 node separators reach only `K ≤ 2`), not the function part of `lift_arg`. A test would be the descent with `(0, K)` rungs as node separators.
+
+**(6) What this means for C36-GF.**
+- **C36-GF is still a conjecture, with no counterexample.** It now has what §44 said it lacked: a kernel-certified H2
+  test set (2,772 engine-state rows, plus 1,262 argument-difference rows). On it every decided row is separated by a
+  checked certificate; the 1,085 undecided engine rows are budget stops of the fast lane alone, not counter-evidence.
+- C36-GF as registered (Stage 450) names `desc_gf_dovetail`. The fast dovetail contains it round by round, so C36-GF
+  implies the same statement for the fast dovetail (not conversely). A fast-lane separation shows that a `(0, K)`
+  GF-root certificate exists; whether `desc_gf_dovetail` reaches it at some round depends on its ladder order (rung
+  `(0, 6)` at round ≥ 11) and caps, and was not run.
+- The engine family turns the question into one of **uniformity**. On the partial law, `K` grows with the tooth `b`
+  on same-tooth pairs; along a whole stream each pair would still separate, but at an unbounded round — the
+  head-divergent analogue of Stage 449's `F(k, b)` law. Truncation cannot count towers; a `K`-uniform certificate
+  would need a period / threshold abstraction of the tower `(S S)ⁿ c` in α.
+- C30 REFUTED modulo the paper INF link (Stage 446; unchanged). C33, C33′, C35, C36, C36-GF, C37 conjectures; C31
+  open; RTA #97 OPEN.
+
+**(7) Queue** (2026-12-06; replaces §44 (7)).
+- Finish the census's 1,085 undecided rows: larger guards for the not-run / timeout rows; round ≥ 5 caps for the
+  cap-limited y00 class (> 2.4 GB per worker); close the 126 upper-bound dovetail rounds with `desc_gf` at the
+  earlier rounds.
+- Test the hypothesis of (5): the descent with `(0, K)` rungs as node separators on the 28 fast-lane-undecided rows.
+- A period / threshold abstraction in α for towers, aiming at a `K`-uniform certificate along a stream; then a K law
+  (or its uniform replacement) stated as a conjecture only if it fits every row.
+- Run `desc_gf_dovetail` itself on a few engine rows to measure where its ladder reaches `(0, K)`.
+- Carried from §44 (7): certify the screened row-closure separations where cheap; the 13-leaf census with the
+  corrected comparison; a smaller Lean certificate for candidate 1.
+
+**Footprint.** `probes/stage452_sets.py`, `probes/stage452_fast.py`, `probes/test_stage452_fast.py`,
+`probes/stage452_fast.out`, `probes/stage452_kcensus.py`, `probes/test_stage452_kcensus.py`,
+`probes/stage452_kcensus.out`, `probes/stage452_lift.py`, `probes/test_stage452_lift.py`, `probes/stage452_lift.out`,
+`probes/prototypes/stage452/` (Q19 scratch, sets, records, README), `docs/rta97-q19-recon-2026-12-06.md`;
+`CombinatorCalculusPlayground/Universality/SClass.lean` (`normalForm_SS`, `F00_SS_not_joinable`) and its Audit pin.
+`stage449_desc`, `stage450_gf`, `stage451_join` unmodified.

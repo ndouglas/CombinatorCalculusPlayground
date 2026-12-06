@@ -1,0 +1,75 @@
+Stage 452, Task 1: the committed test sets and the (0, K) fast lane of DESC-GF -- smoke census (2026-12-06)
+==========================================================================================================
+
+Procedures: probes/stage452_sets.py (set generators, promoted from Q19's gen*.py), probes/stage452_fast.py
+(fast_pass, desc_gf_fast, desc_gf_fast_dovetail, desc_gf_join_fast_dovetail; CLI run / summ), tested by
+probes/test_stage452_fast.py. Source: docs/rta97-q19-recon-2026-12-06.md. All runs LOCAL, one process at a time, each
+under memguard.sh 3000 + timeout 900 (peak RSS <= 534 MB; no cap tripped). No verdict depends on time ('sec' is
+reported only). Every `separated` below carries a certificate re-checked by stage449_desc.recheck (stage447_sep.check
+on the original pair); every `convertible` a replayed common reduct.
+
+Schedule (round B):  fast_K(B) = 4 + 2B (6, 8, 10, ...); caps per (0, K) completion: gf_max_states 20,000 * 2^(B-1),
+gf_max_trans 200,000 * 2^(B-1), gf_max_configs 500,000 * 2^(B-1). Rungs (0, 0), ..., (0, fast_K(B)) in order, before
+stage450_gf.desc_gf(t, u, bounds_for(B)) (unchanged). A rung whose completion finished without separating is not
+re-run in later rounds; a capped rung is. The join variant runs the Stage 451 joiner at stage451_join.bounds_for(B)
+first in each round, i.e. BEFORE the fast pass -- a documented deviation from the spec's "fast pass BEFORE the existing
+phases" (Goal 2), kept to match stage451_join.desc_gf_join_dovetail (joiner first). It affects cost only, never a
+verdict: a pair the joiner joins (replayed witness) is convertible, so by Church-Rosser no checked certificate can
+separate it, and every separation the fast pass returns is certificate-checked either way. Measured joiner cost on
+the y29 engine rows: ~4 s per row at round 1.
+
+(1) The sets
+------------
+probes/prototypes/stage452/engine.txt   1,260 rows: 84 kernel y x n = 0..4 x p = 1..3, s0 = (1,1);
+    saw2E y (saw2St s0 n) vs saw2E y (saw2St s0 (n+p)); label `...:saw2_no_recurrence(R,S) [kernel]`. The 84 y are
+    every `theorem _ : Layer2Slots Y ...` in CombinatorCalculusPlayground/Universality (Sawtooth2Y 40, Sawtooth2Unfold
+    15, Sawtooth2Shared 11, Sawtooth2Closed 4, Sawtooth2Layers 4, Sawtooth2Templates 4, Sawtooth2Ctx 4, Sawtooth2 2:
+    holdY, compY), each with its Layer2Round instance; terms parsed from the one-line Lean `def Y : Term := ...`.
+    Contains Q19's 15 y29 rows (q19k_y29.txt) verbatim.
+probes/prototypes/stage452/regress.txt  1,262 rows = Q19's q19 + q19n + q19d + q19i, same pairs in the same order
+    (tested); labels now name every Lean lemma used (each checked to exist in the Lean sources) and the class:
+    [kernel] 85 rows = one kernel theorem applied to the exact pair (A-expose 64, C-saw2F 20, D-cand1 1);
+    [kernel+comp] 1,177 rows = kernel lemmas composed on paper (all other families).
+Regenerate: python3 stage452_sets.py write engine|regress OUT (byte-identical; tested).
+
+(2) HEADLINE: Q19's engine-state rows (y29, all 15) -- every one separated at ROUND 1 by the fast lane
+-----------------------------------------------------------------------------------------------------
+desc_gf_join_fast_dovetail(t, u, 2) on engine.txt rows 465-479 (the y29 block):
+| n, p rows                         | verdict   | round | phase   | K (states as Q19's kscan) | sec       |
+|-----------------------------------|-----------|-------|---------|---------------------------|-----------|
+| 4 rows (0.1~2.2, 1.2~3.3, 0.2~3.3, 0.2~2.3) | separated | 1 | GF-fast | 4            | 9.1-41.1  |
+| 9 rows                            | separated | 1     | GF-fast | 5                         | 18.5-21.3 |
+| (2,2)~(1,2) [Q19 STRESS], (1,2)~(0,2) | separated | 1 | GF-fast | 6 (11,494 / 11,393 states) | 35.8, 36.4 |
+15 / 15 separated at round 1, 15 / 15 re-checked, 0 joined; sum of the records' `sec` 313.0 s (joiner + fast
+pass + recheck per row; process wall clock incl. imports and set parsing ~333 s), peak 534 MB.
+Compare: DESC-GF (stage450_gf.desc_gf_dovetail) round 1 decides 0 / 12 of these (Q19), and the stress row is
+undecided at round 2 (Q19, 796 s on lefford); (0, 6) is rung 27 of stage450_gf.ladder(), first reached at round 11.
+The first separating K per row equals Q19's kscan exactly (same K on all 15).
+Records: prototypes/stage452/fast_y29_r2.jsonl.
+
+(3) Regression: all 1,262 argument-difference rows -- separated at round 1 by the fast lane
+------------------------------------------------------------------------------------------
+desc_gf_join_fast_dovetail(t, u, 2) on regress.txt (two chunks, 0-281 and 282-1261):
+  1,262 / 1,262 separated, ALL at round 1, ALL phase GF-fast; 1,262 / 1,262 re-checked; 0 joined.
+  First separating K: 0 on 959 rows, 2 on 255, 3 on 48. Total 214.7 s, max 3.5 s per row, peak 107 MB.
+  Q19 had 1,233 at round 1 and 29 at round 2 (rung (0, 3)); the 29 (F-engine heads with j = 0) now separate at
+  round 1 by (0, 3), and the rows whose Q19 leaf was GF1.0 / GF2.0 / GF3.0 now separate by (0, 2) / (0, 3).
+  By family: A 64, B 25, C 32, D 17, E 96, F 36, G 12, N 812, D-deep 60, I-inner 108 (all separated).
+Records: prototypes/stage452/fast_regress_r2.jsonl.gz (gzip -9 -n).
+
+(4) Convertible controls: the fast lane never separates
+------------------------------------------------------
+35 known-convertible pairs (Stage 451 join_controls rows with joined = true: joinedctrl i % 10 == 0, 15 rows; ctrl
+i % 20 == 0, 20 rows; prototypes/stage452/ctrl_sample.txt), through desc_gf_fast_dovetail(t, u, 1) WITHOUT the joiner:
+  0 separated; 23 convertible (phase G0, witnesses replayed and re-checked); 12 undecided. Total 255 s, max 46.5 s.
+  (The tests also run 6 controls through desc_gf_join_fast_dovetail: all convertible, phase JOIN.)
+Records: prototypes/stage452/fast_ctrl_r1.jsonl (set field rewritten from the scratch path to the committed copy).
+
+(5) Cost of round 1
+-------------------
+A (0, K) completion is fast (y29 stress at K = 6: 0.4 s to complete); the time is in building and checking the
+certificate's reach set (~9 s at 11k states) and in 'merged' rungs (~11 s at K = 4 on y29, ~35-40 s on a few 11-leaf
+controls). Round 1's fast pass therefore costs 0-60 s on the pairs seen; on separating rows it is cheaper than
+desc_gf round 1 (12-99 s per y29 row in Q19).
+
+Not done here (Task 2): the K census across the engine family (n <= 10, every kernel y), the K-law fit.

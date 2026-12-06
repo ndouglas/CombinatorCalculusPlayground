@@ -1,0 +1,1 @@
+{"bounds_hit": ["max_depth", "max_term", "gf_rungs", "max_round"], "i": 0, "join": {"generic": "undecided", "plain": "undecided", "twin": "undecided"}, "label": "K-recur:y29;s0=(1,1);n=0;p=1;1.1~0.1:saw2_no_recurrence", "nohnf300": [true, true], "phase": "GF", "round": 1, "sec": 29.45, "size": [39, 37], "verdict": "undecided(max_depth,max_term,gf_rungs,max_round)"}

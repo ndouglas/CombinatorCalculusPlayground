@@ -1,0 +1,6 @@
+S (S S) (S S) (S S (S (S S) (S S))) S S S | S (S S) (S S) (S S (S (S S) (S S))) S S (S S) | E-Fpeel:0,0/0,0;S;S~SS:comp-nf
+S (S S) (S S) (S S (S (S S) (S S))) S S S | S (S S) (S S) (S S (S (S S) (S S))) S (S S) (S S) | E-Fpeel-dup:0,0/0,0;S~SS:comp-nf
+S (S S) (S S) (S S (S S (S (S S) (S S)))) S S S | S (S S) (S S) (S S (S S (S (S S) (S S)))) S S (S S) | E-Fpeel:0,1/0,1;S;S~SS:comp-nf
+S (S S) (S S) (S S (S S (S (S S) (S S)))) S S S | S (S S) (S S) (S S (S S (S (S S) (S S)))) S (S S) (S S) | E-Fpeel-dup:0,1/0,1;S~SS:comp-nf
+S (S S) (S S) (S S (S S (S (S S) (S S)))) S S (S (S S) (S S) (S S (S S (S (S S) (S S)))) S S S) | S (S S) (S S) (S S (S S (S (S S) (S S)))) S S (S (S S) (S S) (S S (S S (S (S S) (S S)))) S S (S S)) | G-nest2:S~SS:comp-nf
+S (S S) (S S) (S S (S S (S (S S) (S S)))) S S (S (S S) (S S) S (S (S S) (S S) (S S (S (S S) (S S))) S) (S (S S) (S S) (S S (S S (S (S S) (S S)))) S S S)) | S (S S) (S S) (S S (S S (S (S S) (S S)))) S S (S (S S) (S S) S (S (S S) (S S) (S S (S (S S) (S S))) S) (S (S S) (S S) (S S (S S (S (S S) (S S)))) S S (S S))) | G-nest3:S~SS:comp-nf

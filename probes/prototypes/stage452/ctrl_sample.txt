@@ -1,0 +1,35 @@
+S (S (S S) (S S) S (S (S S))) | S (S S S (S S S) (S (S S))) | joinedctrl#0:ctrl:joined413
+S (S S (S S) (S (S S)) S (S S)) | S (S (S S (S S) (S (S S))) S S) | joinedctrl#10:ctrl:joined413
+S (S S (S S)) S (S (S S)) | S (S S) S (S S) (S (S (S S))) | joinedctrl#20:ctrl:joined413
+S S (S (S S) S S) S (S S) | S (S S (S (S S) S S)) S S | joinedctrl#30:ctrl:joined413
+S (S (S S) S S S) S S | S (S (S S) (S (S S)) S) S S | joinedctrl#40:ctrl:joined413
+S (S S) (S (S S) S S) S (S S) | S (S (S S) (S S S (S S))) S S | joinedctrl#50:ctrl:joined413
+S S S (S (S (S S)) S (S S) S) | S (S S) (S (S (S S)) S (S S)) S | joinedctrl#60:ctrl:joined413
+S S S S (S (S S S)) S S | S S (S S) (S (S S S)) S S | joinedctrl#70:ctrl:joined413
+S S (S S S (S (S S (S S))) S) | S S (S S S (S (S S (S S)))) S | joinedctrl#80:ctrl:joined413
+S S (S (S (S S S S)) S S S) | S S (S (S (S S (S S))) S) S S | joinedctrl#90:ctrl:joined413
+S (S S S) S (S (S S) S S S) | S (S (S S S)) (S (S S) S S) S | joinedctrl#100:ctrl:joined413
+S S (S S S S (S S)) S (S S) | S S (S (S S S) S S) S (S S) | joinedctrl#110:ctrl:joined413
+S S (S S S) S (S S S) (S S) | S (S (S S (S S S)) (S S)) S S | joinedctrl#120:ctrl:joined413
+S (S S S (S S S) S S) S S | S (S (S S) (S S) S S S) S S | joinedctrl#130:ctrl:joined413
+S S (S (S S (S S))) S (S S) S | S (S S (S (S S (S S)))) S S S | joinedctrl#140:ctrl:joined413
+S S (S S) S S | S S (S S S) S | ctrl#0:ctrl:t-vs-reduct
+S S (S S) (S S) | S (S S) (S S (S S)) | ctrl#20:ctrl:t-vs-reduct
+S (S (S S S S) S) | S (S (S S (S S)) S) | ctrl#40:ctrl:t-vs-reduct
+S (S S (S (S S))) (S (S S) (S S (S (S S)))) | S (S (S S)) S (S S) | ctrl#60:ctrl:two-reducts
+S (S S) (S S) S S S | S (S S S) S S (S S (S S S S (S S))) | ctrl#80:ctrl:t-vs-reduct
+S (S (S S)) (S (S (S S))) S S | S (S S) (S (S (S S)) S (S (S (S (S S)) S)) S) (S (S (S (S S)) S (S (S (S (S S)) S)) S)) (S (S (S (S S)) S (S (S (S (S S)) S)) S)) | ctrl#100:ctrl:two-reducts
+S (S (S (S S)) S S S) | S (S (S S) S (S S) S) | ctrl#120:ctrl:t-vs-reduct
+S (S (S S (S S) S S)) S | S (S (S S (S S (S S)))) S | ctrl#140:ctrl:t-vs-reduct
+S (S S) S (S S) (S (S (S S) S) (S S)) | S S S (S (S S) S) (S S) | ctrl#160:ctrl:two-reducts
+S (S S) S S (S S S S) | S (S S) S S (S S (S S)) | ctrl#180:ctrl:t-vs-reduct
+S S (S (S S S S)) S S | S S (S (S S S S) S S) | ctrl#200:ctrl:t-vs-reduct
+S (S S) S (S S (S (S S)) S) (S S S) | S S (S S) (S (S S)) S (S S S) | ctrl#220:ctrl:two-reducts
+S (S S S S (S S S S) S) | S (S S S S S (S S (S S S S) S)) | ctrl#240:ctrl:t-vs-reduct
+S (S (S S) (S (S S) S)) S S | S S S (S (S S) (S (S S))) (S S) | ctrl#260:ctrl:t-vs-reduct
+S (S S S) (S (S S S)) S S | S (S S S) S S (S S (S (S S S) S S)) | ctrl#280:ctrl:t-vs-reduct
+S (S (S S (S S)) (S S S)) S S | S (S S (S S)) (S S S) S (S S) | ctrl#300:ctrl:t-vs-reduct
+S (S S (S S (S S) (S S S S))) | S (S S (S (S S (S S)) (S S (S S (S S))))) | ctrl#320:ctrl:t-vs-reduct
+S S S (S (S S) (S (S S) S (S S)) S) | S S S (S (S S) (S S (S S) (S (S S))) S) | ctrl#340:ctrl:two-reducts
+S (S S (S S (S (S (S (S S))) (S S))) (S (S (S (S S))) (S S) (S S (S (S (S (S S))) (S S)))) S) | S (S S (S S (S (S (S (S S))) (S S))) (S S (S S (S (S (S (S S))) (S S)) (S S (S S (S (S (S (S S))) (S S))))) (S S (S S (S (S (S (S S))) (S S))) (S S (S (S (S (S S))) (S S)) (S S (S S (S (S (S (S S))) (S S))))))) S) | ctrl#360:ctrl:two-reducts
+S S (S S (S S S) S (S S S)) | S S (S (S S S) (S (S S S) (S S (S S S)))) | ctrl#380:ctrl:t-vs-reduct

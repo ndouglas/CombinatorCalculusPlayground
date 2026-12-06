@@ -10192,3 +10192,48 @@ separation stands; `stage425_pairs16w40_4m.out`).
   smaller Lean certificate for candidate 1.
 - Commits (`joincorr`): `c13b3e5` design + P18; `c1d89ce`, `7a97e17`, `ec829d0` Task 1; `7304ef4`, `b7d76e0` Task 2;
   write-up (this entry).
+
+## 2026-12-06 — Stage 452: engine-state pairs as C36-GF's test set; a (0, K) fast lane for DESC-GF; the K census; `lift_arg` with a GF function part; `F 0 0 S S ≁ F 0 0 S (S S)` in Lean
+
+- Design `docs/superpowers/specs/2026-12-06-kfast-design.md`; the Q19 reconnaissance committed
+  (`docs/rta97-q19-recon-2026-12-06.md`; scripts, sets and records under `probes/prototypes/stage452/`, Python-only
+  scratch). Branch `kfast` on `main` 8a8d463. Why: Stage 451 left C36-GF without a known non-convertible H2 pair.
+  Q19 built 1,367 from kernel theorems: the 1,262 argument-difference rows all separate by DESC-GF at round ≤ 2, but
+  the engine-state pairs (two states of one sawtooth stream, non-convertible by Theorem S′) resist it at rounds 1–2,
+  while each finished row separates by a GF-root rung `(0, K)`, `K = 4–6`, that DESC-GF's ladder reaches only at
+  round ≥ 11. The obstruction was the schedule.
+- Task 1 (sets + fast lane): `probes/stage452_sets.py` (84 kernel y parsed from the Lean sources; `engine.txt` 1,260
+  rows, `regress.txt` 1,262 rows, every label naming its Lean lemmas and class [kernel] / [kernel+comp]);
+  `probes/stage452_fast.py` + `probes/test_stage452_fast.py` (44 tests): round `B` runs `(0, 0..4+2B)` with caps
+  `20,000 / 200,000 / 500,000 · 2^(B−1)` before the unchanged `desc_gf`. Stress case y29 `(2,2)` vs `(1,2)` separated
+  at round 1 (`K = 6`, 11,494 states); 15 / 15 y29 rows and 1,262 / 1,262 regression rows at round 1; 0 of 35
+  convertible controls separated. Deviation: the join variant runs the joiner before the fast pass (cost only, never a
+  verdict). Review fixes 1e5548e (kernel_ys fail-fast on duplicate defs and `l q` mismatch; .out time and joiner order).
+- Task 2 (K census, lefford, `poolguard.Pool`, ≤ 32 workers, ~4 h, nothing left running): `engine_ext.txt` (n = 5..10,
+  1,512 rows), `probes/stage452_kcensus.py` + tests (15), `probes/stage452_kcensus.out`. Fast lane alone: 1,687 of
+  2,772 separated (checked), 1,085 undecided within the budget (not-run 867, timeout 177, fast caps 28, memory 13; all
+  listed); `K` 3..10; 21 rows with `min_open` (`K*`); dovetail round exact for 1,561 rows, an upper bound for 126.
+  No K law fits every row, so none registered; best partial law (same tooth `K = b + 5 − p`, next tooth `K = 4`) fits
+  1,241 / 1,687 rows, 33 of 72 measured y exactly; exceptions in y-dependent classes. Review fixes 2811dfe.
+- Task 3 (`lift_arg` with a GF function part): `lift_arg_gf`, `desc_g0_lift` / `desc_gf_lift`, `lift='gf'` (rounds
+  1–4 only; default path byte-identical on a 33-row reference committed first), `probes/stage452_lift.py` + tests
+  (81), `probes/stage452_lift.out`. 29 / 29 Q19 round-2 rows separated by the descent at round 1 (GF(0, 3) function
+  part); 0 of the 28 fast-lane-undecided census rows (25 run, 3 guard-stopped). Observation: no argument lift is
+  reached on those rows (top split `E c` / `F d` with `E ≠ F` and `c ≠ d`); hypothesis, untested: the node
+  separators' truncation depth is the limit. Review fixes 1590a51 (observation / hypothesis split, anatomy committed).
+- Task 4 (Lean): `SClass.F00_SS_not_joinable` and helper `SClass.normalForm_SS` (SClass.lean), axioms
+  `[propext, Quot.sound]`, Audit pin; `lake build` clean.
+- Task 5 (write-up): CONJECTURES (Stage 452 entry; dated "Update (Stage 452)" notes on the Stage 450 and Stage 451
+  entries, old text kept), notes §45 (+ a dated note after §44), STATUS, spec Status,
+  `probes/prototypes/stage452/README.md`. `lake build` clean.
+- Wording: separations are re-checked certificates (Python), not Lean; engine rows are non-convertible by a kernel
+  theorem ([kernel]), most regression rows by kernel lemmas composed on paper ([kernel+comp]); census rounds are upper
+  bounds where marked; undecided rows are budget stops. C36-GF still a CONJECTURE with no counterexample; no K-law
+  conjecture. C30 refuted modulo the paper INF link (unchanged). C33, C33′, C35, C36, C36-GF, C37 CONJECTURES;
+  RTA #97 OPEN; C31 open.
+- Queue (replaces Stage 451's): finish the 1,085 undecided census rows (larger guards; round ≥ 5 caps for the y00
+  class); test the node-separator hypothesis (descent with `(0, K)` node separators); a period / threshold abstraction
+  for towers aiming at a `K`-uniform certificate; measure `desc_gf_dovetail` itself on a few engine rows; Stage 451's
+  leftovers.
+- Commits (`kfast`): `a0fda3f` design + plan; `a4c7ff4` Q19; `b45bbc3`, `1e5548e` Task 1; `f3ea1c7`, `febeefd`,
+  `2811dfe` Task 2; `8735971`, `f20ad8b`, `15c14b5`, `1590a51` Task 3; `602e12a` Task 4; write-up (this entry).
