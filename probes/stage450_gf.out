@@ -36,8 +36,8 @@ round 3's phase GF runs up to 12 rungs x 16M configurations at each of up to 160
 
 | group (Stage 449 label)       | rows | sep. r1 | sep. r2 | undecided after r2 | kind after r2   | status             |
 |-------------------------------|------|---------|---------|--------------------|-----------------|--------------------|
-| refuted12 L2 hnf-vs-explode   |  327 |     294 |      33 |  0                 | -               | non-conv. (St 413) |
-| refuted12 explode-vs-explode  |   41 |      22 |       2 | 17                 | H2 17           | non-conv. (St 413) |
+| refuted12 L2 hnf-vs-explode   |  327 |     294 |      33 |  0                 | -               | non-conv. mod St 413 caps |
+| refuted12 explode-vs-explode  |   41 |      22 |       2 | 17                 | H2 17           | non-conv. mod St 413 caps |
 | ctx7 G7-exposed               |   32 |  **32** |       0 |  0                 | -               | non-conv. (INF)    |
 | ctx7 G7-budget                |   59 |       0 |       0 | 59                 | H2 59           | unknown            |
 | ctx7 G7 hnf-or-nf (unapplied) |  313 |       3 |       0 | 310                | H2 310          | unknown            |
@@ -86,6 +86,7 @@ fkb (F(k, b) vs F(0, b), b <= 10, k <= 32; --dovetail 8): 344 of 352 separated a
 at the same or an EARLIER round than Stage 449's DESC-G0 dovetail:
 | b                 | 0       | 1-4     | 5       | 6-8     | 9                  | 10                             |
 | DESC-GF round     | 1       | 1       | 1       | 2       | 3 (26), 2 (6)      | 4 (18), 3 (2), 2 (4); 8 not run out |
+#   The 8 fkb rows b = 10, k = 25..32 have no certificate in this census (stopped before deciding); the real fkb figure here is 344 / 352.
 | deciding phase    | GF-root | G0      | GF      | GF      | GF                 | GF                             |
 | Stage 449 round   | 1       | 1       | 2       | 3-5     | 6                  | 7                              |
 Phase GF (GF at the descent's nodes, leaf level GF0 / GF2) separates b >= 5 earlier than DESC-G0 does.
