@@ -42,6 +42,7 @@ import CombinatorCalculusPlayground.Universality.TreeAut
 import CombinatorCalculusPlayground.Universality.InfAgree
 import CombinatorCalculusPlayground.Universality.TwinInf
 import CombinatorCalculusPlayground.Universality.SClass
+import CombinatorCalculusPlayground.Universality.FiniteIndex
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -2193,3 +2194,9 @@ import CombinatorCalculusPlayground.Universality.SClass
 -- Stage 452: a native-NF engine pair, F 0 0 S S ≁ F 0 0 S (S S) (peel the head-divergent operator, distinct NFs).
 /-- info: 'SClass.F00_SS_not_joinable' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SClass.F00_SS_not_joinable
+-- Stage 453: the finite-index obstruction (R20) — one checked TreeAut separates a pairwise-separated list of at most
+-- 2 ^ |targets| terms (signatures are Prop lists; constructive pigeonhole, no Classical).
+/-- info: 'TreeAut.not_sep_of_sig_eq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeAut.not_sep_of_sig_eq
+/-- info: 'TreeAut.finite_index' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeAut.finite_index
