@@ -10217,7 +10217,7 @@ separation stands; `stage425_pairs16w40_4m.out`).
   1,241 / 1,687 rows, 33 of 72 measured y exactly; exceptions in y-dependent classes. Review fixes 2811dfe.
 - Task 3 (`lift_arg` with a GF function part): `lift_arg_gf`, `desc_g0_lift` / `desc_gf_lift`, `lift='gf'` (rounds
   1–4 only; default path byte-identical on a 33-row reference committed first), `probes/stage452_lift.py` + tests
-  (71), `probes/stage452_lift.out`. 29 / 29 Q19 round-2 rows separated by the descent at round 1 (GF(0, 3) function
+  (81), `probes/stage452_lift.out`. 29 / 29 Q19 round-2 rows separated by the descent at round 1 (GF(0, 3) function
   part); 0 of the 28 fast-lane-undecided census rows (25 run, 3 guard-stopped). Observation: no argument lift is
   reached on those rows (top split `E c` / `F d` with `E ≠ F` and `c ≠ d`); hypothesis, untested: the node
   separators' truncation depth is the limit. Review fixes 1590a51 (observation / hypothesis split, anatomy committed).

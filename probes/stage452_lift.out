@@ -83,6 +83,9 @@ Stage 452, Task 3: lift_arg with a GF function part -- stage452_fast.desc_gf_lif
     rungs) separate neither sub-pair (E, F) nor (c, d), so no argument separation exists to lift; if so, the
     limiting factor for engine-state pairs is the node separators' truncation depth (the fast lane needs K >= 4),
     not the function part of lift_arg. A test would be the descent with (0, K) rungs as node separators.
+    Correction (Stage 452 final review, 2026-12-06; text above kept): "the fast lane needs K >= 4" should read
+    "K >= 3 (>= 4 except 10 y20 rows, which separate at first K = 3; stage452_kcensus.out)"; the round-1 node
+    separators (the first 8 GF rungs) reach only K <= 2, so the point stands.
   * (Q): every one of the 29 rows is decided in phase G0L (the G0 descent with the GF function part): the argument
     leaf is the L1 shape certificate (S vs S S, ...), lifted through each F-engine application with GF(0, 3);
     every GF lift chose rung (0, 3), i.e. admits_sxy held for G0, GF(0, 1), GF(0, 2) on those function parts and

@@ -3488,7 +3488,7 @@ second queue items are taken up there.
 Sources: the design `docs/superpowers/specs/2026-12-06-kfast-design.md`; the Q19 report
 `docs/rta97-q19-recon-2026-12-06.md`; `probes/stage452_sets.py`; `probes/stage452_fast.py` (44 tests) and
 `probes/stage452_fast.out`; `probes/stage452_kcensus.py` (15 tests) and `probes/stage452_kcensus.out`;
-`probes/stage452_lift.py` (71 tests) and `probes/stage452_lift.out`; `probes/prototypes/stage452/` (README there);
+`probes/stage452_lift.py` (81 tests) and `probes/stage452_lift.out`; `probes/prototypes/stage452/` (README there);
 `SClass.F00_SS_not_joinable` (Universality/SClass.lean). Labels: **kernel-checked**; **[kernel]** (one kernel theorem
 applied to the exact pair); **[kernel+comp]** (kernel lemmas composed on paper; the composition is not formalised);
 **paper**; **[M]** (Python-only scratch: every `separated` a certificate re-checked by `stage447_sep.check` on the
@@ -3508,7 +3508,7 @@ H2 pairs". Q19 built them from Lean theorems, never from DESC-GF:
   peels, nested peels, deep and hard-inner differences): **85 [kernel]** (A-expose 64, C-saw2F 20, D-cand1 1) and
   **1,177 [kernel+comp]** (e.g. `joinable_app_iff_of_noHnf` + `noHnf_F_apps` + distinct normal forms). A test checks
   that every lemma a label names exists in the Lean sources.
-- **Lean (kernel-checked, new):** `SClass.F00_SS_not_joinable : ¬ Joinable (F 0 0 S S) (F 0 0 S (S S))` (16 leaves),
+- **Lean (kernel-checked, new):** `SClass.F00_SS_not_joinable : ¬ Joinable (F 0 0 S S) (F 0 0 S (S S))` (15 / 16 leaves),
   from `noHnf_F_apps (rs := [])`, `joinable_app_iff_of_noHnf` and the helper `SClass.normalForm_SS`; axioms
   `[propext, Quot.sound]`, Audit pin. It is the smallest "native NF" peel row (regression row 282) as one kernel
   theorem; the set's label keeps its [kernel+comp] class.
@@ -3554,8 +3554,11 @@ verdict is recorded, never which.
   | 3 | 594 | 414 |
   | 4 | 525 | 483 |
 
-  12 y have no separated row (`holdY`, y00, y02, y14, y17, y19, y22, yL00, yS06, yU12, yX01, yX02): their `(0, K)`
-  rungs with `K ≥ 5–6` exceed the round-1/2 caps already at `b = 1`.
+  12 y have no separated row (`holdY`, y00, y02, y14, y17, y19, y22, yL00, yS06, yU12, yX01, yX02). Their one
+  `b = 1` row (`n = 0`, `p = 1`, `1.1~0.1`) stopped as follows (.out (U)): y00 and y02
+  `undecided(fast_K, fast_caps)` after `R = 4` rounds; y14, yX01 and yX02 on the memory cap after 3 finished rounds
+  (run 1); holdY, y17, y19, y22, yL00, yS06 and yU12 not-run in retry run 5 after earlier timeouts (guard 300 s in
+  run 3, or 1,500 s in run 1 for holdY and yL00).
 - **First separating `K`:** 3..10; states 132 to 79,677. Fast round × `K`: B1 — K3 10, K4 708, K5 471, K6 225;
   B2 — K4 10, K5 3, K6 44, K7 115, K8 50; B3 — K4 8, K5 9, K6 10, K7 2, K8 4, K9 14, K10 4. The recorded `K` is the
   first in scan order; it is the least separating `K` only when `min_open` is empty. **21 rows** (yS02, yT03) have a
@@ -3591,7 +3594,7 @@ before the change). New certificate format `stage452-desc-lift/1` (`'fn': [h, K]
 by `stage452_fast.recheck`.
 - **29 / 29 Q19 round-2 rows separated by the descent at round 1** (`desc_gf_lift` at `bounds_for(1)`, `fn_K = 6`, no
   fast pass): phase `G0L` on all 29; every GF lift chose `(0, 3)`; 0.7–6.0 s per row.
-- **0 of the census's undecided rows newly decided:** of the 28 rows `undecided(fast_K, fast_caps)` at `R = 4`, 25 ran
+- **0 of the 25 fast-lane-undecided census rows it was run on newly decided:** of the 28 rows `undecided(fast_K, fast_caps)` at `R = 4`, 25 ran
   at round 1 and all are `undecided(max_depth, max_term, gf_rungs)`; 3 were stopped by the guard and have no record.
 - **`lift='gf'` is limited to rounds 1–4** (`LIFT_MAX_ROUND = 4`; a `LiftCert` is rebuilt under finite re-check caps,
   `stage450_gf.bounds_for(4)`, and `fn_K ≤ 12`; `ValueError` beyond). The default `lift='g0'` is the Task 1 path.
@@ -3602,8 +3605,8 @@ by `stage452_fast.recheck`.
   an hnf within the round-1 caps — an observation within the caps, not a head-divergence proof.
 - **Hypothesis (NOT tested):** the descent stops because DESC-GF's round-1 node separators (G0, the first 8 GF rungs)
   separate neither sub-pair `(E, F)` nor `(c, d)`, so no argument separation exists to lift; if so, the limiting
-  factor for engine-state pairs is the node separators' truncation depth (the fast lane needs `K ≥ 4`), not the
-  function part of `lift_arg`. A test would be the descent with `(0, K)` rungs as node separators.
+  factor for engine-state pairs is the node separators' truncation depth (the fast lane needs `K ≥ 3` — `≥ 4` except
+  10 y20 rows — while the round-1 node separators reach only `K ≤ 2`), not the function part of `lift_arg`. A test would be the descent with `(0, K)` rungs as node separators.
 
 **(6) What this means for C36-GF.**
 - **C36-GF is still a conjecture, with no counterexample.** It now has what §44 said it lacked: a kernel-certified H2

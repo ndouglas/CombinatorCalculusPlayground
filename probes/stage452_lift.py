@@ -22,6 +22,8 @@
 #     rows SET OUT I... [--round B]     run_rows on rows I of SET
 #     anatomy OUT [--round B]           the top split of the 28 census U rows (JSONL; `anatomy()`)
 #     report OUT Q19.jsonl CENSUS.jsonl... [NOTES.notes]   the stage452_lift.out text
+#     certs OUT.jsonl.gz                the 29 Q19 rows' LiftCert JSON, bound to their rows (`write_certs`; gzip, mtime 0)
+#     recheck-certs IN.jsonl.gz         stage452_fast.recheck of every stored certificate on its row (`recheck_certs`)
 #
 # Memory: single process; run under memguard.sh 3000 timeout 900.
 import gzip
@@ -170,6 +172,44 @@ def anatomy(outp, B=1):
                       flush=True)
 
 
+def write_certs(outp, B=1):
+    """the certificates themselves (the run_rows records keep only a `checked` flag): desc_gf_lift at
+    stage450_gf.bounds_for(B), fn_K = fast_K(B), on the 29 Q19 rows; one JSONL record per row {set, i, label, t, u,
+    verdict, cert} with the LiftCert JSON, re-checked by stage452_fast.recheck before it is written (raises
+    otherwise); gzip with mtime 0, so the file is reproducible"""
+    rows = P.read_set(REGRESS)
+    recs = []
+    for i in q19_rows():
+        a, b, lab = rows[i]
+        t, u = P.parse(a), P.parse(b)
+        r = F.desc_gf_lift(t, u, G.bounds_for(B), F.fast_K(B))
+        if r.label() != 'separated' or r.cert is None:
+            raise AssertionError('Q19 row %d not separated by desc_gf_lift at round %d: %s' % (i, B, r.label()))
+        js = r.cert.to_json()
+        if not F.recheck(js, t, u):
+            raise AssertionError('Q19 row %d: certificate rejected by stage452_fast.recheck' % i)
+        recs.append(json.dumps({'set': os.path.relpath(REGRESS, HERE), 'i': i, 'label': lab, 't': a, 'u': b,
+                                'round': B, 'verdict': 'separated', 'cert': json.loads(js)}, sort_keys=True))
+        print(i, lab, 'cert ok', flush=True)
+    with open(outp, 'wb') as raw:
+        with gzip.GzipFile(filename='', mode='wb', compresslevel=9, fileobj=raw, mtime=0) as f:
+            f.write(('\n'.join(recs) + '\n').encode())
+
+
+def recheck_certs(path):
+    """stage452_fast.recheck of every stored certificate on its own row; returns (accepted, total); the row's
+    terms must equal the set file's (so a certificate cannot be re-bound to another pair)"""
+    with gzip.open(path, 'rt') as f:
+        recs = [json.loads(x) for x in f if x.strip()]
+    ok = 0
+    for rec in recs:
+        a, b, _ = P.read_set(os.path.join(HERE, rec['set']))[rec['i']]
+        if (a, b) != (rec['t'], rec['u']):
+            raise AssertionError('row %d: stored pair differs from %s' % (rec['i'], rec['set']))
+        ok += F.recheck(json.dumps(rec['cert']), P.parse(a), P.parse(b)) is True
+    return ok, len(recs)
+
+
 def _load(path):
     return [json.loads(x) for x in open(path) if x.strip()]
 
@@ -228,6 +268,13 @@ def main(argv):
         run_rows(argv[1], argv[2], [int(x) for x in argv[3:]], B)
     elif argv and argv[0] == 'anatomy' and len(argv) == 2:
         anatomy(argv[1], B)
+    elif argv and argv[0] == 'certs' and len(argv) == 2:
+        write_certs(argv[1], B)
+    elif argv and argv[0] == 'recheck-certs' and len(argv) == 2:
+        ok, n = recheck_certs(argv[1])
+        print('accepted %d / %d' % (ok, n))
+        if ok != n:
+            raise SystemExit(1)
     elif argv and argv[0] == 'report' and len(argv) >= 4:
         notes = open(argv[-1]).read().splitlines() if argv[-1].endswith('.notes') else ()
         paths = argv[3:-1] if notes else argv[3:]
@@ -235,7 +282,7 @@ def main(argv):
             f.write(report(argv[2], paths, notes))
     else:
         raise SystemExit('usage: sample OUT_TXT OUT_REF | q19 OUT | rows SET OUT I... [--round B] | '
-                         'report OUT Q19 CENSUS... [NOTES.notes]')
+                         'report OUT Q19 CENSUS... [NOTES.notes] | certs OUT | recheck-certs IN')
 
 
 if __name__ == '__main__':

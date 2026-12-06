@@ -277,3 +277,40 @@ def test_lift_driver_q19(tmp_path):
     (rec,) = [json.loads(x) for x in open(out)]
     assert rec['verdict'] == 'separated' and rec['checked'] is True and rec['phase'] == 'G0L'
     assert '^argGF0.3' in rec['root_level']
+
+
+# --- the committed certificates (prototypes/stage452/lift_q19_certs.jsonl.gz) -----------------------------------------
+CERTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'prototypes', 'stage452', 'lift_q19_certs.jsonl.gz')
+
+
+def _cert_recs():
+    with gzip.open(CERTS, 'rt') as f:
+        return [json.loads(x) for x in f if x.strip()]
+
+
+def test_committed_certs_are_the_29_q19_rows_and_all_recheck():
+    recs = _cert_recs()
+    assert [r['i'] for r in recs] == L.q19_rows()
+    assert all(r['cert']['format'] == 'stage452-desc-lift/1' for r in recs)
+    assert L.recheck_certs(CERTS) == (29, 29)
+
+
+def test_committed_cert_rejected_when_corrupted_or_rebound():
+    recs = _cert_recs()
+    r0, r1 = recs[0], recs[1]
+    t, u = P.parse(r0['t']), P.parse(r0['u'])
+    bad = json.loads(json.dumps(r0['cert']))
+    bad['path'][0]['fn'] = [0, 2]
+    assert not F.recheck(json.dumps(bad), t, u)
+    assert not F.recheck(json.dumps(r0['cert']), u, t)
+    assert not F.recheck(json.dumps(r0['cert']), P.parse(r1['t']), P.parse(r1['u']))
+
+
+def test_cli_certs_regenerates_one_row_identically(tmp_path, monkeypatch):
+    monkeypatch.setattr(L, 'q19_rows', lambda: [282])
+    out = str(tmp_path / 'c.jsonl.gz')
+    L.main(['certs', out])
+    with gzip.open(out, 'rt') as f:
+        (rec,) = [json.loads(x) for x in f]
+    (ref,) = [r for r in _cert_recs() if r['i'] == 282]
+    assert rec == ref

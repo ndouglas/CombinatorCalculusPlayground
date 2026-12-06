@@ -12135,7 +12135,7 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    the set generators `probes/stage452_sets.py`; the fast lane `probes/stage452_fast.py` (+ `probes/test_stage452_fast.py`,
    44 tests) and `probes/stage452_fast.out`; the census driver `probes/stage452_kcensus.py` (+
    `probes/test_stage452_kcensus.py`, 15 tests) and `probes/stage452_kcensus.out`; the lift driver
-   `probes/stage452_lift.py` (+ `probes/test_stage452_lift.py`, 71 tests) and `probes/stage452_lift.out`; the Lean
+   `probes/stage452_lift.py` (+ `probes/test_stage452_lift.py`, 81 tests) and `probes/stage452_lift.out`; the Lean
    corollary `SClass.F00_SS_not_joinable` (`CombinatorCalculusPlayground/Universality/SClass.lean`, Audit pin).
    Labels: **kernel-checked** = a named Lean theorem; **[kernel]** = one kernel theorem applied to the exact pair;
    **[kernel+comp]** = kernel lemmas composed on paper (each lemma in Lean, the two- or three-line composition not
@@ -12213,7 +12213,7 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    separate neither sub-pair, so there is nothing to lift; if so the limit for engine-state pairs is the node
    separators' truncation depth, not `lift_arg`'s function part. A test would be the descent with `(0, K)` rungs as
    node separators.
- · **Lean (kernel-checked).** `SClass.F00_SS_not_joinable : ¬ Joinable (F 0 0 S S) (F 0 0 S (S S))` (16 leaves) from
+ · **Lean (kernel-checked).** `SClass.F00_SS_not_joinable : ¬ Joinable (F 0 0 S S) (F 0 0 S (S S))` (15 / 16 leaves) from
    `noHnf_F_apps`, `joinable_app_iff_of_noHnf` and the new helper `SClass.normalForm_SS` (`S S` is normal); axioms
    `[propext, Quot.sound]`, pinned in Audit.lean. It is the "native NF" peel shape (regression row 282, labelled
    [kernel+comp]) as a single kernel theorem; the row's label in `regress.txt` is unchanged.
@@ -12223,7 +12223,7 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
      1,085 undecided rows are budget stops of the fast lane alone, not evidence against it.
    - C36-GF as registered names `desc_gf_dovetail`. The fast dovetail contains it round by round, so C36-GF implies
      the same statement for the fast dovetail; the converse is not claimed. A fast-lane separation shows a `(0, K)`
-     GF-root certificate EXISTS for the pair — what C36-GF needs — but whether `desc_gf_dovetail` itself reaches it
+     GF-root certificate EXISTS for the pair, but whether `desc_gf_dovetail` itself reaches it
      depends on its ladder order and caps (rung `(0, 6)` at round ≥ 11), which was not run.
    - The engine family is a question about **uniformity**: if the first separating `K` grows along a stream (the
      partial law has `K = b + 5 − p` on same-tooth pairs), each pair still separates but at an unbounded round, like
