@@ -137,4 +137,5 @@ obstruction is explode-vs-explode pairs of unknown status (369) and 17 Stage 413
 #   (probes/stage451_join.out (1); witnesses in prototypes/stage451/join_resid.jsonl.gz). The 17's "inf-differs@7 / @8"
 #   labels were stage413_lazy.lazy_compare's item-count artefact (probes/stage451_audit.out claim 22, FALSE). So
 #   "non-convertible modulo Stage 413's caps", "status unknown" and "the remaining obstruction" above are retracted:
-#   no pair of this census is left undecided and not known convertible.
+#   apart from the 8 fkb rows b = 10, k = 25..32 (no certificate here; see (*) above), no pair of this census is left
+#   undecided and not known convertible.
