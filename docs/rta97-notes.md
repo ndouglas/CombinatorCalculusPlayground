@@ -3247,13 +3247,14 @@ halts with `separated` (equivalently `∃ B, desc_gf(t, u, bounds_for(B)) = sepa
 - C36 ⟹ C36-GF [paper, (2)].
 - C36-GF ⟹ C33′ [paper, as §42 (2)]: `check` tests exactly the hypotheses of the kernel-checked
   `not_joinable_of_cert`; the checker's faithfulness to TreeAut.lean is not formalised.
-- So C36 ⟹ C36-GF ⟹ C33′, and C36-GF would decide convertibility in CL(S) (dovetail ∥ common-reduct search).
+- So C36 ⟹ C36-GF ⟹ C33′, and C36-GF would decide convertibility in CL(S) (dovetail ∥ common-reduct search; by confluence, convertible = joinable).
 - **C36 is SUPERSEDED, not refuted.** It stays an open conjecture, but C36-GF is the registered target. The 32
   INF-different twin contexts still resist DESC-G0. They are no longer counter-evidence to the refined form.
 
 **(4) C37, registered (conjecture).** On twin contexts `C[τ₁]` vs `C[τ₂]`, GF on the original pair separates iff the
-INFs differ (G7 exposure). [M] O17: 0 counterexamples in the 12,705 contexts G7 decided (P1, ≤ 7 leaves). All 10,891
-exposed contexts separate; none of the 577 + 1,237 convertible ones does. Stage 450 reproduces both at round 1. The 3
+INFs differ (G7 exposure). [M] For "⟸": all 10,891 G7-exposed P1 contexts (≤ 7 leaves) separate (O17; Stage 450 at round 1). The 577 + 1,237
+known-convertible contexts are a soundness control, not evidence for "⟹"; given soundness, "⟹" reduces to C30 / C32 on
+twin contexts. The 3
 hnf-or-nf contexts GF separates (`S (C[Y])`, `C` exposed) are consistent with C37. "⟹" is twin-specific: candidate 1 is
 GF-separated with equal INFs.
 

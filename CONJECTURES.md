@@ -11890,7 +11890,7 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
  · **C36-GF ⟹ C33′ (paper).** As for C36 (Stage 449): a `separated` verdict carries reduction sequences (empty for
    GF-root) and a root automaton accepted by `check`, which tests exactly the hypotheses of the kernel-checked
    `not_joinable_of_cert`; the link is the Python checker's faithfulness to TreeAut.lean, not formalised. With C33′'s
-   consequence (Stage 447), C36-GF would make convertibility in CL(S) decidable (dovetail ∥ common-reduct search). So
+   consequence (Stage 447), C36-GF would make convertibility in CL(S) decidable (dovetail ∥ common-reduct search; by confluence, convertible = joinable). So
    C36 ⟹ C36-GF ⟹ C33′; C36-GF is the weaker, better-supported target.
  · **C36 (DESC-G0) SUPERSEDED by C36-GF — not refuted.** C36 remains an open conjecture, but it is no longer the
    registered target: C36-GF is implied by it and has strictly better evidence. The 32 INF-different twin contexts
@@ -11898,10 +11898,11 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    the refined form**: all 32 are separated by C36-GF's procedure at round 1.
  · **C37, registered — a CONJECTURE.** On twin contexts `C[τ₁]` vs `C[τ₂]` (`(τ₁, τ₂)` a twin pair, Stage 442), GF on
    the original pair (the generic watch rule, some rung of the ladder, some caps) separates **iff** the INFs of
-   `C[τ₁]` and `C[τ₂]` differ (G7 exposure). Evidence [M], P1 twin contexts ≤ 7 leaves only: O17 found 0
-   counterexamples in the 12,705 contexts G7 decided (all 10,891 G7-exposed separated, none of the 1,814 convertible —
-   577 certified-convertible, 1,237 no-unapplied-twin — separated); Stage 450 reproduces both deterministically at
-   round 1. The "⟸" direction would make GF complete on twin contexts; "⟹" says an INF-equal twin context is never
+   `C[τ₁]` and `C[τ₂]` differ (G7 exposure). Evidence [M], P1 twin contexts ≤ 7 leaves only: for "⟸", all 10,891 G7-exposed contexts are
+   GF-separated (O17; Stage 450 reproduces it deterministically at round 1). The 1,814 known-convertible contexts (577
+   certified, 1,237 by `twin_fill_joinable`) are NOT evidence for "⟹": a sound checker can never separate them, so they
+   are a soundness control only. Given soundness, "⟹" reduces to: INF-equal twin contexts are convertible — i.e. C30 /
+   C32 restricted to twin contexts. The "⟸" direction would make GF complete on twin contexts; "⟹" says an INF-equal twin context is never
    GF-separated (candidate 1 shows GF does separate INF-equal non-convertible pairs in general, so "⟹" is a twin-specific
    claim). The 3 G7 hnf-or-nf contexts GF separates (`S (C[Y])`, `C` exposed) are consistent with it.
  · **Materiality / prior art.** C36-GF: material — it implies C33′ and hence decidability of convertibility in CL(S)

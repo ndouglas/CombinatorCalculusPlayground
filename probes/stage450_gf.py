@@ -182,6 +182,8 @@ def gf_complete(t1, t2, h, K, W, bounds):
 
 
 def _cap_reason(msg, bounds):
+    # Caps are checked with `>` on every limit, so the first exceeded limit is the reason; the final fallback
+    # (gf_configs) is reached only when the configuration count is the one exceeded.
     if msg == 'time':
         raise AssertionError('GF hit a wall-clock cap although tmax = inf')
     _, st, _, tr, _, cf = msg.split()

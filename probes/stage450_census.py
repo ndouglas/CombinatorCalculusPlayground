@@ -3,6 +3,8 @@
 # Reuses Stage 449's driver (probes/stage449_census.py: generators gen-fkb / gen-ctx / gen-refuted12, `undec`, the
 # pool pattern: poolguard.Pool with min(W, 32) workers, apply_async per row, a row lost to a tripped memory cap retried
 # once, then recorded as undecided(memory)).
+# NOTE: undecided(memory) depends on the worker's memory, so it lies outside the deterministic-bounds rule; no row
+# in this census tripped it.
 #
 # Runs:
 #   run SET OUT W --dovetail R [--start N --count N]
