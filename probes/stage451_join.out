@@ -1,0 +1,77 @@
+Stage 451, Task 1: the sound joiner (DESC-GF's convertible half) and the correction census (2026-12-06)
+=========================================================================================================
+
+Procedure: probes/stage451_join.py (join / join_detail, check, bounds_for, desc_gf_join_dovetail; CLI census /
+dovetail / summ / recheck), promoted from P18's scratch (probes/prototypes/stage451/join.py, witness_all.py,
+twinlib.py, genlib.py). All runs LOCAL, one process at a time, each under memguard.sh 3000 + timeout 900 (peak RSS
+<= 234 MB; no cap tripped). No verdict depends on time. Bounds: round 1 = bounds_for(1) = Bounds() (P18's settings:
+depth 30, head offset 16, LO nf <= 400 steps / 4,000 leaves, hnf <= 300 steps / 200,000 leaves, 200,000 join nodes,
+application rule f <= 40 leaves, f V nf <= 200 steps / 400 leaves) plus rule_total 20,000 (new: a bottom-up rule
+rewrite stops the mode past 20,000 rule steps or 200,000 leaves; without it P18's generic rule exhausts memory on the
+Stage 447 refuted pair #1, > 9 GB in 2 s). Modes tried in order: plain, generic, twin.
+
+Soundness discipline: a witness is returned only after stage447_sep.replay turns (steps_t, steps_u) into one term on
+the ORIGINAL pair; every census witness was re-checked again from its JSON (stage451_join.py recheck, bound to the
+set row by show).
+
+(1) HEADLINE: the Stage 450 residue is convertible -- 386 / 386 replayed
+-----------------------------------------------------------------------
+probes/prototypes/stage450/undecided_open.txt (386 rows), joiner at bounds_for(1) (24.7 s total, peak 153 MB):
+| group (Stage 450 label)            | rows | joined | mode            |
+|------------------------------------|------|--------|-----------------|
+| refuted12 inf-differs@7 / @8       |   17 |     17 | plain 17        |
+| ctx7 P1:unapplied g7=budget        |   59 |     59 | plain 59        |
+| ctx7 P1:unapplied g7=hnf-or-nf     |  310 |    310 | plain 300, generic 10 (P18's rows 103, 168, 174, 180, 192, 229, 279, 285, 304, 366) |
+| total                              |  386 |    386 |                 |
+Witness size (both sides): median 76 steps, max 34,024; largest common reduct 27,421 leaves (the 17 refuted12
+pairs: 30,089-34,024 steps, ALL reaching one common 27,421-leaf term -- P18's hand-built witness.py reached a smaller
+1,675-leaf common term; the joiner's witness is different but equally replayed).
+Witnesses committed: probes/prototypes/stage451/join_resid.jsonl.gz (386 records, gzip -9 -n, 1.0 MB);
+`python3 stage451_join.py recheck prototypes/stage451/join_resid.jsonl.gz` -> records 386, witnesses 386,
+accepted 386, rejected 0 (1.3 s). Regenerate: `python3 stage451_join.py census
+prototypes/stage450/undecided_open.txt OUT` (records identical except the reported 'sec').
+Integrated: `python3 stage451_join.py dovetail prototypes/stage450/undecided_open.txt OUT 1`
+(desc_gf_join_dovetail(t, u, 1)) -> 386 / 386 convertible, phase JOIN, round 1, stage449_desc.recheck true (26 s).
+
+(2) The Stage 450 controls through the joiner (known convertible): every one now decided convertible
+---------------------------------------------------------------------------------------------------
+Stage 450 round-1 verdicts fetched read-only from lefford (~/ccp/s450/out/{s447_ctrl,s447_joinedctrl,s447_twins,
+ctx7_r1}.jsonl), matched by (set, row), labels checked equal (0 mismatches). ctx7 regenerated locally by
+`stage449_census.py gen-ctx` (sha256 9e3d38f4...c606 = Stage 449/450's).
+| control set (Stage 450 verdict)                   | pairs | joined (replayed) | not joined |
+|---------------------------------------------------|-------|-------------------|------------|
+| Stage 447 ctrl: convertible / undecided           | 306 / 82   | 306 / 82     | 0          |
+| Stage 447 joinedctrl: convertible / undecided     |  97 / 53   |  97 / 53     | 0          |
+| Stage 447 twins: convertible / undecided          |   1 / 39   |   1 / 39     | 0          |
+| ctx7 P1:applied: convertible / undecided          |   1 / 2,123 | 1 / 2,123   | 0          |
+| ctx7 P1:unapplied undecided (369 residue + 577 G7 certified-conv. + 6 NOT-EXPOSED + 28 St-449-conv.) | 980 | 980 | 0 |
+| union                                             | 3,682 | 3,682             | 0          |
+So every known-convertible control Stage 450 left undecided at round 1 -- 82 + 53 + 39 + 2,123 = 2,297 plus the
+611 non-residue ctx7 P1:unapplied undecided rows (577 + 6 + 28) = 2,908 -- is now decided convertible by a replayed
+witness at round 1 (with the 369 residue ctx7 rows: 3,277); 0 remain undecided. (Stage 450's union row says 2,857
+undecided; its G7 rows had no verdict columns. The per-row count from Stage 450's own records is 2,908.) Joiner modes on ctx7's 3,104 joins: plain 2,968, generic 133, twin 3. Largest ctx7 common reduct
+408,169 leaves. Times: ctrl 4.3 s, joinedctrl 2.0 s, twins 4.8 s, ctx7 848 s (two chunks).
+
+(3) Soundness cross-check: the joiner joins NO separated pair
+------------------------------------------------------------
+| set (Stage 450 verdict: separated, certificate-checked) | pairs  | joined |
+|---------------------------------------------------------|--------|--------|
+| ctx7 P1:unapplied, separated at round 1                 | 16,833 |      0 |
+| Stage 447 twins, separated                              |    107 |      0 |
+| refuted12, separated at round 1                         | 13,965 |      0 |
+| refuted12, undecided at round 1 but separated at round 2 (26 lagging + 35 residue) | 61 | 0 |
+| total                                                   | 30,966 |      0 |
+(refuted12: 14,043 rows run, 1,478 s in two chunks; its 17 joins are exactly the 17 residue rows of (1).) Tests also
+check candidate 1, Stage 447 refuted #0/#1 and saw #0: separated by DESC-GF, never joined. By Church-Rosser a pair
+with a replayed common reduct cannot carry a checked separation certificate, so this is a consistency check of the
+two halves, not new evidence for either.
+
+(4) Reading
+-----------
+Every pair Stage 450 left undecided -- the 386 residue rows and all 2,908 undecided controls -- is convertible with a
+replayed witness; desc_gf_join_dovetail decides them at round 1. In the census sets no known non-convertible pair
+remains undecided and no pair of unknown status remains: each row is separated (checked certificate) or convertible
+(replayed witness), except the 8 fkb rows b = 10, k = 25..32 (non-convertible; not re-run here, Stage 450's
+paper-only containment). C36-GF / C33' remain conjectures and RTA #97 open; the evidence is cleaner, not stronger.
+
+Tests: probes/test_stage451_join.py, 44 passed in 20 s, peak RSS 205 MB (run alone under memguard).
