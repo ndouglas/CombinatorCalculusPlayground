@@ -12,7 +12,11 @@ Schedule (round B):  fast_K(B) = 4 + 2B (6, 8, 10, ...); caps per (0, K) complet
 gf_max_trans 200,000 * 2^(B-1), gf_max_configs 500,000 * 2^(B-1). Rungs (0, 0), ..., (0, fast_K(B)) in order, before
 stage450_gf.desc_gf(t, u, bounds_for(B)) (unchanged). A rung whose completion finished without separating is not
 re-run in later rounds; a capped rung is. The join variant runs the Stage 451 joiner at stage451_join.bounds_for(B)
-first in each round.
+first in each round, i.e. BEFORE the fast pass -- a documented deviation from the spec's "fast pass BEFORE the existing
+phases" (Goal 2), kept to match stage451_join.desc_gf_join_dovetail (joiner first). It affects cost only, never a
+verdict: a pair the joiner joins (replayed witness) is convertible, so by Church-Rosser no checked certificate can
+separate it, and every separation the fast pass returns is certificate-checked either way. Measured joiner cost on
+the y29 engine rows: ~4 s per row at round 1.
 
 (1) The sets
 ------------
@@ -36,7 +40,8 @@ desc_gf_join_fast_dovetail(t, u, 2) on engine.txt rows 465-479 (the y29 block):
 | 4 rows (0.1~2.2, 1.2~3.3, 0.2~3.3, 0.2~2.3) | separated | 1 | GF-fast | 4            | 9.1-41.1  |
 | 9 rows                            | separated | 1     | GF-fast | 5                         | 18.5-21.3 |
 | (2,2)~(1,2) [Q19 STRESS], (1,2)~(0,2) | separated | 1 | GF-fast | 6 (11,494 / 11,393 states) | 35.8, 36.4 |
-15 / 15 separated at round 1, 15 / 15 re-checked, 0 joined; total 333 s, peak 534 MB.
+15 / 15 separated at round 1, 15 / 15 re-checked, 0 joined; sum of the records' `sec` 313.0 s (joiner + fast
+pass + recheck per row; process wall clock incl. imports and set parsing ~333 s), peak 534 MB.
 Compare: DESC-GF (stage450_gf.desc_gf_dovetail) round 1 decides 0 / 12 of these (Q19), and the stress row is
 undecided at round 2 (Q19, 796 s on lefford); (0, 6) is rung 27 of stage450_gf.ladder(), first reached at round 11.
 The first separating K per row equals Q19's kscan exactly (same K on all 15).

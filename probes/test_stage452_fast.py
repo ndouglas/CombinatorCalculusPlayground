@@ -49,6 +49,43 @@ def test_kernel_ys_are_read_from_lean():
     assert (by['y29'].round, by['y29'].slots) == ('y29R', 'y29S')
 
 
+def test_kernel_ys_round_and_slots_share_l_and_q():
+    by = {y.name: y for y in T.kernel_ys()}
+    assert (by['y29'].l, by['holdY'].l, by['holdY'].q, by['compY'].q) == ('(lOf y29l)', 'holdL', 3, 5)
+    assert all(y.l == '(lOf %sl)' % y.name for y in by.values() if y.name not in ('holdY', 'compY'))
+
+
+def _fake_lean(tmp_path, text):
+    d = tmp_path / 'U'
+    d.mkdir()
+    (d / 'A.lean').write_text(text)
+    return str(d)
+
+
+def test_kernel_ys_rejects_mismatched_l_q(tmp_path):
+    d = _fake_lean(tmp_path, 'def yA : Term := app S S\n'
+                             'def yAR : Layer2Round yA (lOf yAl) 3 := x\n'
+                             'theorem yAS : Layer2Slots yA (lOf yAl) 4 := x\n')
+    with pytest.raises(ValueError, match='Layer2Round'):
+        T.kernel_ys(d)
+
+
+def test_kernel_ys_rejects_duplicate_term_def(tmp_path):
+    d = _fake_lean(tmp_path, 'def yA : Term := app S S\ndef yA : Term := S\n'
+                             'def yAR : Layer2Round yA (lOf yAl) 3 := x\n'
+                             'theorem yAS : Layer2Slots yA (lOf yAl) 3 := x\n')
+    with pytest.raises(ValueError, match='duplicate def'):
+        T.kernel_ys(d)
+
+
+def test_kernel_ys_accepts_a_matching_fake(tmp_path):
+    d = _fake_lean(tmp_path, 'def yA : Term := app S S\n'
+                             'def yAR : Layer2Round yA (lOf yAl) 3 := x\n'
+                             'theorem yAS : Layer2Slots yA (lOf yAl) 3 := x\n')
+    (y,) = T.kernel_ys(d)
+    assert (y.name, P.show(y.term), y.round, y.slots, y.l, y.q) == ('yA', 'S S', 'yAR', 'yAS', '(lOf yAl)', 3)
+
+
 def test_engine_set_regenerates_the_committed_file():
     assert T.render(T.engine_rows(), 'engine') == open(ENGINE).read()
 

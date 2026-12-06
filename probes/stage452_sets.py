@@ -76,6 +76,8 @@ class KernelY(NamedTuple):
     round: str                                       # the Layer2Round instance
     slots: str                                       # the Layer2Slots theorem
     file: str
+    l: str                                           # the instances' common item function, as Lean text
+    q: int                                           # ... and their common q
 
 
 def lean_term(s):
@@ -112,22 +114,31 @@ def lean_term(s):
     return t
 
 
+LQ = r"(\(lOf \w+\)|\w+) (\d+)\b"                   # an instance's trailing `l q`: `(lOf yNNl) 3` or `holdL 3`
+
+
 def kernel_ys(lean_dir=LEAN_DIR):
     """every y with a kernel Layer2Slots theorem and its Layer2Round instance, sorted by name"""
     srcs = {f: open(os.path.join(lean_dir, f)).read() for f in sorted(os.listdir(lean_dir)) if f.endswith('.lean')}
     terms, rounds, slots = {}, {}, {}
     for f, src in srcs.items():
         for m in re.finditer(r"^def (\w+) : Term := (.*)$", src, re.M):
+            if m.group(1) in terms:
+                raise ValueError('duplicate def %s : Term in %s and %s' % (m.group(1), terms[m.group(1)][1], f))
             terms[m.group(1)] = (m.group(2).strip(), f)
-        for m in re.finditer(r"^(?:def|theorem) (\w+) : Layer2Round (\w+) ", src, re.M):
-            rounds.setdefault(m.group(2), []).append(m.group(1))
-        for m in re.finditer(r"^theorem (\w+) : Layer2Slots (\w+) ", src, re.M):
-            slots.setdefault(m.group(2), []).append((m.group(1), f))
+        # the instance's trailing arguments `l q` (Theorem S' needs hR, hS at the SAME l and q)
+        for m in re.finditer(r"^(?:def|theorem) (\w+) : Layer2Round (\w+) " + LQ, src, re.M):
+            rounds.setdefault(m.group(2), []).append((m.group(1), m.group(3), int(m.group(4))))
+        for m in re.finditer(r"^theorem (\w+) : Layer2Slots (\w+) " + LQ, src, re.M):
+            slots.setdefault(m.group(2), []).append((m.group(1), f, m.group(3), int(m.group(4))))
     out = []
     for y, ss in slots.items():
         if len(ss) != 1 or len(rounds.get(y, ())) != 1 or y not in terms:
             raise ValueError('y %s: %d Slots, %d Round, def %s' % (y, len(ss), len(rounds.get(y, ())), y in terms))
-        out.append(KernelY(y, lean_term(terms[y][0]), rounds[y][0], ss[0][0], terms[y][1]))
+        (rn, rl, rq), (sn, _, sl, sq) = rounds[y][0], ss[0]
+        if (rl, rq) != (sl, sq):
+            raise ValueError('y %s: Layer2Round %s at (%s, %d) but Layer2Slots %s at (%s, %d)' % (y, rn, rl, rq, sn, sl, sq))
+        out.append(KernelY(y, lean_term(terms[y][0]), rn, sn, terms[y][1], rl, rq))
     return sorted(out, key=lambda k: k.name)
 
 
