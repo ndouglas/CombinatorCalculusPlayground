@@ -1,0 +1,23 @@
+S (S S) (S S) (S S (S (S S) (S S))) S S S | S (S S) (S S) (S S (S (S S) (S S))) S S (S S) | N-peel:F00·S;S~S_S:noHnf_F_apps
+S (S S) (S S) (S S (S (S S) (S S))) S S S | S (S S) (S S) (S S (S (S S) (S S))) S S (S (S S)) | N-peel:F00·S;S~S_(S_S):noHnf_F_apps
+S (S S) (S S) (S S (S (S S) (S S))) S S S | S (S S) (S S) (S S (S (S S) (S S))) S S (S (S (S S))) | N-peel:F00·S;S~S_(S_(S_S)):noHnf_F_apps
+S (S S) (S S) (S S (S (S S) (S S))) S S S | S (S S) (S S) (S S (S (S S) (S S))) S S (S S (S S)) | N-peel:F00·S;S~S_S_(S_S):noHnf_F_apps
+S (S S) (S S) (S S (S (S S) (S S))) S (S S) S | S (S S) (S S) (S S (S (S S) (S S))) S (S S) (S S S) | N-peel:F00·SS;S~S_S_S:noHnf_F_apps
+S (S S) (S S) (S S (S (S S) (S S))) S (S S) S | S (S S) (S S) (S S (S (S S) (S S))) S (S S) (S S (S S)) | N-peel:F00·SS;S~S_S_(S_S):noHnf_F_apps
+S (S S) (S S) (S S (S (S S) (S S))) S (S S) S | S (S S) (S S) (S S (S (S S) (S S))) S (S S) (S (S S) S) | N-peel:F00·SS;S~S_(S_S)_S:noHnf_F_apps
+S (S S) (S S) (S S (S S (S (S S) (S S)))) S S S | S (S S) (S S) (S S (S S (S (S S) (S S)))) S S (S S) | N-peel:F01·S;S~S_S:noHnf_F_apps
+S (S S) (S S) (S S (S S (S (S S) (S S)))) S S S | S (S S) (S S) (S S (S S (S (S S) (S S)))) S S (S (S S)) | N-peel:F01·S;S~S_(S_S):noHnf_F_apps
+S (S S) (S S) (S S (S S (S (S S) (S S)))) S S S | S (S S) (S S) (S S (S S (S (S S) (S S)))) S S (S (S (S S))) | N-peel:F01·S;S~S_(S_(S_S)):noHnf_F_apps
+S (S S) (S S) (S S (S S (S (S S) (S S)))) S S S | S (S S) (S S) (S S (S S (S (S S) (S S)))) S S (S S (S S)) | N-peel:F01·S;S~S_S_(S_S):noHnf_F_apps
+S (S S) (S S) (S S (S S (S (S S) (S S)))) S (S S) S | S (S S) (S S) (S S (S S (S (S S) (S S)))) S (S S) (S S) | N-peel:F01·SS;S~S_S:noHnf_F_apps
+S (S S) (S S) (S S (S S (S (S S) (S S)))) S (S S) S | S (S S) (S S) (S S (S S (S (S S) (S S)))) S (S S) (S S S) | N-peel:F01·SS;S~S_S_S:noHnf_F_apps
+S (S S) (S S) (S S (S S (S (S S) (S S)))) S (S S) S | S (S S) (S S) (S S (S S (S (S S) (S S)))) S (S S) (S S (S S)) | N-peel:F01·SS;S~S_S_(S_S):noHnf_F_apps
+S (S S) (S S) (S S (S S (S (S S) (S S)))) S (S S) S | S (S S) (S S) (S S (S S (S (S S) (S S)))) S (S S) (S (S S) S) | N-peel:F01·SS;S~S_(S_S)_S:noHnf_F_apps
+S (S S) (S S) (S S (S S (S S (S (S S) (S S))))) S S S | S (S S) (S S) (S S (S S (S S (S (S S) (S S))))) S S (S S) | N-peel:F02·S;S~S_S:noHnf_F_apps
+S (S S) (S S) (S S (S S (S S (S (S S) (S S))))) S S S | S (S S) (S S) (S S (S S (S S (S (S S) (S S))))) S S (S (S S)) | N-peel:F02·S;S~S_(S_S):noHnf_F_apps
+S (S S) (S S) (S S (S S (S S (S (S S) (S S))))) S S S | S (S S) (S S) (S S (S S (S S (S (S S) (S S))))) S S (S (S (S S))) | N-peel:F02·S;S~S_(S_(S_S)):noHnf_F_apps
+S (S S) (S S) (S S (S S (S S (S (S S) (S S))))) S S S | S (S S) (S S) (S S (S S (S S (S (S S) (S S))))) S S (S S (S S)) | N-peel:F02·S;S~S_S_(S_S):noHnf_F_apps
+S (S S) (S S) (S S (S S (S S (S (S S) (S S))))) S (S S) S | S (S S) (S S) (S S (S S (S S (S (S S) (S S))))) S (S S) (S S) | N-peel:F02·SS;S~S_S:noHnf_F_apps
+S (S S) (S S) (S S (S S (S S (S (S S) (S S))))) S (S S) S | S (S S) (S S) (S S (S S (S S (S (S S) (S S))))) S (S S) (S S S) | N-peel:F02·SS;S~S_S_S:noHnf_F_apps
+S (S S) (S S) (S S (S S (S S (S (S S) (S S))))) S (S S) S | S (S S) (S S) (S S (S S (S S (S (S S) (S S))))) S (S S) (S S (S S)) | N-peel:F02·SS;S~S_S_(S_S):noHnf_F_apps
+S (S S) (S S) (S S (S S (S S (S (S S) (S S))))) S (S S) S | S (S S) (S S) (S S (S S (S S (S (S S) (S S))))) S (S S) (S (S S) S) | N-peel:F02·SS;S~S_(S_S)_S:noHnf_F_apps
