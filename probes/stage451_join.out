@@ -52,7 +52,7 @@ Arithmetic, from Stage 450's per-row records (prototypes/stage451/v450_verdicts.
                                  577 G7 certified-convertible + 6 NOT-EXPOSED + 28 hnf-or-nf Stage 449 found
                                  convertible at its larger fixed bounds)                                  = 3,313
   of which Stage 450 round 1: convertible 306 + 97 + 1 + 1 = 405; undecided 82 + 53 + 39 + 2,123 + 611 = 2,908.
-  3,682 = 3,313 controls + the 369 residue ctx7 rows (status unknown in Stage 450, convertible now; they sit in the
+  3,682 = 3,313 controls + the 369 residue ctx7 rows (recorded undecided at round 1 in Stage 450, not known-convertible beforehand, convertible now; they sit in the
   same per-row ctx7 file, so the joiner run covers them too).
 Every one of the 2,908 undecided controls is now decided convertible by a replayed witness at round 1; 0 remain
 undecided.
