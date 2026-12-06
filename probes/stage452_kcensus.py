@@ -11,7 +11,8 @@
 # unless a smaller rung stayed capped in every round (`min_open` lists those K). The fast-lane round `fast_round` is
 # the round of the fast pass that separates. The full dovetail (desc_gf_fast_dovetail) separates at a round <=
 # fast_round (equal when fast_round = 1; for fast_round >= 2, desc_gf at an earlier round could in principle separate
-# first; mode 'desc' measures that and was NOT run in the census for budget -- see the .out).
+# first). Mode 'desc' measures that: it ran locally on 194 of the 273 rows with fast_round >= 2 (DESC_RUN; stopped
+# for budget), and the .out marks the dovetail round of the others as an upper bound only.
 # Every 'separated' record has passed stage447_sep.check on the original pair inside fast_pass (it raises
 # AssertionError otherwise; checked = True); with KCENSUS_RECHECK=1 the certificate is also rebuilt from JSON and
 # re-checked by stage449_desc.recheck ('rechecked'). A per-row wall-clock guard (signal.alarm) and a run deadline stop
@@ -264,8 +265,8 @@ RUNS = (  # the lefford runs whose records are committed (run tag: R, per-row gu
     ('2', 'R 4, guard 1500, 13 workers, cap 2.4, the other 27 y (stopped: throughput)'),
     ('3', 'R 4, guard 300, 32 workers, cap 2.4, all remaining rows (stopped: throughput)'),
     ('4', 'R 4, guard 150, 32 workers, cap 2.4, all remaining rows, cheapest first (max b, then size); completed'),
-    ('5', 'R 4, guard 600, 32 workers, cap 2.4, RETRY of the budget-stopped rows, y with a measured K first, then'
-          ' max b, size; deadline 3,900 s (rows not started by then: not-run)'),
+    ('5', 'R 4, guard 600 (30 rows cut shorter by the deadline), 32 workers, cap 2.4, RETRY of the budget-stopped'
+          ' rows, y with a measured K first, then max b, size; deadline 3,900 s (rows not started by then: not-run)'),
 )
 DESC_RUN = ('local (laptop), single process, one invocation per y under memguard 3000 MB + timeout 900 s, guard 60 s '
             'per row, the rows of runs pilot..4 with fast round >= 2; stopped (budget) after 30 of their 37 y')
@@ -366,12 +367,14 @@ def table(paths):
     for line in law_report(recs):
         w(line)
     w('')
-    w('(Y) per y: rows, separated, K by state pair (a~b:K; "-" not decided)')
+    w('(Y) per y: rows, separated, K by state pair (a~b:K; "-" not decided; "K*" a smaller K is not excluded:')
+    w('    a rung below K stayed capped, see min_open)')
     w('-' * 118)
     for y in sorted({r['y'] for r in recs}):
         rs = [r for r in recs if r['y'] == y]
         w('  %-6s %2d %2d  %s' % (y, len(rs), sum(map(decided, rs)), ' '.join(
-            '%s:%s' % (_st(r), r['fast_K'] if decided(r) else '-') for r in rs)))
+            '%s:%s' % (_st(r), ('%d%s' % (r['fast_K'], '*' if r['min_open'] else '')) if decided(r) else '-')
+            for r in rs)))
     w('')
     w('(U) rows NOT decided within the budget (all %d listed): y, n, p, states, verdict, rounds finished, guard (s),'
       % len(und))
@@ -437,24 +440,30 @@ def law_report(recs):
     dev = defaultdict(dict)                              # per y: K - law on each separated row NOT consistent with it
     for r in sep:
         dev[r['y']][_st(r)] = 0 if law_ok(r) else r['fast_K'] - base_law(r['a'], r['b'])
-    exact = sorted(y for y, d in dev.items() if all(v == 0 for v in d.values()))
     vague = [r for r in sep if law_ok(r) and r['fast_K'] != base_law(r['a'], r['b'])]
+    vy = {r['y'] for r in vague}
+    fit = sorted(y for y, d in dev.items() if all(v == 0 for v in d.values()))
+    exact = [y for y in fit if y not in vy]              # every separated row has recorded K == law K
     out.append('  of the fitting rows, %d fit only because the law\'s K stayed capped (in min_open): %s' % (
         len(vague), ', '.join(sorted('%s %s' % (r['y'], _st(r)) for r in vague)) or '-'))
-    out.append('  y with every separated row on the law: %d of %d y with a separated row; as y(separated rows of 33):'
+    out.append('  y with every separated row EXACTLY on the law (recorded K = law K): %d of %d y with a separated row;'
                % (len(exact), len(dev)))
+    out.append('  as y(separated rows of 33):')
     out.append('    %s' % ' '.join('%s(%d)' % (y, len(dev[y])) for y in exact))
+    out.append('  y consistent with the law only through min_open (some recorded K > law K, law K capped): %s' % (
+        ' '.join('%s(%d)' % (y, len(dev[y])) for y in fit if y in vy) or '(none)'))
     out.append('  y with all 33 rows separated AND on the law: %s' % (
         ' '.join(y for y in exact if len(dev[y]) == 33) or '(none)'))
     sig = defaultdict(list)
     for y, d in dev.items():
-        if y not in exact:
+        if y not in fit:                                 # fit = exact + the min_open-only y, listed above
             sig[' '.join('%s%+d' % (k, v) for k, v in sorted(d.items()) if v)].append(y)
-    out.append('  y off the law, grouped by deviation signature (state pair, K - law; rows on the law omitted);')
-    out.append('  each y as name(leaves of y, q of its Layer2Round instance):')
+    out.append('  y off the law, grouped by deviation signature, built from SEPARATED rows only (state pair, K - law;')
+    out.append('  rows on the law and rows not decided omitted); each y as name(leaves of y, q of its Layer2Round')
+    out.append('  instance, separated rows of 33):')
     feat = {k.name: (P.size(k.term), k.q) for k in T.kernel_ys()}
     for k, ys in sorted(sig.items(), key=lambda kv: (-len(kv[1]), kv[0])):
-        out.append('    [%s]' % ' '.join('%s(%d,%d)' % (y, *feat[y]) for y in sorted(ys)))
+        out.append('    [%s]' % ' '.join('%s(%d,%d,%d)' % (y, *feat[y], len(dev[y])) for y in sorted(ys)))
         out.append('        %s' % k)
     out.append('  y on the law: leaves %s; q %s' % (
         sorted(Counter(feat[y][0] for y in exact).items()), sorted(Counter(feat[y][1] for y in exact).items())))

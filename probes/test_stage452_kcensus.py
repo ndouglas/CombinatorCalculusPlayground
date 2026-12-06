@@ -2,6 +2,7 @@
 # these tests check that the .out is exactly `table` of the records, that the records cover every engine row once,
 # that every 'separated' record carries a checked certificate, that every row not decided is listed, and that a
 # sample of rows re-separates now with a certificate re-checked by stage449_desc.recheck (stage447_sep.check).
+import json
 import os
 import re
 
@@ -99,13 +100,26 @@ def test_fast_rounds_is_the_fast_dovetails_fast_lane(recs):
         ('separated', r['fast_round'], 'GF-fast', r['fast_K'], r['states'])
 
 
-def test_a_corrupted_certificate_is_rejected(recs):
+def test_a_certificate_is_bound_to_its_pair_and_to_its_transitions(recs):
     rows = {(s, i): (a, b) for s, i, a, b, _ in K.rows()}
     r = _sample(recs, 1)[0]
     t, u = (P.parse(x) for x in rows[(r['set'], r['i'])])
     _, g = K.fast_rounds(t, u, r['fast_round'], [])
     j = K.fast_cert(g, t, u).to_json()
+    assert D.recheck(j, t, u) is True
     assert D.recheck(j, u, t) is False                   # bound to the other orientation of the pair
+    obj = json.loads(j)
+    bad = []
+    o = json.loads(j)
+    o['leaf']['trans'] = o['leaf']['trans'][1:]          # a transition dropped
+    bad.append(o)
+    o = json.loads(j)
+    n = o['leaf']['nstates']
+    o['leaf']['trans'] = [[x, y, (q + 1) % n] for x, y, q in o['leaf']['trans']]   # every target redirected
+    bad.append(o)
+    assert all(o != obj for o in bad)
+    for o in bad:
+        assert D.recheck(json.dumps(o), t, u) is False
 
 
 def test_engine_ext_set_regenerates_the_committed_file():
