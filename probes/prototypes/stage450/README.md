@@ -68,3 +68,9 @@ Re-check the committed round-2 certificates (61 / 61 accepted, ≈ 55 s, 39 MB):
 300-head-step heuristic), 59 `ctx7` G7-budget and 310 G7 hnf-or-nf (unknown status); all H2 (both sides' head
 normalisation blows up at every failing node); undecided at dovetail rounds ≤ 2 only. These are the candidates against
 C36-GF at the bounds tried, not counterexamples.
+
+**CORRECTION (Stage 451, 2026-12-06).** All 386 rows of `undecided_open.txt` are CONVERTIBLE, each with a common reduct
+replayed by `stage447_sep.replay` on the original pair (`probes/stage451_join.out` (1); witnesses in
+`prototypes/stage451/join_resid.jsonl.gz`). The 17 refuted12 rows' "inf-differs" labels were the lazy comparison's
+item-count artefact (`probes/stage451_audit.out` claim 22). They are not candidates against C36-GF; the paragraph above
+is kept as written.

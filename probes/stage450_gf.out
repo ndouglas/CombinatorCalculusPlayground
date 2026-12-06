@@ -109,6 +109,11 @@ here: the cost of rounds 4-6's phase GF is prohibitive.
 | union                                                          | 3,255 |     **0** |         398 | 2,857 |
 (The controls ran at round 1 (ctrl, joinedctrl, twins, ctx7); a convertible pair can only ever be undecided or
 convertible, since every separation is certificate-checked.)
+#   CORRECTION (Stage 451, 2026-12-06): the union row above (3,255 / 398 / 2,857) cannot be reproduced from this
+#   census's per-row records. It mixes the per-row sets with O17's overlapping lists (not in the repo). From the
+#   records: known-convertible controls = 388 + 150 + 40 + 2,124 + 611 (ctx7 P1:unapplied undecided outside the
+#   residue: 577 + 6 + 28) = 3,313; 0 separated, 405 convertible (306 + 97 + 1 + 1), 2,908 undecided. Stage 451's
+#   joiner decides all 2,908 convertible with replayed witnesses (probes/stage451_join.out (2), (5)).
 
 (4) O17's separations that round 1 does not separate
 ----------------------------------------------------
@@ -127,3 +132,10 @@ Reading: DESC-GF separates everything Stage 449 separated (same or earlier round
 (including all 32 INF-different twin contexts and every hnf-vs-explode pair); no control is separated. The remaining
 obstruction is explode-vs-explode pairs of unknown status (369) and 17 Stage 413 pairs; rounds >= 3 were not run on them
 (cost: > 30 min per row per round).
+#   CORRECTION (Stage 451, 2026-12-06): all 386 residue rows above -- the 17 refuted12 rows and the 369 ctx7 rows --
+#   are CONVERTIBLE, each with a common reduct replayed by stage447_sep.replay on the original pair
+#   (probes/stage451_join.out (1); witnesses in prototypes/stage451/join_resid.jsonl.gz). The 17's "inf-differs@7 / @8"
+#   labels were stage413_lazy.lazy_compare's item-count artefact (probes/stage451_audit.out claim 22, FALSE). So
+#   "non-convertible modulo Stage 413's caps", "status unknown" and "the remaining obstruction" above are retracted:
+#   apart from the 8 fkb rows b = 10, k = 25..32 (no certificate here; see (*) above), no pair of this census is left
+#   undecided and not known convertible.

@@ -10149,3 +10149,46 @@ separation stands; `stage425_pairs16w40_4m.out`).
   8 leaves; a smaller Lean certificate for candidate 1 (GF, 32 states) and one of the 32 kernel-checked.
 - Commits (`gfsep`): `995af68` design + O17; `3f8c073`, `e428b73` Task 1; `7083983`, `934bba0` Task 2; write-up (this
   entry).
+
+## 2026-12-06 — Stage 451: the convertible half (a joiner for DESC-GF); the Stage 450 residue is convertible; the lazy comparison's item-count artefact; audit and corrections (no new Lean)
+
+- Design `docs/superpowers/specs/2026-12-05-joincorr-design.md`; the P18 reconnaissance committed
+  (`docs/rta97-p18-recon-2026-12-05.md`; scripts and witnesses under `probes/prototypes/stage451/`, Python-only
+  scratch). Branch `joincorr` on `main` b13364a. Why: P18 found every one of Stage 450's 386 undecided pairs
+  CONVERTIBLE, with explicit common reducts, and traced the 17 "non-convertible modulo Stage 413's heuristic" pairs to
+  a flaw in `stage413_lazy.lazy_compare`: a no-hnf node is labelled by how many permanent items were found within a
+  fixed 120-step window (capped at 12) — a timing artefact, not an INF property.
+- Task 1 (probe): `probes/stage451_join.py` + `probes/test_stage451_join.py` (47 tests) — P18's lockstep joiner
+  ported (LO nf of small subterms, hnf recursion, head-offset alignment; generic applied-NF rule; twin rule), every
+  witness replayed by `stage447_sep.replay` on the original pair; new `rule_total` cap (the generic rule blew past
+  9 GB in 2 s without it); `desc_gf_join_dovetail` (joiner first each round; separated behaviour unchanged). Residue:
+  386 / 386 joined and replayed at round 1 (plain 376, generic 10; witnesses median 76 steps, max 34,024; the 17 meet
+  in one 27,421-leaf term). Controls: by Stage 450's per-row records 3,313 known-convertible, 405 convertible and
+  2,908 undecided there — all 2,908 now join; Stage 450's union row (3,255 / 398 / 2,857) is not reproducible and a
+  correction note was added to `stage450_gf.out`. 0 joins on 30,966 certificate-separated pairs. Review: fix round
+  (reconciled control counts, committed compact records `join_controls.jsonl.gz` / `v450_verdicts.tsv.gz`, path
+  validation, tests) 7a97e17; wording ec829d0.
+- Task 2 (audit): `stage413_lazy.lazy_compare_shared` (common item prefix only; old function kept with a warning),
+  `probes/stage451_audit.py` + `probes/test_stage451_audit.py` (5 tests), `probes/stage451_audit.out`, records under
+  `probes/prototypes/stage451/audit/` (lefford, `poolguard.Pool`, ≤ 32 workers, nothing left running). 23 claims:
+  KERNEL 1, KERNEL + SCREENED 2, RECHECKED + INF half SCREENED 2, RECHECKED and FALSE in part 2, RECHECKED in part 3,
+  SCREENED 2, row closures 4, UNVERIFIED 3, FALSE 1, NOT-DEPENDENT 2, statement 1. Only the 17 P18 pairs made anything
+  false. Side finding: "4,984" / "160" double-counted the ≤ 10 row (4,092 / 136). The certificate runs' wall-clock
+  guard can only lower separated counts. Review fixes b7d76e0.
+- Task 3 (write-up): CONJECTURES (Stage 451 entry; dated "Correction (Stage 451)" notes attached to the Stage 413
+  addendum, 414, 416, 422, 429 (closure), 449, 450 entries, old text kept; 4,984 → 4,092 and 160 → 136 marked inline),
+  notes §44 (+ correction notes in §3, §9, pointers after §42 and §43), STATUS (Stage 413/416 figures, Stage 449/450
+  sentences corrected; Stage 451 added), spec Status, `probes/prototypes/stage451/README.md`. `lake build` clean; no
+  Lean change.
+- Wording: the joins are replayed common reducts (Python), the separations re-checked certificates (Python); SCREENED
+  means the corrected comparison reproduces a heuristic verdict, not a certificate. No kernel-checked theorem is
+  affected. In the census sets no known non-convertible pair is undecided (except the 8 `F(k, 10)` rows, contained on
+  paper): the H2 regime has no known non-convertible undecided pair, so C36-GF's evidence is cleaner, not stronger.
+  C30 refuted modulo the paper INF link (unchanged). C33, C33′, C35, C36, C36-GF, C37 CONJECTURES; RTA #97 OPEN; C31
+  open.
+- Queue (replaces Stage 450's): genuinely non-convertible H2 pairs as the test set for C36-GF (the 13-leaf census
+  regenerated with the corrected comparison; G7 at larger budget), then an INF-item watch / peeling-descent separator
+  if DESC-GF fails there; a cheaper DESC-GF schedule; certify the screened row-closure separations where cheap; a
+  smaller Lean certificate for candidate 1.
+- Commits (`joincorr`): `c13b3e5` design + P18; `c1d89ce`, `7a97e17`, `ec829d0` Task 1; `7304ef4`, `b7d76e0` Task 2;
+  write-up (this entry).
