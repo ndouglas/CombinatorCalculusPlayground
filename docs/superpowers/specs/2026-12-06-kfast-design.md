@@ -1,6 +1,6 @@
 # Stage 452: engine-state pairs as C36-GF's test set, a (0, K) fast lane for DESC-GF, and the K law (design)
 
-Status: design (branch `kfast` on `main` 8a8d463). Written by the controller under the Stage 433 autonomy ruling and the
+Status: implemented (branch `kfast` on `main` 8a8d463; sets + fast lane b45bbc3, 1e5548e; K census f3ea1c7, febeefd, 2811dfe; lift_arg GF function part 8735971, f20ad8b, 15c14b5, 1590a51; Lean 602e12a; the stress case at round 1, 1,687 of 2,772 engine rows separated, no K law registered; write-up notes §45). Written by the controller under the Stage 433 autonomy ruling and the
 user's standing instructions ("always merge when done"). Source: the Q19 reconnaissance
 (`docs/rta97-q19-recon-2026-12-06.md`; scripts and records under `probes/prototypes/stage452/`).
 
