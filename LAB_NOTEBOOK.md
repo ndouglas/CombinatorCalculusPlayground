@@ -10309,3 +10309,10 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Structural fact [replayed, p = 1 rows of y00, y06]: t →³ C_k[u], u →³ C_k[v] (C_k = S Y (T_{k−1}[c] Y) □): t's automaton
   part contains a copy of u's; explains the root-origin hub. Notes §49.
 - Queue: dissect the y06 (4,2) separating certificate; else a hand-built j-mod-m automaton through C_k unfoldings.
+
+## 2026-12-07 — Stage 457 (docs only): R24 — y00 merges through hub-fed slots
+
+- R24 (`docs/rta97-r24-recon-2026-12-07.md`): y06's separating (4,2) cert dissected [checked]; values of the C_k slots
+  differ on both y; y00's slots are fed by pairs of identical hub states (102 hub-fed states vs 20 on y06), so the slot
+  pair enters reach. Source [replayed]: y00's own step creates a root S-configuration whose contracta are S-free to depth 4.
+- Hub-splitting tag (head kind, arg count mod 2): y06 checked; y00 reach closure > 1,200 s (undecided). Notes §50.

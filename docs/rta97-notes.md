@@ -3929,3 +3929,30 @@ C_k layers mod m, and C_k[x] reduces to Y x (…), so the layers do not stay nes
 the value tells u's family from v's family inside t's copy, and why it coincides on y00. Failing that, a hand-built
 automaton tracking j mod m through the C_k unfoldings (Theorem S′ invariants), validated by `stage447_sep.check` —
 evidence for C33′, not a census. Lefford off until a y00 separation is [checked].
+
+## 50. Where y00 merges: hub-fed slots (R24, Stage 457)
+
+Source: `docs/rta97-r24-recon-2026-12-07.md` (scratch in `probes/prototypes/stage457/`, uncommitted). Labels as in §46.
+
+**(1) The values are not the problem [checked / measured].** In y06's separating (4,2) certificate (rebuilt exactly:
+639 states, 17,401 transitions, reach 11,353), the C_k slots — t's copy of u (origin t) and u's v (origin u) — differ
+at depth 1 (u's head a height-1 c-tower, v's head bare c); they differ the same way on y00.
+
+**(2) The merge mode [measured].** Call a *hub* an origin state whose value is fully truncated (applications only to
+depth K). y06: 20 states are fed by a pair of hubs, none a slot. y00: 102, including all four slot states (u's slot
+alone: 434 configurations `S x H H` with both contracta hubs). The two origins' hubs are identical copies, so the hub
+pair is in reach, which drags the slot pair into reach. y19 shows the same pattern; the separated y09 has no hub-fed
+state; y14 / y17 hit the configuration cap.
+
+**(3) The source [replayed].** Leftmost-outermost on u (y00), step 10 is the root configuration
+`S (x b) (b (x b)) (x P b)` (x = v, b = T1[c] Y v, P = S (S S) x): y00's own step Y x b →* …, whose contracta have no S in
+the top 4 levels. y06's Y = y00 S carries a literal S, and the root S-configuration disappears after step 3. y02
+(≡ y00) hits it at step 11.
+
+**(4) Repair attempt [measured].** Tagging truncated-head values with (head kind, spine-argument count mod 2) splits the
+hub; y06 still separates [checked]; on y00 it reproduces R23's spine automaton (1,284 states, 421 k transitions;
+completion 10 s) and the reach closure times out at 300 s and 1,200 s — undecided, not merged.
+
+**(5) Queue** (2026-12-07; replaces §49 (4)). One long single measurement: y00 (4,2) under the hub-splitting tag with
+reach restricted to cross-origin pairs or a long bitset closure; the argument-count tag mod 3 (a j-step adds 3 head
+arguments). A cheap hub-fed-slot diagnostic over the 620 open rows to sort them by failure mode.
