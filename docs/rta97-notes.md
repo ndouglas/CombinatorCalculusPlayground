@@ -3998,3 +3998,27 @@ larger configuration cap. Carried from §50 (5): the hub-fed-slot diagnostic ove
 
 Unchanged: C36-GF, C33, C33′, C35, C36, C37 are conjectures; C30 is REFUTED modulo the paper INF link; C31 and RTA #97
 are open.
+
+## 52. Top-down naming does not separate y00 either (R26, Stage 459)
+
+Source: `docs/rta97-r26-recon-2026-12-07.md` (scratch in `probes/prototypes/stage459/`, uncommitted). Labels as in §46.
+
+**(1) No separation [measured].** Completion-created contractum states named additionally by the state they feed:
+its head-tower class (`ahead`) or full value (`afull`); a chain of values above (`chainL`, `topL` / `htopL`); a
+fix-depth counter mod M (`cntM`). y06 separates under all 11 runs [checked]. y00 `1.1~0.1` MERGED (witnesses re-run by
+`_ck_runs`) under `ahead` (4,2), `afull` (4,2) and (4,3), `top2` / `htop2` (4,2), `top2` (4,3), `cnt2` (4,2); `chain2`,
+`chain3`, `cnt3` (4,2) and plain GF at (5,2) are undecided (timeout / configuration cap). The 210-leaf plain-GF witness
+of §51 also merges under `top2`, `htop2`, `cnt2`.
+
+**(2) What is still lost [measured].** Value tags last one level: the slot pair is fed by two value-identical hubs
+whose contracta are tagged by that shared value, so they mirror again. Inherited tags split the families on 62 of 63
+off-diagonal witness nodes, yet each split is a value-equal pair fed by shared subterm states and the paired run climbs
+to the slot. The counter is symmetric at the slot (both slot states at fix depth 1). Reading: a name only says which
+family a state belongs to; which configurations each family must close under is fixed by the values, which coincide
+below the hub — [measured] on four namings, a [conjecture] for every finite naming.
+
+**(3) Queue** (2026-12-07; replaces §51 (5)). Close the naming line (bottom-up values R22–R25, top-down names R26).
+Next: carry j mod m in the transition structure — first, on paper, whether "head arity + 3j mod 2" is preserved by
+non-head S-steps (R24 left it open); then a hand-built TAbs × (j mod 2) automaton, completed with GF naming, validated
+by `check`, one row, locally. A K = 5 verdict on y00 needs a raised configuration cap (one deliberate lefford
+measurement). Carried: the antichain closure in the census CLI; the hub-fed-slot diagnostic over the 620 open rows.
