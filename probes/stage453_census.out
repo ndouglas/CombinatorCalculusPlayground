@@ -2,14 +2,16 @@ Stage 453, Task 3: the period-rung census of the engine family -- table of proto
 ======================================================================================================================
 [checked] = backed by a certificate accepted by stage447_sep.check on the exact pair; [measured] otherwise.
 A timeout / cap / memory / not-run / lost record is a budget stop: UNDECIDED, never a verdict about the pair.
+Duplicate y: compY = y04, holdY = y19 have term-for-term identical rows (Stage 452 row set): 84 y labels = 82 distinct y; row
+  totals stay indexed by the Stage 452 rows (2,772 = 84 x 33).
 records 6172 (main 5927, hard 245); separated records 1498, of which checked = True: 1498; superseded budget-stop records 0
 runs (lefford, Python 3.11, poolguard.Pool, maxtasksperchild=1; per-row guard = signal.alarm in the worker;
   parent backstop: no result for guard + 600 s -> pool terminated, rows recorded lost):
   run hard     245 records   hard, per-(row, K) jobs K = 4..8 (m 2..5 each), HARD_CAPS, guard 300 s, 10 workers, memcap 8 GB, deadline 7,500 s (not reached): rows n=0 p=1 of the 43 hard y + n=0 p=2,3 of y00, y14, y17 (49 rows, 245 jobs); wall 6,609 s
   run k5      1747 records   main, per-K jobs K = 5 (m 2..5), guard 40 s, 32 workers, memcap 2.3 GB, deadline 3,600 s (not reached): the 1,747 rows no record of pilot / main separated; wall 2,074 s
   run k6      1408 records   main, per-K jobs K = 6 (m 2..5), guard 40 s, 32 workers, memcap 2.3 GB, deadline 3,600 s: the 1,408 rows no record of pilot / main / k5 separated; wall 1,722 s
-  run main    2688 records   main, full ladder, guard 75 s, 32 workers, memcap 2.3 GB, deadline 7,200 s (not reached): the other 2,688 rows, cheapest first (term size); wall 4,829 s
-  run pilot     84 records   main, full ladder, guard 180 s, 32 workers, memcap 2.3 GB: the n=0 p=1 row of every y (84 rows); wall 361 s
+  run main    2688 records   main, full ladder, guard 75 s, 32 workers, memcap 2.3 GB, deadline 7,200 s (not reached): the other 2,688 rows, cheapest first (term size); wall 4,829 s; records predate the `ks` field (as pilot)
+  run pilot     84 records   main, full ladder, guard 180 s, 32 workers, memcap 2.3 GB: the n=0 p=1 row of every y (84 rows); wall 361 s; records written by an earlier driver revision, before the `ks` field (read as ks = None, a full-ladder record)
 caps: main [60000, 1500000, 15000000], hard [400000, 12000000, 120000000] (states, transitions, configurations)
 
 MAIN PASS (PERIOD_LADDER = K 4,5,6 x m 2,3,4,5; a row = its full-ladder record + any per-K records)
@@ -48,105 +50,110 @@ automaton states at the separating rung: min 341, max 27335
     main yT03    28  1.1~0.1@4/2(sep 4/3) 1.1~2.2@4/2(sep 4/3) 1.1~1.2@4/2(sep 4/3) 0.1~2.2@4/2(sep 4/3) 0.1~1.2@4/2(sep 4/3) 0.1~0.2@4/2(sep 4/3) 2.2~1.2@4/2(sep 4/3) 2.2~3.3@4/2(sep 4/3) 1.2~0.2@4/2(sep 4/3) 1.2~3.3@4/2(sep 4/3) 1.2~2.3@4/2(sep 4/3) 0.2~3.3@4/2(sep 4/3) 0.2~2.3@4/2(sep 4/3) 0.2~1.3@4/2 3.3~2.3@4/2(sep 4/3) 3.3~0.3@4/2(sep 4/3) 2.3~1.3@4/2(sep 4/3) 2.3~4.4@4/2(sep 4/3) 1.3~0.3@4/2(sep 4/3) 1.3~4.4@4/2(sep 4/3) 1.3~3.4@4/2(sep 4/3) 0.3~4.4@4/2(sep 4/3) 0.3~3.4@4/2(sep 4/3) 0.3~2.4@4/2(sep 4/3) 4.4~3.4@4/2(sep 4/3) 4.4~1.4@4/2 3.4~2.4@4/2(sep 4/3) 3.4~0.4@4/2(sep 4/3)
     main yU09    28  1.1~0.1@4/2,4/3 1.1~2.2@4/2 1.1~1.2@4/2 0.1~2.2@4/2 0.1~1.2@4/2 0.1~0.2@4/2 2.2~1.2@4/2 2.2~3.3@4/2 1.2~0.2@4/2 1.2~3.3@4/2 1.2~2.3@4/2 0.2~3.3@4/2 0.2~2.3@4/2 0.2~1.3@4/2 3.3~2.3@4/2 3.3~0.3@4/2 2.3~1.3@4/2 2.3~4.4@4/2 1.3~0.3@4/2 1.3~4.4@4/2 1.3~3.4@4/2 0.3~4.4@4/2 0.3~3.4@4/2 0.3~2.4@4/2 4.4~3.4@4/2 4.4~1.4@4/2 3.4~2.4@4/2 3.4~0.4@4/2
     (format: state pair@K/m of each merging rung; "(sep K/m)": the record separated at a later rung)
-  of the 441 (record, rung): at a K where the same y separates other rows (sharp) 162; at a K where the y
-    separates nothing (R20's "below base K" mode) 279
-  j-only distinct (b == b' mod m, j != j' mod m; R20's "b-only" mode): all 237, sharp 111
+  classified on the MAIN pass only (merges and separations of main-pass records; the 17 hard-pass (record, rung)
+    listed above are not classified):
+  of the 424 main (record, rung): at a K where the same y separates other rows (sharp) 162; at a K where the y
+    separates nothing (R20's "below base K" mode) 262
+  j-only distinct (b == b' mod m, j != j' mod m; R20's "b-only" mode): all 220, sharp 111
   sharp (record, rung) by y: y01 23, y05 23, y12 26, y24 6, y32 28, y36 28, yT03 28
   at a K >= the y's K_y (its max separating K, main pass): 0
   beyond-residue separated rows by y: y01 2, y03 2, y05 2, y06 2, y07 2, y09 2, y12 2, y13 2, y15 4, y16 2, y18 4, y23 2, y24 2, y25 2, y29 2, y30 2, y31 2, y32 2, y33 2, y34 2, y35 2, y36 2, y37 2, y38 2, y39 2, yC00 2, yC01 2, yS04 1, yS05 1, yS07 2, yT03 2, yU00 2, yU01 2, yU02 2, yU03 2, yU04 2, yU05 2, yU06 2, yU07 2, yU08 2, yU09 2, yU10 2, yU11 2, yU13 2, yU14 2, yX03 2
 
-(Y) per y, main pass (final rows): rows, separated, min K, K_y = max separating K (the least K separating all
-    its separated rows; "full" = all 33), open = separated rows with a smaller K not excluded, m-profile,
-    undecided rows by full-ladder verdict
+(Y) per y, main pass (final rows): rows, separated, Kmin = min separating K, K_y = max separating K over the
+    y's separated rows ("full" = all 33); open = separated rows with a smaller K not excluded. K_y is the least
+    uniform K for those rows only where open = 0; "<=K" marks an UPPER BOUND (open > 0: K = 4 never finished on
+    some row); Kmin likewise. Then the m-profile and the undecided rows by full-ladder verdict.
+    Duplicate y (identical row terms, inherited from the Stage 452 row set): compY = y04, holdY = y19; counts below are over the
+    84-y labels, with distinct-y counts in brackets.
 ----------------------------------------------------------------------------------------------------------------------
-  compY  33  0  Kmin -  K_y -       open 0  m{}  timeout 33
-  holdY  33  0  Kmin -  K_y -       open 0  m{}  timeout 33
-  y00    33  0  Kmin -  K_y -       open 0  m{}  timeout 33
-  y01    33 33  Kmin 4  K_y 5  full open 9  m{2:30 3:3}  
-  y02    33  0  Kmin -  K_y -       open 0  m{}  timeout 33
-  y03    33 33  Kmin 5  K_y 5  full open 33 m{2:30 3:3}  
-  y04    33  0  Kmin -  K_y -       open 0  m{}  timeout 33
-  y05    33 33  Kmin 4  K_y 5  full open 9  m{2:30 3:3}  
-  y06    33 33  Kmin 4  K_y 4  full open 0  m{2:30 3:3}  
-  y07    33 17  Kmin 5  K_y 5       open 17 m{2:17}  timeout 16
-  y08    33  0  Kmin -  K_y -       open 0  m{}  timeout 33
-  y09    33 33  Kmin 4  K_y 4  full open 0  m{2:30 3:3}  
-  y10    33  0  Kmin -  K_y -       open 0  m{}  timeout 33
-  y11    33  0  Kmin -  K_y -       open 0  m{}  timeout 33
-  y12    33 33  Kmin 4  K_y 5  full open 6  m{2:30 3:3}  
-  y13    33 33  Kmin 4  K_y 5  full open 3  m{2:30 3:3}  
-  y14    33  0  Kmin -  K_y -       open 0  m{}  timeout 33
-  y15    33 33  Kmin 6  K_y 6  full open 33 m{2:32 3:1}  
-  y16    33 33  Kmin 4  K_y 4  full open 0  m{2:30 3:3}  
-  y17    33  0  Kmin -  K_y -       open 0  m{}  timeout 33
-  y18    33 33  Kmin 6  K_y 6  full open 33 m{2:32 3:1}  
-  y19    33  0  Kmin -  K_y -       open 0  m{}  timeout 33
-  y20    33  0  Kmin -  K_y -       open 0  m{}  timeout 33
-  y21    33  0  Kmin -  K_y -       open 0  m{}  timeout 33
-  y22    33  0  Kmin -  K_y -       open 0  m{}  timeout 33
-  y23    33 33  Kmin 4  K_y 4  full open 0  m{2:30 3:3}  
-  y24    33 33  Kmin 4  K_y 5  full open 9  m{2:30 3:3}  
-  y25    33 33  Kmin 4  K_y 4  full open 0  m{2:30 3:3}  
-  y26    33  0  Kmin -  K_y -       open 0  m{}  timeout 33
-  y27    33  0  Kmin -  K_y -       open 0  m{}  timeout 33
-  y28    33  0  Kmin -  K_y -       open 0  m{}  timeout 33
-  y29    33 33  Kmin 4  K_y 4  full open 0  m{2:30 3:3}  
-  y30    33 33  Kmin 4  K_y 4  full open 0  m{2:30 3:3}  
-  y31    33 33  Kmin 5  K_y 5  full open 33 m{2:30 3:3}  
-  y32    33 33  Kmin 4  K_y 5  full open 31 m{2:28 3:5}  
-  y33    33 33  Kmin 4  K_y 4  full open 0  m{2:30 3:3}  
-  y34    33 33  Kmin 4  K_y 4  full open 0  m{2:30 3:3}  
-  y35    33 33  Kmin 4  K_y 4  full open 0  m{2:30 3:3}  
-  y36    33 33  Kmin 4  K_y 5  full open 32 m{2:29 3:4}  
-  y37    33 33  Kmin 4  K_y 4  full open 0  m{2:30 3:3}  
-  y38    33 33  Kmin 4  K_y 4  full open 0  m{2:30 3:3}  
-  y39    33 33  Kmin 5  K_y 5  full open 33 m{2:30 3:3}  
-  yC00   33 30  Kmin 4  K_y 4       open 0  m{2:30}  timeout 3
-  yC01   33 33  Kmin 4  K_y 4  full open 0  m{2:30 3:3}  
-  yC02   33  0  Kmin -  K_y -       open 0  m{}  timeout 33
-  yC03   33  0  Kmin -  K_y -       open 0  m{}  timeout 33
-  yL00   33  0  Kmin -  K_y -       open 0  m{}  timeout 33
-  yL01   33  0  Kmin -  K_y -       open 0  m{}  timeout 33
-  yL02   33  0  Kmin -  K_y -       open 0  m{}  timeout 33
-  yL03   33  0  Kmin -  K_y -       open 0  m{}  timeout 33
-  yS00   33  0  Kmin -  K_y -       open 0  m{}  timeout 33
-  yS01   33  0  Kmin -  K_y -       open 0  m{}  timeout 33
-  yS02   33  0  Kmin -  K_y -       open 0  m{}  timeout 33
-  yS03   33  0  Kmin -  K_y -       open 0  m{}  timeout 33
-  yS04   33 22  Kmin 4  K_y 5       open 21 m{2:22}  timeout 11
-  yS05   33 16  Kmin 4  K_y 5       open 15 m{2:16}  timeout 17
-  yS06   33  0  Kmin -  K_y -       open 0  m{}  timeout 33
-  yS07   33 23  Kmin 4  K_y 5       open 22 m{2:23}  timeout 10
-  yS08   33  1  Kmin 4  K_y 4       open 0  m{2:1}  timeout 32
-  yS09   33  1  Kmin 4  K_y 4       open 0  m{2:1}  timeout 32
-  yS10   33  1  Kmin 4  K_y 4       open 0  m{2:1}  timeout 32
-  yT00   33  0  Kmin -  K_y -       open 0  m{}  timeout 33
-  yT01   33  0  Kmin -  K_y -       open 0  m{}  timeout 33
-  yT02   33  0  Kmin -  K_y -       open 0  m{}  timeout 33
-  yT03   33 32  Kmin 4  K_y 5       open 1  m{2:1 3:31}  timeout 1
-  yU00   33 33  Kmin 4  K_y 4  full open 0  m{2:30 3:3}  
-  yU01   33 33  Kmin 4  K_y 4  full open 0  m{2:30 3:3}  
-  yU02   33 33  Kmin 4  K_y 4  full open 0  m{2:30 3:3}  
-  yU03   33 33  Kmin 4  K_y 4  full open 0  m{2:30 3:3}  
-  yU04   33 33  Kmin 4  K_y 4  full open 0  m{2:30 3:3}  
-  yU05   33 33  Kmin 4  K_y 4  full open 0  m{2:30 3:3}  
-  yU06   33 33  Kmin 4  K_y 4  full open 0  m{2:30 3:3}  
-  yU07   33 33  Kmin 4  K_y 4  full open 0  m{2:30 3:3}  
-  yU08   33 33  Kmin 4  K_y 4  full open 0  m{2:30 3:3}  
-  yU09   33 33  Kmin 5  K_y 5  full open 33 m{2:30 3:3}  
-  yU10   33 33  Kmin 4  K_y 5  full open 32 m{2:30 3:3}  
-  yU11   33 33  Kmin 6  K_y 6  full open 33 m{2:30 3:3}  
-  yU12   33  0  Kmin -  K_y -       open 0  m{}  timeout 33
-  yU13   33 33  Kmin 4  K_y 4  full open 0  m{2:30 3:3}  
-  yU14   33 33  Kmin 4  K_y 4  full open 0  m{2:30 3:3}  
-  yX00   33  0  Kmin -  K_y -       open 0  m{}  timeout 33
-  yX01   33  0  Kmin -  K_y -       open 0  m{}  timeout 33
-  yX02   33  0  Kmin -  K_y -       open 0  m{}  timeout 33
-  yX03   33 33  Kmin 4  K_y 4  full open 0  m{2:30 3:3}  
-  y with ALL 33 rows separated [checked]: 40: y01 y03 y05 y06 y09 y12 y13 y15 y16 y18 y23 y24 y25 y29 y30 y31 y32 y33 y34 y35 y36 y37 y38 y39 yC01 yU00 yU01 yU02 yU03 yU04 yU05 yU06 yU07 yU08 yU09 yU10 yU11 yU13 yU14 yX03
-  K_y distribution over the fully separated y: K=4 25, K=5 12, K=6 3
-  K_y distribution over all y with a separated row: K=4 29, K=5 17, K=6 3
-  y with no separated row: compY holdY y00 y02 y04 y08 y10 y11 y14 y17 y19 y20 y21 y22 y26 y27 y28 yC02 yC03 yL00 yL01 yL02 yL03 yS00 yS01 yS02 yS03 yS06 yT00 yT01 yT02 yU12 yX00 yX01 yX02
+  compY  33  0  Kmin -    K_y -         open 0  m{}  timeout 33  (= y04)
+  holdY  33  0  Kmin -    K_y -         open 0  m{}  timeout 33  (= y19)
+  y00    33  0  Kmin -    K_y -         open 0  m{}  timeout 33
+  y01    33 33  Kmin 4    K_y <=5  full open 9  m{2:30 3:3}  
+  y02    33  0  Kmin -    K_y -         open 0  m{}  timeout 33
+  y03    33 33  Kmin <=5  K_y <=5  full open 33 m{2:30 3:3}  
+  y04    33  0  Kmin -    K_y -         open 0  m{}  timeout 33
+  y05    33 33  Kmin 4    K_y <=5  full open 9  m{2:30 3:3}  
+  y06    33 33  Kmin 4    K_y 4    full open 0  m{2:30 3:3}  
+  y07    33 17  Kmin <=5  K_y <=5       open 17 m{2:17}  timeout 16
+  y08    33  0  Kmin -    K_y -         open 0  m{}  timeout 33
+  y09    33 33  Kmin 4    K_y 4    full open 0  m{2:30 3:3}  
+  y10    33  0  Kmin -    K_y -         open 0  m{}  timeout 33
+  y11    33  0  Kmin -    K_y -         open 0  m{}  timeout 33
+  y12    33 33  Kmin 4    K_y <=5  full open 6  m{2:30 3:3}  
+  y13    33 33  Kmin 4    K_y <=5  full open 3  m{2:30 3:3}  
+  y14    33  0  Kmin -    K_y -         open 0  m{}  timeout 33
+  y15    33 33  Kmin <=6  K_y <=6  full open 33 m{2:32 3:1}  
+  y16    33 33  Kmin 4    K_y 4    full open 0  m{2:30 3:3}  
+  y17    33  0  Kmin -    K_y -         open 0  m{}  timeout 33
+  y18    33 33  Kmin <=6  K_y <=6  full open 33 m{2:32 3:1}  
+  y19    33  0  Kmin -    K_y -         open 0  m{}  timeout 33
+  y20    33  0  Kmin -    K_y -         open 0  m{}  timeout 33
+  y21    33  0  Kmin -    K_y -         open 0  m{}  timeout 33
+  y22    33  0  Kmin -    K_y -         open 0  m{}  timeout 33
+  y23    33 33  Kmin 4    K_y 4    full open 0  m{2:30 3:3}  
+  y24    33 33  Kmin 4    K_y <=5  full open 9  m{2:30 3:3}  
+  y25    33 33  Kmin 4    K_y 4    full open 0  m{2:30 3:3}  
+  y26    33  0  Kmin -    K_y -         open 0  m{}  timeout 33
+  y27    33  0  Kmin -    K_y -         open 0  m{}  timeout 33
+  y28    33  0  Kmin -    K_y -         open 0  m{}  timeout 33
+  y29    33 33  Kmin 4    K_y 4    full open 0  m{2:30 3:3}  
+  y30    33 33  Kmin 4    K_y 4    full open 0  m{2:30 3:3}  
+  y31    33 33  Kmin <=5  K_y <=5  full open 33 m{2:30 3:3}  
+  y32    33 33  Kmin 4    K_y <=5  full open 31 m{2:28 3:5}  
+  y33    33 33  Kmin 4    K_y 4    full open 0  m{2:30 3:3}  
+  y34    33 33  Kmin 4    K_y 4    full open 0  m{2:30 3:3}  
+  y35    33 33  Kmin 4    K_y 4    full open 0  m{2:30 3:3}  
+  y36    33 33  Kmin 4    K_y <=5  full open 32 m{2:29 3:4}  
+  y37    33 33  Kmin 4    K_y 4    full open 0  m{2:30 3:3}  
+  y38    33 33  Kmin 4    K_y 4    full open 0  m{2:30 3:3}  
+  y39    33 33  Kmin <=5  K_y <=5  full open 33 m{2:30 3:3}  
+  yC00   33 30  Kmin 4    K_y 4         open 0  m{2:30}  timeout 3
+  yC01   33 33  Kmin 4    K_y 4    full open 0  m{2:30 3:3}  
+  yC02   33  0  Kmin -    K_y -         open 0  m{}  timeout 33
+  yC03   33  0  Kmin -    K_y -         open 0  m{}  timeout 33
+  yL00   33  0  Kmin -    K_y -         open 0  m{}  timeout 33
+  yL01   33  0  Kmin -    K_y -         open 0  m{}  timeout 33
+  yL02   33  0  Kmin -    K_y -         open 0  m{}  timeout 33
+  yL03   33  0  Kmin -    K_y -         open 0  m{}  timeout 33
+  yS00   33  0  Kmin -    K_y -         open 0  m{}  timeout 33
+  yS01   33  0  Kmin -    K_y -         open 0  m{}  timeout 33
+  yS02   33  0  Kmin -    K_y -         open 0  m{}  timeout 33
+  yS03   33  0  Kmin -    K_y -         open 0  m{}  timeout 33
+  yS04   33 22  Kmin 4    K_y <=5       open 21 m{2:22}  timeout 11
+  yS05   33 16  Kmin 4    K_y <=5       open 15 m{2:16}  timeout 17
+  yS06   33  0  Kmin -    K_y -         open 0  m{}  timeout 33
+  yS07   33 23  Kmin 4    K_y <=5       open 22 m{2:23}  timeout 10
+  yS08   33  1  Kmin 4    K_y 4         open 0  m{2:1}  timeout 32
+  yS09   33  1  Kmin 4    K_y 4         open 0  m{2:1}  timeout 32
+  yS10   33  1  Kmin 4    K_y 4         open 0  m{2:1}  timeout 32
+  yT00   33  0  Kmin -    K_y -         open 0  m{}  timeout 33
+  yT01   33  0  Kmin -    K_y -         open 0  m{}  timeout 33
+  yT02   33  0  Kmin -    K_y -         open 0  m{}  timeout 33
+  yT03   33 32  Kmin 4    K_y <=5       open 1  m{2:1 3:31}  timeout 1
+  yU00   33 33  Kmin 4    K_y 4    full open 0  m{2:30 3:3}  
+  yU01   33 33  Kmin 4    K_y 4    full open 0  m{2:30 3:3}  
+  yU02   33 33  Kmin 4    K_y 4    full open 0  m{2:30 3:3}  
+  yU03   33 33  Kmin 4    K_y 4    full open 0  m{2:30 3:3}  
+  yU04   33 33  Kmin 4    K_y 4    full open 0  m{2:30 3:3}  
+  yU05   33 33  Kmin 4    K_y 4    full open 0  m{2:30 3:3}  
+  yU06   33 33  Kmin 4    K_y 4    full open 0  m{2:30 3:3}  
+  yU07   33 33  Kmin 4    K_y 4    full open 0  m{2:30 3:3}  
+  yU08   33 33  Kmin 4    K_y 4    full open 0  m{2:30 3:3}  
+  yU09   33 33  Kmin <=5  K_y <=5  full open 33 m{2:30 3:3}  
+  yU10   33 33  Kmin 4    K_y <=5  full open 32 m{2:30 3:3}  
+  yU11   33 33  Kmin <=6  K_y <=6  full open 33 m{2:30 3:3}  
+  yU12   33  0  Kmin -    K_y -         open 0  m{}  timeout 33
+  yU13   33 33  Kmin 4    K_y 4    full open 0  m{2:30 3:3}  
+  yU14   33 33  Kmin 4    K_y 4    full open 0  m{2:30 3:3}  
+  yX00   33  0  Kmin -    K_y -         open 0  m{}  timeout 33
+  yX01   33  0  Kmin -    K_y -         open 0  m{}  timeout 33
+  yX02   33  0  Kmin -    K_y -         open 0  m{}  timeout 33
+  yX03   33 33  Kmin 4    K_y 4    full open 0  m{2:30 3:3}  
+  y with ALL 33 rows separated [checked]: 40 [distinct 40]: y01 y03 y05 y06 y09 y12 y13 y15 y16 y18 y23 y24 y25 y29 y30 y31 y32 y33 y34 y35 y36 y37 y38 y39 yC01 yU00 yU01 yU02 yU03 yU04 yU05 yU06 yU07 yU08 yU09 yU10 yU11 yU13 yU14 yX03
+  K_y over the fully separated y (exact where open = 0, "<=" upper bound): K_y 4: 25, K_y <=5: 12, K_y <=6: 3
+  K_y over all y with a separated row: K_y 4: 29, K_y <=5: 17, K_y <=6: 3
+  y with no separated row: 35 [distinct 33]: compY holdY y00 y02 y04 y08 y10 y11 y14 y17 y19 y20 y21 y22 y26 y27 y28 yC02 yC03 yL00 yL01 yL02 yL03 yS00 yS01 yS02 yS03 yS06 yT00 yT01 yT02 yU12 yX00 yX01 yX02
 
 (C) comparison with Stage 452 (prototypes/stage452/kcensus_fast.jsonl.gz, the DESC-GF fast lane); 453 = main
     + hard pass
@@ -218,7 +225,7 @@ automaton states at the separating rung: min 341, max 27335
 
 (H) HARD-y PASS: per-(row, K) jobs, HARD_LADDER K 4..8 x m 2..5, caps [400000, 12000000, 120000000]; 245 records, rows of y compY holdY y00 y02 y03 y04 y07 y08 y10 y11 y14 y15 y17 y18 y19 y20 y21 y22 y26 y27 y28 y31 y39 yC02 yC03 yL00 yL01 yL02 yL03 yS00 yS01 yS02 yS03 yS06 yT00 yT01 yT02 yU09 yU11 yU12 yX00 yX01 yX02
 ----------------------------------------------------------------------------------------------------------------------
-  sample: the n=0 p=1 row (1.1~0.1) of each hard y; n=0 p=1,2,3 for y00, y14, y17
+  sample: the n=0 p=1 row (1.1~0.1) of each hard y; n=0 p=1,2,3 for y00, y14, y17; 43 hard y [distinct 41]
   record verdicts [measured]: cap 7, separated 35, timeout 203; separated with a checked certificate [checked]: 35
   per row: K -> verdict@rung (sep K/m | timeout at the running rung | cap(reason)) [finished rungs]
   compY  n=0 p=1 1.1~0.1

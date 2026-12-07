@@ -192,6 +192,42 @@ def test_y_profile_ky_is_max_separating_k():
     assert (pr['kmin'], pr['ky'], pr['full'], dict(pr['m'])) == (4, 6, False, {2: 1, 3: 1})
 
 
+def test_y_profile_ky_is_upper_bound_when_open():
+    r = rec(K=5, m=2)
+    r['open_below'] = [4]
+    pr = C.y_profile([rec(K=4, i=0), dict(r, i=1)])
+    assert (pr['ky'], pr['ky_ub'], pr['kmin_ub']) == (5, True, False)
+
+
+def test_y_profile_ky_exact_when_no_row_open():
+    pr = C.y_profile([rec(K=4, i=0), rec(K=5, i=1)])
+    assert (pr['ky'], pr['ky_ub']) == (5, False)
+
+
+def test_kfmt_marks_upper_bound():
+    assert (C._kfmt(5, True), C._kfmt(4, False), C._kfmt(None, False)) == ('<=5', '4', '-')
+
+
+def test_classify_merges_uses_only_the_given_records():
+    merged_ = rec(i=0, a=(1, 1), b=(0, 1), verdict='timeout', tries=[[5, 2, 'merged', 1]])
+    hard_sep = rec(i=1, K=5, m=2, pas='hard')
+    _, sharp, hi = C.classify_merges([merged_])               # main only: y06 separates nothing in these records
+    _, sharp2, hi2 = C.classify_merges([merged_, hard_sep])
+    assert (len(sharp), len(hi), len(sharp2), len(hi2)) == (0, 0, 1, 1)
+
+
+def test_dup_ys_groups_identical_row_sets():
+    rows = [('S', 0, 'S S', 'S', 'K-recur:y01;s0=(1,1);n=0;p=1;1.1~0.1:saw2_no_recurrence'),
+            ('S', 1, 'S S', 'S', 'K-recur:compA;s0=(1,1);n=0;p=1;1.1~0.1:saw2_no_recurrence'),
+            ('S', 2, 'S (S S)', 'S', 'K-recur:y02;s0=(1,1);n=0;p=1;1.1~0.1:saw2_no_recurrence')]
+    d = C.dup_ys(rows)
+    assert (d, C.distinct(["y01", "compA", "y02"], d)) == ({"y01": "y01", "compA": "y01"}, 2)
+
+
+def test_dup_ys_on_engine_rows():
+    assert {y: r for y, r in C.dup_ys().items() if y != r} == {'compY': 'y04', 'holdY': 'y19'}
+
+
 def test_table_reports_residue_counts(tmp_path):
     recs = [rec(i=0, a=(2, 2), b=(0, 2), m=2),                 # beyond residue
             rec(i=1, a=(1, 1), b=(0, 1), verdict='merged', tries=[[4, 2, 'merged', 5]])]   # distinct, merged

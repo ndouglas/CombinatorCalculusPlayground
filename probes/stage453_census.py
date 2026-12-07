@@ -117,6 +117,7 @@ def task(job):
     signal.alarm(guard)
     try:
         v, K, m, st = ladder_run(t, u, ladder, caps, tries, cur)
+        signal.alarm(0)                         # cancel before recording: no Guard can land mid-update
         rec.update(verdict=v, K=K, m=m, states=st)
         if v == 'separated':
             rec['checked'] = True               # period_separate returned it only after stage447_sep.check
@@ -315,13 +316,56 @@ def final(recs):
 
 
 def y_profile(rs):
-    """per y (final rows): (rows, separated, min K, K_y = max separating K (the least uniform K for its separated
-    rows), m Counter, full, rows whose K has a smaller K not excluded)"""
+    """per y (final rows): rows, separated, kmin = min separating K, K_y = max separating K over the y's separated
+    rows, m Counter, full, open = separated rows whose K has a smaller K not excluded (open_below). K_y is the least
+    uniform K for those rows only where open = 0; otherwise an upper bound (ky_ub). Likewise kmin_ub: a row
+    separating at kmin has open_below, so kmin is an upper bound on the y's least separating K."""
     sep = [r for r in rs if r['verdict'] == 'separated']
     Ks = [r['K'] for r in sep]
-    return dict(rows=len(rs), sep=len(sep), kmin=min(Ks) if Ks else None, ky=max(Ks) if Ks else None,
-                m=Counter(r['m'] for r in sep), full=len(sep) == len(rs),
-                open=sum(bool(r.get('open_below')) for r in sep))
+    kmin = min(Ks) if Ks else None
+    op = sum(bool(r.get('open_below')) for r in sep)
+    return dict(rows=len(rs), sep=len(sep), kmin=kmin, ky=max(Ks) if Ks else None,
+                m=Counter(r['m'] for r in sep), full=len(sep) == len(rs), open=op, ky_ub=op > 0,
+                kmin_ub=any(r.get('open_below') for r in sep if r['K'] == kmin))
+
+
+def _kfmt(k, ub):
+    """a K, '<=K' when only an upper bound, '-' when none"""
+    return '-' if k is None else ('<=%d' % k if ub else '%d' % k)
+
+
+def dup_ys(rows=None):
+    """groups of y (>= 2) whose 33 rows are term-for-term identical (the Stage 452 row set): {y: representative}"""
+    by = defaultdict(list)
+    for s_, i, a, b, lab in (rows if rows is not None else KC.rows()):
+        y, n, p, _, _ = KC.parse_label(lab)
+        by[y].append((n, p, a, b))
+    groups = defaultdict(list)
+    for y, rs in by.items():
+        groups[tuple(sorted(rs))].append(y)
+    out = {}
+    for ys in groups.values():
+        if len(ys) > 1:
+            rep_ = sorted(ys, key=lambda y: (not y.startswith('y') or not y[1:].isdigit(), y))[0]
+            for y in ys:
+                out[y] = rep_
+    return out
+
+
+def distinct(ys, dup):
+    """the number of distinct y in ys (a duplicate counts once, by its representative)"""
+    return len({dup.get(y, y) for y in ys})
+
+
+def classify_merges(recs):
+    """residue-distinct merges of `recs` (one pass), classified against the separations of the SAME records:
+    (flat [(rec, (K, m))], sharp: at a K where the y separates other rows, hi: at a K >= the y's K_y)"""
+    flat = [(r, k) for r in recs for k in residue_merged(r)]
+    ks = sep_ks(recs)
+    sharp = [(r, k) for r, k in flat if k[0] in ks.get(r['y'], ())]
+    ky = {y: max(v) for y, v in ks.items()}
+    hi = [(r, k) for r, k in flat if r['y'] in ky and k[0] >= ky[r['y']]]
+    return flat, sharp, hi
 
 
 def _st(r):
@@ -347,9 +391,10 @@ def _job(r):
 
 RUNS = {
     'pilot': 'main, full ladder, guard 180 s, 32 workers, memcap 2.3 GB: the n=0 p=1 row of every y (84 rows); '
-             'wall 361 s',
+             'wall 361 s; records written by an earlier driver revision, before the `ks` field (read as ks = None, a '
+             'full-ladder record)',
     'main': 'main, full ladder, guard 75 s, 32 workers, memcap 2.3 GB, deadline 7,200 s (not reached): the other '
-            '2,688 rows, cheapest first (term size); wall 4,829 s',
+            '2,688 rows, cheapest first (term size); wall 4,829 s; records predate the `ks` field (as pilot)',
     'k5': 'main, per-K jobs K = 5 (m 2..5), guard 40 s, 32 workers, memcap 2.3 GB, deadline 3,600 s (not reached): '
           'the 1,747 rows no record of pilot / main separated; wall 2,074 s',
     'k6': 'main, per-K jobs K = 6 (m 2..5), guard 40 s, 32 workers, memcap 2.3 GB, deadline 3,600 s: the 1,408 rows '
@@ -370,6 +415,7 @@ def table(paths, p452=P452):
     r452, _ = KC.merged(KC.load([p452]))
     by452 = {key(r): r for r in r452}
     seprecs = [r for r in allr if r['verdict'] == 'separated']
+    dup = dup_ys()
     L = []
     w = L.append
     w('Stage 453, Task 3: the period-rung census of the engine family -- table of %s' % ', '.join(
@@ -377,6 +423,10 @@ def table(paths, p452=P452):
     w('=' * 118)
     w('[checked] = backed by a certificate accepted by stage447_sep.check on the exact pair; [measured] otherwise.')
     w('A timeout / cap / memory / not-run / lost record is a budget stop: UNDECIDED, never a verdict about the pair.')
+    w('Duplicate y: %s have term-for-term identical rows (Stage 452 row set): %d y labels = %d distinct y; row'
+      % (', '.join('%s = %s' % (y, r) for y, r in sorted(dup.items()) if y != r) or 'none',
+         len({r['y'] for r in allr}), distinct({r['y'] for r in allr}, dup)))
+    w('  totals stay indexed by the Stage 452 rows (2,772 = 84 x 33).')
     w('records %d (main %d, hard %d); separated records %d, of which checked = True: %d; superseded budget-stop '
       'records %d' % (len(allr), len(main), len(hard), len(seprecs), sum(r.get('checked') is True for r in seprecs),
                       len(old)))
@@ -429,44 +479,53 @@ def table(paths, p452=P452):
     if not rm:
         w('    (none)')
     w('    (format: state pair@K/m of each merging rung; "(sep K/m)": the record separated at a later rung)')
-    ks = sep_ks(allr)
-    flat = [(r, k) for r, x in rm for k in x]
-    sharp = [(r, k) for r, k in flat if k[0] in ks.get(r['y'], ())]
-    w('  of the %d (record, rung): at a K where the same y separates other rows (sharp) %d; at a K where the y'
+    flat, sharp, hi = classify_merges(main)
+    w('  classified on the MAIN pass only (merges and separations of main-pass records; the %d hard-pass (record,'
+      ' rung)' % sum(len(x) for r, x in rm if r['pass'] == 'hard'))
+    w('    listed above are not classified):')
+    w('  of the %d main (record, rung): at a K where the same y separates other rows (sharp) %d; at a K where the y'
       % (len(flat), len(sharp)))
     w('    separates nothing (R20\'s "below base K" mode) %d' % (len(flat) - len(sharp)))
     w('  j-only distinct (b == b\' mod m, j != j\' mod m; R20\'s "b-only" mode): all %d, sharp %d' % (
         sum(j_only(r, k[1]) for r, k in flat), sum(j_only(r, k[1]) for r, k in sharp)))
     w('  sharp (record, rung) by y: %s' % (', '.join('%s %d' % kv for kv in sorted(Counter(
         r['y'] for r, _ in sharp).items())) or '-'))
-    kyy = {y: y_profile([r for r in fm if r['y'] == y])['ky'] for y in {r['y'] for r in fm}}
-    hi = [(r, k) for r, k in flat if kyy.get(r['y']) and k[0] >= kyy[r['y']]]
     w('  at a K >= the y\'s K_y (its max separating K, main pass): %d%s' % (len(hi), ''.join(
         ' %s %s@%d/%d' % (r['y'], _st(r), *k) for r, k in hi)))
     w('  beyond-residue separated rows by y: %s' % ', '.join('%s %d' % kv for kv in sorted(Counter(
         r['y'] for r in br).items())))
     w('')
     # per y
-    w('(Y) per y, main pass (final rows): rows, separated, min K, K_y = max separating K (the least K separating all')
-    w('    its separated rows; "full" = all 33), open = separated rows with a smaller K not excluded, m-profile,')
-    w('    undecided rows by full-ladder verdict')
+    w('(Y) per y, main pass (final rows): rows, separated, Kmin = min separating K, K_y = max separating K over the')
+    w('    y\'s separated rows ("full" = all 33); open = separated rows with a smaller K not excluded. K_y is the least')
+    w('    uniform K for those rows only where open = 0; "<=K" marks an UPPER BOUND (open > 0: K = 4 never finished on')
+    w('    some row); Kmin likewise. Then the m-profile and the undecided rows by full-ladder verdict.')
+    w('    Duplicate y (identical row terms, inherited from the Stage 452 row set): %s; counts below are over the'
+      % (', '.join('%s = %s' % (y, r) for y, r in sorted(dup.items()) if y != r) or 'none'))
+    w('    84-y labels, with distinct-y counts in brackets.')
     w('-' * 118)
     prof = {}
     for y in sorted({r['y'] for r in fm}):
         rs = [r for r in fm if r['y'] == y]
         pr = prof[y] = y_profile(rs)
         uv = Counter(r['verdict'] for r in rs if r['verdict'] != 'separated')
-        w('  %-6s %2d %2d  Kmin %-2s K_y %-2s %-4s open %-2d m{%s}  %s' % (
-            y, pr['rows'], pr['sep'], pr['kmin'] or '-', pr['ky'] or '-', 'full' if pr['full'] else '', pr['open'],
+        w('  %-6s %2d %2d  Kmin %-4s K_y %-4s %-4s open %-2d m{%s}  %s%s' % (
+            y, pr['rows'], pr['sep'], _kfmt(pr['kmin'], pr['kmin_ub']), _kfmt(pr['ky'], pr['ky_ub']),
+            'full' if pr['full'] else '', pr['open'],
             ' '.join('%d:%d' % kv for kv in sorted(pr['m'].items())),
-            ', '.join('%s %d' % kv for kv in sorted(uv.items()))))
+            ', '.join('%s %d' % kv for kv in sorted(uv.items())),
+            '  (= %s)' % dup[y] if dup.get(y, y) != y else ''))
     full = sorted(y for y, p in prof.items() if p['full'])
-    w('  y with ALL 33 rows separated [checked]: %d: %s' % (len(full), ' '.join(full) or '-'))
-    w('  K_y distribution over the fully separated y: %s' % (', '.join(
-        'K=%d %d' % kv for kv in sorted(Counter(prof[y]['ky'] for y in full).items())) or '-'))
-    w('  K_y distribution over all y with a separated row: %s' % (
-        ', '.join('K=%d %d' % kv for kv in sorted(Counter(p['ky'] for p in prof.values() if p['ky']).items()))))
-    w('  y with no separated row: %s' % (' '.join(sorted(y for y, p in prof.items() if p['sep'] == 0)) or '-'))
+    nos = sorted(y for y, p in prof.items() if p['sep'] == 0)
+
+    def kdist(ys):
+        return ', '.join('K_y %s: %d' % (_kfmt(k, ub), v) for (ub, k), v in sorted(Counter(
+            (prof[y]['ky_ub'], prof[y]['ky']) for y in ys).items())) or '-'
+    w('  y with ALL 33 rows separated [checked]: %d [distinct %d]: %s' % (len(full), distinct(full, dup),
+                                                                          ' '.join(full) or '-'))
+    w('  K_y over the fully separated y (exact where open = 0, "<=" upper bound): %s' % kdist(full))
+    w('  K_y over all y with a separated row: %s' % kdist([y for y, p in prof.items() if p['ky']]))
+    w('  y with no separated row: %d [distinct %d]: %s' % (len(nos), distinct(nos, dup), ' '.join(nos) or '-'))
     w('')
     # comparison
     fins = list(fall.values())
@@ -498,7 +557,9 @@ def table(paths, p452=P452):
     w('(H) HARD-y PASS: per-(row, K) jobs, HARD_LADDER K 4..8 x m 2..5, caps %s; %d records, rows of y %s' % (
         list(HARD_CAPS), len(hard), ' '.join(sorted({r['y'] for r in hard})) or '-'))
     w('-' * 118)
-    w('  sample: the n=0 p=1 row (1.1~0.1) of each hard y; n=0 p=1,2,3 for y00, y14, y17')
+    hy = {r['y'] for r in hard}
+    w('  sample: the n=0 p=1 row (1.1~0.1) of each hard y; n=0 p=1,2,3 for y00, y14, y17; %d hard y [distinct %d]'
+      % (len(hy), distinct(hy, dup)))
     w('  record verdicts [measured]: %s; separated with a checked certificate [checked]: %d' % (
         ', '.join('%s %d' % kv for kv in sorted(Counter(r['verdict'] for r in hard).items())) or '-',
         sum(r['verdict'] == 'separated' and r.get('checked') is True for r in hard)))
