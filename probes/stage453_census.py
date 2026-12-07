@@ -316,9 +316,10 @@ def final(recs):
 
 
 def y_profile(rs):
-    """per y (final rows): rows, separated, kmin = min separating K, K_y = max separating K over the y's separated
-    rows, m Counter, full, open = separated rows whose K has a smaller K not excluded (open_below). K_y is the least
-    uniform K for those rows only where open = 0; otherwise an upper bound (ky_ub). Likewise kmin_ub: a row
+    """per y (final rows): rows, separated, kmin = min separating K, K_y = max over the y's rows of each row's least
+    separating K within the ladder (K >= 4; "every row separates at some K <= K_y", not "at K_y": separation is not
+    shown monotone in K), m Counter, full, open = separated rows whose K has a smaller K not excluded (open_below).
+    K_y is the least uniform K for those rows only where open = 0; otherwise an upper bound (ky_ub). Likewise kmin_ub: a row
     separating at kmin has open_below, so kmin is an upper bound on the y's least separating K."""
     sep = [r for r in rs if r['verdict'] == 'separated']
     Ks = [r['K'] for r in sep]
@@ -496,8 +497,9 @@ def table(paths, p452=P452):
         r['y'] for r in br).items())))
     w('')
     # per y
-    w('(Y) per y, main pass (final rows): rows, separated, Kmin = min separating K, K_y = max separating K over the')
-    w('    y\'s separated rows ("full" = all 33); open = separated rows with a smaller K not excluded. K_y is the least')
+    w('(Y) per y, main pass (final rows): rows, separated, Kmin = min separating K, K_y = max over the y\'s rows of')
+    w('    each row\'s least separating K within the ladder (K >= 4; "every row separates at some K <= K_y", not "at K_y":')
+    w('    separation is not shown monotone in K) ("full" = all 33); open = separated rows with a smaller K not excluded. K_y is the least')
     w('    uniform K for those rows only where open = 0; "<=K" marks an UPPER BOUND (open > 0: K = 4 never finished on')
     w('    some row); Kmin likewise. Then the m-profile and the undecided rows by full-ladder verdict.')
     w('    Duplicate y (identical row terms, inherited from the Stage 452 row set): %s; counts below are over the'

@@ -3693,12 +3693,12 @@ over the 2 h aim). On lefford a per-pair completion is about 5× slower than on 
   a smaller `K` is not excluded (K = 4 timed out), so their least `K` is unknown. All 1,498 `separated` records
   (including the hard pass) carry `checked = True`.
 - **40 y have all 33 rows separated** (y01 y03 y05 y06 y09 y12 y13 y15 y16 y18 y23 y24 y25 y29 y30 y31 y32 y33 y34 y35
-  y36 y37 y38 y39 yC01 yU00–yU11 yU13 yU14 yX03). `K_y` = the largest separating `K` among the recorded rungs; it is the
+  y36 y37 y38 y39 yC01 yU00–yU11 yU13 yU14 yX03). `K_y` = the maximum over the y's rows of each row's least separating `K` within the ladder (`K ≥ 4`); it bounds "every row separates at some `K ≤ K_y`", not "at `K_y`" (separation is not shown monotone in `K`). It is the
   **least uniform K only where `open = 0`**, otherwise an **upper bound** (`≤`). Over the 40: `K_y` = 4 (exact) for 25 y,
   ≤ 5 for 12, ≤ 6 for 3 (y15, y18, yU11). Over all 49 y with a separated row: 4 for 29, ≤ 5 for 17, ≤ 6 for 3. The
-  m-profile of nearly every y is `{m=2: 30, m=3: 3}`. This is **consistent with** R20's base `K` where R20 had one
-  (y03, y31, y32, y36, y39 at ≤ 5; y15, y18 at ≤ 6; the b-only y05, y12, y24 at ≤ 5); it is not a confirmation, since
-  those `K_y` are upper bounds.
+  m-profile of nearly every y is `{m=2: 30, m=3: 3}`. Wherever both exist (R20's 24 y), the census per-pair `K_y` is ≤ R20's base `K`, sometimes strictly
+  (y23, y25: R20 5, census exact 4), consistent with a per-pair rung being finer than R20's shared automaton; y07 (R20 5)
+  has only 17 of 33 rows separated in the census. Where the census `K_y` is `≤ K`, it is an upper bound.
 - **35 y labels (33 distinct y) have no separated row** in the main pass: compY holdY y00 y02 y04 y08 y10 y11 y14 y17
   y19 y20 y21 y22 y26 y27 y28 yC02 yC03 yL00 yL01 yL02 yL03 yS00 yS01 yS02 yS03 yS06 yT00 yT01 yT02 yU12 yX00 yX01 yX02.
   Every one of their rows is a budget stop.
@@ -3735,17 +3735,21 @@ over the 2 h aim). On lefford a per-pair completion is about 5× slower than on 
   registration. Registration would need the shared-automaton test (R20's `uni2.py`) across y, and a decision for the 33.
 - **The K law of Stage 452.** Stage 452's partial law (`K = b + 5 − p` same tooth) described truncation counting a
   tower. The period rung separates 40 y at `K ≤ 6` with 341 to 27,335 states, along streams up to `n = 10`; this is
-  a `K`-uniform family *for those y*. By `finite_index` such uniformity can only be a family of
-  automata indexed by `m`: the least `m` not dividing both state differences (`O(log)` in the state, against
-  linear growth of `K` for truncation) [measured on the decided rows; R20's reading, not proved].
+  a `K`-uniform family *for those y*. `finite_index` forces any uniform scheme to use unboundedly many automata
+  [kernel]. R20's reading (not proved) is that indexing by `m` suffices, at the cost of the least `m` not dividing both
+  state differences (`O(log)` in the state, against linear growth of `K` for truncation) [measured on the decided
+  rows]. The census automata are **per pair** (crossed with GF's exact subterm tags), not R20's shared value-only
+  family indexed by `m`.
 - **C36-GF: statement unchanged, still a conjecture with no counterexample.** Period certificates are TreeAut
   certificates: they are further evidence for the existence of a regular separator (C33 / C33′), nothing about
   `desc_gf_dovetail`. C30 REFUTED modulo the paper INF link (Stage 446; unchanged); C33, C33′, C35, C36, C36-GF, C37
   conjectures; C31 open; RTA #97 OPEN.
 
 **(5) Queue** (2026-12-06; replaces §45 (7)).
-- Decide the 33 y with no separated row, or find where they fail: larger guards on lefford for the (4,2) rung (it
-  timed out at 300 s on y03, y31, y39 at K = 4 while (5,2) takes under 1 s), then y00 / y14 / y17 at larger caps.
+- Decide the 33 y with no separated row, or find where they fail: larger guards on lefford for the (4,2) rung (1,287
+  of the 1,309 full-ladder timeouts are at (4,2), counted in .out (B)); in the hard pass y03, y31, y39 at K = 4 had
+  (4,2) MERGED and (4,3) time out at 300 s (.out (H): `hK4:timeout@4/3[4/2:merged]`), while (5,2) separates in under
+  1 s; then y00 / y14 / y17 at larger caps.
 - Run the shared value-only automaton (`uni2.py`) across the 40 y and the unseparated ones; register an R20 law only
   if it holds on every decided y, with the measured scope.
 - A Lean certificate for one period automaton on one pair (R20 §7.5; e.g. y09, K = 4, m = 2), and then a symbolic

@@ -59,8 +59,9 @@ automaton states at the separating rung: min 341, max 27335
   at a K >= the y's K_y (its max separating K, main pass): 0
   beyond-residue separated rows by y: y01 2, y03 2, y05 2, y06 2, y07 2, y09 2, y12 2, y13 2, y15 4, y16 2, y18 4, y23 2, y24 2, y25 2, y29 2, y30 2, y31 2, y32 2, y33 2, y34 2, y35 2, y36 2, y37 2, y38 2, y39 2, yC00 2, yC01 2, yS04 1, yS05 1, yS07 2, yT03 2, yU00 2, yU01 2, yU02 2, yU03 2, yU04 2, yU05 2, yU06 2, yU07 2, yU08 2, yU09 2, yU10 2, yU11 2, yU13 2, yU14 2, yX03 2
 
-(Y) per y, main pass (final rows): rows, separated, Kmin = min separating K, K_y = max separating K over the
-    y's separated rows ("full" = all 33); open = separated rows with a smaller K not excluded. K_y is the least
+(Y) per y, main pass (final rows): rows, separated, Kmin = min separating K, K_y = max over the y's rows of
+    each row's least separating K within the ladder (K >= 4; "every row separates at some K <= K_y", not "at K_y":
+    separation is not shown monotone in K) ("full" = all 33); open = separated rows with a smaller K not excluded. K_y is the least
     uniform K for those rows only where open = 0; "<=K" marks an UPPER BOUND (open > 0: K = 4 never finished on
     some row); Kmin likewise. Then the m-profile and the undecided rows by full-ladder verdict.
     Duplicate y (identical row terms, inherited from the Stage 452 row set): compY = y04, holdY = y19; counts below are over the

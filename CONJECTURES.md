@@ -12284,7 +12284,8 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    some pairs of an infinite family unseparated; that they are exactly the residue-equal pairs is R20's measurement
    (y06, m = 2, 3), not a theorem.
  · **Reading.** C36-GF stays a CONJECTURE with no counterexample (statement unchanged). The uniform-`K` question left
-   by Stage 452 now has: a kernel proof that uniformity can only be a family indexed by a period; a period rung that
+   by Stage 452 now has: a kernel proof that no single checked automaton serves a y (any uniform scheme needs unboundedly many automata) [kernel]
+   (that indexing by `m` suffices is R20's reading, not proved); a period rung that
    gives `K ≤ 6` on 40 y; and 33 distinct y undecided within the budget (cost / over-merging, not an obstruction).
    C30 REFUTED modulo the paper INF link (Stage 446; unchanged); C33, C33′, C35, C36, C36-GF, C37 CONJECTURES; C31
    open; RTA #97 OPEN.
