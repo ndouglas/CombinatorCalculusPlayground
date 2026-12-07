@@ -112,7 +112,7 @@ def merged(recs):
 
 
 def sep454(recs):
-    return {key(r) for r in recs if r['verdict'] == 'separated'}
+    return {key(r) for r in recs if r['verdict'] == 'separated' and r.get('checked') is True}
 
 
 def open_keys(rows, s452, s453, s454=()):
@@ -287,7 +287,7 @@ def union(rows, r452, r453, r454):
     for k in sep453(r453):
         by[k].add('453')
     for r in cur:
-        if r['verdict'] == 'separated':
+        if r['verdict'] == 'separated' and r.get('checked') is True:     # only a re-checked certificate counts
             by[key(r)].add('454' + r['lane'])
     return by
 
@@ -462,7 +462,7 @@ def table(paths, p452=P452, p453=P453):
     by = union(rows, r452, r453, cur)
     py = per_y(rows, by)
     dup = C3.dup_ys(rows)
-    seprec = [r for r in cur if r['verdict'] == 'separated']
+    seprec = [r for r in cur if r['verdict'] == 'separated' and r.get('checked') is True]
     L = []
     w = L.append
     w('Stage 454, Task 2: the two-lane census of the open engine rows -- table of %s' % ', '.join(

@@ -12319,4 +12319,4 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    [conjecture], not proved. C36-GF still a conjecture with no counterexample; C30 REFUTED modulo the paper INF link
    (unchanged); C33, C33′, C35, C36, C36-GF, C37 conjectures; C31 open; RTA #97 OPEN.
  · Next-stage queue: a y-aware abstraction (exact tags for the y's own subterms, TAbs elsewhere) for the 10 neither-lane
-   y; raise caps (not guards) for the dense rows. Notes §47.
+   y (under these budgets/caps); raise caps (not guards) for the dense rows. Notes §47.

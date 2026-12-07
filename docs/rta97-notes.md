@@ -3831,7 +3831,7 @@ s) on the 54 open sparse / medium rows that were residue-equal mod 2. Caps 60,00
   rows: separated 46, merged 39, cap 53. **B52d 566 rows (dense / explosion): 0 separated, cap 544, timeout 22** (cap
   kinds: configurations 355, transitions 127, states 62). B43 54 rows: separated 30, merged 3, cap 15, timeout 6. B53 24
   rows: separated 8, cap 16.
-- **By y [measured]:** 57 y fully separated (all 33 rows; was 40 after Stage 453), 16 labels partially (15 distinct), 11
+- **By y [measured]:** 57 y fully separated (all 33 rows; was 41 in the 452 ∪ 453 union, 40 from Stage 453 alone; 16 y newly full: y07 y20 yC02 yC03 yL01 yL02 yS04–yS10 yT00 yT02 yT03), 16 labels partially (15 distinct), 11
   labels (**10 distinct y**) with no separated row at any stage: holdY ≡ y19, y00, y02, y14, y17, y22, yL00, yU12, yX01,
   yX02. Separated by the fast lane only: compY y04 y10 y21 y26 y27 yL03 yS00 yS01 yS02 yS03 yT01 yX00; by the period
   lane only: yS06. Rows newly separated, A / B, by y: for example y20 1 + 12, yC02 0 + 13, yC03 0 + 13, yL01 0 + 13, yL02
@@ -3843,11 +3843,14 @@ s) on the 54 open sparse / medium rows that were residue-equal mod 2. Caps 60,00
   about 170 GB available and never fell below 118 GB free.
 
 **(3) Reading.**
-- **Cost, not structure, for the sparse / medium y** [measured]: the fixes turned 183 period rows and three first-time y
-  into separations; the 99 + 46 + 30 + 8 separations of B are at 1,112 – 36,380 automaton states (m = 2) and up to
+- **Cost, not structure, for the sparse / medium y** [measured]: the fixes and the m = 3 rung gave 183 period-lane rows; no y went from no separated row to one, but five y got their
+  first period-lane separation (y08, y11, y28, yT00, yT02). 38 of the 183 come from the new m = 3 rung, which is a
+  residue lever, not a speed fix; the 99 + 46 + 30 + 8 separations of B are at 1,112 – 36,380 automaton states (m = 2) and up to
   12,060 (m = 3). The dense / explosion pass separated nothing: 544 of its 566 rows end at a **cap** (not at the clock),
   so the remaining lever for them is larger caps, not larger guards.
-- **"Neither lane" means only under these budgets and caps.** The 10 y are y00, y02, y14, y17, y19, y22, yL00, yU12,
+- **"Neither lane" means only under these budgets and caps.** (Erratum to R21: Stage 453's hard pass had already
+  separated yS06 `1.1~0.1`, `stage453_census.out`:187, record `engine.txt#840`, checked, so the pre-454 neither-lane
+  count was 10 distinct y (11 labels), not R21's 11 (12).) The 10 y are y00, y02, y14, y17, y19, y22, yL00, yU12,
   yX01, yX02. It is not an impossibility claim, and not a statement about C36-GF, C33 or C33′.
 - **Over-merging [measured / conjecture].** R21 (K = 3, y00 and y14, `1.1~0.1`): the witness accepted at both q1 and q2
   is an abstract term (a mutated y for y14; a tower-free S-term for y00) that is not among 28 k – 73 k bounded reducts of
@@ -3860,7 +3863,7 @@ s) on the 54 open sparse / medium rows that were residue-equal mod 2. Caps 60,00
   certificates are TreeAut certificates (C33 / C33′), not DESC-GF ones.
 
 **(4) Queue** (2026-12-07; replaces §46 (5)).
-- A **y-aware abstraction** for the 10 neither-lane y: exact tags for the y's own subterms (as GF does for origins), TAbs
+- A **y-aware abstraction** for the 10 neither-lane y (under these budgets/caps): exact tags for the y's own subterms (as GF does for origins), TAbs
   (tower abstraction) on the rest; it targets the merge mode seen in the K = 3 witnesses. Do not just raise K.
 - For the dense / explosion rows: **raise caps (not guards)**; 544 of 566 stopped at a cap.
 - For the 16 residue-equal rows still open (y08, y11, y28, yS02, yX00) and the 620 open rows in general: larger caps and

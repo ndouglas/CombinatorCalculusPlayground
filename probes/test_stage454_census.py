@@ -113,6 +113,14 @@ def test_union_ignores_non_separated_454_records():
     assert by[('S', 0)] == set()
 
 
+def test_union_does_not_count_an_unchecked_separated_record():
+    bad = dict(r454(0, 'B52'), checked=False)
+    missing = {k: v for k, v in r454(1, 'A').items() if k != 'checked'}
+    by = C.union([row(0), row(1)], [], [], [bad, missing])
+    assert by[('S', 0)] == set() and by[('S', 1)] == set()
+    assert C.sep454([bad, missing, r454(2, 'A')]) == {('S', 2)}
+
+
 def test_union_later_record_supersedes_a_budget_stop():
     by = C.union([row(0)], [], [], [r454(0, 'B42', 'timeout'), r454(0, 'B42', 'separated')])
     assert by[('S', 0)] == {'454B'}
