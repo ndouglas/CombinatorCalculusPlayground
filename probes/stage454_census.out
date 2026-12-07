@@ -1,0 +1,985 @@
+Stage 454, Task 2: the two-lane census of the open engine rows -- table of prototypes/stage454/census.jsonl.gz
+======================================================================================================================
+[checked] = a certificate accepted by stage447_sep.check on the exact pair (inside the lane AND again by this
+driver); [measured] otherwise. A timeout / memory / not-run / lost record is a budget stop: UNDECIDED. A lane-A
+"undecided(...)" or a lane-B "merged" / "cap" is a finished non-separation of that lane, not a verdict about the
+pair (every row is [kernel] non-convertible by Theorem S').
+Duplicate y: compY = y04, holdY = y19 (term-for-term identical rows): 84 y labels = 82 distinct y; rows stay indexed by the 2,772
+  Stage 452 rows (84 x 33); both labels of a duplicate pair were run.
+
+(O) open rows before Stage 454 [checked against the committed records]
+----------------------------------------------------------------------------------------------------------------------
+  rows 2772; separated by 452 1687, by 453 1470, by both 1197, by either 1960; OPEN 812 (y 43)
+
+(R) runs (lefford, Python 3.11, poolguard.Pool, maxtasksperchild=1; per-row guard = signal.alarm in the worker;
+    parent backstop guard + 600 s; jobs cheapest first by term size)
+  run a      417 records  passes A  A, R = 4, guard 300 s, 14 workers, memcap 3 GB, deadline 3,000 s (reached: 267 rows not-run), wall 3,000 s; concurrent with b42s06 + bd1
+  run b42    205 records  passes B42  B42 on the sparse / medium rows of lane-A y open after run a, guard 900 s, 32 workers, memcap 4 GB, deadline 2,700 s (16 guards cut), wall 2,700 s
+  run b42s06   32 records  passes B42  B42 on yS06 (the sparse y outside lane A), guard 900 s, 6 workers, memcap 4 GB, deadline 3,600 s, wall 2,117 s
+  run b43     54 records  passes B43  fix round 1 (controller ruling): B43 = (4,3) on the 54 residue-equal-mod-2 open sparse / medium rows, guard 600 s, 27 workers, memcap 4 GB, no deadline, wall 709 s
+  run b52    138 records  passes B52  B52 on the sparse / medium rows open after a, b42s06, b42, guard 600 s (cut from 900 s), 24 workers, memcap 4 GB, deadline 3,300 s, wall 768 s; concurrent with bd2
+  run b53     24 records  passes B53  fix round 1: B53 = (5,3) on the rows B43 left open, guard 600 s, 27 workers, memcap 4 GB, no deadline, wall 67 s
+  run bd1    363 records  passes B52d  B52d on the dense / explosion y outside lane A, guard 120 s (cut from 600 s), 12 workers, memcap 4 GB, deadline 4,200 s, wall 2,262 s
+  run bd2    203 records  passes B52d  B52d on the dense / explosion rows of lane-A y open after run a, guard 120 s (cut from 600 s), 8 workers, memcap 4 GB, deadline 3,300 s, wall 1,343 s
+  memory: per-worker poolguard caps summed to 114 (phase 1: a 14 x 3 + b42s06 6 x 4 + bd1 12 x 4) / 128 (b42: 32 x 4); b52 + bd2 128; b43 / b53 108 (27 x 4) GB, above the 80 GB lefford note; lefford had ~170 GB
+    available and never fell below 118 GB free during the runs [measured]
+  records 1436; current (one per pass x row) 1436; superseded budget stops 0
+  separated records 192, checked = True 192 [checked], checked = False 0
+
+(P) per pass [measured verdict counts; separated = checked]
+----------------------------------------------------------------------------------------------------------------------
+  A     417 rows  guard 300 s (14 jobs cut shorter by the pass deadline)  memory 1, not-run 267, separated 9, timeout 138, undecided(fast_K,fast_caps) 2
+       separating (round, K): B1/K4 4, B3/K5 3, B4/K6 2
+       states at separation: min 584, max 60315; sec: max 247
+       budget stops / caps by rung: memory@B4 1, not-run@- 267, timeout@B2 1, timeout@B3 26, timeout@B4 111, undecided(fast_K,fast_caps)@B4 2
+  B42   237 rows  guard 900 s (16 jobs cut shorter by the pass deadline)  cap 36, merged 37, separated 99, timeout 65
+       states at separation: min 1112, max 3669; sec: max 450
+       budget stops / caps by rung: cap@(4,2) 36, timeout@(4,2) 65
+       caps by kind (stage453_period.Caps [60000, 1500000, 15000000]: states, transitions, configurations): configs 36
+  B52   138 rows  guard 600 s (0 jobs cut shorter by the pass deadline)  cap 53, merged 39, separated 46
+       states at separation: min 4738, max 36380; sec: max 534
+       budget stops / caps by rung: cap@(5,2) 53
+       caps by kind (stage453_period.Caps [60000, 1500000, 15000000]: states, transitions, configurations): configs 23, trans 30
+  B52d  566 rows  guard 120 s (0 jobs cut shorter by the pass deadline)  cap 544, timeout 22
+       budget stops / caps by rung: cap@(5,2) 544, timeout@(5,2) 22
+       caps by kind (stage453_period.Caps [60000, 1500000, 15000000]: states, transitions, configurations): configs 355, states 62, trans 127
+  B43    54 rows  guard 600 s (0 jobs cut shorter by the pass deadline)  cap 15, merged 3, separated 30, timeout 6
+       states at separation: min 1457, max 4049; sec: max 279
+       budget stops / caps by rung: cap@(4,3) 15, timeout@(4,3) 6
+       caps by kind (stage453_period.Caps [60000, 1500000, 15000000]: states, transitions, configurations): configs 11, trans 4
+  B53    24 rows  guard 600 s (0 jobs cut shorter by the pass deadline)  cap 16, separated 8
+       states at separation: min 5333, max 12060; sec: max 67
+       budget stops / caps by rung: cap@(5,3) 16
+       caps by kind (stage453_period.Caps [60000, 1500000, 15000000]: states, transitions, configurations): configs 5, states 7, trans 4
+
+(U) UNION 452 u 453 u 454 [checked]
+----------------------------------------------------------------------------------------------------------------------
+  newly separated by Stage 454: 192 rows (lane A 9, lane B 183, both 0)
+  union separated 2152 of 2772 rows; still open 620
+  by lane over all stages: fast lane (452 u 454A) 1696, period lane (453 u 454B) 1653, both 1197
+  y fully separated (all 33 rows) 57 [distinct 57]; partial 16 [distinct 15]; none 11 [distinct 10]
+  y separated by NEITHER lane (no row, any stage) under these budgets / caps (budget stops, not verdicts): holdY y00 y02 y14 y17 y19 y22 yL00 yU12 yX01 yX02
+  y separated by one lane only: fast only compY y04 y10 y21 y26 y27 yL03 yS00 yS01 yS02 yS03 yT01 yX00; period only yS06
+
+  duplicate-label consistency [measured]: 65 (pass, n, p) run on both labels of a pair, same verdict 65
+
+(E) residue-EQUAL (mod 2) open sparse / medium rows before the m = 3 passes [measured; computed from the records]
+----------------------------------------------------------------------------------------------------------------------
+  open sparse / medium rows before m = 3: 92; residue-equal mod 2: 54 over 20 y (45 in the 18 y other than yS02/yX00, 9 in yS02/yX00)
+  open totals of yS02/yX00 (all rows, residue-equal or not): yS02 24, yX00 23
+  per pair: 4.4~2.4 20, 3.4~1.4 20, 3.3~1.3 11, 2.3~0.3 2, 2.2~0.2 1
+  per y: y07 3, y08 3, y11 2, y20 2, y28 2, yC02 3, yC03 3, yL01 3, yL02 3, yS02 4, yS04 2, yS05 2, yS06 3, yS07 2, yS08 2, yS09 2, yS10 2, yT00 3, yT02 3, yX00 5
+  ending at the m = 2 rungs: merged at both 27; B42 timeout, B52 merged 9; cap at (5,2), merged at the other 6; cap at both 5; B42 timeout, B52 cap 4; cap at (4,2), merged at the other 3
+    aggregates: merged at both 27; timeout at B42 13; some cap (one rung or both) 18 (overlap with the B42 timeouts 4)
+  m = 3 passes (B43 = (4,3), then B53 = (5,3) on the rows B43 left open; fix round 1, controller ruling):
+    B43 54 rows: cap 15, merged 3, separated 30, timeout 6
+    B53 24 rows: cap 16, separated 8
+    separated by m = 3 [checked]: 38 of 54; still open 16
+    separated by pair: 3.3~1.3 8, 3.4~1.4 15, 4.4~2.4 15
+    separated by y: y07 3, y20 2, yC02 3, yC03 3, yL01 3, yL02 3, yS04 2, yS05 2, yS06 3, yS07 2, yS08 2, yS09 2, yS10 2, yT00 3, yT02 3
+    still open by y: y08 3, y11 2, y28 2, yS02 4, yX00 5
+
+(Y) per y: class (R21; unclassified = sparse(default)), rows separated (union) / 33, status, lanes; Stage 454 rows: A / B separated; open rows
+----------------------------------------------------------------------------------------------------------------------
+  compY  explosion       17/33 partial fast         A+0  B+0  open 16  (= y04)
+  holdY  dense            0/33 none    -            A+0  B+0  open 33  (= y19)
+  y00    dense            0/33 none    -            A+0  B+0  open 33
+  y01    sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  y02    dense            0/33 none    -            A+0  B+0  open 33
+  y03    sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  y04    explosion       17/33 partial fast         A+0  B+0  open 16
+  y05    sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  y06    sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  y07    sparse(default) 33/33 full    fast,period  A+1  B+6  open  0
+  y08    sparse          30/33 partial fast,period  A+0  B+8  open  3
+  y09    sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  y10    explosion       14/33 partial fast         A+0  B+0  open 19
+  y11    sparse          31/33 partial fast,period  A+0  B+7  open  2
+  y12    sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  y13    sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  y14    explosion        0/33 none    -            A+0  B+0  open 33
+  y15    sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  y16    sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  y17    explosion        0/33 none    -            A+0  B+0  open 33
+  y18    sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  y19    dense            0/33 none    -            A+0  B+0  open 33
+  y20    medium          33/33 full    fast,period  A+1  B+12 open  0
+  y21    dense           13/33 partial fast         A+2  B+0  open 20
+  y22    explosion        0/33 none    -            A+0  B+0  open 33
+  y23    sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  y24    sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  y25    sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  y26    dense           20/33 partial fast         A+3  B+0  open 13
+  y27    dense           10/33 partial fast         A+2  B+0  open 23
+  y28    sparse          31/33 partial fast,period  A+0  B+7  open  2
+  y29    sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  y30    sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  y31    sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  y32    sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  y33    sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  y34    sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  y35    sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  y36    sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  y37    sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  y38    sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  y39    sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  yC00   sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  yC01   sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  yC02   sparse          33/33 full    fast,period  A+0  B+13 open  0
+  yC03   medium          33/33 full    fast,period  A+0  B+13 open  0
+  yL00   dense            0/33 none    -            A+0  B+0  open 33
+  yL01   sparse          33/33 full    fast,period  A+0  B+13 open  0
+  yL02   sparse          33/33 full    fast,period  A+0  B+13 open  0
+  yL03   explosion       10/33 partial fast         A+0  B+0  open 23
+  yS00   dense           17/33 partial fast         A+0  B+0  open 16
+  yS01   dense           17/33 partial fast         A+0  B+0  open 16
+  yS02   sparse           9/33 partial fast         A+0  B+0  open 24
+  yS03   dense           17/33 partial fast         A+0  B+0  open 16
+  yS04   sparse(default) 33/33 full    fast,period  A+0  B+5  open  0
+  yS05   sparse(default) 33/33 full    fast,period  A+0  B+3  open  0
+  yS06   sparse          33/33 full    period       A+0  B+32 open  0
+  yS07   sparse(default) 33/33 full    fast,period  A+0  B+3  open  0
+  yS08   sparse(default) 33/33 full    fast,period  A+0  B+7  open  0
+  yS09   sparse(default) 33/33 full    fast,period  A+0  B+7  open  0
+  yS10   sparse(default) 33/33 full    fast,period  A+0  B+7  open  0
+  yT00   medium          33/33 full    fast,period  A+0  B+13 open  0
+  yT01   explosion        8/33 partial fast         A+0  B+0  open 25
+  yT02   medium          33/33 full    fast,period  A+0  B+13 open  0
+  yT03   sparse(default) 33/33 full    fast,period  A+0  B+1  open  0
+  yU00   sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  yU01   sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  yU02   sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  yU03   sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  yU04   sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  yU05   sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  yU06   sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  yU07   sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  yU08   sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  yU09   sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  yU10   sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  yU11   sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  yU12   dense            0/33 none    -            A+0  B+0  open 33
+  yU13   sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  yU14   sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+  yX00   medium          10/33 partial fast         A+0  B+0  open 23
+  yX01   explosion        0/33 none    -            A+0  B+0  open 33
+  yX02   explosion        0/33 none    -            A+0  B+0  open 33
+  yX03   sparse(default) 33/33 full    fast,period  A+0  B+0  open  0
+
+(N) newly separated rows by Stage 454 [checked]: y n p pair lane pass K/m (A: round) states
+----------------------------------------------------------------------------------------------------------------------
+  y07     2 1 2.2~1.2 B B52  K5/m2 states 4738
+  y07     5 2 3.3~1.3 B B53  K5/m3 states 5333
+  y07     5 3 3.3~0.3 A A    K6/B4 states 30963
+  y07     6 1 2.3~1.3 B B52  K5/m2 states 4739
+  y07     7 1 1.3~0.3 B B52  K5/m2 states 4739
+  y07     9 2 4.4~2.4 B B53  K5/m3 states 5334
+  y07    10 2 3.4~1.4 B B53  K5/m3 states 5334
+  y08     5 1 3.3~2.3 B B52  K5/m2 states 36379
+  y08     6 1 2.3~1.3 B B52  K5/m2 states 36379
+  y08     6 2 2.3~0.3 B B52  K5/m2 states 36379
+  y08     7 1 1.3~0.3 B B52  K5/m2 states 36379
+  y08     9 1 4.4~3.4 B B52  K5/m2 states 36380
+  y08     9 3 4.4~1.4 B B52  K5/m2 states 36380
+  y08    10 1 3.4~2.4 B B52  K5/m2 states 36380
+  y08    10 3 3.4~0.4 B B52  K5/m2 states 36380
+  y11     5 1 3.3~2.3 B B52  K5/m2 states 35023
+  y11     6 1 2.3~1.3 B B52  K5/m2 states 35023
+  y11     7 1 1.3~0.3 B B52  K5/m2 states 35023
+  y11     9 1 4.4~3.4 B B52  K5/m2 states 35024
+  y11     9 3 4.4~1.4 B B52  K5/m2 states 35024
+  y11    10 1 3.4~2.4 B B52  K5/m2 states 35024
+  y11    10 3 3.4~0.4 B B52  K5/m2 states 35024
+  y20     2 1 2.2~1.2 B B52  K5/m2 states 11380
+  y20     3 1 1.2~0.2 B B52  K5/m2 states 11380
+  y20     5 1 3.3~2.3 B B52  K5/m2 states 11381
+  y20     5 2 3.3~1.3 A A    K6/B4 states 60315
+  y20     6 1 2.3~1.3 B B52  K5/m2 states 11381
+  y20     6 2 2.3~0.3 B B52  K5/m2 states 11381
+  y20     7 1 1.3~0.3 B B52  K5/m2 states 11381
+  y20     9 1 4.4~3.4 B B52  K5/m2 states 11382
+  y20     9 2 4.4~2.4 B B53  K5/m3 states 11808
+  y20     9 3 4.4~1.4 B B52  K5/m2 states 11382
+  y20    10 1 3.4~2.4 B B52  K5/m2 states 11382
+  y20    10 2 3.4~1.4 B B53  K5/m3 states 11808
+  y20    10 3 3.4~0.4 B B52  K5/m2 states 11382
+  y21     8 2 0.3~3.4 A A    K4/B1 states 642
+  y21     8 3 0.3~2.4 A A    K4/B1 states 584
+  y26     0 1 1.1~0.1 A A    K5/B3 states 5489
+  y26     2 2 2.2~0.2 A A    K5/B3 states 5622
+  y26     5 3 3.3~0.3 A A    K5/B3 states 5717
+  y27     7 2 1.3~4.4 A A    K4/B1 states 901
+  y27     8 2 0.3~3.4 A A    K4/B1 states 897
+  y28     5 1 3.3~2.3 B B52  K5/m2 states 35022
+  y28     6 1 2.3~1.3 B B52  K5/m2 states 35022
+  y28     7 1 1.3~0.3 B B52  K5/m2 states 35022
+  y28     9 1 4.4~3.4 B B52  K5/m2 states 35023
+  y28     9 3 4.4~1.4 B B52  K5/m2 states 35023
+  y28    10 1 3.4~2.4 B B52  K5/m2 states 35023
+  y28    10 3 3.4~0.4 B B52  K5/m2 states 35023
+  yC02    2 1 2.2~1.2 B B42  K4/m2 states 1648
+  yC02    3 1 1.2~0.2 B B42  K4/m2 states 1648
+  yC02    5 1 3.3~2.3 B B42  K4/m2 states 1649
+  yC02    5 2 3.3~1.3 B B43  K4/m3 states 2051
+  yC02    6 1 2.3~1.3 B B42  K4/m2 states 1649
+  yC02    6 2 2.3~0.3 B B42  K4/m2 states 1649
+  yC02    7 1 1.3~0.3 B B42  K4/m2 states 1649
+  yC02    9 1 4.4~3.4 B B42  K4/m2 states 1650
+  yC02    9 2 4.4~2.4 B B43  K4/m3 states 2052
+  yC02    9 3 4.4~1.4 B B42  K4/m2 states 1650
+  yC02   10 1 3.4~2.4 B B42  K4/m2 states 1650
+  yC02   10 2 3.4~1.4 B B43  K4/m3 states 2052
+  yC02   10 3 3.4~0.4 B B42  K4/m2 states 1650
+  yC03    2 1 2.2~1.2 B B52  K5/m2 states 11368
+  yC03    3 1 1.2~0.2 B B52  K5/m2 states 11368
+  yC03    5 1 3.3~2.3 B B52  K5/m2 states 11369
+  yC03    5 2 3.3~1.3 B B53  K5/m3 states 12059
+  yC03    6 1 2.3~1.3 B B52  K5/m2 states 11369
+  yC03    6 2 2.3~0.3 B B52  K5/m2 states 11369
+  yC03    7 1 1.3~0.3 B B52  K5/m2 states 11369
+  yC03    9 1 4.4~3.4 B B52  K5/m2 states 11370
+  yC03    9 2 4.4~2.4 B B53  K5/m3 states 12060
+  yC03    9 3 4.4~1.4 B B52  K5/m2 states 11370
+  yC03   10 1 3.4~2.4 B B52  K5/m2 states 11370
+  yC03   10 2 3.4~1.4 B B53  K5/m3 states 12060
+  yC03   10 3 3.4~0.4 B B52  K5/m2 states 11370
+  yL01    2 1 2.2~1.2 B B42  K4/m2 states 1475
+  yL01    3 1 1.2~0.2 B B42  K4/m2 states 1475
+  yL01    5 1 3.3~2.3 B B42  K4/m2 states 1476
+  yL01    5 2 3.3~1.3 B B43  K4/m3 states 1830
+  yL01    6 1 2.3~1.3 B B42  K4/m2 states 1476
+  yL01    6 2 2.3~0.3 B B42  K4/m2 states 1476
+  yL01    7 1 1.3~0.3 B B42  K4/m2 states 1476
+  yL01    9 1 4.4~3.4 B B42  K4/m2 states 1477
+  yL01    9 2 4.4~2.4 B B43  K4/m3 states 1831
+  yL01    9 3 4.4~1.4 B B42  K4/m2 states 1477
+  yL01   10 1 3.4~2.4 B B42  K4/m2 states 1477
+  yL01   10 2 3.4~1.4 B B43  K4/m3 states 1831
+  yL01   10 3 3.4~0.4 B B42  K4/m2 states 1477
+  yL02    2 1 2.2~1.2 B B42  K4/m2 states 1478
+  yL02    3 1 1.2~0.2 B B42  K4/m2 states 1478
+  yL02    5 1 3.3~2.3 B B42  K4/m2 states 1479
+  yL02    5 2 3.3~1.3 B B43  K4/m3 states 1833
+  yL02    6 1 2.3~1.3 B B42  K4/m2 states 1479
+  yL02    6 2 2.3~0.3 B B42  K4/m2 states 1479
+  yL02    7 1 1.3~0.3 B B42  K4/m2 states 1479
+  yL02    9 1 4.4~3.4 B B42  K4/m2 states 1480
+  yL02    9 2 4.4~2.4 B B43  K4/m3 states 1834
+  yL02    9 3 4.4~1.4 B B42  K4/m2 states 1480
+  yL02   10 1 3.4~2.4 B B42  K4/m2 states 1480
+  yL02   10 2 3.4~1.4 B B43  K4/m3 states 1834
+  yL02   10 3 3.4~0.4 B B42  K4/m2 states 1480
+  yS04    5 1 3.3~2.3 B B42  K4/m2 states 1113
+  yS04    7 1 1.3~0.3 B B42  K4/m2 states 1113
+  yS04    9 2 4.4~2.4 B B43  K4/m3 states 1458
+  yS04   10 1 3.4~2.4 B B42  K4/m2 states 1114
+  yS04   10 2 3.4~1.4 B B43  K4/m3 states 1458
+  yS05    9 2 4.4~2.4 B B43  K4/m3 states 1667
+  yS05   10 1 3.4~2.4 B B42  K4/m2 states 1169
+  yS05   10 2 3.4~1.4 B B43  K4/m3 states 1667
+  yS06    0 2 1.1~2.2 B B42  K4/m2 states 1262
+  yS06    0 3 1.1~1.2 B B42  K4/m2 states 1262
+  yS06    1 1 0.1~2.2 B B42  K4/m2 states 1262
+  yS06    1 2 0.1~1.2 B B42  K4/m2 states 1262
+  yS06    1 3 0.1~0.2 B B42  K4/m2 states 1262
+  yS06    2 1 2.2~1.2 B B42  K4/m2 states 1262
+  yS06    2 2 2.2~0.2 B B42  K4/m2 states 1262
+  yS06    2 3 2.2~3.3 B B42  K4/m2 states 1263
+  yS06    3 1 1.2~0.2 B B42  K4/m2 states 1262
+  yS06    3 2 1.2~3.3 B B42  K4/m2 states 1263
+  yS06    3 3 1.2~2.3 B B42  K4/m2 states 1263
+  yS06    4 1 0.2~3.3 B B42  K4/m2 states 1263
+  yS06    4 2 0.2~2.3 B B42  K4/m2 states 1263
+  yS06    4 3 0.2~1.3 B B42  K4/m2 states 1263
+  yS06    5 1 3.3~2.3 B B42  K4/m2 states 1263
+  yS06    5 2 3.3~1.3 B B43  K4/m3 states 1643
+  yS06    5 3 3.3~0.3 B B42  K4/m2 states 1263
+  yS06    6 1 2.3~1.3 B B42  K4/m2 states 1263
+  yS06    6 2 2.3~0.3 B B42  K4/m2 states 1263
+  yS06    6 3 2.3~4.4 B B42  K4/m2 states 1264
+  yS06    7 1 1.3~0.3 B B42  K4/m2 states 1263
+  yS06    7 2 1.3~4.4 B B42  K4/m2 states 1264
+  yS06    7 3 1.3~3.4 B B42  K4/m2 states 1264
+  yS06    8 1 0.3~4.4 B B42  K4/m2 states 1264
+  yS06    8 2 0.3~3.4 B B42  K4/m2 states 1264
+  yS06    8 3 0.3~2.4 B B42  K4/m2 states 1264
+  yS06    9 1 4.4~3.4 B B42  K4/m2 states 1264
+  yS06    9 2 4.4~2.4 B B43  K4/m3 states 1644
+  yS06    9 3 4.4~1.4 B B42  K4/m2 states 1264
+  yS06   10 1 3.4~2.4 B B42  K4/m2 states 1264
+  yS06   10 2 3.4~1.4 B B43  K4/m3 states 1644
+  yS06   10 3 3.4~0.4 B B42  K4/m2 states 1264
+  yS07    5 1 3.3~2.3 B B42  K4/m2 states 1112
+  yS07    9 2 4.4~2.4 B B43  K4/m3 states 1457
+  yS07   10 2 3.4~1.4 B B43  K4/m3 states 1457
+  yS08    5 1 3.3~2.3 B B42  K4/m2 states 1166
+  yS08    6 1 2.3~1.3 B B42  K4/m2 states 1166
+  yS08    7 1 1.3~0.3 B B42  K4/m2 states 1166
+  yS08    9 1 4.4~3.4 B B42  K4/m2 states 1167
+  yS08    9 2 4.4~2.4 B B43  K4/m3 states 1523
+  yS08   10 1 3.4~2.4 B B42  K4/m2 states 1167
+  yS08   10 2 3.4~1.4 B B43  K4/m3 states 1523
+  yS09    5 1 3.3~2.3 B B42  K4/m2 states 1168
+  yS09    6 1 2.3~1.3 B B42  K4/m2 states 1168
+  yS09    7 1 1.3~0.3 B B42  K4/m2 states 1168
+  yS09    9 1 4.4~3.4 B B42  K4/m2 states 1169
+  yS09    9 2 4.4~2.4 B B43  K4/m3 states 1525
+  yS09   10 1 3.4~2.4 B B42  K4/m2 states 1169
+  yS09   10 2 3.4~1.4 B B43  K4/m3 states 1525
+  yS10    5 1 3.3~2.3 B B42  K4/m2 states 1171
+  yS10    6 1 2.3~1.3 B B42  K4/m2 states 1171
+  yS10    7 1 1.3~0.3 B B42  K4/m2 states 1171
+  yS10    9 1 4.4~3.4 B B42  K4/m2 states 1172
+  yS10    9 2 4.4~2.4 B B43  K4/m3 states 1528
+  yS10   10 1 3.4~2.4 B B42  K4/m2 states 1172
+  yS10   10 2 3.4~1.4 B B43  K4/m3 states 1528
+  yT00    2 1 2.2~1.2 B B42  K4/m2 states 3464
+  yT00    3 1 1.2~0.2 B B42  K4/m2 states 3464
+  yT00    5 1 3.3~2.3 B B42  K4/m2 states 3465
+  yT00    5 2 3.3~1.3 B B43  K4/m3 states 3845
+  yT00    6 1 2.3~1.3 B B42  K4/m2 states 3465
+  yT00    6 2 2.3~0.3 B B42  K4/m2 states 3465
+  yT00    7 1 1.3~0.3 B B42  K4/m2 states 3465
+  yT00    9 1 4.4~3.4 B B42  K4/m2 states 3466
+  yT00    9 2 4.4~2.4 B B43  K4/m3 states 3846
+  yT00    9 3 4.4~1.4 B B42  K4/m2 states 3466
+  yT00   10 1 3.4~2.4 B B42  K4/m2 states 3466
+  yT00   10 2 3.4~1.4 B B43  K4/m3 states 3846
+  yT00   10 3 3.4~0.4 B B42  K4/m2 states 3466
+  yT02    2 1 2.2~1.2 B B42  K4/m2 states 3667
+  yT02    3 1 1.2~0.2 B B42  K4/m2 states 3667
+  yT02    5 1 3.3~2.3 B B42  K4/m2 states 3668
+  yT02    5 2 3.3~1.3 B B43  K4/m3 states 4048
+  yT02    6 1 2.3~1.3 B B42  K4/m2 states 3668
+  yT02    6 2 2.3~0.3 B B42  K4/m2 states 3668
+  yT02    7 1 1.3~0.3 B B42  K4/m2 states 3668
+  yT02    9 1 4.4~3.4 B B42  K4/m2 states 3669
+  yT02    9 2 4.4~2.4 B B43  K4/m3 states 4049
+  yT02    9 3 4.4~1.4 B B42  K4/m2 states 3669
+  yT02   10 1 3.4~2.4 B B42  K4/m2 states 3669
+  yT02   10 2 3.4~1.4 B B43  K4/m3 states 4049
+  yT02   10 3 3.4~0.4 B B42  K4/m2 states 3669
+  yT03    9 3 4.4~1.4 B B52  K5/m2 states 11774
+
+(S) still-open rows (620): y n p pair | Stage 454 records (pass:verdict@rung)
+----------------------------------------------------------------------------------------------------------------------
+  compY   0 1 1.1~0.1 | A:timeout@B4 B52d:cap@(5,2)
+  compY   2 1 2.2~1.2 | A:timeout@B4 B52d:cap@(5,2)
+  compY   2 2 2.2~0.2 | A:timeout@B4 B52d:cap@(5,2)
+  compY   3 1 1.2~0.2 | A:timeout@B4 B52d:cap@(5,2)
+  compY   5 1 3.3~2.3 | A:timeout@B3 B52d:cap@(5,2)
+  compY   5 2 3.3~1.3 | A:timeout@B4 B52d:cap@(5,2)
+  compY   5 3 3.3~0.3 | A:timeout@B4 B52d:cap@(5,2)
+  compY   6 1 2.3~1.3 | A:timeout@B4 B52d:cap@(5,2)
+  compY   6 2 2.3~0.3 | A:timeout@B4 B52d:cap@(5,2)
+  compY   7 1 1.3~0.3 | A:timeout@B4 B52d:cap@(5,2)
+  compY   9 1 4.4~3.4 | A:not-run@- B52d:cap@(5,2)
+  compY   9 2 4.4~2.4 | A:not-run@- B52d:cap@(5,2)
+  compY   9 3 4.4~1.4 | A:not-run@- B52d:cap@(5,2)
+  compY  10 1 3.4~2.4 | A:not-run@- B52d:cap@(5,2)
+  compY  10 2 3.4~1.4 | A:not-run@- B52d:cap@(5,2)
+  compY  10 3 3.4~0.4 | A:timeout@B3 B52d:cap@(5,2)
+  holdY   0 1 1.1~0.1 | B52d:cap@(5,2)
+  holdY   0 2 1.1~2.2 | B52d:cap@(5,2)
+  holdY   0 3 1.1~1.2 | B52d:cap@(5,2)
+  holdY   1 1 0.1~2.2 | B52d:cap@(5,2)
+  holdY   1 2 0.1~1.2 | B52d:cap@(5,2)
+  holdY   1 3 0.1~0.2 | B52d:cap@(5,2)
+  holdY   2 1 2.2~1.2 | B52d:cap@(5,2)
+  holdY   2 2 2.2~0.2 | B52d:cap@(5,2)
+  holdY   2 3 2.2~3.3 | B52d:cap@(5,2)
+  holdY   3 1 1.2~0.2 | B52d:cap@(5,2)
+  holdY   3 2 1.2~3.3 | B52d:cap@(5,2)
+  holdY   3 3 1.2~2.3 | B52d:cap@(5,2)
+  holdY   4 1 0.2~3.3 | B52d:cap@(5,2)
+  holdY   4 2 0.2~2.3 | B52d:cap@(5,2)
+  holdY   4 3 0.2~1.3 | B52d:cap@(5,2)
+  holdY   5 1 3.3~2.3 | B52d:cap@(5,2)
+  holdY   5 2 3.3~1.3 | B52d:cap@(5,2)
+  holdY   5 3 3.3~0.3 | B52d:cap@(5,2)
+  holdY   6 1 2.3~1.3 | B52d:cap@(5,2)
+  holdY   6 2 2.3~0.3 | B52d:cap@(5,2)
+  holdY   6 3 2.3~4.4 | B52d:cap@(5,2)
+  holdY   7 1 1.3~0.3 | B52d:cap@(5,2)
+  holdY   7 2 1.3~4.4 | B52d:cap@(5,2)
+  holdY   7 3 1.3~3.4 | B52d:cap@(5,2)
+  holdY   8 1 0.3~4.4 | B52d:cap@(5,2)
+  holdY   8 2 0.3~3.4 | B52d:cap@(5,2)
+  holdY   8 3 0.3~2.4 | B52d:cap@(5,2)
+  holdY   9 1 4.4~3.4 | B52d:cap@(5,2)
+  holdY   9 2 4.4~2.4 | B52d:cap@(5,2)
+  holdY   9 3 4.4~1.4 | B52d:cap@(5,2)
+  holdY  10 1 3.4~2.4 | B52d:cap@(5,2)
+  holdY  10 2 3.4~1.4 | B52d:cap@(5,2)
+  holdY  10 3 3.4~0.4 | B52d:cap@(5,2)
+  y00     0 1 1.1~0.1 | B52d:cap@(5,2)
+  y00     0 2 1.1~2.2 | B52d:cap@(5,2)
+  y00     0 3 1.1~1.2 | B52d:cap@(5,2)
+  y00     1 1 0.1~2.2 | B52d:cap@(5,2)
+  y00     1 2 0.1~1.2 | B52d:cap@(5,2)
+  y00     1 3 0.1~0.2 | B52d:cap@(5,2)
+  y00     2 1 2.2~1.2 | B52d:cap@(5,2)
+  y00     2 2 2.2~0.2 | B52d:cap@(5,2)
+  y00     2 3 2.2~3.3 | B52d:cap@(5,2)
+  y00     3 1 1.2~0.2 | B52d:cap@(5,2)
+  y00     3 2 1.2~3.3 | B52d:cap@(5,2)
+  y00     3 3 1.2~2.3 | B52d:cap@(5,2)
+  y00     4 1 0.2~3.3 | B52d:cap@(5,2)
+  y00     4 2 0.2~2.3 | B52d:cap@(5,2)
+  y00     4 3 0.2~1.3 | B52d:cap@(5,2)
+  y00     5 1 3.3~2.3 | B52d:cap@(5,2)
+  y00     5 2 3.3~1.3 | B52d:cap@(5,2)
+  y00     5 3 3.3~0.3 | B52d:cap@(5,2)
+  y00     6 1 2.3~1.3 | B52d:cap@(5,2)
+  y00     6 2 2.3~0.3 | B52d:cap@(5,2)
+  y00     6 3 2.3~4.4 | B52d:cap@(5,2)
+  y00     7 1 1.3~0.3 | B52d:cap@(5,2)
+  y00     7 2 1.3~4.4 | B52d:cap@(5,2)
+  y00     7 3 1.3~3.4 | B52d:cap@(5,2)
+  y00     8 1 0.3~4.4 | B52d:cap@(5,2)
+  y00     8 2 0.3~3.4 | B52d:cap@(5,2)
+  y00     8 3 0.3~2.4 | B52d:cap@(5,2)
+  y00     9 1 4.4~3.4 | B52d:cap@(5,2)
+  y00     9 2 4.4~2.4 | B52d:cap@(5,2)
+  y00     9 3 4.4~1.4 | B52d:cap@(5,2)
+  y00    10 1 3.4~2.4 | B52d:cap@(5,2)
+  y00    10 2 3.4~1.4 | B52d:cap@(5,2)
+  y00    10 3 3.4~0.4 | B52d:cap@(5,2)
+  y02     0 1 1.1~0.1 | B52d:cap@(5,2)
+  y02     0 2 1.1~2.2 | B52d:cap@(5,2)
+  y02     0 3 1.1~1.2 | B52d:cap@(5,2)
+  y02     1 1 0.1~2.2 | B52d:cap@(5,2)
+  y02     1 2 0.1~1.2 | B52d:cap@(5,2)
+  y02     1 3 0.1~0.2 | B52d:cap@(5,2)
+  y02     2 1 2.2~1.2 | B52d:cap@(5,2)
+  y02     2 2 2.2~0.2 | B52d:cap@(5,2)
+  y02     2 3 2.2~3.3 | B52d:cap@(5,2)
+  y02     3 1 1.2~0.2 | B52d:cap@(5,2)
+  y02     3 2 1.2~3.3 | B52d:cap@(5,2)
+  y02     3 3 1.2~2.3 | B52d:cap@(5,2)
+  y02     4 1 0.2~3.3 | B52d:cap@(5,2)
+  y02     4 2 0.2~2.3 | B52d:cap@(5,2)
+  y02     4 3 0.2~1.3 | B52d:cap@(5,2)
+  y02     5 1 3.3~2.3 | B52d:cap@(5,2)
+  y02     5 2 3.3~1.3 | B52d:cap@(5,2)
+  y02     5 3 3.3~0.3 | B52d:cap@(5,2)
+  y02     6 1 2.3~1.3 | B52d:cap@(5,2)
+  y02     6 2 2.3~0.3 | B52d:cap@(5,2)
+  y02     6 3 2.3~4.4 | B52d:cap@(5,2)
+  y02     7 1 1.3~0.3 | B52d:cap@(5,2)
+  y02     7 2 1.3~4.4 | B52d:cap@(5,2)
+  y02     7 3 1.3~3.4 | B52d:cap@(5,2)
+  y02     8 1 0.3~4.4 | B52d:cap@(5,2)
+  y02     8 2 0.3~3.4 | B52d:cap@(5,2)
+  y02     8 3 0.3~2.4 | B52d:cap@(5,2)
+  y02     9 1 4.4~3.4 | B52d:cap@(5,2)
+  y02     9 2 4.4~2.4 | B52d:cap@(5,2)
+  y02     9 3 4.4~1.4 | B52d:cap@(5,2)
+  y02    10 1 3.4~2.4 | B52d:cap@(5,2)
+  y02    10 2 3.4~1.4 | B52d:timeout@(5,2)
+  y02    10 3 3.4~0.4 | B52d:cap@(5,2)
+  y04     0 1 1.1~0.1 | A:timeout@B4 B52d:cap@(5,2)
+  y04     2 1 2.2~1.2 | A:timeout@B4 B52d:cap@(5,2)
+  y04     2 2 2.2~0.2 | A:timeout@B4 B52d:cap@(5,2)
+  y04     3 1 1.2~0.2 | A:timeout@B4 B52d:cap@(5,2)
+  y04     5 1 3.3~2.3 | A:timeout@B3 B52d:cap@(5,2)
+  y04     5 2 3.3~1.3 | A:timeout@B4 B52d:cap@(5,2)
+  y04     5 3 3.3~0.3 | A:timeout@B4 B52d:cap@(5,2)
+  y04     6 1 2.3~1.3 | A:timeout@B4 B52d:cap@(5,2)
+  y04     6 2 2.3~0.3 | A:timeout@B4 B52d:cap@(5,2)
+  y04     7 1 1.3~0.3 | A:timeout@B4 B52d:cap@(5,2)
+  y04     9 1 4.4~3.4 | A:not-run@- B52d:cap@(5,2)
+  y04     9 2 4.4~2.4 | A:not-run@- B52d:cap@(5,2)
+  y04     9 3 4.4~1.4 | A:not-run@- B52d:cap@(5,2)
+  y04    10 1 3.4~2.4 | A:not-run@- B52d:cap@(5,2)
+  y04    10 2 3.4~1.4 | A:not-run@- B52d:cap@(5,2)
+  y04    10 3 3.4~0.4 | A:timeout@B3 B52d:cap@(5,2)
+  y08     5 2 3.3~1.3 | A:not-run@- B42:timeout@(4,2) B43:cap@(4,3) B52:merged@(5,2) B53:cap@(5,3)
+  y08     9 2 4.4~2.4 | A:not-run@- B42:timeout@(4,2) B43:cap@(4,3) B52:merged@(5,2) B53:cap@(5,3)
+  y08    10 2 3.4~1.4 | A:not-run@- B42:timeout@(4,2) B43:cap@(4,3) B52:merged@(5,2) B53:cap@(5,3)
+  y10     0 1 1.1~0.1 | A:timeout@B4 B52d:cap@(5,2)
+  y10     2 1 2.2~1.2 | A:timeout@B4 B52d:cap@(5,2)
+  y10     2 2 2.2~0.2 | A:timeout@B4 B52d:cap@(5,2)
+  y10     3 1 1.2~0.2 | A:timeout@B4 B52d:cap@(5,2)
+  y10     5 1 3.3~2.3 | A:not-run@- B52d:cap@(5,2)
+  y10     5 2 3.3~1.3 | A:not-run@- B52d:cap@(5,2)
+  y10     5 3 3.3~0.3 | A:timeout@B4 B52d:cap@(5,2)
+  y10     6 1 2.3~1.3 | A:timeout@B4 B52d:cap@(5,2)
+  y10     6 2 2.3~0.3 | A:timeout@B4 B52d:cap@(5,2)
+  y10     6 3 2.3~4.4 | A:not-run@- B52d:cap@(5,2)
+  y10     7 1 1.3~0.3 | A:timeout@B4 B52d:cap@(5,2)
+  y10     8 1 0.3~4.4 | A:not-run@- B52d:cap@(5,2)
+  y10     8 2 0.3~3.4 | A:not-run@- B52d:cap@(5,2)
+  y10     9 1 4.4~3.4 | A:not-run@- B52d:cap@(5,2)
+  y10     9 2 4.4~2.4 | A:not-run@- B52d:cap@(5,2)
+  y10     9 3 4.4~1.4 | A:not-run@- B52d:cap@(5,2)
+  y10    10 1 3.4~2.4 | A:not-run@- B52d:cap@(5,2)
+  y10    10 2 3.4~1.4 | A:not-run@- B52d:cap@(5,2)
+  y10    10 3 3.4~0.4 | A:not-run@- B52d:cap@(5,2)
+  y11     9 2 4.4~2.4 | A:not-run@- B42:timeout@(4,2) B43:cap@(4,3) B52:merged@(5,2) B53:cap@(5,3)
+  y11    10 2 3.4~1.4 | A:not-run@- B42:timeout@(4,2) B43:cap@(4,3) B52:merged@(5,2) B53:cap@(5,3)
+  y14     0 1 1.1~0.1 | B52d:cap@(5,2)
+  y14     0 2 1.1~2.2 | B52d:cap@(5,2)
+  y14     0 3 1.1~1.2 | B52d:cap@(5,2)
+  y14     1 1 0.1~2.2 | B52d:cap@(5,2)
+  y14     1 2 0.1~1.2 | B52d:cap@(5,2)
+  y14     1 3 0.1~0.2 | B52d:cap@(5,2)
+  y14     2 1 2.2~1.2 | B52d:cap@(5,2)
+  y14     2 2 2.2~0.2 | B52d:cap@(5,2)
+  y14     2 3 2.2~3.3 | B52d:cap@(5,2)
+  y14     3 1 1.2~0.2 | B52d:cap@(5,2)
+  y14     3 2 1.2~3.3 | B52d:cap@(5,2)
+  y14     3 3 1.2~2.3 | B52d:cap@(5,2)
+  y14     4 1 0.2~3.3 | B52d:cap@(5,2)
+  y14     4 2 0.2~2.3 | B52d:cap@(5,2)
+  y14     4 3 0.2~1.3 | B52d:cap@(5,2)
+  y14     5 1 3.3~2.3 | B52d:cap@(5,2)
+  y14     5 2 3.3~1.3 | B52d:cap@(5,2)
+  y14     5 3 3.3~0.3 | B52d:cap@(5,2)
+  y14     6 1 2.3~1.3 | B52d:cap@(5,2)
+  y14     6 2 2.3~0.3 | B52d:cap@(5,2)
+  y14     6 3 2.3~4.4 | B52d:cap@(5,2)
+  y14     7 1 1.3~0.3 | B52d:cap@(5,2)
+  y14     7 2 1.3~4.4 | B52d:cap@(5,2)
+  y14     7 3 1.3~3.4 | B52d:cap@(5,2)
+  y14     8 1 0.3~4.4 | B52d:cap@(5,2)
+  y14     8 2 0.3~3.4 | B52d:cap@(5,2)
+  y14     8 3 0.3~2.4 | B52d:cap@(5,2)
+  y14     9 1 4.4~3.4 | B52d:cap@(5,2)
+  y14     9 2 4.4~2.4 | B52d:cap@(5,2)
+  y14     9 3 4.4~1.4 | B52d:cap@(5,2)
+  y14    10 1 3.4~2.4 | B52d:cap@(5,2)
+  y14    10 2 3.4~1.4 | B52d:cap@(5,2)
+  y14    10 3 3.4~0.4 | B52d:cap@(5,2)
+  y17     0 1 1.1~0.1 | B52d:cap@(5,2)
+  y17     0 2 1.1~2.2 | B52d:cap@(5,2)
+  y17     0 3 1.1~1.2 | B52d:cap@(5,2)
+  y17     1 1 0.1~2.2 | B52d:cap@(5,2)
+  y17     1 2 0.1~1.2 | B52d:cap@(5,2)
+  y17     1 3 0.1~0.2 | B52d:cap@(5,2)
+  y17     2 1 2.2~1.2 | B52d:cap@(5,2)
+  y17     2 2 2.2~0.2 | B52d:cap@(5,2)
+  y17     2 3 2.2~3.3 | B52d:cap@(5,2)
+  y17     3 1 1.2~0.2 | B52d:cap@(5,2)
+  y17     3 2 1.2~3.3 | B52d:cap@(5,2)
+  y17     3 3 1.2~2.3 | B52d:cap@(5,2)
+  y17     4 1 0.2~3.3 | B52d:cap@(5,2)
+  y17     4 2 0.2~2.3 | B52d:cap@(5,2)
+  y17     4 3 0.2~1.3 | B52d:cap@(5,2)
+  y17     5 1 3.3~2.3 | B52d:cap@(5,2)
+  y17     5 2 3.3~1.3 | B52d:cap@(5,2)
+  y17     5 3 3.3~0.3 | B52d:cap@(5,2)
+  y17     6 1 2.3~1.3 | B52d:cap@(5,2)
+  y17     6 2 2.3~0.3 | B52d:cap@(5,2)
+  y17     6 3 2.3~4.4 | B52d:cap@(5,2)
+  y17     7 1 1.3~0.3 | B52d:cap@(5,2)
+  y17     7 2 1.3~4.4 | B52d:cap@(5,2)
+  y17     7 3 1.3~3.4 | B52d:cap@(5,2)
+  y17     8 1 0.3~4.4 | B52d:cap@(5,2)
+  y17     8 2 0.3~3.4 | B52d:cap@(5,2)
+  y17     8 3 0.3~2.4 | B52d:cap@(5,2)
+  y17     9 1 4.4~3.4 | B52d:cap@(5,2)
+  y17     9 2 4.4~2.4 | B52d:cap@(5,2)
+  y17     9 3 4.4~1.4 | B52d:cap@(5,2)
+  y17    10 1 3.4~2.4 | B52d:cap@(5,2)
+  y17    10 2 3.4~1.4 | B52d:cap@(5,2)
+  y17    10 3 3.4~0.4 | B52d:cap@(5,2)
+  y19     0 1 1.1~0.1 | B52d:cap@(5,2)
+  y19     0 2 1.1~2.2 | B52d:cap@(5,2)
+  y19     0 3 1.1~1.2 | B52d:cap@(5,2)
+  y19     1 1 0.1~2.2 | B52d:cap@(5,2)
+  y19     1 2 0.1~1.2 | B52d:cap@(5,2)
+  y19     1 3 0.1~0.2 | B52d:cap@(5,2)
+  y19     2 1 2.2~1.2 | B52d:cap@(5,2)
+  y19     2 2 2.2~0.2 | B52d:cap@(5,2)
+  y19     2 3 2.2~3.3 | B52d:cap@(5,2)
+  y19     3 1 1.2~0.2 | B52d:cap@(5,2)
+  y19     3 2 1.2~3.3 | B52d:cap@(5,2)
+  y19     3 3 1.2~2.3 | B52d:cap@(5,2)
+  y19     4 1 0.2~3.3 | B52d:cap@(5,2)
+  y19     4 2 0.2~2.3 | B52d:cap@(5,2)
+  y19     4 3 0.2~1.3 | B52d:cap@(5,2)
+  y19     5 1 3.3~2.3 | B52d:cap@(5,2)
+  y19     5 2 3.3~1.3 | B52d:cap@(5,2)
+  y19     5 3 3.3~0.3 | B52d:cap@(5,2)
+  y19     6 1 2.3~1.3 | B52d:cap@(5,2)
+  y19     6 2 2.3~0.3 | B52d:cap@(5,2)
+  y19     6 3 2.3~4.4 | B52d:cap@(5,2)
+  y19     7 1 1.3~0.3 | B52d:cap@(5,2)
+  y19     7 2 1.3~4.4 | B52d:cap@(5,2)
+  y19     7 3 1.3~3.4 | B52d:cap@(5,2)
+  y19     8 1 0.3~4.4 | B52d:cap@(5,2)
+  y19     8 2 0.3~3.4 | B52d:cap@(5,2)
+  y19     8 3 0.3~2.4 | B52d:cap@(5,2)
+  y19     9 1 4.4~3.4 | B52d:cap@(5,2)
+  y19     9 2 4.4~2.4 | B52d:cap@(5,2)
+  y19     9 3 4.4~1.4 | B52d:cap@(5,2)
+  y19    10 1 3.4~2.4 | B52d:cap@(5,2)
+  y19    10 2 3.4~1.4 | B52d:cap@(5,2)
+  y19    10 3 3.4~0.4 | B52d:cap@(5,2)
+  y21     0 1 1.1~0.1 | A:timeout@B3 B52d:cap@(5,2)
+  y21     2 1 2.2~1.2 | A:timeout@B3 B52d:cap@(5,2)
+  y21     2 2 2.2~0.2 | A:timeout@B3 B52d:cap@(5,2)
+  y21     3 1 1.2~0.2 | A:timeout@B3 B52d:cap@(5,2)
+  y21     5 1 3.3~2.3 | A:not-run@- B52d:cap@(5,2)
+  y21     5 2 3.3~1.3 | A:timeout@B4 B52d:cap@(5,2)
+  y21     5 3 3.3~0.3 | A:timeout@B3 B52d:cap@(5,2)
+  y21     6 1 2.3~1.3 | A:timeout@B3 B52d:cap@(5,2)
+  y21     6 2 2.3~0.3 | A:timeout@B3 B52d:cap@(5,2)
+  y21     6 3 2.3~4.4 | A:not-run@- B52d:cap@(5,2)
+  y21     7 1 1.3~0.3 | A:timeout@B3 B52d:cap@(5,2)
+  y21     7 2 1.3~4.4 | A:not-run@- B52d:cap@(5,2)
+  y21     7 3 1.3~3.4 | A:not-run@- B52d:cap@(5,2)
+  y21     8 1 0.3~4.4 | A:not-run@- B52d:cap@(5,2)
+  y21     9 1 4.4~3.4 | A:not-run@- B52d:cap@(5,2)
+  y21     9 2 4.4~2.4 | A:not-run@- B52d:cap@(5,2)
+  y21     9 3 4.4~1.4 | A:not-run@- B52d:cap@(5,2)
+  y21    10 1 3.4~2.4 | A:not-run@- B52d:cap@(5,2)
+  y21    10 2 3.4~1.4 | A:not-run@- B52d:cap@(5,2)
+  y21    10 3 3.4~0.4 | A:not-run@- B52d:cap@(5,2)
+  y22     0 1 1.1~0.1 | B52d:cap@(5,2)
+  y22     0 2 1.1~2.2 | B52d:cap@(5,2)
+  y22     0 3 1.1~1.2 | B52d:cap@(5,2)
+  y22     1 1 0.1~2.2 | B52d:cap@(5,2)
+  y22     1 2 0.1~1.2 | B52d:cap@(5,2)
+  y22     1 3 0.1~0.2 | B52d:cap@(5,2)
+  y22     2 1 2.2~1.2 | B52d:cap@(5,2)
+  y22     2 2 2.2~0.2 | B52d:cap@(5,2)
+  y22     2 3 2.2~3.3 | B52d:cap@(5,2)
+  y22     3 1 1.2~0.2 | B52d:cap@(5,2)
+  y22     3 2 1.2~3.3 | B52d:cap@(5,2)
+  y22     3 3 1.2~2.3 | B52d:cap@(5,2)
+  y22     4 1 0.2~3.3 | B52d:cap@(5,2)
+  y22     4 2 0.2~2.3 | B52d:cap@(5,2)
+  y22     4 3 0.2~1.3 | B52d:cap@(5,2)
+  y22     5 1 3.3~2.3 | B52d:cap@(5,2)
+  y22     5 2 3.3~1.3 | B52d:cap@(5,2)
+  y22     5 3 3.3~0.3 | B52d:cap@(5,2)
+  y22     6 1 2.3~1.3 | B52d:cap@(5,2)
+  y22     6 2 2.3~0.3 | B52d:cap@(5,2)
+  y22     6 3 2.3~4.4 | B52d:cap@(5,2)
+  y22     7 1 1.3~0.3 | B52d:cap@(5,2)
+  y22     7 2 1.3~4.4 | B52d:cap@(5,2)
+  y22     7 3 1.3~3.4 | B52d:cap@(5,2)
+  y22     8 1 0.3~4.4 | B52d:cap@(5,2)
+  y22     8 2 0.3~3.4 | B52d:cap@(5,2)
+  y22     8 3 0.3~2.4 | B52d:cap@(5,2)
+  y22     9 1 4.4~3.4 | B52d:cap@(5,2)
+  y22     9 2 4.4~2.4 | B52d:cap@(5,2)
+  y22     9 3 4.4~1.4 | B52d:cap@(5,2)
+  y22    10 1 3.4~2.4 | B52d:cap@(5,2)
+  y22    10 2 3.4~1.4 | B52d:cap@(5,2)
+  y22    10 3 3.4~0.4 | B52d:cap@(5,2)
+  y26     2 1 2.2~1.2 | A:timeout@B4 B52d:cap@(5,2)
+  y26     3 1 1.2~0.2 | A:timeout@B4 B52d:cap@(5,2)
+  y26     5 1 3.3~2.3 | A:not-run@- B52d:cap@(5,2)
+  y26     5 2 3.3~1.3 | A:timeout@B4 B52d:cap@(5,2)
+  y26     6 1 2.3~1.3 | A:timeout@B4 B52d:cap@(5,2)
+  y26     6 2 2.3~0.3 | A:timeout@B4 B52d:cap@(5,2)
+  y26     7 1 1.3~0.3 | A:timeout@B4 B52d:cap@(5,2)
+  y26     9 1 4.4~3.4 | A:not-run@- B52d:cap@(5,2)
+  y26     9 2 4.4~2.4 | A:not-run@- B52d:cap@(5,2)
+  y26     9 3 4.4~1.4 | A:not-run@- B52d:cap@(5,2)
+  y26    10 1 3.4~2.4 | A:not-run@- B52d:cap@(5,2)
+  y26    10 2 3.4~1.4 | A:not-run@- B52d:cap@(5,2)
+  y26    10 3 3.4~0.4 | A:not-run@- B52d:cap@(5,2)
+  y27     0 1 1.1~0.1 | A:timeout@B3 B52d:cap@(5,2)
+  y27     2 1 2.2~1.2 | A:timeout@B4 B52d:cap@(5,2)
+  y27     2 2 2.2~0.2 | A:timeout@B4 B52d:cap@(5,2)
+  y27     2 3 2.2~3.3 | A:timeout@B4 B52d:cap@(5,2)
+  y27     3 1 1.2~0.2 | A:timeout@B4 B52d:cap@(5,2)
+  y27     3 3 1.2~2.3 | A:timeout@B3 B52d:cap@(5,2)
+  y27     4 3 0.2~1.3 | A:timeout@B3 B52d:cap@(5,2)
+  y27     5 1 3.3~2.3 | A:timeout@B4 B52d:cap@(5,2)
+  y27     5 2 3.3~1.3 | A:timeout@B4 B52d:cap@(5,2)
+  y27     5 3 3.3~0.3 | A:timeout@B4 B52d:cap@(5,2)
+  y27     6 1 2.3~1.3 | A:timeout@B3 B52d:cap@(5,2)
+  y27     6 2 2.3~0.3 | A:timeout@B4 B52d:cap@(5,2)
+  y27     6 3 2.3~4.4 | A:not-run@- B52d:cap@(5,2)
+  y27     7 1 1.3~0.3 | A:timeout@B4 B52d:cap@(5,2)
+  y27     7 3 1.3~3.4 | A:timeout@B4 B52d:cap@(5,2)
+  y27     8 1 0.3~4.4 | A:timeout@B4 B52d:cap@(5,2)
+  y27     8 3 0.3~2.4 | A:timeout@B4 B52d:cap@(5,2)
+  y27     9 1 4.4~3.4 | A:not-run@- B52d:cap@(5,2)
+  y27     9 2 4.4~2.4 | A:not-run@- B52d:cap@(5,2)
+  y27     9 3 4.4~1.4 | A:not-run@- B52d:cap@(5,2)
+  y27    10 1 3.4~2.4 | A:not-run@- B52d:cap@(5,2)
+  y27    10 2 3.4~1.4 | A:timeout@B4 B52d:cap@(5,2)
+  y27    10 3 3.4~0.4 | A:timeout@B4 B52d:cap@(5,2)
+  y28     9 2 4.4~2.4 | A:not-run@- B42:timeout@(4,2) B43:cap@(4,3) B52:merged@(5,2) B53:cap@(5,3)
+  y28    10 2 3.4~1.4 | A:not-run@- B42:timeout@(4,2) B43:cap@(4,3) B52:merged@(5,2) B53:cap@(5,3)
+  yL00    0 1 1.1~0.1 | B52d:timeout@(5,2)
+  yL00    0 2 1.1~2.2 | B52d:cap@(5,2)
+  yL00    0 3 1.1~1.2 | B52d:timeout@(5,2)
+  yL00    1 1 0.1~2.2 | B52d:timeout@(5,2)
+  yL00    1 2 0.1~1.2 | B52d:cap@(5,2)
+  yL00    1 3 0.1~0.2 | B52d:cap@(5,2)
+  yL00    2 1 2.2~1.2 | B52d:timeout@(5,2)
+  yL00    2 2 2.2~0.2 | B52d:timeout@(5,2)
+  yL00    2 3 2.2~3.3 | B52d:timeout@(5,2)
+  yL00    3 1 1.2~0.2 | B52d:timeout@(5,2)
+  yL00    3 2 1.2~3.3 | B52d:timeout@(5,2)
+  yL00    3 3 1.2~2.3 | B52d:timeout@(5,2)
+  yL00    4 1 0.2~3.3 | B52d:timeout@(5,2)
+  yL00    4 2 0.2~2.3 | B52d:timeout@(5,2)
+  yL00    4 3 0.2~1.3 | B52d:timeout@(5,2)
+  yL00    5 1 3.3~2.3 | B52d:timeout@(5,2)
+  yL00    5 2 3.3~1.3 | B52d:timeout@(5,2)
+  yL00    5 3 3.3~0.3 | B52d:timeout@(5,2)
+  yL00    6 1 2.3~1.3 | B52d:timeout@(5,2)
+  yL00    6 2 2.3~0.3 | B52d:cap@(5,2)
+  yL00    6 3 2.3~4.4 | B52d:cap@(5,2)
+  yL00    7 1 1.3~0.3 | B52d:cap@(5,2)
+  yL00    7 2 1.3~4.4 | B52d:cap@(5,2)
+  yL00    7 3 1.3~3.4 | B52d:cap@(5,2)
+  yL00    8 1 0.3~4.4 | B52d:cap@(5,2)
+  yL00    8 2 0.3~3.4 | B52d:cap@(5,2)
+  yL00    8 3 0.3~2.4 | B52d:timeout@(5,2)
+  yL00    9 1 4.4~3.4 | B52d:cap@(5,2)
+  yL00    9 2 4.4~2.4 | B52d:timeout@(5,2)
+  yL00    9 3 4.4~1.4 | B52d:cap@(5,2)
+  yL00   10 1 3.4~2.4 | B52d:timeout@(5,2)
+  yL00   10 2 3.4~1.4 | B52d:timeout@(5,2)
+  yL00   10 3 3.4~0.4 | B52d:timeout@(5,2)
+  yL03    0 1 1.1~0.1 | A:timeout@B3 B52d:cap@(5,2)
+  yL03    2 1 2.2~1.2 | A:timeout@B3 B52d:cap@(5,2)
+  yL03    2 2 2.2~0.2 | A:timeout@B3 B52d:cap@(5,2)
+  yL03    2 3 2.2~3.3 | A:timeout@B4 B52d:cap@(5,2)
+  yL03    3 1 1.2~0.2 | A:timeout@B3 B52d:cap@(5,2)
+  yL03    3 3 1.2~2.3 | A:timeout@B3 B52d:cap@(5,2)
+  yL03    4 3 0.2~1.3 | A:timeout@B3 B52d:cap@(5,2)
+  yL03    5 1 3.3~2.3 | A:not-run@- B52d:cap@(5,2)
+  yL03    5 2 3.3~1.3 | A:timeout@B3 B52d:cap@(5,2)
+  yL03    5 3 3.3~0.3 | A:timeout@B4 B52d:cap@(5,2)
+  yL03    6 1 2.3~1.3 | A:timeout@B4 B52d:cap@(5,2)
+  yL03    6 2 2.3~0.3 | A:timeout@B3 B52d:cap@(5,2)
+  yL03    6 3 2.3~4.4 | A:not-run@- B52d:cap@(5,2)
+  yL03    7 1 1.3~0.3 | A:timeout@B3 B52d:cap@(5,2)
+  yL03    7 3 1.3~3.4 | A:not-run@- B52d:cap@(5,2)
+  yL03    8 1 0.3~4.4 | A:not-run@- B52d:cap@(5,2)
+  yL03    8 3 0.3~2.4 | A:timeout@B4 B52d:cap@(5,2)
+  yL03    9 1 4.4~3.4 | A:not-run@- B52d:cap@(5,2)
+  yL03    9 2 4.4~2.4 | A:not-run@- B52d:cap@(5,2)
+  yL03    9 3 4.4~1.4 | A:not-run@- B52d:cap@(5,2)
+  yL03   10 1 3.4~2.4 | A:not-run@- B52d:cap@(5,2)
+  yL03   10 2 3.4~1.4 | A:not-run@- B52d:cap@(5,2)
+  yL03   10 3 3.4~0.4 | A:not-run@- B52d:cap@(5,2)
+  yS00    0 1 1.1~0.1 | A:timeout@B4 B52d:cap@(5,2)
+  yS00    2 1 2.2~1.2 | A:timeout@B4 B52d:cap@(5,2)
+  yS00    2 2 2.2~0.2 | A:timeout@B4 B52d:cap@(5,2)
+  yS00    3 1 1.2~0.2 | A:timeout@B4 B52d:cap@(5,2)
+  yS00    5 1 3.3~2.3 | A:not-run@- B52d:cap@(5,2)
+  yS00    5 2 3.3~1.3 | A:not-run@- B52d:cap@(5,2)
+  yS00    5 3 3.3~0.3 | A:not-run@- B52d:cap@(5,2)
+  yS00    6 1 2.3~1.3 | A:not-run@- B52d:cap@(5,2)
+  yS00    6 2 2.3~0.3 | A:not-run@- B52d:cap@(5,2)
+  yS00    7 1 1.3~0.3 | A:timeout@B4 B52d:cap@(5,2)
+  yS00    9 1 4.4~3.4 | A:not-run@- B52d:cap@(5,2)
+  yS00    9 2 4.4~2.4 | A:not-run@- B52d:cap@(5,2)
+  yS00    9 3 4.4~1.4 | A:not-run@- B52d:cap@(5,2)
+  yS00   10 1 3.4~2.4 | A:not-run@- B52d:cap@(5,2)
+  yS00   10 2 3.4~1.4 | A:not-run@- B52d:cap@(5,2)
+  yS00   10 3 3.4~0.4 | A:not-run@- B52d:cap@(5,2)
+  yS01    0 1 1.1~0.1 | A:timeout@B4 B52d:cap@(5,2)
+  yS01    2 1 2.2~1.2 | A:timeout@B4 B52d:cap@(5,2)
+  yS01    2 2 2.2~0.2 | A:timeout@B4 B52d:cap@(5,2)
+  yS01    3 1 1.2~0.2 | A:timeout@B4 B52d:cap@(5,2)
+  yS01    5 1 3.3~2.3 | A:not-run@- B52d:cap@(5,2)
+  yS01    5 2 3.3~1.3 | A:not-run@- B52d:cap@(5,2)
+  yS01    5 3 3.3~0.3 | A:not-run@- B52d:cap@(5,2)
+  yS01    6 1 2.3~1.3 | A:not-run@- B52d:cap@(5,2)
+  yS01    6 2 2.3~0.3 | A:not-run@- B52d:cap@(5,2)
+  yS01    7 1 1.3~0.3 | A:timeout@B4 B52d:cap@(5,2)
+  yS01    9 1 4.4~3.4 | A:not-run@- B52d:cap@(5,2)
+  yS01    9 2 4.4~2.4 | A:not-run@- B52d:cap@(5,2)
+  yS01    9 3 4.4~1.4 | A:not-run@- B52d:cap@(5,2)
+  yS01   10 1 3.4~2.4 | A:not-run@- B52d:cap@(5,2)
+  yS01   10 2 3.4~1.4 | A:not-run@- B52d:cap@(5,2)
+  yS01   10 3 3.4~0.4 | A:not-run@- B52d:cap@(5,2)
+  yS02    2 1 2.2~1.2 | A:timeout@B3 B42:timeout@(4,2) B52:cap@(5,2)
+  yS02    2 3 2.2~3.3 | A:not-run@- B42:timeout@(4,2) B52:cap@(5,2)
+  yS02    3 1 1.2~0.2 | A:timeout@B4 B42:timeout@(4,2) B52:cap@(5,2)
+  yS02    3 2 1.2~3.3 | A:not-run@- B42:timeout@(4,2) B52:cap@(5,2)
+  yS02    3 3 1.2~2.3 | A:not-run@- B42:timeout@(4,2) B52:cap@(5,2)
+  yS02    4 1 0.2~3.3 | A:not-run@- B42:timeout@(4,2) B52:cap@(5,2)
+  yS02    5 1 3.3~2.3 | A:not-run@- B42:timeout@(4,2) B52:cap@(5,2)
+  yS02    5 2 3.3~1.3 | A:not-run@- B42:timeout@(4,2) B43:timeout@(4,3) B52:cap@(5,2) B53:cap@(5,3)
+  yS02    5 3 3.3~0.3 | A:not-run@- B42:timeout@(4,2) B52:cap@(5,2)
+  yS02    6 1 2.3~1.3 | A:not-run@- B42:timeout@(4,2) B52:cap@(5,2)
+  yS02    6 2 2.3~0.3 | A:not-run@- B42:timeout@(4,2) B43:timeout@(4,3) B52:cap@(5,2) B53:cap@(5,3)
+  yS02    6 3 2.3~4.4 | A:not-run@- B42:timeout@(4,2) B52:cap@(5,2)
+  yS02    7 1 1.3~0.3 | A:not-run@- B42:timeout@(4,2) B52:cap@(5,2)
+  yS02    7 2 1.3~4.4 | A:not-run@- B42:timeout@(4,2) B52:cap@(5,2)
+  yS02    7 3 1.3~3.4 | A:not-run@- B42:timeout@(4,2) B52:cap@(5,2)
+  yS02    8 1 0.3~4.4 | A:not-run@- B42:timeout@(4,2) B52:cap@(5,2)
+  yS02    8 2 0.3~3.4 | A:not-run@- B42:timeout@(4,2) B52:cap@(5,2)
+  yS02    8 3 0.3~2.4 | A:not-run@- B42:timeout@(4,2) B52:cap@(5,2)
+  yS02    9 1 4.4~3.4 | A:not-run@- B42:timeout@(4,2) B52:cap@(5,2)
+  yS02    9 2 4.4~2.4 | A:not-run@- B42:timeout@(4,2) B43:timeout@(4,3) B52:cap@(5,2) B53:cap@(5,3)
+  yS02    9 3 4.4~1.4 | A:not-run@- B42:timeout@(4,2) B52:cap@(5,2)
+  yS02   10 1 3.4~2.4 | A:not-run@- B42:timeout@(4,2) B52:cap@(5,2)
+  yS02   10 2 3.4~1.4 | A:not-run@- B42:timeout@(4,2) B43:timeout@(4,3) B52:cap@(5,2) B53:cap@(5,3)
+  yS02   10 3 3.4~0.4 | A:not-run@- B42:timeout@(4,2) B52:cap@(5,2)
+  yS03    0 1 1.1~0.1 | A:timeout@B4 B52d:cap@(5,2)
+  yS03    2 1 2.2~1.2 | A:timeout@B4 B52d:cap@(5,2)
+  yS03    2 2 2.2~0.2 | A:timeout@B4 B52d:cap@(5,2)
+  yS03    3 1 1.2~0.2 | A:timeout@B4 B52d:cap@(5,2)
+  yS03    5 1 3.3~2.3 | A:not-run@- B52d:cap@(5,2)
+  yS03    5 2 3.3~1.3 | A:not-run@- B52d:cap@(5,2)
+  yS03    5 3 3.3~0.3 | A:not-run@- B52d:cap@(5,2)
+  yS03    6 1 2.3~1.3 | A:not-run@- B52d:cap@(5,2)
+  yS03    6 2 2.3~0.3 | A:not-run@- B52d:cap@(5,2)
+  yS03    7 1 1.3~0.3 | A:not-run@- B52d:cap@(5,2)
+  yS03    9 1 4.4~3.4 | A:not-run@- B52d:cap@(5,2)
+  yS03    9 2 4.4~2.4 | A:not-run@- B52d:cap@(5,2)
+  yS03    9 3 4.4~1.4 | A:not-run@- B52d:cap@(5,2)
+  yS03   10 1 3.4~2.4 | A:not-run@- B52d:cap@(5,2)
+  yS03   10 2 3.4~1.4 | A:not-run@- B52d:cap@(5,2)
+  yS03   10 3 3.4~0.4 | A:not-run@- B52d:cap@(5,2)
+  yT01    0 1 1.1~0.1 | A:timeout@B4 B52d:cap@(5,2)
+  yT01    2 1 2.2~1.2 | A:timeout@B4 B52d:cap@(5,2)
+  yT01    2 2 2.2~0.2 | A:timeout@B4 B52d:cap@(5,2)
+  yT01    2 3 2.2~3.3 | A:not-run@- B52d:cap@(5,2)
+  yT01    3 1 1.2~0.2 | A:timeout@B4 B52d:cap@(5,2)
+  yT01    3 3 1.2~2.3 | A:timeout@B4 B52d:cap@(5,2)
+  yT01    4 3 0.2~1.3 | A:timeout@B4 B52d:cap@(5,2)
+  yT01    5 1 3.3~2.3 | A:not-run@- B52d:cap@(5,2)
+  yT01    5 2 3.3~1.3 | A:not-run@- B52d:cap@(5,2)
+  yT01    5 3 3.3~0.3 | A:not-run@- B52d:cap@(5,2)
+  yT01    6 1 2.3~1.3 | A:not-run@- B52d:cap@(5,2)
+  yT01    6 2 2.3~0.3 | A:timeout@B4 B52d:cap@(5,2)
+  yT01    6 3 2.3~4.4 | A:not-run@- B52d:cap@(5,2)
+  yT01    7 1 1.3~0.3 | A:timeout@B4 B52d:cap@(5,2)
+  yT01    7 2 1.3~4.4 | A:not-run@- B52d:cap@(5,2)
+  yT01    7 3 1.3~3.4 | A:not-run@- B52d:cap@(5,2)
+  yT01    8 1 0.3~4.4 | A:not-run@- B52d:cap@(5,2)
+  yT01    8 2 0.3~3.4 | A:not-run@- B52d:cap@(5,2)
+  yT01    8 3 0.3~2.4 | A:not-run@- B52d:cap@(5,2)
+  yT01    9 1 4.4~3.4 | A:not-run@- B52d:cap@(5,2)
+  yT01    9 2 4.4~2.4 | A:not-run@- B52d:cap@(5,2)
+  yT01    9 3 4.4~1.4 | A:not-run@- B52d:cap@(5,2)
+  yT01   10 1 3.4~2.4 | A:not-run@- B52d:cap@(5,2)
+  yT01   10 2 3.4~1.4 | A:not-run@- B52d:cap@(5,2)
+  yT01   10 3 3.4~0.4 | A:not-run@- B52d:cap@(5,2)
+  yU12    0 1 1.1~0.1 | B52d:cap@(5,2)
+  yU12    0 2 1.1~2.2 | B52d:cap@(5,2)
+  yU12    0 3 1.1~1.2 | B52d:cap@(5,2)
+  yU12    1 1 0.1~2.2 | B52d:cap@(5,2)
+  yU12    1 2 0.1~1.2 | B52d:cap@(5,2)
+  yU12    1 3 0.1~0.2 | B52d:cap@(5,2)
+  yU12    2 1 2.2~1.2 | B52d:cap@(5,2)
+  yU12    2 2 2.2~0.2 | B52d:cap@(5,2)
+  yU12    2 3 2.2~3.3 | B52d:cap@(5,2)
+  yU12    3 1 1.2~0.2 | B52d:cap@(5,2)
+  yU12    3 2 1.2~3.3 | B52d:cap@(5,2)
+  yU12    3 3 1.2~2.3 | B52d:cap@(5,2)
+  yU12    4 1 0.2~3.3 | B52d:cap@(5,2)
+  yU12    4 2 0.2~2.3 | B52d:cap@(5,2)
+  yU12    4 3 0.2~1.3 | B52d:cap@(5,2)
+  yU12    5 1 3.3~2.3 | B52d:cap@(5,2)
+  yU12    5 2 3.3~1.3 | B52d:cap@(5,2)
+  yU12    5 3 3.3~0.3 | B52d:cap@(5,2)
+  yU12    6 1 2.3~1.3 | B52d:cap@(5,2)
+  yU12    6 2 2.3~0.3 | B52d:cap@(5,2)
+  yU12    6 3 2.3~4.4 | B52d:cap@(5,2)
+  yU12    7 1 1.3~0.3 | B52d:cap@(5,2)
+  yU12    7 2 1.3~4.4 | B52d:cap@(5,2)
+  yU12    7 3 1.3~3.4 | B52d:cap@(5,2)
+  yU12    8 1 0.3~4.4 | B52d:cap@(5,2)
+  yU12    8 2 0.3~3.4 | B52d:cap@(5,2)
+  yU12    8 3 0.3~2.4 | B52d:cap@(5,2)
+  yU12    9 1 4.4~3.4 | B52d:cap@(5,2)
+  yU12    9 2 4.4~2.4 | B52d:cap@(5,2)
+  yU12    9 3 4.4~1.4 | B52d:cap@(5,2)
+  yU12   10 1 3.4~2.4 | B52d:cap@(5,2)
+  yU12   10 2 3.4~1.4 | B52d:cap@(5,2)
+  yU12   10 3 3.4~0.4 | B52d:cap@(5,2)
+  yX00    0 1 1.1~0.1 | A:timeout@B4 B42:cap@(4,2) B52:cap@(5,2)
+  yX00    0 2 1.1~2.2 | A:not-run@- B42:cap@(4,2) B52:cap@(5,2)
+  yX00    2 1 2.2~1.2 | A:not-run@- B42:cap@(4,2) B52:cap@(5,2)
+  yX00    2 2 2.2~0.2 | A:not-run@- B42:cap@(4,2) B43:cap@(4,3) B52:cap@(5,2) B53:cap@(5,3)
+  yX00    2 3 2.2~3.3 | A:not-run@- B42:cap@(4,2) B52:cap@(5,2)
+  yX00    3 1 1.2~0.2 | A:timeout@B4 B42:cap@(4,2) B52:cap@(5,2)
+  yX00    3 2 1.2~3.3 | A:not-run@- B42:cap@(4,2) B52:cap@(5,2)
+  yX00    3 3 1.2~2.3 | A:not-run@- B42:cap@(4,2) B52:cap@(5,2)
+  yX00    5 1 3.3~2.3 | A:not-run@- B42:cap@(4,2) B52:cap@(5,2)
+  yX00    5 2 3.3~1.3 | A:not-run@- B42:cap@(4,2) B43:cap@(4,3) B52:cap@(5,2) B53:cap@(5,3)
+  yX00    5 3 3.3~0.3 | A:not-run@- B42:cap@(4,2) B52:cap@(5,2)
+  yX00    6 1 2.3~1.3 | A:not-run@- B42:cap@(4,2) B52:cap@(5,2)
+  yX00    6 2 2.3~0.3 | A:not-run@- B42:cap@(4,2) B43:cap@(4,3) B52:cap@(5,2) B53:cap@(5,3)
+  yX00    6 3 2.3~4.4 | A:not-run@- B42:cap@(4,2) B52:cap@(5,2)
+  yX00    7 1 1.3~0.3 | A:not-run@- B42:cap@(4,2) B52:cap@(5,2)
+  yX00    7 2 1.3~4.4 | A:not-run@- B42:cap@(4,2) B52:cap@(5,2)
+  yX00    7 3 1.3~3.4 | A:not-run@- B42:cap@(4,2) B52:cap@(5,2)
+  yX00    9 1 4.4~3.4 | A:not-run@- B42:cap@(4,2) B52:cap@(5,2)
+  yX00    9 2 4.4~2.4 | A:not-run@- B42:cap@(4,2) B43:cap@(4,3) B52:cap@(5,2) B53:cap@(5,3)
+  yX00    9 3 4.4~1.4 | A:not-run@- B42:cap@(4,2) B52:cap@(5,2)
+  yX00   10 1 3.4~2.4 | A:not-run@- B42:cap@(4,2) B52:cap@(5,2)
+  yX00   10 2 3.4~1.4 | A:not-run@- B42:cap@(4,2) B43:cap@(4,3) B52:cap@(5,2) B53:cap@(5,3)
+  yX00   10 3 3.4~0.4 | A:not-run@- B42:cap@(4,2) B52:cap@(5,2)
+  yX01    0 1 1.1~0.1 | B52d:cap@(5,2)
+  yX01    0 2 1.1~2.2 | B52d:cap@(5,2)
+  yX01    0 3 1.1~1.2 | B52d:cap@(5,2)
+  yX01    1 1 0.1~2.2 | B52d:cap@(5,2)
+  yX01    1 2 0.1~1.2 | B52d:cap@(5,2)
+  yX01    1 3 0.1~0.2 | B52d:cap@(5,2)
+  yX01    2 1 2.2~1.2 | B52d:cap@(5,2)
+  yX01    2 2 2.2~0.2 | B52d:cap@(5,2)
+  yX01    2 3 2.2~3.3 | B52d:cap@(5,2)
+  yX01    3 1 1.2~0.2 | B52d:cap@(5,2)
+  yX01    3 2 1.2~3.3 | B52d:cap@(5,2)
+  yX01    3 3 1.2~2.3 | B52d:cap@(5,2)
+  yX01    4 1 0.2~3.3 | B52d:cap@(5,2)
+  yX01    4 2 0.2~2.3 | B52d:cap@(5,2)
+  yX01    4 3 0.2~1.3 | B52d:cap@(5,2)
+  yX01    5 1 3.3~2.3 | B52d:cap@(5,2)
+  yX01    5 2 3.3~1.3 | B52d:cap@(5,2)
+  yX01    5 3 3.3~0.3 | B52d:cap@(5,2)
+  yX01    6 1 2.3~1.3 | B52d:cap@(5,2)
+  yX01    6 2 2.3~0.3 | B52d:cap@(5,2)
+  yX01    6 3 2.3~4.4 | B52d:cap@(5,2)
+  yX01    7 1 1.3~0.3 | B52d:cap@(5,2)
+  yX01    7 2 1.3~4.4 | B52d:cap@(5,2)
+  yX01    7 3 1.3~3.4 | B52d:cap@(5,2)
+  yX01    8 1 0.3~4.4 | B52d:cap@(5,2)
+  yX01    8 2 0.3~3.4 | B52d:cap@(5,2)
+  yX01    8 3 0.3~2.4 | B52d:cap@(5,2)
+  yX01    9 1 4.4~3.4 | B52d:cap@(5,2)
+  yX01    9 2 4.4~2.4 | B52d:cap@(5,2)
+  yX01    9 3 4.4~1.4 | B52d:cap@(5,2)
+  yX01   10 1 3.4~2.4 | B52d:cap@(5,2)
+  yX01   10 2 3.4~1.4 | B52d:cap@(5,2)
+  yX01   10 3 3.4~0.4 | B52d:cap@(5,2)
+  yX02    0 1 1.1~0.1 | B52d:cap@(5,2)
+  yX02    0 2 1.1~2.2 | B52d:cap@(5,2)
+  yX02    0 3 1.1~1.2 | B52d:cap@(5,2)
+  yX02    1 1 0.1~2.2 | B52d:cap@(5,2)
+  yX02    1 2 0.1~1.2 | B52d:cap@(5,2)
+  yX02    1 3 0.1~0.2 | B52d:cap@(5,2)
+  yX02    2 1 2.2~1.2 | B52d:cap@(5,2)
+  yX02    2 2 2.2~0.2 | B52d:cap@(5,2)
+  yX02    2 3 2.2~3.3 | B52d:cap@(5,2)
+  yX02    3 1 1.2~0.2 | B52d:cap@(5,2)
+  yX02    3 2 1.2~3.3 | B52d:cap@(5,2)
+  yX02    3 3 1.2~2.3 | B52d:cap@(5,2)
+  yX02    4 1 0.2~3.3 | B52d:cap@(5,2)
+  yX02    4 2 0.2~2.3 | B52d:cap@(5,2)
+  yX02    4 3 0.2~1.3 | B52d:cap@(5,2)
+  yX02    5 1 3.3~2.3 | B52d:cap@(5,2)
+  yX02    5 2 3.3~1.3 | B52d:cap@(5,2)
+  yX02    5 3 3.3~0.3 | B52d:cap@(5,2)
+  yX02    6 1 2.3~1.3 | B52d:cap@(5,2)
+  yX02    6 2 2.3~0.3 | B52d:cap@(5,2)
+  yX02    6 3 2.3~4.4 | B52d:cap@(5,2)
+  yX02    7 1 1.3~0.3 | B52d:cap@(5,2)
+  yX02    7 2 1.3~4.4 | B52d:cap@(5,2)
+  yX02    7 3 1.3~3.4 | B52d:cap@(5,2)
+  yX02    8 1 0.3~4.4 | B52d:cap@(5,2)
+  yX02    8 2 0.3~3.4 | B52d:cap@(5,2)
+  yX02    8 3 0.3~2.4 | B52d:cap@(5,2)
+  yX02    9 1 4.4~3.4 | B52d:cap@(5,2)
+  yX02    9 2 4.4~2.4 | B52d:cap@(5,2)
+  yX02    9 3 4.4~1.4 | B52d:cap@(5,2)
+  yX02   10 1 3.4~2.4 | B52d:cap@(5,2)
+  yX02   10 2 3.4~1.4 | B52d:cap@(5,2)
+  yX02   10 3 3.4~0.4 | B52d:cap@(5,2)

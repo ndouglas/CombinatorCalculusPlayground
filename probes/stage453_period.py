@@ -125,9 +125,10 @@ def period_separate(t, u, K, m, thr=1, caps=None):
     info = {'states': len(C.V), 'trans': C.ntr}
     if q1 == q2:
         return 'same', info
-    reach = C.common_pairs(sv)                  # decide 'merged' before building the certificate
-    if (q1, q2) in reach:
+    reach, hit = C.common_pairs_until(sv, (q1, q2))     # decide 'merged' before building the certificate; the
+    if hit:                                             # closure stops early once (q1, q2) is in it (Stage 454)
         return 'merged', info
+    # not hit: `reach` is the FULL closure (= C.common_pairs(sv)), as the certificate needs
     trans = tuple(sorted((a, b, r) for (a, b), rs in C.D.items() for r in rs))     # = C.cert, reach computed once
     cert = P.Cert(sv, trans, tuple(sorted(reach)), q1, q2, (), (), 'period:K=%d,m=%d,thr=%d' % (K, m, thr), len(C.V))
     if P.check(cert, t, u) is not True:

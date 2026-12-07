@@ -12295,3 +12295,28 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    observation (an open question), C36-GF. Next-stage queue: decide the 33 y (larger guards for rung (4,2); y00 / y14 /
    y17 at larger caps); the shared value-only automaton across all y before any R20 law; a Lean certificate for one
    period automaton on one pair. Notes §46.
+
+
+### Stage 454: FAST COMPLETION (SEMANTICS-PRESERVING); THE TWO-LANE CENSUS (192 MORE ENGINE ROWS SEPARATED, 2,152 OF 2,772 IN THE UNION, 57 y FULLY, 10 DISTINCT y BY NEITHER LANE UNDER THESE BUDGETS); NO NEW CONJECTURE
+
+ · Sources: the design `docs/superpowers/specs/2026-12-06-fast-completion-design.md`; the R21 recon
+   `docs/rta97-r21-recon-2026-12-06.md` (scratch under `probes/prototypes/stage454/`, README there); `probes/stage447_sep.py`,
+   `probes/stage453_period.py`, `probes/test_stage454_fast.py` (38 tests), `probes/stage454_census.py` and
+   `probes/stage454_census.out`. Labels as in Stage 453; **[review]** = the stage review's evidence, not a repo test.
+ · **Speed fixes [checked].** Indexed predecessor map in `_Completion.run` (configurations in `run_ref`'s order, so the same
+   automaton), bitset `common_pairs` with early exit for the `merged` test, indexed closedS / reachClosed in `check`
+   (cheap `(sv, sv)` rejection first). `run_ref`, `common_pairs_ref`, `check_ref` kept; differential tests: same automaton
+   and reach on 252 non-capped (+ 10 capped) automata, `check = check_ref` on 185 committed accepted certificates, eight
+   tamper kinds rejected by both. The review's 99k random adversarial certificates (0 disagreements) are [review]
+   evidence. y00 (4,2) completion 62.2 s → 2.1 s; yT02 check 34.2 s → 2.2 s [measured].
+ · **The census [checked / measured]** (lefford): of the 812 rows open after Stages 452 and 453, **192 newly separated
+   (lane A, the (0, K) fast lane, 9; lane B, the period rung, 183; every certificate checked)**; union **2,152 of 2,772
+   separated, 620 open**; **57 y fully separated**; **10 distinct y (11 labels) separated by neither lane under these
+   budgets and caps**: y00 y02 y14 y17 y19 ≡ holdY y22 yL00 yU12 yX01 yX02. The dense / explosion pass separated 0 of 566
+   rows (544 caps, 22 timeouts). An m = 3 pass on the 54 residue-equal (mod 2) sparse / medium rows separated 38.
+ · **No new conjecture (controller ruling).** "Neither lane" is a statement about budgets and caps, not an impossibility
+   claim. R21's over-merging reading of the y00 / y14 witnesses (an abstract term, not a bounded reduct) is [measured] /
+   [conjecture], not proved. C36-GF still a conjecture with no counterexample; C30 REFUTED modulo the paper INF link
+   (unchanged); C33, C33′, C35, C36, C36-GF, C37 conjectures; C31 open; RTA #97 OPEN.
+ · Next-stage queue: a y-aware abstraction (exact tags for the y's own subterms, TAbs elsewhere) for the 10 neither-lane
+   y (under these budgets/caps); raise caps (not guards) for the dense rows. Notes §47.

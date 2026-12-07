@@ -10266,3 +10266,30 @@ separation stands; `stage425_pairs16w40_4m.out`).
   automaton across all y before any R20 law; a Lean certificate for one period automaton.
 - Commits (`stage453`): `f433cc6` R20; `28711be` design + plan; `057efbe` Task 1; `c4c2702`, `af2efe7` Task 2; `5aec8e4`,
   `2d54539` Task 3; write-up (this entry).
+
+
+## 2026-12-07 — Stage 454: fast completion (indexed completion, bitset reach, indexed check); the two-lane census of the open engine rows
+
+- Design `docs/superpowers/specs/2026-12-06-fast-completion-design.md`; the R21 recon committed
+  (`docs/rta97-r21-recon-2026-12-06.md`; scripts under `probes/prototypes/stage454/`, uncommitted scratch). Branch
+  `stage454`. Why: R21 found the 33 y with no Stage 453 separation stopped by cost: the completion's predecessor scan,
+  then reach and `check`'s reachClosed.
+- Task 1 (speed): indexed `_Completion.run` (same configurations in the same order as the kept `run_ref`), bitset
+  `common_pairs` + `common_pairs_until`, indexed `check` (closedS too, a small extension; `check_ref` kept);
+  `test_stage454_fast.py` 37 tests red-then-green. Review Approved (99k random adversarial certificates, 0
+  disagreements: review evidence). Parked review fixes done in this write-up: a drop-one-transition tamper that fails
+  closedS specifically (now 38 tests), an SR-via-`add()` docstring note, the cheap `(sv, sv)` rejection before the
+  indexes in `check`.
+- Task 2 (census, lefford): lane A = Stage 452 `(0, K)`; lane B = period rung (4,2) / (5,2) on sparse / medium y, a
+  120 s (5,2) pass on dense / explosion y. Review found the report text on the 54 residue-equal rows wrong; ruling: add
+  an m = 3 pass (the only rung able to separate residue-equal pairs). Result: 192 rows newly separated (A 9, B 183),
+  union 2,152 of 2,772, 620 open, 57 y fully, 10 distinct y by neither lane under these budgets/caps.
+- Task 3 (write-up): notes §47, CONJECTURES (Stage 454 entry, no new conjecture), STATUS,
+  `probes/prototypes/stage454/README.md`.
+- Wording: "neither lane" = under these budgets and caps; the over-merging reading of the y00 / y14 witnesses is R21's
+  [measured] / [conjecture]; `[checked]` only for what repo tests and per-row `check` establish, the 99k random
+  certificates are review evidence.
+- Queue (replaces Stage 453's): a y-aware abstraction (exact tags for y's own subterms, TAbs elsewhere) for the 10
+  neither-lane y (under these budgets/caps); raise caps (not guards) for the dense / explosion rows.
+- Commits (`stage454`): `b17df3e` R21; `58ce2e8` design + plan; `592992f` Task 1; `3033c43`, `ef6e9cb` Task 2; parked
+  fixes and write-up (this entry).

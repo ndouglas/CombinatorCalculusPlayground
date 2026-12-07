@@ -25,6 +25,14 @@
 #         gen-fjb OUT                  (writes the F(j, b) input list)
 #         summary JSONL...             (the census tables, printed)
 #
+# * Stage 454 (docs/superpowers/specs/2026-12-06-fast-completion-design.md, Goal 1): semantics-preserving speedups.
+#   `_Completion.run` reads the leaf-predecessor index SR[p] = {qx : (sv, qx) -> p} instead of scanning R[p] for
+#   p3 == sv (the configurations, and their order, are those of `run_ref`); `common_pairs` is a bitset closure
+#   (= `common_pairs_ref`), `common_pairs_until` stops early once a target pair enters it; `check` indexes closedS and
+#   reachClosed (= `check_ref`). The pre-454 code is kept verbatim as `run_ref`, `common_pairs_ref`,
+#   `check_ref`; probes/test_stage454_fast.py asserts equality (automaton, reach, verdicts on accepted and tampered
+#   certificates).
+#
 # Memory: single process; every completion is capped (states, transitions, S-configurations, wall time); terms in the
 # ladder are capped in size. Run census chunks under memguard.sh 3000 timeout 900.
 import json
@@ -299,6 +307,9 @@ class _Completion:
         self.work = []
         self.ntr = self.ncf = 0
         self.lim = (maxst, maxtr, maxcf, tmax)
+        self._sv = None           # the leaf state of the current `run` (None before it)
+        self.SR = {}              # SR[p] = {qx : (sv, qx) -> p}, kept by `add` once `run` has set _sv.
+        # SR stays correct ONLY if D is changed exclusively through `add()` (a direct write to D / R would desync it).
 
     def sid(self, v):
         i = self.I.get(v)
@@ -314,6 +325,8 @@ class _Completion:
         s.add(r)
         self.R.setdefault(r, set()).add((p, q))
         self.F.setdefault(p, set()).add((q, r))
+        if p == self._sv:
+            self.SR.setdefault(r, set()).add(q)
         self.ntr += 1
         self.work.append((p, q, r))
 
@@ -325,7 +338,65 @@ class _Completion:
                     return True
         return False
 
+    def _index_sv(self, sv):
+        """(re)build SR for leaf state sv from the transitions present; `add` keeps it current from here on"""
+        self._sv = sv
+        self.SR = {}
+        for (p, q), rs in self.D.items():
+            if p == sv:
+                for r in rs:
+                    self.SR.setdefault(r, set()).add(q)
+
+    def _sv_preds(self, p):
+        """the qx with (sv, qx) -> p, in the iteration order of R[p] (the order `run_ref` finds them in): read off SR
+        when there is at most one, else by the scan of R[p] that `run_ref` does"""
+        s = self.SR.get(p)
+        if not s:
+            return ()
+        if len(s) == 1:
+            return tuple(s)
+        sv = self._sv
+        return [qx for (p3, qx) in self.R[p] if p3 == sv]
+
     def run(self, sv, fix):
+        """`run_ref` with the leaf-predecessor index: the same configurations, examined in the same order, so the
+        same fix calls and the same automaton (state numbering included)"""
+        maxst, maxtr, maxcf, tmax = self.lim
+        t0 = time.time()
+        it = 0
+        F, R, SR = self.F, self.R, self.SR
+        if self._sv != sv:
+            self._index_sv(sv)
+            SR = self.SR
+        while self.work:
+            a, b, r = self.work.pop()
+            it += 1
+            if (it & 255) == 0:
+                if len(self.V) > maxst or self.ntr > maxtr or self.ncf > maxcf:
+                    raise Cap('states %d trans %d configs %d' % (len(self.V), self.ntr, self.ncf))
+                if time.time() - t0 > tmax:
+                    raise Cap('time')
+            cfs = []
+            if a == sv:                                   # (sv, qx) -> p2 is the bottom transition
+                for (qy, p1) in list(F.get(r, ())):
+                    for (qz, q) in list(F.get(p1, ())):
+                        cfs.append((b, qy, qz, q))
+            if a in SR:                                   # (p2, qy) -> p1 is the middle transition
+                fr = list(F.get(r, ()))
+                for qx in self._sv_preds(a):
+                    for (qz, q) in fr:
+                        cfs.append((qx, b, qz, q))
+            for (p2, qy) in list(R.get(a, ())):           # (p1, qz) -> q is the top transition
+                if p2 in SR:
+                    for qx in self._sv_preds(p2):
+                        cfs.append((qx, qy, b, r))
+            for c in cfs:
+                self.ncf += 1
+                if not self.satisfied(*c):
+                    fix(*c)
+
+    def run_ref(self, sv, fix):
+        """the pre-Stage-454 run (reference for the differential tests)"""
         maxst, maxtr, maxcf, tmax = self.lim
         t0 = time.time()
         it = 0
@@ -358,6 +429,58 @@ class _Completion:
 
     def common_pairs(self, sv):
         """the least set of state pairs containing (sv, sv) and closed under paired transitions"""
+        return self.common_pairs_until(sv)[0]
+
+    def common_pairs_until(self, sv, target=None):
+        """(reach, hit). target None: (common_pairs(sv), False). Otherwise the closure stops as soon as `target`
+        enters it: hit True (reach is then a PARTIAL closure containing target, not a certificate's reach), or hit
+        False and reach is the full closure. Rows of the relation are Python-int bitsets over state numbers."""
+        by1, by2 = {}, {}                                 # by1[a][b] = by2[b][a] = targets of (a, b)
+        for (a, b), rs in self.D.items():
+            if a < 0 or b < 0 or any(r < 0 for r in rs):
+                raise ValueError('common_pairs: negative state in transition (%r, %r) -> %r' % (a, b, rs))
+            by1.setdefault(a, {})[b] = tuple(rs)
+            by2.setdefault(b, {})[a] = tuple(rs)
+        dom1, dom2 = {}, {}                               # dom1[a] = bitset of b with (a, b) a transition pair
+        for by, dom in ((by1, dom1), (by2, dom2)):
+            for x, f in by.items():
+                m = 0
+                for y in f:
+                    m |= 1 << y
+                dom[x] = m
+        row = {sv: 1 << sv}                               # row[c] = bitset of c2 with (c, c2) in reach
+        if target == (sv, sv):
+            return {(sv, sv)}, True
+        work = [(sv, sv)]
+        while work:
+            x, x2 = work.pop()
+            for by, dom in ((by1, dom1), (by2, dom2)):    # (x, x2) as the left, then as the right children
+                f1, d2 = by.get(x), dom.get(x2)
+                if not f1 or not d2:
+                    continue
+                f2 = by[x2]
+                for y, rs in f1.items():                  # partner pairs (y, y2) in reach with (x2, y2) / (y2, x2)
+                    cand = row.get(y, 0) & d2
+                    while cand:
+                        low = cand & -cand
+                        cand ^= low
+                        rs2 = f2[low.bit_length() - 1]
+                        for c in rs:
+                            rc = new = row.get(c, 0)
+                            for c2 in rs2:
+                                m = 1 << c2
+                                if not new & m:
+                                    new |= m
+                                    work.append((c, c2))
+                                    if target is not None and (c, c2) == target:
+                                        row[c] = new
+                                        return _bit_pairs(row), True
+                            if new != rc:
+                                row[c] = new
+        return _bit_pairs(row), False
+
+    def common_pairs_ref(self, sv):
+        """the pre-Stage-454 common_pairs (reference for the differential tests)"""
         by1, by2 = {}, {}
         for (a, b), rs in self.D.items():
             by1.setdefault(a, []).append((b, rs))
@@ -387,6 +510,17 @@ class _Completion:
         trans = tuple(sorted((a, b, r) for (a, b), rs in self.D.items() for r in rs))
         reach = tuple(sorted(self.common_pairs(sv)))
         return Cert(sv, trans, reach, q1, q2, (), (), level, len(self.V))
+
+
+def _bit_pairs(row):
+    """{(c, c2)} from bitset rows row[c]"""
+    out = set()
+    for c, r in row.items():
+        while r:
+            low = r & -r
+            out.add((c, low.bit_length() - 1))
+            r ^= low
+    return out
 
 
 def _g_complete(t1, t2, h, bud):
@@ -700,6 +834,71 @@ def _ck_runs(sv, row, t, memo):
 def check(cert, t, u):
     """TreeAut.lean's conditions on the recorded reducts: closedS, reachClosed, q1 ∈ runs t', q2 ∈ runs u',
     (q1, q2) ∉ reach"""
+    try:
+        sv, q1, q2 = int(cert.sv), int(cert.q1), int(cert.q2)
+        row = {}
+        for (a, b, r) in cert.trans:
+            row.setdefault(int(a), []).append((int(b), int(r)))
+        reach = set((int(a), int(b)) for (a, b) in cert.reach)
+    except (TypeError, ValueError):
+        return False
+    for steps, which in ((cert.steps_t, 0), (cert.steps_u, 1)):
+        x = t if which == 0 else u
+        for p in steps:
+            x = _ck_contract_at(x, p)
+            if x is None:
+                return False
+        if which == 0:
+            tt = x
+        else:
+            uu = x
+    if (sv, sv) not in reach:      # cheap rejection first, before the indexes are built
+        return False
+    # closedS (indexed: by_arg[a][b] = targets of (a, b); tset = the transitions as a set)
+    by_arg = {}
+    for a, lst in row.items():
+        g = by_arg[a] = {}
+        for (b, r) in lst:
+            g.setdefault(b, []).append(r)
+    tset = set((a, b, r) for a, lst in row.items() for (b, r) in lst)
+    for (qx, p2) in row.get(sv, ()):
+        for (qy, p1) in row.get(p2, ()):
+            for (qz, q) in row.get(p1, ()):
+                As = by_arg[qx].get(qz, ()) if qx in by_arg else ()
+                Bs = by_arg[qy].get(qz, ()) if qy in by_arg else ()
+                if not any((a, b, q) in tset for a in As for b in Bs):
+                    return False
+    # reachClosed: for (a, a2), (b, b2) in reach and transitions (a, b) -> r, (a2, b2) -> r2, (r, r2) in reach.
+    # Indexed: reach rows by first component (rr[b] = {b2}), transitions of a2 by argument (by_arg[a2][b2] = [r2]).
+    rr = {}
+    for (a, a2) in reach:
+        rr.setdefault(a, set()).add(a2)
+    for (a, a2) in reach:
+        ra, g2 = row.get(a), by_arg.get(a2)
+        if not ra or not g2:
+            continue
+        for (b, r) in ra:
+            rb = rr.get(b)
+            if not rb:
+                continue
+            rrow = rr.get(r, ())
+            if len(rb) <= len(g2):
+                hits = (g2[b2] for b2 in rb if b2 in g2)
+            else:
+                hits = (r2s for b2, r2s in g2.items() if b2 in rb)
+            for r2s in hits:
+                for r2 in r2s:
+                    if r2 not in rrow:
+                        return False
+    # acceptance and disjointness
+    if q1 not in _ck_runs(sv, row, tt, {}) or q2 not in _ck_runs(sv, row, uu, {}):
+        return False
+    return (q1, q2) not in reach
+
+
+def check_ref(cert, t, u):
+    """TreeAut.lean's conditions on the recorded reducts: closedS, reachClosed, q1 ∈ runs t', q2 ∈ runs u',
+    (q1, q2) ∉ reach. The pre-Stage-454 checker (reference for the differential tests)."""
     try:
         sv, q1, q2 = int(cert.sv), int(cert.q1), int(cert.q2)
         row = {}
