@@ -296,6 +296,13 @@ class Cap(Exception):
     pass
 
 
+class AntichainCap(Cap):
+    """the antichain closure recorded more than its term cap: no answer (never a partial reach)"""
+
+
+ANTICHAIN_MAXTERMS = 1_000_000        # default cap on terms recorded by _Completion.antichain_closure (read per call)
+
+
 # --- completion (the separator side) ----------------------------------------------------------------------------------
 class _Completion:
     """worklist completion engine: transitions D[(a, b)] = {r}; every S-configuration is examined when its last
@@ -506,10 +513,138 @@ class _Completion:
                         push(rs, rs2)
         return reach
 
+    def antichain_closure(self, sv, target=None, cap=None):
+        """Stage 458: the reach closure by antichain subset exploration (docs/rta97-r25-recon-2026-12-07.md section 1).
+        reach = U_t runs(t) x runs(t) over all terms t, and runs(t1 t2) = runs(t1) . runs(t2) is a monotone product, so
+        reach = U_X X x X over the MAXIMAL reachable run-sets X. Worklist: every queued X is multiplied (both orders)
+        with every current member; a product contained in a member is dropped, members it contains are removed.
+        Returns (masks, terms, hit): masks = {X (int bitset over states): term index} (the final antichain when hit is
+        None), terms[i] = 'S' or (left index, right index) with runs(term i) = its mask, hit = the index of a term whose
+        runs contain both target states (None if target is None or not in reach). Raises AntichainCap once more than
+        `cap` terms (default ANTICHAIN_MAXTERMS) are recorded."""
+        cap = ANTICHAIN_MAXTERMS if cap is None else cap
+        by1 = {}                                          # by1[a] = [(b, bitset of targets of (a, b))]
+        for (a, b), rs in self.D.items():
+            if a < 0 or b < 0 or any(r < 0 for r in rs):
+                raise ValueError('antichain_closure: negative state in transition (%r, %r) -> %r' % (a, b, rs))
+            m = 0
+            for r in rs:
+                m |= 1 << r
+            by1.setdefault(a, []).append((b, m))
+        dom = {a: sum(1 << b for b, _ in f) for a, f in by1.items()}
+
+        def mul(X, Y):                                    # runs of an application, from the runs of its parts
+            acc = 0
+            while X:
+                low = X & -X
+                X ^= low
+                a = low.bit_length() - 1
+                d = dom.get(a)
+                if d is None or not d & Y:
+                    continue
+                for b, m in by1[a]:
+                    if (Y >> b) & 1:
+                        acc |= m
+            return acc
+
+        tm = None if target is None else (1 << target[0]) | (1 << target[1])
+        terms = ['S']
+        A = {}                                            # the current antichain: mask -> term index
+        queue = []
+
+        def offer(X, ti):
+            for Y in A:
+                if X & ~Y == 0:
+                    return False
+            for Y in [Y for Y in A if Y & ~X == 0]:
+                del A[Y]
+            A[X] = ti
+            queue.append(X)
+            return True
+        L = 1 << sv
+        offer(L, 0)
+        if tm is not None and L & tm == tm:
+            return A, terms, 0
+        qi = 0
+        while qi < len(queue):
+            X = queue[qi]
+            qi += 1
+            xi = A.get(X)
+            if xi is None:                                # superseded before it was processed
+                continue
+            for Y in list(A):
+                yi = A.get(Y)
+                if yi is None:
+                    continue
+                for (L1, l1, R1, r1) in (((X, xi, Y, yi), (Y, yi, X, xi)) if Y != X else ((X, xi, X, xi),)):
+                    Z = mul(L1, R1)
+                    if Z == 0:
+                        continue
+                    terms.append((l1, r1))
+                    zi = len(terms) - 1
+                    if tm is not None and Z & tm == tm:
+                        return A, terms, zi
+                    if not offer(Z, zi):
+                        terms.pop()
+                    elif len(terms) > cap:
+                        raise AntichainCap('antichain closure: more than %d terms recorded (antichain %d, queue %d '
+                                           'of %d)' % (cap, len(A), qi, len(queue)))
+                    if X not in A:
+                        break
+                if X not in A:                            # X was superseded: its superset is queued
+                    break
+        return A, terms, None
+
+    def common_pairs_antichain(self, sv, cap=None):
+        """= common_pairs_ref(sv), computed by antichain_closure (raises AntichainCap past the cap)"""
+        masks, _, _ = self.antichain_closure(sv, None, cap)
+        return antichain_reach(masks)
+
+    def common_pairs_antichain_until(self, sv, target, cap=None):
+        """(hit, witness): hit True iff target is in common_pairs_ref(sv); then witness is a term (S-tuple form) whose
+        runs contain both target states, else None"""
+        _, terms, hit = self.antichain_closure(sv, target, cap)
+        if hit is None:
+            return False, None
+        return True, antichain_term(terms, hit)
+
     def cert(self, sv, q1, q2, level):
         trans = tuple(sorted((a, b, r) for (a, b), rs in self.D.items() for r in rs))
         reach = tuple(sorted(self.common_pairs(sv)))
         return Cert(sv, trans, reach, q1, q2, (), (), level, len(self.V))
+
+
+def antichain_reach(masks):
+    """U_X X x X over the masks of an antichain (Stage 458)"""
+    out = set()
+    for X in masks:
+        bs = []
+        while X:
+            low = X & -X
+            X ^= low
+            bs.append(low.bit_length() - 1)
+        for a in bs:
+            for b in bs:
+                out.add((a, b))
+    return out
+
+
+def antichain_term(terms, i):
+    """the term recorded as terms[i] by _Completion.antichain_closure, built bottom-up (shared subterms, no
+    recursion); children always have smaller indices"""
+    need, stack = set(), [i]
+    while stack:
+        j = stack.pop()
+        if j in need:
+            continue
+        need.add(j)
+        if terms[j] != 'S':
+            stack.extend(terms[j])
+    built = {}
+    for j in sorted(need):
+        x = terms[j]
+        built[j] = S if x == 'S' else (built[x[0]], built[x[1]])
+    return built[i]
 
 
 def _bit_pairs(row):
