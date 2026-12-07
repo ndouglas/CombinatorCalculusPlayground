@@ -63,3 +63,4 @@ import CombinatorCalculusPlayground.Universality.TreeAut
 import CombinatorCalculusPlayground.Universality.InfAgree
 import CombinatorCalculusPlayground.Universality.TwinInf
 import CombinatorCalculusPlayground.Universality.SClass
+import CombinatorCalculusPlayground.Universality.FiniteIndex

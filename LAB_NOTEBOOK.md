@@ -10237,3 +10237,32 @@ separation stands; `stage425_pairs16w40_4m.out`).
   leftovers.
 - Commits (`kfast`): `a0fda3f` design + plan; `a4c7ff4` Q19; `b45bbc3`, `1e5548e` Task 1; `f3ea1c7`, `febeefd`,
   `2811dfe` Task 2; `8735971`, `f20ad8b`, `15c14b5`, `1590a51` Task 3; `602e12a` Task 4; write-up (this entry).
+
+## 2026-12-06 — Stage 453: the period rung; `TreeAut.finite_index` in the build; the period census of the engine family
+
+- Design `docs/superpowers/specs/2026-12-06-period-rung-design.md`; the R20 reconnaissance committed
+  (`docs/rta97-r20-recon-2026-12-06.md`; scripts under `probes/prototypes/stage453/`, uncommitted scratch). Branch
+  `stage453` on `main` ddbad1d. Why: Stage 452's K census left 1,085 of 2,772 engine rows undecided and a K law that grows
+  with the tooth (`K = b + 5 − p`); R20 found a finite-index bound on uniform automata and a tower-height-mod-`m`
+  abstraction that separated residue-distinct pairs at constant `K` on 24 y.
+- Task 1 (Lean): `Universality/FiniteIndex.lean` (165 lines), `TreeAut.finite_index`, axioms `[propext, Quot.sound]`,
+  Audit pins. R20's scratch used `Classical` through `decide (U A t q)`; `U` is not decidable, so `sig` became a
+  `List Prop` with a constructive pigeonhole and `Decidable.byContradiction`. Commit `057efbe`.
+- Task 2 (rung): `probes/stage453_period.py` (`TAbs`, `period_separate`, `period_fast`, `PERIOD_LADDER`), tests (38 run, 45
+  opt-in full control sweep). Every `separated` re-checked; tampered certificate `rejected`. Finding: the residue law is
+  not a must-hold for a per-pair rung (y06 `2.2~0.2` is residue-equal mod 2 and still separates). Commits `c4c2702`,
+  `af2efe7`.
+- Task 3 (census, lefford, ≤ 32 workers, runs pilot / main / k5 / k6 / hard, 2.5 h for the four main-pass runs): 1,463 of
+  2,772 separated (checked), 1,309 timeouts (budget stops), 40 y fully separated, 33 distinct y with no separated row,
+  hard y00 / y14 / y17 nothing at `K` 4–8 (no obstruction claimed). Against Stage 452: 273 newly decided, 490 decided
+  only there. Pool hang after the main run (fork-with-threads deadlock) fixed with `terminate()`. Commits `5aec8e4`,
+  `2d54539`.
+- Task 4 (write-up): notes §46, CONJECTURES (Stage 453 entry; R20 observation recorded, not registered), STATUS,
+  `probes/prototypes/stage453/README.md`.
+- Wording: separations are re-checked certificates (Python), not Lean; `finite_index` is the only new kernel theorem;
+  `K_y` is exact only where no row has a smaller `K` open; undecided rows are budget stops. No numbered conjecture
+  added; C36-GF unchanged, a conjecture with no counterexample.
+- Queue (replaces Stage 452's): decide the 33 y (guards for rung (4,2); caps for y00 / y14 / y17); the shared value-only
+  automaton across all y before any R20 law; a Lean certificate for one period automaton.
+- Commits (`stage453`): `f433cc6` R20; `28711be` design + plan; `057efbe` Task 1; `c4c2702`, `af2efe7` Task 2; `5aec8e4`,
+  `2d54539` Task 3; write-up (this entry).

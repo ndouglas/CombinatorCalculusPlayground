@@ -3640,3 +3640,126 @@ by `stage452_fast.recheck`.
 `probes/prototypes/stage452/` (Q19 scratch, sets, records, README), `docs/rta97-q19-recon-2026-12-06.md`;
 `CombinatorCalculusPlayground/Universality/SClass.lean` (`normalForm_SS`, `F00_SS_not_joinable`) and its Audit pin.
 `stage449_desc`, `stage450_gf`, `stage451_join` unmodified.
+
+## 46. The period rung: a finite-index bound on uniform certificates; tower heights mod m; the period census (Stage 453)
+
+Sources: the design `docs/superpowers/specs/2026-12-06-period-rung-design.md`; the R20 recon
+`docs/rta97-r20-recon-2026-12-06.md` (scratch under `probes/prototypes/stage453/`, README there);
+`CombinatorCalculusPlayground/Universality/FiniteIndex.lean` and its Audit pins; `probes/stage453_period.py` (38 tests
+run, 45 more opt-in via `STAGE453_FULL=1`, in `probes/test_stage453_period.py`); `probes/stage453_census.py` (38 tests)
+and `probes/stage453_census.out` (records: `probes/prototypes/stage453/census.jsonl.gz`). Labels: **[kernel]**
+(kernel-checked Lean); **[checked]** (every `separated` is a certificate re-checked by `stage447_sep.check` on the exact
+pair; Python, not Lean); **[measured]** (a script observation); **[paper]**; **[conjecture]**.
+
+**(1) Finite index [kernel].** `TreeAut.finite_index` (FiniteIndex.lean): for an automaton `A` with `A.check = true`
+and a list `L` of terms that is pairwise `Sep A`, `L.length ≤ 2 ^ A.targets.length`. Wording of the proof and its limits:
+- Prop-valued signatures, constructive pigeonhole; bound `2^|targets|` with `targets` as a list (it may contain
+  duplicates). The reduct-state predicate `U A t q` ("some reduct of `t` is in state `q`") is not decidable, so the
+  signature `sig A t` is a `List Prop` and a Bool bit-vector proof does not exist; the file has no `Classical`.
+- Steps: `sep_witness` (confluence: a separated pair differs in some target state's reachability), `not_sep_of_sig_eq`,
+  `pigeon` (induction on the target list over `partition`), `finite_index`. The excluded middle for the finitely many
+  `U A t q` is only double-negation true; the goal `≤` is decidable, so `Decidable.byContradiction` removes it.
+- Axioms `[propext, Quot.sound]`, Audit pins for `not_sep_of_sig_eq` and `finite_index` [kernel].
+- That `Sep A t u` is the condition `stage447_sep.check` tests is [paper] (read off the code).
+- **Consequence [kernel + paper]:** the engine family of a kernel y is infinite and pairwise non-convertible (Theorem S′
+  at each pair), so **no single checked automaton separates it pairwise, for any y**; any complete certificate scheme
+  for the family uses automata whose size is unbounded along the stream. This is about uniformity and cost, not about
+  existence: it does not touch C36-GF (one certificate per pair).
+
+**(2) The period rung [checked]** (`stage453_period.py`). `TAbs(K, θ, m)` is a tower-collapsing abstraction: `(S S)^h x`
+keeps the height `h` as `cls(h) = h` for `h < θ`, else `θ + (h − θ) mod m`; values are then truncated at depth `K` (a
+tower node counts as one level). It is a homomorphism into a finite algebra, crossed in `period_separate` with GF's
+exact subterm tags and origin naming (`h = 0`) and completed per pair. Soundness never depends on the abstraction:
+a `separated` verdict is returned only after `stage447_sep.check(cert, t, u)` accepts the certificate (otherwise
+`rejected`, no certificate attached); a pair whose completion merges returns `merged` with no certificate.
+`PERIOD_LADDER` = `K ∈ {4,5,6}` × `m ∈ {2,3,4,5}`, `θ = 1`; `period_fast` returns at the first separating rung. Caps
+60,000 states / 1,500,000 transitions / 15,000,000 configurations; no verdict depends on time. Tests: tamper rejected,
+convertible controls (Stage 450 residue rows) merged at every rung tried, determinism. `desc_gf_dovetail`,
+`desc_gf_fast_dovetail` and the rest of Stage 449–452 are unchanged. **The period certificates are TreeAut
+certificates, not DESC-GF ones** (GF's α is depth truncation): they bear on C33 / C33′ (a regular separator exists),
+not on C36-GF's statement or ladder.
+
+**(3) The census [checked / measured]** (lefford, Python 3.11, `poolguard.Pool`, ≤ 32 workers; runs pilot, main, k5, k6,
+hard; nothing left running). Rows: the 2,772 rows of `engine.txt` + `engine_ext.txt` (84 y labels × 33; 84 labels = 82
+distinct y, since `compY` ≡ y04 and `holdY` ≡ y19 have identical rows). A per-row `signal.alarm` guard gives the verdict
+`timeout`; `timeout`, `cap`, `memory`, `not-run` and `lost` are **budget stops: UNDECIDED, never a merge**. Per-K jobs
+(`--ks`) were added after the full ladder, being K-major, starved K = 5 and 6; the rungs are the same `PERIOD_LADDER`
+rungs. Wall times: pilot 361 s, main 4,829 s, k5 2,074 s, k6 1,722 s, hard 6,609 s (the four main-pass runs: 2.5 h,
+over the 2 h aim). On lefford a per-pair completion is about 5× slower than on the laptop (y06 `1.1~0.1`: 14.9 s vs
+2.9 s).
+- **Main pass (2,772 rows): 1,463 separated, every certificate checked (full ladder 1,025; per-K jobs 438); 1,309 NOT
+  decided (all `timeout`); 0 row-level merges; 0 row-level caps.** Separating rung `(K, m)`: (4,2) 913, (4,3) 109,
+  (5,2) 306, (5,3) 36, (6,2) 94, (6,3) 5; automaton states at the separating rung 341 – 27,335. On **438** separated rows
+  a smaller `K` is not excluded (K = 4 timed out), so their least `K` is unknown. All 1,498 `separated` records
+  (including the hard pass) carry `checked = True`.
+- **40 y have all 33 rows separated** (y01 y03 y05 y06 y09 y12 y13 y15 y16 y18 y23 y24 y25 y29 y30 y31 y32 y33 y34 y35
+  y36 y37 y38 y39 yC01 yU00–yU11 yU13 yU14 yX03). `K_y` = the maximum over the y's rows of each row's least separating `K` within the ladder (`K ≥ 4`); it bounds "every row separates at some `K ≤ K_y`", not "at `K_y`" (separation is not shown monotone in `K`). It is the
+  **least uniform K only where `open = 0`**, otherwise an **upper bound** (`≤`). Over the 40: `K_y` = 4 (exact) for 25 y,
+  ≤ 5 for 12, ≤ 6 for 3 (y15, y18, yU11). Over all 49 y with a separated row: 4 for 29, ≤ 5 for 17, ≤ 6 for 3. The
+  m-profile of nearly every y is `{m=2: 30, m=3: 3}`. Wherever both exist (R20's 24 y), the census per-pair `K_y` is ≤ R20's base `K`, sometimes strictly
+  (y23, y25: R20 5, census exact 4), consistent with a per-pair rung being finer than R20's shared automaton; y07 (R20 5)
+  has only 17 of 33 rows separated in the census. Where the census `K_y` is `≤ K`, it is an upper bound.
+- **35 y labels (33 distinct y) have no separated row** in the main pass: compY holdY y00 y02 y04 y08 y10 y11 y14 y17
+  y19 y20 y21 y22 y26 y27 y28 yC02 yC03 yL00 yL01 yL02 yL03 yS00 yS01 yS02 yS03 yS06 yT00 yT01 yT02 yU12 yX00 yX01 yX02.
+  Every one of their rows is a budget stop.
+- **Residue checks [measured].** R20's observation: a fixed value-only automaton separates exactly the residue-distinct
+  pairs. Per-pair rungs are finer, so the census records, instead of "violations": (i) *residue-distinct pairs merged at
+  a rung*: 441 (record, rung) over 309 records; on the main pass 424, of which 162 are "sharp" (the same y separates
+  other rows at that `K`: y01, y05, y12, y24 — R20's b-only mode at K = 4; y32, y36, yT03 — merged at m = 2, separated
+  at m = 3) and 262 are at a `K` where the y separates nothing (R20's "below base K" mode); j-only distinct pairs (b ≡ b′,
+  j ≢ j′ mod m) account for 220 of the 424 (sharp 111); **at a `K` ≥ the y's `K_y`: 0**. The 17 hard-pass entries are
+  listed, not classified. (ii) *beyond residue*: 94 separated rows are residue-EQUAL mod their separating m (92 at
+  m = 2, 2 at m = 3; typically 2 rows per y, e.g. y06 `2.2~0.2`). An observation, not a violation: the per-pair rung
+  is finer than a shared value-only automaton, which `finite_index` forces to leave some pairs unseparated
+  (that these are the residue-equal ones is R20's measurement on y06, not a theorem).
+- **Against Stage 452 (fast lane, 1,687 separated):** Stage 453 separated 1,470 (main + 7 rows decided only by the hard
+  pass); both 1,197; **newly decided by 453: 273**; **decided by 452 but not 453: 490**; decided by either 1,960; by
+  neither 812. All 490 are budget stops (485 timeout only, 5 cap + timeout), none a row-level merge, so none bears on
+  soundness; neither lane dominates under these budgets.
+- **Hard y** (HARD_CAPS 400,000 states / 12,000,000 transitions / 120,000,000 configurations, guard 300 s, 10 workers at
+  8 GB, `K = 4..8`; 49 rows = the `n=0 p=1` row of the 43 hard-y labels [41 distinct] + `n=0 p=2,3` of y00, y14, y17;
+  245 jobs): 245 records, 35 separated (all checked), 7 cap, 203 timeout. **14 of the 49 rows separated**
+  (`1.1~0.1` of y03, y07, y15, y18, y20, y31, y39, yC02, yC03, yL01, yL02, yS06, yU09, yU11). **y00, y14, y17: nothing
+  separated at any `K` from 4 to 8**: y14 and y17 time out at the first rung of every `K`; y00 times out at `K` = 4–6
+  and hits the state cap (400k) on the early m rungs at `K` = 7, 8, then times out. Cap reasons per row are in (H) of
+  the .out. **No obstruction is claimed** for y00, y14, y17 (nor for any y): these are budget stops.
+
+**(4) Reading.**
+- **R20's constant-K picture holds on the 40 fully separated y and says nothing about the other 33 distinct y.** The
+  census does not support "a constant `K` separates every y": 1,309 of 2,772 rows are undecided within the budget, on
+  the same cost / over-merging picture as Stage 452 (dense completions at small `K`), not as a structural fact.
+- **R20 observation (an open question, NOT a numbered conjecture; not registered).** For each y with a separated row,
+  does one value-only automaton `A_{y,m}` (independent of n) separate exactly the stream pairs that differ mod m, at a
+  y-constant `K_y`? The census tested the **per-pair** period rung, not R20's shared value-only automaton, and 33
+  distinct y have no separated row, so it cannot support the statement "on all decided y" in the spec's sense for
+  registration. Registration would need the shared-automaton test (R20's `uni2.py`) across y, and a decision for the 33.
+- **The K law of Stage 452.** Stage 452's partial law (`K = b + 5 − p` same tooth) described truncation counting a
+  tower. The period rung separates 40 y at `K ≤ 6` with 341 to 27,335 states, along streams up to `n = 10`; this is
+  a `K`-uniform family *for those y*. `finite_index` forces any uniform scheme to use unboundedly many automata
+  [kernel]. R20's reading (not proved) is that indexing by `m` suffices, at the cost of the least `m` not dividing both
+  state differences (`O(log)` in the state, against linear growth of `K` for truncation) [measured on the decided
+  rows]. The census automata are **per pair** (crossed with GF's exact subterm tags), not R20's shared value-only
+  family indexed by `m`.
+- **C36-GF: statement unchanged, still a conjecture with no counterexample.** Period certificates are TreeAut
+  certificates: they are further evidence for the existence of a regular separator (C33 / C33′), nothing about
+  `desc_gf_dovetail`. C30 REFUTED modulo the paper INF link (Stage 446; unchanged); C33, C33′, C35, C36, C36-GF, C37
+  conjectures; C31 open; RTA #97 OPEN.
+
+**(5) Queue** (2026-12-06; replaces §45 (7)).
+- Decide the 33 y with no separated row, or find where they fail: larger guards on lefford for the (4,2) rung (1,287
+  of the 1,309 full-ladder timeouts are at (4,2), counted in .out (B)); in the hard pass y03, y31, y39 at K = 4 had
+  (4,2) MERGED and (4,3) time out at 300 s (.out (H): `hK4:timeout@4/3[4/2:merged]`), while (5,2) separates in under
+  1 s; then y00 / y14 / y17 at larger caps.
+- Run the shared value-only automaton (`uni2.py`) across the 40 y and the unseparated ones; register an R20 law only
+  if it holds on every decided y, with the measured scope.
+- A Lean certificate for one period automaton on one pair (R20 §7.5; e.g. y09, K = 4, m = 2), and then a symbolic
+  (all-n) statement for towers mod m.
+- Put the period rung into the DESC-GF dovetail as a third rung axis only if C36-GF (not C33′) is the target.
+- Carried from §45 (7): the node-separator hypothesis; `desc_gf_dovetail` itself on a few engine rows.
+
+**Footprint.** `CombinatorCalculusPlayground/Universality/FiniteIndex.lean` (+ imports in `CombinatorCalculusPlayground.lean`
+and `Audit.lean`, two Audit pins), `probes/stage453_period.py`, `probes/test_stage453_period.py`,
+`probes/stage453_census.py`, `probes/test_stage453_census.py`, `probes/stage453_census.out`,
+`probes/prototypes/stage453/` (`census.jsonl.gz`, README; R20 scratch scripts remain uncommitted),
+`docs/rta97-r20-recon-2026-12-06.md`, `docs/superpowers/specs/2026-12-06-period-rung-design.md`. Stage 447–452 modules
+unmodified.
