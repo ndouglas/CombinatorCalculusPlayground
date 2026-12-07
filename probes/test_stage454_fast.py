@@ -316,8 +316,46 @@ def _garbage(c):
     return c._replace(reach=c.reach + (('x', 0),))
 
 
+def _closedS_holds(c):
+    """closedS written out independently of check (a plain scan): for every sv-chain (sv,qx)->p2, (qy,p2)->p1,
+    (qz,p1)->q some a in delta(qx,qz), b in delta(qy,qz) has the transition (a,b)->q"""
+    tr = set((int(a), int(b), int(r)) for (a, b, r) in c.trans)
+    sv = int(c.sv)
+    out = {}
+    for (a, b, r) in tr:
+        out.setdefault(a, []).append((b, r))
+    for (qx, p2) in out.get(sv, ()):
+        for (qy, p1) in out.get(p2, ()):
+            for (qz, q) in out.get(p1, ()):
+                As = [r for (b, r) in out.get(qx, ()) if b == qz]
+                Bs = [r for (b, r) in out.get(qy, ()) if b == qz]
+                if not any((a, b, q) in tr for a in As for b in Bs):
+                    return False
+    return True
+
+
+def _drop_closedS_witness(c):
+    """drop the ONLY transition that witnesses one closedS obligation, so closedS fails (and nothing else is touched)"""
+    tr = set((int(a), int(b), int(r)) for (a, b, r) in c.trans)
+    sv = int(c.sv)
+    out = {}
+    for (a, b, r) in tr:
+        out.setdefault(a, []).append((b, r))
+    for (qx, p2) in out.get(sv, ()):
+        for (qy, p1) in out.get(p2, ()):
+            for (qz, q) in out.get(p1, ()):
+                As = [r for (b, r) in out.get(qx, ()) if b == qz]
+                Bs = [r for (b, r) in out.get(qy, ()) if b == qz]
+                W = [(a, b) for a in As for b in Bs if (a, b, q) in tr]
+                if len(W) == 1:
+                    a, b = W[0]
+                    return c._replace(trans=tuple(sorted(tr - {(a, b, q)})))
+    return None
+
+
 TAMPERS = {'redirect': _redirect, 'reach_removed': _reach_removed, 'sv_removed': _sv_removed,
-           'step_edited': _step_edited, 'swapped': _swapped, 'merged': _merged, 'garbage': _garbage}
+           'step_edited': _step_edited, 'swapped': _swapped, 'merged': _merged, 'garbage': _garbage,
+           'drop_closedS': _drop_closedS_witness}
 
 
 @pytest.mark.parametrize('kind', sorted(TAMPERS))
@@ -330,7 +368,9 @@ def test_check_and_check_ref_both_reject_tampered(committed, kind):
         n += 1
         assert P.check(bad, t, u) is False, (kind, path)
         assert P.check_ref(bad, t, u) is False, (kind, path)
-    assert n >= 100
+        if kind == 'drop_closedS':      # closedS is THE failing condition: it held before and fails after
+            assert _closedS_holds(c) and not _closedS_holds(bad), path
+    assert n >= (20 if kind == 'drop_closedS' else 100)
 
 
 def test_step_edit_to_other_valid_position_agrees(committed):

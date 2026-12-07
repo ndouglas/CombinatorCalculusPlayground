@@ -308,7 +308,8 @@ class _Completion:
         self.ntr = self.ncf = 0
         self.lim = (maxst, maxtr, maxcf, tmax)
         self._sv = None           # the leaf state of the current `run` (None before it)
-        self.SR = {}              # SR[p] = {qx : (sv, qx) -> p}, kept by `add` once `run` has set _sv
+        self.SR = {}              # SR[p] = {qx : (sv, qx) -> p}, kept by `add` once `run` has set _sv.
+        # SR stays correct ONLY if D is changed exclusively through `add()` (a direct write to D / R would desync it).
 
     def sid(self, v):
         i = self.I.get(v)
@@ -851,6 +852,8 @@ def check(cert, t, u):
             tt = x
         else:
             uu = x
+    if (sv, sv) not in reach:      # cheap rejection first, before the indexes are built
+        return False
     # closedS (indexed: by_arg[a][b] = targets of (a, b); tset = the transitions as a set)
     by_arg = {}
     for a, lst in row.items():
@@ -867,8 +870,6 @@ def check(cert, t, u):
                     return False
     # reachClosed: for (a, a2), (b, b2) in reach and transitions (a, b) -> r, (a2, b2) -> r2, (r, r2) in reach.
     # Indexed: reach rows by first component (rr[b] = {b2}), transitions of a2 by argument (by_arg[a2][b2] = [r2]).
-    if (sv, sv) not in reach:
-        return False
     rr = {}
     for (a, a2) in reach:
         rr.setdefault(a, set()).add(a2)
