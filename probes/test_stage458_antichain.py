@@ -259,6 +259,7 @@ def test_cap_in_period_separate_is_a_cap_verdict(monkeypatch):
     monkeypatch.setattr(P, 'ANTICHAIN_MAXTERMS', 10)
     v, info = R.period_separate(t, u, 4, 2, closure='antichain')
     assert v == 'cap' and 'antichain' in info['reason']
+    assert 'states' in info and 'trans' in info
 
 
 # --- certificates and period_separate ---------------------------------------------------------------------------------

@@ -1,7 +1,7 @@
 # Stage 458: R25 scratch, the antichain closure recon
 
-Only this README is committed. The R25 reconnaissance scratch (`docs/rta97-r25-recon-2026-12-07.md`) stays **scratch,
-not committed; untracked in the working tree of the stage**. The committed code is `probes/stage447_sep.py`
+Only this README is committed in this directory; the R25 scratch scripts and logs here are untracked. The R25 recon
+report itself is committed as `docs/rta97-r25-recon-2026-12-07.md`. The committed code is `probes/stage447_sep.py`
 (`antichain_closure`), `probes/stage453_period.py` (`closure='antichain'`) and `probes/test_stage458_antichain.py`.
 Figures are Python-only; separations are certificates re-checked by `stage447_sep.check`; non-convertibility of every
 row is Theorem S' (Lean). Write-up: `docs/rta97-notes.md` section 51.

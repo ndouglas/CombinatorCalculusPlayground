@@ -3968,7 +3968,7 @@ runs(t1 t2) = runs(t1) · runs(t2) is a monotone subset product, so reach = ⋃ 
 `_Completion.antichain_closure(sv, target=None, cap=None)` enumerates them by an antichain worklist (a product contained
 in a member is dropped, members it contains are removed) and keeps the term DAG, so a hit on {q1, q2} ⊆ X gives a
 witness term. Opt-in: `period_separate(..., closure='antichain')`; the default `'bitset'` path is unchanged.
-On a hit the returned `masks` is a partial antichain and is not reach. Exactness is **[checked]** by the repo tests
+On a hit the returned `masks` is a partial antichain and is not reach. Exactness: [paper] argument (above) plus differential repo tests [measured]
 (33 tests: 211 real automata and 480 random ones, differential against `common_pairs_ref`; certificates built from the
 antichain reach pass `check`; verdicts and info identical to the default path on six rows). Review evidence (not repo
 tests): an exactness proof sketch, 4,500 adversarial random automata including a brute-force oracle with 0 bad, and 4
@@ -3989,12 +3989,12 @@ the configuration's arguments, never from the redex state they feed, and t's fam
 the Stage 453 / 454 census. With the antichain early exit: 890 states, 174,397 transitions, closure hit at 3.0 s, 5.3 s
 in total, 210-leaf witness (runs contain q1 = 9 and q2 = 11); the default bitset path did not finish in 320 s. This is a
 finished **merge of the abstraction**, not a convertibility claim: Theorem S′ [kernel] makes the pair non-convertible.
-On y06 (4,2) the two closures agree (1.12 s vs 1.08 s total, identical certificate).
+On y06 (4,2) the two closures agree (≈ 1.1 s total each, identical certificate [checked]).
 
 **(5) Queue** (2026-12-07; replaces §50 (5)). R26 recon: name completion-created states by a class of the redex state
 they feed (top-down information; at least the redex's head-tower class), tested on y00 (4,2) with the antichain
 closure; soundness stays `stage447_sep.check`. Port the antichain closure to the census CLI if it pays off; y19 needs a
-larger configuration cap.
+larger configuration cap. Carried from §50 (5): the hub-fed-slot diagnostic over the 620 open rows.
 
 Unchanged: C36-GF, C33, C33′, C35, C36, C37 are conjectures; C30 is REFUTED modulo the paper INF link; C31 and RTA #97
 are open.
