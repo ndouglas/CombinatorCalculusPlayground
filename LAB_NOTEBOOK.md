@@ -10301,3 +10301,11 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Corrections [replayed]: R21's "mutated y" is y14's normal form; R20's y′ is a 2-step reduct of y06; y02 → y00, so
   y00 ≡ y02 (9 convertibility classes in the neither-lane core). Errata in R20, R21, notes §47; notes §48.
 - Queue: tower-residue summary / root-origin naming, tested on y00 (4,2) first.
+
+## 2026-12-07 — Stage 456 (docs only): R23 — tower-residue summaries / spine naming do not separate y00; the C_k embedding
+
+- R23 recon (`docs/rta97-r23-recon-2026-12-07.md`): 16 y00 configurations at K = 3, 4 — 0 separated (merged or timeout);
+  y06 control separates under every lever [checked].
+- Structural fact [replayed, p = 1 rows of y00, y06]: t →³ C_k[u], u →³ C_k[v] (C_k = S Y (T_{k−1}[c] Y) □): t's automaton
+  part contains a copy of u's; explains the root-origin hub. Notes §49.
+- Queue: dissect the y06 (4,2) separating certificate; else a hand-built j-mod-m automaton through C_k unfoldings.

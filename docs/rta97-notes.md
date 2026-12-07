@@ -3903,3 +3903,29 @@ the states; density falls (≈ 0.20 → 0.09) but transitions rise and reach sti
 ≈ 1 min, so whether (q1, q2) leaves reach is directly measurable): (a) a bottom-up summary of the residues of all
 maximal c-towers that survives truncation; (b) naming root-origin contracta by spine position and argument index, not
 only by value. Lefford only after a checked y00 separation. Other §47 (4) items stand.
+
+## 49. Tower-residue summaries and spine naming do not separate y00; the C_k embedding (R23, Stage 456)
+
+Source: `docs/rta97-r23-recon-2026-12-07.md` (scratch in `probes/prototypes/stage456/`, uncommitted). Labels as in §46.
+
+**(1) No separation [measured].** On y00 `1.1~0.1`, 16 configurations: (a) a bottom-up set or capped multiset of
+closed tower residues (any base, c-only, c-tagged); (b) naming root-origin contracta by spine position and argument
+index; (c) a head-spine summary, context towers, a c-made / other tower tag; and combinations. 8 finished merged at
+K = 4 ((4,2) and (4,3)), 10 merged at K = 3, 6 timed out at 300 s; none separated. The y06 control separates under
+every lever [checked]. Summaries cut states but enlarge reach (e.g. (4,2): 834 states, reach 102 k vs R22's 1,156 /
+54 k). Lefford was not used.
+
+**(2) The embedding [replayed on y00, y06; n = 0, 5; p = 1].** For an engine pair (t, u) with u the next state,
+t = S S T_j T_k Y →³ C_k[u] with C_k = S Y (T_{k−1}[c] Y) □, and u →³ C_k[v]. So every reduct of u sits inside a reduct
+of t: t's part of any completion contains a copy of u's part with the same values. In the paired witness (lever (a),
+(4,2), 188 leaves) every differing pair below the root is one state named twice (t-origin and u-origin) with identical
+values; only the root and one argument of its contractum (u's value vs v's value) differ. This is R22's root-origin
+hub. A summary over all subterms, or a root-origin name, cannot break the copy; what must be counted is the number of
+C_k layers mod m, and C_k[x] reduces to Y x (…), so the layers do not stay nested [paper reading].
+
+**(3) Open.** Why y06's automata keep that count and y00's do not.
+
+**(4) Queue** (2026-12-07; replaces §48 (4)). Local analysis of the separating y06 (4,2) certificate: which part of
+the value tells u's family from v's family inside t's copy, and why it coincides on y00. Failing that, a hand-built
+automaton tracking j mod m through the C_k unfoldings (Theorem S′ invariants), validated by `stage447_sep.check` —
+evidence for C33′, not a census. Lefford off until a y00 separation is [checked].
