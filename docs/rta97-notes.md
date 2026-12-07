@@ -3956,3 +3956,45 @@ completion 10 s) and the reach closure times out at 300 s and 1,200 s — undeci
 **(5) Queue** (2026-12-07; replaces §49 (4)). One long single measurement: y00 (4,2) under the hub-splitting tag with
 reach restricted to cross-origin pairs or a long bitset closure; the argument-count tag mod 3 (a j-step adds 3 head
 arguments). A cheap hub-fed-slot diagnostic over the 620 open rows to sort them by failure mode.
+
+## 51. An exact antichain closure; y00 under the hub tag merges; the plain (4,2) merge finishes (R25, Stage 458)
+
+Source: `docs/rta97-r25-recon-2026-12-07.md` (scratch in `probes/prototypes/stage458/`, uncommitted except its README);
+code and tests in `probes/stage447_sep.py`, `probes/stage453_period.py`, `probes/test_stage458_antichain.py`. Labels as
+in §46. Row `1.1~0.1` (n = 0, p = 1), (K, m) = (4, 2), θ = 1, GF naming.
+
+**(1) The closure [paper + measured + checked].** reach = ⋃_t runs(t) × runs(t) over all terms t, and
+runs(t1 t2) = runs(t1) · runs(t2) is a monotone subset product, so reach = ⋃ X × X over the maximal reachable run-sets X.
+`_Completion.antichain_closure(sv, target=None, cap=None)` enumerates them by an antichain worklist (a product contained
+in a member is dropped, members it contains are removed) and keeps the term DAG, so a hit on {q1, q2} ⊆ X gives a
+witness term. Opt-in: `period_separate(..., closure='antichain')`; the default `'bitset'` path is unchanged.
+On a hit the returned `masks` is a partial antichain and is not reach. Exactness is **[checked]** by the repo tests
+(33 tests: 211 real automata and 480 random ones, differential against `common_pairs_ref`; certificates built from the
+antichain reach pass `check`; verdicts and info identical to the default path on six rows). Review evidence (not repo
+tests): an exactness proof sketch, 4,500 adversarial random automata including a brute-force oracle with 0 bad, and 4
+seeded mutants all caught.
+
+**(2) y00 under the hub tag (`hs`, R24 (4)) is MERGED [measured].** Mod 2 (arguments mod 2): 1,284 states, 421,319
+transitions, target hit at 61 s (R24: timeout at 1,200 s), 307-leaf witness, both runs recomputed True by `_ck_runs`.
+Mod 3: 1,482 states, 590,855 transitions, merged, 1,276-leaf witness. y06 control **separated [checked]** under both
+(mod 3: 895 states, 66,213 transitions, reach 23,889). y19 hits the configuration cap (undecided).
+
+**(3) Why it still merges [measured on both witnesses; the bottom-up generalisation is [paper]].** Of 92 off-diagonal
+nodes in the 307-leaf witness only two have different values: the root and its right child, R24's slot pair. The slot
+pair is entered from the two origins' hubs, which carry equal tags (mirror states); contractum states are named from
+the configuration's arguments, never from the redex state they feed, and t's family holds a value-identical copy of u's
+(the C_k embedding, §49), so every bottom-up value lever is mirror-symmetric and cannot carry j below the slot.
+
+**(4) The plain (4,2) merge now finishes [measured].** y00 `1.1~0.1` under plain TAbs (thr = 1) at (4,2) was a timeout in
+the Stage 453 / 454 census. With the antichain early exit: 890 states, 174,397 transitions, closure hit at 3.0 s, 5.3 s
+in total, 210-leaf witness (runs contain q1 = 9 and q2 = 11); the default bitset path did not finish in 320 s. This is a
+finished **merge of the abstraction**, not a convertibility claim: Theorem S′ [kernel] makes the pair non-convertible.
+On y06 (4,2) the two closures agree (1.12 s vs 1.08 s total, identical certificate).
+
+**(5) Queue** (2026-12-07; replaces §50 (5)). R26 recon: name completion-created states by a class of the redex state
+they feed (top-down information; at least the redex's head-tower class), tested on y00 (4,2) with the antichain
+closure; soundness stays `stage447_sep.check`. Port the antichain closure to the census CLI if it pays off; y19 needs a
+larger configuration cap.
+
+Unchanged: C36-GF, C33, C33′, C35, C36, C37 are conjectures; C30 is REFUTED modulo the paper INF link; C31 and RTA #97
+are open.

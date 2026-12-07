@@ -138,7 +138,7 @@ def period_separate(t, u, K, m, thr=1, caps=None, closure='bitset'):
         try:
             masks, _, hit = C.antichain_closure(sv, (q1, q2))  # early exit on a term whose runs hold q1 and q2
         except P.AntichainCap as e:
-            return 'cap', {'reason': str(e)}
+            return 'cap', dict(info, reason=str(e))      # keep states / trans next to the reason
         if hit is not None:
             return 'merged', info
         reach = P.antichain_reach(masks)                # hit None: masks is the full antichain, reach exact

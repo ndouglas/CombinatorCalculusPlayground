@@ -521,7 +521,8 @@ class _Completion:
         Returns (masks, terms, hit): masks = {X (int bitset over states): term index} (the final antichain when hit is
         None), terms[i] = 'S' or (left index, right index) with runs(term i) = its mask, hit = the index of a term whose
         runs contain both target states (None if target is None or not in reach). Raises AntichainCap once more than
-        `cap` terms (default ANTICHAIN_MAXTERMS) are recorded."""
+        `cap` terms (default ANTICHAIN_MAXTERMS) are recorded. NOTE: on a hit (early exit) `masks` is only a PARTIAL
+        antichain and must not be used as reach; build reach (antichain_reach) only when hit is None."""
         cap = ANTICHAIN_MAXTERMS if cap is None else cap
         by1 = {}                                          # by1[a] = [(b, bitset of targets of (a, b))]
         for (a, b), rs in self.D.items():

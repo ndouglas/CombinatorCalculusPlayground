@@ -10316,3 +10316,15 @@ separation stands; `stage425_pairs16w40_4m.out`).
   differ on both y; y00's slots are fed by pairs of identical hub states (102 hub-fed states vs 20 on y06), so the slot
   pair enters reach. Source [replayed]: y00's own step creates a root S-configuration whose contracta are S-free to depth 4.
 - Hub-splitting tag (head kind, arg count mod 2): y06 checked; y00 reach closure > 1,200 s (undecided). Notes §50.
+
+## 2026-12-07 — Stage 458: exact antichain reach closure; y00 under the hub tag merges; plain (4,2) merge finishes
+
+- Code (`probes/stage447_sep.py`, `stage453_period.py`, 33 tests in `test_stage458_antichain.py`): reach = ⋃ X × X over
+  maximal reachable run-sets, enumerated by an antichain worklist; opt-in `closure='antichain'`. Review evidence (not
+  repo tests): exactness sketch, 4,500 adversarial random automata with a brute-force oracle, 4 seeded mutants caught.
+- R25 recon (`docs/rta97-r25-recon-2026-12-07.md`): y00 (4,2) under the hub tag MERGED — mod 2 (1,284 states, 421,319
+  transitions, hit at 61 s, 307-leaf witness), mod 3 (1,482 states, 590,855 transitions, 1,276-leaf witness); y06
+  control separated [checked]; y19 config cap. The slot pair is fed by mirror hubs; bottom-up value levers cannot help [paper].
+- Consequence: y00 `1.1~0.1` at (4,2) under plain TAbs is now a finished merge (210-leaf witness, 5.3 s total; was a
+  census timeout) — a merge of the abstraction; Theorem S′ keeps the pair non-convertible. Notes §51.
+- Queue: R26 — name completion-created states by a class of the redex state they feed, on y00 (4,2) with the antichain closure.
