@@ -10328,3 +10328,10 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Consequence: y00 `1.1~0.1` at (4,2) under plain TAbs is now a finished merge (210-leaf witness, 5.3 s total; was a
   census timeout) — a merge of the abstraction; Theorem S′ keeps the pair non-convertible. Notes §51.
 - Queue: R26 — name completion-created states by a class of the redex state they feed, on y00 (4,2) with the antichain closure.
+
+## 2026-12-07 — Stage 459 (docs only): R26 — top-down naming does not separate y00
+
+- R26 (`docs/rta97-r26-recon-2026-12-07.md`): contractum states named by the fed state's head class / value / chain
+  of values above / fix-depth counter: y00 `1.1~0.1` merged at (4,2) (and (4,3) where run); y06 control 11/11 [checked].
+  The naming line (R22–R26) is closed. Notes §52.
+- Next: j mod m in the transition structure (paper question first: is head arity + 3j mod 2 preserved off the head?).
