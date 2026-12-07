@@ -3763,3 +3763,112 @@ and `Audit.lean`, two Audit pins), `probes/stage453_period.py`, `probes/test_sta
 `probes/prototypes/stage453/` (`census.jsonl.gz`, README; R20 scratch scripts remain uncommitted),
 `docs/rta97-r20-recon-2026-12-06.md`, `docs/superpowers/specs/2026-12-06-period-rung-design.md`. Stage 447–452 modules
 unmodified.
+
+## 47. Fast completion and the two-lane census of the open engine rows (Stage 454)
+
+Sources: the design `docs/superpowers/specs/2026-12-06-fast-completion-design.md`; the R21 recon
+`docs/rta97-r21-recon-2026-12-06.md` (scratch under `probes/prototypes/stage454/`, README there); `probes/stage447_sep.py`
+(speed fixes; `_ref` versions kept) and `probes/stage453_period.py` (4 lines); `probes/test_stage454_fast.py` (38 tests);
+`probes/stage454_census.py` and `probes/stage454_census.out` (records: `probes/prototypes/stage454/census.jsonl.gz`).
+Labels: **[kernel]** (kernel-checked Lean; nothing new in this stage); **[checked]** (every `separated` is a certificate
+re-checked by `stage447_sep.check` on the exact pair; Python, not Lean; and, for the speed fixes, what the tests in the
+repo establish); **[measured]** (a script observation); **[review]** (the stage review's evidence, not a repo test);
+**[paper]**; **[conjecture]**. Non-convertibility of every row is Theorem S′ [kernel]; a budget stop (timeout, cap,
+memory, not-run) is UNDECIDED, and a lane-A `undecided(...)` or a lane-B `merged` / `cap` is a finished non-separation of
+that lane, not a verdict about the pair.
+
+**(1) The speed fixes [checked].** R21 found the (4,2) period rung slow because the automaton is dense, and the code
+pays for density three times. Three changes in `stage447_sep.py`, none altering a signature or the certificate format:
+- `_Completion.run`: a leaf-predecessor index `SR[p] = {qx : (sv, qx) → p}` replaces the scan of `R[p]` for `p3 == sv`.
+  When `|SR[p]| = 1` it returns that element, otherwise it does the scan the reference does, so **the configurations and
+  their order are those of `run_ref`**: same fix calls, same automaton, same state numbering (this matters, since
+  `_v_complete`'s fix uses `min(D[...])`). SR stays correct only if `D` is changed exclusively through `add()` (noted in
+  the docstring). R21's `FastC` iterated SR in set order, which can differ, so it was not used.
+- `common_pairs` is a bitset closure; `common_pairs_until(sv, target)` stops early when `(q1, q2)` is reached (a partial
+  reach) and is wired only into `period_separate`'s `merged` test; if it does not hit, the reach is the full closure and
+  the certificate is built from it.
+- `check`: the cheap `(sv, sv) ∈ reach` rejection first; closedS and reachClosed indexed (reach rows by first component,
+  transitions by argument), replacing O(out-degree) and O(|reach| · out-degree²) scans.
+
+*How semantic preservation is established.* The pre-454 `_Completion.run_ref`, `common_pairs_ref` and `check_ref` are kept
+verbatim. `test_stage454_fast.py` (38 tests, 115 s) compares them **[checked]**:
+- same automaton (state list and numbering, `D`, transition and configuration counts, `sv`/`q1`/`q2`) on **252 non-capped
+  automata plus 10 identically capped ones** (period completion of row `1.1~0.1` for all 84 y at (2,2); 28 y at (3,2);
+  y06 at (4,2); `_g_complete` h = 0, 1, 2 and `_v_complete` K1/K2/K2W/K3W on the refuted and twin pairs; GF
+  `gf_complete` on 12 Stage 450 pairs); same reach, and the early-exit contract (`hit` iff `(q1, q2)` is in the full
+  closure; partial ⊆ full; no hit ⇒ partial = full);
+- `period_separate` with early exit equals the pre-454 `period_separate` (verdict and certificate) on 6 rows;
+- `check = check_ref` on **185 committed accepted certificates** (Stages 449, 450, 452) and on the regenerated y06 (4,2)
+  period certificate;
+- eight tamper kinds (a transition redirected into q1, a reach pair removed, `(sv, sv)` removed, a step moved off the
+  term, q1 and q2 swapped, `(q1, q2)` added to reach, a garbage entry, and **one witnessing transition dropped so that
+  closedS fails, asserting closedS held before and fails after**) are rejected by both `check` and `check_ref`; the first
+  seven on at least 100 certificates each.
+The stage review additionally ran 99k random adversarial certificates with 0 disagreements between `check` and
+`check_ref` **[review]**; that is not a repo test and carries no [checked] label. The dependent test files stay green
+(`test_stage447_sep` 11, 449, 450, 451, 452, 453 files).
+
+*Effect* (local laptop, single process, row `1.1~0.1`, K = 4, m = 2) **[measured]**: y00 completion 62.2 s → 2.1 s (890
+states, 174,397 transitions; its reach still does not finish in 300 s); yT02 (3,666 states, 510,123 transitions)
+completion 31.9 s → 3.9 s, reach (21,458 pairs) 72.5 s → 2.5 s, check 34.2 s → 2.2 s; y06 check 1.17 s → 0.39 s; a
+Stage 450 certificate (20,591 transitions) in `check` 53.1 s (`check_ref`) → 5.0 s. Test files: `test_stage453_period`
+112.2 s → 32.1 s, `test_stage452_fast` 86.4 s → 65.0 s. The automaton is identical before and after in every timed row.
+
+**(2) The census [checked / measured]** (lefford, Python 3.11, `poolguard.Pool`; rows: the 2,772 rows of `engine.txt` +
+`engine_ext.txt`, 84 y labels = 82 distinct y, `compY` ≡ y04 and `holdY` ≡ y19; both labels of a duplicate pair were run,
+65 (pass, n, p) tuples compared, same verdict 65). Before Stage 454: 2,772 rows; separated by Stage 452 1,687, by Stage
+453 1,470, by both 1,197, by either 1,960; **open 812 (43 y labels)**. Two lanes on the open rows: lane A = the Stage 452
+`(0, K)` fast lane (`fast_pass`, rounds ≤ 4, guard 300 s) on the rows of y it already reaches; lane B = the period rung
+with the fixes: (4,2) then (5,2) on sparse / medium y (guards 900 s, then 600 s), one (5,2) pass at 120 s on dense /
+explosion y (the guard cut from 600 s to keep the run in budget), and, after review, an m = 3 pass ((4,3), then (5,3), 600
+s) on the 54 open sparse / medium rows that were residue-equal mod 2. Caps 60,000 states / 1,500,000 transitions /
+15,000,000 configurations. 1,436 records, none superseded.
+- **192 rows newly separated, every certificate checked** (lane A 9, lane B 183, both 0). Union with Stages 452 and 453:
+  **2,152 of 2,772 separated; 620 open.** By lane over all stages: fast lane (452 ∪ 454A) 1,696, period lane (453 ∪
+  454B) 1,653, both 1,197.
+- Per pass [measured]: A 417 rows run (267 not run, deadline reached): separated 9 (rungs B1/K4 4, B3/K5 3, B4/K6 2),
+  timeout 138, memory 1, undecided(fast_K, caps) 2. B42 237 rows: separated 99, merged 37, cap 36, timeout 65. B52 138
+  rows: separated 46, merged 39, cap 53. **B52d 566 rows (dense / explosion): 0 separated, cap 544, timeout 22** (cap
+  kinds: configurations 355, transitions 127, states 62). B43 54 rows: separated 30, merged 3, cap 15, timeout 6. B53 24
+  rows: separated 8, cap 16.
+- **By y [measured]:** 57 y fully separated (all 33 rows; was 40 after Stage 453), 16 labels partially (15 distinct), 11
+  labels (**10 distinct y**) with no separated row at any stage: holdY ≡ y19, y00, y02, y14, y17, y22, yL00, yU12, yX01,
+  yX02. Separated by the fast lane only: compY y04 y10 y21 y26 y27 yL03 yS00 yS01 yS02 yS03 yT01 yX00; by the period
+  lane only: yS06. Rows newly separated, A / B, by y: for example y20 1 + 12, yC02 0 + 13, yC03 0 + 13, yL01 0 + 13, yL02
+  0 + 13, yT00 0 + 13, yT02 0 + 13, yS06 0 + 32 (its 33rd row came from Stage 453).
+- **The 54 residue-equal (mod 2) rows** [measured]: of 92 open sparse / medium rows before m = 3, 54 (over 20 y) had equal
+  residues mod 2, where no m = 2 rung can separate them. The m = 3 passes separated **38 of 54**, leaving 16 open (y08
+  3, y11 2, y28 2, yS02 4, yX00 5).
+- Memory [measured]: the per-worker `poolguard` caps summed to up to 128 GB, above the 80 GB lefford note; lefford had
+  about 170 GB available and never fell below 118 GB free.
+
+**(3) Reading.**
+- **Cost, not structure, for the sparse / medium y** [measured]: the fixes turned 183 period rows and three first-time y
+  into separations; the 99 + 46 + 30 + 8 separations of B are at 1,112 – 36,380 automaton states (m = 2) and up to
+  12,060 (m = 3). The dense / explosion pass separated nothing: 544 of its 566 rows end at a **cap** (not at the clock),
+  so the remaining lever for them is larger caps, not larger guards.
+- **"Neither lane" means only under these budgets and caps.** The 10 y are y00, y02, y14, y17, y19, y22, yL00, yU12,
+  yX01, yX02. It is not an impossibility claim, and not a statement about C36-GF, C33 or C33′.
+- **Over-merging [measured / conjecture].** R21 (K = 3, y00 and y14, `1.1~0.1`): the witness accepted at both q1 and q2
+  is an abstract term (a mutated y for y14; a tower-free S-term for y00) that is not among 28 k – 73 k bounded reducts of
+  either side. That it is over-merging by the abstraction rather than a common reduct is R21's reading; **it is not
+  proved**, and the bounded search cannot rule out an unbounded common reduct (the rows are non-convertible by Theorem S′
+  [kernel], so no real common reduct exists). Whether some finite K or m stops the over-merging is not decided for y00,
+  y14, y17.
+- **Unchanged:** no new conjecture (controller ruling). C36-GF remains a conjecture with no counterexample; C30 REFUTED
+  modulo the paper INF link (Stage 446); C33, C33′, C35, C36, C36-GF, C37 conjectures; C31 open; RTA #97 OPEN. Period
+  certificates are TreeAut certificates (C33 / C33′), not DESC-GF ones.
+
+**(4) Queue** (2026-12-07; replaces §46 (5)).
+- A **y-aware abstraction** for the 10 neither-lane y: exact tags for the y's own subterms (as GF does for origins), TAbs
+  (tower abstraction) on the rest; it targets the merge mode seen in the K = 3 witnesses. Do not just raise K.
+- For the dense / explosion rows: **raise caps (not guards)**; 544 of 566 stopped at a cap.
+- For the 16 residue-equal rows still open (y08, y11, y28, yS02, yX00) and the 620 open rows in general: larger caps and
+  guards on the sparse / medium y, per-y by class.
+- Carried from §46: the shared value-only automaton across all y before any R20 law; a Lean certificate for one period
+  automaton on one pair.
+
+**Footprint.** `probes/stage447_sep.py` (indexed completion, bitset reach, indexed `check`; `_ref` versions kept),
+`probes/stage453_period.py` (`common_pairs_until`), `probes/test_stage454_fast.py`, `probes/stage454_census.py`,
+`probes/stage454_census.out`, `probes/prototypes/stage454/` (`census.jsonl.gz`, README; R21 scratch uncommitted),
+`docs/rta97-r21-recon-2026-12-06.md`, `docs/superpowers/specs/2026-12-06-fast-completion-design.md`. No Lean changes.
