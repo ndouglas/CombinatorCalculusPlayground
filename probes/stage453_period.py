@@ -16,6 +16,10 @@
 #     'separated' ONLY after stage447_sep.check(cert, t, u) accepted the certificate (info['cert']);
 #     'rejected'  check refused the certificate (a defect, reported, never dropped; no cert in info).
 #   No verdict depends on time (the completion's time limit is infinite; the caps are counts).
+#   closure='bitset' (default): the Stage 454 bitset closure (common_pairs_until). closure='antichain' (Stage 458,
+#   opt-in): the merged test is the antichain early exit (antichain_closure with target); when not merged the
+#   certificate's reach is the FULL antichain closure (= common_pairs_ref, the same certificate as the default).
+#   Past stage447_sep.ANTICHAIN_MAXTERMS the antichain closure raises AntichainCap, reported as 'cap'.
 #   Soundness never depends on the abstraction: check re-verifies TreeAut.lean's conditions on the exact pair.
 # * `PERIOD_LADDER`, `period_fast(t, u, ladder, caps)`: the first separating rung (K-major, cheapest first);
 #   dict(verdict, K, m, states, cert, tries). Not separated: 'rejected' if a rung was rejected, else 'cap' if a rung
@@ -116,7 +120,12 @@ def tcomplete(t, u, ab, caps):
     return C, sv, q1, q2
 
 
-def period_separate(t, u, K, m, thr=1, caps=None):
+CLOSURES = ('bitset', 'antichain')
+
+
+def period_separate(t, u, K, m, thr=1, caps=None, closure='bitset'):
+    if closure not in CLOSURES:
+        raise ValueError('period_separate: closure must be one of %r, got %r' % (CLOSURES, closure))
     caps = caps or Caps()
     try:
         C, sv, q1, q2 = tcomplete(t, u, TAbs(K, thr, m), caps)
@@ -125,9 +134,18 @@ def period_separate(t, u, K, m, thr=1, caps=None):
     info = {'states': len(C.V), 'trans': C.ntr}
     if q1 == q2:
         return 'same', info
-    reach, hit = C.common_pairs_until(sv, (q1, q2))     # decide 'merged' before building the certificate; the
-    if hit:                                             # closure stops early once (q1, q2) is in it (Stage 454)
-        return 'merged', info
+    if closure == 'antichain':
+        try:
+            masks, _, hit = C.antichain_closure(sv, (q1, q2))  # early exit on a term whose runs hold q1 and q2
+        except P.AntichainCap as e:
+            return 'cap', dict(info, reason=str(e))      # keep states / trans next to the reason
+        if hit is not None:
+            return 'merged', info
+        reach = P.antichain_reach(masks)                # hit None: masks is the full antichain, reach exact
+    else:
+        reach, hit = C.common_pairs_until(sv, (q1, q2))     # decide 'merged' before building the certificate; the
+        if hit:                                             # closure stops early once (q1, q2) is in it (Stage 454)
+            return 'merged', info
     # not hit: `reach` is the FULL closure (= C.common_pairs(sv)), as the certificate needs
     trans = tuple(sorted((a, b, r) for (a, b), rs in C.D.items() for r in rs))     # = C.cert, reach computed once
     cert = P.Cert(sv, trans, tuple(sorted(reach)), q1, q2, (), (), 'period:K=%d,m=%d,thr=%d' % (K, m, thr), len(C.V))
