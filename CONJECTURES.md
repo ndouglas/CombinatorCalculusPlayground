@@ -12240,3 +12240,57 @@ that the lazy INF comparison called equal. EVERY INF figure in the Stage 413 ent
    few engine rows to see where its ladder reaches `(0, K)`; the Stage 451 leftovers (certify the screened row-closure
    separations where cheap; the 13-leaf census with the corrected comparison; a smaller Lean certificate for candidate
    1). Notes §45.
+
+### Stage 453: A FINITE-INDEX BOUND ON UNIFORM TREEAUT CERTIFICATES (KERNEL-CHECKED); THE PERIOD RUNG (TOWER HEIGHTS MOD m); THE PERIOD CENSUS (1,463 OF 2,772 ENGINE ROWS DECIDED, 40 y FULLY, 33 DISTINCT y NOT AT ALL); R20 OBSERVATION NOT REGISTERED
+
+ · Sources: the design `docs/superpowers/specs/2026-12-06-period-rung-design.md`; the R20 reconnaissance
+   `docs/rta97-r20-recon-2026-12-06.md` (scratch under `probes/prototypes/stage453/`, README there);
+   `CombinatorCalculusPlayground/Universality/FiniteIndex.lean` (Audit pins); the rung `probes/stage453_period.py`
+   (+ `probes/test_stage453_period.py`, 38 tests run, 45 opt-in); the census `probes/stage453_census.py` (+
+   `probes/test_stage453_census.py`, 38 tests) and `probes/stage453_census.out`. Labels: **[kernel]** = kernel-checked
+   Lean; **[checked]** = every `separated` is a certificate accepted by `stage447_sep.check` on the exact pair (Python,
+   not Lean); **[measured]** = script observation; **[paper]**; **[conjecture]**.
+ · **Finite index [kernel].** `TreeAut.finite_index`: for `A.check = true` and a list `L` of terms that is pairwise
+   `Sep A`, `L.length ≤ 2 ^ A.targets.length`. Prop-valued signatures, constructive pigeonhole (`U A t q` is not
+   decidable, so there is no Bool bit-vector proof); bound `2^|targets|` with `targets` as a list (it may contain
+   duplicates); axioms `[propext, Quot.sound]`, no `Classical`; Audit-pinned (with `not_sep_of_sig_eq`). That `Sep` is
+   the condition `check` tests is [paper]. **Consequence [kernel + paper]:** the engine family of any kernel y is
+   infinite and pairwise non-convertible (Theorem S′), so no single checked automaton, and no finite set of them,
+   separates it pairwise; a complete scheme needs automata of unbounded size along the stream. Uniformity and cost
+   only; existence of a separator per pair (C36-GF, C33′) is not touched.
+ · **The period rung [checked]** (`period_separate`, `period_fast`). `TAbs(K, θ, m)` keeps the height of `(S S)^h x`
+   mod `m` above a threshold `θ = 1` and truncates at depth `K`; per pair it is crossed with GF's tags and origin naming
+   and completed; `separated` only after `stage447_sep.check` accepts (else `rejected`). Ladder `K ∈ {4,5,6}` ×
+   `m ∈ {2,3,4,5}`; caps 60,000 / 1,500,000 / 15,000,000; no clock in any verdict. **Period certificates are TreeAut
+   certificates, not DESC-GF ones**: they bear on C33 / C33′, not on C36-GF's statement (unchanged) or on
+   `desc_gf_dovetail`'s ladder.
+ · **The census [checked / measured]** (lefford; 2,772 engine rows; 84 y labels = 82 distinct y, `compY` ≡ y04, `holdY`
+   ≡ y19). **1,463 rows separated (certificates checked; full ladder 1,025, per-K jobs 438), 1,309 NOT decided (all
+   timeouts: budget stops, not merges), 0 row-level merges.** Rungs: (4,2) 913, (4,3) 109, (5,2) 306, (5,3) 36,
+   (6,2) 94, (6,3) 5; 341 – 27,335 automaton states. **40 y fully separated**; `K_y` is the least uniform `K` only
+   where `open = 0` (25 y at 4), otherwise an upper bound (12 at ≤ 5, 3 at ≤ 6: y15, y18, yU11); 438 separated rows
+   have a smaller `K` not excluded. Consistent with R20's base `K` (4 / 5 / 6) where R20 had one. **35 labels (33
+   distinct y) have no separated row**, all budget stops. Residue checks: residue-distinct pairs merged at a rung 441
+   (record, rung) (main pass 424: sharp 162, below base `K` 262; 0 at `K ≥ K_y`); 94 separated rows are residue-equal
+   (observation: per-pair rungs are finer than a shared value-only automaton). Versus Stage 452's fast lane (1,687):
+   both 1,197, **273 newly decided**, **490 decided by 452 only** (budget stops: 485 timeout, 5 cap + timeout), 812
+   by neither. Hard pass (400k / 12M / 120M caps, `K = 4..8`, 49 rows): 14 separated; **y00, y14, y17: nothing
+   separated at any `K` 4–8 (timeouts and state caps); no obstruction claimed.**
+ · **R20 observation — NOT a numbered conjecture, not registered (controller ruling).** Question: for each y, is there
+   a `K_y` and, for each `m`, a value-only automaton `A_{y,m}`, independent of `n`, separating exactly the stream pairs
+   that differ mod `m`? Evidence: R20 on 24 y (shared automaton; scratch), and the census's 40 fully separated y
+   (per-pair rung). The census tested the per-pair rung, not the shared automaton, and 33 distinct y have no separated
+   row, so no "all decided y" statement is available. `finite_index` only forces a fixed automaton to leave
+   some pairs of an infinite family unseparated; that they are exactly the residue-equal pairs is R20's measurement
+   (y06, m = 2, 3), not a theorem.
+ · **Reading.** C36-GF stays a CONJECTURE with no counterexample (statement unchanged). The uniform-`K` question left
+   by Stage 452 now has: a kernel proof that uniformity can only be a family indexed by a period; a period rung that
+   gives `K ≤ 6` on 40 y; and 33 distinct y undecided within the budget (cost / over-merging, not an obstruction).
+   C30 REFUTED modulo the paper INF link (Stage 446; unchanged); C33, C33′, C35, C36, C36-GF, C37 CONJECTURES; C31
+   open; RTA #97 OPEN.
+ · Scope: **kernel-checked** — `TreeAut.finite_index`, `sep_witness`, `not_sep_of_sig_eq`, `pigeon`; **paper** — `Sep`
+   ≡ the `check` condition, the family's pairwise non-convertibility composed with Theorem S′; **[checked]** — every
+   period separation; **[measured]** — coverage, residue classification, comparisons; **conjectural** — the R20
+   observation (an open question), C36-GF. Next-stage queue: decide the 33 y (larger guards for rung (4,2); y00 / y14 /
+   y17 at larger caps); the shared value-only automaton across all y before any R20 law; a Lean certificate for one
+   period automaton on one pair. Notes §46.
