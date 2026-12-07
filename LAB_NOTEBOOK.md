@@ -10293,3 +10293,11 @@ separation stands; `stage425_pairs16w40_4m.out`).
   neither-lane y (under these budgets/caps); raise caps (not guards) for the dense / explosion rows.
 - Commits (`stage454`): `b17df3e` R21; `58ce2e8` design + plan; `592992f` Task 1; `3033c43`, `ef6e9cb` Task 2; parked
   fixes and write-up (this entry).
+
+## 2026-12-07 — Stage 455 (docs only): R22 — the y-aware abstraction separates nothing; "mutated y" corrected
+
+- R22 recon (`docs/rta97-r22-recon-2026-12-07.md`): exact y-subterm tags and variants, 187 lefford jobs: 0 rows of the
+  10 neither-lane y separated; y06 control 17 / 17 [checked]. y00 (4,2) now finishes and merges (first K = 4 verdict).
+- Corrections [replayed]: R21's "mutated y" is y14's normal form; R20's y′ is a 2-step reduct of y06; y02 → y00, so
+  y00 ≡ y02 (9 convertibility classes in the neither-lane core). Errata in R20, R21, notes §47; notes §48.
+- Queue: tower-residue summary / root-origin naming, tested on y00 (4,2) first.
