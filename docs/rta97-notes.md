@@ -3853,7 +3853,7 @@ s) on the 54 open sparse / medium rows that were residue-equal mod 2. Caps 60,00
   count was 10 distinct y (11 labels), not R21's 11 (12).) The 10 y are y00, y02, y14, y17, y19, y22, yL00, yU12,
   yX01, yX02. It is not an impossibility claim, and not a statement about C36-GF, C33 or C33′.
 - **Over-merging [measured / conjecture].** R21 (K = 3, y00 and y14, `1.1~0.1`): the witness accepted at both q1 and q2
-  is an abstract term (a mutated y for y14; a tower-free S-term for y00) that is not among 28 k – 73 k bounded reducts of
+  is an abstract term (for y14 it contains y14's normal form, a reduct of y — R21 called it a "mutated y", corrected in §48; a tower-free S-term for y00) that is not among 28 k – 73 k bounded reducts of
   either side. That it is over-merging by the abstraction rather than a common reduct is R21's reading; **it is not
   proved**, and the bounded search cannot rule out an unbounded common reduct (the rows are non-convertible by Theorem S′
   [kernel], so no real common reduct exists). Whether some finite K or m stops the over-merging is not decided for y00,
@@ -3875,3 +3875,31 @@ s) on the 54 open sparse / medium rows that were residue-equal mod 2. Caps 60,00
 `probes/stage453_period.py` (`common_pairs_until`), `probes/test_stage454_fast.py`, `probes/stage454_census.py`,
 `probes/stage454_census.out`, `probes/prototypes/stage454/` (`census.jsonl.gz`, README; R21 scratch uncommitted),
 `docs/rta97-r21-recon-2026-12-06.md`, `docs/superpowers/specs/2026-12-06-fast-completion-design.md`. No Lean changes.
+
+## 48. The y-aware abstraction does not separate the neither-lane y (R22, Stage 455)
+
+Source: `docs/rta97-r22-recon-2026-12-07.md` (scratch in `probes/prototypes/stage455/`, uncommitted). Labels as in §46.
+
+**(1) The premise was wrong [replayed].** R21's "mutated y" `y′ = S (S (S S) (S (S S))) S` in the y14 witness is y14's
+normal form (y14 →² y′). R20's y′ `S S S (S (S S) S)` in the y06 witnesses is likewise a reduct of y06 (two steps).
+The witnesses hold reducts of y, not wrong y; y-confusion is not the merge mode. Errata added to R20, R21 and §47 (3).
+Also [replayed]: y02 → y00 in one step, so **y00 ≡ y02** and their engine rows are convertible row by row (a y00
+certificate lifts to y02 by one recorded step); the neither-lane core is 9 convertibility classes of y, not 10.
+
+**(2) No separation [measured].** Exact tags for y's subterms (with variants: c and one application layer, all
+non-tower subterms, a y/c count surviving truncation, y normalised with the steps recorded, GF history h = 1, 2) on the
+10 neither-lane y × 2–3 rows, 187 lefford jobs plus local runs (300 s guard; caps 200 k states / 6 M transitions / 60 M
+configurations): **0 separated rows** among the hard y; the y06 control separates on 17 / 17 rows [checked].
+
+**(3) What it shows [measured].** On y00 the (4,2) rung now **finishes and merges** (1,156 states, 79 k transitions,
+reach 54 k, about 1 min), also at (4,3), θ = 2 and h = 1 — the first finished K = 4 verdict for y00. On y00 at K = 3,
+118 of 156 states are contracta of the two root origins, told apart only by their truncated value; the fully truncated
+value is a hub of in-degree 509. Exact y tags cannot reach it. The y00 (4,2) witness (332 leaves) contains the exact y,
+c, T1[c], T2[c] and is not among 120 k / 54 k bounded reducts of t / u: tower-kind over-merging, with the differing
+c-tower heights below depth K inside root-origin contracta [R22's reading, not proved]. On the other 9 y, tags double
+the states; density falls (≈ 0.20 → 0.09) but transitions rise and reach still times out or caps.
+
+**(4) Queue** (2026-12-07; replaces §47 (4) first bullet). A recon, not a census, on y00 (4,2) (a merge finishes in
+≈ 1 min, so whether (q1, q2) leaves reach is directly measurable): (a) a bottom-up summary of the residues of all
+maximal c-towers that survives truncation; (b) naming root-origin contracta by spine position and argument index, not
+only by value. Lefford only after a checked y00 separation. Other §47 (4) items stand.
