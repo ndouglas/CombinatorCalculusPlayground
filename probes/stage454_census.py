@@ -14,6 +14,8 @@
 #        medium y (R21 section 1 classes; an unclassified y is treated as sparse).
 #   B52  lane B at (5, 2) on the sparse / medium rows still open after B42.
 #   B52d lane B at (5, 2), one pass, on the open rows of dense / configuration-explosion y.
+#   B43, B53 (fix round 1, controller ruling) lane B at (4, 3), then (5, 3) on the rows B43 left open, on the open
+#        sparse / medium rows whose two states are residue-EQUAL mod 2 (R20: the m = 2 rungs merge them).
 # Both lanes run the Stage 454 fast code (stage447_sep: indexed completion, bitset reach, indexed check).
 #   * 'separated': the lane returns it only after stage447_sep.check accepted the certificate on the exact pair; this
 #     driver checks the certificate AGAIN (stage447_sep.check on the original t, u) and records checked = True / False.
@@ -28,7 +30,7 @@
 #
 # CLI (from probes/):
 #   run OUT PASS GUARD W [--memcap GB] [--deadline SEC] [--prior REC,..] [--only Y,..] [--alane yes|no]
-#       PASS A | B42 | B52 | B52d; --prior: Stage 454 records whose separations close rows (and, for B52, the rows B42
+#       PASS A | B42 | B52 | B52d | B43 | B53; --prior: Stage 454 records whose separations close rows (and, for B52, the rows B42
 #       ran on); --alane yes|no: only rows of y in / not in lane A's y set
 #   plan [REC..]                            counts of the jobs each pass would get (no run)
 #   collect OUT RUN=FILE ...                the committed records (gzip, mtime 0), each tagged with its run
@@ -52,7 +54,9 @@ P453 = os.path.join(HERE, 'prototypes', 'stage453', 'census.jsonl.gz')
 R_A = 4                                         # lane A rounds, as the Stage 452 census (runs 1..5)
 BACKSTOP = 600
 BUDGET = C3.BUDGET                              # ('timeout', 'memory', 'not-run', 'lost')
-PASSES = {'A': ('A', None), 'B42': ('B', [(4, 2)]), 'B52': ('B', [(5, 2)]), 'B52d': ('B', [(5, 2)])}
+PASSES = {'A': ('A', None), 'B42': ('B', [(4, 2)]), 'B52': ('B', [(5, 2)]), 'B52d': ('B', [(5, 2)]),
+          'B43': ('B', [(4, 3)]), 'B53': ('B', [(5, 3)])}
+M3 = ('B43', 'B53')                             # fix round 1 (controller ruling): m = 3 on residue-equal-mod-2 rows
 
 # R21 section 1 classes (the (4,2) survey; holdY = y19, compY = y04 term-for-term); anything else: sparse (default)
 DENSE = ('holdY', 'y19', 'y00', 'y02', 'y21', 'y26', 'y27', 'yL00', 'yS00', 'yS01', 'yS03', 'yU12')
@@ -69,6 +73,12 @@ def ycls(y):
     if y in MEDIUM:
         return 'medium'
     return 'sparse' if y in SPARSE else 'sparse(default)'
+
+
+def res2eq(lab):
+    """the row's two engine states (j, b), (j', b') are residue-EQUAL mod 2 (R20: the m = 2 rungs merge them)"""
+    _, _, _, a, b = KC.parse_label(lab)
+    return not C3.residue_distinct(a, b, 2)
 
 
 def heavy(y):
@@ -127,6 +137,8 @@ def select(pas, rows, r452, r453, prior=(), only=None, alane=None):
         rs = [x for x in rs if yof[(x[0], x[1])] in ays]
     elif pas in ('B42', 'B52'):
         rs = [x for x in rs if not heavy(yof[(x[0], x[1])])]
+    elif pas in M3:                             # sparse / medium rows whose states are residue-EQUAL mod 2
+        rs = [x for x in rs if not heavy(yof[(x[0], x[1])]) and res2eq(x[4])]
     else:
         rs = [x for x in rs if heavy(yof[(x[0], x[1])])]
     if only:
@@ -324,6 +336,10 @@ RUNS = {  # the lefford runs (~/ccp/s454, 2026-12-06/07); run tag -> parameters
            'memcap 4 GB, deadline 3,300 s, wall 768 s; concurrent with bd2',
     'bd2': 'B52d on the dense / explosion rows of lane-A y open after run a, guard 120 s (cut from 600 s), 8 workers, '
            'memcap 4 GB, deadline 3,300 s, wall 1,343 s',
+    'b43': 'fix round 1 (controller ruling): B43 = (4,3) on the 54 residue-equal-mod-2 open sparse / medium rows, guard '
+           '600 s, 27 workers, memcap 4 GB, no deadline, wall 709 s',
+    'b53': 'fix round 1: B53 = (5,3) on the rows B43 left open, guard 600 s, 27 workers, memcap 4 GB, no deadline, '
+           'wall 67 s',
 }
 
 
@@ -355,6 +371,84 @@ def _rung(r):
 
 def _st(r):
     return '%d.%d~%d.%d' % (*r['a'], *r['b'])
+
+
+MEMSUM = ('114 (phase 1: a 14 x 3 + b42s06 6 x 4 + bd1 12 x 4) / 128 (b42: 32 x 4); b52 + bd2 128; b43 / b53 108 '
+          '(27 x 4)')
+
+
+def res_eq_open(rows, r452, r453, cur):
+    """the sparse / medium rows open after every pass except the m = 3 passes, whose states are residue-EQUAL mod 2
+    (the B43 / B53 job set)"""
+    base = [r for r in cur if r['pass'] not in M3]
+    by = union(rows, r452, r453, base)
+    return [x for x in rows if not by[(x[0], x[1])] and not heavy(KC.parse_label(x[4])[0]) and res2eq(x[4])]
+
+
+def ending(vs):
+    """how a residue-equal row ended at the m = 2 rungs, from its {pass: verdict}"""
+    a, b = vs.get('B42', '-'), vs.get('B52', '-')
+    if a == b == 'merged':
+        return 'merged at both'
+    if a == 'timeout':
+        return 'B42 timeout, B52 %s' % b
+    if a == 'cap' and b == 'cap':
+        return 'cap at both'
+    if 'cap' in (a, b):
+        return 'cap at %s, %s at the other' % ('(4,2)' if a == 'cap' else '(5,2)', b if a == 'cap' else a)
+    return 'B42 %s, B52 %s' % (a, b)
+
+
+def e_section(rows, r452, r453, cur):
+    """(E): the residue-equal-mod-2 open sparse / medium rows before the m = 3 passes, and what those passes did"""
+    eq = res_eq_open(rows, r452, r453, cur)
+    lab = {(x[0], x[1]): KC.parse_label(x[4]) for x in eq}
+    vs = defaultdict(dict)
+    for r in cur:
+        vs[key(r)][r['pass']] = r['verdict']
+    base = [r for r in cur if r['pass'] not in M3]
+    by0 = union(rows, r452, r453, base)
+    light = [x for x in rows if not by0[(x[0], x[1])] and not heavy(KC.parse_label(x[4])[0])]
+    hard2 = ('yS02', 'yX00')
+    L = []
+    w = L.append
+    w('(E) residue-EQUAL (mod 2) open sparse / medium rows before the m = 3 passes [measured; computed from the records]')
+    w('-' * 118)
+    ys = Counter(lab[k][0] for k in lab)
+    w('  open sparse / medium rows before m = 3: %d; residue-equal mod 2: %d over %d y (%d in the %d y other than %s,'
+      ' %d in %s)' % (len(light), len(eq), len(ys), sum(v for y, v in ys.items() if y not in hard2),
+                      len([y for y in ys if y not in hard2]), '/'.join(hard2),
+                      sum(v for y, v in ys.items() if y in hard2), '/'.join(hard2)))
+    w('  open totals of %s (all rows, residue-equal or not): %s' % ('/'.join(hard2), ', '.join(
+        '%s %d' % (y, sum(KC.parse_label(x[4])[0] == y for x in light)) for y in hard2)))
+    w('  per pair: %s' % ', '.join('%s %d' % kv for kv in sorted(Counter(
+        '%d.%d~%d.%d' % (*lab[k][3], *lab[k][4]) for k in lab).most_common(), key=lambda kv: -kv[1])))
+    w('  per y: %s' % ', '.join('%s %d' % kv for kv in sorted(ys.items())))
+    end = Counter(ending(vs[k]) for k in lab)
+    w('  ending at the m = 2 rungs: %s' % '; '.join('%s %d' % kv for kv in sorted(end.items(), key=lambda kv: -kv[1])))
+    w('    aggregates: merged at both %d; timeout at B42 %d; some cap (one rung or both) %d (overlap with the B42'
+      ' timeouts %d)' % (end['merged at both'], sum(v for e, v in end.items() if e.startswith('B42 timeout')),
+                         sum(v for e, v in end.items() if 'cap' in e),
+                         sum(v for e, v in end.items() if e.startswith('B42 timeout') and 'cap' in e)))
+    m3 = [r for r in cur if r['pass'] in M3]
+    w('  m = 3 passes (B43 = (4,3), then B53 = (5,3) on the rows B43 left open; fix round 1, controller ruling):')
+    if not m3:
+        w('    not run')
+        return L
+    for pas in M3:
+        rr = [r for r in m3 if r['pass'] == pas]
+        w('    %s %d rows: %s' % (pas, len(rr), ', '.join('%s %d' % kv for kv in sorted(Counter(
+            r['verdict'] for r in rr).items())) or '-'))
+    sep = {key(r) for r in m3 if r['verdict'] == 'separated'}
+    w('    separated by m = 3 [checked]: %d of %d; still open %d' % (len(sep & set(lab)), len(lab),
+                                                                     len(set(lab) - sep)))
+    w('    separated by pair: %s' % (', '.join('%s %d' % kv for kv in sorted(Counter(
+        '%d.%d~%d.%d' % (*lab[k][3], *lab[k][4]) for k in lab if k in sep).items())) or '-'))
+    w('    separated by y: %s' % (', '.join('%s %d' % kv for kv in sorted(Counter(
+        lab[k][0] for k in lab if k in sep).items())) or '-'))
+    w('    still open by y: %s' % (', '.join('%s %d' % kv for kv in sorted(Counter(
+        lab[k][0] for k in lab if k not in sep).items())) or '-'))
+    return L
 
 
 def table(paths, p452=P452, p453=P453):
@@ -395,6 +489,9 @@ def table(paths, p452=P452, p453=P453):
         rr = [r for r in raw if r.get('run') == tag]
         w('  run %-5s %4d records  passes %s  %s' % (tag, len(rr), ','.join(sorted({r['pass'] for r in rr})),
                                                       RUNS.get(tag, '-')))
+    w('  memory: per-worker poolguard caps summed to %s GB, above the 80 GB lefford note; lefford had ~170 GB'
+      % MEMSUM)
+    w('    available and never fell below 118 GB free during the runs [measured]')
     w('  records %d; current (one per pass x row) %d; superseded budget stops %d' % (len(raw), len(cur), len(old)))
     w('  separated records %d, checked = True %d [checked], checked = False %d' % (
         len(seprec), sum(r.get('checked') is True for r in seprec), sum(r.get('checked') is False for r in seprec)))
@@ -444,7 +541,8 @@ def table(paths, p452=P452, p453=P453):
     none = sorted(y for y, d in py.items() if d['status'] == 'none')
     w('  y fully separated (all 33 rows) %d [distinct %d]; partial %d [distinct %d]; none %d [distinct %d]' % (
         len(full), C3.distinct(full, dup), len(part), C3.distinct(part, dup), len(none), C3.distinct(none, dup)))
-    w('  y separated by NEITHER lane (no row, any stage): %s' % (' '.join(none) or '-'))
+    w('  y separated by NEITHER lane (no row, any stage) under these budgets / caps (budget stops, not verdicts): %s'
+      % (' '.join(none) or '-'))
     w('  y separated by one lane only: fast only %s; period only %s' % (
         ' '.join(sorted(y for y, d in py.items() if d['lanes'] == {'fast'})) or '-',
         ' '.join(sorted(y for y, d in py.items() if d['lanes'] == {'period'})) or '-'))
@@ -453,6 +551,9 @@ def table(paths, p452=P452, p453=P453):
     w('  duplicate-label consistency [measured]: %d (pass, n, p) run on both labels of a pair, same verdict %d%s' % (
         len(tw), sum(a == b for a, b in tw.values()), ''.join(
             '; DIFFER %s %s' % (k, v) for k, v in sorted(tw.items()) if v[0] != v[1])))
+    w('')
+    for x in e_section(rows, r452, r453, cur):
+        w(x)
     w('')
     w('(Y) per y: class (R21; unclassified = sparse(default)), rows separated (union) / 33, status, lanes; Stage 454 rows: A / B separated; open rows')
     w('-' * 118)
@@ -521,7 +622,7 @@ def main(argv):
     elif argv and argv[0] == 'table' and len(argv) >= 2:
         sys.stdout.write(table(argv[1:]))
     else:
-        raise SystemExit('usage: run OUT A|B42|B52|B52d GUARD W [options] | plan [REC..] | collect OUT RUN=FILE... | '
+        raise SystemExit('usage: run OUT A|B42|B52|B52d|B43|B53 GUARD W [options] | plan [REC..] | collect OUT RUN=FILE... | '
                          'table REC...')
 
 

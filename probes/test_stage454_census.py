@@ -170,3 +170,46 @@ def test_rung_of_a_not_run_record_is_dash():
 def test_cap_kind_names_the_cap_reached():
     assert (C.cap_kind('states 3462 trans 455093 configs 15008405'), C.cap_kind('states 60013 trans 874044 configs 1'),
             C.cap_kind('states 9 trans 1500104 configs 2'), C.cap_kind('?')) == ('configs', 'states', 'trans', 'other')
+
+
+# --- fix round 1: m = 3 on residue-equal rows, (E) ---------------------------------------------------------------------
+def rowl(i, y, a, b):
+    return ('S', i, 'S', 'SS', lab(y, 5, 2, a, b))
+
+
+def test_res2eq_on_residue_equal_and_distinct_pairs():
+    assert C.res2eq(lab('y08', 5, 2, (3, 3), (1, 3))) and not C.res2eq(lab('y08', 0, 1, (1, 1), (0, 1)))
+
+
+def test_m3_passes_select_only_residue_equal_light_rows():
+    rows = [rowl(0, 'y08', (3, 3), (1, 3)), rowl(1, 'y08', (1, 1), (0, 1)), rowl(2, 'y00', (3, 3), (1, 3))]
+    assert [x[1] for x in C.select('B43', rows, [], [], ())] == [0]
+
+
+def test_b53_skips_rows_b43_separated():
+    rows = [rowl(0, 'y08', (3, 3), (1, 3)), rowl(1, 'y08', (4, 4), (2, 4))]
+    assert [x[1] for x in C.select('B53', rows, [], [], [r454(0, 'B43', y='y08')])] == [1]
+
+
+def test_res_eq_open_ignores_m3_separations():
+    rows = [rowl(0, 'y08', (3, 3), (1, 3))]
+    assert len(C.res_eq_open(rows, [], [], [r454(0, 'B43', y='y08')])) == 1
+
+
+def test_ending_categories():
+    assert (C.ending({'B42': 'merged', 'B52': 'merged'}), C.ending({'B42': 'timeout', 'B52': 'cap'}),
+            C.ending({'B42': 'cap', 'B52': 'cap'}), C.ending({'B42': 'merged', 'B52': 'cap'})) == (
+        'merged at both', 'B42 timeout, B52 cap', 'cap at both', 'cap at (5,2), merged at the other')
+
+
+def test_e_section_counts_an_m3_separation_once():
+    rows = [rowl(0, 'y08', (3, 3), (1, 3)), rowl(1, 'y08', (4, 4), (2, 4))]
+    cur = [r454(0, 'B42', 'merged', 'y08'), r454(1, 'B42', 'merged', 'y08'), r454(0, 'B43', y='y08'),
+           r454(1, 'B43', 'merged', 'y08'), r454(1, 'B53', 'merged', 'y08')]
+    assert '    separated by m = 3 [checked]: 1 of 2; still open 1' in C.e_section(rows, [], [], cur)
+
+
+def test_committed_records_give_54_residue_equal_open_rows():
+    r2, r3 = C.load_prior()
+    cur = C.merged(KC.load([C.os.path.join(C.HERE, 'prototypes', 'stage454', 'census.jsonl.gz')]))[0]
+    assert len(C.res_eq_open(KC.rows(), r2, r3, cur)) == 54
