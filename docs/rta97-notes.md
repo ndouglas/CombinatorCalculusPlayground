@@ -4140,3 +4140,53 @@ engine match when a lo-reduct of y is a proper y-subterm (precision only).
 
 Unchanged: C36-GF, C33, C33′, C35, C36, C37 are conjectures; C30 is REFUTED modulo the paper INF link; C31 and RTA #97
 are open.
+
+## 56. The Phase Theorem in the kernel; how far it reaches (Stage 463, R29)
+
+Sources: `CombinatorCalculusPlayground/Universality/Phase.lean`; `docs/rta97-r29-recon-2026-12-08.md` (scratch in
+`probes/prototypes/stage463/`, uncommitted). Labels as in §46.
+
+**(1) The Phase Theorem [kernel].** For `Layer2Round y l q`, `Layer2Slots y l q` and `ShiftAll y q` (= `ShiftAt y d` for
+every 0 < d < q), on the stream from any s₀ with cycle index ≥ 1, for ARBITRARY item lists as, as′:
+E(sₙ)·as ~ E(sₙ′)·as′ → |as| + q·n′ = |as′| + q·n (`saw2_phase`). Proof: a nonzero residue of the count difference is
+refuted by the shift theory (`not_joinable_engines`); a zero residue lets the shorter side run m rounds (`saw2Chain`) and
+peel (`joinable_apps_of_noHnf`) to E(sₙ₊ₘ) ~ E(sₙ′), and Theorem S′ forces n + m = n′. Corollaries [kernel]:
+`saw2_phase_mod` (the mod-M shadow, the invariant the R27 automata compute); `saw2_conv_iff` (for n ≤ n′: convertible iff
+|as′| = |as| + q(n′ − n) and the arguments are item-wise convertible after running E(sₙ) forward n′ − n rounds — on engine
+spines, conversion IS phase plus item-wise conversion); `shiftAll_of_mismatch` (`Layer2Mismatch` gives `ShiftAll`);
+`holdout_phase` (holdY, q = 3). Axioms [propext, Quot.sound], pinned in `Audit.lean`.
+
+**(2) Coverage: all 84 kernel y [kernel, scratch].** R29 obtained `ShiftAll` for every kernel y in untracked scratch Lean
+(0 errors, axioms [propext, Quot.sound]): 44 by the existing fuel-7 `layer_sound` certificates, 32 by a new 15-line
+`layerE_sound` (the engine-unfolding version), 3 by both, 3 (yS00, yS01, yS03) by the repo's d = 2 certificate plus a
+large d = 1 witness certificate (≈ 200k characters, ≈ 6 GB to elaborate), 2 by `Layer2Mismatch`. No residue was
+missing. Once promoted, the Phase Theorem holds for every kernel y.
+
+**(3) The regular side [measured / paper].** The uniform y06 automaton (371 states): 181 pure truncations, 72 engine
+heads, 84 Z-containing, 8 towers, 4 phase atoms, 1 y, others; only 40 states share a term with a Z state, each with
+exactly one phase (the W-towers at phase ψ + q, `y Z_ψ`, one round piece per phase); reach has no cross-phase pair. y00
+differs (48 truncated states share terms with all 4 phases) yet its Z atoms never merge. [paper]: completing any finite
+phase algebra (towers mod 2M, engines ↦ phase atom, items inert) gives closedS and reachClosed by construction, and
+separation of every row with M ∤ qp is then exactly NON-MERGE of the Z atoms in reach. Non-merge is global; no local
+certificate was found (a phase labelling with a wildcard fails on y06 with 16,762 violations). [conjecture] R29-UPS:
+for every kernel y there is K such that for every M ≥ 2 one PhiAbsY(K, 2M) automaton separates all engine pairs with
+M ∤ qp (no merge on y06 for M = 2..10, y13-yatom M = 2..8; 39 y have a 33/33 uniform automaton; y27 merges at K = 4;
+≈ 45 undecided). Smallest uniform automaton: yX03 (282 states, 903 transitions, 508 reach pairs).
+
+**(4) Beyond engine streams [measured].** All 4,092 head-divergent terms ≤ 11 leaves, 6,000 head steps, operator
+shapes at depth 4 with tower heights forgotten: items per recurrence constant (i) 5; arithmetic progression (constant
+second difference d₂ = 1..74) 3,996; irregular (ruler-like / nested) 91; no recurrence 0. The AP law is stable from
+2,000 to 6,000 steps with the same d₂. Calibration: holdT and compT are constant with their q at depth 3, AP with
+d₂ = q at depth 4 (the reset cycle). A polynomial phase decomposition for every head-divergent term is refuted in-window
+(the 91); [conjecture] PD-AP: on AP streams the law is exact and the recurrence count mod 2M is regular, giving a
+weighted phase φ = items − P(k) mod M (only the first half is supported by data).
+
+**(5) Queue** (2026-12-08; replaces §55 (4) (c)). (a) Promote `layerE_sound` and the 84 `ShiftAll` instances into the
+repo and instantiate `saw2_phase` / `saw2_conv_iff` per kernel y (decide how to keep the ≈ 6 GB yS certificates out of
+the default build, or find smaller ones). (b) Kernel-check yX03's uniform automaton through `TreeAut.lean` (tower
+periodicity + engine table + one closure check): the first uniform regular certificate. (c) PD-AP: test regular
+readability of the recurrence count on AP streams; look at the 91 irregular terms with a better operator key.
+Carried: y27; the configuration-cap y.
+
+Unchanged: C36-GF, C33, C33′, C35, C36, C37 are conjectures; C30 is REFUTED modulo the paper INF link; C31 and RTA #97
+are open.
