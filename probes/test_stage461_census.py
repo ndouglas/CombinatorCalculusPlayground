@@ -208,3 +208,34 @@ def test_table_y_with_no_separated_row(tmp_path, rows):
     f.write_text(json.dumps(_rec(y06[0], 'separated', True)) + '\n')
     s = D.summary([str(f)])
     assert 'y06' not in s['none461'] and 'y13' in s['none461'] and len(s['none461']) == 83
+
+
+# --- fix round: a guard inside the driver's own check is a budget stop ------------------------------------------------
+def test_p_job_guard_during_driver_check_is_timeout(rows, monkeypatch):
+    x = [x for x in rows if KC.parse_label(x[4])[0] == 'y06' and KC.parse_label(x[4])[2] == 1][0]
+    real = P.check
+    calls = []
+
+    def check(cert, t, u):                 # phase_separate's own check passes; the driver's re-check is cut short
+        calls.append(1)
+        if len(calls) > 1:
+            raise D.Guard()
+        return real(cert, t, u)
+    monkeypatch.setattr(P, 'check', check)
+    (rec,) = D.task(('P', x, 'default', 600, None))
+    assert rec['verdict'] == 'timeout' and rec['checked'] is None
+
+
+def test_separated_without_check_is_a_budget_stop(rows):
+    x = rows[0]
+    cur, old = D.merged([_rec(x, 'separated', None, pas='P'), _rec(x, 'separated', True, pas='P')])
+    assert len(cur) == 1 and cur[0]['checked'] is True and len(old) == 1
+
+
+def test_select_redo_budget_stops_only(rows):
+    recs = [_rec(rows[0], 'timeout', None, pas='P', caps='raised'), _rec(rows[1], 'separated', None, pas='P',
+                                                                         caps='raised'),
+            _rec(rows[2], 'cap', None, pas='P', caps='raised'), _rec(rows[3], 'not-run', None, pas='P', caps='raised'),
+            _rec(rows[4], 'timeout', None, pas='U')]
+    sel = D.select_redo(rows, recs, 'raised')
+    assert [(x[0], x[1]) for x in sel] == [(r[0], r[1]) for r in rows[:2]] + [(rows[3][0], rows[3][1])]

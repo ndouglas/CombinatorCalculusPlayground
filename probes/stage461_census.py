@@ -14,7 +14,9 @@
 #   A row counts as separated only if the record says verdict 'separated' AND checked True. A certificate check rejects
 #   is recorded as 'separated' with checked False (a defect to report, never a separation); phase_separate's own
 #   RuntimeError on a rejected certificate is recorded as 'rejected'.
-#   Budget stops (timeout, memory, not-run, lost) are UNDECIDED, as in Stage 454; so are 'cap' and 'uncovered'.
+#   Budget stops (timeout, memory, not-run, lost) are UNDECIDED, as in Stage 454; so are 'cap' and 'uncovered'. So is
+#   'separated' with checked None ('check-cut' in the table): the guard fired inside the driver's re-check (records of
+#   run p1, before the fix round; the fixed driver records 'timeout'); a later record supersedes it (budget_stop).
 #
 # M: m_uniform(q) = least M >= 2 with M not dividing q p for p = 1, 2, 3 (every row of y has p in 1..3);
 #    m_pair(q, p) = least M >= 2 with M not dividing q p (the phase difference q p mod M is nonzero).
@@ -23,7 +25,8 @@
 #    worker past the memcap is a 'memory' budget stop, never a verdict); 'tiny' only for the tests.
 #
 # CLI (from probes/):
-#   run OUT U|P CAPS GUARD W [--memcap GB] [--deadline SEC] [--prior REC,..] [--only Y,..]
+#   run OUT U|P CAPS GUARD W [--memcap GB] [--deadline SEC] [--prior REC,..] [--only Y,..] [--redo REC,..]
+#       --redo (P only): re-run the rows whose pass-P record at CAPS in REC is a budget stop (budget_stop)
 #   plan [REC..]                  job counts per pass (P from the U records given)
 #   collect OUT RUN=FILE ...      the committed records (gzip, mtime 0), each tagged with its run
 #   table REC...                  the .out text (stdout)
@@ -96,6 +99,13 @@ def select_p(rows, prior, only=None):
     return [x for x in rows if (x[0], x[1]) not in done and (not only or yof(x) in only)]
 
 
+def select_redo(rows, recs, capn):
+    """the rows whose current pass-P record at caps `capn` in `recs` is a budget stop (budget_stop)"""
+    cur, _ = merged(recs)
+    again = {key(r) for r in cur if r['pass'] == 'P' and r['caps'] == capn and budget_stop(r)}
+    return [x for x in rows if (x[0], x[1]) in again]
+
+
 # --- the worker -------------------------------------------------------------------------------------------------------
 class Guard(Exception):
     pass
@@ -144,10 +154,9 @@ def _p_row(x, k, M, caps, rec):
     except RuntimeError as e:                       # phase_separate: check rejected its own certificate
         rec.update(verdict='rejected', checked=False, reason=str(e)[:200])
         return
-    rec.update(verdict=r.verdict, states=r.states, trans=r.trans, reach=r.reach, v1=_show(r.v1), v2=_show(r.v2),
-               reason=r.reason)
-    if r.verdict == 'separated':
-        rec['checked'] = P.check(r.cert, t, u) is True
+    rec.update(states=r.states, trans=r.trans, reach=r.reach, v1=_show(r.v1), v2=_show(r.v2), reason=r.reason)
+    ok = P.check(r.cert, t, u) is True if r.verdict == 'separated' else None   # a guard here leaves verdict None
+    rec.update(verdict=r.verdict, checked=ok)
 
 
 def task(job):
@@ -202,8 +211,11 @@ def task(job):
 
 
 # --- the run ----------------------------------------------------------------------------------------------------------
-def jobs_of(pas, capn, guard, deadline, prior=(), only=None):
+def jobs_of(pas, capn, guard, deadline, prior=(), only=None, redo=None):
     rows = KC.rows()
+    if redo is not None:                            # P only: re-run the budget stops of earlier P records at capn
+        rs = [x for x in select_redo(rows, redo, capn) if not only or yof(x) in only]
+        return [('P', x, capn, guard, deadline) for x in rs]
     if pas == 'U':
         ys = select_u(rows, only)
         size = {y: P.size(Z.kernel_y(y).term) for y in ys}
@@ -220,10 +232,12 @@ def _rkey(rec):
     return rec['y'] if rec['pass'] == 'U' else key(rec)
 
 
-def run(outp, pas, capn, guard, W, memcap=4.0, deadline=None, prior=None, only=None):
+def run(outp, pas, capn, guard, W, memcap=4.0, deadline=None, prior=None, only=None, redo=None):
     caps_of(capn)
+    if redo is not None and pas != 'P':
+        raise ValueError('--redo re-runs pass-P budget stops: pass must be P')
     dl = None if deadline is None else time.time() + deadline
-    jobs = jobs_of(pas, capn, guard, dl, KC.load(prior) if prior else (), only)
+    jobs = jobs_of(pas, capn, guard, dl, KC.load(prior) if prior else (), only, KC.load(redo) if redo else None)
     pending = {_jkey(j): j for j in jobs}
     print('pass %s caps %s %s: %d jobs, guard %d s, %d workers, memcap %.1f GB, deadline %s' % (
         pas, capn, list(caps_of(capn)), len(jobs), guard, W, memcap, deadline), flush=True)
@@ -288,6 +302,12 @@ def rkey(r):
     return (r['pass'], r['caps'], r['set'], r['i'])
 
 
+def budget_stop(r):
+    """a budget stop: timeout / memory / not-run / lost, or 'separated' whose driver check never finished (checked None;
+    the run before the fix round recorded a guard inside the driver's re-check this way)"""
+    return r['verdict'] in BUDGET or (r['verdict'] == 'separated' and r.get('checked') is None)
+
+
 def merged(recs):
     """one record per (pass, caps, row), in record order: a later record replaces an earlier budget stop only; any other
     duplicate is a ValueError. Returns (current records, superseded records)."""
@@ -295,7 +315,7 @@ def merged(recs):
     for r in recs:
         k = rkey(r)
         if k in cur:
-            if cur[k]['verdict'] not in BUDGET:
+            if not budget_stop(cur[k]):
                 raise ValueError('row %s recorded twice (first verdict %s)' % (k, cur[k]['verdict']))
             old.append(cur[k])
         cur[k] = r
@@ -327,17 +347,26 @@ def summary(paths):
                 new=len(s461 - prior), newkeys=sorted(s461 - prior, key=lambda k: lab[k][:3]),
                 union=len(s461 | prior), none461=[y for y in ys if y not in sep_y],
                 none_union=[y for y in ys if y not in uni_y],
-                unchecked=[r for r in cur if r['verdict'] in ('separated', 'rejected') and r.get('checked') is not True],
+                rejected=[r for r in cur if r['verdict'] in ('separated', 'rejected') and r.get('checked') is False],
+                cut=[r for r in cur if r['verdict'] == 'separated' and r.get('checked') is None],
                 s461=s461, prior_keys=prior)
 
 
 def _vc(rr):
-    c = Counter('separated' if counted(r) else 'sep-UNCHECKED' if r['verdict'] == 'separated' else r['verdict']
-                for r in rr)
+    c = Counter('separated' if counted(r) else 'sep-REJECTED' if r['verdict'] == 'separated' and r.get('checked') is False
+                else 'check-cut' if r['verdict'] == 'separated' else r['verdict'] for r in rr)
     return ', '.join('%s %d' % kv for kv in sorted(c.items()))
 
 
-RUNS = {}   # run tag -> parameters (filled in after the lefford runs)
+RUNS = {  # the lefford runs (~/ccp/s461, 2026-12-07/08, Python 3.11); run tag -> parameters
+    'u': 'U, caps default, all 84 y, guard 5,400 s, 20 workers, memcap 4 GB, deadline 7,200 s, wall 5,548 s',
+    'p1': 'P, caps raised, the not-separated rows of the 42 y U had finished by then (prior: a U snapshot), guard 600 s, '
+          '16 workers, memcap 4 GB, deadline 14,400 s (reached), wall 14,400 s; concurrent with the end of u, p2, ur',
+    'p2': 'P, caps raised, the not-separated rows of the 11 y U finished last (prior: u), guard 600 s, 8 workers, '
+          'memcap 2 GB, deadline 14,400 s (reached), wall 14,401 s; concurrent with p1 (summed memcaps 64 + 16 GB)',
+    'ur': 'U, caps raised, the 39 y whose U job capped, guard 3,000 s, 16 workers, memcap 4 GB, deadline 4,800 s, '
+          'wall 3,000 s; after p1, concurrent with p2',
+}
 
 
 def table(paths):
@@ -361,8 +390,9 @@ def table(paths):
         w('  run %-6s %4d records  %s' % (tag, len(rr), RUNS.get(tag, '-')))
     w('  records %d; current (one per pass x caps x row) %d; superseded budget stops %d' % (
         len(s['raw']), len(cur), len(s['old'])))
-    w('  separated records checked = True %d; separated / rejected with checked != True %d' % (
-        sum(counted(r) for r in cur), len(s['unchecked'])))
+    w('  separated records checked = True %d; certificate REJECTED by check (checked False) %d; check-cut (driver check' % (
+        sum(counted(r) for r in cur), len(s['rejected'])))
+    w('    cut by the guard, checked None: a budget stop) %d' % len(s['cut']))
     w('')
     w('(P) per pass x caps: verdict counts [separated = checked]')
     w('-' * 118)
@@ -433,6 +463,8 @@ def main(argv):
                 kw['prior'] = v.split(',')
             elif o == '--only':
                 kw['only'] = set(v.split(','))
+            elif o == '--redo':
+                kw['redo'] = v.split(',')
             else:
                 raise SystemExit('unknown option %r' % o)
             i += 2
