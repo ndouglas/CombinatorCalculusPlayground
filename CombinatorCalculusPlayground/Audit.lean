@@ -46,6 +46,7 @@ import CombinatorCalculusPlayground.Universality.FiniteIndex
 import CombinatorCalculusPlayground.Universality.Phase
 import CombinatorCalculusPlayground.Universality.PhaseAll
 import CombinatorCalculusPlayground.Universality.UniformSep
+import CombinatorCalculusPlayground.Universality.EngineStream
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -2407,3 +2408,29 @@ import CombinatorCalculusPlayground.Universality.UniformSep
 #guard_msgs in #print axioms yX03_uniform_sep
 /-- info: 'yX03_regular_sep' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms yX03_regular_sep
+
+-- Stage 466: the abstract Phase Theorems for engine streams (`Universality/EngineStream.lean`): (A) distinct +
+-- alignable engines give the phase law and the conversion characterisation, with `saw2_phase` an instance; (B) an
+-- item word aperiodic under a joinability invariant gives the phase law AND distinctness; the kind `Hnf2Kind`
+-- ("reduces to some S a b") and the marker lemma (one kind value at a fixed block offset, nowhere else, block
+-- lengths frequently unbounded ⇒ aperiodic).
+/-- info: 'EngineStream.phase' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EngineStream.phase
+/-- info: 'EngineStream.conv_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EngineStream.conv_iff
+/-- info: 'saw2_phase_via_stream' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms saw2_phase_via_stream
+/-- info: 'ItemStream.phase' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ItemStream.phase
+/-- info: 'ItemStream.phase_of_join' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ItemStream.phase_of_join
+/-- info: 'ItemStream.distinct' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ItemStream.distinct
+/-- info: 'hnf2Kind_invariant' depends on axioms: [propext] -/
+#guard_msgs in #print axioms hnf2Kind_invariant
+/-- info: 'ItemStream.aperiodic_of_marker' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ItemStream.aperiodic_of_marker
+/-- info: 'ItemStream.phase_of_hnf2Marker' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ItemStream.phase_of_hnf2Marker
+/-- info: 'ItemStream.distinct_of_hnf2Marker' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ItemStream.distinct_of_hnf2Marker
