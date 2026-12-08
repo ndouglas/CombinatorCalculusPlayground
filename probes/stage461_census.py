@@ -366,6 +366,8 @@ RUNS = {  # the lefford runs (~/ccp/s461, 2026-12-07/08, Python 3.11); run tag -
           'memcap 2 GB, deadline 14,400 s (reached), wall 14,401 s; concurrent with p1 (summed memcaps 64 + 16 GB)',
     'ur': 'U, caps raised, the 39 y whose U job capped, guard 3,000 s, 16 workers, memcap 4 GB, deadline 4,800 s, '
           'wall 3,000 s; after p1, concurrent with p2',
+    'p3': 'fix round: P, caps raised, --redo of the 33 yX00 budget stops of p1 (19 check-cut + 14 timeout / not-run), '
+          'guard 1,500 s, 20 workers, memcap 4 GB, deadline 3,000 s, wall 2,013 s; after p2',
 }
 
 
