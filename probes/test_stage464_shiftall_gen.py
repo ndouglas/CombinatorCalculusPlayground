@@ -88,3 +88,16 @@ def test_generated_header_names_the_generator(emitted):
 def test_search_reproduces_the_committed_records(kys, recs, name):
     y = next(k for k in kys if k.name == name)
     assert G.search_y(y) == recs[name]
+
+
+def test_search_restores_the_template_witness_flag(kys):
+    import stage437_templates as T
+    before = T.EWITNESS
+    G.search_y(next(y for y in kys if y.name == 'holdY'))
+    assert T.EWITNESS == before
+    G.search_y(next(y for y in kys if y.name == 'y00'))
+    assert T.EWITNESS == before
+
+
+def test_adm_slot_is_pinned(emitted):
+    assert "#guard_msgs in #print axioms adm_slot" in emitted['pins']
