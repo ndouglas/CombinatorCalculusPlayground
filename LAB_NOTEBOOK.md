@@ -10367,3 +10367,9 @@ separation stands; `stage425_pairs16w40_4m.out`).
   the phase atoms (no local certificate found; R29-UPS conjecture); 3,996 of 4,092 head-divergent terms ≤ 11 leaves
   have arithmetic-progression item laws (PD-AP conjecture). Notes §56.
 - Next: promote ShiftAll for all kernel y; kernel-check yX03's uniform automaton.
+
+## 2026-12-08 — Stage 464: the Phase Theorem for all 84 kernel y [kernel]
+
+- `layerE_sound` + `adm_slot` in Certificates.lean; generated `PhaseAll.lean`: `<y>_shiftAll`, `<y>_slots`, `<y>_phase`
+  for every kernel y (44 layer_sound, 35 layerE_sound, 3 mixed, 2 mismatch). Minimised template witnesses shrink the yS
+  certificates ≈ 100x (≈ 200k → 2.4k / 6.8k characters), so nothing is left out of the default build. Notes §57.

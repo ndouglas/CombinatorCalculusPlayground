@@ -2218,6 +2218,42 @@ theorem Layer2Slots.ofCertE {y : Term} {lsym : List STerm} {q : Nat} (hR : Layer
     Layer2Slots y (lOf lsym) q :=
   Layer2Slots.ofCertED hR ysym hy hy' hlv (fun _ h => absurd h List.not_mem_nil) c hc
 
+/-- The slot table `[eng, eng, W(b) over 0 (b ≥ 1), W(b') over 1 (b' ≥ 1)]` is admissible under `σc`
+(Stage 464). -/
+theorem adm_slot {y : Term} {l : Term → Term → List Term} {q : Nat} (hR : Layer2Round y l q)
+    {j b j' b' : Nat} (hb : 1 ≤ b) (hb' : 1 ≤ b') :
+    Adm y [.eng, .eng, .w 0 true, .w 1 true] (σc y b b' (saw2F j b y) (saw2F j' b' y)) where
+  noHnf := σc_noHnf hR (saw2F_noHnf hR j b) (saw2F_noHnf hR j' b') (saw2F_kfree j b hR.kfree)
+    (saw2F_kfree j' b' hR.kfree)
+  kfree := σc_kfree hR (saw2F_kfree j b hR.kfree) (saw2F_kfree j' b' hR.kfree)
+  eng n hn := by
+    match n, hn with
+    | 0, _ => exact ⟨j, b, hb, rfl⟩
+    | 1, _ => exact ⟨j', b', hb', rfl⟩
+    | 2, hn => cases hn
+    | 3, hn => cases hn
+    | _ + 4, hn => simp at hn
+  w n e pos hn := by
+    match n, hn with
+    | 0, hn => cases hn
+    | 1, hn => cases hn
+    | 2, hn => cases hn; exact ⟨rfl, b, fun _ => hb, by simp [σc]⟩
+    | 3, hn => cases hn; exact ⟨rfl, b', fun _ => hb', by simp [σc]⟩
+    | _ + 4, hn => simp at hn
+
+/-- **One engine-unfolding layer is sound**: `checkCertE` on the slot pair under the slot table proves
+`ShiftAt y d` (the `checkCertE` analogue of `layer_sound`; Stage 464). -/
+theorem layerE_sound {y : Term} {lsym : List STerm} {q : Nat} (hR : Layer2Round y (lOf lsym) q)
+    (ysym : STerm) (hy : ysym.maxVar = 0) (hy' : subst (fun _ => S) ysym = y)
+    (hlv : ∀ t ∈ lsym, t.maxVar ≤ 2) {D : List Nat} (hD : ∀ e ∈ D, ShiftAt y e) {d s : Nat} {c : Cert}
+    (hs : s + d < q) (hxL : (leftSlot lsym s).maxVar ≤ 4) (hx'L : (rightSlot lsym (s + d)).maxVar ≤ 4)
+    (hc : checkCertE D q ysym lsym [.eng, .eng, .w 0 true, .w 1 true] fuelE (leftSlot lsym s)
+      (rightSlot lsym (s + d)) c = true) : ShiftAt y d :=
+  shiftAt_of_mismatch hR s d hs fun j b j' b' hb hb' => by
+    have h := checkCertE_sound hR ysym hy hy' hlv D hD _ c (Nat.lt_succ_self _) _ _ fuelE _ _
+      (adm_slot hR (j := j) (j' := j') hb hb') hxL hx'L hc
+    rwa [leftSlot_subst hlv, rightSlot_subst hlv] at h
+
 /-! ## Per-term instances
 
 A `Saw2Term` packages an open term `T` of the 2-leaf-layer sawtooth: its trailing argument `y` with

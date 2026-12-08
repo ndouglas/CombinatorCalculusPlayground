@@ -117,11 +117,15 @@ def lean_term(s):
 
 
 LQ = r"(\(lOf \w+\)|\w+) (\d+)\b"                   # an instance's trailing `l q`: `(lOf yNNl) 3` or `holdL 3`
+# generated files that RE-DERIVE instances of existing kernel y (Stage 464: `<y>_slots` from `<y>_shiftAll`); they add
+# no kernel y, and scanning them would report each such y twice
+DERIVED_FILES = ('PhaseAll.lean',)
 
 
 def kernel_ys(lean_dir=LEAN_DIR):
     """every y with a kernel Layer2Slots theorem and its Layer2Round instance, sorted by name"""
-    srcs = {f: open(os.path.join(lean_dir, f)).read() for f in sorted(os.listdir(lean_dir)) if f.endswith('.lean')}
+    srcs = {f: open(os.path.join(lean_dir, f)).read() for f in sorted(os.listdir(lean_dir))
+            if f.endswith('.lean') and f not in DERIVED_FILES}
     terms, rounds, slots = {}, {}, {}
     for f, src in srcs.items():
         for m in re.finditer(r"^def (\w+) : Term := (.*)$", src, re.M):
