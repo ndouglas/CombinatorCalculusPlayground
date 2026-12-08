@@ -10379,3 +10379,10 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - `UniformSep.lean`: `yX03_regular_sep` (∃ A, A.check ∧ ∀ n p, 4 ∤ p → separated) [kernel]; autX03 282 states; tower
   period 8, phase atom = n mod 4 by induction. First `decide +kernel` (kernel reduction; native_decide still banned).
 - R30: abstract Phase Theorems A and B in scratch Lean (B: aperiodic item word ⇒ phase law + distinctness). Notes §58.
+
+## 2026-12-08 — Stage 466: abstract Phase Theorems [kernel]; first non-Layer2 stream
+
+- `EngineStream.lean`: Theorem A (distinct + aligned ⇒ phase, conv_iff), Theorem B (aperiodic item word under a
+  joinability invariant ⇒ phase + distinct), `Hnf2Kind`, marker lemma. `saw2_phase` re-proved via A.
+- `TowerStream.lean`: `S (S (S (S S))) (S S) S (S S)` — rounds of 3h+2 items, quadratic phase law, engines never recur.
+  Notes §59.
