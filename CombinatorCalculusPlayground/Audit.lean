@@ -2504,6 +2504,8 @@ import CombinatorCalculusPlayground.Universality.HnfSep
 #guard_msgs in #print axioms HnfSep.not_joinable_of_outer_st34
 /-- info: 'HnfSep.not_joinable_of_outer_st₂' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms HnfSep.not_joinable_of_outer_st₂
+/-- info: 'HnfSep.not_joinable_hnf_args' depends on axioms: [propext] -/
+#guard_msgs in #print axioms HnfSep.not_joinable_hnf_args
 /-- info: 'HnfSep.not_joinable_hnf_args_st' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms HnfSep.not_joinable_hnf_args_st
 /-- info: 'HnfSep.not_joinable_of_outer_hnf_args' depends on axioms: [propext, Quot.sound] -/
@@ -2512,3 +2514,5 @@ import CombinatorCalculusPlayground.Universality.HnfSep
 #guard_msgs in #print axioms HnfSep.not_joinable_of_outer_arity
 /-- info: 'HnfSep.not_joinable_of_outer_nf' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms HnfSep.not_joinable_of_outer_nf
+/-- info: 'HnfSep.inst_115_2628' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms HnfSep.inst_115_2628
