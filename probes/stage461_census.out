@@ -1,4 +1,4 @@
-Stage 461, Task 2: the stream-phase census (PhiAbs, K = 4) -- table of census.jsonl.gz
+Stages 461-462: the stream-phase census (K = 4; variants base) -- table of census.jsonl.gz
 ======================================================================================================================
 [checked] = a certificate accepted by stage447_sep.check on the exact pair (by this driver; pass P also inside
 phase_separate). timeout / memory / not-run / lost are budget stops: UNDECIDED. cap / merged / same / uncovered are
@@ -16,107 +16,112 @@ Theorem S'). U: M = m_uniform(q); P: M = m_pair(q, p). Caps: default [60000, 150
   separated records checked = True 1367; certificate REJECTED by check (checked False) 0; check-cut (driver check
     cut by the guard, checked None: a budget stop) 0
 
-(P) per pass x caps: verdict counts [separated = checked]
+(P) per pass x caps x variant: verdict counts [separated = checked]
 ----------------------------------------------------------------------------------------------------------------------
-  P/raised   1669 rows over 53 y: cap 839, memory 44, merged 88, not-run 98, separated 264, timeout 336
+  P/raised/base    1669 rows over 53 y: cap 839, memory 44, merged 88, not-run 98, separated 264, timeout 336
       states at separation: min 514, max 1906; job sec max 1475
-  U/default  2772 rows over 84 y: cap 1287, merged 99, separated 1103, timeout 283
+  U/default/base    2772 rows over 84 y: cap 1287, merged 99, separated 1103, timeout 283
       states at separation: min 282, max 8459; job sec max 5400
-  U/raised   1287 rows over 39 y: cap 1254, timeout 33
+  U/raised/base    1287 rows over 39 y: cap 1254, timeout 33
 
-(Y) per y, per pass x caps: rows / outcome counts
+(Y) per y, per pass x caps x variant: rows / outcome counts
 ----------------------------------------------------------------------------------------------------------------------
-  compY  q=5  P/raised[M2,3] cap 14, timeout 19 | U/default[M4] cap 33 | U/raised[M4] cap 33
-  holdY  q=3  P/raised[M2,4] cap 33 | U/default[M4] cap 33 | U/raised[M4] cap 33
-  y00    q=3  U/default[M4] separated 33
-  y01    q=3  U/default[M4] separated 33
-  y02    q=3  U/default[M4] separated 33
-  y03    q=3  P/raised[M2,4] cap 11, timeout 22 | U/default[M4] cap 33 | U/raised[M4] cap 33
-  y04    q=5  P/raised[M2,3] cap 11, timeout 22 | U/default[M4] cap 33 | U/raised[M4] cap 33
-  y05    q=3  U/default[M4] separated 33
-  y06    q=3  U/default[M4] separated 33
-  y07    q=3  U/default[M4] separated 33
-  y08    q=8  P/raised[M3,5] cap 33 | U/default[M5] cap 33 | U/raised[M5] cap 33
-  y09    q=2  U/default[M5] separated 33
-  y10    q=4  P/raised[M3,5] cap 33 | U/default[M5] cap 33 | U/raised[M5] cap 33
-  y11    q=4  P/raised[M3,5] cap 33 | U/default[M5] cap 33 | U/raised[M5] cap 33
-  y12    q=3  U/default[M4] separated 33
-  y13    q=3  P/raised[M2,4] separated 33 | U/default[M4] merged 33
-  y14    q=4  P/raised[M3,5] cap 33 | U/default[M5] cap 33 | U/raised[M5] cap 33
-  y15    q=4  U/default[M5] separated 33
-  y16    q=3  U/default[M4] separated 33
-  y17    q=3  P/raised[M2,4] cap 33 | U/default[M4] cap 33 | U/raised[M4] cap 33
-  y18    q=4  U/default[M5] separated 33
-  y19    q=3  P/raised[M2,4] cap 33 | U/default[M4] cap 33 | U/raised[M4] cap 33
-  y20    q=5  P/raised[M2,3] not-run 2, timeout 31 | U/default[M4] timeout 33
-  y21    q=4  P/raised[M3,5] not-run 2, timeout 27 | U/default[M5] separated 4, timeout 29
-  y22    q=4  P/raised[M3,5] cap 33 | U/default[M5] cap 33 | U/raised[M5] cap 33
-  y23    q=4  U/default[M5] separated 33
-  y24    q=4  U/default[M5] separated 33
-  y25    q=4  U/default[M5] separated 33
-  y26    q=4  P/raised[M3,5] not-run 2, timeout 15 | U/default[M5] separated 16, timeout 17
-  y27    q=4  P/raised[M3,5] merged 33 | U/default[M5] merged 33
-  y28    q=4  P/raised[M3,5] cap 33 | U/default[M5] cap 33 | U/raised[M5] cap 33
-  y29    q=4  P/raised[M3,5] cap 33 | U/default[M5] cap 33 | U/raised[M5] cap 33
-  y30    q=4  P/raised[M3,5] cap 11, memory 22 | U/default[M5] cap 33 | U/raised[M5] cap 33
-  y31    q=4  P/raised[M3,5] cap 33 | U/default[M5] cap 33 | U/raised[M5] cap 33
-  y32    q=3  P/raised[M2,4] cap 11, timeout 22 | U/default[M4] cap 33 | U/raised[M4] cap 33
-  y33    q=3  P/raised[M2,4] cap 11, timeout 22 | U/default[M4] cap 33 | U/raised[M4] cap 33
-  y34    q=4  P/raised[M3,5] cap 33 | U/default[M5] cap 33 | U/raised[M5] cap 33
-  y35    q=4  P/raised[M3,5] cap 33 | U/default[M5] cap 33 | U/raised[M5] cap 33
-  y36    q=4  P/raised[M3,5] cap 33 | U/default[M5] cap 33 | U/raised[M5] cap 33
-  y37    q=4  P/raised[M3,5] cap 11, memory 22 | U/default[M5] cap 33 | U/raised[M5] cap 33
-  y38    q=3  P/raised[M2,4] cap 11, timeout 22 | U/default[M4] cap 33 | U/raised[M4] cap 33
-  y39    q=4  P/raised[M3,5] cap 33 | U/default[M5] cap 33 | U/raised[M5] cap 33
-  yC00   q=2  P/raised[M3,4] cap 33 | U/default[M5] cap 33 | U/raised[M5] cap 33
-  yC01   q=2  U/default[M5] separated 33
-  yC02   q=5  U/default[M4] separated 33
-  yC03   q=5  P/raised[M2,3] cap 33 | U/default[M4] cap 33 | U/raised[M4] cap 33
-  yL00   q=6  P/raised[M4,5] merged 22, timeout 11 | U/default[M5] cap 33 | U/raised[M5] timeout 33
-  yL01   q=4  U/default[M5] separated 33
-  yL02   q=4  U/default[M5] separated 33
-  yL03   q=2  P/raised[M3,4] cap 33 | U/default[M5] cap 33 | U/raised[M5] cap 33
-  yS00   q=4  U/default[M5] separated 33
-  yS01   q=4  U/default[M5] separated 33
-  yS02   q=4  P/raised[M5] not-run 1 | U/default[M5] separated 32, timeout 1
-  yS03   q=4  U/default[M5] separated 33
-  yS04   q=2  P/raised[M3,4] not-run 7, timeout 19 | U/default[M5] separated 7, timeout 26
-  yS05   q=2  P/raised[M3,4] not-run 14, timeout 17 | U/default[M5] separated 2, timeout 31
-  yS06   q=2  P/raised[M3,4] not-run 14, timeout 19 | U/default[M5] timeout 33
-  yS07   q=2  P/raised[M3,4] not-run 17, timeout 9 | U/default[M5] separated 7, timeout 26
-  yS08   q=2  P/raised[M3,4] not-run 14, timeout 15 | U/default[M5] separated 4, timeout 29
-  yS09   q=2  P/raised[M3,4] not-run 14, timeout 15 | U/default[M5] separated 4, timeout 29
-  yS10   q=2  P/raised[M3,4] not-run 11, timeout 18 | U/default[M5] separated 4, timeout 29
-  yT00   q=2  U/default[M5] separated 33
-  yT01   q=2  P/raised[M3,4] cap 33 | U/default[M5] cap 33 | U/raised[M5] cap 33
-  yT02   q=2  U/default[M5] separated 33
-  yT03   q=2  U/default[M5] separated 33
-  yU00   q=3  U/default[M4] separated 33
-  yU01   q=3  P/raised[M2,4] separated 33 | U/default[M4] cap 33 | U/raised[M4] cap 33
-  yU02   q=3  P/raised[M2,4] separated 33 | U/default[M4] cap 33 | U/raised[M4] cap 33
-  yU03   q=3  U/default[M4] separated 33
-  yU04   q=3  U/default[M4] separated 33
-  yU05   q=3  P/raised[M2,4] separated 33 | U/default[M4] cap 33 | U/raised[M4] cap 33
-  yU06   q=3  P/raised[M2,4] separated 33 | U/default[M4] cap 33 | U/raised[M4] cap 33
-  yU07   q=3  U/default[M4] separated 33
-  yU08   q=3  P/raised[M2,4] separated 33 | U/default[M4] cap 33 | U/raised[M4] cap 33
-  yU09   q=3  P/raised[M2,4] merged 33 | U/default[M4] merged 33
-  yU10   q=2  P/raised[M3,4] separated 33 | U/default[M5] cap 33 | U/raised[M5] cap 33
-  yU11   q=2  P/raised[M3,4] cap 33 | U/default[M5] cap 33 | U/raised[M5] cap 33
-  yU12   q=2  P/raised[M3,4] cap 22, timeout 11 | U/default[M5] cap 33 | U/raised[M5] cap 33
-  yU13   q=2  U/default[M5] separated 33
-  yU14   q=2  U/default[M5] separated 33
-  yX00   q=5  P/raised[M2,3] separated 33 | U/default[M4] cap 33 | U/raised[M4] cap 33
-  yX01   q=2  P/raised[M3,4] cap 33 | U/default[M5] cap 33 | U/raised[M5] cap 33
-  yX02   q=2  P/raised[M3,4] cap 33 | U/default[M5] cap 33 | U/raised[M5] cap 33
-  yX03   q=3  U/default[M4] separated 33
+  compY  q=5  P/raised/base[M2,3] cap 14, timeout 19 | U/default/base[M4] cap 33 | U/raised/base[M4] cap 33
+  holdY  q=3  P/raised/base[M2,4] cap 33 | U/default/base[M4] cap 33 | U/raised/base[M4] cap 33
+  y00    q=3  U/default/base[M4] separated 33
+  y01    q=3  U/default/base[M4] separated 33
+  y02    q=3  U/default/base[M4] separated 33
+  y03    q=3  P/raised/base[M2,4] cap 11, timeout 22 | U/default/base[M4] cap 33 | U/raised/base[M4] cap 33
+  y04    q=5  P/raised/base[M2,3] cap 11, timeout 22 | U/default/base[M4] cap 33 | U/raised/base[M4] cap 33
+  y05    q=3  U/default/base[M4] separated 33
+  y06    q=3  U/default/base[M4] separated 33
+  y07    q=3  U/default/base[M4] separated 33
+  y08    q=8  P/raised/base[M3,5] cap 33 | U/default/base[M5] cap 33 | U/raised/base[M5] cap 33
+  y09    q=2  U/default/base[M5] separated 33
+  y10    q=4  P/raised/base[M3,5] cap 33 | U/default/base[M5] cap 33 | U/raised/base[M5] cap 33
+  y11    q=4  P/raised/base[M3,5] cap 33 | U/default/base[M5] cap 33 | U/raised/base[M5] cap 33
+  y12    q=3  U/default/base[M4] separated 33
+  y13    q=3  P/raised/base[M2,4] separated 33 | U/default/base[M4] merged 33
+  y14    q=4  P/raised/base[M3,5] cap 33 | U/default/base[M5] cap 33 | U/raised/base[M5] cap 33
+  y15    q=4  U/default/base[M5] separated 33
+  y16    q=3  U/default/base[M4] separated 33
+  y17    q=3  P/raised/base[M2,4] cap 33 | U/default/base[M4] cap 33 | U/raised/base[M4] cap 33
+  y18    q=4  U/default/base[M5] separated 33
+  y19    q=3  P/raised/base[M2,4] cap 33 | U/default/base[M4] cap 33 | U/raised/base[M4] cap 33
+  y20    q=5  P/raised/base[M2,3] not-run 2, timeout 31 | U/default/base[M4] timeout 33
+  y21    q=4  P/raised/base[M3,5] not-run 2, timeout 27 | U/default/base[M5] separated 4, timeout 29
+  y22    q=4  P/raised/base[M3,5] cap 33 | U/default/base[M5] cap 33 | U/raised/base[M5] cap 33
+  y23    q=4  U/default/base[M5] separated 33
+  y24    q=4  U/default/base[M5] separated 33
+  y25    q=4  U/default/base[M5] separated 33
+  y26    q=4  P/raised/base[M3,5] not-run 2, timeout 15 | U/default/base[M5] separated 16, timeout 17
+  y27    q=4  P/raised/base[M3,5] merged 33 | U/default/base[M5] merged 33
+  y28    q=4  P/raised/base[M3,5] cap 33 | U/default/base[M5] cap 33 | U/raised/base[M5] cap 33
+  y29    q=4  P/raised/base[M3,5] cap 33 | U/default/base[M5] cap 33 | U/raised/base[M5] cap 33
+  y30    q=4  P/raised/base[M3,5] cap 11, memory 22 | U/default/base[M5] cap 33 | U/raised/base[M5] cap 33
+  y31    q=4  P/raised/base[M3,5] cap 33 | U/default/base[M5] cap 33 | U/raised/base[M5] cap 33
+  y32    q=3  P/raised/base[M2,4] cap 11, timeout 22 | U/default/base[M4] cap 33 | U/raised/base[M4] cap 33
+  y33    q=3  P/raised/base[M2,4] cap 11, timeout 22 | U/default/base[M4] cap 33 | U/raised/base[M4] cap 33
+  y34    q=4  P/raised/base[M3,5] cap 33 | U/default/base[M5] cap 33 | U/raised/base[M5] cap 33
+  y35    q=4  P/raised/base[M3,5] cap 33 | U/default/base[M5] cap 33 | U/raised/base[M5] cap 33
+  y36    q=4  P/raised/base[M3,5] cap 33 | U/default/base[M5] cap 33 | U/raised/base[M5] cap 33
+  y37    q=4  P/raised/base[M3,5] cap 11, memory 22 | U/default/base[M5] cap 33 | U/raised/base[M5] cap 33
+  y38    q=3  P/raised/base[M2,4] cap 11, timeout 22 | U/default/base[M4] cap 33 | U/raised/base[M4] cap 33
+  y39    q=4  P/raised/base[M3,5] cap 33 | U/default/base[M5] cap 33 | U/raised/base[M5] cap 33
+  yC00   q=2  P/raised/base[M3,4] cap 33 | U/default/base[M5] cap 33 | U/raised/base[M5] cap 33
+  yC01   q=2  U/default/base[M5] separated 33
+  yC02   q=5  U/default/base[M4] separated 33
+  yC03   q=5  P/raised/base[M2,3] cap 33 | U/default/base[M4] cap 33 | U/raised/base[M4] cap 33
+  yL00   q=6  P/raised/base[M4,5] merged 22, timeout 11 | U/default/base[M5] cap 33 | U/raised/base[M5] timeout 33
+  yL01   q=4  U/default/base[M5] separated 33
+  yL02   q=4  U/default/base[M5] separated 33
+  yL03   q=2  P/raised/base[M3,4] cap 33 | U/default/base[M5] cap 33 | U/raised/base[M5] cap 33
+  yS00   q=4  U/default/base[M5] separated 33
+  yS01   q=4  U/default/base[M5] separated 33
+  yS02   q=4  P/raised/base[M5] not-run 1 | U/default/base[M5] separated 32, timeout 1
+  yS03   q=4  U/default/base[M5] separated 33
+  yS04   q=2  P/raised/base[M3,4] not-run 7, timeout 19 | U/default/base[M5] separated 7, timeout 26
+  yS05   q=2  P/raised/base[M3,4] not-run 14, timeout 17 | U/default/base[M5] separated 2, timeout 31
+  yS06   q=2  P/raised/base[M3,4] not-run 14, timeout 19 | U/default/base[M5] timeout 33
+  yS07   q=2  P/raised/base[M3,4] not-run 17, timeout 9 | U/default/base[M5] separated 7, timeout 26
+  yS08   q=2  P/raised/base[M3,4] not-run 14, timeout 15 | U/default/base[M5] separated 4, timeout 29
+  yS09   q=2  P/raised/base[M3,4] not-run 14, timeout 15 | U/default/base[M5] separated 4, timeout 29
+  yS10   q=2  P/raised/base[M3,4] not-run 11, timeout 18 | U/default/base[M5] separated 4, timeout 29
+  yT00   q=2  U/default/base[M5] separated 33
+  yT01   q=2  P/raised/base[M3,4] cap 33 | U/default/base[M5] cap 33 | U/raised/base[M5] cap 33
+  yT02   q=2  U/default/base[M5] separated 33
+  yT03   q=2  U/default/base[M5] separated 33
+  yU00   q=3  U/default/base[M4] separated 33
+  yU01   q=3  P/raised/base[M2,4] separated 33 | U/default/base[M4] cap 33 | U/raised/base[M4] cap 33
+  yU02   q=3  P/raised/base[M2,4] separated 33 | U/default/base[M4] cap 33 | U/raised/base[M4] cap 33
+  yU03   q=3  U/default/base[M4] separated 33
+  yU04   q=3  U/default/base[M4] separated 33
+  yU05   q=3  P/raised/base[M2,4] separated 33 | U/default/base[M4] cap 33 | U/raised/base[M4] cap 33
+  yU06   q=3  P/raised/base[M2,4] separated 33 | U/default/base[M4] cap 33 | U/raised/base[M4] cap 33
+  yU07   q=3  U/default/base[M4] separated 33
+  yU08   q=3  P/raised/base[M2,4] separated 33 | U/default/base[M4] cap 33 | U/raised/base[M4] cap 33
+  yU09   q=3  P/raised/base[M2,4] merged 33 | U/default/base[M4] merged 33
+  yU10   q=2  P/raised/base[M3,4] separated 33 | U/default/base[M5] cap 33 | U/raised/base[M5] cap 33
+  yU11   q=2  P/raised/base[M3,4] cap 33 | U/default/base[M5] cap 33 | U/raised/base[M5] cap 33
+  yU12   q=2  P/raised/base[M3,4] cap 22, timeout 11 | U/default/base[M5] cap 33 | U/raised/base[M5] cap 33
+  yU13   q=2  U/default/base[M5] separated 33
+  yU14   q=2  U/default/base[M5] separated 33
+  yX00   q=5  P/raised/base[M2,3] separated 33 | U/default/base[M4] cap 33 | U/raised/base[M4] cap 33
+  yX01   q=2  P/raised/base[M3,4] cap 33 | U/default/base[M5] cap 33 | U/raised/base[M5] cap 33
+  yX02   q=2  P/raised/base[M3,4] cap 33 | U/default/base[M5] cap 33 | U/raised/base[M5] cap 33
+  yX03   q=3  U/default/base[M4] separated 33
 
 (U) UNION with Stages 452-454 [checked]
 ----------------------------------------------------------------------------------------------------------------------
-  Stage 452-454 union 2152 of 2772; Stage 461 separates 1367 rows; newly separated (outside the 452-454 union) 164
+  Stage 452-454 union 2152 of 2772; these records separate 1367 rows; newly separated (outside 452-454) 164
+    variant base    separates 1367 rows (164 outside the 452-454 union)
   union separated 2316 of 2772 rows; still open 456
-  y with no row separated by Stage 461 (36): compY holdY y03 y04 y08 y10 y11 y14 y17 y19 y20 y22 y27 y28 y29 y30 y31 y32 y33 y34 y35 y36 y37 y38 y39 yC00 yC03 yL00 yL03 yS06 yT01 yU09 yU11 yU12 yX01 yX02
-  y with no row separated in the union 452-461 (9): holdY y14 y17 y19 y22 yL00 yU12 yX01 yX02
+  newly separated relative to the 452-454 + base-variant union (2316): 0
+  y with no row separated by these records (36): compY holdY y03 y04 y08 y10 y11 y14 y17 y19 y20 y22 y27 y28 y29 y30 y31 y32 y33 y34 y35 y36 y37 y38 y39 yC00 yC03 yL00 yL03 yS06 yT01 yU09 yU11 yU12 yX01 yX02
+  y with no row separated in the union (9): holdY y14 y17 y19 y22 yL00 yU12 yX01 yX02
+
+(G) rows separated only by a non-base variant (0), per y: n.p pair
+----------------------------------------------------------------------------------------------------------------------
 
 (N) newly separated rows (164), per y: n.p pair
 ----------------------------------------------------------------------------------------------------------------------
