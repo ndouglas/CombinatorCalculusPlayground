@@ -4111,29 +4111,31 @@ Sources: `docs/rta97-r28-recon-2026-12-08.md`; code `probes/stage462_yatom.py` (
 `probes/stage462_census.out`. Labels as in §46.
 
 **(1) The y13 uniform merge was a truncation collision [measured].** At K = 4, y13 = `S (S (S (S S) S)) S` truncates to
-`S (⋆ ⋆) S`, so `y E` (every y13 round passes through it) shares its value with `S (S S) S E` and `S (S y) S E`, whose
-streams after one more argument have phases φ+3, φ+2, φ+4. The logged fix of §54 (3) is `S (S S) S E W` →
+`S (⋆ ⋆) S`, so `y E` (every y13 round passes through it) shares its value with `S (S S) S E` and `S (S y) S E`; after one more
+argument W, `y E W`, `S (S S) S E W`, `S (S y) S E W` have phases φ+3, φ+2, φ+4 respectively. The logged mismatch
+signature of §54 (3) is `S (S S) S E W` →
 `S E W (E (S E) W)`. φ itself is not changed by any step: constant along real head streams of y13, y27, yU09, and 0
-mismatches over 216 sampled non-head steps on y13 [measured]; a conversion invariant on engine streams from
+mismatches over 216 samples of 1–4 random non-head steps on y13 [measured]; a conversion invariant on engine streams from
 `items_canonical` and Theorem S′ [paper]. A BFS witness (E[0,0] with 6 items, true phase 2) runs into Z3 through the
 `y Z0` state.
 
 **(2) The fix [checked].** `PhiAbsY` names y's subterms exactly (y itself the atom 'y'); 'ysatom' also names y's
 first lo-reducts. The port corrects an R28 scratch defect (pairs headed by 'y' were never cut, so nested `y (y …)`
-values grew without bound); only the atoms are kept whole, and the value set is finite. Uniform at K = 4: y13 33/33
+values grew without bound); only the atoms are kept whole, and the value set is finite [paper; depth ≤ K+1 tested]. Uniform at K = 4: y13 33/33
 (370 states; Stage 461: merged), yU09 33/33, y00 and y06 unchanged.
 
 **(3) The census (lefford) [checked per row].** Pass U with yatom on all 84 y separates 1,281 rows (base 1,103); y13,
-yU09, y20, yC03, yU01, yU05 now 33/33 with one automaton each. Pass P with yatom and raised caps on the 445 rows still
+yU09, y20, yC03, yU01, yU05 now 33/33 with one automaton each (already in the union per pair); y26 and yS02 also
+go to 33/33 uniformly (base: 16, 32), which gives the +11. Pass P with yatom and raised caps on the 445 rows still
 open separated none (cap 332, timeout 107, merged 6). The union grows by **11 to 2,327 of 2,772** (445 open): y26 10,
 yS02 1. Reviewer recount from the gz files agrees. yatom is not a replacement for base: where y is itself a tower
 (y09 = S S (S S c)) exact naming blocks the tower collapse and caps, and some yS00/01/03 and y21 rows that base
 separated time out; the union keeps both variants. Still no separated row: holdY y14 y17 y19 y22 yL00 yU12 yX01 yX02.
 
-**(4) Queue** (2026-12-08; replaces §54 (5) (a)). More budget no longer moves the census: the 445 open rows are caps and
-timeouts under both variants. Next: (a) y27 (merges under both variants, mechanism unknown; witness and provenance tools
-with a larger budget); (b) the configuration-cap y: why their completions explode (the 9 no-row y cap within seconds
-per pair); (c) the check-once verifier and the paper / Lean phase lemma (§54 (5) (b), (c)). Parked: `yset_y` loses an
+**(4) Queue** (2026-12-08; replaces §54 (5) (a)). The 445 open rows end in caps, timeouts, or merges (y27, yL00) under both
+variants; the raised-cap pass P with yatom separated none [measured] (one rung; not a proof that budget cannot help). Next: (a) y27 (merges under both variants, mechanism unknown; witness and provenance tools
+with a larger budget); (b) the configuration-cap y: why their completions explode (7 of the 9 no-row y cap on every row;
+yU12 times out, yL00 times out or merges; in R28 the other 8 hold-outs capped in 6–18 s on one row each under ysatom); (c) the check-once verifier and the paper / Lean phase lemma (§54 (5) (b), (c)). Parked: `yset_y` loses an
 engine match when a lo-reduct of y is a proper y-subterm (precision only).
 
 Unchanged: C36-GF, C33, C33′, C35, C36, C37 are conjectures; C30 is REFUTED modulo the paper INF link; C31 and RTA #97
