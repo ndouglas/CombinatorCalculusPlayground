@@ -526,3 +526,100 @@ theorem distinct_of_hnf2Marker (hR : S.Reads) (o : Nat) (ho : ∀ k, o < (S.B k)
       (fun k x hx hxo he => hoff k x hx hxo (of_eq_true he)) hU) h
 
 end ItemStream
+
+/-! ## The item word of an engine stream, and the marker theorem in block-index form -/
+
+namespace EngineStream
+variable (S : EngineStream)
+
+/-- Position `g` of the item word as (block, index from the outermost item of the block). -/
+def locate : Nat → Nat × Nat
+  | 0 => (0, 0)
+  | g + 1 =>
+    if (locate g).2 + 1 < (S.B (locate g).1).length then ((locate g).1, (locate g).2 + 1)
+    else ((locate g).1 + 1, 0)
+
+/-- The item word read off the blocks, outermost item first. -/
+def itemWord (g : Nat) : Term := ((S.B (S.locate g).1).reverse[(S.locate g).2]?).getD Term.S
+
+theorem locate_A (hne : ∀ k, 0 < (S.B k).length) :
+    ∀ k x, x < (S.B k).length → S.locate (S.A k + x) = (k, x) := by
+  have inner : ∀ k, S.locate (S.A k) = (k, 0) →
+      ∀ x, x < (S.B k).length → S.locate (S.A k + x) = (k, x) := by
+    intro k h0 x
+    induction x with
+    | zero => intro _; exact h0
+    | succ x ih =>
+      intro hx
+      show S.locate (S.A k + x + 1) = _
+      simp only [locate, ih (by omega), if_pos hx]
+  intro k
+  apply inner
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    have hb := hne k
+    have hl := inner k ih ((S.B k).length - 1) (by omega)
+    show S.locate (S.A k + (S.B k).length) = _
+    rw [show S.A k + (S.B k).length = S.A k + ((S.B k).length - 1) + 1 by omega]
+    simp only [locate, hl, if_neg (show ¬ ((S.B k).length - 1 + 1 < (S.B k).length) by omega)]
+
+/-- The engine stream with its item word (nonempty blocks). -/
+def toItemStream (hne : ∀ k, 0 < (S.B k).length) : ItemStream :=
+  { S with item := S.itemWord, nonempty := hne }
+
+theorem toItemStream_reads (hne : ∀ k, 0 < (S.B k).length) : (S.toItemStream hne).Reads := by
+  intro k x hx
+  show (S.B k).reverse[x]? = some (S.itemWord (S.A k + x))
+  simp only [itemWord, S.locate_A hne k x hx]
+  rw [List.getElem?_eq_getElem (by simpa using hx)]
+  rfl
+
+/-- Block lengths are frequently unbounded. -/
+def Unbounded : Prop := ∀ N k₀, ∃ k, k₀ ≤ k ∧ N < (S.B k).length
+
+/-- The marker hypotheses in block-index form: list index `o` of every block (the `o`-th item next
+to the engine) has hnf arity 2, and no other item of any block does. -/
+structure Hnf2Marker (o : Nat) : Prop where
+  on : ∀ k, ∃ t, (S.B k)[o]? = some t ∧ Hnf2Kind t
+  off : ∀ k i t, (S.B k)[i]? = some t → i ≠ o → ¬ Hnf2Kind t
+
+theorem Hnf2Marker.aperiodic {o : Nat} (hM : S.Hnf2Marker o) (hne : ∀ k, 0 < (S.B k).length)
+    (hU : S.Unbounded) : (S.toItemStream hne).Aperiodic Hnf2Kind := by
+  have ho : ∀ k, o < (S.B k).length := fun k => by
+    obtain ⟨t, ht, -⟩ := hM.on k
+    exact (List.getElem?_eq_some_iff.mp ht).1
+  have hitem : ∀ k x, x < (S.B k).length →
+      (S.B k)[(S.B k).length - 1 - x]? = some ((S.toItemStream hne).item ((S.toItemStream hne).A k + x)) := by
+    intro k x hx
+    rw [← List.getElem?_reverse hx]
+    exact S.toItemStream_reads hne k x hx
+  refine (S.toItemStream hne).aperiodic_of_marker_end Hnf2Kind True o ho (fun k => ?_)
+    (fun k x hx hxo he => ?_) hU
+  · obtain ⟨t, ht, hk⟩ := hM.on k
+    have := hitem k ((S.B k).length - 1 - o) (by have := ho k; omega)
+    rw [show (S.B k).length - 1 - ((S.B k).length - 1 - o) = o by have := ho k; omega, ht] at this
+    cases this
+    exact eq_true hk
+  · change x < (S.B k).length at hx
+    change x ≠ (S.B k).length - 1 - o at hxo
+    have := hitem k x hx
+    exact hM.off k _ _ this (by omega) (of_eq_true he)
+
+/-- **The hnf-2 marker theorem (block-index form).** An engine stream whose blocks carry an
+hnf-arity-2 item at a fixed list index and no other, with block lengths frequently unbounded,
+obeys the phase law. -/
+theorem phase_of_hnf2Marker {o : Nat} (hM : S.Hnf2Marker o) (hne : ∀ k, 0 < (S.B k).length)
+    (hU : S.Unbounded) (k k' : Nat) (as as' : List Term)
+    (h : Joinable (apps (S.E k) as) (apps (S.E k') as')) :
+    as.length + S.A k' = as'.length + S.A k :=
+  (S.toItemStream hne).phase Hnf2Kind hnf2Kind_invariant (S.toItemStream_reads hne)
+    (hM.aperiodic S hne hU) k k' as as' h
+
+/-- … and its engines never recur. -/
+theorem distinct_of_hnf2Marker {o : Nat} (hM : S.Hnf2Marker o) (hne : ∀ k, 0 < (S.B k).length)
+    (hU : S.Unbounded) : S.Distinct := fun _ _ h =>
+  (S.toItemStream hne).distinct Hnf2Kind hnf2Kind_invariant (S.toItemStream_reads hne)
+    (hM.aperiodic S hne hU) h
+
+end EngineStream

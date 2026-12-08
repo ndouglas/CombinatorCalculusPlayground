@@ -47,6 +47,7 @@ import CombinatorCalculusPlayground.Universality.Phase
 import CombinatorCalculusPlayground.Universality.PhaseAll
 import CombinatorCalculusPlayground.Universality.UniformSep
 import CombinatorCalculusPlayground.Universality.EngineStream
+import CombinatorCalculusPlayground.Universality.TowerStream
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -2434,3 +2435,27 @@ import CombinatorCalculusPlayground.Universality.EngineStream
 #guard_msgs in #print axioms ItemStream.phase_of_hnf2Marker
 /-- info: 'ItemStream.distinct_of_hnf2Marker' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ItemStream.distinct_of_hnf2Marker
+/-- info: 'EngineStream.phase_of_hnf2Marker' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EngineStream.phase_of_hnf2Marker
+/-- info: 'EngineStream.distinct_of_hnf2Marker' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EngineStream.distinct_of_hnf2Marker
+-- Stage 466: the first phase theorem beyond Layer2 — the tower stream of `S (S (S (S S))) (S S) S (S S)`
+-- (`Universality/TowerStream.lean`): engines `X (T h)`, X = S (S (S S S)) (S S), round `E h ⟶h* E (h+1) · block h`
+-- generic in h (3h + 2 items, marker `S (T (h+1)) Q` at index 0, all other items reach an engine), hence the
+-- phase law with growing rounds (2|as| + 3k'² + 7k' = 2|as'| + 3k² + 7k) and non-recurrence.
+/-- info: 'twE_round' depends on axioms: [propext] -/
+#guard_msgs in #print axioms twE_round
+/-- info: 'twE_noHnf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms twE_noHnf
+/-- info: 'twTerm_to_engine' does not depend on any axioms -/
+#guard_msgs in #print axioms twTerm_to_engine
+/-- info: 'towerStream_marker' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms towerStream_marker
+/-- info: 'towerStream_phase' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms towerStream_phase
+/-- info: 'towerStream_phase'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms towerStream_phase'
+/-- info: 'towerStream_distinct' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms towerStream_distinct
+/-- info: 'twE_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms twE_not_joinable
