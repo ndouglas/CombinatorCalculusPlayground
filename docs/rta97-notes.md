@@ -4393,3 +4393,45 @@ over the 4,092 terms) would turn (2) into one kernel theorem; and the same metho
 
 Unchanged: C36-GF, C33, C33′, C35, C36, C37, R29-UPS, PD-AP and BEKW Q10 are conjectures; C30 is REFUTED modulo the paper INF
 link; C31 and RTA #97 are open.
+
+## 63. The full word problem for S on all terms ≤ 13 leaves: signature + replayed joins (Stage 470, R33)
+
+**(1) Claim.** Every pair of S-terms with ≤ 11 leaves — 23,714 terms, 281,165,041 pairs — is decided: 47,081 joined
+[replayed] and 281,117,960 separated [replayed + kernel schema]; 0 undecided; 9,547 conversion classes (1,438
+head-divergent, 8,109 with an hnf). The same pipeline, run on lefford without any reuse data, gives ≤ 12 leaves
+(82,500 terms, 3,403,083,750 pairs): 199,091 joined, 3,402,884,659 separated, 0 undecided; and ≤ 13 leaves (290,512
+terms, 42,198,465,816 pairs): 844,076 joined, 42,197,621,740 separated, 0 undecided. Report:
+`docs/rta97-r33-recon-2026-12-08.md`; scratch `probes/prototypes/stage470/` (untracked).
+
+**(2) Method.** A per-term *signature* built from the BEKW model (§61): every node records its state (`st_conv`); a
+node not in state 34 is head-reduced to its hnf and records arity plus the signatures of its arguments (to hnf depth
+8; `not_joinable_hnf_args`, `not_joinable_hnf_arity`); a state-34 node records the signatures of its first K outer
+items past a state-34 prefix (K = 50/8/4/3 by nesting; `not_joinable_of_outer_st34`, i.e. `outer_pair` +
+`noHnf_of_st`). Different signatures have a first disagreement path that is a nested instance of those kernel lemmas.
+Joins: union-find over replayable edges — equal hnf-tree join keys (identical subterms after head steps +
+congruence), bottom-up nf canonicalisation, stage451 joiner witnesses re-checked on load, and (from 12 leaves) a
+root-step canon that contracts one non-normalising redex then canonises its children, plus congruence under context.
+No pair at ≤ 13 leaves needed anything else. The procedure does not use BEKW Q10: a failed hnf search yields a partial
+node, never a definite value.
+
+**(3) Soundness.** An independent re-implementation (own parser and head reduction, BEKW table read from
+`HnfAut.lean`, a different reduct at every level) re-verified 4,000 sampled separations at ≤ 11, 3,000 through
+state-34 subterms and 3,000 at 12 leaves; 1,459 (and, by the reviewer, a further 1,500) random reducts kept their
+signature exactly; the joiner finds 0 joins on 1,200 hard separated pairs; 0 join classes span two signatures. Six
+nested separation paths are fully kernel-checked in scratch (`R33Instances.lean`, every hypothesis by `decide`, axioms
+[propext, Quot.sound]). At 13 leaves 2 terms have *partial* signatures (hnf searches inside arguments exceed a 1 M-leaf
+cap); comparing signatures by id would be unsound for them, so they were decided by explicit conflict paths
+(`post13.py`). The census as a whole is NOT a kernel theorem.
+
+**(4) Where it must stop.** The C30 counterexample pair (17 / 20 leaves; §39, `c30_counterexample`) has equal signatures at every
+configuration tried — evidence, not a theorem, that the signature behaves as an INF-type invariant. If so, the first
+genuinely undecided pairs of a larger census are C30-like (INF-equal, needing a regular / tree-automaton separation) or
+missed joins of growing-hnf-tree terms (like the 12-leaf triple `S S (S X) X Y`). None occurs at ≤ 13 leaves.
+
+**(5) Next.** (a) 14 leaves on lefford (≈ 534 G pairs) with partial-signature handling by default and adaptive hnf depth,
+to find the first signature-equal non-joined pair; (b) a computable Lean `sig` with the soundness lemma
+`sig t ≠ sig u → ¬ Joinable t u`, turning the ≤ 11 slice into one kernel theorem; (c) the working picture of a decision
+procedure: signature + replayed joins + regular separation for the INF-equal residue.
+
+Unchanged: C36-GF, C33, C33′, C35, C36, C37, R29-UPS, PD-AP and BEKW Q10 are conjectures; C30 is REFUTED modulo the paper INF
+link; C31 and RTA #97 are open.
