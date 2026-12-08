@@ -10335,3 +10335,12 @@ separation stands; `stage425_pairs16w40_4m.out`).
   of values above / fix-depth counter: y00 `1.1~0.1` merged at (4,2) (and (4,3) where run); y06 control 11/11 [checked].
   The naming line (R22–R26) is closed. Notes §52.
 - Next: j mod m in the transition structure (paper question first: is head arity + 3j mod 2 preserved off the head?).
+
+## 2026-12-07 — Stage 460 (docs only): R27 — the stream phase separates y00
+
+- R27 (`docs/rta97-r27-recon-2026-12-07.md`): φ = items − q·(round index) mod M is a head-stream invariant, regular
+  via towers mod 2M. PhiAbs (TAbs + phase atoms) separates y00 `1.1~0.1` [checked]; 44/44 odd-p y00/y06 rows at M = 2;
+  one uniform automaton per y at M = 4 separates all 33 rows of y00 and of y06 [checked; re-checked by the controller
+  against the row files]. Preliminary uniform census: 15 of 47 kernel y fully separated, y13 merges, 31 undecided.
+  Naming line superseded. Notes §53.
+- Next: Stage 461 — tested `stage461_phase.py`, then the phase census.
