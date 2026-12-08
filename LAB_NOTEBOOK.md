@@ -10395,3 +10395,10 @@ separation stands; `stage425_pairs16w40_4m.out`).
   [measured, in-window]); the 4.23 % undecided are all no-hnf-within-budget vs definite kind. Notes §60.
 - Next: DESC-GF sweep to upgrade the κ verdicts; reconstruct Waldmann's head-normalisation automaton (WST 1999 slides,
   BEKW Q10 / W3) as a checked tree automaton.
+
+## 2026-12-08 — Stage 468: BEKW Fig. 14 automaton in the kernel
+
+- `HnfAut.lean`: the 35-state automaton is a model of S (kernel); `st_conv` (state = conversion invariant on K-free terms),
+  `noHnf_of_st` (state ∞ ⇒ head-divergent); `HnfAut4092.lean` certifies all 4,092 head-divergent terms ≤ 11 leaves.
+- R32: Waldmann's WST99 theorem has no published automaton; BEKW Q10 (converse) open — 0 counterexamples ≤ 16 leaves. Notes §61.
+- Next: R31 re-run with certified kinds.
