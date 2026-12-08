@@ -4368,10 +4368,11 @@ arguments (B, `_hnf_args`, with `not_joinable_hnf_args`), through normal forms /
 
 **(2) The census [replayed + kernel schema].** All 8,370,186 pairs of the 4,092 head-divergent S-terms ≤ 11 leaves (the
 universe certified by `U4092_noHnf`): 7,243 joined (replayed common reducts) and 8,362,943 separated by the schema — 100 %
-decided: 8,352,242 by an outer item state, 10,009 by A, 461 by B, 190 by normal form, 41 by depth-3/4 nests. Every term has
+decided: 8,352,242 by an outer item state, 10,009 by A, 461 by B, 190 by normal form, 41 via deep nests and class closure (16 class pairs by
+nest). Every term has
 ≥ 400 certified outside positions. All of R31's in-window separations are reproduced, its 4.23 % undecided residue is now
 decided, its join classes are unchanged, and no separation falls inside a join class. Every item not in state 34 had an hnf
-found (consistent with BEKW Q10 — an observation only).
+found within 1,000 head steps (0 exceptions among 473,407; consistent with BEKW Q10 — an observation only).
 
 **(3) What is and is not kernel-checked.** The schema lemmas are kernel theorems; the census applies them to hypotheses
 (head-step reductions, BEKW states, positions, hnf arguments, normal forms) COMPUTED IN PYTHON. An independent reviewer
