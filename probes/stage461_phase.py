@@ -31,6 +31,9 @@
 # * CLI (from probes/), JSON lines on stdout:
 #     pair Y J1.B1~J2.B2 [K [M [MODE]]]     phase_separate on that engine row (defaults K = 4, M = 2, MODE n)
 #     uniform Y K M                         uniform_rows; one line per row, then a summary line
+# * The abstraction is pluggable (Stage 462): phase_separate, uniform_build and uniform_rows take an optional
+#   `abstraction` factory f(y, q, K, M, mode) -> a PhiAbs-like object (leaf / app / cut, attributes K and M). The
+#   default `phiabs` is the PhiAbs above, so every Stage 461 behaviour is unchanged; stage462_yatom supplies PhiAbsY.
 #
 # Soundness never depends on the abstraction or on the paper reading: stage447_sep.check re-verifies TreeAut.lean's
 # conditions on the exact pair. Memory: every completion and value memo is local to one call (or one UniformAut).
@@ -133,6 +136,11 @@ def yset(y, K, per=4, nred=6):
     return out
 
 
+def phiabs(y, q, K, M, mode='n'):
+    """the default abstraction factory: PhiAbs(K, 1, 2M, yset(y, K, 2M), mode, M, q)"""
+    return PhiAbs(K, 1, 2 * M, yset(y, K, 2 * M), mode, M, q)
+
+
 def _untower(x):
     n = 0
     while x != P.C_NUM:
@@ -208,12 +216,11 @@ class PhaseResult(NamedTuple):
     reason: Optional[str] = None     # the cap, when 'cap'
 
 
-def phase_separate(t, u, y, q, K=4, M=2, mode='n', caps=None, closure='antichain'):
+def phase_separate(t, u, y, q, K=4, M=2, mode='n', caps=None, closure='antichain', abstraction=None):
     if closure not in CLOSURES:
         raise ValueError('phase_separate: closure must be one of %r, got %r' % (CLOSURES, closure))
     caps = caps or PP.Caps()
-    per = 2 * M
-    ab = PhiAbs(K, 1, per, yset(y, K, per), mode, M, q)
+    ab = (abstraction or phiabs)(y, q, K, M, mode)
     try:
         C, sv, q1, q2 = tcomplete_z(t, u, ab, caps)
     except P.Cap as e:
@@ -262,10 +269,10 @@ class UniformRow(NamedTuple):
     v2: object = None
 
 
-def uniform_build(y, q, K, M, caps=None):
-    """the pair-independent PhiAbs automaton of y; raises stage447_sep.Cap past a cap"""
+def uniform_build(y, q, K, M, caps=None, abstraction=None):
+    """the pair-independent PhiAbs automaton of y (or of `abstraction`'s); raises stage447_sep.Cap past a cap"""
     caps = caps or PP.Caps()
-    ab = PhiAbs(K, 1, 2 * M, yset(y, K, 2 * M), 'n', M, q)
+    ab = (abstraction or phiabs)(y, q, K, M, 'n')
     C = P._Completion(caps.maxst, caps.maxtr, caps.maxcf, math.inf)
     sv = C.sid(('v', ab.leaf()))
     memo = {}
@@ -356,11 +363,11 @@ def engine_row(yname, lab):
     raise KeyError((yname, lab))
 
 
-def uniform_rows(yname, K, M, caps=None):
+def uniform_rows(yname, K, M, caps=None, abstraction=None):
     k = kernel_y(yname)
     rows = y_rows(yname)
     try:
-        aut = uniform_build(k.term, k.q, K, M, caps)
+        aut = uniform_build(k.term, k.q, K, M, caps, abstraction)
     except P.Cap:
         return [UniformRow(n, p, lab, 'cap', None) for n, p, lab, t, u in rows]
     return [_uniform_row_or_uncovered(aut, t, u, n, p, lab) for n, p, lab, t, u in rows]

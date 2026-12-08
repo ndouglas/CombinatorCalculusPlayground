@@ -256,3 +256,62 @@ def test_select_redo_budget_stops_only(rows):
             _rec(rows[4], 'timeout', None, pas='U')]
     sel = D.select_redo(rows, recs, 'raised')
     assert [(x[0], x[1]) for x in sel] == [(r[0], r[1]) for r in rows[:2]] + [(rows[3][0], rows[3][1])]
+
+
+# --- Stage 462: the abstraction variant (base | yatom | ysatom) -------------------------------------------------------
+def test_u_job_records_variant_base_by_default(u06):
+    assert {r['variant'] for r in u06} == {'base'}
+
+
+def test_u_job_yatom_y13_separates_all_33_rows():
+    recs = D.task(('U', 'y13', 'default', 600, None, 'yatom'))
+    assert len(recs) == 33 and {r['variant'] for r in recs} == {'yatom'}
+    assert all(r['verdict'] == 'separated' and r['checked'] is True for r in recs)
+
+
+def test_p_job_yatom_records_variant(rows):
+    x = [x for x in rows if KC.parse_label(x[4])[0] == 'y06' and KC.parse_label(x[4])[2] == 1][0]
+    (rec,) = D.task(('P', x, 'default', 600, None, 'yatom'))
+    assert rec['variant'] == 'yatom' and rec['verdict'] == 'separated' and rec['checked'] is True
+
+
+def test_task_unknown_variant_rejected():
+    with pytest.raises(ValueError):
+        D.task(('U', 'y06', 'default', 600, None, 'bogus'))
+
+
+def test_jobs_of_carries_variant():
+    js = D.jobs_of('U', 'default', 1, None, variant='yatom', only={'y06', 'y13'})
+    assert len(js) == 2 and {j[5] for j in js} == {'yatom'}
+
+
+def test_merged_distinct_variants_kept(rows):
+    x = rows[0]
+    a, b = _rec(x, 'merged', None), _rec(x, 'separated', True)
+    b['variant'] = 'yatom'
+    cur, _ = D.merged([a, b])
+    assert len(cur) == 2
+
+
+def test_select_open_skips_prior_union_and_counted_records(rows, prior_by):
+    opn = [x for x in rows if not prior_by[(x[0], x[1])]]
+    recs = [_rec(opn[0], 'separated', True), _rec(opn[1], 'separated', True, pas='P'), _rec(opn[2], 'merged', None),
+            _rec(opn[3], 'separated', False)]
+    recs[1]['variant'] = 'yatom'
+    keys = {(x[0], x[1]) for x in D.select_open(rows, recs)}
+    assert len(keys) == len(opn) - 2
+    assert (opn[0][0], opn[0][1]) not in keys and (opn[1][0], opn[1][1]) not in keys
+    assert {(x[0], x[1]) for x in opn[2:4]} <= keys
+
+
+def test_table_union_counts_a_row_once_across_variants(tmp_path, rows, prior_by):
+    opn = [x for x in rows if not prior_by[(x[0], x[1])]]
+    a, b, c = _rec(opn[0], 'separated', True), _rec(opn[0], 'separated', True), _rec(opn[1], 'separated', True)
+    b['variant'] = c['variant'] = 'yatom'
+    f = tmp_path / 'r.jsonl'
+    f.write_text(''.join(json.dumps(r) + '\n' for r in (a, b, c)))
+    s = D.summary([str(f)])
+    assert s['union'] == 2154 and s['base_union'] == 2153 and s['gain'] == 1
+    txt = D.table([str(f)])
+    assert 'union separated 2154 of 2772' in txt
+    assert 'newly separated relative to the 452-454 + base-variant union (2153): 1' in txt

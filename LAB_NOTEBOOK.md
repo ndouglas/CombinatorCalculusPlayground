@@ -10351,3 +10351,10 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Lefford census (U uniform per y, P per pair): 1,367 rows separated [checked], 164 new; union 2,152 → 2,316 of 2,772.
   y00 and y02 fully separated. y13 merges only uniformly: Z-valued heads under S (2 items where 3 expected). Notes §54.
 - Next: phase rule for S-redexes with a stream head; check-once verifier for uniform certificates; paper phase lemma.
+
+## 2026-12-08 — Stage 462: yatom — y's own value named exactly; census 2,327 / 2,772
+
+- R28: the y13 uniform merge was y's own truncation colliding with `S (S S) S E`; φ is never changed by a step [measured; paper, from kernel facts].
+- `stage462_yatom.py` (PhiAbsY, variants yatom / ysatom) + `--variant` in the census driver. Lefford: U-yatom 1,281
+  rows; P-yatom on the 445 open rows: none. Union 2,316 → 2,327 (y26 10, yS02 1). Notes §55.
+- Next: y27's merge; why the 9 no-row y explode their completions.
