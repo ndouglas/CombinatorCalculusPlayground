@@ -4284,3 +4284,40 @@ irregular terms and terms with hnf are untouched.
 
 Unchanged: C36-GF, C33, C33′, C35, C36, C37, R29-UPS, PD-AP are conjectures; C30 is REFUTED modulo the paper INF link; C31
 and RTA #97 are open.
+
+## 60. Cross-stream tail equivalence; how much of the ≤ 11-leaf head-divergent word problem is decided (Stage 467, R31)
+
+Sources: `Universality/CrossStream.lean`; `docs/rta97-r31-recon-2026-12-08.md` (scratch in `probes/prototypes/stage467/`,
+uncommitted). Labels as in §46.
+
+**(1) [kernel].** For two item streams S, S′ (different engines allowed) with `Reads`: E k·as ~ E′ k′·as′ ⇒ item g ~
+item′ (g + c) for every g ≥ A k with g + c ≥ A′ k′, where c = (A′ k′ − |as′|) − (A k − |as|) is the difference of the two
+phases (`cross_tail`, `cross_pair`); hence κ-words are tail-equal under c for every joinability invariant κ
+(`kind_tailEq`), streams whose κ-words admit no shift have no convertible engine spines (`not_joinable_of_no_shift`), and
+terms reducing into the streams inherit it (`terms_tailEq`). `outer_pair`: for head-divergent H, H′, H·xs ~ H′·ys makes the
+i-th arguments FROM THE OUTSIDE joinable — the peel lemma read outside-in, so comparing two given terms needs no shift
+search. Axioms [propext, Quot.sound], pinned.
+
+**(2) The decided fraction [checked / measured].** The 4,092 head-divergent terms ≤ 11 leaves (no hnf within 400 head
+steps), 8,370,186 pairs: joined 7,243 (0.09 %, replayed common reducts) [checked]; separated by DESC-GF certificates
+1,907,654 (22.79 %) [checked]; separated by a κ-word mismatch between DEFINITE kinds (hnf arity found), at the outermost
+positions or one level down, 6,101,081 (72.89 %) [measured, in-window — they rest on permanence of the head prefix
+(head divergence of the 4,092, itself a 400-step budget verdict) and on the kinds found]; undecided 354,208 (4.23 %).
+Decided 95.77 %, of which 22.88 % [checked]. Robustness: doubling the windows lost 0 verdicts; 0 mismatches on 300 terms
+vs their own reducts; DESC-GF independently certified 785 / 800 sampled κ-separated pairs (15 budget, 0 joined).
+
+**(3) What is undecided [measured].** Every undecided pair is N (no hnf within the budget) against a definite kind. Every
+pair whose kind words agree (15,855) is decided: 7,243 joined, 8,612 separated (1,522 class pairs). So at these budgets
+there is no "same kind word, no join" candidate — nothing new for C30, C33′ or C36-GF. Of the undecided: 298,470 not
+reached by the DESC-GF sweep (guard), 47,792 per-pair timeouts, 7,946 DESC-GF undecided; 73,997 involve 134 terms with
+no definite item among the first 400. The residue is a head-normalisation budget problem, not an irregularity problem.
+
+**(4) Queue** (2026-12-08). (a) Upgrade (iii) toward [checked] with no new theory: finish DESC-GF on the 113,890 undecided
+class pairs, then on the κ-separated class pairs (lefford). (b) A SOUND head-normalisation decision would turn the
+in-window verdicts into certificates (make N definite and permanence decidable). R31 cites Waldmann's regular set of
+head-normalising S-terms; Waldmann (2000) proves regularity of the NORMALISING S-terms — whether the head-normalising set is
+known to be regular must be checked against the literature (Dance of the Starlings) before building on it. (c) Carried:
+R29-UPS non-merge, PD-AP readability, the recursion core (no well-founded measure for item-wise conversion, §58 (4)).
+
+Unchanged: C36-GF, C33, C33′, C35, C36, C37, R29-UPS, PD-AP are conjectures; C30 is REFUTED modulo the paper INF link; C31
+and RTA #97 are open.
