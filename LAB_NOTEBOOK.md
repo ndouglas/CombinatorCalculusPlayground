@@ -10373,3 +10373,9 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - `layerE_sound` + `adm_slot` in Certificates.lean; generated `PhaseAll.lean`: `<y>_shiftAll`, `<y>_slots`, `<y>_phase`
   for every kernel y (44 layer_sound, 35 layerE_sound, 3 mixed, 2 mismatch). Minimised template witnesses shrink the yS
   certificates ≈ 100x (≈ 200k → 2.4k / 6.8k characters), so nothing is left out of the default build. Notes §57.
+
+## 2026-12-08 — Stage 465: one kernel-checked automaton separates all yX03 engine pairs with 4 ∤ p
+
+- `UniformSep.lean`: `yX03_regular_sep` (∃ A, A.check ∧ ∀ n p, 4 ∤ p → separated) [kernel]; autX03 282 states; tower
+  period 8, phase atom = n mod 4 by induction. First `decide +kernel` (kernel reduction; native_decide still banned).
+- R30: abstract Phase Theorems A and B in scratch Lean (B: aperiodic item word ⇒ phase law + distinctness). Notes §58.
