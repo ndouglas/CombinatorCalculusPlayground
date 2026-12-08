@@ -4301,9 +4301,11 @@ search. Axioms [propext, Quot.sound], pinned.
 **(2) The decided fraction [checked / measured].** The 4,092 head-divergent terms ≤ 11 leaves (no hnf within 400 head
 steps), 8,370,186 pairs: joined 7,243 (0.09 %, replayed common reducts) [checked]; separated by DESC-GF certificates
 1,907,654 (22.79 %) [checked]; separated by a κ-word mismatch between DEFINITE kinds (hnf arity found), at the outermost
-positions or one level down, 6,101,081 (72.89 %) [measured, in-window — they rest on permanence of the head prefix
-(head divergence of the 4,092, itself a 400-step budget verdict) and on the kinds found]; undecided 354,208 (4.23 %).
-Decided 95.77 %, of which 22.88 % [checked]. Robustness: doubling the windows lost 0 verdicts; 0 mismatches on 300 terms
+positions or one level down, 6,101,081 (72.89 %) [measured, in-window — they rest on (i) the prefix above each separating
+position being head-divergent (observed over a window, not proved), (ii) membership of the universe (no hnf within the
+Stage 413 head budget, HCAP = 300), and, for ≈ 1.44 M depth-2 separations comparing two items with no hnf found,
+(iii) both items being head-divergent with permanent inner prefixes (observed over [300, 600] only)]; undecided 354,208
+(4.23 %). Decided 95.77 %; 22.88 % of all pairs [checked]. Robustness: doubling the depth-1 windows lost 0 verdicts; 0 mismatches on 300 terms
 vs their own reducts; DESC-GF independently certified 785 / 800 sampled κ-separated pairs (15 budget, 0 joined).
 
 **(3) What is undecided [measured].** Every undecided pair is N (no hnf within the budget) against a definite kind. Every
@@ -4314,9 +4316,10 @@ no definite item among the first 400. The residue is a head-normalisation budget
 
 **(4) Queue** (2026-12-08). (a) Upgrade (iii) toward [checked] with no new theory: finish DESC-GF on the 113,890 undecided
 class pairs, then on the κ-separated class pairs (lefford). (b) A SOUND head-normalisation decision would turn the
-in-window verdicts into certificates (make N definite and permanence decidable). R31 cites Waldmann's regular set of
-head-normalising S-terms; Waldmann (2000) proves regularity of the NORMALISING S-terms — whether the head-normalising set is
-known to be regular must be checked against the literature (Dance of the Starlings) before building on it. (c) Carried:
+in-window verdicts into certificates (make N definite and permanence decidable). R31 cites Waldmann's regular set H of
+head-normalising S-terms: it is stated as a theorem in Waldmann's WST 1999 slides (§2: the procedure "produces 81
+expressions, then stops"), unpublished as a proof or automaton; BEKW Question 10 (W3) asks for the automaton. Building on
+it means reconstructing that automaton and closure-checking it (TreeAut-style) — a concrete, well-posed next target. (c) Carried:
 R29-UPS non-merge, PD-AP readability, the recursion core (no well-founded measure for item-wise conversion, §58 (4)).
 
 Unchanged: C36-GF, C33, C33′, C35, C36, C37, R29-UPS, PD-AP are conjectures; C30 is REFUTED modulo the paper INF link; C31

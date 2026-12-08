@@ -10391,6 +10391,7 @@ separation stands; `stage425_pairs16w40_4m.out`).
 
 - `CrossStream.lean`: convertible engine spines of two item streams have joinable items under the phase-difference
   shift; `outer_pair` (outside-in peel, shift 0).
-- R31: of 8,370,186 pairs of head-divergent terms ≤ 11 leaves, 95.77 % decided (22.88 % [checked], 72.89 % κ-word
+- R31: of 8,370,186 pairs of head-divergent terms ≤ 11 leaves, 95.77 % decided (22.88 % of all pairs [checked], 72.89 % κ-word
   [measured, in-window]); the 4.23 % undecided are all no-hnf-within-budget vs definite kind. Notes §60.
-- Next: DESC-GF sweep to upgrade the κ verdicts; check the literature on regularity of head normalisation for S.
+- Next: DESC-GF sweep to upgrade the κ verdicts; reconstruct Waldmann's head-normalisation automaton (WST 1999 slides,
+  BEKW Q10 / W3) as a checked tree automaton.
