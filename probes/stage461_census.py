@@ -408,6 +408,15 @@ RUNS = {  # the lefford runs (~/ccp/s461, 2026-12-07/08, Python 3.11); run tag -
           'wall 3,000 s; after p1, concurrent with p2',
     'p3': 'fix round: P, caps raised, --redo of the 33 yX00 budget stops of p1 (19 check-cut + 14 timeout), '
           'guard 1,500 s, 20 workers, memcap 4 GB, deadline 3,000 s, wall 2,013 s; after p2',
+    # Stage 462 (~/ccp/s462, 2026-12-08, Python 3.11), variant yatom
+    'yu': 'Stage 462: U, variant yatom, caps default, all 84 y, guard 5,400 s, 20 workers, memcap 4 GB, deadline '
+          '10,800 s, wall 5,790 s',
+    'yp1': 'Stage 462: P, variant yatom, caps raised, --open (452-454 union + Stage 461 + a yu snapshot) on the 9 y '
+           'compY holdY y04 y08 y10 y11 y14 y17 y19, guard 600 s, 8 workers, memcap 4 GB, deadline 14,400 s, '
+           'wall 3,986 s; concurrent with the end of yu',
+    'yp2': 'Stage 462: P, variant yatom, caps raised, --open (452-454 union + Stage 461 + yu) on the 10 y y21 y22 '
+           'y27 y28 yL00 yL03 yT01 yU12 yX01 yX02, guard 600 s, 12 workers, memcap 4 GB, deadline 14,400 s, '
+           'wall 6,962 s; after yu, concurrent with yp1',
 }
 
 
