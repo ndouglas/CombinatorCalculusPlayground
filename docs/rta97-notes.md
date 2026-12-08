@@ -4206,7 +4206,7 @@ Code: `Universality/Certificates.lean` (`adm_slot`, `layerE_sound`), `Universali
 arbitrary items. `ShiftAll` routes: 44 by `layer_sound` (checkCert, fuel 7) only, 35 by the new `layerE_sound`
 (checkCertE on a slot pair) only, 3 mixed, 2 by `Layer2Mismatch`. Axioms [propext, Quot.sound], all 84 `_phase`,
 `adm_slot` and `layerE_sound` pinned. The default build takes ≈ 1 min after touching `Certificates.lean`; `PhaseAll.lean`
-alone ≈ 28 s, ≈ 2.4–2.7 GB.
+alone ≈ 28 s, ≈ 2.6–2.7 GB.
 
 **(2) Certificate size.** R29's yS00 / yS01 / yS03 certificates (≈ 200k characters, ≈ 6 GB) were large only because the
 template witnesses were never minimised; with `minimise_cert` (re-checked by the twin, and the minimised literal is what
@@ -4214,7 +4214,7 @@ the kernel checks) they are 2.4k and 6.8k characters, so all 84 y are in the def
 
 **(3) What this means.** On every kernel y's engine stream, the exact phase law — and with `saw2_conv_iff`, the reduction of
 conversion to phase plus item-wise conversion — is now a kernel theorem, not a census observation. It does not settle the
-regular side (R29-UPS, non-merge) nor anything beyond engine streams (PD-AP; R30 in progress).
+regular side (R29-UPS, non-merge) nor anything beyond engine streams (PD-AP).
 
 Unchanged: C36-GF, C33, C33′, C35, C36, C37, R29-UPS, PD-AP are conjectures; C30 is REFUTED modulo the paper INF link; C31
 and RTA #97 are open.

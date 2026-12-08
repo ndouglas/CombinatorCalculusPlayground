@@ -10372,4 +10372,4 @@ separation stands; `stage425_pairs16w40_4m.out`).
 
 - `layerE_sound` + `adm_slot` in Certificates.lean; generated `PhaseAll.lean`: `<y>_shiftAll`, `<y>_slots`, `<y>_phase`
   for every kernel y (44 layer_sound, 35 layerE_sound, 3 mixed, 2 mismatch). Minimised template witnesses shrink the yS
-  certificates ~100x, so nothing is left out of the default build. Notes §57.
+  certificates ≈ 100x (≈ 200k → 2.4k / 6.8k characters), so nothing is left out of the default build. Notes §57.
