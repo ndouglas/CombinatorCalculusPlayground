@@ -5,7 +5,8 @@
 # Provenance of TAB: Barendregt, Endrullis, Klop, Waldmann, "Dance of the Starlings" (2017), Fig. 14 -- a 35-state
 # deterministic bottom-up automaton over {S, app}; S is in state 0, state 34 is the printed "infinity" (no hnf).
 # Rows 0-21 were text-extracted (pdftotext -layout), rows 22-33 and the infinity row hand-transcribed from a 400-dpi
-# render of the page (R32, docs/rta97-r32-recon-2026-12-08.md). Soundness of the Lean certificates does NOT depend on
+# render of the page (R32, docs/rta97-r32-recon-2026-12-08.md). Sources: http://www.cs.ru.nl/~henk/BEKW.pdf (p. 18);
+# Waldmann's WST 1999 slides https://www.imn.htwk-leipzig.de/~waldmann/talk/wst99-slides.ps. Soundness of the Lean certificates does NOT depend on
 # the transcription being faithful: Lean checks the model property and (C1) of the table AS WRITTEN. Only the claim
 # "this is BEKW's automaton" (and hence the link to their Question 10) depends on it.
 #
@@ -191,7 +192,8 @@ import CombinatorCalculusPlayground.Universality.HnfAut
 # Stage 468: the 4,092 head-divergent S-terms of ≤ 11 leaves are certified NoHnf
 
 `U4092` is the R31 universe (notes §60; `docs/rta97-r32-recon-2026-12-08.md`): every S-term of ≤ 11 leaves with no
-head normal form within 3,000 head steps, in the canonical order of `probes/stage444_deep.py` (`gen 11`). Each is
+head normal form within 3,000 head steps, in the canonical order of `probes/stage444_deep.py` (`gen 11`) — the list's identity with that universe is
+Python-checked (`test_stage468_hnfaut.py`); the kernel proves NoHnf for every listed term. Each is
 K-free and in state 34 (∞) of the BEKW Fig. 14 automaton (`U4092_check`, by `decide +kernel`), hence has no hnf by
 `HnfAut.noHnf_of_st` — **[kernel]**, so the operational "divergent within 3,000 head steps" of the R31 census is now
 a theorem for all 4,092.

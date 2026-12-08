@@ -5,7 +5,8 @@ import CombinatorCalculusPlayground.Universality.HnfAut
 # Stage 468: the 4,092 head-divergent S-terms of ≤ 11 leaves are certified NoHnf
 
 `U4092` is the R31 universe (notes §60; `docs/rta97-r32-recon-2026-12-08.md`): every S-term of ≤ 11 leaves with no
-head normal form within 3,000 head steps, in the canonical order of `probes/stage444_deep.py` (`gen 11`). Each is
+head normal form within 3,000 head steps, in the canonical order of `probes/stage444_deep.py` (`gen 11`) — the list's identity with that universe is
+Python-checked (`test_stage468_hnfaut.py`); the kernel proves NoHnf for every listed term. Each is
 K-free and in state 34 (∞) of the BEKW Fig. 14 automaton (`U4092_check`, by `decide +kernel`), hence has no hnf by
 `HnfAut.noHnf_of_st` — **[kernel]**, so the operational "divergent within 3,000 head steps" of the R31 census is now
 a theorem for all 4,092.

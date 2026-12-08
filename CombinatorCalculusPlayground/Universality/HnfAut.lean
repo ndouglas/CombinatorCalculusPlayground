@@ -155,7 +155,7 @@ theorem st_conv {t u : Term} (ht : KFree t) (hu : KFree u) (h : Joinable t u) : 
   rw [← st_steps ht htw, ← st_steps hu huw]
 
 /-- **Terms in different states are not joinable** [kernel]. (The converse fails in general: equal states do not
-imply joinability.) -/
+imply joinability — 35 states, infinitely many distinct S-normal forms.) -/
 theorem not_joinable_of_st_ne {t u : Term} (ht : KFree t) (hu : KFree u) (h : st t ≠ st u) : ¬ Joinable t u :=
   fun hj => h (st_conv ht hu hj)
 
