@@ -46,6 +46,8 @@ import CombinatorCalculusPlayground.Universality.FiniteIndex
 import CombinatorCalculusPlayground.Universality.Phase
 import CombinatorCalculusPlayground.Universality.PhaseAll
 import CombinatorCalculusPlayground.Universality.UniformSep
+import CombinatorCalculusPlayground.Universality.EngineStream
+import CombinatorCalculusPlayground.Universality.TowerStream
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -2407,3 +2409,53 @@ import CombinatorCalculusPlayground.Universality.UniformSep
 #guard_msgs in #print axioms yX03_uniform_sep
 /-- info: 'yX03_regular_sep' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms yX03_regular_sep
+
+-- Stage 466: the abstract Phase Theorems for engine streams (`Universality/EngineStream.lean`): (A) distinct +
+-- alignable engines give the phase law and the conversion characterisation, with `saw2_phase` an instance; (B) an
+-- item word aperiodic under a joinability invariant gives the phase law AND distinctness; the kind `Hnf2Kind`
+-- ("reduces to some S a b") and the marker lemma (one kind value at a fixed block offset, nowhere else, block
+-- lengths frequently unbounded ⇒ aperiodic).
+/-- info: 'EngineStream.phase' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EngineStream.phase
+/-- info: 'EngineStream.conv_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EngineStream.conv_iff
+/-- info: 'saw2_phase_via_stream' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms saw2_phase_via_stream
+/-- info: 'ItemStream.phase' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ItemStream.phase
+/-- info: 'ItemStream.phase_of_join' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ItemStream.phase_of_join
+/-- info: 'ItemStream.distinct' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ItemStream.distinct
+/-- info: 'hnf2Kind_invariant' depends on axioms: [propext] -/
+#guard_msgs in #print axioms hnf2Kind_invariant
+/-- info: 'ItemStream.aperiodic_of_marker' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ItemStream.aperiodic_of_marker
+/-- info: 'ItemStream.phase_of_hnf2Marker' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ItemStream.phase_of_hnf2Marker
+/-- info: 'ItemStream.distinct_of_hnf2Marker' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ItemStream.distinct_of_hnf2Marker
+/-- info: 'EngineStream.phase_of_hnf2Marker' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EngineStream.phase_of_hnf2Marker
+/-- info: 'EngineStream.distinct_of_hnf2Marker' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EngineStream.distinct_of_hnf2Marker
+-- Stage 466: the first phase theorem beyond Layer2 — the tower stream of `S (S (S (S S))) (S S) S (S S)`
+-- (`Universality/TowerStream.lean`): engines `X (T h)`, X = S (S (S S S)) (S S), round `E h ⟶h* E (h+1) · block h`
+-- generic in h (3h + 2 items, marker `S (T (h+1)) Q` at index 0, all other items reach an engine), hence the
+-- phase law with growing rounds (2|as| + 3k'² + 7k' = 2|as'| + 3k² + 7k) and non-recurrence.
+/-- info: 'twE_round' depends on axioms: [propext] -/
+#guard_msgs in #print axioms twE_round
+/-- info: 'twE_noHnf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms twE_noHnf
+/-- info: 'twTerm_to_engine' does not depend on any axioms -/
+#guard_msgs in #print axioms twTerm_to_engine
+/-- info: 'towerStream_marker' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms towerStream_marker
+/-- info: 'towerStream_phase' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms towerStream_phase
+/-- info: 'towerStream_phase'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms towerStream_phase'
+/-- info: 'towerStream_distinct' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms towerStream_distinct
+/-- info: 'twE_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms twE_not_joinable

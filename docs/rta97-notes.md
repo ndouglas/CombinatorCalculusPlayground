@@ -4251,3 +4251,36 @@ Next: Stage 466 promotes A and B and tries the first non-Layer2 stream.
 
 Unchanged: C36-GF, C33, C33′, C35, C36, C37, R29-UPS, PD-AP are conjectures; C30 is REFUTED modulo the paper INF link; C31
 and RTA #97 are open.
+
+## 59. Abstract Phase Theorems in the kernel; the first stream beyond Layer2 (Stage 466)
+
+Sources: `docs/rta97-r30-recon-2026-12-08.md` (R30); `Universality/EngineStream.lean`, `Universality/TowerStream.lean`.
+Labels as in §46.
+
+**(1) Phase Theorem A (Stage 466, engine streams) [kernel]** (`EngineStream.phase`, `conv_iff`). An engine stream (E k head-divergent, E k ⟶h* E (k+1)·B k)
+with distinctness (`Distinct`) and alignment (`Aligned`) has the phase law |as| + A k′ = |as′| + A k (A = running block
+length) and the conversion characterisation. `saw2_phase_via_stream` re-proves `saw2_phase` through Theorem A
+(same statement, independent proof). R30 [paper]: for strictly growing blocks, alignment cannot be weakened — sparse
+counts make the shift theory harder, not easier.
+
+**(2) Phase Theorem B (Stage 466, item streams; not Stage 417's Theorem B) [kernel]** (`ItemStream.phase`, `distinct`). If the blocks read one global item word and that word is
+APERIODIC under some joinability invariant κ (no shift c > 0 is eventually a period), then the phase law AND engine
+distinctness follow — no recurrence, AP law or alignment hypothesis. It generalises (the contrapositive of) Theorem C
+(Stage 431: engine recurrence ⇒ periodic block stream) from recurrence to arbitrary shifts; for saw2, aperiodicity at
+multiples of q is exactly `saw2_blocks_nonperiodic`. κ = `Hnf2Kind` (t ⟶* S a b; `hnf2Kind_invariant`). **Marker lemma** (`aperiodic_of_marker`,
+start / end / block-index forms): one kind at strictly increasing positions and nowhere else, with gaps exceeding every
+bound infinitely often ⇒ aperiodic (R30's "nondecreasing" is unnecessary).
+
+**(3) The first non-Layer2 stream [kernel]** (`TowerStream.lean`). `S (S (S (S S))) (S S) S (S S)` ⟶h¹⁰ E₁·…;
+E_h ⟶h* E_{h+1}·B_h for every h with |B_h| = 3h + 2 (growing rounds; a 6-step prefix and h descents of 7 steps); the
+marker `M = S H Q` is the only hnf-arity-2 item of each block, every other item head-reduces to an engine and is
+head-divergent; hence the QUADRATIC phase law 2|as| + 3k′² + 7k′ = 2|as′| + 3k² + 7k (`towerStream_phase'`) and
+non-recurrence `twE_not_joinable` (h ≠ h′ ≥ 1). The proof uses only the marker and Theorem B — no sawtooth machinery.
+
+**(4) What it means, and what it does not.** Non-recurrence (C31-type statements) and the phase law now have a general
+route: an explicit round lemma plus a marker. What R30 flagged remains: deciding item-wise conversion has no known
+well-founded measure (the C30/C31 recursion core), cross-stream engine comparison is C36-GF/C33′ content, and the 91
+irregular terms and terms with hnf are untouched.
+
+Unchanged: C36-GF, C33, C33′, C35, C36, C37, R29-UPS, PD-AP are conjectures; C30 is REFUTED modulo the paper INF link; C31
+and RTA #97 are open.
