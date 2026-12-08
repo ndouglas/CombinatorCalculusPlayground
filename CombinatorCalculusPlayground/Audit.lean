@@ -50,6 +50,7 @@ import CombinatorCalculusPlayground.Universality.EngineStream
 import CombinatorCalculusPlayground.Universality.TowerStream
 import CombinatorCalculusPlayground.Universality.CrossStream
 import CombinatorCalculusPlayground.Universality.HnfAut4092
+import CombinatorCalculusPlayground.Universality.HnfSep
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -2491,3 +2492,23 @@ import CombinatorCalculusPlayground.Universality.HnfAut4092
 #guard_msgs in #print axioms HnfAut.noHnf_of_st
 /-- info: 'HnfAut.U4092_noHnf' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms HnfAut.U4092_noHnf
+
+-- Stage 469: the exact separation schema (`Universality/HnfSep.lean`): `outer_pair` + the BEKW state (state 34 ⇒
+-- NoHnf; the state is a conversion invariant) — two K-free terms reducing to spines with prefixes in state 34 whose
+-- i-th outside items are separated (state, arity, normal form, or one level down) are not joinable; no window.
+/-- info: 'HnfSep.not_joinable_of_outer' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms HnfSep.not_joinable_of_outer
+/-- info: 'HnfSep.not_joinable_of_outer_st' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms HnfSep.not_joinable_of_outer_st
+/-- info: 'HnfSep.not_joinable_of_outer_st34' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms HnfSep.not_joinable_of_outer_st34
+/-- info: 'HnfSep.not_joinable_of_outer_st₂' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms HnfSep.not_joinable_of_outer_st₂
+/-- info: 'HnfSep.not_joinable_hnf_args_st' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms HnfSep.not_joinable_hnf_args_st
+/-- info: 'HnfSep.not_joinable_of_outer_hnf_args' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms HnfSep.not_joinable_of_outer_hnf_args
+/-- info: 'HnfSep.not_joinable_of_outer_arity' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms HnfSep.not_joinable_of_outer_arity
+/-- info: 'HnfSep.not_joinable_of_outer_nf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms HnfSep.not_joinable_of_outer_nf

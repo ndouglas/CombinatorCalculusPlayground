@@ -71,3 +71,4 @@ import CombinatorCalculusPlayground.Universality.EngineStream
 import CombinatorCalculusPlayground.Universality.TowerStream
 import CombinatorCalculusPlayground.Universality.CrossStream
 import CombinatorCalculusPlayground.Universality.HnfAut4092
+import CombinatorCalculusPlayground.Universality.HnfSep
