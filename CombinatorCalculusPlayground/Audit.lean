@@ -48,6 +48,7 @@ import CombinatorCalculusPlayground.Universality.PhaseAll
 import CombinatorCalculusPlayground.Universality.UniformSep
 import CombinatorCalculusPlayground.Universality.EngineStream
 import CombinatorCalculusPlayground.Universality.TowerStream
+import CombinatorCalculusPlayground.Universality.CrossStream
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -2459,3 +2460,17 @@ import CombinatorCalculusPlayground.Universality.TowerStream
 #guard_msgs in #print axioms towerStream_distinct
 /-- info: 'twE_not_joinable' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms twE_not_joinable
+-- Stage 467: cross-stream tail equivalence — convertible engine spines of two item streams have joinable items under
+-- the phase-difference shift; κ-words tail-equal; counted from the outermost argument the shift is 0 (`Universality/CrossStream.lean`).
+/-- info: 'CrossStream.cross_pair' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CrossStream.cross_pair
+/-- info: 'CrossStream.cross_tail' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CrossStream.cross_tail
+/-- info: 'CrossStream.kind_tailEq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CrossStream.kind_tailEq
+/-- info: 'CrossStream.not_joinable_of_no_shift' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CrossStream.not_joinable_of_no_shift
+/-- info: 'CrossStream.terms_tailEq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CrossStream.terms_tailEq
+/-- info: 'CrossStream.outer_pair' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CrossStream.outer_pair
