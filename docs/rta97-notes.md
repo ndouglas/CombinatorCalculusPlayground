@@ -4257,13 +4257,13 @@ and RTA #97 are open.
 Sources: `docs/rta97-r30-recon-2026-12-08.md` (R30); `Universality/EngineStream.lean`, `Universality/TowerStream.lean`.
 Labels as in §46.
 
-**(1) Theorem A [kernel]** (`EngineStream.phase`, `conv_iff`). An engine stream (E k head-divergent, E k ⟶h* E (k+1)·B k)
+**(1) Phase Theorem A (Stage 466, engine streams) [kernel]** (`EngineStream.phase`, `conv_iff`). An engine stream (E k head-divergent, E k ⟶h* E (k+1)·B k)
 with distinctness (`Distinct`) and alignment (`Aligned`) has the phase law |as| + A k′ = |as′| + A k (A = running block
 length) and the conversion characterisation. `saw2_phase_via_stream` re-proves `saw2_phase` through Theorem A
 (same statement, independent proof). R30 [paper]: for strictly growing blocks, alignment cannot be weakened — sparse
 counts make the shift theory harder, not easier.
 
-**(2) Theorem B [kernel]** (`ItemStream.phase`, `distinct`). If the blocks read one global item word and that word is
+**(2) Phase Theorem B (Stage 466, item streams; not Stage 417's Theorem B) [kernel]** (`ItemStream.phase`, `distinct`). If the blocks read one global item word and that word is
 APERIODIC under some joinability invariant κ (no shift c > 0 is eventually a period), then the phase law AND engine
 distinctness follow — no recurrence, AP law or alignment hypothesis. It generalises (the contrapositive of) Theorem C
 (Stage 431: engine recurrence ⇒ periodic block stream) from recurrence to arbitrary shifts; for saw2, aperiodicity at
