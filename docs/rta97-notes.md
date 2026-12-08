@@ -4435,3 +4435,33 @@ procedure: signature + replayed joins + regular separation for the INF-equal res
 
 Unchanged: C36-GF, C33, C33′, C35, C36, C37, R29-UPS, PD-AP and BEKW Q10 are conjectures; C30 is REFUTED modulo the paper INF
 link; C31 and RTA #97 are open.
+
+## 64. The word problem on all terms ≤ 14 leaves; the first leftovers are missed joins (Stage 471, R34)
+
+**(1) Claim.** All 533,969,664,166 pairs of the 1,033,412 S-terms with ≤ 14 leaves are decided: 3,595,559 joined
+[replayed] and 533,966,068,607 separated [replayed + kernel schema], 0 undecided; 321,277 conversion classes
+[measured; lefford, ≈ 1.2 h]. Report `docs/rta97-r34-recon-2026-12-08.md`; scratch `probes/prototypes/stage471/`
+(untracked; run artefacts on lefford). The same code reproduces R33's partitions at 11 / 12 / 13.
+
+**(2) What 14 leaves needed.** The base pipeline left 6 pairs; all were missed joins — G1, the 12-leaf triple
+`S S (S X) X Y` one level deeper, joined by two nested root contractions (canon3, R = 2; one 61-leaf common reduct);
+G2, a head step plus the 12-leaf logs under the context `· (S S)`. New join rules (one-step reducts within the
+universe; congruence closure; canon3) now close them in-pipeline. Separation needed two escalations for the first
+time: 49 class pairs of towers separate only at hnf depth 9–10 (B⁹·st), and one head-divergent class pair needs
+outer nesting 6 (A-path of length 6). Ten terms have partial signatures; their pairs are decided by explicit conflict
+paths, never by id.
+
+**(3) Soundness.** Independent review: no blocking findings; every new edge is a reduction; escalated paths are
+nested instances of `not_joinable_hnf_args` / `not_joinable_of_outer_st34` / `not_joinable_of_st_ne` /
+`not_joinable_hnf_arity`, each re-checked by an independent verifier with 3 seeds; 3,000 + 3,000 sampled separations,
+1,500 random reducts and 9,000 hash/intern checks pass. The census is NOT a kernel theorem.
+
+**(4) Reading.** Through 14 leaves, everything not separated by the signature is a (sometimes deep) join; nothing
+C30-like occurs. The required depth/nesting grows slowly with size — the open question is whether it is bounded by a
+computable function of the terms (that would give a decision procedure for the signature-separable part), and what
+decides the INF-equal residue the C30 pair (17 / 20 leaves) represents. Next: a targeted census around the C30 pair;
+a Lean computable `sig` for the ≤ 11 slice; join keys modulo known joins (subsuming canon2/canon3/contexts) before 15
+leaves.
+
+Unchanged: C36-GF, C33, C33′, C35, C36, C37, R29-UPS, PD-AP and BEKW Q10 are conjectures; C30 is REFUTED modulo the paper INF
+link; C31 and RTA #97 are open.

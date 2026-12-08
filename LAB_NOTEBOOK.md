@@ -10418,3 +10418,10 @@ separation stands; `stage425_pairs16w40_4m.out`).
   6 nested paths kernel-checked in scratch; the census is not one kernel theorem. Notes §63.
 - The C30 pair has equal signatures at every configuration tried: the first true residue is expected to be C30-like.
 - Next: 14 leaves on lefford; a computable Lean `sig` with a soundness lemma.
+
+## 2026-12-08 — Stage 471 (docs, R34): the word problem on all terms ≤ 14 leaves
+
+- R34: all 533,969,664,166 pairs of S-terms ≤ 14 leaves decided (3,595,559 joined [replayed], rest separated
+  [replayed + kernel schema], 0 undecided). The 6 base-pipeline leftovers were missed joins (nested root contractions,
+  context congruence); first escalations: hnf depth 9–10, outer nesting 6. Reviewed, no blocking findings. Notes §64.
+- Next: targeted census around the C30 pair; Lean computable signature for ≤ 11.
