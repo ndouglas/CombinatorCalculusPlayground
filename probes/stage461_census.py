@@ -25,9 +25,16 @@
 #    'raised' = RAISED (150,000 / 4,000,000 / 40,000,000: 2.5-2.7x, sized to stay under the 4 GB poolguard memcap; a
 #    worker past the memcap is a 'memory' budget stop, never a verdict); 'tiny' only for the tests.
 #
+# Variant (Stage 462, --variant): the abstraction of both passes, stage462_yatom.VARIANTS = base (stage461_phase.PhiAbs,
+#    the default and the Stage 461 runs) | yatom | ysatom. Every record carries it (records without it are base); a row
+#    is one record per (pass, caps, variant). The table's union counts a row once, whichever variant separated it.
+#
 # CLI (from probes/):
 #   run OUT U|P CAPS GUARD W [--memcap GB] [--deadline SEC] [--prior REC,..] [--only Y,..] [--redo REC,..]
+#       [--variant V] [--open REC,..]
 #       --redo (P only): re-run the rows whose pass-P record at CAPS in REC is a budget stop (budget_stop)
+#       --open (P only): instead of --prior, the rows outside the Stage 452-454 union and not separated (checked)
+#              by any record in REC (any pass, caps or variant)
 #   plan [REC..]                  job counts per pass (P from the U records given)
 #   collect OUT RUN=FILE ...      the committed records (gzip, mtime 0), each tagged with its run
 #   table REC...                  the .out text (stdout)
@@ -44,6 +51,7 @@ import stage452_kcensus as KC
 import stage453_period as PP
 import stage454_census as S4
 import stage461_phase as Z
+import stage462_yatom as YA
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 P454 = os.path.join(HERE, 'prototypes', 'stage454', 'census.jsonl.gz')
@@ -100,6 +108,13 @@ def select_p(rows, prior, only=None):
     return [x for x in rows if (x[0], x[1]) not in done and (not only or yof(x) in only)]
 
 
+def select_open(rows, recs):
+    """the rows outside the Stage 452-454 union that no record in `recs` separated (checked; any pass, caps, variant)"""
+    by = prior_union(rows)
+    done = {k for k, src in by.items() if src} | {key(r) for r in recs if counted(r)}
+    return [x for x in rows if (x[0], x[1]) not in done]
+
+
 def select_redo(rows, recs, capn):
     """the rows whose current pass-P record at caps `capn` in `recs` is a budget stop (budget_stop)"""
     cur, _ = merged(recs)
@@ -120,10 +135,11 @@ def _show(v):
     return None if v is None else str(v)
 
 
-def _base(x, pas, caps, k, M):
+def _base(x, pas, caps, k, M, variant='base'):
     s, i, a, b, lab = x
     rec = KC._base(s, i, lab, P.parse(a), P.parse(b))
-    rec.update({'pass': pas, 'caps': caps, 'K': K, 'M': M, 'q': k.q, 'verdict': None, 'checked': None,
+    rec.update({'pass': pas, 'caps': caps, 'variant': variant, 'K': K, 'M': M, 'q': k.q, 'verdict': None,
+                'checked': None,
                 'states': None, 'trans': None, 'reach': None, 'v1': None, 'v2': None, 'reason': None})
     return rec
 
@@ -148,10 +164,10 @@ def _u_rows(aut, xs, recs):
             rec.update(verdict='separated', checked=P.check(cert, t, u) is True)
 
 
-def _p_row(x, k, M, caps, rec):
+def _p_row(x, k, M, caps, rec, abstraction=None):
     t, u = P.parse(x[2]), P.parse(x[3])
     try:
-        r = Z.phase_separate(t, u, k.term, k.q, K=K, M=M, caps=caps)
+        r = Z.phase_separate(t, u, k.term, k.q, K=K, M=M, caps=caps, abstraction=abstraction)
     except RuntimeError as e:                       # phase_separate: check rejected its own certificate
         rec.update(verdict='rejected', checked=False, reason=str(e)[:200])
         return
@@ -161,9 +177,12 @@ def _p_row(x, k, M, caps, rec):
 
 
 def task(job):
-    """job (pas, target, caps, guard, deadline); target = y name (U) or a stage452_kcensus row (P). A list of records."""
-    pas, target, capn, guard, deadline = job
+    """job (pas, target, caps, guard, deadline[, variant]); target = y name (U) or a stage452_kcensus row (P); variant
+    defaults to 'base'. A list of records."""
+    pas, target, capn, guard, deadline = job[:5]
+    variant = job[5] if len(job) > 5 else 'base'
     caps = caps_of(capn)
+    ab = YA.factory(variant)
     if pas == 'U':
         k = Z.kernel_y(target)
         M = m_uniform(k.q)
@@ -172,7 +191,7 @@ def task(job):
         k = Z.kernel_y(yof(target))
         M = m_pair(k.q, KC.parse_label(target[4])[2])
         xs = [target]
-    recs = [_base(x, pas, capn, k, M) for x in xs]
+    recs = [_base(x, pas, capn, k, M, variant) for x in xs]
     if deadline is not None:
         left = int(deadline - time.time())
         if left < 30:
@@ -187,7 +206,7 @@ def task(job):
     try:
         if pas == 'U':
             try:
-                aut = Z.uniform_build(k.term, k.q, K, M, caps)
+                aut = Z.uniform_build(k.term, k.q, K, M, caps, abstraction=ab)
             except P.Cap as e:
                 for r in recs:
                     r.update(verdict='cap', reason=str(e)[:200])
@@ -197,7 +216,7 @@ def task(job):
                     r.update(states=len(aut.C.V), trans=len(aut.trans), reach=len(aut.reach), build_sec=bs)
                 _u_rows(aut, xs, recs)
         else:
-            _p_row(target, k, M, caps, recs[0])
+            _p_row(target, k, M, caps, recs[0], ab)
     except Guard:
         stop = ('timeout', None)
     except MemoryError as e:                         # poolguard.MemoryCapExceeded
@@ -212,17 +231,22 @@ def task(job):
 
 
 # --- the run ----------------------------------------------------------------------------------------------------------
-def jobs_of(pas, capn, guard, deadline, prior=(), only=None, redo=None):
+def jobs_of(pas, capn, guard, deadline, prior=(), only=None, redo=None, variant='base', opn=None):
+    YA.factory(variant)                             # fail fast on an unknown variant
     rows = KC.rows()
     if redo is not None:                            # P only: re-run the budget stops of earlier P records at capn
         rs = [x for x in select_redo(rows, redo, capn) if not only or yof(x) in only]
-        return [('P', x, capn, guard, deadline) for x in rs]
+        return [('P', x, capn, guard, deadline, variant) for x in rs]
     if pas == 'U':
         ys = select_u(rows, only)
         size = {y: P.size(Z.kernel_y(y).term) for y in ys}
-        return [('U', y, capn, guard, deadline) for y in sorted(ys, key=lambda y: (size[y], y))]
-    rs = select_p(rows, prior, only)
-    return [('P', x, capn, guard, deadline) for x in sorted(rs, key=lambda x: (len(x[2]) + len(x[3]), x[0], x[1]))]
+        return [('U', y, capn, guard, deadline, variant) for y in sorted(ys, key=lambda y: (size[y], y))]
+    if opn is None:
+        rs = select_p(rows, prior, only)
+    else:
+        rs = [x for x in select_open(rows, opn) if not only or yof(x) in only]
+    return [('P', x, capn, guard, deadline, variant)
+            for x in sorted(rs, key=lambda x: (len(x[2]) + len(x[3]), x[0], x[1]))]
 
 
 def _jkey(job):
@@ -233,15 +257,19 @@ def _rkey(rec):
     return rec['y'] if rec['pass'] == 'U' else key(rec)
 
 
-def run(outp, pas, capn, guard, W, memcap=4.0, deadline=None, prior=None, only=None, redo=None):
+def run(outp, pas, capn, guard, W, memcap=4.0, deadline=None, prior=None, only=None, redo=None, variant='base',
+        opn=None):
     caps_of(capn)
     if redo is not None and pas != 'P':
         raise ValueError('--redo re-runs pass-P budget stops: pass must be P')
+    if opn is not None and pas != 'P':
+        raise ValueError('--open selects pass-P rows: pass must be P')
     dl = None if deadline is None else time.time() + deadline
-    jobs = jobs_of(pas, capn, guard, dl, KC.load(prior) if prior else (), only, KC.load(redo) if redo else None)
+    jobs = jobs_of(pas, capn, guard, dl, KC.load(prior) if prior else (), only, KC.load(redo) if redo else None,
+                   variant, KC.load(opn) if opn is not None else None)
     pending = {_jkey(j): j for j in jobs}
-    print('pass %s caps %s %s: %d jobs, guard %d s, %d workers, memcap %.1f GB, deadline %s' % (
-        pas, capn, list(caps_of(capn)), len(jobs), guard, W, memcap, deadline), flush=True)
+    print('pass %s caps %s %s variant %s: %d jobs, guard %d s, %d workers, memcap %.1f GB, deadline %s' % (
+        pas, capn, list(caps_of(capn)), variant, len(jobs), guard, W, memcap, deadline), flush=True)
     from poolguard import Pool
     pool = Pool(min(W, 32), mem_cap=int(memcap * 2**30), maxtasksperchild=1)
     t0 = time.time()
@@ -269,7 +297,7 @@ def run(outp, pas, capn, guard, W, memcap=4.0, deadline=None, prior=None, only=N
                         xs = [x for x in KC.rows() if yof(x) == tgt] if pas == 'U' else [tgt]
                         k = Z.kernel_y(tgt if pas == 'U' else yof(tgt))
                         M = m_uniform(k.q) if pas == 'U' else m_pair(k.q, KC.parse_label(tgt[4])[2])
-                        lost = [_base(x, pas, capn, k, M) for x in xs]
+                        lost = [_base(x, pas, capn, k, M, variant) for x in xs]
                         for r in lost:
                             r.update(verdict='lost', guard=guard, err=repr(e)[:200], sec=0.0)
                         emit(lost)
@@ -299,8 +327,12 @@ def collect(outp, specs):
 
 
 # --- summary ----------------------------------------------------------------------------------------------------------
+def variant_of(r):
+    return r.get('variant', 'base')
+
+
 def rkey(r):
-    return (r['pass'], r['caps'], r['set'], r['i'])
+    return (r['pass'], r['caps'], variant_of(r), r['set'], r['i'])
 
 
 def budget_stop(r):
@@ -320,7 +352,7 @@ def merged(recs):
                 raise ValueError('row %s recorded twice (first verdict %s)' % (k, cur[k]['verdict']))
             old.append(cur[k])
         cur[k] = r
-    return sorted(cur.values(), key=lambda r: (r['pass'], r['caps'], r['y'], r['n'], r['p'])), old
+    return sorted(cur.values(), key=lambda r: (r['pass'], r['caps'], variant_of(r), r['y'], r['n'], r['p'])), old
 
 
 def counted(r):
@@ -339,14 +371,21 @@ def summary(paths):
     cur, old = merged(raw)
     by = prior_union(rows)
     s461 = {key(r) for r in cur if counted(r)}
+    sbase = {key(r) for r in cur if counted(r) and variant_of(r) == 'base'}
     prior = {k for k, s in by.items() if s}
+    byvar = defaultdict(set)
+    for r in cur:
+        if counted(r):
+            byvar[variant_of(r)].add(key(r))
     ys = sorted({yof(x) for x in rows})
     lab = {(x[0], x[1]): KC.parse_label(x[4]) for x in rows}
     sep_y = {lab[k][0] for k in s461}
     uni_y = {lab[k][0] for k in s461 | prior}
     return dict(rows=len(rows), raw=raw, cur=cur, old=old, lab=lab, prior=len(prior), sep461=len(s461),
                 new=len(s461 - prior), newkeys=sorted(s461 - prior, key=lambda k: lab[k][:3]),
-                union=len(s461 | prior), none461=[y for y in ys if y not in sep_y],
+                union=len(s461 | prior), base_union=len(sbase | prior), gain=len(s461 - sbase - prior),
+                gainkeys=sorted(s461 - sbase - prior, key=lambda k: lab[k][:3]), byvar=dict(byvar),
+                none461=[y for y in ys if y not in sep_y],
                 none_union=[y for y in ys if y not in uni_y],
                 rejected=[r for r in cur if r['verdict'] in ('separated', 'rejected') and r.get('checked') is False],
                 cut=[r for r in cur if r['verdict'] == 'separated' and r.get('checked') is None],
@@ -377,7 +416,8 @@ def table(paths):
     cur, lab = s['cur'], s['lab']
     L = []
     w = L.append
-    w('Stage 461, Task 2: the stream-phase census (PhiAbs, K = %d) -- table of %s' % (K, ', '.join(
+    w('Stages 461-462: the stream-phase census (K = %d; variants %s) -- table of %s' % (
+        K, ', '.join(sorted({variant_of(r) for r in cur})) or '-', ', '.join(
         os.path.basename(p) for p in paths)))
     w('=' * 118)
     w('[checked] = a certificate accepted by stage447_sep.check on the exact pair (by this driver; pass P also inside')
@@ -397,38 +437,50 @@ def table(paths):
         sum(counted(r) for r in cur), len(s['rejected'])))
     w('    cut by the guard, checked None: a budget stop) %d' % len(s['cut']))
     w('')
-    w('(P) per pass x caps: verdict counts [separated = checked]')
+    w('(P) per pass x caps x variant: verdict counts [separated = checked]')
     w('-' * 118)
     groups = defaultdict(list)
     for r in cur:
-        groups[(r['pass'], r['caps'])].append(r)
+        groups[(r['pass'], r['caps'], variant_of(r))].append(r)
     for g in sorted(groups):
         rr = groups[g]
-        w('  %s/%-8s %4d rows over %2d y: %s' % (g[0], g[1], len(rr), len({r['y'] for r in rr}), _vc(rr)))
+        w('  %s/%s/%-7s %4d rows over %2d y: %s' % (g[0], g[1], g[2], len(rr), len({r['y'] for r in rr}), _vc(rr)))
         sep = [r for r in rr if counted(r)]
         if sep and sep[0].get('states') is not None:
             w('      states at separation: min %d, max %d; job sec max %.0f' % (
                 min(r['states'] for r in sep), max(r['states'] for r in sep), max(r['sec'] for r in sep)))
     w('')
-    w('(Y) per y, per pass x caps: rows / outcome counts')
+    w('(Y) per y, per pass x caps x variant: rows / outcome counts')
     w('-' * 118)
     for y in sorted({r['y'] for r in cur}):
         parts = []
         for g in sorted(groups):
             rr = [r for r in groups[g] if r['y'] == y]
             if rr:
-                parts.append('%s/%s[M%s] %s' % (g[0], g[1], ','.join(str(m) for m in sorted({r.get('M') for r in rr}, key=str)),
-                                                _vc(rr)))
+                ms = ','.join(str(m) for m in sorted({r.get('M') for r in rr}, key=str))
+                parts.append('%s/%s/%s[M%s] %s' % (g[0], g[1], g[2], ms, _vc(rr)))
         w('  %-6s q=%s  %s' % (y, next(r.get('q') for r in cur if r['y'] == y), ' | '.join(parts)))
     w('')
     w('(U) UNION with Stages 452-454 [checked]')
     w('-' * 118)
-    w('  Stage 452-454 union %d of %d; Stage 461 separates %d rows; newly separated (outside the 452-454 union) %d' % (
+    w('  Stage 452-454 union %d of %d; these records separate %d rows; newly separated (outside 452-454) %d' % (
         s['prior'], s['rows'], s['sep461'], s['new']))
+    for v in sorted(s['byvar']):
+        w('    variant %-7s separates %4d rows (%d outside the 452-454 union)' % (
+            v, len(s['byvar'][v]), len(s['byvar'][v] - s['prior_keys'])))
     w('  union separated %d of %d rows; still open %d' % (s['union'], s['rows'], s['rows'] - s['union']))
-    w('  y with no row separated by Stage 461 (%d): %s' % (len(s['none461']), ' '.join(s['none461']) or '-'))
-    w('  y with no row separated in the union 452-461 (%d): %s' % (len(s['none_union']),
-                                                                   ' '.join(s['none_union']) or '-'))
+    w('  newly separated relative to the 452-454 + base-variant union (%d): %d' % (s['base_union'], s['gain']))
+    w('  y with no row separated by these records (%d): %s' % (len(s['none461']), ' '.join(s['none461']) or '-'))
+    w('  y with no row separated in the union (%d): %s' % (len(s['none_union']), ' '.join(s['none_union']) or '-'))
+    w('')
+    w('(G) rows separated only by a non-base variant (%d), per y: n.p pair' % s['gain'])
+    w('-' * 118)
+    gy = defaultdict(list)
+    for k in s['gainkeys']:
+        y, n, p, a, b = lab[k]
+        gy[y].append('%d.%d:%d.%d~%d.%d' % (n, p, *a, *b))
+    for y in sorted(gy):
+        w('  %-6s %2d  %s' % (y, len(gy[y]), ' '.join(gy[y])))
     w('')
     w('(N) newly separated rows (%d), per y: n.p pair' % s['new'])
     w('-' * 118)
@@ -468,6 +520,10 @@ def main(argv):
                 kw['only'] = set(v.split(','))
             elif o == '--redo':
                 kw['redo'] = v.split(',')
+            elif o == '--variant':
+                kw['variant'] = v
+            elif o == '--open':
+                kw['opn'] = v.split(',')
             else:
                 raise SystemExit('unknown option %r' % o)
             i += 2
