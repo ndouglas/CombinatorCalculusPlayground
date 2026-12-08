@@ -10362,7 +10362,7 @@ separation stands; `stage425_pairs16w40_4m.out`).
 ## 2026-12-08 — Stage 463: the Phase Theorem in the kernel; R29
 
 - `Universality/Phase.lean`: `saw2_phase` (|as| + q·n′ = |as′| + q·n for convertible engine spines, arbitrary items),
-  `saw2_phase_mod`, `saw2_conv_iff` (conversion = phase + item-wise conversion), `holdout_phase` [kernel].
+  `saw2_phase_mod`, `saw2_conv_iff` (on engine spines of one stream, n ≤ n′: conversion = phase + item-wise conversion), `holdout_phase` [kernel].
 - R29: ShiftAll for all 84 kernel y in scratch Lean; the uniform automata's only y-specific obligation is non-merge of
   the phase atoms (no local certificate found; R29-UPS conjecture); 3,996 of 4,092 head-divergent terms ≤ 11 leaves
   have arithmetic-progression item laws (PD-AP conjecture). Notes §56.

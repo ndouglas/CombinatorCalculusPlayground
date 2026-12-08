@@ -2212,3 +2212,9 @@ import CombinatorCalculusPlayground.Universality.Phase
 #guard_msgs in #print axioms saw2_conv_iff
 /-- info: 'holdout_phase' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms holdout_phase
+/-- info: 'shiftAll_of_mismatch' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms shiftAll_of_mismatch
+/-- info: 'shiftAll_of_q3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms shiftAll_of_q3
+/-- info: 'saw2_not_joinable_of_phase' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms saw2_not_joinable_of_phase

@@ -4151,10 +4151,12 @@ every 0 < d < q), on the stream from any s₀ with cycle index ≥ 1, for ARBITR
 E(sₙ)·as ~ E(sₙ′)·as′ → |as| + q·n′ = |as′| + q·n (`saw2_phase`). Proof: a nonzero residue of the count difference is
 refuted by the shift theory (`not_joinable_engines`); a zero residue lets the shorter side run m rounds (`saw2Chain`) and
 peel (`joinable_apps_of_noHnf`) to E(sₙ₊ₘ) ~ E(sₙ′), and Theorem S′ forces n + m = n′. Corollaries [kernel]:
-`saw2_phase_mod` (the mod-M shadow, the invariant the R27 automata compute); `saw2_conv_iff` (for n ≤ n′: convertible iff
+`saw2_phase_mod` (the mod-M shadow; that the R27 automata compute it is our reading [paper]); `saw2_conv_iff` (for n ≤ n′: convertible iff
 |as′| = |as| + q(n′ − n) and the arguments are item-wise convertible after running E(sₙ) forward n′ − n rounds — on engine
-spines, conversion IS phase plus item-wise conversion); `shiftAll_of_mismatch` (`Layer2Mismatch` gives `ShiftAll`);
-`holdout_phase` (holdY, q = 3). Axioms [propext, Quot.sound], pinned in `Audit.lean`.
+spines of one stream, conversion IS phase plus item-wise conversion — the length conjunct already follows from the
+item-wise one); `shiftAll_of_mismatch` (`Layer2Mismatch` gives `ShiftAll`);
+`holdout_phase` (holdY, q = 3; in the repo the only kernel y instantiated so far). These, together with
+`shiftAll_of_q3` and `saw2_not_joinable_of_phase`, have axioms [propext, Quot.sound], pinned in `Audit.lean`.
 
 **(2) Coverage: all 84 kernel y [kernel, scratch].** R29 obtained `ShiftAll` for every kernel y in untracked scratch Lean
 (0 errors, axioms [propext, Quot.sound]): 44 by the existing fuel-7 `layer_sound` certificates, 32 by a new 15-line
@@ -4167,11 +4169,12 @@ heads, 84 Z-containing, 8 towers, 4 phase atoms, 1 y, others; only 40 states sha
 exactly one phase (the W-towers at phase ψ + q, `y Z_ψ`, one round piece per phase); reach has no cross-phase pair. y00
 differs (48 truncated states share terms with all 4 phases) yet its Z atoms never merge. [paper]: completing any finite
 phase algebra (towers mod 2M, engines ↦ phase atom, items inert) gives closedS and reachClosed by construction, and
-separation of every row with M ∤ qp is then exactly NON-MERGE of the Z atoms in reach. Non-merge is global; no local
+NON-MERGE of the Z atoms in reach suffices for separating every row with M ∤ qp (separation forces non-merge only
+for the phase pairs the rows realise). Non-merge is global; no local
 certificate was found (a phase labelling with a wildcard fails on y06 with 16,762 violations). [conjecture] R29-UPS:
 for every kernel y there is K such that for every M ≥ 2 one PhiAbsY(K, 2M) automaton separates all engine pairs with
-M ∤ qp (no merge on y06 for M = 2..10, y13-yatom M = 2..8; 39 y have a 33/33 uniform automaton; y27 merges at K = 4;
-≈ 45 undecided). Smallest uniform automaton: yX03 (282 states, 903 transitions, 508 reach pairs).
+M ∤ qp (no merge on y06 for M ∈ {2, 4, 8, 10}, y13-yatom M ∈ {2, 4, 8}; 39 y have a 33/33 uniform automaton; y27 merges at
+K = 4; the other 44 undecided). Smallest uniform automaton: yX03 (282 states, 903 transitions, 508 reach pairs).
 
 **(4) Beyond engine streams [measured].** All 4,092 head-divergent terms ≤ 11 leaves, 6,000 head steps, operator
 shapes at depth 4 with tower heights forgotten: items per recurrence constant (i) 5; arithmetic progression (constant
