@@ -4062,3 +4062,44 @@ conversion invariant on engine streams for every `Layer2Round` y; Lean: kernel-c
 
 Unchanged: C36-GF, C33, C33′, C35, C36, C37 are conjectures; C30 is REFUTED modulo the paper INF link; C31 and RTA #97
 are open.
+
+## 54. The stream-phase rung as a probe, and its census (Stage 461)
+
+Code: `probes/stage461_phase.py` (PhiAbs, `phase_separate`, `uniform_build` / `uniform_rows`; tests
+`test_stage461_phase.py`), `probes/stage461_census.py` (passes U and P; tests `test_stage461_census.py`), records
+`probes/prototypes/stage461/census.jsonl.gz`, table `probes/stage461_census.out`. Labels as in §46.
+
+**(1) The probe.** The R27 automaton, ported with one correction: y is valued by the same algebra as
+everything else (the 'c' atom, per = 2M), so a y containing c can be recognised. A term the finished uniform automaton
+does not cover is an explicit 'uncovered' row, never a separation. R27's y00 `1.1~0.1` certificate is reproduced exactly [checked]
+(578 states, 39,583 transitions, reach 30,978).
+
+**(2) The census (lefford, ≈ 6 h) [checked per row].** Pass U: one uniform automaton per kernel y at M = least M ≥ 2
+with M ∤ qp (p = 1..3), default caps — 1,103 rows separated. Pass P: per pair at M = least M ∤ qp, raised caps, on the
+1,669 rows U left — 264 more. Every separation re-checked by the driver with `stage447_sep.check` on the exact pair;
+0 rejected (a driver re-check rejection would be recorded as
+`separated` / `checked False`, a rejection inside `phase_separate` as `rejected`; both counted, both 0). The 452–454 union of 2,152 grows by **164 to 2,316 of 2,772** (456 open): y00 33, y02 33, yS02 23,
+yX00 23, yS00 / yS01 / yS03 16 each, y26 3, y21 1. Reviewer recount from the raw records agrees. y with no separated
+row in the 452–461 union: holdY, y14, y17, y19, y22, yL00, yU12, yX01, yX02 (y00 is no longer among them).
+Of the 1,669 P rows: undecided 336 timeout, 98 not-run, 44 memory; finished non-separations 839 cap (549 of them
+configuration caps) and 88 merged.
+
+**(3) Where the phase rung merges [measured].** y13's round adds exactly q = 3 items (items − q·n = 0 along 20 heads),
+and per pair all 33 y13 rows separate [checked]; only the uniform automaton merges, all four Z states pairwise. Cause:
+S-redexes whose head x is itself Z-valued (y13's lo-reducts put the stream under an S); the contractum gets 2 items
+where the target expects 3, so value-only naming links Z states of different phases. y06 has no such mismatch. yU09 shows the
+same signature; y27, yU09 and yL00 merge even per pair (mechanism traced for y13 and yU09 only).
+
+**(4) Costs.** `check` re-verifies the whole uniform automaton for each row: the per-row checks, not the build, cut
+217 of the 283 U timeouts (yS02, yS04/05/07–10, y21, y26); y20 and yS06 (66 rows) timed out in the build itself. Raising the uniform caps on the 39 capped y separated nothing.
+
+**(5) Queue** (2026-12-08; replaces §53 (5)). (a) The Z-under-S mismatch: a phase rule for S-redexes with a stream head
+(paper first: what φ does S Z y z carry?), then re-run y13 / y27 / yU09 / yL00. (b) A check-once-per-automaton
+verifier for uniform certificates (closedS / reachClosed once per automaton; only the per-row run of t, u and the
+non-membership test remain per row) — it does not help y20 / yS06, which need build budget. (c) Paper: φ as
+a conversion invariant on engine streams for every `Layer2Round` y; Lean: a phase-certificate lemma or one uniform
+certificate through `TreeAut.lean`. Carried: the 9 unseparated y and the other open rows (budget-cut y21, y26, y27, yS02, yL03, yT01, …; the
+`.out` per-y section); K = 5 y00 measurement is moot (y00 separated).
+
+Unchanged: C36-GF, C33, C33′, C35, C36, C37 are conjectures; C30 is REFUTED modulo the paper INF link; C31 and RTA #97
+are open.

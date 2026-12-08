@@ -10344,3 +10344,10 @@ separation stands; `stage425_pairs16w40_4m.out`).
   against the row files]. Preliminary uniform census: 15 of 47 kernel y fully separated, y13 merges, 31 undecided.
   Naming line superseded. Notes §53.
 - Next: Stage 461 — tested `stage461_phase.py`, then the phase census.
+
+## 2026-12-08 — Stage 461: the stream-phase rung as a tested probe; census 2,316 / 2,772
+
+- `stage461_phase.py` (PhiAbs per pair and uniform; 39 tests + 2 gated) and `stage461_census.py` (43 tests).
+- Lefford census (U uniform per y, P per pair): 1,367 rows separated [checked], 164 new; union 2,152 → 2,316 of 2,772.
+  y00 and y02 fully separated. y13 merges only uniformly: Z-valued heads under S (2 items where 3 expected). Notes §54.
+- Next: phase rule for S-redexes with a stream head; check-once verifier for uniform certificates; paper phase lemma.
