@@ -1,0 +1,50 @@
+# Produced by: python3 probes/stage469_kindcensus.py profiles P.jsonl.gz; python3 probes/stage469_kindcensus.py tally P.jsonl.gz --r31 <R31 scratch dir>
+# (local, ~1 min; profiles: H=4000 head steps max, NI=400 positions, HC=1000, depth 2 on the first 48 positions)
+# Stage 469: the <= 11-leaf head-divergent census with certified kinds (probes/stage469_kindcensus.py)
+# 4092 terms (R31 universe, all in BEKW state 34 = NoHnf [kernel, HnfAut.U4092_noHnf]), 8370186 pairs.
+# Precedence: joined > exact > DESC-GF > undecided. "exact" = the HnfSep schema (Universality/HnfSep.lean):
+# replayed head steps to spines whose prefixes are in state 34, then a computed state (or arity / nf / nested)
+# difference at one outside position; closed under the replayed join classes.
+
+| category | pairs | share | label |
+|---|---|---|---|
+| joined | 7243 | 0.0865 % | [replayed] R31 stage451_join witnesses, re-checked |
+| exact state-separated | 8362943 | 99.9135 % | [replayed + kernel schema] |
+| DESC-GF only | 0 | 0.0000 % | [checked] R31 verdicts (not re-run here) |
+| undecided | 0 | 0.0000 % | |
+
+decided resting only on replayed reductions + kernel lemmas: 8370186 = 100.0000 %
+decided overall: 8370186 = 100.0000 %
+
+exact, direct (per pair, before class closure) by first reason: {"st": 8352242, "arity": 0, "nf": 190, "A": 10009, "B": 461} (total 8362902)
+exact, added by deep nests (<= 4 levels) on residual class pairs + class closure: 41 (class pairs tried 16, separated 16)
+DESC-GF-separated pairs (R31) also exact: 1907654 of 1907654
+soundness alarm (direct exact separation inside a join class): 0
+certified outside positions per term (stop at 400): {"min": 400, "median": 411, "max": 441}
+pairs whose outside state words agree on the first L positions (L: pairs): {"1": 2480836, "2": 969537, "3": 432391, "4": 241148, "5": 135302, "10": 36078, "20": 18181, "50": 17944, "100": 17944, "200": 17944, "400": 17944}
+items examined: state 34 (no hnf, kernel) 1163393; state != 34 with hnf found 473407; state != 34, no hnf within 1000 steps 0
+
+against R31 (notes §60; its scratch partition recomputed exactly: joined 7243, DESC-GF 1907654, kappa 6101081, undecided 354208):
+  R31 kappa (in-window) separations reproduced exactly: 6101081; NOT reproduced: 0
+  R31 DESC-GF separations also exact: 1907654
+  R31 undecided now exact: 354208
+  exact separations on R31-joined pairs (must be 0): 0; join classes identical: True
+
+deep witnesses on residual class pairs (i j: nest; A = through state-34 spines, B = through hnfs):
+  1374 1748: A 0 B 0 A 1 st
+  1673 1674: A 0 A 1 A 0 st
+  1673 1675: A 0 A 1 A 0 st
+  1673 1763: A 0 A 1 A 0 st
+  1673 2892: A 0 A 0 A 2 st
+  1673 2907: A 0 A 0 A 1 st
+  1674 1675: A 1 A 1 A 1 st
+  1674 1763: A 1 A 1 A 1 st
+  1674 2892: A 0 A 0 A 2 st
+  1674 2907: A 0 A 0 A 1 st
+  1675 1763: A 2 A 0 A 1 st
+  1675 2892: A 0 A 0 A 2 st
+  1675 2907: A 0 A 0 A 1 st
+  1763 2892: A 0 A 0 A 2 st
+  1763 2907: A 0 A 0 A 1 st
+  2892 2907: A 0 A 0 A 1 st
+MEMGUARD peak ~1318 MB (sampled every 2 s) killed=0
