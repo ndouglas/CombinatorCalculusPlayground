@@ -4022,3 +4022,43 @@ Next: carry j mod m in the transition structure — first, on paper, whether "he
 non-head S-steps (R24 left it open); then a hand-built TAbs × (j mod 2) automaton, completed with GF naming, validated
 by `check`, one row, locally. A K = 5 verdict on y00 needs a raised configuration cap (one deliberate lefford
 measurement). Carried: the antichain closure in the census CLI; the hub-fed-slot diagnostic over the 620 open rows.
+
+## 53. The stream phase separates y00: a regular invariant (R27, Stage 460)
+
+Source: `docs/rta97-r27-recon-2026-12-07.md` (scratch in `probes/prototypes/stage460/`, uncommitted). Labels as in §46.
+
+**(1) The invariant [paper].** For an engine E(s) = F(j+1, b, y) applied to k items, the stream phase is
+φ = k − q·n(s) mod M, with n(j, b) = b(b+1)/2 − 1 + b − j the round index of s from (1,1). A round adds q items and
+advances n by one; a reset happens inside a round, so n is continuous across it; argument steps change neither head nor
+arity. So φ is constant along the head stream, and n mod M depends only on (j mod M, b mod 2M), i.e. on tower heights
+mod 2M — regular. For an engine pair (s, s+p), φ(t) − φ(u) = q·p mod M ≠ 0 whenever M ∤ qp. Theorem S′'s Lean proof
+does not state φ: it compares streams round by round and descends b levels through the W-towers (not finite-state).
+R24's literal "head arity + 3j mod 2" flips at every reset and is refuted [replayed].
+
+**(2) The automaton [checked].** `PhiAbs` = TAbs(K = 4, θ = 1, per = 2M) + an atom for c + an engine rule mapping a
+recognised engine value to ('Z', −q·n mod M) + ('Z', φ)·x = ('Z', φ+1). y00 `1.1~0.1` at M = 2: 578 states, 39,583
+transitions, separated, accepted by `check` and `check_ref`; swapped pair and `tamper` rejected. Per pair, odd p, M = 2:
+44 of 44 y00 / y06 rows. One uniform (pair-independent, values-only) automaton per y at M = 4 separates all 33 rows of
+y00 (594 states) and of y06 (371 states). Controller re-check (2026-12-07): the 44 per-pair certificates re-checked
+against pairs re-read from the Stage 452 row files (not the pickled strings), and the two uniform automata re-run from
+their saved transitions alone — 44/44, 33/33, 33/33 accepted by `check`; swapped and tampered all rejected.
+Controls [measured]: phase switched off gives q1 = q2; t against its own reducts (5, 11, 23 steps) not separated.
+
+**(3) Why the earlier levers merged.** R22–R26 truncated stream-headed terms at depth K; on y00 that truncation is the
+hub where both families coincide. PhiAbs makes every stream-headed value an atom, so the hub disappears, and the j
+information becomes a count at the root (via the C_k embedding, φ(t) = φ(u) + 3) instead of a value at the slot. The
+naming / value-lever line (R22–R26) is superseded. y00 is no longer a candidate counterexample to C33/C33′ — evidence
+for C33′, nothing more.
+
+**(4) Beyond y00 / y06 [measured, preliminary].** Uniform automaton over 47 of 84 kernel y (K = 4, M least with
+M ∤ qp for p ≤ 3, default `Caps()`, 120 s guard): 15 y fully separated [checked] (495 rows); y13 merges its Z states
+(diagnosis owed); 4 y hit the guard and 27 the completion cap (undecided); no y partially separated. 37 y not run.
+
+**(5) Queue** (2026-12-07; replaces §52 (3)). Promote PhiAbs and the uniform completion to a tested
+`probes/stage461_phase.py` (y00 / y06 checked certificates, convertible and phase-off controls, tamper); then the phase
+census over all 84 y (per pair and uniform; raised caps for capped y; lefford justified); diagnose y13. Paper: φ as a
+conversion invariant on engine streams for every `Layer2Round` y; Lean: kernel-check one uniform certificate through
+`TreeAut.lean`, or a generic phase-certificate lemma (the K-uniform certificate candidate).
+
+Unchanged: C36-GF, C33, C33′, C35, C36, C37 are conjectures; C30 is REFUTED modulo the paper INF link; C31 and RTA #97
+are open.
