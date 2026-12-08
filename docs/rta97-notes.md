@@ -4354,3 +4354,42 @@ and the state invariant, to turn the in-window share into checked verdicts.
 
 Unchanged: C36-GF, C33, C33′, C35, C36, C37, R29-UPS, PD-AP and BEKW Q10 are conjectures; C30 is REFUTED modulo the paper INF
 link; C31 and RTA #97 are open.
+
+## 62. The ≤ 11-leaf head-divergent word problem, decided without a window (Stage 469)
+
+Code: `Universality/HnfSep.lean` (schema), `Universality/HnfSepInstances.lean` (kernel instances), `probes/stage469_kindcensus.py`
+(tests `test_stage469_kindcensus.py`; table `probes/stage469_kindcensus.out`; data `probes/prototypes/stage469/r31_reuse.json.gz`).
+Labels as in §46.
+
+**(1) The schema [kernel].** `not_joinable_of_outer_st`: K-free t ⟶* H·xs, u ⟶* H′·ys with `st H = st H′ = 34` (both prefixes
+certified head-divergent, `noHnf_of_st`) and the i-th items from the outside in different BEKW states ⇒ ¬ t ~ u
+(`CrossStream.outer_pair` + `HnfAut.st_conv`). Variants: through state-34 spines one level down (A, `_st₂`), through hnf
+arguments (B, `_hnf_args`, with `not_joinable_hnf_args`), through normal forms / arity, and nestings. No window, no budget.
+
+**(2) The census [replayed + kernel schema].** All 8,370,186 pairs of the 4,092 head-divergent S-terms ≤ 11 leaves (the
+universe certified by `U4092_noHnf`): 7,243 joined (replayed common reducts) and 8,362,943 separated by the schema — 100 %
+decided: 8,352,242 by an outer item state, 10,009 by A, 461 by B, 190 by normal form, 41 via deep nests and class closure (16 class pairs by
+nest). Every term has
+≥ 400 certified outside positions. All of R31's in-window separations are reproduced, its 4.23 % undecided residue is now
+decided, its join classes are unchanged, and no separation falls inside a join class. Every item not in state 34 had an hnf
+found within 1,000 head steps (0 exceptions among 473,407; consistent with BEKW Q10 — an observation only).
+
+**(3) What is and is not kernel-checked.** The schema lemmas are kernel theorems; the census applies them to hypotheses
+(head-step reductions, BEKW states, positions, hnf arguments, normal forms) COMPUTED IN PYTHON. An independent reviewer
+re-implementation (BEKW table parsed from the Lean source; own head reduction and separation search) reproduced every
+depth-1 verdict over ALL pairs (8,352,242 exactly; 17,944 pairs agreeing on 400 positions), replayed all 2,654 join witnesses,
+found 0 state differences inside join classes, and separated every one of the 10,701 hard non-joined pairs and the 41 deep
+pairs directly. Fully kernel-checked: the census's `inst_115_2628` and the 8 reviewer instances in `HnfSepInstances.lean`
+(outer state ×3, A ×2, B ×2, depth 3 ×1; hypotheses closed by `decide`). The census as a whole is NOT a kernel theorem.
+The 190 normal-form verdicts rest on Python normalisation (no kernel route to `NormalForm` yet); 2 pairs rely on nf alone.
+The full R31 comparison uses uncommitted Stage 467 scratch; from committed data only its sample test is reproducible.
+
+**(4) What it means.** On this finite slice — head-divergent S-terms with at most 11 leaves — convertibility is completely
+decided by two finite tools: replayed joins and one finite model (35 states) applied along outer spines. Nothing here
+extends beyond 11 leaves, says anything about terms with an hnf (handled by hnf arity and recursion), or decides the word
+problem in general. Next: a fully kernel-checked version (a computable per-term signature with a soundness lemma, `decide`
+over the 4,092 terms) would turn (2) into one kernel theorem; and the same method at 12–13 leaves would test whether the
+"one finite model along outer spines" picture persists.
+
+Unchanged: C36-GF, C33, C33′, C35, C36, C37, R29-UPS, PD-AP and BEKW Q10 are conjectures; C30 is REFUTED modulo the paper INF
+link; C31 and RTA #97 are open.
