@@ -70,7 +70,7 @@ class PhiAbs(PP.TAbs):
         super().__init__(K, thr, per)
         if mode not in MODES:
             raise ValueError('PhiAbs: mode must be one of %r, got %r' % (MODES, mode))
-        if M < 1 or thr != 1 or per == 0 or per % (2 * M) != 0:
+        if M < 1 or thr != 1 or per <= 0 or per % (2 * M) != 0:
             raise ValueError('PhiAbs: the phase needs J mod M and b mod 2M: thr == 1 and per a positive multiple of '
                              '2M, got thr=%r per=%r M=%r' % (thr, per, M))
         self.ys = frozenset(ys)     # the values of y and its lo-reducts (yset)
@@ -198,7 +198,7 @@ def tcomplete_z(t, u, ab, caps):
 
 
 class PhaseResult(NamedTuple):
-    verdict: str                     # 'separated' | 'same' | 'merged' | 'cap'
+    verdict: str                     # 'separated' | 'same' | 'merged' | 'cap' | 'uncovered'
     cert: Optional[P.Cert] = None    # only when 'separated' (check accepted it)
     states: Optional[int] = None
     trans: Optional[int] = None
@@ -363,7 +363,16 @@ def uniform_rows(yname, K, M, caps=None):
         aut = uniform_build(k.term, k.q, K, M, caps)
     except P.Cap:
         return [UniformRow(n, p, lab, 'cap', None) for n, p, lab, t, u in rows]
-    return [uniform_row(aut, t, u, n, p, lab) for n, p, lab, t, u in rows]
+    return [_uniform_row_or_uncovered(aut, t, u, n, p, lab) for n, p, lab, t, u in rows]
+
+
+def _uniform_row_or_uncovered(aut, t, u, n, p, lab):
+    """uniform_row, except that a term the finished automaton does not cover (ValueError from aut.run) gives an
+    explicit 'uncovered' row instead of aborting the whole y; never a separation"""
+    try:
+        return uniform_row(aut, t, u, n, p, lab)
+    except ValueError:
+        return UniformRow(n, p, lab, 'uncovered', None)
 
 
 # --- CLI ------------------------------------------------------------------------------------------------------------

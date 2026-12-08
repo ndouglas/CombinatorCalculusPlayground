@@ -25,12 +25,7 @@ FULL = os.environ.get('STAGE461_FULL') == '1'
 
 
 def _rows(yname):
-    out = []
-    for s, i, a, b, lab in KC.rows():
-        y, n, p, sa, sb = KC.parse_label(lab)
-        if y == yname:
-            out.append((n, p, P.parse(a), P.parse(b)))
-    return out
+    return [(n, p, t, u) for n, p, lab, t, u in Z.y_rows(yname)]
 
 
 @pytest.fixture(scope='module')
@@ -295,3 +290,25 @@ def test_cli_uniform_prints_json(capsys):
 def test_cli_usage_error():
     with pytest.raises(SystemExit):
         Z.main(['bogus'])
+
+
+def test_phiabs_rejects_negative_period():
+    with pytest.raises(ValueError):
+        Z.PhiAbs(4, 1, -4, frozenset(), 'n', 2, 3)
+
+
+def test_uniform_rows_marks_an_uncovered_row_without_losing_the_rest(monkeypatch):
+    real = Z.uniform_row
+    calls = []
+
+    def flaky(aut, t, u, n=None, p=None, lab=None):
+        calls.append(lab)
+        if len(calls) == 1:
+            raise ValueError('term not covered by the uniform automaton')
+        return real(aut, t, u, n, p, lab)
+    monkeypatch.setattr(Z, 'uniform_row', flaky)
+    res = Z.uniform_rows('y06', 4, 4)
+    assert res[0].verdict == 'uncovered'
+    assert res[0].checked is None
+    assert all(r.verdict == 'separated' for r in res[1:])
+    assert len(res) == 33
