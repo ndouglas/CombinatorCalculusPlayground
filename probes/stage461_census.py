@@ -14,7 +14,8 @@
 #   A row counts as separated only if the record says verdict 'separated' AND checked True. A certificate check rejects
 #   is recorded as 'separated' with checked False (a defect to report, never a separation); phase_separate's own
 #   RuntimeError on a rejected certificate is recorded as 'rejected'.
-#   Budget stops (timeout, memory, not-run, lost) are UNDECIDED, as in Stage 454; so are 'cap' and 'uncovered'. So is
+#   Budget stops (timeout, memory, not-run, lost) are UNDECIDED, as in Stage 454; 'cap', 'merged', 'same' and
+#   'uncovered' are finished non-separations of this rung (not verdicts about the pair). UNDECIDED too is
 #   'separated' with checked None ('check-cut' in the table): the guard fired inside the driver's re-check (records of
 #   run p1, before the fix round; the fixed driver records 'timeout'); a later record supersedes it (budget_stop).
 #

@@ -256,7 +256,7 @@ class UniformRow(NamedTuple):
     n: Optional[int]
     p: Optional[int]
     lab: Optional[str]
-    verdict: str                     # 'separated' | 'same' | 'merged' | 'cap'
+    verdict: str                     # 'separated' | 'same' | 'merged' | 'cap' | 'uncovered'
     checked: Optional[bool]          # True for 'separated' (check accepted), else None
     v1: object = None
     v2: object = None
