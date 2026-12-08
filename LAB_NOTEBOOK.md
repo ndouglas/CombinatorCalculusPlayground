@@ -10409,3 +10409,12 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Census: 8,370,186 pairs → 7,243 joined + 8,362,943 separated = 100 % decided [replayed + kernel schema]; independently
   re-derived by a second implementation; 9 instances fully kernel-checked (`HnfSepInstances.lean`). Notes §62.
 - Next: kernel-checked census via a per-term signature; extend to 12–13 leaves.
+
+## 2026-12-08 — Stage 470 (docs, R33): the full word problem on all terms ≤ 13 leaves
+
+- R33: every pair of S-terms ≤ 11 leaves (281,165,041 pairs) decided — 47,081 joined [replayed], 281,117,960 separated
+  [replayed + kernel schema]; also ≤ 12 (3.40 G pairs) and ≤ 13 (42.2 G pairs), 0 undecided. Signature = BEKW state along
+  hnf arguments and outer state-34 spines; joins = keys, nf canon, root-step canon, joiner. Independently re-verified;
+  6 nested paths kernel-checked in scratch; the census is not one kernel theorem. Notes §63.
+- The C30 pair has equal signatures at every configuration tried: the first true residue is expected to be C30-like.
+- Next: 14 leaves on lefford; a computable Lean `sig` with a soundness lemma.
