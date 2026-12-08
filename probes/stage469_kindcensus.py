@@ -502,7 +502,6 @@ def tally(profiles, reuse, r31_full=None, deep=True):
             if w: sepE[a[k], b[k]] = sepE[b[k], a[k]] = True
         out['deep_class_pairs_tried'] = len(deep_w)
         out['deep_class_pairs_separated'] = sum(1 for d in deep_w if d['w'])
-        out['deep_alarm_same_class'] = 0
     sepD = np.zeros((C, C), bool)
     for i, j in reuse['desc_sep']: sepD[lab[i], lab[j]] = sepD[lab[j], lab[i]] = True
     Em = sepE[a, b] & ~same

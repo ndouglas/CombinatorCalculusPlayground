@@ -51,6 +51,7 @@ import CombinatorCalculusPlayground.Universality.TowerStream
 import CombinatorCalculusPlayground.Universality.CrossStream
 import CombinatorCalculusPlayground.Universality.HnfAut4092
 import CombinatorCalculusPlayground.Universality.HnfSep
+import CombinatorCalculusPlayground.Universality.HnfSepInstances
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -2516,3 +2517,20 @@ import CombinatorCalculusPlayground.Universality.HnfSep
 #guard_msgs in #print axioms HnfSep.not_joinable_of_outer_nf
 /-- info: 'HnfSep.inst_115_2628' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms HnfSep.inst_115_2628
+-- Stage 469: one kernel-checked instance per separation reason of the ≤ 11-leaf census (`Universality/HnfSepInstances.lean`).
+/-- info: 'hnfsep_inst_1004_2605' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms hnfsep_inst_1004_2605
+/-- info: 'hnfsep_inst_2521_2980' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms hnfsep_inst_2521_2980
+/-- info: 'hnfsep_inst_1679_3101' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms hnfsep_inst_1679_3101
+/-- info: 'hnfsep_inst_903_2510' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms hnfsep_inst_903_2510
+/-- info: 'hnfsep_inst_98_832' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms hnfsep_inst_98_832
+/-- info: 'hnfsep_inst_207_1087' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms hnfsep_inst_207_1087
+/-- info: 'hnfsep_inst_1376_1749' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms hnfsep_inst_1376_1749
+/-- info: 'hnfsep_inst_deep_1673_1674' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms hnfsep_inst_deep_1673_1674

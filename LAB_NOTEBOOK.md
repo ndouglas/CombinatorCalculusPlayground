@@ -10402,3 +10402,10 @@ separation stands; `stage425_pairs16w40_4m.out`).
   `noHnf_of_st` (state ∞ ⇒ head-divergent); `HnfAut4092.lean` certifies all 4,092 head-divergent terms ≤ 11 leaves.
 - R32: Waldmann's WST99 theorem has no published automaton; BEKW Q10 (converse) open — 0 counterexamples ≤ 16 leaves. Notes §61.
 - Next: R31 re-run with certified kinds.
+
+## 2026-12-08 — Stage 469: the ≤ 11-leaf head-divergent word problem decided without a window
+
+- `HnfSep.lean`: separation schema (state-∞ prefixes + differing outer item states ⇒ not convertible) [kernel].
+- Census: 8,370,186 pairs → 7,243 joined + 8,362,943 separated = 100 % decided [replayed + kernel schema]; independently
+  re-derived by a second implementation; 9 instances fully kernel-checked (`HnfSepInstances.lean`). Notes §62.
+- Next: kernel-checked census via a per-term signature; extend to 12–13 leaves.
