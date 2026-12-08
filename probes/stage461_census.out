@@ -9,7 +9,7 @@ Theorem S'). U: M = m_uniform(q); P: M = m_pair(q, p). Caps: default [60000, 150
 ----------------------------------------------------------------------------------------------------------------------
   run p1     1386 records  P, caps raised, the not-separated rows of the 42 y U had finished by then (prior: a U snapshot), guard 600 s, 16 workers, memcap 4 GB, deadline 14,400 s (reached), wall 14,400 s; concurrent with the end of u, p2, ur
   run p2      283 records  P, caps raised, the not-separated rows of the 11 y U finished last (prior: u), guard 600 s, 8 workers, memcap 2 GB, deadline 14,400 s (reached), wall 14,401 s; concurrent with p1 (summed memcaps 64 + 16 GB)
-  run p3       33 records  fix round: P, caps raised, --redo of the 33 yX00 budget stops of p1 (19 check-cut + 14 timeout / not-run), guard 1,500 s, 20 workers, memcap 4 GB, deadline 3,000 s, wall 2,013 s; after p2
+  run p3       33 records  fix round: P, caps raised, --redo of the 33 yX00 budget stops of p1 (19 check-cut + 14 timeout), guard 1,500 s, 20 workers, memcap 4 GB, deadline 3,000 s, wall 2,013 s; after p2
   run u      2772 records  U, caps default, all 84 y, guard 5,400 s, 20 workers, memcap 4 GB, deadline 7,200 s, wall 5,548 s
   run ur     1287 records  U, caps raised, the 39 y whose U job capped, guard 3,000 s, 16 workers, memcap 4 GB, deadline 4,800 s, wall 3,000 s; after p1, concurrent with p2
   records 5761; current (one per pass x caps x row) 5728; superseded budget stops 33

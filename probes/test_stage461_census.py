@@ -127,6 +127,23 @@ def test_u_job_timeout_is_budget_stop(monkeypatch):
     assert {r['verdict'] for r in recs} == {'timeout'} and all(r['checked'] is None for r in recs)
 
 
+def test_u_job_guard_during_row_checks_splits_separated_and_timeout(monkeypatch):
+    real = P.check
+    calls = []
+
+    def guarded(cert, t, u):
+        calls.append(1)
+        if len(calls) > 5:
+            raise D.Guard()
+        return real(cert, t, u)
+    monkeypatch.setattr(P, 'check', guarded)
+    recs = D.task(('U', 'y06', 'default', 600, None))
+    done = [r for r in recs if r['verdict'] == 'separated']
+    assert len(recs) == 33
+    assert len(done) == 5 and all(r['checked'] is True for r in done)
+    assert all(r['verdict'] == 'timeout' and r['checked'] is None for r in recs if r not in done)
+
+
 def test_u_job_rejected_certificate_recorded_unchecked(monkeypatch):
     monkeypatch.setattr(P, 'check', lambda cert, t, u: False)
     recs = D.task(('U', 'y06', 'default', 600, None))
