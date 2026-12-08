@@ -43,6 +43,7 @@ import CombinatorCalculusPlayground.Universality.InfAgree
 import CombinatorCalculusPlayground.Universality.TwinInf
 import CombinatorCalculusPlayground.Universality.SClass
 import CombinatorCalculusPlayground.Universality.FiniteIndex
+import CombinatorCalculusPlayground.Universality.Phase
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -2200,3 +2201,20 @@ import CombinatorCalculusPlayground.Universality.FiniteIndex
 #guard_msgs in #print axioms TreeAut.not_sep_of_sig_eq
 /-- info: 'TreeAut.finite_index' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TreeAut.finite_index
+-- Stage 463: the Phase Theorem — on an engine stream (Layer2Round, Layer2Slots, ShiftAll), convertible spines
+-- E(s_n)·as ~ E(s_n')·as' have equal phase |as| + q n' = |as'| + q n; its mod-M shadow; conversion = phase + item-wise
+-- convertibility after running the earlier engine forward; the hold-out instance (`Universality/Phase.lean`).
+/-- info: 'saw2_phase' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms saw2_phase
+/-- info: 'saw2_phase_mod' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms saw2_phase_mod
+/-- info: 'saw2_conv_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms saw2_conv_iff
+/-- info: 'holdout_phase' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms holdout_phase
+/-- info: 'shiftAll_of_mismatch' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms shiftAll_of_mismatch
+/-- info: 'shiftAll_of_q3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms shiftAll_of_q3
+/-- info: 'saw2_not_joinable_of_phase' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms saw2_not_joinable_of_phase

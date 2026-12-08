@@ -10358,3 +10358,12 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - `stage462_yatom.py` (PhiAbsY, variants yatom / ysatom) + `--variant` in the census driver. Lefford: U-yatom 1,281
   rows; P-yatom on the 445 open rows: none. Union 2,316 → 2,327 (y26 10, yS02 1). Notes §55.
 - Next: y27's merge; why the 9 no-row y explode their completions.
+
+## 2026-12-08 — Stage 463: the Phase Theorem in the kernel; R29
+
+- `Universality/Phase.lean`: `saw2_phase` (|as| + q·n′ = |as′| + q·n for convertible engine spines, arbitrary items),
+  `saw2_phase_mod`, `saw2_conv_iff` (on engine spines of one stream, n ≤ n′: conversion = phase + item-wise conversion), `holdout_phase` [kernel].
+- R29: ShiftAll for all 84 kernel y in scratch Lean; the uniform automata's only y-specific obligation is non-merge of
+  the phase atoms (no local certificate found; R29-UPS conjecture); 3,996 of 4,092 head-divergent terms ≤ 11 leaves
+  have arithmetic-progression item laws (PD-AP conjecture). Notes §56.
+- Next: promote ShiftAll for all kernel y; kernel-check yX03's uniform automaton.
