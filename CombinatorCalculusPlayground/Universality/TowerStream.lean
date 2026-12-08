@@ -17,7 +17,8 @@ prefix `E h ⟶h* W h · L` followed by `h` descents `W (k+1) · R ⟶h⁷ W k �
 The **marker** is `M = S H Q` (hnf arity 2, list index 0); every other item head-reduces to an
 engine `E (h+1)` under arguments, hence is head-divergent (for `h ≥ 1`). So the stream from `E 1`
 satisfies the hnf-2 marker theorem (`EngineStream.phase_of_hnf2Marker`) with blocks of length
-`3h + 5` — the first kernel phase theorem for a stream with growing rounds (`towerStream_phase`),
+`3k + 5` at stream index k = h − 1 — the first kernel phase theorem in this repo for a stream with
+growing rounds (`towerStream_phase`),
 and its engines never recur (`towerStream_distinct`).
 -/
 open Term
@@ -63,7 +64,7 @@ def twTerm : Term :=
 /-! ## Head steps -/
 
 /-- Every head step fires `S f g x` at the bottom of the spine. -/
-theorem hs_root (f g x : Term) (R : List Term) {v : Term}
+theorem tw_hs_root (f g x : Term) (R : List Term) {v : Term}
     (h : HeadSteps (apps (app (app f x) (app g x)) R) v) :
     HeadSteps (apps (app (app (app S f) g) x) R) v :=
   HeadSteps.tail ((HeadStep.root f g x).apps R) h
@@ -76,14 +77,14 @@ theorem HeadSteps.apps_engine {c E : Term} {as : List Term} (h : HeadSteps c (ap
 /-- **The descent** (7 head steps): `W (k+1) · R ⟶h* W k · G k · R`. -/
 theorem twW_descent (h k : Nat) (R : List Term) :
     HeadSteps (apps (twW h (k + 1)) R) (apps (twW h k) (twGroup h k ++ R)) := by
-  refine hs_root S (twT k) (twT (h + 1)) (twM h :: R) ?_
-  refine hs_root (twT (h + 1)) (app (twT k) (twT (h + 1))) (twM h) R ?_
-  refine hs_root S (twT h) (twM h) (twW h k :: R) ?_
-  refine hs_root (twM h) (app (twT h) (twM h)) (twW h k) R ?_
-  refine hs_root (twT (h + 1)) (twQ h) (twW h k) (app (app (twT h) (twM h)) (twW h k) :: R) ?_
-  refine hs_root S (twT h) (twW h k)
+  refine tw_hs_root S (twT k) (twT (h + 1)) (twM h :: R) ?_
+  refine tw_hs_root (twT (h + 1)) (app (twT k) (twT (h + 1))) (twM h) R ?_
+  refine tw_hs_root S (twT h) (twM h) (twW h k :: R) ?_
+  refine tw_hs_root (twM h) (app (twT h) (twM h)) (twW h k) R ?_
+  refine tw_hs_root (twT (h + 1)) (twQ h) (twW h k) (app (app (twT h) (twM h)) (twW h k) :: R) ?_
+  refine tw_hs_root S (twT h) (twW h k)
     (app (twQ h) (twW h k) :: app (app (twT h) (twM h)) (twW h k) :: R) ?_
-  refine hs_root (twW h k) (app (twT h) (twW h k)) (app (twQ h) (twW h k))
+  refine tw_hs_root (twW h k) (app (twT h) (twW h k)) (app (twQ h) (twW h k))
     (app (app (twT h) (twM h)) (twW h k) :: R) ?_
   exact HeadSteps.refl _
 
@@ -100,11 +101,11 @@ theorem twW_engine (h : Nat) : ∀ k (R : List Term),
 theorem twE_round_tail (h : Nat) (R : List Term) :
     HeadSteps (apps (app (app (app S (app (app S S) S)) (twT h)) (twT (h + 1))) R)
       (apps (twE (h + 1)) (twBlock h ++ R)) := by
-  refine hs_root (app (app S S) S) (twT h) (twT (h + 1)) R ?_
-  refine hs_root S S (twT (h + 1)) (twQ h :: R) ?_
-  refine hs_root (twT (h + 1)) (app S (twT (h + 1))) (twQ h) R ?_
-  refine hs_root S (twT h) (twQ h) (twM h :: R) ?_
-  refine hs_root (twQ h) (app (twT h) (twQ h)) (twM h) R ?_
+  refine tw_hs_root (app (app S S) S) (twT h) (twT (h + 1)) R ?_
+  refine tw_hs_root S S (twT (h + 1)) (twQ h :: R) ?_
+  refine tw_hs_root (twT (h + 1)) (app S (twT (h + 1))) (twQ h) R ?_
+  refine tw_hs_root S (twT h) (twQ h) (twM h :: R) ?_
+  refine tw_hs_root (twQ h) (app (twT h) (twQ h)) (twM h) R ?_
   have := twW_engine h h (twL h :: R)
   simpa [twBlock, List.append_assoc] using this
 
@@ -125,16 +126,16 @@ theorem twTerm_to_engine :
       [(app (app S (app (app S (app S (app (app S S) S))) (app S S))) (app (app S S) (app (app S (app S (app (app S S) S))) (app S S)))),
        (app (app (app S (app (app S S) S)) (app (app (app S S) S) (app S (app (app S S) S)))) (app S S))]) := by
   unfold twTerm
-  refine hs_root (app S (app S (app S S))) (app S S) S [(app S S)] ?_
-  refine hs_root (app S (app S S)) S (app (app S S) S) [(app S S)] ?_
-  refine hs_root (app S S) (app (app S S) S) (app S (app (app S S) S)) [(app S S)] ?_
-  refine hs_root S (app S (app (app S S) S)) (app (app (app S S) S) (app S (app (app S S) S))) [(app S S)] ?_
-  refine hs_root (app (app (app S S) S) (app S (app (app S S) S))) (app (app S (app (app S S) S)) (app (app (app S S) S) (app S (app (app S S) S)))) (app S S) [] ?_
-  refine hs_root S S (app S (app (app S S) S)) [(app S S), (app (app (app S (app (app S S) S)) (app (app (app S S) S) (app S (app (app S S) S)))) (app S S))] ?_
-  refine hs_root (app S (app (app S S) S)) (app S (app S (app (app S S) S))) (app S S) [(app (app (app S (app (app S S) S)) (app (app (app S S) S) (app S (app (app S S) S)))) (app S S))] ?_
-  refine hs_root (app (app S S) S) (app S S) (app (app S (app S (app (app S S) S))) (app S S)) [(app (app (app S (app (app S S) S)) (app (app (app S S) S) (app S (app (app S S) S)))) (app S S))] ?_
-  refine hs_root S S (app (app S (app S (app (app S S) S))) (app S S)) [(app (app S S) (app (app S (app S (app (app S S) S))) (app S S))), (app (app (app S (app (app S S) S)) (app (app (app S S) S) (app S (app (app S S) S)))) (app S S))] ?_
-  refine hs_root (app (app S (app S (app (app S S) S))) (app S S)) (app S (app (app S (app S (app (app S S) S))) (app S S))) (app (app S S) (app (app S (app S (app (app S S) S))) (app S S))) [(app (app (app S (app (app S S) S)) (app (app (app S S) S) (app S (app (app S S) S)))) (app S S))] ?_
+  refine tw_hs_root (app S (app S (app S S))) (app S S) S [(app S S)] ?_
+  refine tw_hs_root (app S (app S S)) S (app (app S S) S) [(app S S)] ?_
+  refine tw_hs_root (app S S) (app (app S S) S) (app S (app (app S S) S)) [(app S S)] ?_
+  refine tw_hs_root S (app S (app (app S S) S)) (app (app (app S S) S) (app S (app (app S S) S))) [(app S S)] ?_
+  refine tw_hs_root (app (app (app S S) S) (app S (app (app S S) S))) (app (app S (app (app S S) S)) (app (app (app S S) S) (app S (app (app S S) S)))) (app S S) [] ?_
+  refine tw_hs_root S S (app S (app (app S S) S)) [(app S S), (app (app (app S (app (app S S) S)) (app (app (app S S) S) (app S (app (app S S) S)))) (app S S))] ?_
+  refine tw_hs_root (app S (app (app S S) S)) (app S (app S (app (app S S) S))) (app S S) [(app (app (app S (app (app S S) S)) (app (app (app S S) S) (app S (app (app S S) S)))) (app S S))] ?_
+  refine tw_hs_root (app (app S S) S) (app S S) (app (app S (app S (app (app S S) S))) (app S S)) [(app (app (app S (app (app S S) S)) (app (app (app S S) S) (app S (app (app S S) S)))) (app S S))] ?_
+  refine tw_hs_root S S (app (app S (app S (app (app S S) S))) (app S S)) [(app (app S S) (app (app S (app S (app (app S S) S))) (app S S))), (app (app (app S (app (app S S) S)) (app (app (app S S) S) (app S (app (app S S) S)))) (app S S))] ?_
+  refine tw_hs_root (app (app S (app S (app (app S S) S))) (app S S)) (app S (app (app S (app S (app (app S S) S))) (app S S))) (app (app S S) (app (app S (app S (app (app S S) S))) (app S S))) [(app (app (app S (app (app S S) S)) (app (app (app S S) S) (app S (app (app S S) S)))) (app S S))] ?_
   exact HeadSteps.refl _
 
 /-! ## Kinds -/
@@ -161,74 +162,74 @@ theorem twE_noHnf (h : Nat) : NoHnf (twE h) := by
   exact ⟨_, _, twE_step h as, twE_round_tail h as, h + 1, _, rfl⟩
 
 /-- A K-free term head-reducing to an engine under arguments is head-divergent. -/
-theorem noHnf_of_to_engine {c : Term} (hK : KFree c) {h : Nat} {as : List Term}
+theorem tw_noHnf_of_to_engine {c : Term} (hK : KFree c) {h : Nat} {as : List Term}
     (hc : HeadSteps c (apps (twE h) as)) : NoHnf c :=
   NoHnf.of_headSteps_to hK hc ((twE_noHnf h).apps as)
 
 /-- `c` head-reduces to the engine `E (h+1)` under some arguments. -/
-def ToEngine (h : Nat) (c : Term) : Prop := ∃ as, HeadSteps c (apps (twE (h + 1)) as)
+def TwToEngine (h : Nat) (c : Term) : Prop := ∃ as, HeadSteps c (apps (twE (h + 1)) as)
 
-theorem twW_toEngine (h k : Nat) : ToEngine h (twW h k) := by
+theorem twW_toEngine (h k : Nat) : TwToEngine h (twW h k) := by
   have := twW_engine h k []
   rw [List.append_nil] at this
   exact ⟨_, this⟩
 
-theorem ToEngine.apps {h : Nat} {c : Term} (hc : ToEngine h c) (R : List Term) :
-    ToEngine h (apps c R) :=
+theorem TwToEngine.apps {h : Nat} {c : Term} (hc : TwToEngine h c) (R : List Term) :
+    TwToEngine h (apps c R) :=
   let ⟨as, hs⟩ := hc; ⟨as ++ R, hs.apps_engine R⟩
 
 /-- `Q (W k)` reaches `W k` under arguments (`h = j + 1`). -/
-theorem twQW_toEngine (j k : Nat) : ToEngine (j + 1) (app (twQ (j + 1)) (twW (j + 1) k)) := by
+theorem twQW_toEngine (j k : Nat) : TwToEngine (j + 1) (app (twQ (j + 1)) (twW (j + 1) k)) := by
   obtain ⟨as, hs⟩ := (twW_toEngine (j + 1) k).apps
     [app (app (twT j) (twT (j + 2))) (twW (j + 1) k),
       app (app (twT (j + 1)) (twW (j + 1) k)) (app (app (twT j) (twT (j + 2))) (twW (j + 1) k))]
   refine ⟨as, ?_⟩
-  refine hs_root S (twT j) (twT (j + 2)) [twW (j + 1) k] ?_
-  refine hs_root (twT (j + 2)) (app (twT j) (twT (j + 2))) (twW (j + 1) k) [] ?_
-  refine hs_root S (twT (j + 1)) (twW (j + 1) k) [app (app (twT j) (twT (j + 2))) (twW (j + 1) k)] ?_
-  refine hs_root (twW (j + 1) k) (app (twT (j + 1)) (twW (j + 1) k))
+  refine tw_hs_root S (twT j) (twT (j + 2)) [twW (j + 1) k] ?_
+  refine tw_hs_root (twT (j + 2)) (app (twT j) (twT (j + 2))) (twW (j + 1) k) [] ?_
+  refine tw_hs_root S (twT (j + 1)) (twW (j + 1) k) [app (app (twT j) (twT (j + 2))) (twW (j + 1) k)] ?_
+  refine tw_hs_root (twW (j + 1) k) (app (twT (j + 1)) (twW (j + 1) k))
     (app (app (twT j) (twT (j + 2))) (twW (j + 1) k)) [] ?_
   exact hs
 
 /-- `T h (W k) (Q (W k))` reaches `W k` under arguments (`h = j + 1`). -/
 theorem twTWQW_toEngine (j k : Nat) :
-    ToEngine (j + 1) (app (app (twT (j + 1)) (twW (j + 1) k)) (app (twQ (j + 1)) (twW (j + 1) k))) := by
+    TwToEngine (j + 1) (app (app (twT (j + 1)) (twW (j + 1) k)) (app (twQ (j + 1)) (twW (j + 1) k))) := by
   obtain ⟨as, hs⟩ := (twW_toEngine (j + 1) k).apps
     [app (twQ (j + 1)) (twW (j + 1) k),
       app (app (twT j) (twW (j + 1) k)) (app (twQ (j + 1)) (twW (j + 1) k))]
   refine ⟨as, ?_⟩
-  refine hs_root S (twT j) (twW (j + 1) k) [app (twQ (j + 1)) (twW (j + 1) k)] ?_
-  refine hs_root (twW (j + 1) k) (app (twT j) (twW (j + 1) k)) (app (twQ (j + 1)) (twW (j + 1) k)) [] ?_
+  refine tw_hs_root S (twT j) (twW (j + 1) k) [app (twQ (j + 1)) (twW (j + 1) k)] ?_
+  refine tw_hs_root (twW (j + 1) k) (app (twT j) (twW (j + 1) k)) (app (twQ (j + 1)) (twW (j + 1) k)) [] ?_
   exact hs
 
 /-- `T h M (W k)` reaches `W k` under arguments (`h = j + 1`). -/
 theorem twTMW_toEngine (j k : Nat) :
-    ToEngine (j + 1) (app (app (twT (j + 1)) (twM (j + 1))) (twW (j + 1) k)) := by
+    TwToEngine (j + 1) (app (app (twT (j + 1)) (twM (j + 1))) (twW (j + 1) k)) := by
   obtain ⟨as, hs⟩ := (twW_toEngine (j + 1) k).apps
     [app (twQ (j + 1)) (twW (j + 1) k),
       app (app (twT (j + 1)) (twW (j + 1) k)) (app (twQ (j + 1)) (twW (j + 1) k)),
       app (app (twT j) (twM (j + 1))) (twW (j + 1) k)]
   refine ⟨as, ?_⟩
-  refine hs_root S (twT j) (twM (j + 1)) [twW (j + 1) k] ?_
-  refine hs_root (twM (j + 1)) (app (twT j) (twM (j + 1))) (twW (j + 1) k) [] ?_
-  refine hs_root (twT (j + 2)) (twQ (j + 1)) (twW (j + 1) k)
+  refine tw_hs_root S (twT j) (twM (j + 1)) [twW (j + 1) k] ?_
+  refine tw_hs_root (twM (j + 1)) (app (twT j) (twM (j + 1))) (twW (j + 1) k) [] ?_
+  refine tw_hs_root (twT (j + 2)) (twQ (j + 1)) (twW (j + 1) k)
     [app (app (twT j) (twM (j + 1))) (twW (j + 1) k)] ?_
-  refine hs_root S (twT (j + 1)) (twW (j + 1) k)
+  refine tw_hs_root S (twT (j + 1)) (twW (j + 1) k)
     [app (twQ (j + 1)) (twW (j + 1) k), app (app (twT j) (twM (j + 1))) (twW (j + 1) k)] ?_
-  refine hs_root (twW (j + 1) k) (app (twT (j + 1)) (twW (j + 1) k)) (app (twQ (j + 1)) (twW (j + 1) k))
+  refine tw_hs_root (twW (j + 1) k) (app (twT (j + 1)) (twW (j + 1) k)) (app (twQ (j + 1)) (twW (j + 1) k))
     [app (app (twT j) (twM (j + 1))) (twW (j + 1) k)] ?_
   exact hs
 
 /-- `L = T h Q M` reaches `W h` under arguments (`h = j + 1`). -/
-theorem twL_toEngine (j : Nat) : ToEngine (j + 1) (twL (j + 1)) := by
+theorem twL_toEngine (j : Nat) : TwToEngine (j + 1) (twL (j + 1)) := by
   obtain ⟨as, hs⟩ := (twW_toEngine (j + 1) (j + 1)).apps [app (app (twT j) (twQ (j + 1))) (twM (j + 1))]
   refine ⟨as, ?_⟩
-  refine hs_root S (twT j) (twQ (j + 1)) [twM (j + 1)] ?_
-  refine hs_root (twQ (j + 1)) (app (twT j) (twQ (j + 1))) (twM (j + 1)) [] ?_
+  refine tw_hs_root S (twT j) (twQ (j + 1)) [twM (j + 1)] ?_
+  refine tw_hs_root (twQ (j + 1)) (app (twT j) (twQ (j + 1))) (twM (j + 1)) [] ?_
   exact hs
 
 /-- Every group item is K-free and reaches an engine (`h = j + 1`). -/
-theorem twG_items (j : Nat) : ∀ k, ∀ t ∈ twG (j + 1) k, KFree t ∧ ToEngine (j + 1) t
+theorem twG_items (j : Nat) : ∀ k, ∀ t ∈ twG (j + 1) k, KFree t ∧ TwToEngine (j + 1) t
   | 0 => by simp [twG]
   | k + 1 => by
     intro t ht
@@ -253,11 +254,11 @@ theorem twBlock_tail_noHnf (j : Nat) : ∀ t ∈ twG (j + 1) (j + 1) ++ [twL (j 
   intro t ht
   rcases List.mem_append.mp ht with ht | ht
   · obtain ⟨hK, as, hs⟩ := twG_items j (j + 1) t ht
-    exact noHnf_of_to_engine hK hs
+    exact tw_noHnf_of_to_engine hK hs
   · simp only [List.mem_singleton] at ht
     subst ht
     obtain ⟨as, hs⟩ := twL_toEngine j
-    exact noHnf_of_to_engine (twL_kfree _) hs
+    exact tw_noHnf_of_to_engine (twL_kfree _) hs
 
 theorem twG_length (h : Nat) : ∀ k, (twG h k).length = 3 * k
   | 0 => rfl

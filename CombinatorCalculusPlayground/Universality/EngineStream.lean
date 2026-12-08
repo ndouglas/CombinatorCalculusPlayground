@@ -202,8 +202,8 @@ theorem saw2Stream_aligned (hR : Layer2Round y l q) (hSh : ShiftAll y q)
     exact not_joinable_engines (j := j+1) (j' := j'+1) hR (hSh _ h0 (Nat.mod_lt _ hq)) hb hb' [] ds
       (by simp)
 
-/-- `saw2_phase` recovered as an instance of Theorem A; it agrees with `saw2_phase`
-(`saw2_phase_via_stream_eq`). -/
+/-- `saw2_phase` recovered as an instance of Theorem A: it has literally the same statement as `saw2_phase`
+(checked by `rfl` in `saw2_phase_via_stream_eq`), and its proof is independent (it does not call `saw2_phase`). -/
 theorem saw2_phase_via_stream (hR : Layer2Round y l q) (hS : Layer2Slots y l q)
     (hSh : ShiftAll y q) {s₀ : Nat × Nat} (h₀ : 1 ≤ s₀.2) (n n' : Nat) (as as' : List Term)
     (h : Joinable (apps (saw2E y (saw2St s₀ n)) as) (apps (saw2E y (saw2St s₀ n')) as')) :
