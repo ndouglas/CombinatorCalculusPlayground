@@ -4265,8 +4265,9 @@ counts make the shift theory harder, not easier.
 
 **(2) Theorem B [kernel]** (`ItemStream.phase`, `distinct`). If the blocks read one global item word and that word is
 APERIODIC under some joinability invariant κ (no shift c > 0 is eventually a period), then the phase law AND engine
-distinctness follow — no recurrence, AP law or alignment hypothesis. Theorem C (Stage 431; block periodicity at multiples
-of q) is the special case. κ = `Hnf2Kind` (t ⟶* S a b; `hnf2Kind_invariant`). **Marker lemma** (`aperiodic_of_marker`,
+distinctness follow — no recurrence, AP law or alignment hypothesis. It generalises (the contrapositive of) Theorem C
+(Stage 431: engine recurrence ⇒ periodic block stream) from recurrence to arbitrary shifts; for saw2, aperiodicity at
+multiples of q is exactly `saw2_blocks_nonperiodic`. κ = `Hnf2Kind` (t ⟶* S a b; `hnf2Kind_invariant`). **Marker lemma** (`aperiodic_of_marker`,
 start / end / block-index forms): one kind at strictly increasing positions and nowhere else, with gaps exceeding every
 bound infinitely often ⇒ aperiodic (R30's "nondecreasing" is unnecessary).
 
