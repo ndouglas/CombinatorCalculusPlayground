@@ -65,3 +65,4 @@ import CombinatorCalculusPlayground.Universality.TwinInf
 import CombinatorCalculusPlayground.Universality.SClass
 import CombinatorCalculusPlayground.Universality.FiniteIndex
 import CombinatorCalculusPlayground.Universality.Phase
+import CombinatorCalculusPlayground.Universality.PhaseAll
