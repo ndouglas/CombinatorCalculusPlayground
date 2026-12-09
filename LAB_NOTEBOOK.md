@@ -10439,3 +10439,11 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - `TowerFamily.lean`: `c30_family_not_joinable` (∀ k ≥ 2, one 30-state automaton, run-set fixed point by induction),
   linked to `c30_counterexample` at k = 3 by `rfl`; P2/P4 variants via `family_not_joinable_of`. Generator + tests.
   Reviewed, no blocking findings. Notes §66.
+
+## 2026-12-09 — Stage 474 (docs, R36): C33′ on the ≤ 11-leaf slice
+
+- R36: 2,570 hard class pairs all separated by finite-model certificates [checked in Python]; BEKW + per-block
+  completions leave a 1.31 % residue (sampled). Certificates glue into one (reach must be re-closed — review
+  correction), but the residue needs ~one certificate per pair. Hnf depth costs nothing; outer-spine nesting costs a
+  step. Notes §67.
+- Next: a uniform "BEKW²" automaton for the residue.
