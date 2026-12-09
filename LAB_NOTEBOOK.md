@@ -10447,3 +10447,10 @@ separation stands; `stage425_pairs16w40_4m.out`).
   correction), but the residue needs ~one certificate per pair. Hnf depth costs nothing; outer-spine nesting costs a
   step. Notes §67.
 - Next: a uniform "BEKW²" automaton for the residue.
+
+## 2026-12-09 — Stage 475 (docs, R37): level-2 BEKW models
+
+- R37: 297 learned finite S-algebras (329–2,204 states) separate 94.6 % of the R36 residue [checked in Python,
+  independently re-checked]; two models cover 82 %; `i3`/`i4`/`i2.i1` open at ~3.2 k states. One row of the 329-state
+  model checked by `decide +kernel` (10 s). Notes §68.
+- Next: generic S-algebra-table lemma + kernel pilot; compiled learner.
