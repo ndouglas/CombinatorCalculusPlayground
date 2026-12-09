@@ -4465,3 +4465,33 @@ leaves.
 
 Unchanged: C36-GF, C33, C33′, C35, C36, C37, R29-UPS, PD-AP and BEKW Q10 are conjectures; C30 is REFUTED modulo the paper INF
 link; C31 and RTA #97 are open.
+
+## 65. C30-type pairs need the regular tool, and one automaton covers each tower family (Stage 472, R35)
+
+**(1) Populations.** Targeted at the C30 pair: 183 seed pairs (Stage 449 contexts, Stage 447 twin rows, bare twins);
+200,464 one-hole contexts C[x] vs C[y] for the primitive twin pairs P1–P4 (unapplied holes; up to 21 leaves, plus
+55,055 at 22 leaves for P2–P4); and a 20,000-pair subsample of the 187,814 signature-equal, hash-unjoined
+representative pairs among 3 M random terms of 15–18 leaves. Report `docs/rta97-r35-recon-2026-12-08.md`; scratch
+`probes/prototypes/stage472/` (untracked).
+
+**(2) Result.** Every pair tried is decided [replayed + kernel schema for signatures; replayed joins; GF certificates
+checked in Python]. Exactly 10 twin-context pairs are signature-equal at every configuration and not joinable — C₀[P1]
+(the kernel pair), `C₀ S`, `S C₀`, five P1 variants of C₀ (prefix, suffix, tower height 4), C₀[P2], C₀[P4]; all are
+separated by GF-root at rung GF0.0 with 32–37 states, re-checked by an independent reviewer implementation of the
+model condition over all state triples. Their INF-equality is measured (signature equality, G7 non-exposure where it
+ran) except for C₀ itself (`InfAgree`, kernel; INF link on paper) and the two trivial derivatives. Every other leftover
+was a missed join (hnf-congruence and head-offset alignment in `hcj.py`, not yet replayed end to end; 4 P4 pairs by the
+stage451 joiner with the wall cap lifted).
+
+**(3) Uniform family.** One 30–37-state automaton separates each infinite family `PRE (S^k Y) (S (S S))` for all
+k ≥ 2 (P1–P4, prefixes `S S S` and `S S (S S)`) [checked in Python + elementary argument]: from k = 3 the run set of
+`S^k z` is a fixed point of applying S, so the root states are the same for every k; k = 2 is checked directly. This
+is the C30 analogue of Stage 465's `autX03`.
+
+**(4) Reading.** On every population tried, the three-tool picture (signature + replayed joins + regular separation)
+decides everything, and the regular tool is needed exactly on the INF-equal pairs. Joins, not separation, dominate the
+remaining work. Next: the P1 tower family in the kernel (a 30-state TreeAut, `decide` + induction on k); hnf-congruence
+joins into the census join layer with replay.
+
+Unchanged: C36-GF, C33, C33′, C35, C36, C37, R29-UPS, PD-AP and BEKW Q10 are conjectures; C30 is REFUTED modulo the paper INF
+link; C31 and RTA #97 are open.
