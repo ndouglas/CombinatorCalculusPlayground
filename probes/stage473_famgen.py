@@ -202,11 +202,13 @@ def emit(d):
     tag = TAG[d.tw]
     tw1, tw2 = TWINS[d.tw]
     out = [begin(d.tw), 'namespace TreeAut', '']
-    out.append(f'/-- The {d.tw} tower-family automaton (Stage 472 family GF0.0 completion seeded with `S S S (S^k z) (S (S S))`,')
-    out.append(f'k = 3, 4, 5, z = `{tw1}` / `{tw2}`, towers of more than two')
-    out.append(f'wrappers named as two; leaf state `sv = 0`): {d.n} states, {len(d.trip)} transitions indexed by first state,')
-    out.append(f'and the {len(d.reach)}-pair common-term set `reach` (the closed pair set of the completion; Lean only')
-    out.append('checks that it is closed — minimality is never used). -/')
+    out.append(f'/-- The {d.tw} tower-family automaton: Stage 472 family GF0.0 completion seeded with')
+    out.append('`S S S (S^k z) (S (S S))`, k = 3, 4, 5, for the twins')
+    out.append(f'z = `{tw1}` / `{tw2}`;')
+    out.append('towers of more than two wrappers named as two; leaf state `sv = 0`.')
+    out.append(f'{d.n} states, {len(d.trip)} transitions indexed by first state, and the {len(d.reach)}-pair common-term set')
+    out.append('`reach` (the closed pair set of the completion; Lean only checks that it is closed — minimality is never')
+    out.append('used). -/')
     out.append(f'def autF{tag} : Aut where')
     out.append(f'  sv := {d.sv}')
     out.append('  trans := [')

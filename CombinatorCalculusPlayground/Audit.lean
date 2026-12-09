@@ -2548,3 +2548,9 @@ import CombinatorCalculusPlayground.Universality.TowerFamily
 #guard_msgs in #print axioms TowerFamily.c30_family_not_joinable
 /-- info: 'TowerFamily.c30_counterexample_family' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TowerFamily.c30_counterexample_family
+/-- info: 'TowerFamily.family_not_joinable_of' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TowerFamily.family_not_joinable_of
+/-- info: 'TowerFamily.c30_familyP2_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TowerFamily.c30_familyP2_not_joinable
+/-- info: 'TowerFamily.c30_familyP4_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TowerFamily.c30_familyP4_not_joinable
