@@ -4518,3 +4518,34 @@ is not covered (no run). P3 not done.
 
 Unchanged: C36-GF, C33, C33′, C35, C36, C37, R29-UPS, PD-AP and BEKW Q10 are conjectures; C30 is REFUTED modulo the paper INF
 link; C31 and RTA #97 are open.
+
+## 67. C33′ on the ≤ 11-leaf slice: supported pair by pair, but not by a small model (Stage 474, R36)
+
+**(1) Question.** Is every non-convertible pair of the 9,547 classes ≤ 11 leaves separated by a finite S-model
+certificate (TreeAut / stage447: closedS + reach-closed, reducts allowed = C33′)? Report
+`docs/rta97-r36-recon-2026-12-08.md`; scratch `probes/prototypes/stage474/` (untracked).
+
+**(2) Answer [checked in Python; sampled].** Every one of 2,570 hard pairs tried is separated (0 failures after
+escalation; 562 + 159 needed reducts, i.e. C33′ not C33). BEKW (35 states) leaves 8.73 M of 45,567,831 class pairs;
+one G_h completion per BEKW block (223,445 states in all) leaves a residue of 595,855 pairs (1.31 %: 115,267 in hnf
+blocks, 480,588 in the head-divergent block), sampled not exhausted. So C33′ on the slice is strongly supported, not
+established. No certificate here is kernel-checked.
+
+**(3) Size, not existence.** Certificates can be glued into one (after closing reach under paired transitions, with
+no transition into the leaf state — the reviewer found the naive union NOT reach-closed; corrected), so on a finite
+slice "every pair separable" ⟺ "one glued certificate"; the question is size. The residue does not compress: a
+pair-specific certificate (median 49 states) covers a median of 1 other residue pair; extrapolation ~10⁵ certificates /
+~10⁷ states.
+
+**(4) Depth vs size [measured].** Hnf recursion (signature depth B) costs nothing (~20 states, ~90 % at G0, through
+B = 6, thin at B ≥ 5). Outer-item nesting along state-34 spines (A ≥ 1) costs a step (G0 share → 0.35–0.68, mean
+states 20 → ~50; every ladder miss and the 760-state outlier have A ≥ 1), flat for A = 1–4 — a threshold, not a growth
+law (confound: most A ≥ 1 pairs are head-divergent, but the effect persists outside that block). The residue is
+shallow: most of it differs at the first hnf argument's BEKW state.
+
+**(5) Next.** A uniform "BEKW²" model (hnf arity + BEKW states of hnf arguments, one level; for head-divergent terms the
+states of the first 2–4 outer items), saturated Waldmann-style, to see whether a handful of models covers the
+residue (then a Lean `decide` target) or saturation diverges (a concrete obstruction to the uniform form of C33′).
+
+Unchanged: C36-GF, C33, C33′, C35, C36, C37, R29-UPS, PD-AP and BEKW Q10 are conjectures; C30 is REFUTED modulo the paper INF
+link; C31 and RTA #97 are open.
