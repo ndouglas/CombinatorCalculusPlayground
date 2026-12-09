@@ -10454,3 +10454,9 @@ separation stands; `stage425_pairs16w40_4m.out`).
   independently re-checked]; two models cover 82 %; `i3`/`i4`/`i2.i1` open at ~3.2 k states. One row of the 329-state
   model checked by `decide +kernel` (10 s). Notes §68.
 - Next: generic S-algebra-table lemma + kernel pilot; compiled learner.
+
+## 2026-12-09 — Stage 476: finite S-algebras in the kernel
+
+- `SAlg.lean`: generic finite S-algebra ⇒ conversion invariant (`val_conv`), chunked checker, BEKW instance. Generator
+  `stage476_salg_gen.py`. Pilot: the learned 329-state a1 model kernel-checked (56 min, 1.28 GB, scratch), separating
+  an R36 residue pair. Reviewed, no blocking findings. Notes §69.

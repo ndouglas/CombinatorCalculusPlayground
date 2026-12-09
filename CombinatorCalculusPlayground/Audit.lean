@@ -53,6 +53,7 @@ import CombinatorCalculusPlayground.Universality.HnfAut4092
 import CombinatorCalculusPlayground.Universality.HnfSep
 import CombinatorCalculusPlayground.Universality.HnfSepInstances
 import CombinatorCalculusPlayground.Universality.TowerFamily
+import CombinatorCalculusPlayground.Universality.SAlg
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -2558,3 +2559,22 @@ import CombinatorCalculusPlayground.Universality.TowerFamily
 #guard_msgs in #print axioms TowerFamily.c30_familyP2_not_joinable
 /-- info: 'TowerFamily.c30_familyP4_not_joinable' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TowerFamily.c30_familyP4_not_joinable
+
+-- Stage 476: finite S-algebras given by data (`SAlg`: n, s, d) with a chunkable Boolean `check`; a checked algebra is a
+-- conversion invariant of K-free terms (`Universality/SAlg.lean`). Regression: the BEKW table is an instance.
+/-- info: 'SAlg.check_of' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SAlg.check_of
+/-- info: 'SAlg.checkRows_trans' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SAlg.checkRows_trans
+/-- info: 'SAlg.model' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SAlg.model
+/-- info: 'SAlg.val_steps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SAlg.val_steps
+/-- info: 'SAlg.val_conv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SAlg.val_conv
+/-- info: 'SAlg.not_joinable_of_val_ne' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SAlg.not_joinable_of_val_ne
+/-- info: 'SAlg.bekw_check' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SAlg.bekw_check
+/-- info: 'SAlg.bekw_val' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SAlg.bekw_val
