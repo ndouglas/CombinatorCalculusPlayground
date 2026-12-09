@@ -4495,3 +4495,26 @@ joins into the census join layer with replay.
 
 Unchanged: C36-GF, C33, C33′, C35, C36, C37, R29-UPS, PD-AP and BEKW Q10 are conjectures; C30 is REFUTED modulo the paper INF
 link; C31 and RTA #97 are open.
+
+## 66. The C30 counterexample is one member of a kernel-checked infinite family (Stage 473)
+
+**(1) Theorems [kernel].** `TowerFamily.lean`:
+* `c30_family_not_joinable : ∀ k, 2 ≤ k → ¬ Joinable (fam₁ k) (fam₂ k)`, where `fam_i k = S S S (S^k twin_i) (S (S S))`
+  (S^k = k nested `S (…)` wrappers); `fam₁ 3 = t₁`, `fam₂ 3 = t₂` by `rfl`, and `c30_counterexample_family` pairs the
+  family statement with the k = 3 `InfAgree` half of `c30_counterexample`.
+* One 30-state automaton `autF` (95 transitions; `autF_check` by `decide`) does it for every k: `tow_fix` proves by
+  induction that the run set of the tower is constant from height 3 (`tow_succ_congr` + one `decide`d step 4 ≡ 3);
+  k = 2 has its own certificate; the same pair of states separates every k ≥ 2. The final step is
+  `TreeAut.not_joinable_of_cert` (closure under S-steps + reach closure).
+* The schema `family_not_joinable_of` also gives `c30_familyP2_not_joinable` (31 states) and
+  `c30_familyP4_not_joinable` (35 states). Axioms ⊆ [propext, Quot.sound]; Audit pins added.
+* Generator `probes/stage473_famgen.py` (`--twin P1|P2|P4`, `--check` compares the Lean block byte for byte) and
+  `probes/test_stage473_famgen.py`.
+
+**(2) Meaning.** R35 (§65) found the regular tool necessary exactly on C30-type pairs; this stage shows that for the
+known C30-type tower families a single finite automaton is a uniform certificate, as Stage 465's `autX03` was for an
+engine family. INF agreement is kernel only at k = 3 (with the paper INF link); for other k it is not claimed. k = 1
+is not covered (no run). P3 not done.
+
+Unchanged: C36-GF, C33, C33′, C35, C36, C37, R29-UPS, PD-AP and BEKW Q10 are conjectures; C30 is REFUTED modulo the paper INF
+link; C31 and RTA #97 are open.
