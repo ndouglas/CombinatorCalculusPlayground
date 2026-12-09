@@ -4549,3 +4549,31 @@ residue (then a Lean `decide` target) or saturation diverges (a concrete obstruc
 
 Unchanged: C36-GF, C33, C33′, C35, C36, C37, R29-UPS, PD-AP and BEKW Q10 are conjectures; C30 is REFUTED modulo the paper INF
 link; C31 and RTA #97 are open.
+
+## 68. Level-2 BEKW models: the C33′ residue is mostly covered by a few finite S-algebras (Stage 475, R37)
+
+**(1) Method.** Learn the coarsest S-congruence (deterministic finite S-algebra, equation
+d(d(d(s,a),b),c) = d(d(a,c),d(b,c)) on all triples) refining a level-2 observation: BEKW state, hnf arity, the BEKW
+states at signature paths (`a1`/`a2` hnf arguments, `iJ` J-th outer item, depth-2 paths), split into components and
+value-by-value Boolean components (the joint congruence is their intersection). "Closed" = model condition on all
+triples + agreement with the observation on all 23,714 terms ≤ 11 leaves + spot checks; not proved to refine the
+observation everywhere. Report `docs/rta97-r37-recon-2026-12-09.md`; scratch `probes/prototypes/stage475/`.
+
+**(2) Results [checked in Python; independently re-checked].** Closed: `a1` 329 states, `a2` 443, `i1` 427, four full
+depth-2 components (1,270–2,204), 294 of 322 per-value components. Not closed within 2.5 h: `i3`, `i4`, `i2.i1` at
+frequent values (~3,200 states, growing; growth comes from refinement in hnf blocks, not towers — neither evidence of
+divergence nor of finiteness); six depth-2 paths untried. Model values separate soundly (any total S-algebra is a
+conversion invariant). The 297 models separate 563,611 of the 595,855 R36 residue pairs (94.6 %); two models
+([i4 = 0], 723 states; [i1.i1 = 34], 781) cover 82.2 %. 32,244 pairs remain (≈ 19.5 k at the open components,
+≈ 8.8 k need depth 3, 4 k deeper).
+
+**(3) Lean.** A one-Nat-per-row encoding checks one row of the 329-state model by `decide +kernel` in ≈ 10 s /
+1.35 GB (re-run, exit 0); whole a1 ≈ 55 min, the 82 % pair ≈ 22 h — an overnight scratch check, not a library
+`decide`.
+
+**(4) Reading.** On the ≤ 11 slice, C33′ looks realisable by a modest number of mid-sized finite S-algebras organised
+by signature paths — the regular analogue of R33's signature. Next: a kernel pilot for the a1 model via a generic
+"total S-algebra table ⇒ conversion invariant" lemma; a compiled learner for `i3` / `i4` / `i2.i1`.
+
+Unchanged: C36-GF, C33, C33′, C35, C36, C37, R29-UPS, PD-AP and BEKW Q10 are conjectures; C30 is REFUTED modulo the paper INF
+link; C31 and RTA #97 are open.
