@@ -120,3 +120,4 @@ def test_lean_bekw_roundtrip(tmp_path):
     code, out = lean(p)
     assert code == 0, out
     assert "'BekwGen.sep' depends on axioms: [propext, Quot.sound]" in out
+    assert 'sorry' not in out and 'error' not in out, out

@@ -20,6 +20,7 @@
 import argparse
 import json
 import os
+import sys
 import pickle
 
 import stage468_hnfaut as H
@@ -100,6 +101,8 @@ def residue_pairs(jsonl, residue_dir=None):
                 fn = os.path.join(residue_dir, '%s_%d.pkl' % (b, h))
                 if os.path.exists(fn):
                     sets.append({tuple(p) for p in pickle.load(open(fn, 'rb'))['uns']})
+            if not sets:
+                print('warning: no residue pickles for block %s; its records are dropped' % b, file=sys.stderr)
             uns[b] = set.intersection(*sets) if sets else set()
         recs = [r for r in recs if (r['c'], r['d']) in uns[r['b']]]
     return [(r['t'], r['u']) for r in recs]
@@ -131,6 +134,8 @@ def emit(T, s, name, chunk=8, only=None, pair=None, source='', cells=None, axiom
     full = only is None
     if not full:
         cs = [c for c in cs if c[0] in set(only)]
+        missing = set(only) - {c[0] for c in cs}
+        assert not missing, 'requested --only rows are not chunk starts: %s' % sorted(missing)
     out = [HEADER + (' (source: %s)' % source if source else ''),
            'import CombinatorCalculusPlayground.Universality.SAlg', '',
            '-- with asynchronous elaboration every `decide +kernel` theorem keeps ~40 MB alive to the end of the file',

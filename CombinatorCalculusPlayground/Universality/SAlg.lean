@@ -205,4 +205,8 @@ theorem bekw_val {t : Term} (hk : KFree t) : bekw.val t = HnfAut.st t := by
 example : ¬ Joinable (app (app (app S (app (app S S) S)) S) (app (app S S) S)) S :=
   not_joinable_of_val_ne bekw_check (by repeat constructor) (by repeat constructor) (by decide)
 
+/-- the check rejects a table that is not an S-model, and one with an out-of-range entry. -/
+example : (SAlg.mk 2 0 (fun a b => if a = 0 ∧ b = 0 then 1 else 0)).check = false := by decide
+example : (SAlg.mk 1 0 (fun _ _ => 1)).check = false := by decide
+
 end SAlg
