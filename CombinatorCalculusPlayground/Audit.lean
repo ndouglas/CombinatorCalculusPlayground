@@ -52,6 +52,7 @@ import CombinatorCalculusPlayground.Universality.CrossStream
 import CombinatorCalculusPlayground.Universality.HnfAut4092
 import CombinatorCalculusPlayground.Universality.HnfSep
 import CombinatorCalculusPlayground.Universality.HnfSepInstances
+import CombinatorCalculusPlayground.Universality.TowerFamily
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -2534,3 +2535,16 @@ import CombinatorCalculusPlayground.Universality.HnfSepInstances
 #guard_msgs in #print axioms hnfsep_inst_1376_1749
 /-- info: 'hnfsep_inst_deep_1673_1674' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms hnfsep_inst_deep_1673_1674
+
+-- Stage 473: the C30 tower family `S S S (S^k twin_i) (S (S S))` is not joinable for every k ≥ 2 by ONE kernel-checked
+-- automaton (`autF`, 30 states; tower run sets a fixed point from k = 3, induction on k) (`Universality/TowerFamily.lean`).
+/-- info: 'TowerFamily.autF_check' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TowerFamily.autF_check
+/-- info: 'TowerFamily.tow_fix' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TowerFamily.tow_fix
+/-- info: 'TowerFamily.fam_fix' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TowerFamily.fam_fix
+/-- info: 'TowerFamily.c30_family_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TowerFamily.c30_family_not_joinable
+/-- info: 'TowerFamily.c30_counterexample_family' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TowerFamily.c30_counterexample_family
