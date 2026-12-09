@@ -10425,3 +10425,11 @@ separation stands; `stage425_pairs16w40_4m.out`).
   [replayed + kernel schema], 0 undecided). The 6 base-pipeline leftovers were missed joins (nested root contractions,
   context congruence); first escalations: hnf depth 9–10, outer nesting 6. Reviewed, no blocking findings. Notes §64.
 - Next: targeted census around the C30 pair; Lean computable signature for ≤ 11.
+
+## 2026-12-08 — Stage 472 (docs, R35): C30-type pairs and the regular tool
+
+- R35: ~200 k twin-context pairs (≤ 22 leaves), 183 seed pairs and a 20 k random signature-equal subsample (15–18
+  leaves): every pair tried decided. 10 pairs are signature-equal and not joinable (C30-type); a 32–37-state GF
+  automaton separates each [checked in Python]; one 30-state automaton separates each whole tower family for all
+  k ≥ 2. Reviewed, no blocking findings. Notes §65.
+- Next: P1 tower family in the kernel; replayed hnf-congruence joins.
