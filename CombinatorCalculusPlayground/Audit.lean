@@ -2540,6 +2540,10 @@ import CombinatorCalculusPlayground.Universality.TowerFamily
 -- automaton (`autF`, 30 states; tower run sets a fixed point from k = 3, induction on k) (`Universality/TowerFamily.lean`).
 /-- info: 'TowerFamily.autF_check' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TowerFamily.autF_check
+/-- info: 'TowerFamily.autF2_check' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TowerFamily.autF2_check
+/-- info: 'TowerFamily.autF4_check' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TowerFamily.autF4_check
 /-- info: 'TowerFamily.tow_fix' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TowerFamily.tow_fix
 /-- info: 'TowerFamily.fam_fix' depends on axioms: [propext, Quot.sound] -/

@@ -10433,3 +10433,9 @@ separation stands; `stage425_pairs16w40_4m.out`).
   automaton separates each [checked in Python]; one 30-state automaton separates each whole tower family for all
   k ≥ 2. Reviewed, no blocking findings. Notes §65.
 - Next: P1 tower family in the kernel; replayed hnf-congruence joins.
+
+## 2026-12-08 — Stage 473: the C30 tower family in the kernel
+
+- `TowerFamily.lean`: `c30_family_not_joinable` (∀ k ≥ 2, one 30-state automaton, run-set fixed point by induction),
+  linked to `c30_counterexample` at k = 3 by `rfl`; P2/P4 variants via `family_not_joinable_of`. Generator + tests.
+  Reviewed, no blocking findings. Notes §66.

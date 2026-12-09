@@ -55,6 +55,7 @@ def test_reparsed_block_passes_lean_checks(d):
 
 
 def test_k3_is_c0():
+    """Python-side sanity check against hand-typed C30 terms; the authoritative check is the Lean `rfl` fam₁_three / fam₂_three."""
     assert G.fam(3, G.twins('P1')[0]) == P.parse('S S S (S (S (S (S (S (S S) S) (S S S))))) (S (S S))')
     assert G.fam(3, G.twins('P1')[1]) == P.parse('S S S (S (S (S (S (S S (S S S)) (S (S S S) S))))) (S (S S))')
 
