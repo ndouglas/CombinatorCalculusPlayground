@@ -4600,3 +4600,37 @@ would take ≈ 9.5 / 12 h each.
 
 Unchanged: C36-GF, C33, C33′, C35, C36, C37, R29-UPS, PD-AP and BEKW Q10 are conjectures; C30 is REFUTED modulo the paper INF
 link; C31 and RTA #97 are open.
+
+## 70. The hnf side of the C33′ residue closes; head-divergent components diverge (Stage 477, R38)
+
+**(1) Method.** `salg.c`: a C port of the R37 learner (same observation, counterexample sources: random triple sample,
+the 23,714-term test universe, an exhaustive model check) with parallel sifting. On R37's `[i2 = 34]` it is 55× faster
+single-threaded and 446× with 8 threads [measured]; the reproduced tables give R37's partitions of the 9,547 classes.
+Soundness as in §§68–69: every counted model passes an independent S-equation check on all triples and is constant on
+every class; every pair certificate is accepted by `stage447_sep.check`. Report `docs/rta97-r38-recon-2026-12-09.md`;
+scratch `probes/prototypes/stage477/`.
+
+**(2) Results [checked in Python; independently re-checked].** Of R37's 32,244 left-over pairs (8,391 hnf, 23,853
+head-divergent): 39 new finite S-algebras (74–5,204 states, 31,726 in all) separate 4,883, all hnf (37 models / 24,615
+states give all of them; two models, 5,191 + 5,204 states, give 3,764). Pair certificates (stage447 ladder or GF)
+separate the other 3,508 hnf pairs and 1,616 head-divergent ones. **Residue 32,244 → 22,237, all head-divergent; hnf
+8,391 → 0.** So every non-convertible hnf class pair ≤ 11 leaves has a finite separator (not S-algebras alone). A
+random 600-pair sample of the HD residue: 600 / 600 separated by pair certificates. The pair certificates were not
+stored; the review regenerated 234 of them, all accepted.
+
+**(3) C38 (conjecture).** `[i4.i2 = 34]` and `[i4.i4 = 34]` ran to the 38,000-state cap with every counterexample an
+S-equation violation from the random sample, cumulative time ∝ n², and representatives that keep growing (median
+89 → 445 / 665 leaves, argument nesting 11 → 18, nested arity-2 hnfs) [measured]. **C38: the S-congruences of
+`[i4.i2 = 34]` and `[i4.i4 = 34]` have infinite index, i.e. neither component has a finite S-algebra model.** Evidence
+only, no pumping argument. If true it rules out one finite S-algebra per Boolean component on that block; it would not
+refute C33′, which asks only for pair-wise finite separators. `[i3 = 34]` (14,668 states) and `[a1.i3 = 34]` (23,834) are
+a different regime: small non-growing representatives, 95–98 % of the time in the O(n³) model check — checker-bound,
+not evidence of divergence.
+
+**(4) Next.** An incremental model check, then re-run `i3` / `a1.i3` to closure; extract a pumping family `t_n`, `C_n`
+from the `i4.i2` tree for C38 (kernel-checkable instance by instance); store pair certificates (or seed + budget) and
+test whether HD certificates share structure before certifying all 22,237. Kernel for the hnf side needs a faster table
+check: the two-model piece alone is ≈ 2 × 3,600 h at the Stage 476 rate.
+
+Unchanged: C36-GF, C33, C33′, C35, C36, C37, R29-UPS, PD-AP and BEKW Q10 are conjectures; C38 is a new conjecture; C30 is
+REFUTED modulo the paper INF link; C31 and RTA #97 are open.
