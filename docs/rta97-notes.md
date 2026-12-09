@@ -4577,3 +4577,26 @@ by signature paths — the regular analogue of R33's signature. Next: a kernel p
 
 Unchanged: C36-GF, C33, C33′, C35, C36, C37, R29-UPS, PD-AP and BEKW Q10 are conjectures; C30 is REFUTED modulo the paper INF
 link; C31 and RTA #97 are open.
+
+## 69. Finite S-algebras as kernel conversion invariants; a learned 329-state model checked (Stage 476)
+
+**(1) Library [kernel].** `SAlg.lean`: a generic finite deterministic S-algebra (`n`, leaf value `s`, table `d`; encodings
+`ofTab` and one-Nat-per-row `ofRows`); `check` = closure + the equation d(d(d(s,a),b),c) = d(d(a,c),d(b,c)) on all
+triples, splittable into range / row / cell chunks with proved `_trans` lemmas and `check_of`; `val`, `val_steps`,
+`val_conv : A.check = true → KFree t → KFree u → Joinable t u → A.val t = A.val u`, `not_joinable_of_val_ne`. BEKW is an
+instance (`bekw_check`, `bekw_val : val = HnfAut.st` on K-free terms); negative examples show `check` rejects a
+non-model and an out-of-range table. Axioms ⊆ [propext, Quot.sound]; Audit pins.
+
+**(2) Generator.** `probes/stage476_salg_gen.py` emits a model pickle as a Lean file of `decide +kernel` cell chunks
+(≈ 13 k triples each — a single 108 k-triple `decide` peaks at 3.9 GB) plus the assembled `check` and a separation
+corollary. Generated files set `set_option Elab.async false`: under async elaboration each `decide +kernel` theorem
+keeps ≈ 40 MB alive to the end of the file.
+
+**(3) Pilot [kernel, scratch].** The R37 `a1` model (329 states; `probes/prototypes/stage476/A1Model.lean`, 3,006
+theorems, untracked): `A1Model.check` and `A1Model.sep` — `S (S (S (S S S))) S S` and `S (S S S) (S (S S)) S S`, an R36
+residue pair, are not convertible — compile with axioms [propext, Quot.sound] in 56 min at 1.28 GB peak
+(`A1Model.log`). The first learned (non-BEKW) S-model checked by the kernel; the 723/781-state models of the 82 % cover
+would take ≈ 9.5 / 12 h each.
+
+Unchanged: C36-GF, C33, C33′, C35, C36, C37, R29-UPS, PD-AP and BEKW Q10 are conjectures; C30 is REFUTED modulo the paper INF
+link; C31 and RTA #97 are open.
