@@ -10460,3 +10460,13 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - `SAlg.lean`: generic finite S-algebra ⇒ conversion invariant (`val_conv`), chunked checker, BEKW instance. Generator
   `stage476_salg_gen.py`. Pilot: the learned 329-state a1 model kernel-checked (56 min, 1.28 GB, scratch), separating
   an R36 residue pair. Reviewed, no blocking findings. Notes §69.
+
+## 2026-12-09 — Stage 477 (docs, R38): closing the hnf side of the C33′ residue
+
+- R38: `salg.c`, a C port of the R37 learner with parallel sifting (446× faster on `[i2 = 34]`, same partitions). 39
+  new S-algebras (74–5,204 states) separate 4,883 R37 left-over pairs, all hnf; pair certificates do the other 3,508
+  hnf pairs and 1,616 head-divergent ones. Residue ≤ 11 leaves 32,244 → 22,237, all head-divergent [checked in Python,
+  independently re-checked]; a 600-pair HD sample is 100 % separable by pair certificates. `[i4.i2 = 34]` and
+  `[i4.i4 = 34]` grow to the 38 k-state cap driven only by S-equation violations → C38 registered (conjecture).
+  `[i3 = 34]`, `[a1.i3 = 34]` are checker-bound. Notes §70.
+- Next: incremental model check; a pumping family for C38; store pair certificates.
