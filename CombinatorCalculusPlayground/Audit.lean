@@ -2562,8 +2562,8 @@ import CombinatorCalculusPlayground.Universality.SAlg
 
 -- Stage 476: finite S-algebras given by data (`SAlg`: n, s, d) with a chunkable Boolean `check`; a checked algebra is a
 -- conversion invariant of K-free terms (`Universality/SAlg.lean`). Regression: the BEKW table is an instance.
-/-- info: 'SAlg.check_of_rows' depends on axioms: [propext] -/
-#guard_msgs in #print axioms SAlg.check_of_rows
+/-- info: 'SAlg.check_of' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SAlg.check_of
 /-- info: 'SAlg.checkRows_trans' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SAlg.checkRows_trans
 /-- info: 'SAlg.model' depends on axioms: [propext, Quot.sound] -/

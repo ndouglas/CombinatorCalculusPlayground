@@ -1,16 +1,18 @@
 # Stage 476: emit a finite S-algebra (a learned model pickle, R37) as a Lean file over Universality/SAlg.lean.
 #
-# The table is packed one Nat per row (`SAlg.ofRows n s W rows`: d(a, b) = bits W*b .. W*b+W-1 of rows[a]), the
-# model check is split into row chunks (`theorem rows_<lo> : A.checkRows lo hi = true := by decide +kernel`), the
-# assembling theorem `check : A.check = true` glues them with `SAlg.checkRows_trans`, and a separation corollary
-# `sep : ¬ Joinable t u` follows from `SAlg.not_joinable_of_val_ne` for one pair the model separates.
+# The table is packed one Nat per row (`SAlg.ofRows n s W rows`: d(a, b) = bits W*b .. W*b+W-1 of rows[a]). The check
+# is split into small `decide +kernel` theorems (kernel memory grows with the size of ONE decide): per row chunk of
+# `--chunk` rows a range theorem `ranges_<lo>`, per row `x` cell chunks `cells_<x>_<y0> : A.checkCells x y0 y1` of
+# `--cells` cells (default ~13 k triples), glued into `row_<x>` and `rows_<lo>`; the assembling theorem
+# `check : A.check = true` (`SAlg.check_of`), and a separation corollary `sep : ¬ Joinable t u`
+# (`SAlg.not_joinable_of_val_ne`) for one pair the model separates.
 # Soundness does not depend on anything here: Lean checks the emitted table as written.
 #
 # Usage:
-#   python3 probes/stage476_salg_gen.py MODEL.pkl OUT.lean --name A1Model [--chunk 8] [--only 0,8] \
+#   python3 probes/stage476_salg_gen.py MODEL.pkl OUT.lean --name A1Model [--chunk 8] [--cells 40] [--only 0,8] \
 #       [--pair 'S S S' 'S (S S)' | --pairs FILE.jsonl [--residue-dir DIR]] [--check]
 # MODEL.pkl is a dict with 'T' (list of rows) and 's' (leaf state), as written by the R37 learner.
-# --only LO,...  emit only the chunk theorems starting at those rows (no assembly, no `sep`): for timing one chunk.
+# --only LO,...  emit only the row chunks starting at those rows (no `check`, no `sep`): for timing one chunk.
 # --pairs        jsonl records with 't', 'u' (stage444_deep term strings); the first separated pair in the order
 #                (total leaves, t, u) is used. --residue-dir keeps only records whose (c, d) lies in the R36 residue
 #                (the intersection of the 'uns' sets of DIR/<b>_<h>.pkl, h = 0, 1, 2).
@@ -102,35 +104,62 @@ def residue_pairs(jsonl, residue_dir=None):
     return [(r['t'], r['u']) for r in recs]
 
 
-def chunks(n, size):
-    return [(lo, min(n, lo + size)) for lo in range(0, n, size)]
+def chunks(n, size, lo=0):
+    return [(a, min(n, a + size)) for a in range(lo, n, size)]
 
 
-def emit(T, s, name, chunk=8, only=None, pair=None, source=''):
+def chain(names, lemma):
+    acc = names[0]
+    for nm in names[1:]:
+        acc = '(%s %s %s)' % (lemma, acc, nm)
+    return acc
+
+
+def default_cells(n, budget=13000):
+    """cells (x, y) per `decide`: about `budget` triples each (one 329-state row = 108 k triples in ONE decide peaks
+    at 3.9 GB; 40-cell chunks of it stay at ~1.4 GB)"""
+    return max(1, budget // n)
+
+
+def emit(T, s, name, chunk=8, only=None, pair=None, source='', cells=None):
     n = len(T)
     W = width(n)
     rows = pack(T, W)
+    cells = cells or default_cells(n)
     cs = chunks(n, chunk)
     full = only is None
     if not full:
         cs = [c for c in cs if c[0] in set(only)]
     out = [HEADER + (' (source: %s)' % source if source else ''),
            'import CombinatorCalculusPlayground.Universality.SAlg', '',
+           '-- with asynchronous elaboration every `decide +kernel` theorem keeps ~40 MB alive to the end of the file',
+           '-- (measured: 140 small chunk theorems, 5.8 GB); synchronous elaboration keeps the peak flat',
+           'set_option Elab.async false', '',
            'open Term', '', 'namespace %s' % name, '',
            '/-- the table, one `Nat` per row, %d bits per entry (%d states, `S` in state %d). -/' % (W, n, s),
            'def rows : List Nat := [']
     out.append(',\n'.join('  %d' % v for v in rows))
     out += [']', '',
             '/-- the S-algebra (%d states). -/' % n,
-            'def A : SAlg := SAlg.ofRows %d %d %d rows' % (n, s, W), '']
+            'def A : SAlg := SAlg.ofRows %d %d %d rows' % (n, s, W)]
     for lo, hi in cs:
-        out.append('theorem rows_%d : A.checkRows %d %d = true := by decide +kernel' % (lo, lo, hi))
+        out += ['', '-- rows %d .. %d' % (lo, hi - 1),
+                'theorem ranges_%d : A.checkRanges %d %d = true := by decide +kernel' % (lo, lo, hi)]
+        for x in range(lo, hi):
+            cn = []
+            for a, b in chunks(n, cells):
+                cn.append('cells_%d_%d' % (x, a))
+                out.append('theorem cells_%d_%d : A.checkCells %d %d %d = true := by decide +kernel' % (x, a, x, a, b))
+            out.append('theorem row_%d : A.checkRows %d %d = true := SAlg.checkRows_one %s'
+                       % (x, x, x + 1, chain(cn, 'SAlg.checkCells_trans')))
+        out.append('theorem rows_%d : A.checkRows %d %d = true := %s'
+                   % (lo, lo, hi, chain(['row_%d' % x for x in range(lo, hi)], 'SAlg.checkRows_trans')))
     if full:
-        acc = 'rows_%d' % cs[0][0]
-        for lo, _ in cs[1:]:
-            acc = '(SAlg.checkRows_trans %s rows_%d)' % (acc, lo)
         out += ['', '/-- **the table is an S-algebra** [kernel], assembled from the row chunks. -/',
-                'theorem check : A.check = true :=', '  SAlg.check_of_rows (by decide) %s' % acc]
+                'theorem check : A.check = true :=',
+                '  SAlg.check_of (by decide)',
+                '    %s' % chain(['ranges_%d' % lo for lo, _ in cs], 'SAlg.checkRanges_trans'),
+                '    %s' % chain(['rows_%d' % lo for lo, _ in cs], 'SAlg.checkRows_trans')]
     if pair is not None:
         t, u = H.parse(pair[0]), H.parse(pair[1])
         vt, vu = val(T, s, t), val(T, s, u)
@@ -154,6 +183,7 @@ def main(argv=None):
     ap.add_argument('out')
     ap.add_argument('--name', required=True)
     ap.add_argument('--chunk', type=int, default=8)
+    ap.add_argument('--cells', type=int)
     ap.add_argument('--only')
     ap.add_argument('--pair', nargs=2)
     ap.add_argument('--pairs')
@@ -170,10 +200,11 @@ def main(argv=None):
         pair = pick_pair(T, s, residue_pairs(a.pairs, a.residue_dir))
         assert pair is not None, 'no pair separated'
     only = [int(x) for x in a.only.split(',')] if a.only else None
-    text = emit(T, s, a.name, a.chunk, only, pair, os.path.basename(a.model))
+    text = emit(T, s, a.name, a.chunk, only, pair, os.path.basename(a.model), a.cells)
     with open(a.out, 'w') as f:
         f.write(text)
-    print('states', len(T), 'W', width(len(T)), 'chunks', len(chunks(len(T), a.chunk)), 'pair', pair)
+    print('states', len(T), 'W', width(len(T)), 'row chunks', len(chunks(len(T), a.chunk)),
+          'cells per decide', a.cells or default_cells(len(T)), 'pair', pair)
 
 
 if __name__ == '__main__':

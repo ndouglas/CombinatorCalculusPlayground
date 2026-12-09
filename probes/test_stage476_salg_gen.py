@@ -3,7 +3,8 @@
 # * packing one Nat per row round-trips (BEKW table, W = 6) and matches `SAlg.ofRows` decoding (shift, mod 2^W);
 # * the Python model check accepts BEKW and a tiny 3-state algebra, and rejects a corrupted table;
 # * the emitted text is deterministic (twice in-process, and across PYTHONHASHSEED in a subprocess), has one chunk
-#   theorem per chunk, the assembly chain and `sep`; `--only` emits only the chosen chunk(s);
+#   range theorem per row chunk, cell-chunk theorems per row glued into rows, the assembly chain and `sep`;
+#   `--only` emits only the chosen row chunk(s); synchronous elaboration (flat kernel memory across theorems);
 # * Lean (`lake env lean`, < 60 s, < 1.5 GB each): the emitted tiny algebra (chunk size 1) compiles with `check` and
 #   `sep` on axioms ⊆ [propext, Quot.sound]; the emitted BEKW algebra compiles and decodes to `HnfAut.d` on all
 #   35² state pairs.
@@ -49,18 +50,32 @@ def test_pick_pair():
 
 
 def test_emit_shape_and_determinism():
-    a = G.emit(H.TAB, 0, 'B', chunk=8, pair=('S', 'S S'))
-    assert a == G.emit(H.TAB, 0, 'B', chunk=8, pair=('S', 'S S'))
-    assert [ln.split()[1] for ln in a.splitlines() if ln.startswith('theorem rows_')] == \
+    a = G.emit(H.TAB, 0, 'B', chunk=8, cells=10, pair=('S', 'S S'))
+    assert a == G.emit(H.TAB, 0, 'B', chunk=8, cells=10, pair=('S', 'S S'))
+    lines = a.splitlines()
+    assert [ln.split()[1] for ln in lines if ln.startswith('theorem rows_')] == \
         ['rows_0', 'rows_8', 'rows_16', 'rows_24', 'rows_32']
-    assert 'A.checkRows 32 35 = true' in a
-    assert 'SAlg.check_of_rows (by decide) (SAlg.checkRows_trans (SAlg.checkRows_trans (SAlg.checkRows_trans ' \
-           '(SAlg.checkRows_trans rows_0 rows_8) rows_16) rows_24) rows_32)' in a
-    assert 'theorem sep : ¬ Joinable t u :=' in a and 'theorem u_val : A.val u = 1 :=' in a
-    b = G.emit(H.TAB, 0, 'B', chunk=8, only=[16], pair=('S', 'S S'))
+    assert sum(ln.startswith('theorem ranges_') for ln in lines) == 5
+    assert sum(ln.startswith('theorem row_') for ln in lines) == 35
+    assert sum(ln.startswith('theorem cells_') for ln in lines) == 35 * 4
+    assert 'theorem cells_7_30 : A.checkCells 7 30 35 = true := by decide +kernel' in lines
+    assert 'theorem row_7 : A.checkRows 7 8 = true := SAlg.checkRows_one (SAlg.checkCells_trans (SAlg.checkCells_trans ' \
+           '(SAlg.checkCells_trans cells_7_0 cells_7_10) cells_7_20) cells_7_30)' in lines
+    assert 'theorem rows_32 : A.checkRows 32 35 = true := (SAlg.checkRows_trans (SAlg.checkRows_trans row_32 row_33) ' \
+           'row_34)' in lines
+    assert '    (SAlg.checkRows_trans (SAlg.checkRows_trans (SAlg.checkRows_trans (SAlg.checkRows_trans rows_0 rows_8) ' \
+           'rows_16) rows_24) rows_32)' in lines
+    assert 'set_option Elab.async false' in lines
+    assert 'theorem sep : ¬ Joinable t u :=' in a and 'theorem u_val : A.val u = 1 := by decide +kernel' in a
+    b = G.emit(H.TAB, 0, 'B', chunk=8, cells=10, only=[16], pair=('S', 'S S'))
     assert [ln for ln in b.splitlines() if ln.startswith('theorem rows_')] == \
-        ['theorem rows_16 : A.checkRows 16 24 = true := by decide +kernel']
+        ['theorem rows_16 : A.checkRows 16 24 = true := ' + G.chain(['row_%d' % x for x in range(16, 24)],
+                                                                    'SAlg.checkRows_trans')]
     assert 'theorem check' not in b and 'theorem sep' not in b and 'theorem t_val' in b
+
+
+def test_default_cells():
+    assert [G.default_cells(n) for n in (3, 35, 329, 723, 20000)] == [4333, 371, 39, 17, 1]
 
 
 def test_cli_hashseed_independent(tmp_path):

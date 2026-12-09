@@ -10,16 +10,18 @@ by data:
 
 * `SAlg` — `n` states, the leaf value `s`, a transition `d : Nat → Nat → Nat` (any encoding: `ofTab` is the HnfAut
   `List (List Nat)` format, `ofRows` packs one row into one `Nat`, `W` bits per entry — the encoding that scales);
-* `check` — a Boolean the kernel evaluates: `s < n`, every value `d a b < n`, and the model property, row by row;
-  `checkRows lo hi` covers the rows `lo ≤ x < hi` and `checkCells x lo hi` the pairs `(x, y)` with `lo ≤ y < hi`,
-  and `checkRows_trans` / `checkCells_trans` glue adjacent ranges, so a big model is verified chunk by chunk in
-  separate `decide +kernel` theorems (or files) and assembled by `check_of_rows`;
+* `check` — a Boolean the kernel evaluates: `s < n`, every value `d a b < n` (`checkRanges`), and the model property
+  row by row (`checkRows lo hi`: rows `lo ≤ x < hi`; `checkCells x lo hi`: the pairs `(x, y)`, `lo ≤ y < hi`, all
+  `z`). `checkRanges_trans` / `checkRows_trans` / `checkCells_trans` glue adjacent ranges and `checkRows_one` turns a
+  row's cells into a one-row range, so a big model is verified in small separate `decide +kernel` theorems and
+  assembled by `check_of`. (Kernel memory grows with the size of ONE `decide`: one 329-state row of 108 k triples as
+  a single theorem peaks at ≈ 3.9 GB, so learned models are checked in cell chunks of ≈ 13 k triples);
 * `val` — the evaluation of a term (`S ↦ s`, `app ↦ d`; `K` is sent to `s` and only K-free terms are used);
 * **[kernel]** `val_step` / `val_steps` (reduction keeps `val` on K-free terms), `val_conv` (joinable K-free terms
   have equal values) and `not_joinable_of_val_ne`.
 
-Regression test: `bekw` is the HnfAut table as an `SAlg`; its `check` holds by five row-chunk `decide +kernel`
-theorems assembled with `checkRows_trans`, and `bekw_val` shows `val = HnfAut.st` on K-free terms.
+Regression test: `bekw` is the HnfAut table as an `SAlg`; its `check` holds by a range theorem and five row-chunk
+`decide +kernel` theorems assembled with `checkRows_trans`, and `bekw_val` shows `val = HnfAut.st` on K-free terms.
 -/
 
 open Term
@@ -70,15 +72,20 @@ def cellCheck (x y : Nat) : Bool :=
 /-- `cellCheck x y` for `lo ≤ y < hi`. -/
 def checkCells (x lo hi : Nat) : Bool := rangeAll (A.cellCheck x) lo hi
 
-/-- row `x`: every `d x b < n`, and the model property for all `(y, z)`. -/
-def rowCheck (x : Nat) : Bool :=
-  (List.range A.n).all (fun b => Nat.blt (A.d x b) A.n) && A.checkCells x 0 A.n
+/-- row `x` of the table stays below `n`. -/
+def rowRange (x : Nat) : Bool := (List.range A.n).all fun b => Nat.blt (A.d x b) A.n
+
+/-- `rowRange x` for `lo ≤ x < hi`. -/
+def checkRanges (lo hi : Nat) : Bool := rangeAll A.rowRange lo hi
+
+/-- row `x` of the model property: all `(y, z)`. -/
+def rowCheck (x : Nat) : Bool := A.checkCells x 0 A.n
 
 /-- `rowCheck x` for `lo ≤ x < hi`. -/
 def checkRows (lo hi : Nat) : Bool := rangeAll A.rowCheck lo hi
 
-/-- the whole check: `s < n` and every row. -/
-def check : Bool := Nat.blt A.s A.n && A.checkRows 0 A.n
+/-- the whole check: `s < n`, every value below `n`, and the model property on every row. -/
+def check : Bool := Nat.blt A.s A.n && A.checkRanges 0 A.n && A.checkRows 0 A.n
 
 variable {A}
 
@@ -90,39 +97,36 @@ theorem checkRows_trans {lo mid hi : Nat} (h₁ : A.checkRows lo mid = true) (h�
     A.checkRows lo hi = true :=
   rangeAll_trans h₁ h₂
 
-/-- a row from its range part and its cells (so one row can itself be split by `checkCells_trans`). -/
-theorem rowCheck_of {x : Nat} (h₁ : ((List.range A.n).all fun b => Nat.blt (A.d x b) A.n) = true)
-    (h₂ : A.checkCells x 0 A.n = true) : A.rowCheck x = true := by
-  simp only [rowCheck, h₁, h₂, Bool.and_self]
+theorem checkRanges_trans {lo mid hi : Nat} (h₁ : A.checkRanges lo mid = true)
+    (h₂ : A.checkRanges mid hi = true) : A.checkRanges lo hi = true :=
+  rangeAll_trans h₁ h₂
 
-/-- one row as a one-row range. -/
-theorem checkRows_one {x : Nat} (h : A.rowCheck x = true) : A.checkRows x (x + 1) = true :=
+/-- one row as a one-row range (a row is itself assembled from `checkCells` chunks by `checkCells_trans`). -/
+theorem checkRows_one {x : Nat} (h : A.checkCells x 0 A.n = true) : A.checkRows x (x + 1) = true :=
   rangeAll_of fun y h₁ h₂ => by rw [show y = x by omega]; exact h
 
-/-- **assembly**: `s < n` and all rows give `check`. -/
-theorem check_of_rows (hs : A.s < A.n) (h : A.checkRows 0 A.n = true) : A.check = true := by
-  simp only [check, h, Bool.and_true]
+/-- **assembly**: `s < n`, all ranges and all rows give `check`. -/
+theorem check_of (hs : A.s < A.n) (hr : A.checkRanges 0 A.n = true) (hm : A.checkRows 0 A.n = true) :
+    A.check = true := by
+  simp only [check, hr, hm, Bool.and_true]
   exact Nat.blt_eq.mpr hs
 
 theorem s_lt (hc : A.check = true) : A.s < A.n := by
   simp only [check, Bool.and_eq_true] at hc
-  exact Nat.blt_eq.mp hc.1
-
-theorem rowCheck_ok (hc : A.check = true) {x : Nat} (hx : x < A.n) : A.rowCheck x = true := by
-  simp only [check, Bool.and_eq_true] at hc
-  exact rangeAll_spec hc.2 (Nat.zero_le _) hx
+  exact Nat.blt_eq.mp hc.1.1
 
 theorem d_lt (hc : A.check = true) {a b : Nat} (ha : a < A.n) (hb : b < A.n) : A.d a b < A.n := by
-  have h := rowCheck_ok hc ha
-  simp only [rowCheck, Bool.and_eq_true, List.all_eq_true] at h
-  exact Nat.blt_eq.mp (h.1 b (List.mem_range.mpr hb))
+  simp only [check, Bool.and_eq_true] at hc
+  have h := rangeAll_spec hc.1.2 (Nat.zero_le _) ha
+  simp only [rowRange, List.all_eq_true] at h
+  exact Nat.blt_eq.mp (h b (List.mem_range.mpr hb))
 
 /-- **the model property** from the check. -/
 theorem model (hc : A.check = true) {x y z : Nat} (hx : x < A.n) (hy : y < A.n) (hz : z < A.n) :
     A.d (A.d (A.d A.s x) y) z = A.d (A.d x z) (A.d y z) := by
-  have h := rowCheck_ok hc hx
-  simp only [rowCheck, Bool.and_eq_true] at h
-  have h' := rangeAll_spec h.2 (Nat.zero_le _) hy
+  simp only [check, Bool.and_eq_true] at hc
+  have h := rangeAll_spec hc.2 (Nat.zero_le _) hx
+  have h' := rangeAll_spec h (Nat.zero_le _) hy
   simp only [cellCheck, List.all_eq_true] at h'
   exact Nat.eq_of_beq_eq_true (h' z (List.mem_range.mpr hz))
 
@@ -178,15 +182,16 @@ namespace SAlg
 def bekw : SAlg := ⟨35, 0, HnfAut.d⟩
 
 -- the rows in five kernel-reduction chunks of 7, as in HnfAut.lean
+theorem bekw_ranges : bekw.checkRanges 0 35 = true := by decide +kernel
 theorem bekw_rows_0 : bekw.checkRows 0 7 = true := by decide +kernel
 theorem bekw_rows_1 : bekw.checkRows 7 14 = true := by decide +kernel
 theorem bekw_rows_2 : bekw.checkRows 14 21 = true := by decide +kernel
 theorem bekw_rows_3 : bekw.checkRows 21 28 = true := by decide +kernel
 theorem bekw_rows_4 : bekw.checkRows 28 35 = true := by decide +kernel
 
-/-- **the BEKW table passes the generic check** [kernel], assembled from the five chunks. -/
+/-- **the BEKW table passes the generic check** [kernel], assembled from the chunks. -/
 theorem bekw_check : bekw.check = true :=
-  check_of_rows (by decide) <|
+  check_of (by decide) bekw_ranges <|
     checkRows_trans (checkRows_trans (checkRows_trans (checkRows_trans bekw_rows_0 bekw_rows_1) bekw_rows_2)
       bekw_rows_3) bekw_rows_4
 
