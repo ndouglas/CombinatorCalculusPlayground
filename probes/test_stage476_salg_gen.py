@@ -67,6 +67,9 @@ def test_emit_shape_and_determinism():
            'rows_16) rows_24) rows_32)' in lines
     assert 'set_option Elab.async false' in lines
     assert 'theorem sep : ¬ Joinable t u :=' in a and 'theorem u_val : A.val u = 1 := by decide +kernel' in a
+    assert '#print axioms' not in a
+    assert G.emit(H.TAB, 0, 'B', cells=10, pair=('S', 'S S'), axioms=True).endswith(
+        'end B\n\n#print axioms B.check\n#print axioms B.sep\n')
     b = G.emit(H.TAB, 0, 'B', chunk=8, cells=10, only=[16], pair=('S', 'S S'))
     assert [ln for ln in b.splitlines() if ln.startswith('theorem rows_')] == \
         ['theorem rows_16 : A.checkRows 16 24 = true := ' + G.chain(['row_%d' % x for x in range(16, 24)],

@@ -10,9 +10,10 @@
 #
 # Usage:
 #   python3 probes/stage476_salg_gen.py MODEL.pkl OUT.lean --name A1Model [--chunk 8] [--cells 40] [--only 0,8] \
-#       [--pair 'S S S' 'S (S S)' | --pairs FILE.jsonl [--residue-dir DIR]] [--check]
+#       [--pair 'S S S' 'S (S S)' | --pairs FILE.jsonl [--residue-dir DIR]] [--check] [--print-axioms]
 # MODEL.pkl is a dict with 'T' (list of rows) and 's' (leaf state), as written by the R37 learner.
 # --only LO,...  emit only the row chunks starting at those rows (no `check`, no `sep`): for timing one chunk.
+# --print-axioms append `#print axioms` for `check` and `sep` (full mode; for scratch runs, not library files).
 # --pairs        jsonl records with 't', 'u' (stage444_deep term strings); the first separated pair in the order
 #                (total leaves, t, u) is used. --residue-dir keeps only records whose (c, d) lies in the R36 residue
 #                (the intersection of the 'uns' sets of DIR/<b>_<h>.pkl, h = 0, 1, 2).
@@ -121,7 +122,7 @@ def default_cells(n, budget=13000):
     return max(1, budget // n)
 
 
-def emit(T, s, name, chunk=8, only=None, pair=None, source='', cells=None):
+def emit(T, s, name, chunk=8, only=None, pair=None, source='', cells=None, axioms=False):
     n = len(T)
     W = width(n)
     rows = pack(T, W)
@@ -174,6 +175,8 @@ def emit(T, s, name, chunk=8, only=None, pair=None, source='', cells=None):
                     '  SAlg.not_joinable_of_val_ne check (by repeat constructor) (by repeat constructor)',
                     '    (by rw [t_val, u_val]; decide)']
     out += ['', 'end %s' % name]
+    if axioms and full:
+        out += ['', '#print axioms %s.check' % name] + (['#print axioms %s.sep' % name] if pair is not None else [])
     return '\n'.join(out) + '\n'
 
 
@@ -189,6 +192,7 @@ def main(argv=None):
     ap.add_argument('--pairs')
     ap.add_argument('--residue-dir')
     ap.add_argument('--check', action='store_true')
+    ap.add_argument('--print-axioms', action='store_true')
     a = ap.parse_args(argv)
     M = pickle.load(open(a.model, 'rb'))
     T, s = [list(r) for r in M['T']], M['s']
@@ -200,7 +204,8 @@ def main(argv=None):
         pair = pick_pair(T, s, residue_pairs(a.pairs, a.residue_dir))
         assert pair is not None, 'no pair separated'
     only = [int(x) for x in a.only.split(',')] if a.only else None
-    text = emit(T, s, a.name, a.chunk, only, pair, os.path.basename(a.model), a.cells)
+    text = emit(T, s, a.name, a.chunk, only, pair, os.path.basename(a.model), a.cells,
+                a.print_axioms)
     with open(a.out, 'w') as f:
         f.write(text)
     print('states', len(T), 'W', width(len(T)), 'row chunks', len(chunks(len(T), a.chunk)),
