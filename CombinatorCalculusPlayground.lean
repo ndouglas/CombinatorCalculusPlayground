@@ -74,3 +74,4 @@ import CombinatorCalculusPlayground.Universality.HnfAut4092
 import CombinatorCalculusPlayground.Universality.HnfSep
 import CombinatorCalculusPlayground.Universality.HnfSepInstances
 import CombinatorCalculusPlayground.Universality.TowerFamily
+import CombinatorCalculusPlayground.Universality.SAlg
