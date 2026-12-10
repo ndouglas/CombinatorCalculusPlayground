@@ -4634,3 +4634,50 @@ check: the two-model piece alone is ≈ 2 × 3,600 h at the Stage 476 rate.
 
 Unchanged: C36-GF, C33, C33′, C35, C36, C37, R29-UPS, PD-AP and BEKW Q10 are conjectures; C38 is a new conjecture; C30 is
 REFUTED modulo the paper INF link; C31 and RTA #97 are open.
+
+## 71. Incremental model check; the C38 family hunt; pair certificates for the HD residue (Stage 478, R39)
+
+**(1) Incremental check.** `salg.c` (R39) re-checks only the triples touching a transition assigned since the last
+check (six enumeration cases, exact superset), collects all violations (cap 2 M), falls back to an early-exit dense
+scan when the log is large, and confirms closure with the old O(n³) check before stopping, then `mcheck`. Completeness
+(no violating triple missed between checks) is argued from the code and was confirmed by the review (one harmless
+off-by-one at exactly VCAP, caught by the confirming full check). Validation [checked in Python]: `[i2 = 34]` /
+`[i2 = 23]` reproduce 1,953 / 2,055 states and R38's partitions of the 9,547 classes with 7 checks instead of 47 / 44.
+Re-runs (lefford, ≈ 50 min each): `[i3 = 34]` reaches R38's 6-h size in 573 s (≈ 38× faster) and **18,580** states,
+`[a1.i3 = 34]` **30,544**, neither closed — every check still finds ≥ 2 M violations (estimated 4·10⁶ – 3·10⁸, no
+consistent downward trend) while reps stay small [measured]. Only closed tables are conversion invariants, so **the HD
+residue stays 22,237**. Report `docs/rta97-r39-recon-2026-12-09.md`; scratch `probes/prototypes/stage478/`.
+
+**(2) C38: no family.** The S-tower σ₀ = S, σₖ₊₁ = S σₖ is pairwise separated for `[i4.i2 = 34]` up to σ₁₃ and for
+`[i4.i4 = 34]` up to σ₁₇; nothing separates σ₁₃ … σ₄₀ (resp. σ₁₇ … σ₄₀) — not the 4,707 one-hole contexts ≤ 8 leaves,
+the 14,962 learned tree contexts, or equality-tester contexts built from the family; all 392 small pumped families
+Fᵏ[t₀] saturate by k ≤ 13 / 17 against a 260-context battery [checked in Python]. Mechanism: σₖ x y →ᵏ S uₖ uₖ₊₁ with
+Fibonacci words u₀ = x, u₁ = y, uⱼ₊₁ = uⱼ₋₁ uⱼ [paper; checked in Python, independently re-verified k ≤ 12]; the item
+stream of σₖ S S S descends through every other uⱼ down to F(10) / F(11) and then a parity tail, so the information
+about k is **buried ≈ k/2 items deep**, out of reach of the depth-2 item observation. For head contexts whose HD prefix
+is σₖ S S S, item permanence (HnfAut / CrossStream) proves extra arguments only push the window outward; for general
+head contexts □ x y … and argument contexts this is an argument, not a proof. **Blocker:** a proof of C38 needs a
+lifting context that brings unboundedly deep structure into the first items; a proof that none exists (a locality
+lemma) would refute C38. This removes the obvious pumping route but does not refute C38.
+
+**(3) C39 (conjecture, competes with C38: bounded burial).** For a bounded-depth item observation (depth d, item
+indices ≤ m) there is N(d, m) such that no context lets the observation distinguish two hnf terms that agree on their
+item/argument tree truncated to depth N **and** width M(d, m) (labelled by BEKW states). There are finitely many such
+truncations, so C39 implies finite index for `[i4.i2 = 34]` / `[i4.i4 = 34]` and refutes C38. Evidence: saturation at
+13 / 17, tester contexts saturate, the burial mechanism; against: the 38 k-state learner runs.
+
+**(4) Pair-certificate pilot.** 480 random HD residue pairs, R36 ladder + GF at default budget: **472 certified
+(98.3 %), all stored** (`c/c1.jsonl`) and re-checked from the JSON by `stage447_sep.check` — 472 accepted, 0 rejected,
+0 negative-control acceptances (the review re-checked all 472 with four negative controls) [checked in Python]; 8 need
+escalation. 25.6 core-s per pair; 2.19 separated residue pairs per job by R36's run-set criterion; 472 distinct
+transition systems (not even isomorphic) — the per-pair certificates show no reusable structure. Estimate for all
+22,237: **≈ 74–163 core-hours ≈ 2.3–5.1 h on lefford at 32 workers**, ≈ 75–165 MB gzip.
+
+**(5) Next (Stage 479).** Certify all 22,237 HD pairs with stored certificates, escalating the ≈ 1.7 % failures; every
+pair, including one only "covered" by another pair's certificate, gets its **own stored separation record** (cert id,
+member terms, q1′, q2′) and an independent re-check with negative controls. With R38's hnf side that would give every
+non-convertible class pair ≤ 11 leaves a stored, independently checked finite separator (C33′ on the slice, pair-wise).
+Theory: C38 vs C39 (locality lemma or lifting gadget).
+
+Unchanged: C36-GF, C33, C33′, C35, C36, C37, C38, R29-UPS, PD-AP and BEKW Q10 are conjectures; C39 is a new
+conjecture; C30 is REFUTED modulo the paper INF link; C31 and RTA #97 are open.

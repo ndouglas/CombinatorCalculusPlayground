@@ -10470,3 +10470,16 @@ separation stands; `stage425_pairs16w40_4m.out`).
   `[i4.i4 = 34]` grow to the 38 k-state cap driven only by S-equation violations → C38 registered (conjecture).
   `[i3 = 34]`, `[a1.i3 = 34]` are checker-bound. Notes §70.
 - Next: incremental model check; a pumping family for C38; store pair certificates.
+
+## 2026-12-09 — Stage 478 (docs, R39): incremental check, C38 family hunt, pair-certificate pilot
+
+- R39: incremental S-equation check in `salg.c` (validated: same partitions as R38, 7 checks instead of 47 / 44);
+  `[i3 = 34]` / `[a1.i3 = 34]` ≈ 38× faster but still growing past 18,580 / 30,544 states with ≥ 2 M violations per
+  check — not closed, HD residue unchanged at 22,237.
+- C38: no pumping family. S-towers σₖ saturate at k = 13 / 17 against every context tried; mechanism: Fibonacci
+  unrolling buries the information about k ≈ k/2 items deep (proved for σₖ S S S-prefix head contexts only). Blocker: a lifting context.
+  C39 (bounded burial in depth and width ⇒ finite index) registered as a competing conjecture.
+- Pair-certificate pilot: 472 / 480 HD residue pairs certified, every certificate stored and re-checked (0 rejected,
+  0 negative-control acceptances); full residue ≈ 74–163 core-hours. Independent review: 1 blocking label fix (burial
+  argued, not proved) and 11 minor corrections, all applied. Notes §71.
+- Next: Stage 479 — certify all 22,237 HD pairs, with a stored, independently re-checked record for every pair.
