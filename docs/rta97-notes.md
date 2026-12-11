@@ -4842,3 +4842,56 @@ stored, independently checked Sig_GF0 certificate, or a first counterexample).
 
 Unchanged: C36-GF, C33, C33′, C35, C36, C37, C38, C39, R29-UPS, PD-AP and BEKW Q10 are conjectures; C30 is REFUTED
 modulo the paper INF link; C31 and RTA #97 are open. New: C40, C41 (conjectures).
+
+## 76. Whole-slice C40 test: 12-leaf census complete, no frontier through 15 leaves, a 16 / 17 nesting-7 pair (Stage 483, R43)
+
+**Terminology.** "Frontier" = signature-equal at the four fixed R35 configurations and not convertible
+("four-configuration frontier"); "deep-equal" = signature-equal at every nesting tested (b = 7).
+
+**(1) The full 12-leaf census** [checked in Python; replayed]. All 352,716 P1 one-hole contexts (R42 had 88,580):
+sig0 / sig1 / sig2 = 192,755 / 1,628 / 11 separated, 158,272 joined (5 of them by a longer joiner cap, independently
+confirmed), **50 frontier pairs** (0.014 %, matching R42's 25 % sample), 0 undecided, 0 errors. **Sig_GF0 separates all
+50** with stored certificates: 45 at the root by an N leaf, 5 by an NP leaf (the 4 GF0.2 rows + R42's 15th pair); 66–199
+states (median 70). All 50 are C₀ variants. One of the 50 is partial (not strictly signature-equal) at config 3; 49 of
+50 stay equal at b = 7.
+
+**(2) Whole slices** [measured; replayed + kernel schema]. ≤ 14 (R34 re-read): 3,595,717 base-signature-equal pairs, all
+joined or deep-separated. ≤ 15 (3,707,852 terms, 6.87 T pairs): 15,376,234 joined, the rest separated (3,679 only by a
+deeper signature), 49 partial terms decided, **0 undecided, 0 frontier**. ≤ 16 plus a uniform 3 M sample of the 17-leaf
+terms (16,402,697 terms, 134.5 T pairs): 30,900 leftover class pairs resolve as 30,848 separated, 51 joined (51 / 51
+re-confirmed), 1 four-configuration frontier pair, which is separated at nesting 7. **Caveat:** the ≤ 16 run skipped
+the partial-term stage (SKIP_F = 1), so all 239 partial-signature terms (3,920,215,903 pairs) are unprocessed there;
+only ≈ 0.18 G (49 partial ≤ 15 terms against ≤ 15 partners) are decided, and **≈ 3.74 G pairs remain undecided**. C40 is
+not tested on them.
+
+**(3) A non-C30 pair at 16 / 17 leaves** [measured; checked in Python]. t = `S (S X) A B` (X = `S S S S S S S`, 7
+leaves; t has 16) and u with X′ = `S S (S S (S S S) S)` (8 leaves; u has 17); A = `S (S (S S))`, B = `S (S S)`. X, X′ are
+not twins (X S, X′ S have different normal forms). (t, u) is signature-equal at all four R35 configurations and is not
+separated by Sig_GF0 (budget 60 / 400), the 8-rung GF ladder or DESC-GF round 1, yet the R33 signature separates it at
+**outer nesting 7** (R34's record was 6) [replayed + kernel schema], and a 134-state GF0.3 certificate (watch {S P Q, P,
+Q}) separates it too [checked in Python, three checkers]. DESC-GF round 2 (1,126 states) also separates it, certificate
+not stored (internal check only). Its larger side 17 is below C₀[P1]'s 20: in the four-configuration sense (t, u) is the
+smallest known frontier pair; the smallest known **deep-equal** pairs remain C₀[P1] at 17 / 20 and all are C₀ variants.
+Family (P Q)ⁿ R vs (P Q)ⁿ R′: n = 1 needs nesting 3, n = 2 needs 5 [measured], n = 3 is GF0.0-separated at the root.
+**Conjecture:** no fixed (K, a, b) configuration is complete, even for separations the unbounded signature does make
+(extrapolated from n = 1, 2 and (t, u); n = 3 not run at b = 7). Measured and narrower: the four R35 configurations
+over-report "frontier".
+
+**(4) Random 17–18 leaf pairs** [measured]. 30,000 further R35 class pairs: 29,100 joined, 889 deep-separated, 11 first
+undecided and all resolved; 0 frontier.
+
+**(5) Checks.** All stored separators re-checked by three checkers (the five controls test only the final run / non-reach
+condition; closure is exercised by the mutant differential, reach-pair deletion and a 57,985-step fuzz, 0 failures).
+Joins independently replayed (census 5 / 5, ≤ 15 4 / 4, ≤ 16 51 / 51, random 11 / 11, census sample 211 / 226 with bound
+hits). The partial-term stage's conflict paths are not run through `indep.verify` (as in R34; 380 / 380 spot-checked).
+**Nothing in R43 is [kernel].**
+
+Independent review: no blocking findings; 2 important (partial-term scope; the pair is 16 / 17, not 15 / 17) and 5 minor
+corrections applied; own checker, path verifier (2,497 paths + the nesting-7 path), joiner and fuzz all agree. Report
+`docs/rta97-r43-recon-2026-12-11.md`; scratch `probes/prototypes/stage483/`.
+
+**(6) Next (Stage 484).** Adaptive nesting (b up to 10+, memory-bounded), Sig_GF0 on head reducts, the 17-leaf slice or a
+C₀-free stratum, and a kernel instance of the nesting-7 separation.
+
+Unchanged: C36-GF, C33, C33′, C35–C39, C41, R29-UPS, PD-AP and BEKW Q10 are conjectures; C40 survives (conjecture); C30 is
+REFUTED modulo the paper INF link; C31 and RTA #97 are open.
