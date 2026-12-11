@@ -4722,3 +4722,36 @@ R36 block layer.
 
 Unchanged: C36-GF, C33, C33′, C35, C36, C37, C38, C39, R29-UPS, PD-AP and BEKW Q10 are conjectures; C30 is REFUTED
 modulo the paper INF link; C31 and RTA #97 are open.
+
+## 73. Item lifting: every R33 signature conflict yields a finite separator (Stage 480, R41)
+
+**(1) ITEM LIFTING.** Any R33 signature conflict path (A = outer item of a head-divergent term, B = hnf argument; leaf
+= different BEKW states or different hnf arity) turns into a finite `TreeAut` separator: replay the path on the terms
+(head steps recorded as redex paths), then add to the BEKW table **2(j+1) fresh states per outer item level A_j**
+(L-chains out of state 34) and **2–4 fresh states per hnf level** (H/G states out of 0). Every fresh transition has a
+fresh output and no fresh state occurs in an S-redex configuration, so closedS reduces to BEKW's S-equation and reach of
+the lifted targets reduces to the leaf pair. Size depends only on the path, not on the terms. Lemma [paper, reviewed];
+every instance below [checked in Python] by `stage447_sep.check` and stage479's `check2`.
+
+**(2) Survivors.** Both R40 survivors are separated: `(34, 7993, 7995)` (path `A0 A0 A0 A0 · st`, 24 vs 34) by a
+**43-state** certificate and `(34, 9096, 9102)` (path `A0 A0 A0 A1 · st`, 10 vs 34) by a **45-state** certificate; 3
+class-mate certificates too; 0 / 45 negative controls accepted. (7993, 7995) is a pure shift: t ↠ X Y, u ↠ X literally.
+
+**(3) Coverage** [checked in Python]: **all 32,244 `left37` pairs** (41–67 states, median 43; 0.033 s/pair;
+certificates rebuilt deterministically from the stored paths), a uniform sample of **200,000** class pairs ≤ 11 leaves
+(max 55 states), and **132,392 / 132,392** slot-family pairs ≤ 13 leaves (all one-hole contexts ≤ 9 leaves; ≤ 83
+states). Path length grows with size (max 12 at 13 leaves), certificate size only linearly in the path.
+
+**(4) Consequence.** C33′ ⟺ C33′ on **signature-equal or Q10-partial** non-convertible pairs (known members: the C30
+pair, R35's C30-type pairs, the `TowerFamily` k-family). The decision frontier is unchanged: item-lift certificates are
+regular witnesses for exactly the pairs the R33 signature already separates. The R36–R40 per-pair certificate campaign
+is superseded; C38 / C39 (deterministic total S-algebras) no longer bear on C33′. Independent review: sound, 6 minor
+corrections applied (lemma proved on paper; 351,436 brute-force automaton × pair tests on reduction chains, 0 failures;
+2,500 `left37` pairs + survivors re-checked independently, 0 / 12,500 negative controls). Report
+`docs/rta97-r41-recon-2026-12-11.md`; scratch `probes/prototypes/stage480/`.
+
+**(5) Next (Stage 481).** `ItemLift.lean`: the item-lift / hnf-lift lemma over `TreeAut` [kernel target], plus kernel
+instances for the two survivors (`decide`, no `native_decide`). Then point C33′ at the signature-equal residue.
+
+Unchanged: C36-GF, C33, C33′, C35, C36, C37, C38, C39, R29-UPS, PD-AP and BEKW Q10 are conjectures; C30 is REFUTED
+modulo the paper INF link; C31 and RTA #97 are open.
