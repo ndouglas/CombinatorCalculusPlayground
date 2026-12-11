@@ -922,7 +922,7 @@ theorem survivor₂_not_joinable :
   not_joinable_of_acceptsAfter (A := aut2) (ps := steps2t) (pu := steps2u) (q₁ := 43) (q₂ := 44) aut2_check
     (by decide +kernel) (by decide +kernel) (Aut.not_mem_reach (by decide +kernel))
 
-/-! ### The same two pairs through the generic lemma (no automaton check by `decide` at all) -/
+/-! ### The same two pairs through the generic lemma (no closure check computed) -/
 
 /-- the generic lift of BEKW for survivor 1: path A0 A0 A0 A0 (innermost first `[0, 0, 0, 0]`), leaf states 24 / 34. -/
 def lift₁ : Stage := liftIn 34 [0, 0, 0, 0] ⟨bekwAut, 35, 24, 34⟩

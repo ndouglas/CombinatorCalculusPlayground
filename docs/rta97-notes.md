@@ -4768,7 +4768,7 @@ set, not the least one). `ext_closedS`: closedS is kept if no two transitions fr
 `WF`, the two-step condition `Hnf2`: `sv` and the states one and two transitions from it are `≠ z` and `< m`, separated
 targets) is kept by every step, so **`not_joinable_of_liftIn`**: for any `Good` base and any item path, terms accepted
 at the lifted targets are not joinable. Side conditions are Booleans (`wfB`, `hnf2B`). BEKW is a `Good` base
-(`bekw_good`; its closedS is `HnfAut.model`, `Hnf2` is (C1), both without enumeration) — **`not_joinable_of_bekw_lift`**.
+(`bekw_good`; its closedS is `HnfAut.model`, `Hnf2` is (C1); `bekw_hnf2` and `bekw_wf` are checked by `decide +kernel`) — **`not_joinable_of_bekw_lift`**.
 Soundness uses nothing about state 34 or about exposure; those only make the runs exist.
 
 **(2) The survivors [kernel].** `survivor₁_not_joinable` (`S (S (S (S S S))) (S S S) (S S)` vs
@@ -4783,7 +4783,7 @@ states, no closure computation at all). Axioms: `[propext, Quot.sound]` for all 
 **(3) Scope.** Only outer-item (A) levels are generic. An hnf-argument level with arity 1 / argument 0 is an `ext` from
 `sv` (covered by the `ext` lemmas per instance) but breaks `Hnf2`; argument 1 needs one shared fresh state and is not an
 `ext`. Neither survivor needs a B level. The census instances of R41 (32,244 `left37` pairs, the 200 k sample, the slot
-families) are still [checked in Python]; each is now one `liftIn` path away from a kernel proof, but none was run.
+families) are still [checked in Python]; only pairs whose conflict path is all outer-item (A) levels ending in a BEKW-state leaf are one `liftIn` path away from a kernel proof (the census paths include up to 8 hnf-argument levels and arity leaves — 21 in `left37`, 5,823 in the 200 k sample — which `liftIn` does not cover); none was run.
 
 **(4) Engineering.** One `decide +kernel` of `aut2.check` peaks at 6.9 GB RSS. The check is split (`closedSOn` over
 the row of `sv`, `reachOn2` over reach in a pair-of-pairs form — `|reach|²` lookups instead of `|reach|·|row|²`) and
