@@ -10495,3 +10495,14 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Scope: the R36 block layer (8.1 M pairs) was not re-checked. Independent review: sound, 7 minor corrections
   (escalation bookkeeping, timings, per-job metric, title scope), all applied. Notes §72.
 - Next: Stage 480 — attack the two survivors.
+
+## 2026-12-11 — Stage 480 (docs, R41): item lifting; both survivors separated
+
+- R41: item lifting turns any R33 signature conflict path into a finite `TreeAut` separator (BEKW + 2(j+1) fresh
+  states per outer item level, 2–4 per hnf level); lemma [paper, reviewed].
+- Both R40 survivors separated (43 / 45 states); all 32,244 `left37` pairs (41–67 st), a 200 k uniform sample ≤ 11
+  leaves and 132,392 slot-family pairs ≤ 13 leaves (≤ 83 st) [checked in Python, not kernel].
+- Consequence: C33′ ⟺ C33′ on signature-equal or Q10-partial pairs; decision frontier unchanged; R36–R40 per-pair
+  campaign superseded. Independent review: sound, 6 minor corrections, all applied (351,436 brute-force tests, 0
+  failures; 0 / 12,500 negative controls). Notes §73.
+- Next: Stage 481 — `ItemLift.lean` kernel lemma + survivor instances.
