@@ -54,6 +54,7 @@ import CombinatorCalculusPlayground.Universality.HnfSep
 import CombinatorCalculusPlayground.Universality.HnfSepInstances
 import CombinatorCalculusPlayground.Universality.TowerFamily
 import CombinatorCalculusPlayground.Universality.SAlg
+import CombinatorCalculusPlayground.Universality.ItemLift
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -2578,3 +2579,35 @@ import CombinatorCalculusPlayground.Universality.SAlg
 #guard_msgs in #print axioms SAlg.bekw_check
 /-- info: 'SAlg.bekw_val' depends on axioms: [propext] -/
 #guard_msgs in #print axioms SAlg.bekw_val
+
+-- Stage 481: item lifting (R41) in the kernel — the primitive lift `ext` keeps closedS / reachClosed and separates its
+-- fresh states; item levels along any path keep `Good`; BEKW is a `Good` base; the two R40 survivors are not joinable,
+-- by Stage 480's own 43- / 45-state certificates and again through the generic lemma (`Universality/ItemLift.lean`).
+/-- info: 'ItemLift.ext_closedS' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ItemLift.ext_closedS
+/-- info: 'ItemLift.ext_reachClosed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ItemLift.ext_reachClosed
+/-- info: 'ItemLift.ext_sep' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ItemLift.ext_sep
+/-- info: 'ItemLift.ext_hnf2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ItemLift.ext_hnf2
+/-- info: 'ItemLift.Good.liftIn' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ItemLift.Good.liftIn
+/-- info: 'ItemLift.not_joinable_of_liftIn' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ItemLift.not_joinable_of_liftIn
+/-- info: 'ItemLift.bekw_good' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ItemLift.bekw_good
+/-- info: 'ItemLift.not_joinable_of_bekw_lift' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ItemLift.not_joinable_of_bekw_lift
+/-- info: 'ItemLift.aut1_check' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ItemLift.aut1_check
+/-- info: 'ItemLift.aut2_check' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ItemLift.aut2_check
+/-- info: 'ItemLift.survivor₁_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ItemLift.survivor₁_not_joinable
+/-- info: 'ItemLift.survivor₂_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ItemLift.survivor₂_not_joinable
+/-- info: 'ItemLift.survivor₁_not_joinable_lift' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ItemLift.survivor₁_not_joinable_lift
+/-- info: 'ItemLift.survivor₂_not_joinable_lift' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ItemLift.survivor₂_not_joinable_lift
