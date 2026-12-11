@@ -10536,3 +10536,15 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Independent review: no blocking findings, 4 minor corrections applied; fuzz ≈ 574 k steps, 0 failures; all
   certificates re-checked independently, 0 negative controls accepted. Notes §75.
 - Next: Stage 483 — Sig_GF0 over the full 12-leaf census to test C40.
+
+## 2026-12-11 — Stage 483 (docs, R43): whole-slice C40 test
+
+- 12-leaf census complete: 352,716 contexts, 158,272 joined, 50 frontier pairs, all separated by Sig_GF0 (45 N-root, 5
+  NP-root; 66–199 states) [checked in Python]; 0 undecided.
+- Whole slices: ≤ 14 and ≤ 15 leaves have 0 deep-equal frontier pairs; ≤ 16 (+ 3 M 17-leaf terms) leaves one
+  four-configuration frontier pair [measured]. Caveat: the ≤ 16 run skipped the 239 partial-signature terms (SKIP_F = 1),
+  so ≈ 3.74 G pairs are undecided.
+- Non-C30 pair (16 / 17 leaves, not C[twin]): signature-equal at the four R35 configurations, separated at outer nesting 7
+  and by a 134-state GF0.3 certificate; larger side 17 < C₀[P1]'s 20. Conjecture: no fixed configuration is complete.
+- Independent review: no blocking findings; 2 important + 5 minor corrections applied. Nothing in R43 is [kernel]. Notes §76.
+- Next: Stage 484 — adaptive nesting, Sig_GF0 on head reducts, 17-leaf slice.
