@@ -4792,3 +4792,53 @@ glued (`segAll_trans`): the file builds in ≈ 45 s at ≤ 1.8 GB. Core `List.ta
 
 Unchanged: C36-GF, C33, C33′, C35, C36, C37, C38, C39, R29-UPS, PD-AP and BEKW Q10 are conjectures; C30 is REFUTED
 modulo the paper INF link; C31 and RTA #97 are open.
+
+## 75. The signature-equal frontier: Sig_M + NP lift, 845 frontier pairs, C40 / C41 (Stage 482, R42)
+
+**(1) Sig_M** [paper, reviewed]. M = BEKW ⊎₀ N: the BEKW table plus any closed certificate N, sharing the leaf state 0
+(never a transition output). Sig_M is R33's descent with an extra leaf test at every node pair (a, b): N-runs q₁, q₂
+with (q₁, q₂) ∉ reach. A Sig_M conflict lifts to a finite separator by R41's item lifts plus one new lift, the
+**prefix (NP) lift**: strip k certified outer items of a state-34 node, compare the spine prefixes in N (q₁, q₂ outside
+Pre(M), the S-redex function states), and re-apply the items through fresh E-chains. Proved sound in general on paper
+from (i) 0 is never an output, (ii) 34 never occurs in S-redex function position, (iii) the side condition; every
+instance [checked in Python] by `stage447_sep.check` and stage479's `check2`.
+
+**(2) A fixed M for the known pairs** [checked in Python]. **M\*** = BEKW + 4 GF automata (**166 states**) separates
+all **47** previously known pairs (the C30 pair, R35's 10, the tower families P1 / P2 / P4 × both prefixes × k = 2…8;
+41 signature-equal) and all **990 burial pairs** D[p] (one-hole D ≤ 5 leaves around R35's 10; R33 separates none; NP
+876, N 114).
+
+**(3) The frontier is large** [checked in Python]. A slot census around the C30 skeleton C₀ = `S S S (S (S (S z))) T`
+(T ≤ 8, PRE ≤ 7, W ≤ 7, all four twin pairs; 5,813 decided, 0 undecided, 23 memory-cap errors) gives **830**
+signature-equal non-convertible pairs; a 25 % sample of the 12-leaf one-hole census (P1) gives **15** more — 845 in
+all. Every one is separated: 844 by GF0.0 at the root (32–61 states), the 15th (`S (S S S) (S (S (S Y))) (S (S S)) S`)
+by an NP lift (161 states). M\* covers only 2 of the first 27 new T-slot pairs. The frontier verdict is consistent with
+being a property of the context alone (0 clean disagreements across twins on 1,440 error-free contexts) [measured]; P3
+now has frontier pairs. All 15 12-leaf members are C₀ variants.
+
+**(4) No fixed M stabilises** [measured]. Covering 750 frontier pairs greedily with exact certificates adds a new
+certificate for **55 % (size order) / 60 % (shuffled)** of them; the size-order add-rate rises by quarter, the shuffled
+one stays above half. Opaque argument slots via S-algebra blocks cover 27 / 27 T ≤ 7 but only 5 / 36 held-out T = 8;
+function-position slots (PRE) merge in BEKW and 294 of 297 R37 tables.
+
+**(5) C40 (CONJECTURE, decision-procedure candidate):** R33 signature + replayed joins + **Sig_GF0** (GF0.0 on every
+node pair of the signature tree, lifted) decides conversion of S-terms. Evidence: every frontier pair above, 990 / 990
+burial pairs and 1,450 / 1,450 burials of 50 new frontier pairs separated by Sig_GF0; all populations are C₀-shaped.
+C40 ⇒ C33′. **C41 (CONJECTURE, the obstruction):** no fixed finite M makes Sig_M + joins complete. Evidence only: no
+alternation found along any chain, so no pigeonhole witness yet.
+
+**(6) One missed join.** `S S (S Y S) (S (S (S (S (S S))))) S` is convertible: two replayed steps leave the twin only
+applied, so `twin_fill_joinable` [kernel] (equivalently `twin_app_joinable` + congruence) closes it.
+
+Independent review: no blocking findings, 4 minor corrections applied (M\* 166 states, W-slot joins 222 / 637,
+"every decided", twin independence as measured); NP lift proved sound in general; adversarial fuzz ≈ 526 k + 48 k
+reduction steps, 0 failures (fuzzer self-test 39 / 40); all 844 GF + 200 burial + 47 known + iteration certificates
+re-checked with an independent checker, 0 negative controls accepted; signature equality of all 845 frontier pairs
+re-derived; 50 / 50 joins replayed; the missed join confirmed. Report `docs/rta97-r42-recon-2026-12-11.md`; scratch
+`probes/prototypes/stage482/`.
+
+**(7) Next (Stage 483).** Run Sig_GF0 over the full 12-leaf one-hole census to test C40 (every non-joined pair with a
+stored, independently checked Sig_GF0 certificate, or a first counterexample).
+
+Unchanged: C36-GF, C33, C33′, C35, C36, C37, C38, C39, R29-UPS, PD-AP and BEKW Q10 are conjectures; C30 is REFUTED
+modulo the paper INF link; C31 and RTA #97 are open. New: C40, C41 (conjectures).
