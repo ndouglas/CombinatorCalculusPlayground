@@ -10506,3 +10506,19 @@ separation stands; `stage425_pairs16w40_4m.out`).
   campaign superseded. Independent review: sound, 6 minor corrections, all applied (351,436 brute-force tests, 0
   failures; 0 / 12,500 negative controls). Notes §73.
 - Next: Stage 481 — `ItemLift.lean` kernel lemma + survivor instances.
+
+## 2026-12-11 — Stage 481: `ItemLift.lean` — item lifting in the kernel; both survivors not joinable
+
+- Generic lemma [kernel]: the primitive lift `ext` (two fresh states, generous reach) keeps closedS / reachClosed under
+  decidable side conditions and separates its fresh states; item levels (`zStep` + `aStep`s) along any path keep `Good`
+  (`not_joinable_of_liftIn`); BEKW is a `Good` base (`not_joinable_of_bekw_lift`). Only A levels are generic.
+- `survivor₁_not_joinable` / `survivor₂_not_joinable` by Stage 480's 43- / 45-state certificates (regenerated
+  byte-for-byte by `probes/stage481_itemlift_gen.py`), and again via the generic lemma (`…_lift`). All pins
+  `[propext, Quot.sound]`.
+- Lean friction: (1) a monolithic `decide +kernel` of the 45-state check hit 6.9 GB; a 10-pair chunk of the
+  rows-first reach check was *worse* (> 7.8 GB, killed) — the cost is `|reach|·|row|²` memP scans; switching to a
+  pair-of-pairs reach body (`reachOn2`) plus chunking brought the whole file to ≈ 45 s / ≤ 1.8 GB. (2) `Classical.choice`
+  leaked in twice: core `List.take_add`, and `omega` closing ∧/∨ goals (atomic goals are fine) — replaced by a local
+  `take_add'` and split goals. (3) No Mathlib: `Function.iterate_succ_apply'` unavailable, so `aSteps` is a hand-rolled
+  recursion. (4) `decide` needed explicit `(t := …)` when the goal term was a literal and the run was on a `def`.
+- Next: point C33′ at the signature-equal residue (R41 §5.2); optional kernel census of R41 paths.
