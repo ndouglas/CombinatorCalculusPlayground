@@ -10522,3 +10522,17 @@ separation stands; `stage425_pairs16w40_4m.out`).
   `take_add'` and split goals. (3) No Mathlib: `Function.iterate_succ_apply'` unavailable, so `aSteps` is a hand-rolled
   recursion. (4) `decide` needed explicit `(t := …)` when the goal term was a literal and the run was on a `def`.
 - Next: point C33′ at the signature-equal residue (R41 §5.2); optional kernel census of R41 paths.
+
+## 2026-12-11 — Stage 482 (docs, R42): the signature-equal frontier
+
+- Sig_M = R33 descent + an extra leaf test in M = BEKW ⊎₀ N, lifted by R41's item lifts plus a new prefix (NP) lift;
+  NP lift sound in general [paper, reviewed].
+- M\* (166 st) separates all 47 previously known signature-equal pairs + 990 / 990 burial pairs [checked in Python].
+- Frontier is large: 845 signature-equal non-convertible pairs (830 slot census + 15 at 12 leaves, 25 % sample), all
+  separated by GF0.0 at the root or an NP lift [checked in Python]; M\* covers 2 / 27 new T-slot pairs.
+- No fixed M stabilises: 55–60 % of frontier pairs need their own certificate. C40 (R33 sig + joins + Sig_GF0 decides
+  conversion) and C41 (no fixed finite M suffices; evidence only) registered as conjectures.
+- One missed join found (`S S (S Y S) (S (S (S (S (S S))))) S`: twin left applied ⇒ `twin_fill_joinable`).
+- Independent review: no blocking findings, 4 minor corrections applied; fuzz ≈ 574 k steps, 0 failures; all
+  certificates re-checked independently, 0 negative controls accepted. Notes §75.
+- Next: Stage 483 — Sig_GF0 over the full 12-leaf census to test C40.
