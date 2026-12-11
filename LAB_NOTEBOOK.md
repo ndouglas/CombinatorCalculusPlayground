@@ -10483,3 +10483,15 @@ separation stands; `stage425_pairs16w40_4m.out`).
   0 negative-control acceptances); full residue ≈ 74–163 core-hours. Independent review: 1 blocking label fix (burial
   argued, not proved) and 11 minor corrections, all applied. Notes §71.
 - Next: Stage 479 — certify all 22,237 HD pairs, with a stored, independently re-checked record for every pair.
+
+## 2026-12-11 — Stage 479 (docs, R40): stored, re-checked separators for the R37 residue; 2 survivors
+
+- R40: 32,242 / 32,244 `left37` pairs have stored, re-checked finite separators — 4,883 S-algebra values, 3,508 hnf
+  pair certificates, 23,851 HD pair certificates (27,359 pair records, 27,359 / 27,359 accepted by three checkers,
+  0 / 10,944 negative controls) [checked in Python, not kernel].
+- 2 HD survivors, (34, 7993, 7995) and (34, 9096, 9102): one-hole swaps against `S S (S S)` in fixed slot contexts,
+  differing at outer item depth 4; every escalation failed.
+- No certificate reuse: 24,686 distinct certificates, 1.11 target pairs per job; ≈ 268 core-h.
+- Scope: the R36 block layer (8.1 M pairs) was not re-checked. Independent review: sound, 7 minor corrections
+  (escalation bookkeeping, timings, per-job metric, title scope), all applied. Notes §72.
+- Next: Stage 480 — attack the two survivors.

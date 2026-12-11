@@ -4681,3 +4681,44 @@ Theory: C38 vs C39 (locality lemma or lifting gadget).
 
 Unchanged: C36-GF, C33, C33′, C35, C36, C37, C38, R29-UPS, PD-AP and BEKW Q10 are conjectures; C39 is a new
 conjecture; C30 is REFUTED modulo the paper INF link; C31 and RTA #97 are open.
+
+## 72. Stored, re-checked finite separators for the R37 residue of the ≤ 11-leaf slice (Stage 479, R40)
+
+**(1) Coverage.** Of the 32,244 R37 left-over class pairs (`left37`), **32,242 carry a stored, independently re-checked
+finite separator** [checked in Python]: **4,883** by R38's finite S-algebras (37 of 39 tables, 24,615 states; record =
+model id + the two class values), **3,508** hnf pair certificates (regenerated and stored; R38 had kept only metadata)
+and **23,851** head-divergent pair certificates (the 22,237 R38 residue pairs minus 2, plus the 1,616 pairs R38
+certified without storing). Pair records: 27,359 (24,686 own + 2,673 cover; every cover record carries its own
+extracted witness: member pair, q1′, q2′). Re-check (`recheck.py`, no shared code with the search): membership,
+`stage447_sep.check` and a third checker `check2` accept 27,359 / 27,359; negative controls 0 / 10,944 accepted; all 39
+R38 tables pass a second S-equation checker `sc479.c` and are class-constant on all 23,714 member terms.
+
+**(2) Two survivors** (both in BEKW block 34, both in R38's 22,237):
+`(34, 7993, 7995)`: `S (S (S (S S S))) (S S S) (S S)` vs `S (S (S S (S S))) (S S S) (S S)`, `S (S (S S S S)) (S S S) (S S)`;
+`(34, 9096, 9102)`: `S (S (S S)) (S S) (S (S (S S))) S` vs `S S (S S) (S S) (S (S (S S))) S`,
+`S S S S (S S) (S (S (S S))) S`, `S (S S S) S S (S (S (S S))) S`.
+Shared structure: one-hole swaps in a fixed slot context against `S S (S S)` (≡ `S S S S`): C[`S (S S S)`] vs
+C[`S S (S S)`] with C = `S (S □) (S S S) (S S)`, and D[`S (S (S S))`] vs D[`S S (S S)`] with
+D = `□ (S S) (S (S (S S))) S`. They differ only at **outer item depth 4** (R33 paths `A0 A0 A0 A0` / `A0 A0 A0 A1`,
+depth (4, 0, 4)). Non-convertible by the R33 signature; no certificate from the default ladder + GF, the escalated
+ladder, the escalated GF (still running after ≈ 18 h when terminated), or either ladder on every member pair.
+
+**(3) No reuse.** 24,686 certificates, all distinct; a job yields only **1.11 target pairs** (27,361 / 24,694; R39 pilot
+2.19); mean run-set coverage per certificate 1.24; 60 % separate no target pair on the unreduced member terms. Sizes:
+states median 61, max 4,554. Cost ≈ 268 core-h of certificate time (g1 8.0 h wall on 32 workers). A kernel statement
+for the slice needs a uniform object, not per-pair certificates (back to C38 / C39).
+
+**(4) Scope caveat.** Above `left37`, the BEKW table (36,835,807 pairs) and the 297 R37 tables (563,611) were
+re-derived and re-checked; **the R36 block certificates (8,136,169 pairs) were NOT re-checked**. So every
+non-convertible class pair ≤ 11 leaves except 2 has a stored finite separator, but the independent record-level re-check
+does not cover the R36 layer. Independent review: sound, 7 minor corrections applied (own re-checker on 3,058 records,
+two-source membership, 0 / 15,290 negative controls, coverage = `left37` exactly, all 4,883 model records
+re-evaluated). [checked in Python], **not kernel**. Report `docs/rta97-r40-recon-2026-12-09.md`; scratch
+`probes/prototypes/stage479/`.
+
+**(5) Next (Stage 480).** Attack the two survivors: targeted GF / hand-built automaton on the context-swap structure
+(item stream to depth 4) with ≥ 10× e2's caps; if they resist they are the C33′ test cases. Separately, re-check the
+R36 block layer.
+
+Unchanged: C36-GF, C33, C33′, C35, C36, C37, C38, C39, R29-UPS, PD-AP and BEKW Q10 are conjectures; C30 is REFUTED
+modulo the paper INF link; C31 and RTA #97 are open.
