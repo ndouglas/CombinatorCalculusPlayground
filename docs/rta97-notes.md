@@ -4973,3 +4973,40 @@ finite automaton at the root, uniformly: supports C40 / C33' and the R44 remark 
 tool. It says nothing about C41 (no fixed finite M for all pairs) or RTA #97 itself.
 
 Unchanged: C33, C33', C35-C41, BEKW Q10 are conjectures; C30 is REFUTED modulo the paper INF link; C31 and RTA #97 are open.
+
+## 79. The C40' pipeline decides every test pair; the full <= 17-leaf slice is decided (Stage 486, R45)
+
+**Terminology** as in sections 76 / 77; "deep-equal" means up to the b reached under the stated schedule. Nothing in R45 is [kernel].
+
+**(1) C40' procedure** [replayed + kernel schema for signature paths; checked in Python for certificates; replayed for joins].
+`c40p.decide` is one per-pair pipeline: BEKW state, lazy signature with adaptive b (r43 schedule b <= 7, deep schedule
+b <= 16), replayed joins, Sig_GF0h; a cap gives no verdict and the next stage runs, so `budget` is never a verdict. All test
+sets are decided with 0 budget: R43 leftovers 30,904 (55 joined), R35 random 30,000 (29,111 joined, 889 separated), census +
+known 97 (6 by signature at b1, 91 by Sig_GF0h at the root), the (P Q)^n family n = 0..8 (n = 8 falls through to Sig_GF0h: no
+conflict up to b = 16 here, R44 measured b = 17 under the r43 schedule), the 8-class group + (t, u) (28 distinct pairs). 230,258
+paths re-verified by `indep.verify`; 92 certificates accepted by three checkers (0 / 460 controls, 0 / 828 mutants accepted).
+
+**(2) Full <= 17-leaf slice** [labels in the report section 0]. Per-term facts for all 48,760,367 terms of <= 17 leaves (BEKW
+state, s3 signature hash, join keys, one-step reducts); one union-find; every one of the 1,098,970,533,871,605 pairs with a
+17-leaf side and the other side <= 17 leaves is decided, 0 undecided: BEKW state 863.4 T [kernel lemma], s3 hash 235.6 T
+[hash-inferred], joined 218.4 M, separated through <= 16-leaf class members 762.1 M [transfer from R43 / R44], base-signature
+hash 10.68 G [hash-inferred], and 205,528 remaining class pairs by the C40' procedure (923,234 term pairs separated at b <=
+7, 132,765 joined). 0 partial s3, 0 union-find alarms, no pair reached Sig_GF0h. With R43 / R44: no deep-equal non-convertible
+pair with both sides <= 17 leaves; C0[P1] (17 / 20) stays the smallest known; larger side 18-19 is sampled only.
+
+**(3) Sig_GF0h alone** [checked in Python]. On 364 of the 1,100 signature-separated pairs needing b >= 4 it separates 345
+(every b = 7 pair and the family n = 4..7), 19 hit the 600 s cap (each separated by the signature); 344 certificates, 54-318
+states (median 98), accepted by three checkers. The two arms are complementary; neither is known complete, hence C40' as a dovetail.
+
+**(4) (P Q)^n after Stage 485.** The family is uniform in the kernel (section 78: one 22-state automaton, all n and n != m).
+Sig_GF0h's per-member certificates grow as 48 + 8n (n = 8: 112); whether the search can find layer-quotiented automata
+itself is open.
+
+**(5)** C40 / C40' survive (conjecture); no counterexample candidate. Independent review: no blocking findings, 2 important
+(labelling; stale (P Q)^n text) and 6 minor corrections applied (it recounted the tally by a different formula, verified the
+record bijection, 436 / 436 certificates, 4,312 member pairs, 3,600 joins). Report `docs/rta97-r45-recon-2026-12-11.md`;
+scratch `probes/prototypes/stage486/`; lefford `~/ccp/s486`.
+
+**(6) Next (Stage 487).** The 18-leaf slice (sharded union-find), C40' registration, Sig_GF0h coverage.
+
+Unchanged: C33, C33', C35-C41, BEKW Q10 are conjectures; C30 is REFUTED modulo the paper INF link; C31 and RTA #97 are open.
