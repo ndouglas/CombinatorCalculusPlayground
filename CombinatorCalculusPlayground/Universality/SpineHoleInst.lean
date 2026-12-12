@@ -11,8 +11,9 @@
 --   none in P* (so all by Lemma A), and these 44 are non-joinable by Theorem P*A alone (`deq97_PStarA_not_joinable`);
 --   the C30 context is one of them (`c30_inPStarA`, `c30_PStarA`, by Lemma A's `S S u` node route);
 -- * Stage 496's census sample and Certify's R_Y-normalising rows: `censusPA` / `nfPA` rows in P*A; on both lists P ⊆ P*A;
--- * the full one-hole slice ≤ 8 leaves (`ctxsN`): the kernel's per-size P*A counts equal the twin's, for all three
---   classes, and no H-accepted context of the slice is in P*A.
+-- * the full one-hole slice ≤ 8 leaves (`ctxsN`): the kernel's per-size P*A counts
+--   equal the twin's, for all three classes. (P*A ∩ H-accepted = ∅ is the general theorem `inPStarA_rejected`, not a
+--   slice check.)
 import CombinatorCalculusPlayground.Universality.SpineHole
 import CombinatorCalculusPlayground.Universality.SpineBottomData
 
@@ -89,6 +90,8 @@ theorem P4.c43_on_PStarA {C : Ctx} (hP : inPStarA 25 C = true) : ¬ Joinable (fi
 /-- P*A contexts are H-rejected, unconditionally [kernel]. -/
 theorem P1.inPStarA_rejected {C : Ctx} (hP : inPStarA 24 C = true) : CertAut.Hacc C = false :=
   SpineHole.inPStarA_rejected C43P.tp_P1 cls_P1.2.2.1 cls_P1.2.2.2 (cls_P1.1.trans cls_P1.2.1.symm) hP
+theorem P2.inPStarA_rejected {C : Ctx} (hP : inPStarA 24 C = true) : CertAut.Hacc C = false :=
+  SpineHole.inPStarA_rejected C43P.tp_P2 cls_P2.2.2.1 cls_P2.2.2.2 (cls_P2.1.trans cls_P2.2.1.symm) hP
 theorem P3.inPStarA_rejected {C : Ctx} (hP : inPStarA 23 C = true) : CertAut.Hacc C = false :=
   SpineHole.inPStarA_rejected C43P.tp_P3 cls_P3.2.2.1 cls_P3.2.2.2 (cls_P3.1.trans cls_P3.2.1.symm) hP
 theorem P4.inPStarA_rejected {C : Ctx} (hP : inPStarA 25 C = true) : CertAut.Hacc C = false :=

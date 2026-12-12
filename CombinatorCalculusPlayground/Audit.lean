@@ -3736,3 +3736,9 @@ import CombinatorCalculusPlayground.Universality.SpineHoleInst
 #guard_msgs in #print axioms SpineHole.slice23_eq
 /-- info: 'SpineHole.slice25_eq' depends on axioms: [propext] -/
 #guard_msgs in #print axioms SpineHole.slice25_eq
+/-- info: 'SpineHole.st_ne_34_of_normal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.st_ne_34_of_normal
+/-- info: 'SpineHole.cls34_not_normal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.cls34_not_normal
+/-- info: 'SpineHole.P2.inPStarA_rejected' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.P2.inPStarA_rejected

@@ -108,6 +108,14 @@ theorem anchored_of_normal : ∀ {t : Term}, KFree t → NormalForm t → anchor
     · simp only [anchored, headOk, ha, Bool.and_self]
     · exact absurd ⟨_, Step.S_red u v x⟩ hn
 
+/-- **No normal K-free term has BEKW state 34** [kernel] (it is its own head normal form: `S`, `S u` or `S u v`). -/
+theorem st_ne_34_of_normal {t : Term} (hk : KFree t) (hn : NormalForm t) : st t ≠ 34 := by
+  apply HnfAut.st_hnf_ne hk
+  rcases nf_shape hk hn with rfl | ⟨u, rfl⟩ | ⟨u, v, rfl⟩
+  · show 0 ≤ 2; exact Nat.zero_le _
+  · show 0 + 1 ≤ 2; exact Nat.le_succ _
+  · show 0 + 1 + 1 ≤ 2; exact Nat.le_refl _
+
 -- ## Filler classes and exposure with SpineBottom addresses
 
 /-- **The filler class** `(ρ, σ)`: K-free, anchored, right-spine height `ρ`, BEKW state `σ`. -/
@@ -129,6 +137,10 @@ theorem XE.of_steps {ρ σ : Nat} {t u : Tm} (hs : C45.GT.Steps t u) (hu : XE ρ
 /-- an empty class (`σ ≥ 35`: no term has that BEKW state) makes exposure vacuous. -/
 theorem XE.of_big {ρ σ : Nat} (hσ : 35 ≤ σ) (t : Tm) : XE ρ σ t :=
   ⟨t, [], .refl t, fun τ c => absurd (c.hst ▸ HnfAut.st_lt τ) (by omega)⟩
+
+/-- the class of state 34 has no normal member, so P*A at `σ = 34` (e.g. `inPStarA 34 (□ S)`) separates nothing. -/
+theorem cls34_not_normal {ρ : Nat} {τ : Term} (c : Cls ρ 34 τ) : ¬ NormalForm τ :=
+  fun hn => st_ne_34_of_normal c.kf hn c.hst
 
 /-- **The bridge** [kernel]: C43P's structural exposure (`sx`, tokens `s1`/`s2`/`sc`/`na`) is an exposure. -/
 theorem XE.of_exp {ρ σ : Nat} {t : Tm} (h : Exp t) : XE ρ σ t := by
