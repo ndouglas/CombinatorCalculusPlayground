@@ -10792,3 +10792,16 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Instances: none of the 97 deep-equal contexts is in P (all in the gap G); census 11/200, nf rows 50/55.
 - Not done: C47 (the gap). Notes §91.
 
+## 2026-12-12 — Stage 499 (docs, R51): P*A (Spine lemma, generalized Transfer, Lemmas N/A); C48 registered
+
+- New proved-exposed regular stratum P*A ⊋ P* ⊋ P [paper + checked, reviewed]: Spine lemma (hole at the bottom of the
+  right spine, `[node rh tau]` at round 0), generalized Transfer (any address through a pure factor of H != 10 or
+  BEKW 34), Lemma N (function side, `nf` token), Lemma A (spine-holed application, finite case table). C43 holds on
+  L(H) ∪ P*A modulo those paper lemmas; kernel inputs: C45, Lemma L, structural Transfer, Theorem C (Stage 498).
+- Coverage of H-rejected one-hole P1 contexts: 71.7 % (<= 12 leaves), 66.3 % (13) vs R50's P 41.0 % / 35.6 %; P2-P4
+  ~76 % / ~70 %. 44 of the 97 deep-equal contexts are in P*A (all by Lemma A, incl. the C30 context); none in P*.
+- C48 registered (34-atom visibility, formal AV definition); evidence 956,385 one-atom contexts <= 12 leaves. Negative
+  result (L10 dead terms bottom-exposed) is a measurement at 13 leaves, not a refutation. No counterexample. Nothing
+  [kernel].
+- Review: 0 blocking, 4 important, 10 minor, all applied; reviewer's address-level check 0 failures on all P*A rows.
+- Next: Stage 500 — kernel `SpineHole.lean` (bridge `Exp` to SpineBottom addresses). Notes §92.
