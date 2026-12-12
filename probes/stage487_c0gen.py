@@ -19,11 +19,13 @@
 #                                   (iterL S (leaf S^2 S, S^2 S) C3)) C4) C5
 # and each star carries a collection Ci of run-set pairs that contains its base collection and is closed under its
 # layer (x -> S x or x -> x S) up to set equality. The Ci are the least such collections (computed here by closure);
-# Lean only checks containment and closure. sepP: every pair of the top collection has a state pair outside reach.
+# Lean only checks containment and closure. sepR: every pair of the top collection has a state pair outside the
+# row-indexed common-pair set autG_rr.
 #
 # Emitted between the BEGIN / END lines of Universality/C0Family.lean (the rest of that file is hand-written):
-#   * `TreeAut.autG` (trans indexed by first state, sorted (b, r) rows; reach = the closed common-pair set of the
-#     completion; Lean only checks closure, minimality is never used);
+#   * `TreeAut.autG` (trans indexed by first state, sorted (b, r) rows; `reach := []`);
+#   * `C0Family.autG_rr : List (List Nat)`: the closed common-pair set of the completion, row-indexed (checked by
+#     `C0Family.reachClosedR`; Lean only checks closure, minimality is never used);
 #   * `C0Family.famG_C1` .. `famG_C5 : List (List Nat × List Nat)` (sorted run-set pairs, sorted lists);
 #   * `C0Family.censusG : List (Nat × Nat × Nat × Nat × Nat)`: parameters of the census / known pairs in the family.
 # Extended families (one automaton each, same construction; seeds = every member whose stars are unrolled 0 .. 3

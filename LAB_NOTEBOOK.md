@@ -10598,7 +10598,7 @@ separation stands; `stage425_pairs16w40_4m.out`).
   union of all 69 P1 pairs in one family GF completion merges 6 (union seeding is not monotone). Structured families with
   tower and trailing-S quotients do work: G = S^a (S^n (S^k z) (S^j S) S^m) closes at 61 states; P / T (finite prefix /
   argument alternatives) 224 / 293; H = S^a (S X (S^k z) (S^j S)) 80. Coverage 36 / 50 (G 15, P 8, T 7, H 6). H with a
-  trailing S is not separated (R43's NP-lift shape). P and T in one automaton: 1,356 states — keep families separate.
+  trailing S is not separated by the family GF0.0 completion (R43 separates those pairs via the NP lift). P and T in one automaton: 1,356 states — keep families separate.
 - Lean (`Universality/C0Family.lean`, [kernel], propext + Quot.sound): pair family expressions `PExp` with stars and
   unions, an exact determinized run-set abstraction (`Rep`, `ok`, `mem_coll`) — PQFamily's layer invariant and
   TowerFamily's fixed point as special cases — and `not_joinable_of_pexp(R)`. Theorems `famG/P/T/H_not_joinable` over all
@@ -10608,4 +10608,4 @@ separation stands; `stage425_pairs16w40_4m.out`).
   pair: 4.6 GB, because `memP` walks the whole list for every transition pair). Fix: row-indexed reach (`reachClosedR`) and
   row-range chunks; the leaf state's row (262 transitions) needed its own chunks of 30. Elaborator `decide` hit
   maxRecDepth on `closedS`; `decide +kernel` throughout. `rfl` on `autT_rr.length = 293` hit maxRecDepth too.
-- Build: C0Family 68 s, `lake build` peak 2.3 GB. Generator `probes/stage487_c0gen.py` + 17 tests. Notes §80.
+- Build: C0Family 68 s, `lake build` peak 2.3 GB. Generator `probes/stage487_c0gen.py` + 18 tests. Notes §80.

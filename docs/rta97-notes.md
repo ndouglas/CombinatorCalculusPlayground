@@ -5023,7 +5023,8 @@ slots outer wrapper S^a, prefix PRE, wrapper W over the twin, argument T, traili
   naming, 864 states) — union seeding is not monotone; structured families are needed.
 * With tower collapse (S^k z, k > 2, named as S^2 z) and trailing-S spine collapse (z S^m, m > 2, named as z S^2), the
   family GF completion seeded with G(n, k, j, m, a) = S^a (S^n (S^k z) (S^j S) S^m) for every parameter in base .. base + 3
-  (1,024 pairs) has **61 states** and separates every member tested (4,500 grid members, params up to 9 / 8).
+  (1,024 pairs) has **61 states** and separates every member tested (spike: 4,500 grid members, params up to 9 / 8; the tracked test checks 10,584 members,
+  n 3-8, k / j 2-8, m / a 0-5).
 * Uniformity is proved by an **exact determinized run-set abstraction** (below): each star of the family expression has
   a finite collection of run-set pairs closed under its layer (G: collections of 2, 2, 2, 3 and 9 pairs).
 * Extensions with finite alternatives (one automaton each): P (prefix S^n or one of S S (S S), S S (S (S S)),
@@ -5032,18 +5033,21 @@ slots outer wrapper S^a, prefix PRE, wrapper W over the twin, argument T, traili
   closes at 1,356 (1,766) states — separate families are far cheaper.
 * H with trailing S (S X (S^k z) (S^j S) S^m) is **not** separated by the family GF0.0 completion (2 of 3 collection
   pairs merge) — consistent with R43, where these pairs needed the NP lift at the root.
-* **Coverage: 36 of the 50 census frontier pairs** are members of G ∪ P ∪ T ∪ H (G 15, P +8, T +7, H +6), plus 10 known
-  P1 pairs of f47 (C30 pair, towers k = 2..8, S S S S prefix, ...). The 14 others: R43's NP-lift shapes (S X W T S,
+* **Coverage: 36 of the 50 census frontier pairs** are members of G ∪ P ∪ T ∪ H (G 15, P +8, T +7, H +6), plus 17 f47
+  pairs (the C30 pair and 16 earlier known pairs: G 9, P 6, H 1). The 14 others (not covered by a uniform family theorem;
+  each still separated by its own R43 Sig_GF0 certificate [checked in Python]; they include all 5 of R43's root-NP-lift
+  census rows, the other 9 are root-N rows): R43's NP-lift shapes (S X W T S,
   S (C₀-head) S T, S (S (C₀-head)) S S), wrapper words mixing S □, S S □ and S □ S above the twin
   (S (S (S (S S z))), S (S (S (S z S))), S (S S (S (S z))), S S (S (S (S z))), S (S (S S (S z)))), an (S S) argument
   after C₀, and an S S layer outside C₀ (S S (S S S W T), S S (S S S W) T). Partial per-pair probe (`resist.py`, killed
   at its 1,500 s cap after 7 of the 14) [checked in Python]: 5 are separated by single-pair GF0.0 and lie in a uniform
   family of their own with 2-4 stars (33-71 states: e.g. S S S (S^k (S S z)) (S^j S), C₀ (S S) with all stars of G,
-  S S (S^n (S^k z)) (S^j S)); 2 (S (S S S) W T S and S (S S S W) S T) are not separated by GF0.0 at all (NP-lift shapes).
+  S S (S^n (S^k z)) (S^j S)); 2 (S (S S S) W T S and S (S S S W) S T) are not separated by the single-pair GF0.0 root probe of
+  `resist.py`; R43 separates both with Sig_GF0 via the NP lift at the root (161 / 199 states) [checked in Python].
   The other 7 were not probed (GF configuration caps on the S □ S wrapper made the search slow).
 
 **(2) Kernel** [kernel; axioms propext, Quot.sound; `Universality/C0Family.lean`, generator
-`probes/stage487_c0gen.py` + 17 tests].
+`probes/stage487_c0gen.py` + 18 tests].
 * **Schema.** `PExp` (leaf t u | app | iterL g e C | iterR g e C | alt) with membership `Mem` (synchronized: the same
   number of layers on both sides). `Rep A t R := ∀ q, Acc A t q ↔ q ∈ R`; `rep_app` (run sets compose by `appR`);
   `ok A e` checks that each star's collection C covers its base collection and is closed under its layer up to set
@@ -5057,7 +5061,7 @@ slots outer wrapper S^a, prefix PRE, wrapper W over the twin, argument T, traili
   transitions. File elaboration 68 s, `lake build` peak 2.3 GB.
 * **Theorems.**
   * `famG_not_joinable : 3 ≤ n → 2 ≤ k → 2 ≤ j → ¬ Joinable (G n k j m a twin₁) (G n k j m a twin₂)` with
-    `G n k j m a z = tow a (iterRT S m (app (app (chain n) (tow k z)) (tow j S)))`; `famG_not_conv`.
+    `G n k j m a z = tow a (iterRT S m (app (app (chain n) (tow k z)) (tow j S)))`; `famG_not_conv` (and `famP/T/H_not_conv`).
   * **Generalises TowerFamily**: `G 3 k 2 0 0 z = fam z k` (rfl), so `tower_family_via_G : 2 ≤ k → ¬ Joinable (fam₁ k)
     (fam₂ k)` re-derives `c30_family_not_joinable`, and `c30_via_G : ¬ Joinable t₁ t₂` the C30 pair.
   * `famP_not_joinable` (pre a chain S^n, n ≥ 3, or in `fixP`), `famT_not_joinable` (T = S^j S, j ≥ 2, or in `fixT`),
@@ -5065,13 +5069,16 @@ slots outer wrapper S^a, prefix PRE, wrapper W over the twin, argument T, traili
   * Census corollaries: `censusG_not_joinable` (25 parameter tuples: 15 census + the C30 pair + 9 known),
     `censusP_not_joinable` (8 census + 6 known), `censusT_not_joinable` (7), `censusH_not_joinable` (6 + 1), the pairs
     spelled out as literal terms. Together: **36 of R43's 50 census frontier pairs are kernel-checked non-joinable**.
-* Generator checks: block byte-identical, PYTHONHASHSEED-independent; closedS / reachClosed re-implemented on the reparsed
-  literal; collections re-verified independently; stage447_sep.check accepts every census pair and grid members; (t, t)
+* Generator checks [checked in Python]: block byte-identical, PYTHONHASHSEED-independent; closedS / reachClosed
+  re-implemented on the reparsed literal; star collections (`ok`) re-verified independently on the reparsed literal for
+  all four families; stage447_sep.check accepts every census pair and grid members; (t, t)
   control rejected.
 
 **(3) Reading.** The census frontier is not a zoo of unrelated certificates: 36 / 50 pairs (and the C30 pair) sit in four
 infinite families, each separated by one automaton of 61-293 states. Supports C40 / C33' on the C₀ frontier (regular
 separation is uniform along stars). It does not touch C41 (no fixed finite M for all pairs; the four automata differ),
-nor RTA #97. The 14 uncovered pairs and the NP-lift shapes are the next targets (NP lift as a PExp-level operation).
+nor RTA #97. The 14 pairs not covered by a uniform family theorem (each still separated by its own R43 Sig_GF0
+certificate [checked in Python]; no unseparated census pair, no C40 counterexample) are the next targets; all 5 of R43's
+root-NP-lift census pairs are among them, so the concrete next step is the NP lift as a PExp-level operation.
 
 Unchanged: C33, C33', C35-C41, BEKW Q10 are conjectures; C30 is REFUTED modulo the paper INF link; C31 and RTA #97 are open.
