@@ -76,3 +76,4 @@ import CombinatorCalculusPlayground.Universality.HnfSepInstances
 import CombinatorCalculusPlayground.Universality.TowerFamily
 import CombinatorCalculusPlayground.Universality.SAlg
 import CombinatorCalculusPlayground.Universality.ItemLift
+import CombinatorCalculusPlayground.Universality.PQFamily
