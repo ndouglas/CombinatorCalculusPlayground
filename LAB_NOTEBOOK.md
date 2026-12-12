@@ -10764,3 +10764,15 @@ separation stands; `stage425_pairs16w40_4m.out`).
   pre-existing skip). Review: approve with fixes (2 important, docs; minors applied).
 - Not done: A_τ^bot as a kernel TreeAut (optional). C46 still a conjecture. Notes §89.
 
+## 2026-12-12 — Stage 497 (docs, R50): C46 proved on a regular class; gap C47; the twin rule preserves M
+
+- Theorem A: for P1-P4, mval(N[x]) = mval(Y x) (rows 1 and 4 of M equal, M(tau_i) = 4), so Certified <=> YCertified <=>
+  H-accepted: C42 == C43 [paper + finite checks, reviewed].
+- Lemma L: live one-Y terms expose the hole; 378 obligations, 378/378 proved, re-checked by a second and by the
+  reviewer's own checker. Theorem C: C43 holds on the regular class L(H) u P (41.0 % of H-rejected one-hole contexts
+  <= 12 leaves), via Lemma L + Transfer + SpineBottom's `exposed_not_joinable` [kernel].
+- C47 registered (G1 dead term + args, G2 state-10 non-34 head); C46 (one-hole) <=> C47, C47 => C43 hard direction.
+  K-profile 595 / 1,823, state-10-head 597 / 1,710. No counterexample: 1,798,575 exhaustive rows + reviewer's 42,261-row
+  lefford sample all exposed. Multi-hole -> one-hole reduction OPEN. Nothing [kernel]. Notes §90.
+- Review: 0 blocking, 4 important, 8 minor, all applied.
+- Next: Stage 498 — kernel TwinM / LiveExpose / Theorem C; then C47.
