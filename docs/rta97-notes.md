@@ -5082,3 +5082,81 @@ certificate [checked in Python]; no unseparated census pair, no C40 counterexamp
 root-NP-lift census pairs are among them, so the concrete next step is the NP lift as a PExp-level operation.
 
 Unchanged: C33, C33', C35-C41, BEKW Q10 are conjectures; C30 is REFUTED modulo the paper INF link; C31 and RTA #97 are open.
+
+## 81. Word-set stars, the NP lift in the kernel, and all 50 census frontier pairs (Stage 488)
+
+**Question** (§80 (3)): the 14 census frontier pairs Stage 487 left — 5 root-NP-lift rows and 9 mixed-wrapper rows —
+inside uniform kernel family theorems, with the NP lift as a kernel lemma.
+
+**(1) Spike** [checked in Python; scratch `probes/prototypes/stage488/`].
+* Single-pair GF0.0 (generic watch) separates all 9 non-NP rows at the root (32-36 states) and none of the 5 NP rows.
+* Stars over a SET of layer words need a matching naming quotient. Without it, `{S □, S S □, □ S}*` wrappers under the
+  full C₀ skeleton give 926 states and 76 of 108 top pairs merged; `{S □, S S □}* S S z` alone keeps one merged top pair
+  at every unroll depth. Naming a run of more than two layer words by its top two (`canon_layers`) closes
+  `{S □, S S □}* S S z` at 82 states with every top pair separated.
+* Not every word is separable at the root: among wrapper words over the twin with at most 4 letters from
+  `{S □, S S □, □ S}`, single-pair GF0.0 separates 36 of 121 [measured]. It fails on `(S S □)^n` (n ≥ 2) and on most
+  words with `□ S`. Some star combinations merge even when every seed is separated on its own: the chain star with the
+  `S S □` or `□ S` wrappers (0 seeds separated), and trailing `S` with the mixed wrapper language. So the families
+  below keep the stars that close.
+* NP rows: GF0.h at the root (h ≤ 3, generic watch) separates 3 of the 5 (h = 3) and never `S (S S S) W T S` or
+  `S (S (S S)) W T S`. What works instead is a head-step expose that never looks inside the wrapper w = S^k z: 6 / 3 /
+  5 / 4 / 7 head steps take the five shapes to `P(w) a⃗` with P one of `w T (S T (w T))`, `w T (S w T)`,
+  `w T S (w T (T (w T)) S)` (T = `S (S S)`). The prefix family, with every occurrence of w an independent tower
+  `S^k z`, is separated by one GF0.0 completion with all compared states outside Pre: k ≥ 2 needs 59 states, k ≥ 1 needs
+  137 states, and k ≥ 0 fails (12 / 42 top pairs).
+
+**(2) Kernel** [kernel; axioms ⊆ propext, Quot.sound; `Universality/C0Family2.lean`, `Universality/NPLift.lean`,
+generator `probes/stage488_c0gen2.py` + 12 tests].
+* **Schema** (`C0Family2`). A layer word is `Word := List (Bool × Term)`, outermost step first (`apW`).
+  `WExp.star ws e C` iterates any words of `ws`, the same ones on both sides. `wok` checks that the base is covered and
+  that C is closed under every word (`wordP`). `wmem_coll` and `not_joinable_of_wexpR` follow, and `memW` / `memW_sound`
+  give Boolean membership by peeling words. Stage 487's `iterL g` / `iterR g` are the one-word stars (`iterLT_eq`,
+  `iterRT_eq`); C0Family is untouched.
+* **Families** (one automaton each; `reachClosedR` is generated in about 25k-unit kernel chunks):
+  * `famO_not_joinable`: `GO os ts n k j z = os (ts (S^n (S^k z) (S^j S)))`, for any outer words in
+    OW = {`S □`, `S S □`, `S □ S`}, any trailing words in {`□ S`, `□ (S S)`}, n ≥ 3, k ≥ 2, j ≥ 2. 225 states; +3
+    census rows: `C₀ (S S)`, `S (C₀) S`, `S S C₀`.
+  * `famD_not_joinable`: `GD os h n k j z = os ((S S □)^h (S^n (S^k z)) (S^j S))`. 145 states; +1 row:
+    `S S (S S S W) T`.
+  * `famW_not_joinable`: `GW os xs j z = os (S S S (xs z) (S^j S))`, for any `xs` in `WrapL`, which is
+    `{S □, S S □}* S □ ∪ (S □)^a S S □ ∪ {ε} ∪ (S □)^a S □ (□ S) (S □)^b S □`. 347 states; +5 rows.
+  * Census corollaries `censusO/D/W_not_joinable` are stated as literal pairs and checked with `memW`.
+* **NP lift** (`NPLift`).
+  * `Rigid P` holds when no reduct of P is `S`, `K`, `S a`, `K a` or `S a b`.
+  * `Steps.apps_of_rigid`: every reduct of `P a⃗` with P rigid is `P' a⃗'`.
+  * **`np_lift`**: rigid, non-joinable P₁, P₂ give `¬ Joinable (apps P₁ as) (apps P₂ bs)` for ANY equally long argument
+    lists.
+  * `Rigid.of_noHnf`: head-divergent terms are rigid.
+  * **`rigid_of_acc`**: with `closedS`, a term in a state outside Pre (`preB`: the leaf state and the states of `S a`
+    and `S a b`) is rigid.
+  * `np_of_pexpR` and `np_apps_of_pexpR` combine these with a PExp family through the `sepNP` check.
+  * This replaces R42's fresh-E-chain construction. Its premises about state 0 and state 34 are not needed, and the
+    argument lists may differ between the two sides.
+* **NP family**.
+  * The head steps are checked by `rfl` with w a variable (`npX_replay`).
+  * `autNP` has 137 states; `npE_sepNP` is its separation check.
+  * `npFam_apps_not_joinable`: any prefix pair, under any equally long argument lists.
+  * `np_family_not_joinable (hk : 1 ≤ k)`: all five NP shapes over `S^k z` are not joinable, for every k ≥ 1.
+    `npX_not_joinable` states the same for any `Mem towNP w₁ w₂`.
+* **Census**: `census50_not_joinable : ∀ p ∈ census50, ¬ Joinable p.1 p.2` and `census50_not_conv`.
+  * `census50` lists all 50 R43 rows literally (`census50_length`).
+  * `covered` is a Boolean disjunction of `memB` for G / P / T / H, `memW` for O / D / W, and the five NP shapes at
+    `S^3 z`; `covered_sound` proves it sound, and `census50_covered` is checked by `decide +kernel`.
+  * Classes: G 15, P 8, T 7, H 6, O 3, D 1, W 5, NP 5. **50 / 50 kernel-checked.**
+* **Cost.** Building C0Family2 took 118 s at a 4.2 GB memguard peak. The largest single check is `wok autW famW` at
+  about 4.0 GB max RSS measured alone; one unchunked `decide` of row 0 of `autW` exceeded 6.5 GB. Building NPLift took
+  8 s at under 0.9 GB.
+
+**(3) Reading.** Every census frontier pair of the 12-leaf slice is now inside an infinite family that is
+kernel-checked non-joinable, with no per-pair certificate. This supports C40 and C33′ on the C₀ frontier.
+* The NP lift turns out to be a semantic permanence fact, the rigid analogue of `Steps.apps_of_noHnf`. Its only
+  automaton content is "state outside Pre".
+* The seven automata differ (61-347 states), and four of the families fix part of their shape: NP fixes X, T and the
+  trailing arguments, W fixes the chain at S S S. So nothing here speaks to C41, nor to RTA #97.
+* Not done:
+  * one automaton for O ∪ D ∪ W (O + D with trailing words exceeds the GF caps);
+  * NP families over the prefix / argument parameters (the expose depends on T and X);
+  * Stage 487's f47 known pairs, which were not re-listed.
+
+Unchanged: C33, C33', C35-C41, BEKW Q10 are conjectures; C30 is REFUTED modulo the paper INF link; C31 and RTA #97 are open.
