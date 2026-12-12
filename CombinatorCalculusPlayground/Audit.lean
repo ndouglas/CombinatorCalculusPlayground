@@ -3313,3 +3313,7 @@ import CombinatorCalculusPlayground.Universality.C45
 #guard_msgs in #print axioms C45.certified_iff_Hacc
 /-- info: 'C45.decCertified' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms C45.decCertified
+/-- info: 'C45.joinable_of_Hacc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.joinable_of_Hacc
+/-- info: 'C45.joinable_iff_Hacc_of_C43' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.joinable_iff_Hacc_of_C43
