@@ -5036,8 +5036,11 @@ slots outer wrapper S^a, prefix PRE, wrapper W over the twin, argument T, traili
   P1 pairs of f47 (C30 pair, towers k = 2..8, S S S S prefix, ...). The 14 others: R43's NP-lift shapes (S X W T S,
   S (C₀-head) S T, S (S (C₀-head)) S S), wrapper words mixing S □, S S □ and S □ S above the twin
   (S (S (S (S S z))), S (S (S (S z S))), S (S S (S (S z))), S S (S (S (S z))), S (S (S S (S z)))), an (S S) argument
-  after C₀, and an S S layer outside C₀ (S S (S S S W T), S S (S S S W) T). Single-pair GF0.0 separates the non-NP ones;
-  the per-pair maximal star generalization (spike `resist.py`) shows most lie in smaller uniform families of their own.
+  after C₀, and an S S layer outside C₀ (S S (S S S W T), S S (S S S W) T). Partial per-pair probe (`resist.py`, killed
+  at its 1,500 s cap after 7 of the 14) [checked in Python]: 5 are separated by single-pair GF0.0 and lie in a uniform
+  family of their own with 2-4 stars (33-71 states: e.g. S S S (S^k (S S z)) (S^j S), C₀ (S S) with all stars of G,
+  S S (S^n (S^k z)) (S^j S)); 2 (S (S S S) W T S and S (S S S W) S T) are not separated by GF0.0 at all (NP-lift shapes).
+  The other 7 were not probed (GF configuration caps on the S □ S wrapper made the search slow).
 
 **(2) Kernel** [kernel; axioms propext, Quot.sound; `Universality/C0Family.lean`, generator
 `probes/stage487_c0gen.py` + 17 tests].
