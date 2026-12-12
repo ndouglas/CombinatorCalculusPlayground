@@ -5149,11 +5149,13 @@ generator `probes/stage488_c0gen2.py` + 12 tests].
   8 s at under 0.9 GB.
 
 **(3) Reading.** Every census frontier pair of the 12-leaf slice is now inside an infinite family that is
-kernel-checked non-joinable, with no per-pair certificate. This supports C40 and C33′ on the C₀ frontier.
+kernel-checked non-joinable, with no per-pair certificate. This is evidence for C33′ (regular separability) on the
+census; it does not test C40's Sig_GF0 procedure.
 * The NP lift turns out to be a semantic permanence fact, the rigid analogue of `Steps.apps_of_noHnf`. Its only
   automaton content is "state outside Pre".
-* The seven automata differ (61-347 states), and four of the families fix part of their shape: NP fixes X, T and the
-  trailing arguments, W fixes the chain at S S S. So nothing here speaks to C41, nor to RTA #97.
+* The eight automata (G, P, T, H, O, D, W, NP) differ (61-347 states), and several families fix part of their shape:
+  P, T and H carry census-specific prefix / argument alternatives, NP fixes X, T and the trailing arguments, W fixes
+  the chain at S S S. So nothing here speaks to C41, nor to RTA #97.
 * Not done:
   * one automaton for O ∪ D ∪ W (O + D with trailing words exceeds the GF caps);
   * NP families over the prefix / argument parameters (the expose depends on T and X);

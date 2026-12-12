@@ -2812,6 +2812,10 @@ import CombinatorCalculusPlayground.Universality.NPLift
 #guard_msgs in #print axioms C0Family2.censusW_not_joinable
 /-- info: 'NPLift.Steps.apps_of_rigid' does not depend on any axioms -/
 #guard_msgs in #print axioms NPLift.Steps.apps_of_rigid
+/-- info: 'NPLift.Step.app_of_rigid' does not depend on any axioms -/
+#guard_msgs in #print axioms NPLift.Step.app_of_rigid
+/-- info: 'NPLift.Rigid.app' does not depend on any axioms -/
+#guard_msgs in #print axioms NPLift.Rigid.app
 /-- info: 'NPLift.apps_inj' does not depend on any axioms -/
 #guard_msgs in #print axioms NPLift.apps_inj
 /-- info: 'NPLift.np_lift' depends on axioms: [propext] -/

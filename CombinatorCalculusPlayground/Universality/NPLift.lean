@@ -11,8 +11,12 @@
 --   `aᵢ ⟶* aᵢ'` (the analogue of `Steps.apps_of_noHnf`; `NoHnf` implies `Rigid`, `Rigid.of_noHnf`).
 -- * **`np_lift`**: for rigid, non-joinable `P₁`, `P₂` and ANY argument lists of equal length, `P₁ a⃗` and `P₂ b⃗` are
 --   not joinable (a common reduct would be `P' c⃗` on both sides, so `P₁`, `P₂` would join).
--- * **Rigidity from an automaton** (`rigid_of_acc`): with `closedS`, a term in a state outside `Pre` (the leaf state
---   and the states of `S a`, `S a b`; `preB`) is rigid, since states are kept under reduction. R42's premise
+-- * **`Pre`** of an automaton A (`preB A q`) is the set of states that can be the function part of an S-redex
+--   configuration: the leaf state `sv` (the state of `S`), every state of a term `S a` (outputs of transitions out of
+--   `sv`) and every state of a term `S a b` (outputs of transitions out of those). `K` and every term containing `K`
+--   have no state at all (`Acc.not_K`), so the `K`, `K a` head shapes never carry a state.
+-- * **Rigidity from an automaton** (`rigid_of_acc`): with `closedS`, a term in a state outside `Pre` is rigid, since
+--   states are kept under reduction. R42's premise
 --   "q₁, q₂ ∉ Pre(M)" is exactly this; its premises on state 0 / 34 are not needed here.
 -- * `np_of_pexpR`: a PExp family whose top collection has, for every pair, a state pair outside `reach` with both
 --   states outside `Pre` (`sepNP`) gives rigid, non-joinable members; with `np_lift`, every pair of members applied
