@@ -10637,3 +10637,16 @@ separation stands; `stage425_pairs16w40_4m.out`).
   - The `rw [tow_add2, tow_add2]` rewrite looped into the inner `tow 2`; it now names its arguments.
 - Build: full rebuild of the two new modules 2 min 08 s, memguard peak 4.18 GB (C0Family2 117 s, NPLift 8.7 s).
   Generator `probes/stage488_c0gen2.py` + 12 tests; the stage473/481/485/487 generator tests pass (63). Notes §81.
+
+## 2026-12-12 — Stage 489 (docs, R46): twin substitutions and the certifiability criterion
+
+- Shape: all 97 known deep-equal pairs are single-hole twin substitutions (P1 69, P2 14, P4 14); the 38 other hard pairs have
+  no single-hole twin on the ancestor chain; (P Q)^n R / R' are not twins at any arity.
+- Certifiability: C[Y] reaches an all-applied-holes term (R0 or R_Y). Lemmas 1-3, 8, 9 [paper]; C43 (CT0): joinable iff
+  R0-certifiable, 0 contradictions on 352,716 + 5,836 + 40,000 contexts (only the 158,127 independent joined rows test the
+  hard direction). C42 = the R_Y form. C44 (TS): deep-equal pairs are twin substitutions.
+- Uniform separators: one automaton per twin class would force a regular J_tau (Lemmas 5, 6); union of seven family
+  automata covers 45 / 49 census frontier rows, 68 / 208 slot rows; union GF seeding does not close; regularity probe weak.
+- Review: no blocking findings; 4 important + 8 minor applied (evidence labelling, lineage vs C32, probe description, C43 vs
+  C33' incomparable); independent reducer 0 contradictions. Nothing [kernel]. Notes §82.
+- Next: Stage 490 — kernel Lemmas 1-3, 9; learning probe for Cert.
