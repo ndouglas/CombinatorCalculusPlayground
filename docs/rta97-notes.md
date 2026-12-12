@@ -5010,3 +5010,65 @@ scratch `probes/prototypes/stage486/`; lefford `~/ccp/s486`.
 **(6) Next (Stage 487).** The 18-leaf slice (sharded union-find), C40' registration, Sig_GF0h coverage.
 
 Unchanged: C33, C33', C35-C41, BEKW Q10 are conjectures; C30 is REFUTED modulo the paper INF link; C31 and RTA #97 are open.
+
+## 80. The C₀ census frontier, uniformly: pair family expressions and four kernel families (Stage 487)
+
+**Question** (R43 section 1 / R45): the 50 frontier pairs of the full 12-leaf census (all C₀ variants C[twin], P1 twins)
+each had their own GF0.0 / Sig_GF0 certificate (66-199 states). Can a few kernel theorems over INFINITE families replace
+them, as Stage 485 did for (P Q)^n?
+
+**(1) Spike** [checked in Python; scratch `probes/prototypes/stage487/`]. Decomposing each pair as C[twin] gives the
+slots outer wrapper S^a, prefix PRE, wrapper W over the twin, argument T, trailing arguments. Findings:
+* A naive union of all 69 P1 pairs (50 census + 19 known) in ONE family GF completion merges 6 of them (identity
+  naming, 864 states) — union seeding is not monotone; structured families are needed.
+* With tower collapse (S^k z, k > 2, named as S^2 z) and trailing-S spine collapse (z S^m, m > 2, named as z S^2), the
+  family GF completion seeded with G(n, k, j, m, a) = S^a (S^n (S^k z) (S^j S) S^m) for every parameter in base .. base + 3
+  (1,024 pairs) has **61 states** and separates every member tested (4,500 grid members, params up to 9 / 8).
+* Uniformity is proved by an **exact determinized run-set abstraction** (below): each star of the family expression has
+  a finite collection of run-set pairs closed under its layer (G: collections of 2, 2, 2, 3 and 9 pairs).
+* Extensions with finite alternatives (one automaton each): P (prefix S^n or one of S S (S S), S S (S (S S)),
+  S S (S S S), S (S S) S, S S (S S) S) 224 states; T (argument S^j S or one of seven census arguments) 293 states;
+  H = S^a (S X (S^k z) (S^j S)) with X = S^n | S^i S | S S (S S) 80 states. One automaton for P and T together (with H)
+  closes at 1,356 (1,766) states — separate families are far cheaper.
+* H with trailing S (S X (S^k z) (S^j S) S^m) is **not** separated by the family GF0.0 completion (2 of 3 collection
+  pairs merge) — consistent with R43, where these pairs needed the NP lift at the root.
+* **Coverage: 36 of the 50 census frontier pairs** are members of G ∪ P ∪ T ∪ H (G 15, P +8, T +7, H +6), plus 10 known
+  P1 pairs of f47 (C30 pair, towers k = 2..8, S S S S prefix, ...). The 14 others: R43's NP-lift shapes (S X W T S,
+  S (C₀-head) S T, S (S (C₀-head)) S S), wrapper words mixing S □, S S □ and S □ S above the twin
+  (S (S (S (S S z))), S (S (S (S z S))), S (S S (S (S z))), S S (S (S (S z))), S (S (S S (S z)))), an (S S) argument
+  after C₀, and an S S layer outside C₀ (S S (S S S W T), S S (S S S W) T). Single-pair GF0.0 separates the non-NP ones;
+  the per-pair maximal star generalization (spike `resist.py`) shows most lie in smaller uniform families of their own.
+
+**(2) Kernel** [kernel; axioms propext, Quot.sound; `Universality/C0Family.lean`, generator
+`probes/stage487_c0gen.py` + 17 tests].
+* **Schema.** `PExp` (leaf t u | app | iterL g e C | iterR g e C | alt) with membership `Mem` (synchronized: the same
+  number of layers on both sides). `Rep A t R := ∀ q, Acc A t q ↔ q ∈ R`; `rep_app` (run sets compose by `appR`);
+  `ok A e` checks that each star's collection C covers its base collection and is closed under its layer up to set
+  equality; `mem_coll`: every member's exact run-set pair is in `coll A e` (induction on Mem). `not_joinable_of_pexp(R)`:
+  if every pair of the top collection has a state pair outside reach, no member is joinable. This generalises PQFamily's
+  layer invariant (one star, existential sets) and TowerFamily's run-set fixed point (one star, one element) to nested
+  stars and unions. Boolean membership `memB` (fuel, `memB_sound`) for concrete pairs.
+* **Kernel cost.** One `decide +kernel` of `Aut.reachClosed` over G's 171-pair list peaked at 5.4 GB (memP walks the pair
+  list for every transition pair). `reach` is therefore given row-indexed (`autX_rr`, `reachClosedR`,
+  `not_joinable_of_certR`), checked per row range, and the leaf state's row (262 transitions in T) in chunks of 30
+  transitions. File elaboration 68 s, `lake build` peak 2.3 GB.
+* **Theorems.**
+  * `famG_not_joinable : 3 ≤ n → 2 ≤ k → 2 ≤ j → ¬ Joinable (G n k j m a twin₁) (G n k j m a twin₂)` with
+    `G n k j m a z = tow a (iterRT S m (app (app (chain n) (tow k z)) (tow j S)))`; `famG_not_conv`.
+  * **Generalises TowerFamily**: `G 3 k 2 0 0 z = fam z k` (rfl), so `tower_family_via_G : 2 ≤ k → ¬ Joinable (fam₁ k)
+    (fam₂ k)` re-derives `c30_family_not_joinable`, and `c30_via_G : ¬ Joinable t₁ t₂` the C30 pair.
+  * `famP_not_joinable` (pre a chain S^n, n ≥ 3, or in `fixP`), `famT_not_joinable` (T = S^j S, j ≥ 2, or in `fixT`),
+    `famH_not_joinable` (X = S^n, n ≥ 3 | S^i S, i ≥ 2 | S S (S S); no trailing arguments).
+  * Census corollaries: `censusG_not_joinable` (25 parameter tuples: 15 census + the C30 pair + 9 known),
+    `censusP_not_joinable` (8 census + 6 known), `censusT_not_joinable` (7), `censusH_not_joinable` (6 + 1), the pairs
+    spelled out as literal terms. Together: **36 of R43's 50 census frontier pairs are kernel-checked non-joinable**.
+* Generator checks: block byte-identical, PYTHONHASHSEED-independent; closedS / reachClosed re-implemented on the reparsed
+  literal; collections re-verified independently; stage447_sep.check accepts every census pair and grid members; (t, t)
+  control rejected.
+
+**(3) Reading.** The census frontier is not a zoo of unrelated certificates: 36 / 50 pairs (and the C30 pair) sit in four
+infinite families, each separated by one automaton of 61-293 states. Supports C40 / C33' on the C₀ frontier (regular
+separation is uniform along stars). It does not touch C41 (no fixed finite M for all pairs; the four automata differ),
+nor RTA #97. The 14 uncovered pairs and the NP-lift shapes are the next targets (NP lift as a PExp-level operation).
+
+Unchanged: C33, C33', C35-C41, BEKW Q10 are conjectures; C30 is REFUTED modulo the paper INF link; C31 and RTA #97 are open.
