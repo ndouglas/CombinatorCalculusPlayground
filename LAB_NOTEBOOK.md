@@ -10699,3 +10699,22 @@ separation stands; `stage425_pairs16w40_4m.out`).
   hole is rejected), `nfSep₀_rejected`, `Hacc_of_ynormal`; `census_nf_reject` now derived; wording: R47's theorem is
   confirmed by a different route, not its paper argument; provenance digests in tests; 67 distinct deep-equal contexts;
   multi-hole Acc test up to 8 holes. 45 Audit pins.
+
+## 2026-12-12 — Stage 493 (docs, R48): C45 proved — certifiability is exactly L(H)
+
+- Theorem [paper + finite checks in Python]: H accepts C[Y] ⇒ C certifiable. With Stage 491/492 (certifiable ⇒ H
+  accepts, kernel): Cert_R0 = L(H) on one-hole contexts, regular, decidable, H minimal (39 states).
+- Proof: applicative profiles P_q (minimal accepting words, length ≤ 2) + unfolding lemma Q_r for sort-0 states +
+  Profile lemma P_q(t) ⇒ P_{d(r,q)}(a t), reduced to 929 symbolic obligations over the 34 ω-product pairs, proved by a
+  stratified symbolic certifier (strata A–D, IH on desc metavariables); ω-split lemma (Cert(e) ⇔ ∀o Cert(e^o)) gives
+  the multi-hole form: Certified C ⇔ ∀o H accepts C^o.
+- Checks: 929/929 proof trees re-validated (checkpf.py and the reviewer's independent mychk.py, mutation-tested);
+  negative control 1,929 H-rejected combinations never proved; concrete tests 0 counterexamples; reviewer's fresh test
+  on lefford: 320,000 random one-Y terms 14–40 leaves, 272,119 H-accepted all certify, no H-rejected certifies.
+- Consequence: for P1–P4 twin substitutions only C43's hard direction remains (deep-equal stratum also C44). Nothing
+  [kernel] in R48. Notes §86.
+- Review: no blocking findings; 2 important (symbolic-term semantics / IH invariant; per-hole inert constants in
+  ω-split (ii)) + 6 minor applied.
+- Next: Stage 494 — kernel HAut.lean (accept direction, fresh inert Z instead of ω, proof trees as certificates), or
+  C43's hard direction.
+
