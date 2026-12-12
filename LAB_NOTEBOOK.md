@@ -10548,3 +10548,17 @@ separation stands; `stage425_pairs16w40_4m.out`).
   and by a 134-state GF0.3 certificate; larger side 17 < C₀[P1]'s 20. Conjecture: no fixed configuration is complete.
 - Independent review: no blocking findings; 2 important + 5 minor corrections applied. Nothing in R43 is [kernel]. Notes §76.
 - Next: Stage 484 — adaptive nesting, Sig_GF0 on head reducts, 17-leaf slice.
+
+## 2026-12-11 — Stage 484 (docs, R44): adaptive-depth signature and Sig_GF0 on head reducts
+
+- `lazysig`: lazy pairwise conflict search, same paths as the eager signature, memory bounded; (t, u) at b = 7 in 1.7 s
+  [checked in Python]. Differential 1,365 / 1,365; reviewer same-state 2,356 / 2,356.
+- The (P Q)^n family first separates at b = 2n + 1, n <= 8 (paths replayed + kernel schema; minimality measured,
+  schedule-dependent). Census and known pairs stay deep-equal up to the b reached.
+- Sig_GF0h (GF0.0 on head reducts of state-34 nodes) separates every pair tested, (t, u) included (76 states); 187
+  certificates re-checked by three checkers, 0 controls accepted.
+- <= 16 partial-term hole closed: 3,920,215,903 pairs = 2,970,635,301 state + 949,580,536 s3 hash + 66 joined, 0 residue
+  (s3 separations are hash-inferred; 1,188 + 1,912 sampled paths verify).
+- Independent review: no blocking findings; 1 important + 6 minor corrections applied. Nothing in R44 is [kernel]. Notes §77.
+- Next: Stage 485 — Sig_GF0h as the C40 procedure, 17-leaf stratum.
+
