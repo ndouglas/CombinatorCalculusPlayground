@@ -7,7 +7,8 @@
 # * every proof token list RE-PARSED from the block on disk is accepted by the Python twin of the Lean checker, and the
 #   roots are exactly the obligations;
 # * mutations are rejected: a dropped token, word -> pure, no induction hypothesis (SELF = 99) in strata B and C,
-#   no desc kinds (ckind = 0) in strata B and C, the last proved lemma state removed from L in strata B, C, D;
+#   no desc kinds (ckind = 0) in strata B and C; each lemma state removed from L in turn: exactly the needed ones
+#   (B: 0, 2; C: 0; D: 7, 8) reject some proof;
 # * negative control (R48 §3.5): for every (r, q, s) and every word that H sends to the dead state 11 (and the empty
 #   word at a non-accepting d(r, q)) the search finds NO proof — 1,929 combinations, as Stage 493;
 # * the M bridge: msig / rmask re-parsed from disk are closed under M's table, accepting M states record only state 4,

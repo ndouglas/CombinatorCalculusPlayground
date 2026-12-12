@@ -212,11 +212,6 @@ theorem m_appS_le (v : Tm) : m (.app v .S) ≤ m v + 1 := by
 
 theorem m_appS {f : Tm} (hf : f ≠ SS) : m (.app f .S) = m f + 1 := by simp [m, hf]
 
-theorem hd_2_0 : hd 2 0 = 6 := by decide
-theorem hd_7_0 : hd 7 0 = 6 := by decide
-theorem hd_2_2 : hd 2 2 = 7 := by decide
-theorem hd_6_0 : hd 6 0 = 7 := by decide
-theorem hd_0_0 : hd 0 0 = 2 := by decide
 
 /-- the S-step `S S u S ⟶ S S (u S)`. -/
 theorem step_SSuS (u : Tm) : Step (.app (.app SS u) .S) (.app SS (.app u .S)) := .S_red _ _ _
