@@ -10591,3 +10591,21 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Sig_GF0h alone on 364 b >= 4 pairs: 345 separated, 19 at the 600 s cap; arms complementary.
 - Review: no blocking findings; 2 important + 6 minor applied (labels; stale (P Q)^n text after Stage 485). Nothing [kernel]. Notes §79.
 - Next: Stage 487 — 18-leaf slice, C40' registration.
+
+## 2026-12-12 — Stage 487 (spike + Lean, kernel): the C₀ census frontier, uniformly
+
+- Spike: decomposing R43's 50 census frontier pairs as C[twin] (outer S^a, prefix, wrapper, argument, trailing S). A naive
+  union of all 69 P1 pairs in one family GF completion merges 6 (union seeding is not monotone). Structured families with
+  tower and trailing-S quotients do work: G = S^a (S^n (S^k z) (S^j S) S^m) closes at 61 states; P / T (finite prefix /
+  argument alternatives) 224 / 293; H = S^a (S X (S^k z) (S^j S)) 80. Coverage 36 / 50 (G 15, P 8, T 7, H 6). H with a
+  trailing S is not separated by the family GF0.0 completion (R43 separates those pairs via the NP lift). P and T in one automaton: 1,356 states — keep families separate.
+- Lean (`Universality/C0Family.lean`, [kernel], propext + Quot.sound): pair family expressions `PExp` with stars and
+  unions, an exact determinized run-set abstraction (`Rep`, `ok`, `mem_coll`) — PQFamily's layer invariant and
+  TowerFamily's fixed point as special cases — and `not_joinable_of_pexp(R)`. Theorems `famG/P/T/H_not_joinable` over all
+  parameters, `tower_family_via_G` (TowerFamily is the slice n = 3, j = 2, m = a = 0), `c30_via_G`, census corollaries
+  for 36 census pairs (literal terms via Boolean membership `memB`).
+- Friction: one `decide +kernel` of `Aut.reachClosed` on a 171-pair reach list peaked at 5.4 GB (even a single reach
+  pair: 4.6 GB, because `memP` walks the whole list for every transition pair). Fix: row-indexed reach (`reachClosedR`) and
+  row-range chunks; the leaf state's row (262 transitions) needed its own chunks of 30. Elaborator `decide` hit
+  maxRecDepth on `closedS`; `decide +kernel` throughout. `rfl` on `autT_rr.length = 293` hit maxRecDepth too.
+- Build: C0Family 68 s, `lake build` peak 2.3 GB. Generator `probes/stage487_c0gen.py` + 18 tests. Notes §80.
