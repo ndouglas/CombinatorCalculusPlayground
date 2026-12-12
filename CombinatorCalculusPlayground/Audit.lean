@@ -62,6 +62,8 @@ import CombinatorCalculusPlayground.Universality.NPLift
 import CombinatorCalculusPlayground.Universality.Certify
 import CombinatorCalculusPlayground.Universality.CertAut
 import CombinatorCalculusPlayground.Universality.C45
+import CombinatorCalculusPlayground.Universality.SpineBottom
+import CombinatorCalculusPlayground.Universality.SpineBottomData
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -3317,3 +3319,109 @@ import CombinatorCalculusPlayground.Universality.C45
 #guard_msgs in #print axioms C45.joinable_of_Hacc
 /-- info: 'C45.joinable_iff_Hacc_of_C43' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms C45.joinable_iff_Hacc_of_C43
+
+-- Stage 496: SpineBottom (Lemmas B, F, N; exposure separation; C30, deq97, census sample)
+/-- info: 'SpineBottom.anchored_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineBottom.anchored_step
+/-- info: 'SpineBottom.anchored_steps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineBottom.anchored_steps
+/-- info: 'SpineBottom.nodeAt_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineBottom.nodeAt_step
+/-- info: 'SpineBottom.nodeAt_persist' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineBottom.nodeAt_persist
+/-- info: 'SpineBottom.nodeAt_normal_persist' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineBottom.nodeAt_normal_persist
+/-- info: 'SpineBottom.steps_S2' does not depend on any axioms -/
+#guard_msgs in #print axioms SpineBottom.steps_S2
+/-- info: 'SpineBottom.steps_S1' does not depend on any axioms -/
+#guard_msgs in #print axioms SpineBottom.steps_S1
+/-- info: 'SpineBottom.noHnf_app_persist' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineBottom.noHnf_app_persist
+/-- info: 'SpineBottom.tok_persist' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineBottom.tok_persist
+/-- info: 'SpineBottom.extract_persist' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineBottom.extract_persist
+/-- info: 'SpineBottom.extract_normal_persist' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineBottom.extract_normal_persist
+/-- info: 'SpineBottom.not_joinable_of_extract' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineBottom.not_joinable_of_extract
+/-- info: 'SpineBottom.exposed_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineBottom.exposed_not_joinable
+/-- info: 'SpineBottom.yexposed_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineBottom.yexposed_not_joinable
+/-- info: 'SpineBottom.expo_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineBottom.expo_sound
+/-- info: 'SpineBottom.exposeAt_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineBottom.exposeAt_sound
+/-- info: 'SpineBottom.yexposeAt_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineBottom.yexposeAt_sound
+/-- info: 'SpineBottom.P1.exposeAt_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineBottom.P1.exposeAt_not_joinable
+/-- info: 'SpineBottom.P1.yexposeAt_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineBottom.P1.yexposeAt_not_joinable
+/-- info: 'SpineBottom.P2.exposeAt_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineBottom.P2.exposeAt_not_joinable
+/-- info: 'SpineBottom.P3.exposeAt_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineBottom.P3.exposeAt_not_joinable
+/-- info: 'SpineBottom.P4.exposeAt_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineBottom.P4.exposeAt_not_joinable
+/-- info: 'SpineBottom.c30_address' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineBottom.c30_address
+/-- info: 'SpineBottom.c30_exposed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineBottom.c30_exposed
+/-- info: 'SpineBottom.c30_exposeAt' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineBottom.c30_exposeAt
+/-- info: 'SpineBottom.deq97_ctx' does not depend on any axioms -/
+#guard_msgs in #print axioms SpineBottom.deq97_ctx
+/-- info: 'SpineBottom.deq97_check' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineBottom.deq97_check
+/-- info: 'SpineBottom.deq97_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineBottom.deq97_not_joinable
+/-- info: 'SpineBottom.census_check' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineBottom.census_check
+/-- info: 'SpineBottom.census_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineBottom.census_not_joinable
+/-- info: 'SpineBottom.P2.yexposeAt_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineBottom.P2.yexposeAt_not_joinable
+/-- info: 'SpineBottom.P3.yexposeAt_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineBottom.P3.yexposeAt_not_joinable
+/-- info: 'SpineBottom.P4.yexposeAt_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineBottom.P4.yexposeAt_not_joinable
+/-- info: 'SpineBottom.kf_twin₁' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineBottom.kf_twin₁
+/-- info: 'SpineBottom.kf_twin₂' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineBottom.kf_twin₂
+/-- info: 'SpineBottom.kf_twinP2₁' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineBottom.kf_twinP2₁
+/-- info: 'SpineBottom.kf_twinP2₂' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineBottom.kf_twinP2₂
+/-- info: 'SpineBottom.kf_twinP3₁' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineBottom.kf_twinP3₁
+/-- info: 'SpineBottom.kf_twinP3₂' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineBottom.kf_twinP3₂
+/-- info: 'SpineBottom.kf_twinP4₁' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineBottom.kf_twinP4₁
+/-- info: 'SpineBottom.kf_twinP4₂' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineBottom.kf_twinP4₂
+/-- info: 'SpineBottom.ne_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms SpineBottom.ne_P2
+/-- info: 'SpineBottom.ne_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms SpineBottom.ne_P3
+/-- info: 'SpineBottom.ne_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms SpineBottom.ne_P4
+/-- info: 'SpineBottom.tok_subK' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineBottom.tok_subK
+/-- info: 'SpineBottom.extract_kfree' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineBottom.extract_kfree
+/-- info: 'SpineBottom.teq_eq' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineBottom.teq_eq
+/-- info: 'SpineBottom.csteps_gkN' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineBottom.csteps_gkN
+/-- info: 'SpineBottom.ysteps_gkYN' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineBottom.ysteps_gkYN
+/-- info: 'SpineBottom.deq97_fr50' does not depend on any axioms -/
+#guard_msgs in #print axioms SpineBottom.deq97_fr50
+/-- info: 'SpineBottom.census_rejected' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineBottom.census_rejected
+/-- info: 'SpineBottom.census_not_certified' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineBottom.census_not_certified

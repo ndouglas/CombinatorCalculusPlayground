@@ -1,0 +1,1002 @@
+[
+{
+"ctx": "S (S (S (S (S S))) (S S S) S Y S)",
+"pair": "P1",
+"s": "nf"
+},
+{
+"ctx": "S S (S (S S) S S S Y) (S (S S))",
+"pair": "P1",
+"s": "nf"
+},
+{
+"ctx": "S (S S S (S Y) (S (S S S)) (S S))",
+"pair": "P1",
+"s": "nf"
+},
+{
+"ctx": "S (S (S (S S) S (S Y S) S) S) S",
+"pair": "P1",
+"s": "nf"
+},
+{
+"ctx": "S (S (S (S S S (S S) Y)) S S) S",
+"pair": "P1",
+"s": "nf"
+},
+{
+"ctx": "S (S (S (S S S S) (S Y) S S S))",
+"pair": "P1",
+"s": "nf"
+},
+{
+"ctx": "S (S S (S (S (S S)) (S Y))) S S S",
+"pair": "P1",
+"s": "nf"
+},
+{
+"ctx": "S (S (S (S S (S S)) S) (S Y) S S)",
+"pair": "P1",
+"s": "nf"
+},
+{
+"ctx": "S S (S (S (S S S) (S Y))) S (S S)",
+"pair": "P1",
+"s": "nf"
+},
+{
+"ctx": "S S (S (S (S (S S)) S) (S Y)) S S",
+"pair": "P1",
+"s": "nf"
+},
+{
+"ctx": "S S (S (S S) (S (S S Y))) S S S",
+"pair": "P1",
+"s": "nf"
+},
+{
+"ctx": "S (S S S (S S (S Y)) S) (S S) S",
+"pair": "P1",
+"s": "nf"
+},
+{
+"ctx": "S (S (S S) (S S (S Y)) S S) S S",
+"pair": "P1",
+"s": "nf"
+},
+{
+"ctx": "S (S (S (S (S S S) S Y S) S) S)",
+"pair": "P1",
+"s": "nf"
+},
+{
+"ctx": "S (S S) (S (S (S S S)) (S Y) S S)",
+"pair": "P1",
+"s": "nf"
+},
+{
+"ctx": "S (S S S (S S (S S) Y) S S) S",
+"pair": "P1",
+"s": "nf"
+},
+{
+"ctx": "S (S S (S (S (S S S Y) S) S S))",
+"pair": "P1",
+"s": "nf"
+},
+{
+"ctx": "S (S (S (S (S S)) (S Y) S (S S))) S",
+"pair": "P1",
+"s": "nf"
+},
+{
+"ctx": "S S S (S S Y) S (S S) S S S",
+"pair": "P1",
+"s": "nf"
+},
+{
+"ctx": "S (S (S S) S) (S (S S Y)) S (S S)",
+"pair": "P1",
+"s": "nf"
+},
+{
+"ctx": "S (S (S (S (S S) (S S) Y)) S S) S",
+"pair": "P1",
+"s": "nf"
+},
+{
+"ctx": "S (S S (S (S (S (S S))))) (S Y) S S",
+"pair": "P1",
+"s": "nf"
+},
+{
+"ctx": "S S S S S S S (S S Y) S S",
+"pair": "P1",
+"s": "nf"
+},
+{
+"ctx": "S (S (S (S (S S)) (S Y)) S (S S) S S)",
+"pair": "P1",
+"s": "nf"
+},
+{
+"ctx": "S S S (S S S (S S Y) S S S)",
+"pair": "P1",
+"s": "nf"
+},
+{
+"ctx": "S Y (S (S (S (S S) S) S S) S S)",
+"pair": "P1",
+"s": "budget"
+},
+{
+"ctx": "S S (S Y) (S (S (S S S)) (S S) S)",
+"pair": "P1",
+"s": "budget"
+},
+{
+"ctx": "S (S S S (S (S Y)) (S S (S S)) S) S",
+"pair": "P1",
+"s": "budget"
+},
+{
+"ctx": "S (S S (S S S (S S) S) S Y S)",
+"pair": "P1",
+"s": "budget"
+},
+{
+"ctx": "S (S (S S)) (S (S (S Y))) (S (S S)) S",
+"pair": "P1",
+"s": "budget"
+},
+{
+"ctx": "S (S S) S S (S (S Y) (S (S S))) S",
+"pair": "P1",
+"s": "budget"
+},
+{
+"ctx": "S (S S) S (S S) (S S Y) (S (S S))",
+"pair": "P1",
+"s": "budget"
+},
+{
+"ctx": "S (S S) (S S) (S (S S) (S (S Y))) S",
+"pair": "P1",
+"s": "budget"
+},
+{
+"ctx": "S S S (S (S S)) (S (S S (S Y))) S",
+"pair": "P1",
+"s": "budget"
+},
+{
+"ctx": "S (S (S (S (S (S S) (S Y))))) S (S S)",
+"pair": "P1",
+"s": "budget"
+},
+{
+"ctx": "S (S (S (S (S (S (S S) (S Y)))))) S S",
+"pair": "P1",
+"s": "budget"
+},
+{
+"ctx": "S S (S (S S) S) Y (S (S S) (S (S S)) S S)",
+"pair": "P1",
+"s": "budget"
+},
+{
+"ctx": "S S S (S Y) (S S S (S S) S S)",
+"pair": "P1",
+"s": "budget"
+},
+{
+"ctx": "S Y (S S (S (S S) (S S) S (S S)))",
+"pair": "P1",
+"s": "budget"
+},
+{
+"ctx": "S S (S S S (S S S) (S S) Y) S",
+"pair": "P1",
+"s": "budget"
+},
+{
+"ctx": "S (S S S (S (S Y)) (S (S S)) S) S",
+"pair": "P1",
+"s": "budget"
+},
+{
+"ctx": "S (S S) (S S) (S (S S Y) (S S)) S",
+"pair": "P1",
+"s": "budget"
+},
+{
+"ctx": "S (S (S (S (S S S (S (S Y))))) S S)",
+"pair": "P1",
+"s": "budget"
+},
+{
+"ctx": "S (S S (S S) S) (S (S Y)) (S S) S",
+"pair": "P1",
+"s": "budget"
+},
+{
+"ctx": "S (S (S (S (S S)))) (S S S S (S (S S)) (S Y)) S",
+"pair": "P1",
+"s": "budget"
+},
+{
+"ctx": "S (S (S S) S (S (S S)) (S (S Y) (S S)) S)",
+"pair": "P1",
+"s": "budget"
+},
+{
+"ctx": "S (S (S (S S (S (S (S S S Y)))))) S (S S S)",
+"pair": "P1",
+"s": "budget"
+},
+{
+"ctx": "S S (S (S (S S))) S S (S S Y) S",
+"pair": "P1",
+"s": "budget"
+},
+{
+"ctx": "S S S (S S (S (S (S Y)))) S S S",
+"pair": "P1",
+"s": "budget"
+},
+{
+"ctx": "S Y (S (S S) S (S S S S) (S S))",
+"pair": "P1",
+"s": "budget"
+},
+{
+"ctx": "S (S (S (S (S (S (S S (S S (S S)) S))))) S Y S)",
+"pair": "P2",
+"s": "nf"
+},
+{
+"ctx": "S S (S (S (S (S S) S S) S) (S S S) Y) S",
+"pair": "P2",
+"s": "nf"
+},
+{
+"ctx": "S (S S S S S (S (S (S S S Y S S))))",
+"pair": "P2",
+"s": "nf"
+},
+{
+"ctx": "S S (S S (S (S S) (S S S) Y S S))",
+"pair": "P2",
+"s": "nf"
+},
+{
+"ctx": "S S (S S) (S S) Y (S S (S (S (S (S S) (S S)))))",
+"pair": "P2",
+"s": "nf"
+},
+{
+"ctx": "S S (S S S (S (S S)) (S (S (S S)) S S Y)) S",
+"pair": "P2",
+"s": "nf"
+},
+{
+"ctx": "S (S (S (S (S (S (S (S S)))) S Y)) S S)",
+"pair": "P2",
+"s": "nf"
+},
+{
+"ctx": "S (S (S S (S S S S S S (S (S Y)) S) S) S)",
+"pair": "P2",
+"s": "nf"
+},
+{
+"ctx": "S S (S S (S S (S (S (S S)) S) S Y S)) S",
+"pair": "P2",
+"s": "nf"
+},
+{
+"ctx": "S (S (S S) (S (S S (S S Y))) S S S) S",
+"pair": "P2",
+"s": "nf"
+},
+{
+"ctx": "S (S (S S (S S)) (S (S S Y)) S S S S) S",
+"pair": "P2",
+"s": "nf"
+},
+{
+"ctx": "S (S (S (S (S S S (S S Y) S S S) S)) S)",
+"pair": "P2",
+"s": "nf"
+},
+{
+"ctx": "S (S (S S) (S S (S (S Y))) S S S S)",
+"pair": "P2",
+"s": "nf"
+},
+{
+"ctx": "S (S (S (S S S)) S (S (S S) Y) (S S S) S)",
+"pair": "P2",
+"s": "nf"
+},
+{
+"ctx": "S (S S) (S (S (S (S S S) S) S Y) S S)",
+"pair": "P2",
+"s": "nf"
+},
+{
+"ctx": "S (S (S S) (S S (S (S S S Y) S S))) S",
+"pair": "P2",
+"s": "nf"
+},
+{
+"ctx": "S S (S (S S) (S (S S S)) Y (S (S S) S S) S)",
+"pair": "P2",
+"s": "nf"
+},
+{
+"ctx": "S (S (S S) (S (S (S S) S (S Y) S (S S) S)))",
+"pair": "P2",
+"s": "nf"
+},
+{
+"ctx": "S (S (S (S S) (S S S (S (S S)) Y S) S S))",
+"pair": "P2",
+"s": "nf"
+},
+{
+"ctx": "S S S S S (S S) (S Y S) (S (S S) S) S S",
+"pair": "P2",
+"s": "nf"
+},
+{
+"ctx": "S (S S S S S S (S S) (S Y S) (S S))",
+"pair": "P2",
+"s": "nf"
+},
+{
+"ctx": "S (S S (S S S (S (S S (S Y)) S) S) S) S",
+"pair": "P2",
+"s": "nf"
+},
+{
+"ctx": "S (S (S S) (S S) Y (S (S (S S))) (S S)) S S",
+"pair": "P2",
+"s": "nf"
+},
+{
+"ctx": "S S S (S S (S (S Y (S S S)))) S S (S (S S))",
+"pair": "P2",
+"s": "nf"
+},
+{
+"ctx": "S (S (S (S (S S (S (S S)))) S Y (S (S S))) S)",
+"pair": "P2",
+"s": "nf"
+},
+{
+"ctx": "S (S (S (S S S) S (S (S S S)) (S Y) S))",
+"pair": "P2",
+"s": "budget"
+},
+{
+"ctx": "S (S S) (S (S S Y)) (S S S (S S) S S S S)",
+"pair": "P2",
+"s": "budget"
+},
+{
+"ctx": "S S (S S S Y) (S S (S (S (S (S S))) S) S S)",
+"pair": "P2",
+"s": "budget"
+},
+{
+"ctx": "S (S S (S (S S S) (S S (S S))) S (S (S Y)) S)",
+"pair": "P2",
+"s": "budget"
+},
+{
+"ctx": "S (S (S S S)) (S Y) (S (S (S S) S) S S S)",
+"pair": "P2",
+"s": "budget"
+},
+{
+"ctx": "S S S (S (S (S Y))) (S S S (S (S S S)) S)",
+"pair": "P2",
+"s": "budget"
+},
+{
+"ctx": "S (S S S S (S (S S)) (S (S Y)) S S (S S))",
+"pair": "P2",
+"s": "budget"
+},
+{
+"ctx": "S (S (S (S (S S S) (S (S Y)))) S S (S S))",
+"pair": "P2",
+"s": "budget"
+},
+{
+"ctx": "S S (S S S S S S (S (S S))) (S (S Y S)) S",
+"pair": "P2",
+"s": "budget"
+},
+{
+"ctx": "S (S (S S (S Y)) (S (S S) S (S S) S S))",
+"pair": "P2",
+"s": "budget"
+},
+{
+"ctx": "S S (S S S (S S (S S) (S S)) S S Y S) S",
+"pair": "P2",
+"s": "budget"
+},
+{
+"ctx": "S (S (S (S S S (S (S (S Y)))) S S S) S (S S))",
+"pair": "P2",
+"s": "budget"
+},
+{
+"ctx": "S (S S (S (S (S S)) (S (S (S S))) S) S Y S S)",
+"pair": "P2",
+"s": "budget"
+},
+{
+"ctx": "S S (S S (S (S S S (S S S) S)) S) S Y S",
+"pair": "P2",
+"s": "budget"
+},
+{
+"ctx": "S S S (S (S (S Y))) (S (S (S S) S) S S S)",
+"pair": "P2",
+"s": "budget"
+},
+{
+"ctx": "S S (S (S (S S))) S S S S Y S S",
+"pair": "P2",
+"s": "budget"
+},
+{
+"ctx": "S S (S S S (S (S S)) (S S (S S Y))) (S S S)",
+"pair": "P2",
+"s": "budget"
+},
+{
+"ctx": "S S (S (S S) S (S (S S)) (S (S S S S)) Y S)",
+"pair": "P2",
+"s": "budget"
+},
+{
+"ctx": "S (S S (S S (S S) (S S S) (S Y)) S)",
+"pair": "P2",
+"s": "budget"
+},
+{
+"ctx": "S (S S S (S (S (S S Y))) (S (S S)) S)",
+"pair": "P2",
+"s": "budget"
+},
+{
+"ctx": "S (S (S S) (S Y) (S S S (S S S S)) S)",
+"pair": "P2",
+"s": "budget"
+},
+{
+"ctx": "S (S S S (S S) (S (S (S S S)) (S S Y)) S)",
+"pair": "P2",
+"s": "budget"
+},
+{
+"ctx": "S S S (S (S (S Y))) (S (S S S) S (S S S))",
+"pair": "P2",
+"s": "budget"
+},
+{
+"ctx": "S S (S (S (S S))) S S S S (S S Y) (S S)",
+"pair": "P2",
+"s": "budget"
+},
+{
+"ctx": "S S (S S (S (S (S S)) S S (S (S Y)))) S",
+"pair": "P2",
+"s": "budget"
+},
+{
+"ctx": "S S (S (S (S S) S S S Y S (S (S S))))",
+"pair": "P3",
+"s": "nf"
+},
+{
+"ctx": "S S (S (S S S (S (S S)) S Y S) S S)",
+"pair": "P3",
+"s": "nf"
+},
+{
+"ctx": "S S (S (S (S (S S S S) (S S)) S) S) Y (S S)",
+"pair": "P3",
+"s": "nf"
+},
+{
+"ctx": "S S (S S (S S S S (S S S) S) S Y S) S",
+"pair": "P3",
+"s": "nf"
+},
+{
+"ctx": "S (S (S S S (S S) Y (S (S S (S S)) S)))",
+"pair": "P3",
+"s": "nf"
+},
+{
+"ctx": "S S (S (S S S S S Y) S (S S)) S",
+"pair": "P3",
+"s": "nf"
+},
+{
+"ctx": "S (S (S (S S S (S (S (S S))) Y) S S))",
+"pair": "P3",
+"s": "nf"
+},
+{
+"ctx": "S (S S (S (S (S S)) S S Y (S S S S))) S",
+"pair": "P3",
+"s": "nf"
+},
+{
+"ctx": "S (S S (S S (S (S (S (S S) (S S) Y) S)) S S))",
+"pair": "P3",
+"s": "nf"
+},
+{
+"ctx": "S S (S S (S (S S S) S) S (S Y) S) S",
+"pair": "P3",
+"s": "nf"
+},
+{
+"ctx": "S (S (S (S (S S)) (S (S Y S))) S (S S) (S S S))",
+"pair": "P3",
+"s": "nf"
+},
+{
+"ctx": "S S (S (S S S (S S (S (S Y))) S) S S)",
+"pair": "P3",
+"s": "nf"
+},
+{
+"ctx": "S (S (S S S) S) (S (S S S) (S S S) S Y S)",
+"pair": "P3",
+"s": "nf"
+},
+{
+"ctx": "S (S (S (S (S (S S)) (S S) S Y) S (S S S)))",
+"pair": "P3",
+"s": "nf"
+},
+{
+"ctx": "S (S S (S (S S)) (S (S S S) S Y S S) S)",
+"pair": "P3",
+"s": "nf"
+},
+{
+"ctx": "S (S (S S) (S (S S) (S S S Y S) S) S) S",
+"pair": "P3",
+"s": "nf"
+},
+{
+"ctx": "S (S (S (S S)) S Y S (S (S S) S S S) S)",
+"pair": "P3",
+"s": "nf"
+},
+{
+"ctx": "S (S (S (S (S S S (S (S S) S S Y S S))) S))",
+"pair": "P3",
+"s": "nf"
+},
+{
+"ctx": "S (S (S (S S (S (S (S S S)) (S Y)) S)) S S S)",
+"pair": "P3",
+"s": "nf"
+},
+{
+"ctx": "S (S (S (S S) S S (S Y) (S S) (S S (S S S))))",
+"pair": "P3",
+"s": "nf"
+},
+{
+"ctx": "S S (S S S (S (S S Y) S) S) S S S",
+"pair": "P3",
+"s": "nf"
+},
+{
+"ctx": "S S (S S) (S (S (S (S (S S) S) (S Y))) S S)",
+"pair": "P3",
+"s": "nf"
+},
+{
+"ctx": "S S S (S S Y) S S (S (S (S S) (S S)))",
+"pair": "P3",
+"s": "nf"
+},
+{
+"ctx": "S S (S S S (S (S S S) S) Y S (S (S S)))",
+"pair": "P3",
+"s": "nf"
+},
+{
+"ctx": "S S (S S S S (S (S S S) S S) Y) S",
+"pair": "P3",
+"s": "nf"
+},
+{
+"ctx": "S (S (S S) (S S) (S S) (S S S) Y S)",
+"pair": "P3",
+"s": "budget"
+},
+{
+"ctx": "S S S (S Y (S (S (S S)) (S S S) S S))",
+"pair": "P3",
+"s": "budget"
+},
+{
+"ctx": "S S (S S (S (S S S (S (S (S (S (S Y)))))) S S))",
+"pair": "P3",
+"s": "budget"
+},
+{
+"ctx": "S (S S) (S (S S S)) (S (S Y) (S (S (S S)))) (S S)",
+"pair": "P3",
+"s": "budget"
+},
+{
+"ctx": "S S (S (S (S (S S) (S S))) S S) S S Y (S S)",
+"pair": "P3",
+"s": "budget"
+},
+{
+"ctx": "S (S (S (S (S S))) S (S (S Y)) (S (S S) S) (S S))",
+"pair": "P3",
+"s": "budget"
+},
+{
+"ctx": "S (S S (S (S S) S) S S S S Y S S)",
+"pair": "P3",
+"s": "budget"
+},
+{
+"ctx": "S S (S (S (S (S S)) (S (S (S Y))))) S (S S)",
+"pair": "P3",
+"s": "budget"
+},
+{
+"ctx": "S (S S (S (S (S (S S)) S) (S S (S Y)))) (S S) S",
+"pair": "P3",
+"s": "budget"
+},
+{
+"ctx": "S Y (S (S (S S)) S S (S S) S S S)",
+"pair": "P3",
+"s": "budget"
+},
+{
+"ctx": "S S (S Y) (S (S (S (S S) S) S S S))",
+"pair": "P3",
+"s": "budget"
+},
+{
+"ctx": "S (S S (S S S (S (S Y)) (S (S S)) S))",
+"pair": "P3",
+"s": "budget"
+},
+{
+"ctx": "S S (S S S (S S S) S) S Y (S (S (S S))) S",
+"pair": "P3",
+"s": "budget"
+},
+{
+"ctx": "S (S S (S (S S (S (S S)) (S S))) S S Y S)",
+"pair": "P3",
+"s": "budget"
+},
+{
+"ctx": "S S S (S (S (S Y))) (S S S (S (S S S)) S)",
+"pair": "P3",
+"s": "budget"
+},
+{
+"ctx": "S (S (S S) S (S S) (S Y) (S S (S (S S S))) S)",
+"pair": "P3",
+"s": "budget"
+},
+{
+"ctx": "S (S (S S S S (S (S (S S))) (S (S Y))) (S S) S)",
+"pair": "P3",
+"s": "budget"
+},
+{
+"ctx": "S (S S S (S (S (S S))) S (S (S (S Y)) S) S)",
+"pair": "P3",
+"s": "budget"
+},
+{
+"ctx": "S S (S (S (S (S S) S)) (S (S S)) (S S) Y) S",
+"pair": "P3",
+"s": "budget"
+},
+{
+"ctx": "S S (S S (S (S S) S (S (S S)) S) Y) S S",
+"pair": "P3",
+"s": "budget"
+},
+{
+"ctx": "S S (S S (S (S S S (S (S S)) (S S))) S Y S)",
+"pair": "P3",
+"s": "budget"
+},
+{
+"ctx": "S S (S S (S S) (S S (S (S Y)))) (S (S S) S) S",
+"pair": "P3",
+"s": "budget"
+},
+{
+"ctx": "S S S (S (S (S Y))) (S (S (S S) S) S S S)",
+"pair": "P3",
+"s": "budget"
+},
+{
+"ctx": "S S (S S S (S S) (S (S (S (S Y)))) S (S (S S)))",
+"pair": "P3",
+"s": "budget"
+},
+{
+"ctx": "S (S (S (S (S (S (S S) (S (S Y S)))))) (S S) S S)",
+"pair": "P3",
+"s": "budget"
+},
+{
+"ctx": "S (S (S S (S S S)) S (S S) Y S S S) S",
+"pair": "P4",
+"s": "nf"
+},
+{
+"ctx": "S S (S (S (S S) S S S Y) (S S) S (S S))",
+"pair": "P4",
+"s": "nf"
+},
+{
+"ctx": "S (S S (S (S S))) (S S S (S (S Y)) S S)",
+"pair": "P4",
+"s": "nf"
+},
+{
+"ctx": "S (S (S (S S (S S) (S Y) (S S) S) S))",
+"pair": "P4",
+"s": "nf"
+},
+{
+"ctx": "S (S (S (S S)) (S S) (S S S (S S) Y S))",
+"pair": "P4",
+"s": "nf"
+},
+{
+"ctx": "S (S (S (S (S S))) S (S Y S) (S (S S)) S) (S S)",
+"pair": "P4",
+"s": "nf"
+},
+{
+"ctx": "S S (S (S (S S)) (S S) (S Y)) (S S S) S",
+"pair": "P4",
+"s": "nf"
+},
+{
+"ctx": "S (S (S (S (S (S S)) S S Y (S S (S (S S))))))",
+"pair": "P4",
+"s": "nf"
+},
+{
+"ctx": "S (S (S S S (S (S S Y) S) S S (S (S S) S)))",
+"pair": "P4",
+"s": "nf"
+},
+{
+"ctx": "S (S S) (S (S S) (S S) (S Y) (S (S (S S)))) S",
+"pair": "P4",
+"s": "nf"
+},
+{
+"ctx": "S S (S (S (S (S (S S) S) (S Y))) S) S",
+"pair": "P4",
+"s": "nf"
+},
+{
+"ctx": "S (S S (S S (S S S (S S Y)) S S S))",
+"pair": "P4",
+"s": "nf"
+},
+{
+"ctx": "S (S S) (S S (S S S (S S) Y)) S S S S",
+"pair": "P4",
+"s": "nf"
+},
+{
+"ctx": "S S (S (S (S S S S S)) S (S Y S) S)",
+"pair": "P4",
+"s": "nf"
+},
+{
+"ctx": "S S (S (S (S (S S S)) S) (S Y) S S)",
+"pair": "P4",
+"s": "nf"
+},
+{
+"ctx": "S (S (S (S (S S S Y S S (S S S))) S) S)",
+"pair": "P4",
+"s": "nf"
+},
+{
+"ctx": "S S (S S) (S (S (S S) S (S S S Y S) S))",
+"pair": "P4",
+"s": "nf"
+},
+{
+"ctx": "S (S S (S (S S (S S) S Y S S)) S (S S))",
+"pair": "P4",
+"s": "nf"
+},
+{
+"ctx": "S (S (S (S (S S))) S Y) S (S S S) S",
+"pair": "P4",
+"s": "nf"
+},
+{
+"ctx": "S (S (S (S S)) (S S S S (S (S S)) Y S))",
+"pair": "P4",
+"s": "nf"
+},
+{
+"ctx": "S S (S (S S) S (S (S S) (S Y)) S S S) S",
+"pair": "P4",
+"s": "nf"
+},
+{
+"ctx": "S S (S (S S (S (S S S) S))) S S Y S",
+"pair": "P4",
+"s": "nf"
+},
+{
+"ctx": "S (S S (S S (S (S S S)) S)) (S Y) S S",
+"pair": "P4",
+"s": "nf"
+},
+{
+"ctx": "S (S S S S (S S) (S S (S Y)) (S S) S)",
+"pair": "P4",
+"s": "nf"
+},
+{
+"ctx": "S (S S (S S S (S S Y) S S S) S S)",
+"pair": "P4",
+"s": "nf"
+},
+{
+"ctx": "S (S Y (S (S (S (S (S S))) S S) S S (S S) S))",
+"pair": "P4",
+"s": "budget"
+},
+{
+"ctx": "S S (S (S (S (S (S S S) S) S S)) S Y) (S S)",
+"pair": "P4",
+"s": "budget"
+},
+{
+"ctx": "S S (S (S (S (S S S))) S S S S) Y S",
+"pair": "P4",
+"s": "budget"
+},
+{
+"ctx": "S (S (S S) (S (S (S S S)) (S (S S)) S) Y S) S",
+"pair": "P4",
+"s": "budget"
+},
+{
+"ctx": "S (S (S (S (S S)) (S S S) (S Y) (S S)))",
+"pair": "P4",
+"s": "budget"
+},
+{
+"ctx": "S S (S (S S) S) S S S (S S Y) S",
+"pair": "P4",
+"s": "budget"
+},
+{
+"ctx": "S (S (S (S S) S (S S) (S (S Y)) (S (S S S)) S))",
+"pair": "P4",
+"s": "budget"
+},
+{
+"ctx": "S (S S S) (S S S S (S (S (S S))) (S (S Y))) S",
+"pair": "P4",
+"s": "budget"
+},
+{
+"ctx": "S (S S) S S Y (S S S (S (S S)) (S S) S) S",
+"pair": "P4",
+"s": "budget"
+},
+{
+"ctx": "S S (S (S (S (S (S (S (S S S (S Y)))))))) S S",
+"pair": "P4",
+"s": "budget"
+},
+{
+"ctx": "S (S (S (S (S S S)) S (S (S Y)) S S))",
+"pair": "P4",
+"s": "budget"
+},
+{
+"ctx": "S (S (S (S (S S (S S))) S S (S Y)) S S S)",
+"pair": "P4",
+"s": "budget"
+},
+{
+"ctx": "S S (S (S S S) S (S (S Y))) (S S S) S",
+"pair": "P4",
+"s": "budget"
+},
+{
+"ctx": "S (S (S S) (S (S S S) S (S S S)) Y S S)",
+"pair": "P4",
+"s": "budget"
+},
+{
+"ctx": "S (S S (S S (S S) (S (S Y)))) S (S S)",
+"pair": "P4",
+"s": "budget"
+},
+{
+"ctx": "S S S (S (S (S Y))) (S S S (S (S S S)) S)",
+"pair": "P4",
+"s": "budget"
+},
+{
+"ctx": "S (S S S) S S Y (S (S S) S S (S S) (S S))",
+"pair": "P4",
+"s": "budget"
+},
+{
+"ctx": "S (S (S (S (S S)) (S (S (S S)) S S (S Y)) S)) S",
+"pair": "P4",
+"s": "budget"
+},
+{
+"ctx": "S (S S) S S Y (S (S S S) S (S (S S)) S) S",
+"pair": "P4",
+"s": "budget"
+},
+{
+"ctx": "S (S (S Y (S (S S S) S (S S S S)))) (S S)",
+"pair": "P4",
+"s": "budget"
+},
+{
+"ctx": "S (S S (S Y) (S (S S S) S (S S S S))) (S S)",
+"pair": "P4",
+"s": "budget"
+},
+{
+"ctx": "S S (S S (S S) (S S) (S (S S S)) S) Y S S",
+"pair": "P4",
+"s": "budget"
+},
+{
+"ctx": "S (S S) (S S) (S (S S) (S S S) (S Y)) S",
+"pair": "P4",
+"s": "budget"
+},
+{
+"ctx": "S (S S) (S (S Y)) (S (S S) S S (S S)) S",
+"pair": "P4",
+"s": "budget"
+},
+{
+"ctx": "S S S (S (S (S Y))) (S (S (S S) S) S S S)",
+"pair": "P4",
+"s": "budget"
+}
+]
