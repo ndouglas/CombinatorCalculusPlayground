@@ -4895,3 +4895,41 @@ C₀-free stratum, and a kernel instance of the nesting-7 separation.
 
 Unchanged: C36-GF, C33, C33′, C35–C39, C41, R29-UPS, PD-AP and BEKW Q10 are conjectures; C40 survives (conjecture); C30 is
 REFUTED modulo the paper INF link; C31 and RTA #97 are open.
+
+## 77. Adaptive-depth signature, the b = 2n + 1 family law, Sig_GF0 on head reducts, the closed <= 16 hole (Stage 484, R44)
+
+**Terminology** as in section 76; "deep-equal" always means up to the b reached under the stated schedule.
+
+**(1) lazysig** [checked in Python]. The R43 blow-up at b = 8 / 9 (> 7 GB) was per-term caches (memo, certm), driven by the top
+breadth K = 400, not by the signature. `lazysig.py` walks the pair (t, u), returns the same first conflict path as
+`lib.Sig.conflict`, prunes identical subterms, truncates certm to K and clears its caches at caps; budget exhaustion
+is reported as `budget`, never `equal`. (t, u) at b = 7 now costs 1.7 s / 33 MB. Differential vs eager: 1,365 / 1,365
+(weak: 326 of 400 random pairs differ in root state); reviewer same-state differential 2,356 / 2,356 under 763,541
+forced Lazy clears.
+
+**(2) b-law** [paths replayed + kernel schema; minimality measured]. (P Q)^n R vs (P Q)^n R' first separates at
+b = 2n + 1, n = 0 ... 8, path (A0.A3)^(n-1).A0.A0.A0.B0.st; no conflict at b = 2n for n <= 3 under three wider schedules.
+The 28 8-class paths and 12 tower paths also verify. The 50 census pairs and the 41 other known pairs stay deep-equal up
+to the b reached (38 / 50 and 36 / 41 to b = 16, the rest budget-limited; one hnf-partial pair); 6 k = 2 towers
+separate at b = 1.
+
+**(3) Sig_GF0h** [checked in Python; soundness paper]. At every state-34 node pair, head-run both node terms m steps and run
+GF0.0, lifting the N leaf. (t, u) is separated at node A0.A3.A0.A3, m = 2, 76 states; all 28 8-class pairs, the family
+(plain 48 + 8n states, head stage alone n = 1 ... 6), 50 / 50 census and 47 / 47 known pairs are separated: every pair
+tested. All 187 certificates are accepted by three checkers (0 / 1,122 controls accepted, mutants agree, fuzz clean).
+Extra steps lie at or below the node position; the lift side conditions (34 absorbing, never an S-redex function, 0 never
+an output) hold; instance soundness rests on whole-term certificates.
+
+**(4) The <= 16 partial-term hole** [s3 hash difference => conflict path (paper, as in R34); sample replayed; measured]. All
+3,920,215,903 pairs with a side among the 239 partial terms are decided: 2,970,635,301 by BEKW state, 949,580,536 by
+different full s3 hashes, 66 joined (all partial-partial; independently joined), 0 residue; reviewer recount by a
+different formula reproduces the numbers; 1,188 + 1,912 sampled paths verify. R43's exclusion is lifted for <= 16 leaves;
+the 17-leaf stratum is not done.
+
+**(5)** C40 survives (conjecture); no counterexample. Nothing in R44 is [kernel]. Independent review: no blocking findings,
+1 important (s3 labelling) and 6 minor corrections applied. Report `docs/rta97-r44-recon-2026-12-11.md`; scratch
+`probes/prototypes/stage484/`.
+
+**(6) Next (Stage 485).** Sig_GF0h as the C40 procedure (C40'), the 17-leaf stratum, a uniform (P Q)^n kernel theorem.
+
+Unchanged: C33, C33', C35-C39, C41, BEKW Q10 are conjectures; C30 is REFUTED modulo the paper INF link; C31 and RTA #97 are open.
