@@ -4938,14 +4938,19 @@ Unchanged: C33, C33', C35-C39, C41, BEKW Q10 are conjectures; C30 is REFUTED mod
 
 **Family** (R43 §3, R44 §1.2): A = S (S (S S)), B = S (S S), P = A B, Q = B P, R = S P Q, R' = S Q (P Q); member n is
 (P Q)^n R vs (P Q)^n R' with (P Q)^(n+1) x = P Q ((P Q)^n x). R44 measured that the R33 signature first separates
-member n at outer nesting b = 2n + 1 and that root GF0.0 certificates have 48 + 8n states.
+member n at outer nesting b = 2n + 1 (measured for n <= 8) and that root GF0.0 certificates have 48 + 8n states.
 
 **(1) Spike** [checked in Python]. The family GF completion of Stage 472 / 473 (`stage473_famgen.fam_gf`, generic watch of
 the n = 0 pair), seeded with members n = 0..3 and with origin names quotiented by P Q layer collapse ((P Q)^j z, j > 1,
 named as P Q z), closes at **22 states**, 136 transitions, 56 reach pairs, 549 S-configurations, and separates every
-member n = 0..40 directly. Quotients m = 2 / 3 give 30 / 38 states (m = 3 seeded at n <= 3 stops separating at n = 4);
-the per-layer growth of R44 is an artefact of naming every layer apart. P Q has the single run 9; R is in 7, R' in 10;
-one layer maps 7, 11 -> 11 and 10, 12 -> 12.
+member n = 0..40 directly. Quotients m = 2 / 3 give 30 / 38 states (m = 3 seeded at n <= 3 stops separating at n = 4).
+P Q has the single run 9; R is in 7, R' in 10; one layer maps 7, 11 -> 11 and 10, 12 -> 12.
+
+**(1') Sizes** [measured; asserted in `probes/test_stage485_pqgen.py`]. Plain GF0.0 (generic watch, no quotient) on member n
+alone has **14 + 8n** states (n = 0..5); with the one-layer quotient the single-member completion has **22** states for
+every n >= 1 (14 at n = 0). R44's 48 + 8n root certificates are consistent with this (R44 adds the N-leaf lift; its
+constant 34 was not re-derived). A single n = 1 seed also closes at 22 states, but with a different table (its watch is
+the n = 1 pair's); the emitted automaton keeps the seeds n = 0..3.
 
 **(2) Kernel theorem** [kernel; axioms propext, Quot.sound; `Universality/PQFamily.lean`]. Uniformity is a **layer
 invariant**, not a run-set fixed point: `layerClosed A p L` (every q in L has (p, q, r) with r in L) and `sideSep A L1 L2`
@@ -4955,11 +4960,16 @@ L2 = [10, 12]:
 * `pq_family_not_joinable : ∀ n, ¬ Joinable (pq n R) (pq n R')`;
 * `pq_family_not_joinable₂ (n m) : ¬ Joinable (pq n R) (pq m R')` (across depths);
 * `pq_not_joinable_of_acc`: any x in a state of L1 and y in a state of L2, all n, m;
-* `pq_family_not_conv`: not convertible (via `conv_iff_joinable`).
-Checks by `decide` (kernel), no native_decide, no Classical; the file builds in about 1.6 s, < 0.8 GB.
+* `pq_family_not_conv`: not convertible (via `conv_iff_joinable`);
+* `tu_not_joinable : ¬ Joinable t u` for **R43's 16 / 17-leaf nesting-7 pair** t = S (S (S S S S S S S)) (S (S (S S))) (S (S S)),
+  u = S (S (S S (S S (S S S) S))) (S (S (S S))) (S (S S)) (not family members): t ⟶* (P Q)^3 R in 14 steps and
+  u ⟶* (P Q)^3 R' in 11 steps (recorded redex paths, `ItemLift.replay`, by `decide`), then `pq_family_not_joinable 3`
+  and confluence. So (t, u) is now kernel-checked non-joinable.
+Checks by `decide` (kernel), no native_decide, no Classical; elaboration of the file about 2 s (≈ 4 s wall with
+`lake build` start-up), < 0.8 GB.
 
-**(3) Reading.** A family that defeats every fixed signature configuration (nesting 2n + 1) is separated by one finite
-automaton at the root, uniformly: supports C40 / C33' and the R44 remark that regular separation is the depth-uniform
+**(3) Reading.** A family whose signature separation depth grows with n (b = 2n + 1, measured n <= 8) is separated by one
+finite automaton at the root, uniformly: supports C40 / C33' and the R44 remark that regular separation is the depth-uniform
 tool. It says nothing about C41 (no fixed finite M for all pairs) or RTA #97 itself.
 
 Unchanged: C33, C33', C35-C41, BEKW Q10 are conjectures; C30 is REFUTED modulo the paper INF link; C31 and RTA #97 are open.
