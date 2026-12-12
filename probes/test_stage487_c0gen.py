@@ -204,3 +204,51 @@ def test_ext_h_trailing_s_not_claimed(ds):
 def test_lean_term_rendering():
     assert G.lean_term(P.parse('S S (S S)')) == 'app (app S S) (app S S)'
     assert G.lean_term(P.parse('S (S S) S')) == 'app (app S (app S S)) S'
+
+
+def test_ext_collections_closed_on_reparsed_literal(ds):
+    """C0Family.ok for P / T / H, re-implemented on the emitted literal: every star's collection covers its base
+    collection and is closed under its layer; the top collection is separated"""
+    for tag, d in ds.items():
+        text = G.ext_emit(tag, d)
+        sv, T, R = G.ext_reparse(tag, text)
+        Cs = []
+        for i in range(1, 6):
+            m = re.search(r'def fam%s_C%d : List \(List Nat × List Nat\) := (\[.*\])\n' % (tag, i), text)
+            Cs.append({tuple(map(frozenset, p)) for p in ast.literal_eval(m.group(1))})
+
+        def runs(t):
+            if t == P.S:
+                return frozenset((sv,))
+            A, B = runs(t[0]), runs(t[1])
+            return frozenset(r for a in A for (b, r) in (T[a] if a < len(T) else ()) if b in B)
+
+        def ap(A, B):
+            return frozenset(r for a in A for (b, r) in (T[a] if a < len(T) else ()) if b in B)
+
+        stars = iter(Cs)
+
+        def coll(e):
+            k = e[0]
+            if k == 'leaf':
+                return {(runs(e[1]), runs(e[2]))}
+            if k == 'app':
+                Fc, Xc = coll(e[1]), coll(e[2])
+                return {(ap(a, c), ap(b, dd)) for (a, b) in Fc for (c, dd) in Xc}
+            if k == 'alt':
+                out = set(coll(e[1]))
+                for x in e[2]:
+                    out |= coll(x)
+                return out
+            base = coll(e[2])
+            C = next(stars)
+            g = runs(e[1])
+            assert base <= C, tag
+            if k == 'iterL':
+                assert all((ap(g, a), ap(g, b)) in C for (a, b) in C), tag
+            else:
+                assert all((ap(a, g), ap(b, g)) in C for (a, b) in C), tag
+            return C
+        top = coll(G.ext_expr(tag))
+        Rs = set(R)
+        assert all(any((x, y) not in Rs for x in a for y in b) for (a, b) in top), tag

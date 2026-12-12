@@ -2701,3 +2701,39 @@ import CombinatorCalculusPlayground.Universality.C0Family
 #guard_msgs in #print axioms C0Family.famH_not_joinable
 /-- info: 'C0Family.censusH_not_joinable' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms C0Family.censusH_not_joinable
+-- Stage 487 review: the remaining Boolean checks of families P / T / H (and G's closedS / parameter check), and the
+-- non-convertibility corollaries of P / T / H.
+/-- info: 'C0Family.autP_closedS' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C0Family.autP_closedS
+/-- info: 'C0Family.famP_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C0Family.famP_ok
+/-- info: 'C0Family.famP_sep' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C0Family.famP_sep
+/-- info: 'C0Family.censusP_mem' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C0Family.censusP_mem
+/-- info: 'C0Family.famP_not_conv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C0Family.famP_not_conv
+/-- info: 'C0Family.autT_closedS' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C0Family.autT_closedS
+/-- info: 'C0Family.famT_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C0Family.famT_ok
+/-- info: 'C0Family.famT_sep' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C0Family.famT_sep
+/-- info: 'C0Family.censusT_mem' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C0Family.censusT_mem
+/-- info: 'C0Family.famT_not_conv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C0Family.famT_not_conv
+/-- info: 'C0Family.autH_closedS' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C0Family.autH_closedS
+/-- info: 'C0Family.famH_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C0Family.famH_ok
+/-- info: 'C0Family.famH_sep' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C0Family.famH_sep
+/-- info: 'C0Family.censusH_mem' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C0Family.censusH_mem
+/-- info: 'C0Family.famH_not_conv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C0Family.famH_not_conv
+/-- info: 'C0Family.autG_closedS' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C0Family.autG_closedS
+/-- info: 'C0Family.censusG_params' does not depend on any axioms -/
+#guard_msgs in #print axioms C0Family.censusG_params
