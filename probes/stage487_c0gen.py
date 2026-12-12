@@ -26,7 +26,12 @@
 #     completion; Lean only checks closure, minimality is never used);
 #   * `C0Family.famG_C1` .. `famG_C5 : List (List Nat × List Nat)` (sorted run-set pairs, sorted lists);
 #   * `C0Family.censusG : List (Nat × Nat × Nat × Nat × Nat)`: parameters of the census / known pairs in the family.
-# Deterministic; single process; small (< 100 MB, a few seconds).
+# Extended families (one automaton each, same construction; seeds = every member whose stars are unrolled 0 .. 3
+# times, `unroll`): P (prefix S^n or one of FIX['P']), T (argument S^j S or one of FIX['T']), H (S X (S^k z) (S^j S)
+# under S^a, X = S^n | S^i S | S S (S S)); emitted between BEGIN / END aut<tag> lines: `TreeAut.aut<tag>`,
+# `C0Family.aut<tag>_rr`, `fam<tag>_C1..C5`, `fix<tag>`, and `census<tag> : List (Term × Term)` (the census pairs of
+# CENSUS_EXT spelled out, side 2 = side 1 with z1 replaced by z2).
+# Deterministic; single process; small (< 200 MB, a few seconds).
 #
 # Usage (from probes/): python3 -B stage487_c0gen.py [--write | --emit | --check]
 import ast
@@ -205,6 +210,11 @@ def collections(rows, sv, e):
         if k == 'app':
             Fc, Xc = go(e[1]), go(e[2])
             return {(app_set(rows, a, c), app_set(rows, b, d)) for (a, b) in Fc for (c, d) in Xc}
+        if k == 'alt':
+            out = set(go(e[1]))
+            for x in e[2]:
+                out |= go(x)
+            return out
         g = runs(e[1])
         L = set(go(e[2]))
         todo = sorted(L, key=_pkey)
@@ -361,18 +371,287 @@ def check(d, hi=8):
     return same and bad == 0 and rbad == 0 and ok and cen
 
 
+# --- the extended families P, T, H (finite alternatives inside the same star skeleton) ---------------------------
+#   P: S^a (PRE (S^k z) (S^j S) S^m), PRE in S^n (n >= 3) | FIX_P;
+#   T: S^a (S^n (S^k z) T S^m), T in S^j S (j >= 2) | FIX_T;
+#   H: S^a (S X (S^k z) (S^j S)), X in S^n (n >= 3) | S^i S (i >= 2) | S S (S S).
+# Each has its own automaton (seeded with every member whose stars are unrolled 0 .. SEED_U times, same quotients).
+# FIX_P / FIX_T / the H alternatives are the prefixes / arguments of R43 census frontier pairs (fr50_all.txt).
+EXT = ('P', 'T', 'H')
+FIX = {
+    'P': ('S S (S S)', 'S S (S (S S))', 'S S (S S S)', 'S (S S) S', 'S S (S S) S'),
+    'T': ('S (S S S S)', 'S (S (S S S))', 'S S (S (S S))', 'S (S S (S S))', 'S (S S) S (S S)', 'S S S (S (S S))',
+          'S (S (S S)) S S'),
+}
+# R43 census frontier pairs (fr50_all.txt; side 1) in each family and not in G, then earlier known P1 pairs (f47.txt)
+CENSUS_EXT = {
+    'P': (
+        'S S (S S) (S (S (S (S (S (S S) S) (S S S))))) (S (S S)) S',
+        'S S (S (S S)) (S (S (S (S (S (S S) S) (S S S))))) (S (S S))',
+        'S S (S S S) (S (S (S (S (S (S S) S) (S S S))))) (S (S S))',
+        'S (S S (S S) (S (S (S (S (S (S S) S) (S S S))))) (S (S S)))',
+        'S (S S) S (S (S (S (S (S (S (S S) S) (S S S)))))) (S (S S))',
+        'S S (S S) (S (S (S (S (S (S (S S) S) (S S S)))))) (S (S S))',
+        'S S (S S) (S (S (S (S (S (S S) S) (S S S))))) (S (S (S S)))',
+        'S S (S S) S (S (S (S (S (S (S S) S) (S S S))))) (S (S S))',
+        'S S (S S) (S (S (S (S (S (S S) S) (S S S))))) (S (S S))',
+        'S S (S S) (S (S (S (S (S S) S) (S S S)))) (S (S S))',
+        'S S (S S) (S (S (S (S (S (S (S (S S) S) (S S S))))))) (S (S S))',
+        'S S (S S) (S (S (S (S (S (S (S (S (S S) S) (S S S)))))))) (S (S S))',
+        'S S (S S) (S (S (S (S (S (S (S (S (S (S S) S) (S S S))))))))) (S (S S))',
+        'S S (S S) (S (S (S (S (S (S (S (S (S (S (S S) S) (S S S)))))))))) (S (S S))',
+    ),
+    'T': (
+        'S S S (S (S (S (S (S S) S) (S S S)))) (S (S (S S)) S S)',
+        'S S S (S (S (S (S (S (S S) S) (S S S))))) (S (S S S S))',
+        'S S S (S (S (S (S (S (S S) S) (S S S))))) (S (S (S S S)))',
+        'S S S (S (S (S (S (S (S S) S) (S S S))))) (S S (S (S S)))',
+        'S S S (S (S (S (S (S S) S) (S S S)))) (S (S S) S (S S))',
+        'S S S (S (S (S (S (S S) S) (S S S)))) (S S S (S (S S)))',
+        'S S S (S (S (S (S (S (S S) S) (S S S))))) (S (S S (S S)))',
+    ),
+    'H': (
+        'S (S S (S S)) (S (S (S (S (S (S S) S) (S S S))))) (S (S S))',
+        'S (S S S S) (S (S (S (S (S (S S) S) (S S S))))) (S (S S))',
+        'S (S S S) (S (S (S (S (S (S (S S) S) (S S S)))))) (S (S S))',
+        'S (S S S) (S (S (S (S (S (S S) S) (S S S))))) (S (S (S S)))',
+        'S (S (S (S S))) (S (S (S (S (S (S S) S) (S S S))))) (S (S S))',
+        'S (S (S S S) (S (S (S (S (S (S S) S) (S S S))))) (S (S S)))',
+        'S (S S S) (S (S (S (S (S (S S) S) (S S S))))) (S (S S))',
+    ),
+}
+N_CENSUS50_EXT = {'P': 8, 'T': 7, 'H': 6}   # the first rows of CENSUS_EXT[tag] are R43 census frontier pairs
+SSSS = ((S, S), (S, S))
+
+
+def alt(e, es):
+    """Lean `altL e es`"""
+    return ('alt', e, tuple(es))
+
+
+def ext_expr(tag):
+    chainE = iterR(S, leaf(chain(3), chain(3)))
+    towE = iterL(S, leaf(tower(2, Z1), tower(2, Z2)))
+    argE = iterL(S, leaf(tower(2, S), tower(2, S)))
+    fix = [P.parse(x) for x in FIX.get(tag, ())]
+    if tag == 'P':
+        return iterL(S, iterR(S, app(app(alt(chainE, [leaf(x, x) for x in fix]), towE), argE)))
+    if tag == 'T':
+        return iterL(S, iterR(S, app(app(chainE, towE), alt(argE, [leaf(x, x) for x in fix]))))
+    if tag == 'H':
+        X = alt(chainE, [iterL(S, leaf(tower(2, S), tower(2, S))), leaf(SSSS, SSSS)])
+        return iterL(S, app(app(app(leaf(S, S), X), towE), argE))
+    raise ValueError(tag)
+
+
+def unroll(e, u):
+    """members with each star unrolled 0 .. u times (every combination), in a fixed order"""
+    k = e[0]
+    if k == 'leaf':
+        return [(e[1], e[2])]
+    if k == 'app':
+        return [((a, c), (b, d)) for (a, b) in unroll(e[1], u) for (c, d) in unroll(e[2], u)]
+    if k == 'alt':
+        return unroll(e[1], u) + [p for x in e[2] for p in unroll(x, u)]
+    out = []
+    for (a, b) in unroll(e[2], u):
+        for _ in range(u + 1):
+            out.append((a, b))
+            a, b = ((e[1], a), (e[1], b)) if k == 'iterL' else ((a, e[1]), (b, e[1]))
+    return out
+
+
+def is_mem(e, t, u):
+    """membership in a pair family expression (as C0Family.Mem)"""
+    k = e[0]
+    if k == 'leaf':
+        return t == e[1] and u == e[2]
+    if k == 'app':
+        return t != S and u != S and is_mem(e[1], t[0], u[0]) and is_mem(e[2], t[1], u[1])
+    if k == 'alt':
+        return is_mem(e[1], t, u) or any(is_mem(x, t, u) for x in e[2])
+    g = e[1]
+    while True:
+        if is_mem(e[2], t, u):
+            return True
+        if t == S or u == S:
+            return False
+        if k == 'iterL':
+            if t[0] != g or u[0] != g:
+                return False
+            t, u = t[1], u[1]
+        else:
+            if t[1] != g or u[1] != g:
+                return False
+            t, u = t[0], u[0]
+
+
+def twin_swap(t):
+    """the same context filled with z2 (every z1 subterm replaced)"""
+    if t == Z1:
+        return Z2
+    if t == S:
+        return t
+    return (twin_swap(t[0]), twin_swap(t[1]))
+
+
+def ext_build(tag):
+    e = ext_expr(tag)
+    sds = list(dict.fromkeys(unroll(e, SEED_U)))
+    W = GF._generic_watch(Z1, Z2)
+    cert = F.fam_gf(sds, 0, 0, W, canon_mk(TOWER_M, SPINE_M))
+    n = cert.nstates
+    if cert.sv != 0:
+        raise RuntimeError('stage487_c0gen: leaf state %d, expected 0' % cert.sv)
+    trip = sorted(set(cert.trans))
+    if len(trip) != len(cert.trans):
+        raise RuntimeError('stage487_c0gen: duplicate transitions')
+    rows = [sorted((b, r) for (a, b, r) in trip if a == st) for st in range(n)]
+    reach = sorted(set(map(tuple, cert.reach)))
+    top, stars = collections(rows, cert.sv, e)
+    Rs = set(reach)
+    bad = [p for p in top if not any((x, y) not in Rs for x in p[0] for y in p[1])]
+    if bad:
+        raise RuntimeError('stage487_c0gen: family %s: %d top pairs not separated' % (tag, len(bad)))
+    return Data(n, cert.sv, trip, rows, reach, [_sorted_coll(C) for C in stars], _sorted_coll(top))
+
+
+def lean_term(t):
+    if t == S:
+        return 'S'
+    f = lean_term(t[0])
+    x = lean_term(t[1])
+    return 'app %s %s' % (f if t[0] == S else '(' + f + ')', x if t[1] == S else '(' + x + ')')
+
+
+def ext_begin(tag):
+    return '-- BEGIN aut%s (generated by probes/stage487_c0gen.py --write; do not edit by hand)' % tag
+
+
+def ext_end(tag):
+    return '-- END aut%s' % tag
+
+
+EXT_DOC = {
+    'P': '`S^a (PRE (S^k z) (S^j S) S^m)`, PRE ∈ `S^n` (n ≥ 3) ∪ `fixP`',
+    'T': '`S^a (S^n (S^k z) T S^m)`, T ∈ `S^j S` (j ≥ 2) ∪ `fixT`',
+    'H': '`S^a (S X (S^k z) (S^j S))`, X ∈ `S^n` (n ≥ 3) ∪ `S^i S` (i ≥ 2) ∪ {`S S (S S)`}',
+}
+
+
+def ext_emit(tag, d):
+    out = [ext_begin(tag), 'namespace TreeAut', '']
+    out.append(f'/-- The family-{tag} automaton for {EXT_DOC[tag]}: Stage 472 / 473 family GF0.0')
+    out.append('completion (generic watch of the twin pair) seeded with every member whose stars are unrolled 0 … 3')
+    out.append('times, towers / spines of more than two `S` named as two; leaf state `sv = 0`.')
+    out.append(f'{d.n} states and {len(d.trip)} transitions indexed by first state; the common-term set ({len(d.reach)} pairs) is')
+    out.append(f'row-indexed in `C0Family.aut{tag}_rr`, so `reach` is left empty here. -/')
+    out.append(f'def aut{tag} : Aut where')
+    out.append(f'  sv := {d.sv}')
+    out.append('  trans := [')
+    for st, row in enumerate(d.rows):
+        sep = ',' if st < d.n - 1 else ''
+        body = ', '.join(f'({b}, {r})' for b, r in row)
+        out.append(f'    [{body}]{sep}  -- {st}')
+    out.append('  ]')
+    out.append('  reach := []')
+    out.append('')
+    out.append('end TreeAut')
+    out.append('')
+    out.append('namespace C0Family')
+    out.append('')
+    out.append(f'/-- The common-term set of `aut{tag}`, row-indexed (the closed pair set of the completion). -/')
+    out.append(f'def aut{tag}_rr : List (List Nat) := [')
+    rr = [sorted(b for (a, b) in d.reach if a == st) for st in range(d.n)]
+    for st, row in enumerate(rr):
+        sep = ',' if st < d.n - 1 else ''
+        out.append(f'    {_nats(row)}{sep}  -- {st}')
+    out.append('  ]')
+    for i, C in enumerate(d.colls):
+        out.append('')
+        out.append(f'/-- Star {i + 1} of `fam{tag}` (post-order): its least layer-closed collection of run-set pairs. -/')
+        out.append(f'def fam{tag}_C{i + 1} : List (List Nat × List Nat) := {_coll(C)}')
+    if tag in FIX:
+        out.append('')
+        out.append(f'/-- The fixed alternatives of family {tag}. -/')
+        out.append(f'def fix{tag} : List Term := [' + ', '.join(lean_term(P.parse(x)) for x in FIX[tag]) + ']')
+    out.append('')
+    out.append(f'/-- Census / known frontier pairs in family {tag} (side 1, side 2), spelled out. -/')
+    out.append(f'def census{tag} : List (Term × Term) := [')
+    rows_ = CENSUS_EXT[tag]
+    for i, x in enumerate(rows_):
+        t = P.parse(x)
+        sep = ',' if i < len(rows_) - 1 else ''
+        out.append(f'    ({lean_term(t)},')
+        out.append(f'     {lean_term(twin_swap(t))}){sep}')
+    out.append('  ]')
+    out.append('')
+    out.append('end C0Family')
+    out.append(ext_end(tag))
+    return '\n'.join(out)
+
+
+def ext_block_on_disk(tag):
+    text = open(OUT).read()
+    i, j = text.index(ext_begin(tag)), text.index(ext_end(tag))
+    return text[i:j + len(ext_end(tag))]
+
+
+def ext_splice(text, tag, block):
+    i, j = text.index(ext_begin(tag)), text.index(ext_end(tag))
+    return text[:i] + block + text[j + len(ext_end(tag)):]
+
+
+def ext_reparse(tag, text):
+    sv = int(re.search(r'sv := (\d+)', text).group(1))
+    tr = re.search(r'trans := (\[.*?\n  \])', text, re.S).group(1)
+    T = ast.literal_eval(re.sub(r'--[^\n]*', '', tr))
+    rr = re.search(r'def aut%s_rr : List \(List Nat\) := (\[.*?\n  \])' % tag, text, re.S).group(1)
+    rr = ast.literal_eval(re.sub(r'--[^\n]*', '', rr))
+    return sv, T, [(a, b) for a, row in enumerate(rr) for b in row]
+
+
+def ext_check(tag, d):
+    on_disk = ext_block_on_disk(tag)
+    same = on_disk == ext_emit(tag, d)
+    print('[%s] Lean file block matches the generator output:' % tag, same)
+    sv, T, Rr = ext_reparse(tag, on_disk)
+    nconf, bad = closedS(sv, T)
+    rbad = reachClosed(sv, T, Rr)
+    print('[%s] states %d transitions %d reach %d S-configurations %d incompatible %d reachClosed violations %d'
+          % (tag, len(T), sum(len(r) for r in T), len(Rr), nconf, bad, rbad))
+    e = ext_expr(tag)
+    runs = runs_fn(d.rows, d.sv)
+    Rs = set(d.reach)
+    mem = all(is_mem(e, P.parse(x), twin_swap(P.parse(x))) for x in CENSUS_EXT[tag])
+    sep = all(any((a, b) not in Rs for a in runs(P.parse(x)) for b in runs(twin_swap(P.parse(x))))
+              for x in CENSUS_EXT[tag])
+    big = list(dict.fromkeys(unroll(e, SEED_U + 3)))
+    sep_big = all(any((a, b) not in Rs for a in runs(t) for b in runs(u)) for t, u in big)
+    print('[%s] census pairs are members: %s, separated by direct runs: %s; %d members (stars unrolled 0 .. %d) '
+          'separated: %s; collections %s' % (tag, mem, sep, len(big), SEED_U + 3, sep_big, [len(C) for C in d.colls]))
+    return same and bad == 0 and rbad == 0 and mem and sep and sep_big
+
+
 def main(argv):
     d = build()
-    block = emit(d)
+    ds = {tag: ext_build(tag) for tag in EXT}
     if '--emit' in argv:
-        print(block)
+        print(emit(d))
+        for tag in EXT:
+            print(ext_emit(tag, ds[tag]))
         return 0
     if '--write' in argv:
-        new = splice(block)                     # read before the write truncates the file
+        new = splice(emit(d))                   # read before the write truncates the file
+        for tag in EXT:
+            new = ext_splice(new, tag, ext_emit(tag, ds[tag]))
         with open(OUT, 'w') as f:
             f.write(new)
         print('wrote', os.path.normpath(OUT))
-    return 0 if check(d) else 1
+    ok = check(d)
+    for tag in EXT:
+        ok = ext_check(tag, ds[tag]) and ok
+    return 0 if ok else 1
 
 
 if __name__ == '__main__':

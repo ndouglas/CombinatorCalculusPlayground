@@ -140,3 +140,67 @@ def test_control_rejected(d):
     q = min(G.runs_fn(d.rows, d.sv)(t))
     cert = P.Cert(d.sv, tuple(d.trip), tuple(d.reach), q, q, (), (), 'stage487', d.n)
     assert P.check(cert, t, t) is not True
+
+
+# --- the extended families P, T, H ------------------------------------------------------------------------------
+@pytest.fixture(scope='module')
+def ds():
+    return {tag: G.ext_build(tag) for tag in G.EXT}
+
+
+def test_ext_blocks_on_disk_match(ds):
+    for tag in G.EXT:
+        assert G.ext_block_on_disk(tag) == G.ext_emit(tag, ds[tag]), tag
+
+
+def test_ext_sizes(ds):
+    got = {tag: (d.n, len(d.trip), len(d.reach), [len(C) for C in d.colls]) for tag, d in ds.items()}
+    assert got == {'P': (224, 876, 2604, [2, 3, 2, 20, 60]), 'T': (293, 1569, 2047, [2, 2, 3, 24, 72]),
+                   'H': (80, 392, 606, [2, 2, 1, 2, 9])}
+
+
+def test_ext_reparsed_blocks_pass_lean_checks(ds):
+    for tag, d in ds.items():
+        sv, T, R = G.ext_reparse(tag, G.ext_emit(tag, d))
+        assert sv == 0 and sorted(R) == d.reach
+        nconf, bad = G.closedS(sv, T)
+        assert nconf > 0 and bad == 0, tag
+        assert G.reachClosed(sv, T, R) == 0, tag
+
+
+def test_ext_members_separated(ds):
+    for tag, d in ds.items():
+        runs = G.runs_fn(d.rows, d.sv)
+        Rs = set(d.reach)
+        for t, u in dict.fromkeys(G.unroll(G.ext_expr(tag), G.SEED_U + 2)):
+            assert G.is_mem(G.ext_expr(tag), t, u)
+            assert any((a, b) not in Rs for a in runs(t) for b in runs(u)), (tag, P.show(t))
+
+
+def test_ext_census(ds):
+    fr50 = {tag: G.CENSUS_EXT[tag][:G.N_CENSUS50_EXT[tag]] for tag in G.EXT}
+    assert sum(len(v) for v in fr50.values()) == 21 and G.N_CENSUS50 + 21 == 36
+    allc = [s for s, _ in G.CENSUS[:G.N_CENSUS50]] + [s for v in fr50.values() for s in v]
+    assert len(set(allc)) == 36
+    for tag, d in ds.items():
+        e = G.ext_expr(tag)
+        for s in G.CENSUS_EXT[tag]:
+            t = P.parse(s)
+            u = G.twin_swap(t)
+            assert t != u and G.is_mem(e, t, u), (tag, s)
+            runs = G.runs_fn(d.rows, d.sv)
+            Rs = set(d.reach)
+            q1, q2 = min((x, y) for x in runs(t) for y in runs(u) if (x, y) not in Rs)
+            cert = P.Cert(d.sv, tuple(d.trip), tuple(d.reach), q1, q2, (), (), 'stage487' + tag, d.n)
+            assert P.check(cert, t, u) is True, (tag, s)
+
+
+def test_ext_h_trailing_s_not_claimed(ds):
+    """R43's NP-lift pair S (S S S) (S (S (S z))) (S (S S)) S is not a family-H member (no trailing star in H)"""
+    t = P.parse('S (S S S) (S (S (S (S (S (S S) S) (S S S))))) (S (S S)) S')
+    assert not G.is_mem(G.ext_expr('H'), t, G.twin_swap(t))
+
+
+def test_lean_term_rendering():
+    assert G.lean_term(P.parse('S S (S S)')) == 'app (app S S) (app S S)'
+    assert G.lean_term(P.parse('S (S S) S')) == 'app (app S (app S S)) S'
