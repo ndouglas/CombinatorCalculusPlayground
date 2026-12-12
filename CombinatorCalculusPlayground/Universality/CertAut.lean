@@ -19,11 +19,13 @@
 --     M commuting with the transitions, and the M state accepts iff the H state is 4 (or the term is pure).
 -- * **Theorems.** `mval_csteps` (the M value is invariant under marked S steps, any number of holes),
 --   `certified_imp_Hacc : Certified C → Hacc C = true`, and for one-hole contexts `certified_imp_H` /
---   `H_reject_not_certified` (stated with the 39-state run `hrun`). R47's paper proof is confirmed; its only
---   imprecision is that (C) is a statement about the ω-product, which the kernel replaces by the 40-state algebra.
--- * **Corollaries** (`Certify.lean`): H-rejection ⇒ not certified; on contexts with an R₀ path to an R_Y-normal form,
+--   `H_reject_not_certified` (stated with the 39-state run `hrun`). R47's theorem is confirmed in the kernel by a
+--   different route (one finite S-algebra on the quotient M). The paper argument itself was re-derived without a gap
+--   by the R47 review, not by the kernel; the bridge `Hacc` = R47's `Acc` on multi-hole terms is [checked in Python].
+-- * **Corollaries** (`Certify.lean`): H-rejection ⇒ not certified; every R_Y-normal term with a hole is rejected
+--   (`ynormal_hole_rejected`, so `NfSep₀ C → Hacc C = false`); on contexts with an R₀ path to an R_Y-normal form,
 --   joinable ⇒ H accepts (Lemma 9); with C43 as a hypothesis, H-rejection ⇒ not joinable. H rejects the contexts of
---   all 97 known deep-equal pairs (`deq_f47`, `deq_fr50`), so they are kernel-proved non-certifiable; H rejects the
+--   all 97 known deep-equal pairs (`deq_f47`, `deq_fr50`; 67 distinct), so they are kernel-proved non-certifiable; H rejects the
 --   census `nf` rows and accepts the census `cert` rows of Stage 490.
 import CombinatorCalculusPlayground.Universality.Certify
 import CombinatorCalculusPlayground.Universality.SAlg
@@ -137,6 +139,16 @@ def rtrip : List (Nat × Nat × Nat) := [
   (22, 8, 21), (23, 10, 23), (24, 10, 24), (25, 8, 22), (26, 8, 27), (26, 10, 25), (27, 10, 32), (28, 8, 28),
   (29, 8, 29), (30, 10, 30), (31, 10, 31), (32, 8, 33), (33, 10, 36), (34, 10, 34), (35, 10, 35), (36, 8, 37),
   (37, 10, 38), (38, 10, 39)]
+
+/-- the 55 classes (M state, shape, has a hole) of R_Y-normal marked terms (shape: 0 hole, 1 `S`, 2 `S x`, 3 `S x y`, 4 other). -/
+def nfcls : List (Nat × Nat × Bool) := [
+  (0, 1, false), (1, 0, true), (1, 3, true), (2, 2, false), (3, 2, true), (3, 3, true), (4, 3, false), (5, 3, true),
+  (6, 2, false), (7, 2, false), (7, 3, false), (8, 2, true), (8, 3, true), (9, 3, false), (10, 3, false), (11, 2, false),
+  (12, 3, true), (13, 2, true), (13, 3, true), (14, 3, true), (15, 2, true), (15, 3, true), (16, 2, true), (16, 3, true),
+  (17, 3, true), (18, 3, true), (19, 3, true), (20, 2, true), (20, 3, true), (21, 2, true), (21, 3, true), (22, 2, true),
+  (22, 3, true), (23, 3, true), (24, 3, true), (25, 3, true), (26, 3, true), (27, 2, true), (27, 3, true), (28, 2, true),
+  (28, 3, true), (29, 2, true), (29, 3, true), (30, 3, true), (31, 3, true), (32, 3, true), (33, 2, true), (33, 3, true),
+  (34, 3, true), (35, 3, true), (36, 3, true), (37, 2, true), (37, 3, true), (38, 3, true), (39, 3, true)]
 
 /-- the contexts of the 47 f47 deep-equal pairs (file order; class: P1 19, P2 14, P4 14): `S S S (S (S (S Y))) (S (S S))` (P1); `S S S (S (S (S Y))) (S (S S)) S` (P1); `S (S S S (S (S (S Y))) (S (S S)))` (P1); `S S S (S (S (S (S Y)))) (S (S S))` (P1); `S S S (S (S (S Y))) (S (S (S S)))` (P1); `S S S S (S (S (S Y))) (S (S S))` (P1); `S S (S S) (S (S (S Y))) (S (S S))` (P1); `S (S S S) (S (S (S Y))) (S (S S))` (P1); `S S S (S (S (S Y))) (S (S S))` (P2); `S S S (S (S (S Y))) (S (S S))` (P4); `S S S (S (S Y)) (S (S S))` (P1); `S S S (S (S (S (S (S Y))))) (S (S S))` (P1); `S S S (S (S (S (S (S (S Y)))))) (S (S S))` (P1); `S S S (S (S (S (S (S (S (S Y))))))) (S (S S))` (P1); `S S S (S (S (S (S (S (S (S (S Y)))))))) (S (S S))` (P1); `S S (S S) (S (S Y)) (S (S S))` (P1); `S S (S S) (S (S (S (S Y)))) (S (S S))` (P1); `S S (S S) (S (S (S (S (S Y))))) (S (S S))` (P1); `S S (S S) (S (S (S (S (S (S Y)))))) (S (S S))` (P1); `S S (S S) (S (S (S (S (S (S (S Y))))))) (S (S S))` (P1); `S S (S S) (S (S (S (S (S (S (S (S Y)))))))) (S (S S))` (P1); `S S S (S (S Y)) (S (S S))` (P2); `S S S (S (S (S (S Y)))) (S (S S))` (P2); `S S S (S (S (S (S (S Y))))) (S (S S))` (P2); `S S S (S (S (S (S (S (S Y)))))) (S (S S))` (P2); `S S S (S (S (S (S (S (S (S Y))))))) (S (S S))` (P2); `S S S (S (S (S (S (S (S (S (S Y)))))))) (S (S S))` (P2); `S S (S S) (S (S Y)) (S (S S))` (P2); `S S (S S) (S (S (S Y))) (S (S S))` (P2); `S S (S S) (S (S (S (S Y)))) (S (S S))` (P2); `S S (S S) (S (S (S (S (S Y))))) (S (S S))` (P2); `S S (S S) (S (S (S (S (S (S Y)))))) (S (S S))` (P2); `S S (S S) (S (S (S (S (S (S (S Y))))))) (S (S S))` (P2); `S S (S S) (S (S (S (S (S (S (S (S Y)))))))) (S (S S))` (P2); `S S S (S (S Y)) (S (S S))` (P4); `S S S (S (S (S (S Y)))) (S (S S))` (P4); `S S S (S (S (S (S (S Y))))) (S (S S))` (P4); `S S S (S (S (S (S (S (S Y)))))) (S (S S))` (P4); `S S S (S (S (S (S (S (S (S Y))))))) (S (S S))` (P4); `S S S (S (S (S (S (S (S (S (S Y)))))))) (S (S S))` (P4); `S S (S S) (S (S Y)) (S (S S))` (P4); `S S (S S) (S (S (S Y))) (S (S S))` (P4); `S S (S S) (S (S (S (S Y)))) (S (S S))` (P4); `S S (S S) (S (S (S (S (S Y))))) (S (S S))` (P4); `S S (S S) (S (S (S (S (S (S Y)))))) (S (S S))` (P4); `S S (S S) (S (S (S (S (S (S (S Y))))))) (S (S S))` (P4); `S S (S S) (S (S (S (S (S (S (S (S Y)))))))) (S (S S))` (P4). -/
 def deq_f47 : List Ctx := [
@@ -451,11 +463,122 @@ theorem certified_imp_H {C : Ctx} (h1 : holes C = 1) (h : Certified C) : hrun C 
 theorem H_reject_not_certified {C : Ctx} (h1 : holes C = 1) (h : hrun C ≠ 4) : ¬ Certified C :=
   fun hc => h (certified_imp_H h1 hc)
 
+-- ## R_Y-normal terms with a hole are rejected
+
+def shpApp (s : Nat) : Nat := if s = 1 then 2 else if s = 2 then 3 else 4
+
+/-- the shape of a marked term: 0 hole, 1 `S`, 2 `S x`, 3 `S x y`, 4 other. -/
+def shp : Ctx → Nat
+  | .hole => 0
+  | .S => 1
+  | .app f _ => shpApp (shp f)
+
+theorem shp_app (f x : Ctx) : shp (.app f x) = shpApp (shp f) := rfl
+
+theorem shpApp_cases (s : Nat) : (shpApp s = 2 ∧ s = 1) ∨ (shpApp s = 3 ∧ s = 2) ∨ shpApp s = 4 := by
+  unfold shpApp
+  by_cases h1 : s = 1
+  · exact Or.inl ⟨by simp [h1], h1⟩
+  · by_cases h2 : s = 2
+    · exact Or.inr (Or.inl ⟨by simp [h2], h2⟩)
+    · exact Or.inr (Or.inr (by simp [h1, h2]))
+
+theorem shp_eq_one : ∀ {g : Ctx}, shp g = 1 → g = .S
+  | .hole, h => by simp [shp] at h
+  | .S, _ => rfl
+  | .app g _, h => by
+    simp only [shp] at h
+    rcases shpApp_cases (shp g) with ⟨e, _⟩ | ⟨e, _⟩ | e <;> rw [e] at h <;> simp at h
+
+theorem shp_eq_two : ∀ {g : Ctx}, shp g = 2 → ∃ z, g = .app .S z
+  | .hole, h => by simp [shp] at h
+  | .S, h => by simp [shp] at h
+  | .app g z, h => by
+    simp only [shp] at h
+    rcases shpApp_cases (shp g) with ⟨_, e⟩ | ⟨e, _⟩ | e
+    · exact ⟨z, by rw [shp_eq_one e]⟩
+    · rw [e] at h; simp at h
+    · rw [e] at h; simp at h
+
+theorem shp_ne_zero {f : Ctx} (h : isHole f = false) : shp f ≠ 0 := by
+  match f with
+  | .hole => simp [isHole] at h
+  | .S => simp [shp]
+  | .app g _ =>
+    simp only [shp]
+    rcases shpApp_cases (shp g) with ⟨e, _⟩ | ⟨e, _⟩ | e <;> rw [e] <;> decide
+
+theorem shp_ne_three {f : Ctx} (h : isS2 f = false) : shp f ≠ 3 := by
+  match f with
+  | .hole => simp [shp]
+  | .S => simp [shp]
+  | .app g y =>
+    simp only [shp]
+    rcases shpApp_cases (shp g) with ⟨e, _⟩ | ⟨_, e⟩ | e
+    · rw [e]; decide
+    · obtain ⟨z, rfl⟩ := shp_eq_two e
+      simp [isS2] at h
+    · rw [e]; decide
+
+/-- the R_Y-normal classes are closed under application (function shape not 0 or 3) and every holed class is
+rejected. -/
+def nfclsCheck : Bool :=
+  nfcls.contains (1, 0, true) && nfcls.contains (0, 1, false) &&
+  (nfcls.all fun p => nfcls.all fun q =>
+    p.2.1 == 0 || p.2.1 == 3 || nfcls.contains (M.d p.1 q.1, shpApp p.2.1, p.2.2 || q.2.2)) &&
+  (nfcls.all fun p => !p.2.2 || !macc p.1)
+
+theorem nfclsCheck_eq : nfclsCheck = true := by decide +kernel
+
+theorem nfcls_mem : ∀ {D : Ctx}, ynormal D = true → (mval D, shp D, hasHole D) ∈ nfcls
+  | .hole, _ => by
+    have h := nfclsCheck_eq
+    simp only [nfclsCheck, Bool.and_eq_true, List.contains_iff_mem] at h
+    exact h.1.1.1
+  | .S, _ => by
+    have h := nfclsCheck_eq
+    simp only [nfclsCheck, Bool.and_eq_true, List.contains_iff_mem] at h
+    exact h.1.1.2
+  | .app f x, hD => by
+    simp only [ynormal, Bool.and_eq_true, Bool.not_eq_true'] at hD
+    have hf := nfcls_mem hD.1.2
+    have hx := nfcls_mem hD.2
+    have h := nfclsCheck_eq
+    simp only [nfclsCheck, Bool.and_eq_true, List.all_eq_true] at h
+    have := h.1.2 _ hf _ hx
+    have h0 := shp_ne_zero hD.1.1.1
+    have h3 := shp_ne_three hD.1.1.2
+    have e0 : (shp f == 0) = false := beq_false_of_ne h0
+    have e3 : (shp f == 3) = false := beq_false_of_ne h3
+    rw [e0, e3, Bool.false_or, Bool.false_or, List.contains_iff_mem] at this
+    simp only [mval, shp_app, hasHole]
+    exact this
+
+/-- **An R_Y-normal marked term with a hole is H-rejected** [kernel] (55 classes, 46 with a hole, none accepted). -/
+theorem ynormal_hole_rejected {D : Ctx} (hD : ynormal D = true) (hh : hasHole D = true) : Hacc D = false := by
+  have h := nfclsCheck_eq
+  simp only [nfclsCheck, Bool.and_eq_true, List.all_eq_true] at h
+  have := h.2 _ (nfcls_mem hD)
+  simp only [hh, Bool.not_true, Bool.false_or, Bool.not_eq_true'] at this
+  exact this
+
+/-- **H subsumes Lemma 9's separation certificate** [kernel]: `NfSep₀ C` (an R₀ path to an R_Y-normal reduct with a
+hole) implies that H rejects `C`. -/
+theorem nfSep₀_rejected {C : Ctx} (h : NfSep₀ C) : Hacc C = false :=
+  let ⟨_, hs, hD, hh⟩ := h; (Hacc_csteps hs) ▸ ynormal_hole_rejected hD hh
+
+/-- on the normalising stratum H is exactly "the normal form has no hole" [kernel]. -/
+theorem Hacc_of_ynormal {C D : Ctx} (hs : CSteps C D) (hD : ynormal D = true) : Hacc C = !hasHole D := by
+  rw [← Hacc_csteps hs]
+  cases hh : hasHole D with
+  | true => exact ynormal_hole_rejected hD hh
+  | false => exact Hacc_of_ah (ah_of_hasHole_false hh)
+
 -- ## Corollaries with Certify.lean
 
 /-- On contexts with an R₀ path to an R_Y-normal form, **joinable ⇒ H accepts**, for any two distinct normal fillers
-of the shape `S a b` (via Lemma 9, `nf_not_joinable₀`; on this stratum `Hacc C = false` is equivalent to `C` having a
-hole, so H adds no information there beyond being a uniform test). -/
+of the shape `S a b` (via Lemma 9, `nf_not_joinable₀`). On this stratum H adds no information beyond being a
+uniform test: `Hacc C = !hasHole D` (`Hacc_of_ynormal`). -/
 theorem joinable_imp_Hacc {τ₁ τ₂ : Term} (hS₁ : IsS2 τ₁) (hS₂ : IsS2 τ₂) (hn₁ : NormalForm τ₁)
     (hn₂ : NormalForm τ₂) (hne : τ₁ ≠ τ₂) {C D : Ctx} (hs : CSteps C D) (hD : ynormal D = true)
     (hj : Joinable (fill C τ₁) (fill C τ₂)) : Hacc C = true := by
@@ -479,7 +602,7 @@ theorem deq_f47_reject : (deq_f47.all fun C => holes C == 1 && hrun C != 4 && !H
 theorem deq_fr50_reject : (deq_fr50.all fun C => holes C == 1 && hrun C != 4 && !Hacc C) = true := by
   decide +kernel
 
-/-- **The contexts of all 97 known deep-equal pairs are not certified** [kernel] (H rejects each). -/
+/-- **The contexts of all 97 known deep-equal pairs are not certified** [kernel] (H rejects each; 67 distinct contexts; that these are the pairs' contexts is checked in Python by the generator). -/
 theorem deq_not_certified : ∀ C ∈ deq_f47 ++ deq_fr50, ¬ Certified C := by
   intro C hC
   have h : (holes C == 1 && hrun C != 4 && !Hacc C) = true := by
@@ -489,10 +612,18 @@ theorem deq_not_certified : ∀ C ∈ deq_f47 ++ deq_fr50, ¬ Certified C := by
   simp only [Bool.and_eq_true, Bool.not_eq_true'] at h
   exact Hacc_false_not_certified h.2
 
-/-- H on the Stage 490 census rows: every `nf` row is rejected, every `cert` row accepted (the latter is implied by
-`certified_imp_Hacc` and `p*_cert_joinable`; the former is consistent with the `nf` rows' kernel non-certification). -/
-theorem census_nf_reject :
-    ((p1_nf ++ p2_nf ++ p3_nf ++ p4_nf).all fun r => !Hacc r.2) = true := by decide +kernel
+/-- H on the Stage 490 census rows: every `nf` row is rejected — a consequence of `nfSep₀_rejected` and the rows'
+kernel `NfSep₀` checks — and every `cert` row is accepted (implied by `certified_imp_Hacc` and `p*_cert_check`; kept as a
+direct check). -/
+theorem census_nf_reject : ∀ r ∈ p1_nf ++ p2_nf ++ p3_nf ++ p4_nf, Hacc r.2 = false := by
+  intro r hr
+  apply nfSep₀_rejected
+  simp only [List.mem_append] at hr
+  rcases hr with ((h | h) | h) | h
+  · exact nfCheck₀_sound r.1 r.2 (List.all_eq_true.1 p1_nf_check₀ r h)
+  · exact nfCheck₀_sound r.1 r.2 (List.all_eq_true.1 p2_nf_check₀ r h)
+  · exact nfCheck₀_sound r.1 r.2 (List.all_eq_true.1 p3_nf_check₀ r h)
+  · exact nfCheck₀_sound r.1 r.2 (List.all_eq_true.1 p4_nf_check₀ r h)
 theorem census_cert_accept :
     ((p1_cert ++ p2_cert ++ p3_cert ++ p4_cert).all fun r => Hacc r.2) = true := by decide +kernel
 

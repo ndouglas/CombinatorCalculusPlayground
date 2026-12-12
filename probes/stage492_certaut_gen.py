@@ -20,7 +20,8 @@
 # checks A-D on the 34-state omega-product are what makes (sigma, W) an S-algebra; here the kernel checks the
 # resulting algebra itself, so no occurrence bookkeeping is needed in Lean.
 #
-# Also emitted: the contexts of the 97 known deep-equal pairs (f47: 47 pairs from probes/prototypes/stage486/f47.txt,
+# Also emitted: the 55 classes (M state, shape, has a hole) of R_Y-normal marked terms (Lean proves every holed one
+# is rejected), and the contexts of the 97 known deep-equal pairs (f47: 47 pairs from probes/prototypes/stage486/f47.txt,
 # embedded below; fr50: the 50 R43 census frontier pairs, stage488_c0gen2.CENSUS50, side 2 the P1 twin swap). Each
 # pair is C[tau1] / C[tau2] with C the one-hole context at the LCA of the differences and {tau1, tau2} a twin pair of
 # P1-P4 (Twins.lean).
@@ -392,7 +393,26 @@ def build():
                         R.add(x)
                         ch = True
     b.rtrip = [(q, s, pi(q, s)) for q, s in sorted(R)]
+    # R_Y-normal (ynormal) marked terms: classes (M value, shape, has a hole); shape 0 hole, 1 S, 2 S x, 3 S x y,
+    # 4 other. Function positions with shape 0 (applied hole) or 3 (S redex) are excluded.
+    NF = {(1, 0, True), (0, 1, False)}
+    ch = True
+    while ch:
+        ch = False
+        for p in sorted(NF):
+            if p[1] in (0, 3):
+                continue
+            for q in sorted(NF):
+                x = (T[p[0]][q[0]], shp_app(p[1]), p[2] or q[2])
+                if x not in NF:
+                    NF.add(x)
+                    ch = True
+    b.nfcls = sorted(NF)
     return b
+
+
+def shp_app(s):
+    return {1: 2, 2: 3}.get(s, 4)
 
 
 # --- the 97 deep-equal pair contexts --------------------------------------------------------------------------------
@@ -478,6 +498,12 @@ def emit(b, deq):
     trs = ['(%d, %d, %d)' % t for t in b.rtrip]
     out.append('def rtrip : List (Nat × Nat × Nat) := [')
     out.append(',\n'.join('  ' + ', '.join(trs[i:i + 8]) for i in range(0, len(trs), 8)) + ']')
+    out.append('')
+    out.append('/-- the %d classes (M state, shape, has a hole) of R_Y-normal marked terms (shape: 0 hole, 1 `S`, 2 `S x`, '
+               '3 `S x y`, 4 other). -/' % len(b.nfcls))
+    ncs = ['(%d, %d, %s)' % (m, s, 'true' if h else 'false') for m, s, h in b.nfcls]
+    out.append('def nfcls : List (Nat × Nat × Bool) := [')
+    out.append(',\n'.join('  ' + ', '.join(ncs[i:i + 8]) for i in range(0, len(ncs), 8)) + ']')
     out.append('')
     for src in ('f47', 'fr50'):
         rows = [(k, c) for s, k, c in deq if s == src]

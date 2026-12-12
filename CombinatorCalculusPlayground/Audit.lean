@@ -3105,7 +3105,30 @@ import CombinatorCalculusPlayground.Universality.CertAut
 #guard_msgs in #print axioms CertAut.deq_fr50_reject
 /-- info: 'CertAut.deq_not_certified' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms CertAut.deq_not_certified
-/-- info: 'CertAut.census_nf_reject' depends on axioms: [propext] -/
+/-- info: 'CertAut.census_nf_reject' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms CertAut.census_nf_reject
 /-- info: 'CertAut.census_cert_accept' depends on axioms: [propext] -/
 #guard_msgs in #print axioms CertAut.census_cert_accept
+-- Stage 492 review I1: R_Y-normal terms with a hole are H-rejected (55-class closure)
+/-- info: 'CertAut.shp_app' does not depend on any axioms -/
+#guard_msgs in #print axioms CertAut.shp_app
+/-- info: 'CertAut.shpApp_cases' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CertAut.shpApp_cases
+/-- info: 'CertAut.shp_eq_one' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CertAut.shp_eq_one
+/-- info: 'CertAut.shp_eq_two' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CertAut.shp_eq_two
+/-- info: 'CertAut.shp_ne_zero' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CertAut.shp_ne_zero
+/-- info: 'CertAut.shp_ne_three' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CertAut.shp_ne_three
+/-- info: 'CertAut.nfclsCheck_eq' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CertAut.nfclsCheck_eq
+/-- info: 'CertAut.nfcls_mem' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CertAut.nfcls_mem
+/-- info: 'CertAut.ynormal_hole_rejected' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CertAut.ynormal_hole_rejected
+/-- info: 'CertAut.nfSep₀_rejected' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CertAut.nfSep₀_rejected
+/-- info: 'CertAut.Hacc_of_ynormal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CertAut.Hacc_of_ynormal

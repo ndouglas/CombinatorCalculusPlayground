@@ -10695,3 +10695,7 @@ separation stands; `stage425_pairs16w40_4m.out`).
   rejected, cert rows accepted; `joinable_imp_Hacc` (normalising stratum); `not_joinable_of_C43` (C43 as hypothesis).
 - Build 23 s incremental, peak 926 MB; 34 Audit pins; generator tests 8 (+ stage485/487/488: 50 pass). Notes §85.
 - Not done: C45; the twin rule; Hacc = Acc as a kernel theorem.
+- Review (APPROVE, no blocking): added `ynormal_hole_rejected` [kernel] (55-class closure; every R_Y-normal term with a
+  hole is rejected), `nfSep₀_rejected`, `Hacc_of_ynormal`; `census_nf_reject` now derived; wording: R47's theorem is
+  confirmed by a different route, not its paper argument; provenance digests in tests; 67 distinct deep-equal contexts;
+  multi-hole Acc test up to 8 holes. 45 Audit pins.
