@@ -10667,3 +10667,16 @@ separation stands; `stage425_pairs16w40_4m.out`).
   contexts says only "not joinable, not certified"; a hole-free R_Y-normal form needs the twin rule); STATUS wording
   for the twin-rule form of Lemma 2 fixed; P2–P4 nf rows are complete populations (3 per class, same contexts);
   sampling scripts in untracked `probes/prototypes/stage490/`.
+
+## 2026-12-12 — Stage 491 (docs, R47): certifiability learned as a 39-state tree automaton
+
+- Learning: tree L* on one-hole {S,Y} terms closes at 4, 5, 8, 27, 39, 39, 39, 39 states (B = 1..8); B = 5-8 isomorphic
+  (8 sort-0 + 31 sort-1); 39 pairwise definitively distinguished rows give a lower bound (one-hole terms; 40 with a sink).
+- Theorem [paper + finite checks]: certifiable => H accepts (Acc invariant under S-steps; checks A, B, C on the 34-state
+  omega-product, D; omega = any pure term in state 10). So every H-rejected row is proved non-certifiable (30,710 census,
+  830 slot, 97 deep-equal, 11,951 validation budget rows). C45 (H accepts => certifiable) registered; evidence is the
+  `n` rows only (993 k + 46 k + 263 k, 0 counterexamples); all 31 leftover grid cells certified by a head certifier.
+- Probes: 9,408 tower grids, no staircase; cross-join search <= 11 leaves, 0 cross-joins (326,704 + 118,414 candidates).
+- Review: no blocking findings; 4 important + 7 minor applied ("held-out" scope, "W" is a construction, state 10 not
+  absorbing, proof simplified). Nothing [kernel]. Notes §84.
+- Next: Stage 492 — kernel HAut.lean (H.reject -> not Certified); C45 attack.
