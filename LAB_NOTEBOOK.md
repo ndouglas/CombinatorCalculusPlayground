@@ -10578,3 +10578,16 @@ separation stands; `stage425_pairs16w40_4m.out`).
   R44's measurement for n <= 8 only. Generator `probes/stage485_pqgen.py` + 12 tests. Elaboration ~2 s (≈ 4 s wall),
   < 0.8 GB. Review (approve-with-fixes) applied. Notes §78.
 
+
+## 2026-12-12 — Stage 486 (docs, R45): the C40' pipeline and the full <= 17-leaf slice
+
+- `c40p`: one pipeline (state, lazy signature adaptive b, replayed joins, Sig_GF0h); every test set decided, 0 budget
+  (R43 leftovers, R35 random, census + known 97, (P Q)^n n <= 8, 8-class group). 230,258 paths re-verified; 92 certificates
+  accepted by three checkers, 0 controls accepted.
+- Full slice: all 48,760,367 terms <= 17 leaves; 1,098,970,533,871,605 pairs with a 17-leaf side decided, 0 undecided
+  (state 863.4 T, s3 hash 235.6 T, joined 218.4 M, via <= 16 members 762.1 M, base hash 10.68 G, C40' on 205,528 class
+  pairs: 923,234 separated at b <= 7, 132,765 joined). 0 partial s3, 0 alarms; no pair reached Sig_GF0h; no deep-equal pair.
+  s3 / base separations are hash-inferred, <= 16-member ones are transferred (labelled).
+- Sig_GF0h alone on 364 b >= 4 pairs: 345 separated, 19 at the 600 s cap; arms complementary.
+- Review: no blocking findings; 2 important + 6 minor applied (labels; stale (P Q)^n text after Stage 485). Nothing [kernel]. Notes §79.
+- Next: Stage 487 — 18-leaf slice, C40' registration.
