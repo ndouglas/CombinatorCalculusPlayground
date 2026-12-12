@@ -516,7 +516,7 @@ theorem keep_T (x : Tm) (o j : Nat) : (x.map (labT o)).map (keepAt j) = if j = o
   · subst j; exact map_id' (fun b => by cases b <;> simp [labT, keepAt]) x
   · rename_i hj
     have hne : decide (o = j) = false := decide_eq_false (Ne.symm hj)
-    exact map_congr (fun b => by cases b <;> simp only [Function.comp, labT, keepAt, hne, if_true, if_false] <;> rfl) x
+    exact map_congr (fun b => by cases b <;> simp only [Function.comp, labT, keepAt, hne, if_true] <;> rfl) x
 
 theorem inst_ph {s : Nat} {x : Tm} (hs : srun x = s) : Inst B (ph s) (zY x) :=
   inst_lit0 (zY_pure x) (by rw [h_zY, hs])

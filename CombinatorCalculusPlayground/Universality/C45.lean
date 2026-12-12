@@ -263,4 +263,213 @@ theorem certified_of_H {C : Ctx} (h1 : CertAut.holes C = 1) (h4 : CertAut.hrun C
 theorem certified_iff_H {C : Ctx} (h1 : CertAut.holes C = 1) : Certified C ↔ CertAut.hrun C = 4 :=
   ⟨CertAut.certified_imp_H h1, certified_of_H h1⟩
 
+-- ## Any number of holes: label, keep one hole as `Y`, the others as `Z`, combine
+
+/-- label the holes `o, o + 1, …` from left to right. -/
+def labC : Ctx → Nat → Lab
+  | .hole, o => .c (some o)
+  | .S, _ => .S
+  | .app f x, o => .app (labC f o) (labC x (o + CertAut.holes f))
+
+/-- every hole becomes the inert constant `Z`. -/
+def zC : Ctx → Tm
+  | .hole => Z
+  | .S => .S
+  | .app f x => .app (zC f) (zC x)
+
+/-- the H states `H(C^o)` of the hole occurrences `o` (the others in state 10). -/
+def hqs : Ctx → List Nat
+  | .hole => [1]
+  | .S => []
+  | .app f x => (hqs f).map (fun q => hd q (CertAut.srun x)) ++ (hqs x).map (fun q => hd (CertAut.srun f) q)
+
+theorem labC_erase : ∀ (C : Ctx) (o : Nat), (labC C o).map Option.isSome = emb C
+  | .hole, _ => rfl
+  | .S, _ => rfl
+  | .app f x, o => by simp only [labC, GT.map, emb, labC_erase f, labC_erase x]
+
+theorem countY_zC : ∀ C : Ctx, countY (zC C) = 0
+  | .hole => rfl
+  | .S => rfl
+  | .app f x => by simp only [zC, countY, countY_zC f, countY_zC x]
+
+theorem h_zC : ∀ C : Ctx, h (zC C) = CertAut.srun C
+  | .hole => rfl
+  | .S => rfl
+  | .app f x => by simp only [zC, h, CertAut.srun, h_zC f, h_zC x]
+
+theorem labC_lt : ∀ (C : Ctx) (o j : Nat), j < o → (labC C o).map (keepAt j) = zC C
+  | .hole, o, j, hj => by simp [labC, GT.map, keepAt, zC, Nat.ne_of_gt hj]
+  | .S, _, _, _ => rfl
+  | .app f x, o, j, hj => by
+    simp only [labC, GT.map, zC, labC_lt f o j hj, labC_lt x (o + CertAut.holes f) j (by omega)]
+
+theorem labC_ge : ∀ (C : Ctx) (o j : Nat), o + CertAut.holes C ≤ j → (labC C o).map (keepAt j) = zC C
+  | .hole, o, j, hj => by
+    have : o ≠ j := by simp only [CertAut.holes] at hj; omega
+    simp [labC, GT.map, keepAt, zC, this]
+  | .S, _, _, _ => rfl
+  | .app f x, o, j, hj => by
+    simp only [CertAut.holes] at hj
+    simp only [labC, GT.map, zC, labC_ge f o j (by omega), labC_ge x (o + CertAut.holes f) j (by omega)]
+
+theorem labC_in : ∀ (C : Ctx) (o j : Nat), o ≤ j → j < o + CertAut.holes C →
+    countY ((labC C o).map (keepAt j)) = 1 ∧ h ((labC C o).map (keepAt j)) ∈ hqs C
+  | .hole, o, j, h₁, h₂ => by
+    simp only [CertAut.holes] at h₂
+    obtain rfl : j = o := by omega
+    simp [labC, GT.map, keepAt, countY, h, hqs]
+  | .S, _, _, h₁, h₂ => by simp only [CertAut.holes] at h₂; omega
+  | .app f x, o, j, h₁, h₂ => by
+    simp only [CertAut.holes] at h₂
+    simp only [labC, GT.map, countY, h, hqs, List.mem_append, List.mem_map]
+    by_cases hj : j < o + CertAut.holes f
+    · have ⟨c1, hq⟩ := labC_in f o j h₁ hj
+      rw [labC_lt x _ j hj, countY_zC, h_zC]
+      exact ⟨by omega, Or.inl ⟨_, hq, rfl⟩⟩
+    · have ⟨c1, hq⟩ := labC_in x (o + CertAut.holes f) j (by omega) (by omega)
+      rw [labC_ge f o j (by omega), countY_zC, h_zC]
+      exact ⟨by omega, Or.inr ⟨_, hq, rfl⟩⟩
+
+theorem labC_labels : ∀ (C : Ctx) (o : Nat),
+    AllC (fun a => ∀ i, a = some i → o ≤ i ∧ i < o + CertAut.holes C) (labC C o)
+  | .hole, o => by
+    intro i hi
+    simp only [Option.some.injEq] at hi
+    subst hi; exact ⟨Nat.le_refl _, by simp [CertAut.holes]⟩
+  | .S, _ => trivial
+  | .app f x, o => by
+    simp only [labC, CertAut.holes]
+    exact ⟨allC_mono (fun a ha i hi => by have := ha i hi; exact ⟨by omega, by omega⟩) (labC_labels f o),
+      allC_mono (fun a ha i hi => by have := ha i hi; exact ⟨by omega, by omega⟩)
+        (labC_labels x (o + CertAut.holes f))⟩
+
+-- ### The bridge from M's acceptance to the kept holes
+
+/-- bit `q` of row `m` of `rmask`. -/
+def rbit (m q : Nat) : Bool := (rmask.getD m 0 >>> q) % 2 == 1
+
+/-- `msig` is the ω-state of the M states: a morphism to H's sort-0 table. -/
+def msigOK : Bool :=
+  msig.getD 0 0 == 0 && msig.getD 1 0 == 10 &&
+  (List.range 40).all fun a => (List.range 40).all fun b =>
+    msig.getD (CertAut.M.d a b) 0 == hd (msig.getD a 0) (msig.getD b 0)
+
+theorem msigOK_eq : msigOK = true := by decide +kernel
+
+/-- `rmask` is closed under the transitions (row `a`). -/
+def rmaskRow (a : Nat) : Bool :=
+  (List.range 40).all fun b => (List.range 64).all fun q =>
+    (!rbit a q || rbit (CertAut.M.d a b) (hd q (msig.getD b 0))) &&
+    (!rbit a q || rbit (CertAut.M.d b a) (hd (msig.getD b 0) q))
+
+def rmaskRows (lo hi : Nat) : Bool := (List.range (hi - lo)).all fun i => rmaskRow (lo + i)
+
+theorem rmask_0 : rmaskRows 0 10 = true := by decide +kernel
+theorem rmask_1 : rmaskRows 10 20 = true := by decide +kernel
+theorem rmask_2 : rmaskRows 20 30 = true := by decide +kernel
+theorem rmask_3 : rmaskRows 30 40 = true := by decide +kernel
+
+/-- on the reachable (M state, H(t^o)) pairs, an accepting M state has every kept hole in state 4. -/
+def rmaskAcc : Bool :=
+  rbit 1 1 && (List.range 40).all fun m => !CertAut.macc m || (List.range 64).all fun q => !rbit m q || q == 4
+
+theorem rmaskAcc_eq : rmaskAcc = true := by decide +kernel
+
+theorem rmaskRow_of {a : Nat} (ha : a < 40) : rmaskRow a = true := by
+  have key : ∀ lo hi, rmaskRows lo hi = true → lo ≤ a → a < hi → rmaskRow a = true := by
+    intro lo hi h h₁ h₂
+    simp only [rmaskRows, List.all_eq_true, List.mem_range] at h
+    have := h (a - lo) (by omega)
+    rwa [show lo + (a - lo) = a by omega] at this
+  by_cases h1 : a < 10
+  · exact key 0 10 rmask_0 (Nat.zero_le _) h1
+  by_cases h2 : a < 20
+  · exact key 10 20 rmask_1 (by omega) h2
+  by_cases h3 : a < 30
+  · exact key 20 30 rmask_2 (by omega) h3
+  · exact key 30 40 rmask_3 (by omega) ha
+
+theorem hd_lt (a b : Nat) : hd a b < 64 := Nat.mod_lt _ (by decide)
+
+/-- **the M-bridge invariant**: `msig` gives the ω-state, and every kept-hole state is recorded in `rmask`. -/
+theorem mval_inv : ∀ C : Ctx, msig.getD (CertAut.mval C) 0 = CertAut.srun C ∧
+    ∀ q ∈ hqs C, q < 64 ∧ rbit (CertAut.mval C) q = true
+  | .S => ⟨rfl, fun q hq => by simp [hqs] at hq⟩
+  | .hole => ⟨rfl, fun q hq => by
+      simp only [hqs, List.mem_cons, List.not_mem_nil, or_false] at hq
+      subst hq; exact ⟨by decide, by decide⟩⟩
+  | .app f x => by
+    have ⟨sf, qf⟩ := mval_inv f
+    have ⟨sx, qx⟩ := mval_inv x
+    have hm := msigOK_eq
+    simp only [msigOK, Bool.and_eq_true, beq_iff_eq, List.all_eq_true, List.mem_range] at hm
+    refine ⟨?_, ?_⟩
+    · simp only [CertAut.mval, CertAut.srun]
+      rw [hm.2 _ (CertAut.mval_lt f) _ (CertAut.mval_lt x), sf, sx]
+    · intro q hq
+      simp only [hqs, List.mem_append, List.mem_map] at hq
+      rcases hq with ⟨q', hq', rfl⟩ | ⟨q', hq', rfl⟩
+      · refine ⟨hd_lt _ _, ?_⟩
+        have hr := rmaskRow_of (CertAut.mval_lt f)
+        simp only [rmaskRow, List.all_eq_true, List.mem_range, Bool.and_eq_true, Bool.or_eq_true,
+          Bool.not_eq_true'] at hr
+        have := (hr _ (CertAut.mval_lt x) _ (qf q' hq').1).1
+        rw [sx] at this
+        simp only [CertAut.mval]
+        rcases this with h | h
+        · rw [(qf q' hq').2] at h; cases h
+        · exact h
+      · refine ⟨hd_lt _ _, ?_⟩
+        have hr := rmaskRow_of (CertAut.mval_lt x)
+        simp only [rmaskRow, List.all_eq_true, List.mem_range, Bool.and_eq_true, Bool.or_eq_true,
+          Bool.not_eq_true'] at hr
+        have := (hr _ (CertAut.mval_lt f) _ (qx q' hq').1).2
+        rw [sf] at this
+        simp only [CertAut.mval]
+        rcases this with h | h
+        · rw [(qx q' hq').2] at h; cases h
+        · exact h
+
+/-- an accepted marked term has every kept hole in H state 4. -/
+theorem hqs_four {C : Ctx} (hC : CertAut.Hacc C = true) : ∀ q ∈ hqs C, q = 4 := by
+  intro q hq
+  have ⟨hq64, hb⟩ := (mval_inv C).2 q hq
+  have ha := rmaskAcc_eq
+  simp only [rmaskAcc, Bool.and_eq_true, List.all_eq_true, List.mem_range, Bool.or_eq_true,
+    Bool.not_eq_true', beq_iff_eq] at ha
+  rcases ha.2 _ (CertAut.mval_lt C) with h | h
+  · simp only [CertAut.Hacc] at hC; rw [hC] at h; cases h
+  · rcases h q hq64 with h' | h'
+    · rw [hb] at h'; cases h'
+    · exact h'
+
+/-- **C45, any number of holes** [kernel]: an H-accepted marked context is certified. -/
+theorem certified_of_Hacc {C : Ctx} (hC : CertAut.Hacc C = true) : Certified C := by
+  have hi : ∀ i < CertAut.holes C, CertP (keepAt i) (labC C 0) := by
+    intro i hi
+    have ⟨h1, hq⟩ := labC_in C 0 i (Nat.zero_le _) (by omega)
+    have hc := cert_of_h4 h1 (hqs_four hC _ hq)
+    exact (CertP.of_map hc).mono (fun a ha => ha)
+  have hl : AllC (fun a => ∀ i, a = some i → i < CertAut.holes C) (labC C 0) :=
+    allC_mono (fun a ha i hi => by have := ha i hi; omega) (labC_labels C 0)
+  have hc := cert_of_isSome (certP_isSome_of_each hi hl)
+  rw [labC_erase] at hc
+  exact certified_of_cert_emb hc
+
+/-- **Certified ⟺ H accepts** [kernel] (R47's invariance theorem + R48's C45), any number of holes. -/
+theorem certified_iff_Hacc {C : Ctx} : Certified C ↔ CertAut.Hacc C = true :=
+  ⟨CertAut.certified_imp_Hacc, certified_of_Hacc⟩
+
+/-- **Certifiability is decidable** [kernel], by H's 40-state multi-hole quotient. -/
+instance decCertified : DecidablePred Certified := fun _ => decidable_of_iff _ certified_iff_Hacc.symm
+
+-- ## Examples (decided by the instance)
+
+/-- `S Y` is not certified (no step applies the hole); `S Y Y S ⟶ Y S (Y S)` is; `Y S Y S` is not (the second hole
+is an argument of the inert head `Y`). -/
+example : ¬ Certified (.app .S .hole) := by decide
+example : Certified (.app (.app (.app .S .hole) .hole) .S) := by decide
+example : ¬ Certified (.app (.app (.app .hole .S) .hole) .S) := by decide
+
 end C45

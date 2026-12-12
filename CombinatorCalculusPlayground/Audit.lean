@@ -61,6 +61,7 @@ import CombinatorCalculusPlayground.Universality.C0Family2
 import CombinatorCalculusPlayground.Universality.NPLift
 import CombinatorCalculusPlayground.Universality.Certify
 import CombinatorCalculusPlayground.Universality.CertAut
+import CombinatorCalculusPlayground.Universality.C45
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -3132,3 +3133,183 @@ import CombinatorCalculusPlayground.Universality.CertAut
 #guard_msgs in #print axioms CertAut.nfSep₀_rejected
 /-- info: 'CertAut.Hacc_of_ynormal' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms CertAut.Hacc_of_ynormal
+
+-- ## Stage 494: C45 in the kernel (`Universality/C45*.lean`): R48's proof formalised — confluence over inert
+-- constants, the unfolding lemmas Q_r, the symbolic certifier as a checker with per-rule soundness, the 929 generated
+-- obligations by decide, the stratified Profile lemma; Certified C ↔ H accepts (any number of holes), decidable
+/-- info: 'C45.GT.Steps.confluence' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.GT.Steps.confluence
+/-- info: 'C45.GT.Steps.lift' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.GT.Steps.lift
+/-- info: 'C45.GT.CertP.combine' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.GT.CertP.combine
+/-- info: 'C45.s0Closed' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.s0Closed
+/-- info: 'C45.preCheck' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.preCheck
+/-- info: 'C45.q0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.q0
+/-- info: 'C45.q2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.q2
+/-- info: 'C45.q5' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.q5
+/-- info: 'C45.q8' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.q8
+/-- info: 'C45.q9' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.q9
+/-- info: 'C45.q67' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.q67
+/-- info: 'C45.unfold_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.unfold_sound
+/-- info: 'C45.split_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.split_sound
+/-- info: 'C45.certP_isSome_of_each' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.certP_isSome_of_each
+/-- info: 'C45.absT_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.absT_sound
+/-- info: 'C45.applySp_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.applySp_sound
+/-- info: 'C45.runChk_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.runChk_sound
+/-- info: 'C45.dead_absorbing' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.dead_absorbing
+/-- info: 'C45.profileAt_of_check' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.profileAt_of_check
+/-- info: 'C45.profile_of_check' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.profile_of_check
+/-- info: 'C45.obl0_chk_0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl0_chk_0
+/-- info: 'C45.obl0_chk_1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl0_chk_1
+/-- info: 'C45.obl0_chk_2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl0_chk_2
+/-- info: 'C45.obl0_chk_3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl0_chk_3
+/-- info: 'C45.obl0_chk_4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl0_chk_4
+/-- info: 'C45.obl0_chk_5' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl0_chk_5
+/-- info: 'C45.obl0_chk_6' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl0_chk_6
+/-- info: 'C45.obl0_chk_7' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl0_chk_7
+/-- info: 'C45.obl0_chk' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl0_chk
+/-- info: 'C45.obl0_covers' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl0_covers
+/-- info: 'C45.obl2_chk_0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl2_chk_0
+/-- info: 'C45.obl2_chk_1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl2_chk_1
+/-- info: 'C45.obl2_chk_2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl2_chk_2
+/-- info: 'C45.obl2_chk_3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl2_chk_3
+/-- info: 'C45.obl2_chk_4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl2_chk_4
+/-- info: 'C45.obl2_chk_5' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl2_chk_5
+/-- info: 'C45.obl2_chk_6' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl2_chk_6
+/-- info: 'C45.obl2_chk_7' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl2_chk_7
+/-- info: 'C45.obl2_chk' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl2_chk
+/-- info: 'C45.obl2_covers' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl2_covers
+/-- info: 'C45.obl7_chk_0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl7_chk_0
+/-- info: 'C45.obl7_chk' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl7_chk
+/-- info: 'C45.obl7_covers' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl7_covers
+/-- info: 'C45.obl8_chk_0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl8_chk_0
+/-- info: 'C45.obl8_chk' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl8_chk
+/-- info: 'C45.obl8_covers' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl8_covers
+/-- info: 'C45.obl5_chk_0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl5_chk_0
+/-- info: 'C45.obl5_chk_1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl5_chk_1
+/-- info: 'C45.obl5_chk_2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl5_chk_2
+/-- info: 'C45.obl5_chk_3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl5_chk_3
+/-- info: 'C45.obl5_chk_4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl5_chk_4
+/-- info: 'C45.obl5_chk_5' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl5_chk_5
+/-- info: 'C45.obl5_chk' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl5_chk
+/-- info: 'C45.obl5_covers' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl5_covers
+/-- info: 'C45.obl9_chk_0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl9_chk_0
+/-- info: 'C45.obl9_chk_1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl9_chk_1
+/-- info: 'C45.obl9_chk' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl9_chk
+/-- info: 'C45.obl9_covers' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.obl9_covers
+/-- info: 'C45.covers6' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.covers6
+/-- info: 'C45.covers10' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.covers10
+/-- info: 'C45.profile0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.profile0
+/-- info: 'C45.profile2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.profile2
+/-- info: 'C45.profile5' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.profile5
+/-- info: 'C45.profile6' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.profile6
+/-- info: 'C45.profile7' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.profile7
+/-- info: 'C45.profile8' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.profile8
+/-- info: 'C45.profile9' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.profile9
+/-- info: 'C45.profile10' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.profile10
+/-- info: 'C45.profile_S0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.profile_S0
+/-- info: 'C45.pairsClosed' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.pairsClosed
+/-- info: 'C45.P_of_one' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.P_of_one
+/-- info: 'C45.cert_of_h4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.cert_of_h4
+/-- info: 'C45.certified_of_cert_emb' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.certified_of_cert_emb
+/-- info: 'C45.h_emb' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.h_emb
+/-- info: 'C45.certified_of_H' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.certified_of_H
+/-- info: 'C45.certified_iff_H' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.certified_iff_H
+/-- info: 'C45.msigOK_eq' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.msigOK_eq
+/-- info: 'C45.rmask_0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.rmask_0
+/-- info: 'C45.rmask_1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.rmask_1
+/-- info: 'C45.rmask_2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.rmask_2
+/-- info: 'C45.rmask_3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.rmask_3
+/-- info: 'C45.rmaskAcc_eq' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C45.rmaskAcc_eq
+/-- info: 'C45.mval_inv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.mval_inv
+/-- info: 'C45.hqs_four' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.hqs_four
+/-- info: 'C45.labC_in' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.labC_in
+/-- info: 'C45.certified_of_Hacc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.certified_of_Hacc
+/-- info: 'C45.certified_iff_Hacc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.certified_iff_Hacc
+/-- info: 'C45.decCertified' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C45.decCertified
