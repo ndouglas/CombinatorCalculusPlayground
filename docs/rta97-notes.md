@@ -5162,3 +5162,23 @@ census; it does not test C40's Sig_GF0 procedure.
   * Stage 487's f47 known pairs, which were not re-listed.
 
 Unchanged: C33, C33', C35-C41, BEKW Q10 are conjectures; C30 is REFUTED modulo the paper INF link; C31 and RTA #97 are open.
+
+## 82. Twin substitutions: the shape of all 97 deep-equal pairs, a certifiability criterion, C42-C44 (Stage 489, R46)
+
+**Terminology** as in sections 76 / 77. A twin pair is two distinct S-normal forms tau1, tau2 with tau_i v ->* N(v) for the same v-headed N (P1-P4 of G7; all four are one-argument twins and have the form `S a b`). Nothing in R46 is [kernel].
+
+**(1) Shape** [checked in Python; independently re-checked]. All 97 known deep-equal pairs (the 50 R43 census frontier pairs and the 47 f47 pairs, C30 pair included) are single-hole twin substitutions C[tau1] / C[tau2] at the lowest common position of their differences: P1 69, P2 14, P4 14. The 38 other hard pairs (the (P Q)^n R / R' family n = 0..8, R43's (t, u), the R44 8-class group) have no twin, of any arity <= 3 normalising in budget, on the ancestor chain of the LCA; multi-hole decompositions are untested. R and R' are not applicative twins at any arity (R v is v-headed and normal, R' v w has a reduct of 519 + k - 1 leaves; S never shrinks).
+
+**(2) Certifiability** [paper lemmas + measured]. C is certifiable if C[Y] (Y inert) reduces to a term with every Y applied, by S (R0) or by S plus `Y x -> N(x)` (R_Y). Lemmas 1-3, 8, 9: AH (applied-hole) closed under reduction; certifiable implies joinable (Stage 445 [kernel] for P1); Gross-Knuth iteration is cofinal, so the search for certification is complete; on R_Y-normalising contexts non-certifiable implies distinct normal forms. **C43 (CT0, conjecture):** C[tau1] ~ C[tau2] iff C is R0-certifiable, for every twin class. **C42 (CT, conjecture):** the same with R_Y; C43 implies C42. C43's hard direction is C32 (twin form) with branch (b) weakened to "not joinable", for all contexts; candidate 1 (§38-39) is consistent with it; it is the statement R42 asked for as the twin-independence lemma.
+
+**(3) Evidence** (what is and is not evidence). 12-leaf P1 census (352,716): 158,272 joined, every one R0-certified (145 were joined by Y-certification, so 158,127 are independent); 194,444 non-joined, non-certifiable by Lemma 2's contrapositive (a pipeline check, not evidence); strata 76,516 R_Y-normal (Lemma 9) + 117,878 signature-conflict + 50 deep-equal. Slot census (5,836 rows, P1-P4) and 40,000 random 13-16-leaf contexts: 0 contradictions (there the evidence is the 21,462 non-certified rows, all separated). An independent reducer reproduces every verdict, 0 contradictions; at 3 x the node cap 0 of 5,758 budget rows certify.
+
+**(4) Uniform separators** [paper + measured]. One automaton per twin class exists only if the joinable-context set J_tau is regular (Lemma 5); finitely many automata are one (Lemma 6). The 1,369-state union of seven kernel family automata separates 45 / 49 census frontier rows but 68 / 208 slot-frontier rows and 2,473 / 194,394 census separations; a single GF completion seeded with 100 or 240 frontier pairs does not close (> 40 M configurations). BEKW is not a certification congruence (1,558 / 29,070 flips). The regularity probe (47,040 two-tower grids) found no XOR minor, but it could not see a staircase, 91 % of the grids are constant and only 112 depend on both parameters: weak evidence only.
+
+**(5) C44 (TS, conjecture):** every non-convertible, signature-equal-at-every-depth pair is convertible to a twin substitution (multi-hole allowed). Independent evidence is the whole-slice censuses <= 17 leaves only; the other populations were generated from twins.
+
+Independent review: no blocking findings, 4 important and 8 minor corrections applied (the census is evidence only on the joined side; lineage against C32 / Stage 445; the regularity probe's description and weakness; C43 vs C33' incomparable). Lemmas 1, 2, 3, 5, 6, 8, 9 confirmed; every count reproduced. Report `docs/rta97-r46-recon-2026-12-12.md`; scratch `probes/prototypes/stage489/`; lefford `~/ccp/s489`.
+
+**(6) Next (Stage 490).** Kernel Lemmas 1-3 and 9 (generic, no automata), and a learning probe for Cert_R0 as a tree automaton.
+
+New: C42, C43, C44 (conjectures). Unchanged: C33, C33', C35-C41, BEKW Q10 are conjectures; C30 is REFUTED modulo the paper INF link; C31 and RTA #97 are open.
