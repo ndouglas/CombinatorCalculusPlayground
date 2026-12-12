@@ -10680,3 +10680,18 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Review: no blocking findings; 4 important + 7 minor applied ("held-out" scope, "W" is a construction, state 10 not
   absorbing, proof simplified). Nothing [kernel]. Notes §84.
 - Next: Stage 492 — kernel HAut.lean (H.reject -> not Certified); C45 attack.
+
+## 2026-12-12 — Stage 492 (Lean, kernel): certified ⇒ H accepts
+
+- New `Universality/CertAut.lean` [kernel, axioms ⊆ propext, Quot.sound]: R47's invariance theorem.
+  `certified_imp_Hacc : Certified C → Hacc C = true` for marked terms with any number of holes, and the one-hole forms
+  `certified_imp_H` / `H_reject_not_certified` stated with the 39-state run `hrun`.
+- Multi-hole terms: the generator (`probes/stage492_certaut_gen.py`) computes the quotient (σ, AND of tracked acceptance
+  vectors) behind R47's Acc. It has 40 states, all images of ≤ 1-hole terms. The kernel checks that it is an S-algebra
+  (64,000 triples, SAlg chunks), that applied-hole values are accepted, and that it agrees with H on ≤ 1 hole (42
+  triples). No occurrence bookkeeping or substitution lemma in Lean. Hacc = Acc on multi-hole terms is [checked in
+  Python] only.
+- Corollaries: `deq_not_certified` (all 97 deep-equal pair contexts H-rejected ⇒ not certified); census nf rows
+  rejected, cert rows accepted; `joinable_imp_Hacc` (normalising stratum); `not_joinable_of_C43` (C43 as hypothesis).
+- Build 23 s incremental, peak 926 MB; 34 Audit pins; generator tests 8 (+ stage485/487/488: 50 pass). Notes §85.
+- Not done: C45; the twin rule; Hacc = Acc as a kernel theorem.
