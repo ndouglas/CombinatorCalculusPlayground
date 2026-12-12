@@ -64,6 +64,11 @@ import CombinatorCalculusPlayground.Universality.CertAut
 import CombinatorCalculusPlayground.Universality.C45
 import CombinatorCalculusPlayground.Universality.SpineBottom
 import CombinatorCalculusPlayground.Universality.SpineBottomData
+import CombinatorCalculusPlayground.Universality.C43PTwin
+import CombinatorCalculusPlayground.Universality.C43PCheck
+import CombinatorCalculusPlayground.Universality.C43PData
+import CombinatorCalculusPlayground.Universality.C43P
+import CombinatorCalculusPlayground.Universality.C43PInst
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -3425,3 +3430,168 @@ import CombinatorCalculusPlayground.Universality.SpineBottomData
 #guard_msgs in #print axioms SpineBottom.census_rejected
 /-- info: 'SpineBottom.census_not_certified' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SpineBottom.census_not_certified
+
+-- ## Stage 498: R50 in the kernel (`Universality/C43P*.lean`): Theorem A (the twin rule preserves M; YCertified ⟺
+-- Certified ⟺ Hacc for P1–P4), Lemma L (378 decide-checked obligations), Transfer, Theorem C (C43 on L(H) ∪ P)
+/-- info: 'C43P.mval_subst' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C43P.mval_subst
+/-- info: 'C43P.twinCheck_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C43P.twinCheck_P1
+/-- info: 'C43P.twinCheck_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C43P.twinCheck_P2
+/-- info: 'C43P.twinCheck_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C43P.twinCheck_P3
+/-- info: 'C43P.twinCheck_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C43P.twinCheck_P4
+/-- info: 'C43P.mrow_1_eq_4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C43P.mrow_1_eq_4
+/-- info: 'C43P.d1_eq_d4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C43P.d1_eq_d4
+/-- info: 'C43P.mval_ystep' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.mval_ystep
+/-- info: 'C43P.mval_ysteps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.mval_ysteps
+/-- info: 'C43P.Hacc_ysteps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.Hacc_ysteps
+/-- info: 'C43P.ycertified_imp_Hacc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.ycertified_imp_Hacc
+/-- info: 'C43P.ycertified_iff_certified' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.ycertified_iff_certified
+/-- info: 'C43P.ycertified_iff_Hacc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.ycertified_iff_Hacc
+/-- info: 'C43P.rejected_ysteps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.rejected_ysteps
+/-- info: 'C43P.P1.ycertified_iff_certified' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.P1.ycertified_iff_certified
+/-- info: 'C43P.P2.ycertified_iff_certified' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.P2.ycertified_iff_certified
+/-- info: 'C43P.P3.ycertified_iff_certified' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.P3.ycertified_iff_certified
+/-- info: 'C43P.P4.ycertified_iff_certified' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.P4.ycertified_iff_certified
+/-- info: 'C43P.P1.ycertified_iff_Hacc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.P1.ycertified_iff_Hacc
+/-- info: 'C43P.P2.ycertified_iff_Hacc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.P2.ycertified_iff_Hacc
+/-- info: 'C43P.P3.ycertified_iff_Hacc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.P3.ycertified_iff_Hacc
+/-- info: 'C43P.P4.ycertified_iff_Hacc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.P4.ycertified_iff_Hacc
+/-- info: 'C43P.sx_addr' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.sx_addr
+/-- info: 'C43P.sx_map' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C43P.sx_map
+/-- info: 'C43P.sx_mono' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C43P.sx_mono
+/-- info: 'C43P.sx_app_of_head' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C43P.sx_app_of_head
+/-- info: 'C43P.fillG_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms C43P.fillG_steps
+/-- info: 'C43P.fillG_emb' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C43P.fillG_emb
+/-- info: 'C43P.labI_trackE' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.labI_trackE
+/-- info: 'C43P.split_soundE' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.split_soundE
+/-- info: 'C43P.eapplySp_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.eapplySp_sound
+/-- info: 'C43P.runChkE_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.runChkE_sound
+/-- info: 'C43P.t2Check_eq' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C43P.t2Check_eq
+/-- info: 'C43P.absorb' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.absorb
+/-- info: 'C43P.ucases_nT' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C43P.ucases_nT
+/-- info: 'C43P.eobl_chk_0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C43P.eobl_chk_0
+/-- info: 'C43P.eobl_chk_1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C43P.eobl_chk_1
+/-- info: 'C43P.eobl_chk_2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C43P.eobl_chk_2
+/-- info: 'C43P.eobl_chk_3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C43P.eobl_chk_3
+/-- info: 'C43P.eobl_chk_4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C43P.eobl_chk_4
+/-- info: 'C43P.eobl_chk_5' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C43P.eobl_chk_5
+/-- info: 'C43P.eobl_chk_6' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C43P.eobl_chk_6
+/-- info: 'C43P.eobl_chk_7' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C43P.eobl_chk_7
+/-- info: 'C43P.eobl_chk_8' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C43P.eobl_chk_8
+/-- info: 'C43P.eobl_chk_9' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C43P.eobl_chk_9
+/-- info: 'C43P.eobl_chk' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C43P.eobl_chk
+/-- info: 'C43P.eobl_covers' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C43P.eobl_covers
+/-- info: 'C43P.profileE' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.profileE
+/-- info: 'C43P.lemmaL' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.lemmaL
+/-- info: 'C43P.lemmaL_live' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.lemmaL_live
+/-- info: 'C43P.transfer' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.transfer
+/-- info: 'C43P.theoremC' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.theoremC
+/-- info: 'C43P.exp_of_inP' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.exp_of_inP
+/-- info: 'C43P.not_joinable_of_exp' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.not_joinable_of_exp
+/-- info: 'C43P.not_joinable_of_inP' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.not_joinable_of_inP
+/-- info: 'C43P.not_joinable_of_inPM' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.not_joinable_of_inPM
+/-- info: 'C43P.labC_keep0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.labC_keep0
+/-- info: 'C43P.inPM_of_inP' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.inPM_of_inP
+/-- info: 'C43P.inPM_rejected' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.inPM_rejected
+/-- info: 'C43P.inP_rejected' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.inP_rejected
+/-- info: 'C43P.joinable_iff_Hacc_on' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.joinable_iff_Hacc_on
+/-- info: 'C43P.joinable_iff_Hacc_on₁' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.joinable_iff_Hacc_on₁
+/-- info: 'C43P.tp_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.tp_P1
+/-- info: 'C43P.tp_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.tp_P2
+/-- info: 'C43P.tp_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.tp_P3
+/-- info: 'C43P.tp_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.tp_P4
+/-- info: 'C43P.P1.c43_on_P' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.P1.c43_on_P
+/-- info: 'C43P.P2.c43_on_P' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.P2.c43_on_P
+/-- info: 'C43P.P3.c43_on_P' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.P3.c43_on_P
+/-- info: 'C43P.P4.c43_on_P' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.P4.c43_on_P
+/-- info: 'C43P.P1.joinable_iff_Hacc_on' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.P1.joinable_iff_Hacc_on
+/-- info: 'C43P.P2.joinable_iff_Hacc_on' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.P2.joinable_iff_Hacc_on
+/-- info: 'C43P.P3.joinable_iff_Hacc_on' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.P3.joinable_iff_Hacc_on
+/-- info: 'C43P.P4.joinable_iff_Hacc_on' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.P4.joinable_iff_Hacc_on
+/-- info: 'C43P.deq97_not_inP' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C43P.deq97_not_inP
+/-- info: 'C43P.census_inP_count' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C43P.census_inP_count
+/-- info: 'C43P.census_inPM_count' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C43P.census_inPM_count
+/-- info: 'C43P.nf_inP_count' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C43P.nf_inP_count
+/-- info: 'C43P.nf_inP_not_joinable_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.nf_inP_not_joinable_P1
+/-- info: 'C43P.p1_nf_holes' does not depend on any axioms -/
+#guard_msgs in #print axioms C43P.p1_nf_holes
+/-- info: 'C43P.inPM_rejected'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.inPM_rejected'
