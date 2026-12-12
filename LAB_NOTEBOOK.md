@@ -10757,7 +10757,10 @@ separation stands; `stage425_pairs16w40_4m.out`).
   Corollary `not_joinable_of_extract`, twin forms `exposed_not_joinable` / `yexposed_not_joinable` (any two distinct
   normal K-free fillers; the address condition is stated on the fillings).
 - Checker `exposeAt` (Gross–Knuth rounds + bounded address search) with soundness; `c30_exposed` (2 rounds, address
-  [node 3, s1, node 2]), `deq97_not_joinable` (all 97, ≤ 6 rounds), `census_not_joinable` (200 stratified rows).
-- Build: modules ~11 s, peak ~1.9 GB; full build OK. Tests: 9 new (+ stage492/494: 33 pass, 1 pre-existing skip).
+  [node 3, s1, node 2]), `deq97_not_joinable` (all 97, ≤ 6 rounds; first single kernel proof of all 97; fr50 labels
+  kernel-tied to NPLift `census50`), `census_not_joinable` (200 rows from R49's 32,567-row fz3 residue, selected among
+  exposed rows — no failure-rate information; all H-rejected [kernel]; 24 were missed by R49's own frozen3 scanner).
+- Build: modules ~11 s, peak ~1.9 GB; full build OK; 52 Audit pins. Tests: 11 new (+ stage492/494: 35 pass, 1
+  pre-existing skip). Review: approve with fixes (2 important, docs; minors applied).
 - Not done: A_τ^bot as a kernel TreeAut (optional). C46 still a conjecture. Notes §89.
 

@@ -18,7 +18,9 @@
 --     anchored node never changes).
 -- * **Tokens and addresses** (`Tok`, `tok`, `extract`): `node j` (the anchored spine node at height `j`), `s1`/`s2`
 --   (`u`/`c` of `S u c`), `sc` (`c` of `S c`), `nf`/`na` (`P`/`c` of `P c` with `P` in state 34). An address is a list
---   of tokens, interpreted afresh in each term.
+--   of tokens, interpreted afresh in each term. Every R49 persistent address is a token list (frozen-tail heights
+--   and regions: `node j`, `node j; s1`; no-hnf prefixes and items: `nf^k; na`; hnf arguments: `s1`/`s2`/`sc`; R49's
+--   N2 node, the lowest non-frozen node with a no-hnf head: `node j` with a state-34 head).
 --   - `tok_persist` (the four rules: B for `node`, the hnf rule for `s1`/`s2`/`sc`, **Lemma N** `noHnf_app_persist`
 --     for `nf`/`na`), and **Lemma F** (`extract_persist`): every address defined in `t` is defined in every reduct,
 --     with a reduct of the old subterm there; `extract_normal_persist`: a normal subterm at an address is permanent.

@@ -1,7 +1,8 @@
 # Stage 496: generator of the spinedata block of Universality/SpineBottomData.lean.
 #
 # The Python twin of SpineBottom.lean's exposure checker (`gk`, `fill`, BEKW `st`, `headOk`, `anchored`, `cands`,
-# `tok`, `expo`), token for token, so that the round recorded for each row is the round the kernel checks.
+# `tok`, `expo`), token for token on filled (hole-free) terms (a `Y` leaf is
+# treated as non-S; the twin is only ever applied to fillings), so that the round recorded for each row is the round the kernel checks.
 #
 # Rows (class, round, context):
 #   * the 97 deep-equal pairs, in CertAut.lean's order `deq_f47 ++ deq_fr50` (contexts and classes from
@@ -10,7 +11,8 @@
 #     untracked R49 scan `probes/prototypes/stage495/lefford_out/fz3.jsonl` (sha256 FZ3_SHA256 below): for each class
 #     P1-P4 and each stratum (`nf`: R0 normal form; `budget`: no R0 normal form within the R46 budget), rows ordered by
 #     sha256 of the context, bucketed by exposure round, taken round-robin over the rounds, PER_STRATUM rows whose
-#     fillings at the exposure round have <= MAX_FILL leaves.
+#     fillings at the exposure round have <= MAX_FILL leaves. fz3.jsonl is R49's 32,567-row residue (the rows its
+#     third scanner pass saw), not the 220,951-row population, and the selection is conditioned on exposure.
 # For each row the generator records the least round r <= MAX_ROUND at which `expo` (depth FUEL) succeeds on the two
 # fillings of the r-th Gross-Knuth round; the Lean side re-checks exactly `exposeAt τ₁ τ₂ FUEL r C`.
 #
@@ -258,7 +260,7 @@ def emit():
     out.append(',\n'.join('  (%d, %d, %s)' % (cidx[k], r, lean_ctx(c)) for k, r, c in deq) + ']')
     out.append('')
     out.append('/-- a stratified census sample (`probes/stage496_census_sample.json`; per class P1-P4 and stratum nf / '
-               'budget %d rows, round-robin over exposure rounds): (class, round, context). -/' % PER_STRATUM)
+               'budget %d rows, round-robin over exposure rounds, among exposed rows): (class, round, context). -/' % PER_STRATUM)
     out.append('def census : List (Nat × Nat × Ctx) := [')
     out.append(',\n'.join('  (%d, %d, %s)' % (cidx[k], r, lean_ctx(c)) for k, r, c, _s in samp) + ']')
     out.append(END)

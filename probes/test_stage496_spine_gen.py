@@ -172,21 +172,46 @@ def rand_term(rng, n):
     return (rand_term(rng, k), rand_term(rng, n - k))
 
 
-def violations(rng, trials, head_ok=None):
-    old = G.head_ok
+def reduces_within(x, y, k):
+    """x ->* y in at most k steps"""
+    front = {x}
+    for _ in range(k + 1):
+        if y in front:
+            return True
+        front = {z for w in front for z in steps1(w)}
+    return False
+
+
+def violations(rng, trials, head_ok=None, tok=None, chain=1):
+    """addresses of length <= 3 of random t; along a random reduction chain of `chain` steps each address stays
+    defined, with a subterm the old one reduces to in at most `chain` steps"""
+    old_h, old_t = G.head_ok, G.tok
     if head_ok is not None:
         G.head_ok = head_ok
+    if tok is not None:
+        G.tok = tok
     bad = 0
     try:
         for _ in range(trials):
             t = rand_term(rng, rng.randint(4, 16))
-            for t2 in steps1(t):
+            ends = [t2 for t2 in steps1(t)]
+            if chain > 1:
+                ends = []
+                for _ in range(3):
+                    u = t
+                    for _ in range(chain):
+                        nxt = steps1(u)
+                        if not nxt:
+                            break
+                        u = rng.choice(nxt)
+                    ends.append(u)
+            for t2 in ends:
                 for a, x in addresses(t, 3):
                     y = extract(a, t2)
-                    if y is None or not (y == x or y in steps1(x)):
+                    if y is None or not reduces_within(x, y, chain):
                         bad += 1
     finally:
-        G.head_ok = old
+        G.head_ok, G.tok = old_h, old_t
     return bad
 
 
@@ -198,3 +223,18 @@ def test_lemma_bfn_mutation_breaks():
     # mutation: every application head is inert (drops the BEKW-34 test) -> redex roots count as anchored nodes
     loose = lambda f: f == 'S' or isinstance(f, tuple)
     assert violations(random.Random(496), 3000, head_ok=loose) > 0
+
+
+def test_lemma_bfn_property_chains():
+    assert violations(random.Random(4962), 1500, chain=3) == 0
+
+
+def test_lemma_bfn_mutation_no_anchored_check():
+    # mutation: `node j` returns the spine node at height j whether or not it is anchored
+    orig = G.tok
+
+    def tok(k, t):
+        if k[0] == 'node':
+            return G.node_at(k[1], t)
+        return orig(k, t)
+    assert violations(random.Random(496), 3000, tok=tok) > 0
