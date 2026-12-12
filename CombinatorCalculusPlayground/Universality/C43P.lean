@@ -296,6 +296,9 @@ theorem tp_P4 : TwinPair twinP4₁ twinP4₂ :=
   ⟨SpineBottom.kf_twinP4₁, SpineBottom.kf_twinP4₂, stepOnce_none_normal rfl, stepOnce_none_normal rfl,
     SpineBottom.ne_P4, twinP4_app_joinable⟩
 
+/-- **P-contexts are H-rejected**, unconditionally [kernel] (via the P1 twins). -/
+theorem inPM_rejected' {C : Ctx} (hP : inPM C = true) : CertAut.Hacc C = false := inPM_rejected tp_P1 hP
+
 /-- **C43 on P, P1** [kernel] (the brief's form; the rejection hypothesis is implied, `inP_rejected`). -/
 theorem P1.c43_on_P {C : Ctx} (h1 : CertAut.holes C = 1) (hP : inP C = true) (_hrej : CertAut.Hacc C = false) :
     ¬ Joinable (fill C twin₁) (fill C twin₂) :=

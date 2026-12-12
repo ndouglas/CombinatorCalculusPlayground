@@ -3591,3 +3591,7 @@ import CombinatorCalculusPlayground.Universality.C43PInst
 #guard_msgs in #print axioms C43P.nf_inP_count
 /-- info: 'C43P.nf_inP_not_joinable_P1' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms C43P.nf_inP_not_joinable_P1
+/-- info: 'C43P.p1_nf_holes' does not depend on any axioms -/
+#guard_msgs in #print axioms C43P.p1_nf_holes
+/-- info: 'C43P.inPM_rejected'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.inPM_rejected'
