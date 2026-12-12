@@ -59,6 +59,7 @@ import CombinatorCalculusPlayground.Universality.PQFamily
 import CombinatorCalculusPlayground.Universality.C0Family
 import CombinatorCalculusPlayground.Universality.C0Family2
 import CombinatorCalculusPlayground.Universality.NPLift
+import CombinatorCalculusPlayground.Universality.Certify
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -2874,3 +2875,164 @@ import CombinatorCalculusPlayground.Universality.NPLift
 #guard_msgs in #print axioms NPLift.census50_not_joinable
 /-- info: 'NPLift.census50_not_conv' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms NPLift.census50_not_conv
+
+-- Stage 490: certifiability ⇒ joinability and the normal-form case of C42 / C43 (R46 Lemmas 1, 2, 9;
+-- `Universality/Certify.lean`): `AppliedHoles` closed under marked S steps and the twin rule, (Y-)certified ⇒ joinable
+-- for any filler pair joining under application (instances P1–P4), an R_Y-normal reduct with a hole separates any two
+-- distinct normal `S a b` fillers, sound Gross–Knuth checkers, and kernel-checked census samples of both strata.
+/-- info: 'Certify.YStep.appliedHoles' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.YStep.appliedHoles
+/-- info: 'Certify.YSteps.appliedHoles' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.YSteps.appliedHoles
+/-- info: 'Certify.CStep.appliedHoles' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.CStep.appliedHoles
+/-- info: 'Certify.CSteps.appliedHoles' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.CSteps.appliedHoles
+/-- info: 'Certify.fill_joinable_of_app' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.fill_joinable_of_app
+/-- info: 'Certify.certified_joinable' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.certified_joinable
+/-- info: 'Certify.ycertified_joinable' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.ycertified_joinable
+/-- info: 'Certify.fill_normal' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.fill_normal
+/-- info: 'Certify.nf_not_joinable₀' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.nf_not_joinable₀
+/-- info: 'Certify.nf_not_joinable' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.nf_not_joinable
+/-- info: 'Certify.nf_joinable_iff' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.nf_joinable_iff
+/-- info: 'Certify.nf_joinable_iff₀' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.nf_joinable_iff₀
+/-- info: 'Certify.certCheck_sound' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.certCheck_sound
+/-- info: 'Certify.ycertCheck_sound' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.ycertCheck_sound
+/-- info: 'Certify.nfCheck_sound' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.nfCheck_sound
+/-- info: 'Certify.nfCheck₀_sound' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.nfCheck₀_sound
+/-- info: 'Certify.csteps_gk' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.csteps_gk
+/-- info: 'Certify.ysteps_gkY' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.ysteps_gkY
+/-- info: 'Certify.P1.fill_T' does not depend on any axioms -/
+#guard_msgs in #print axioms Certify.P1.fill_T
+/-- info: 'Certify.P1.ycertified_joinable' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.P1.ycertified_joinable
+/-- info: 'Certify.P1.certified_joinable' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.P1.certified_joinable
+/-- info: 'Certify.P1.nf_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Certify.P1.nf_not_joinable
+/-- info: 'Certify.P1.nf_joinable_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Certify.P1.nf_joinable_iff
+/-- info: 'Certify.P1.nfSep_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Certify.P1.nfSep_not_joinable
+/-- info: 'Certify.P1.nfSep₀_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Certify.P1.nfSep₀_not_joinable
+/-- info: 'Certify.P1.nfSep_not_ycertified' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Certify.P1.nfSep_not_ycertified
+/-- info: 'Certify.P1.nfSep₀_not_certified' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Certify.P1.nfSep₀_not_certified
+/-- info: 'Certify.P2.fill_T' does not depend on any axioms -/
+#guard_msgs in #print axioms Certify.P2.fill_T
+/-- info: 'Certify.P2.ycertified_joinable' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.P2.ycertified_joinable
+/-- info: 'Certify.P2.certified_joinable' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.P2.certified_joinable
+/-- info: 'Certify.P2.nf_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Certify.P2.nf_not_joinable
+/-- info: 'Certify.P2.nf_joinable_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Certify.P2.nf_joinable_iff
+/-- info: 'Certify.P2.nfSep_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Certify.P2.nfSep_not_joinable
+/-- info: 'Certify.P2.nfSep₀_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Certify.P2.nfSep₀_not_joinable
+/-- info: 'Certify.P2.nfSep_not_ycertified' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Certify.P2.nfSep_not_ycertified
+/-- info: 'Certify.P2.nfSep₀_not_certified' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Certify.P2.nfSep₀_not_certified
+/-- info: 'Certify.P3.fill_T' does not depend on any axioms -/
+#guard_msgs in #print axioms Certify.P3.fill_T
+/-- info: 'Certify.P3.ycertified_joinable' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.P3.ycertified_joinable
+/-- info: 'Certify.P3.certified_joinable' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.P3.certified_joinable
+/-- info: 'Certify.P3.nf_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Certify.P3.nf_not_joinable
+/-- info: 'Certify.P3.nf_joinable_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Certify.P3.nf_joinable_iff
+/-- info: 'Certify.P3.nfSep_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Certify.P3.nfSep_not_joinable
+/-- info: 'Certify.P3.nfSep₀_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Certify.P3.nfSep₀_not_joinable
+/-- info: 'Certify.P3.nfSep_not_ycertified' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Certify.P3.nfSep_not_ycertified
+/-- info: 'Certify.P3.nfSep₀_not_certified' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Certify.P3.nfSep₀_not_certified
+/-- info: 'Certify.P4.fill_T' does not depend on any axioms -/
+#guard_msgs in #print axioms Certify.P4.fill_T
+/-- info: 'Certify.P4.ycertified_joinable' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.P4.ycertified_joinable
+/-- info: 'Certify.P4.certified_joinable' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.P4.certified_joinable
+/-- info: 'Certify.P4.nf_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Certify.P4.nf_not_joinable
+/-- info: 'Certify.P4.nf_joinable_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Certify.P4.nf_joinable_iff
+/-- info: 'Certify.P4.nfSep_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Certify.P4.nfSep_not_joinable
+/-- info: 'Certify.P4.nfSep₀_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Certify.P4.nfSep₀_not_joinable
+/-- info: 'Certify.P4.nfSep_not_ycertified' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Certify.P4.nfSep_not_ycertified
+/-- info: 'Certify.P4.nfSep₀_not_certified' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Certify.P4.nfSep₀_not_certified
+/-- info: 'Certify.p1_cert_check' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.p1_cert_check
+/-- info: 'Certify.p1_nf_check₀' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.p1_nf_check₀
+/-- info: 'Certify.p1_nf_check' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.p1_nf_check
+/-- info: 'Certify.p1_cert_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Certify.p1_cert_joinable
+/-- info: 'Certify.p1_nf_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Certify.p1_nf_not_joinable
+/-- info: 'Certify.p2_cert_check' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.p2_cert_check
+/-- info: 'Certify.p2_nf_check₀' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.p2_nf_check₀
+/-- info: 'Certify.p2_nf_check' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.p2_nf_check
+/-- info: 'Certify.p2_cert_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Certify.p2_cert_joinable
+/-- info: 'Certify.p2_nf_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Certify.p2_nf_not_joinable
+/-- info: 'Certify.p3_cert_check' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.p3_cert_check
+/-- info: 'Certify.p3_nf_check₀' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.p3_nf_check₀
+/-- info: 'Certify.p3_nf_check' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.p3_nf_check
+/-- info: 'Certify.p3_cert_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Certify.p3_cert_joinable
+/-- info: 'Certify.p3_nf_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Certify.p3_nf_not_joinable
+/-- info: 'Certify.p4_cert_check' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.p4_cert_check
+/-- info: 'Certify.p4_nf_check₀' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.p4_nf_check₀
+/-- info: 'Certify.p4_nf_check' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.p4_nf_check
+/-- info: 'Certify.p4_cert_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Certify.p4_cert_joinable
+/-- info: 'Certify.p4_nf_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Certify.p4_nf_not_joinable
+/-- info: 'Certify.p1_cert_length' does not depend on any axioms -/
+#guard_msgs in #print axioms Certify.p1_cert_length
+/-- info: 'Certify.p1_nf_length' does not depend on any axioms -/
+#guard_msgs in #print axioms Certify.p1_nf_length
+/-- info: 'Certify.csteps_hasHole' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.csteps_hasHole
+/-- info: 'Certify.Certified.ycertified' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.Certified.ycertified

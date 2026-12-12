@@ -10650,3 +10650,20 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Review: no blocking findings; 4 important + 8 minor applied (evidence labelling, lineage vs C32, probe description, C43 vs
   C33' incomparable); independent reducer 0 contradictions. Nothing [kernel]. Notes §82.
 - Next: Stage 490 — kernel Lemmas 1-3, 9; learning probe for Cert.
+
+## 2026-12-12 — Stage 490 (Lean, kernel): certifiability ⇒ joinability, and the normal-form case of C42 / C43
+
+- New `Universality/Certify.lean` [kernel, axioms ⊆ propext, Quot.sound]: the twin rule as a template N (`YStep N`,
+  `YCertified`), Lemma 1 (`YSteps.appliedHoles`: applied holes closed under S steps and the twin rule), Lemma 2 generic
+  in the filler pair (`certified_joinable`, `ycertified_joinable`; instances P1–P4), Lemma 9 (`nf_not_joinable₀`: an
+  R_Y-normal reduct with a hole separates ANY two distinct normal `S a b` fillers; `nf_joinable_iff`: joinable ⟺
+  Y-certified ⟺ the normal form is hole-free; `nf_joinable_iff₀` the R₀ form).
+- Scope: R_Y-normal reducts only. R₀-normal reducts with an applied hole (87,218 census rows) are not covered.
+- Sound Gross–Knuth checkers (`certCheck`, `ycertCheck`, `nfCheck`, `nfCheck₀`); census samples kernel-checked by
+  `decide +kernel` (59 certified rows joinable, 55 normal-form rows not joinable / not certified, P1–P4; < 1 s kernel).
+- Build: full `lake build` 15 s, peak 583 MB; 76 Audit pins. Notes §83.
+- Not done: Lemma 3 (cofinality), Lemma 8, the whole normal-form stratum as one theorem, the Cert learning probe.
+- Review (APPROVE, no blocking): added `csteps_hasHole` (R₀ never erases a hole, so `nf_joinable_iff₀` on holed
+  contexts says only "not joinable, not certified"; a hole-free R_Y-normal form needs the twin rule); STATUS wording
+  for the twin-rule form of Lemma 2 fixed; P2–P4 nf rows are complete populations (3 per class, same contexts);
+  sampling scripts in untracked `probes/prototypes/stage490/`.
