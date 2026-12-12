@@ -5312,3 +5312,27 @@ Independent review: 1 blocking (the C30 certificate, B1), 4 important (coverage 
 Next: Stage 496, Lean `SpineBottom.lean` (Lemmas B, F, N; the C30 pair and A_τ^bot in the kernel), then the persistence calculus on the C33' frontier at large.
 
 New: C46 (conjecture). Unchanged: C33, C33', C35-C44, BEKW Q10 are conjectures; C45 is PROVED [kernel]; C30 is REFUTED modulo the paper INF link; C31 and RTA #97 are open.
+
+## 89. SpineBottom: persistent addresses in the kernel; exposure separates twin substitutions (Stage 496)
+
+**Files** `CombinatorCalculusPlayground/Universality/SpineBottom.lean` (theory, checker, C30), `SpineBottomData.lean` (generated rows: `probes/stage496_spine_gen.py`, tests `probes/test_stage496_spine_gen.py`, tracked sample `probes/stage496_census_sample.json`). All [kernel], axioms ⊆ [propext, Quot.sound], no sorry / native_decide / Classical; 30 Audit pins.
+
+**(1) Definitions.** Right-spine height `rh` and `nodeAt j t` (the spine node at height j from the bottom). An *inert head* (`headOk`) is `S`, `S u`, or a term in BEKW state 34; a term is *anchored* if every right-spine node has an inert head. This generalises R49: the frozen tail is the case without state-34 heads, and R49's N2 node (a no-hnf node directly above the frozen tail) is one state-34 head; anchored also allows several state-34 nodes stacked. Tokens `node j` (the anchored node at height j), `s1`/`s2` (u / c of `S u c`), `sc` (c of `S c`), `nf`/`na` (P / c of `P c` with P in state 34); an address is a token list, re-interpreted in every term (`extract`).
+
+**(2) Theorems** (K-free terms throughout: with K, `K x z` on the spine erases the bottom, so Lemma B is false for SK).
+* `anchored_step(s)`: reducts of an anchored term are anchored with the same spine height (the root is never a redex, by BEKW (C1) `hnf2`).
+* Lemma B `nodeAt_persist`: an anchored node at height j stays the node at height j of every reduct, anchored, and reduces; `nodeAt_normal_persist`: a normal one never changes.
+* hnf rule `steps_S2`, `steps_S1`; Lemma N `noHnf_app_persist` (via `noHnf_of_st` + `Steps.app_of_noHnf`; state 34 is kept, so it iterates along prefixes).
+* Lemma F `extract_persist`; `extract_normal_persist`.
+* Corollary `not_joinable_of_extract`: distinct normal subterms at one address of reducts of t₁, t₂ ⇒ ¬ Joinable t₁ t₂.
+* Twin form `exposed_not_joinable` (R₀: `CSteps C D`) and `yexposed_not_joinable` (R_Y: `YSteps N C D` with τᵢ a ⟶* N[a]): if `extract A (fill D τᵢ) = some τᵢ` for i = 1, 2, then ¬ Joinable (fill C τ₁) (fill C τ₂), for ANY two distinct normal K-free fillers. The R49 conditions "shape S a b, equal right-spine heights, no-hnf tests on both fillings" are not hypotheses: the address condition is stated on the two fillings, which is exactly C46's "persistent, with the same description, in D[τ₁] and D[τ₂]".
+* Checker `expo` (bounded search for a common address, sound by `expo_sound` for any candidate list), `exposeAt` / `yexposeAt` (r Gross–Knuth rounds then search) with `exposeAt_sound`, `yexposeAt_sound`, and per-class `P1..P4.exposeAt_not_joinable` / `yexposeAt_not_joinable`.
+
+**(3) Instances.** `c30_exposed : ¬ Joinable t₁ t₂` (the C30 pair; `c30_address`: after 2 Gross–Knuth rounds the twin is at `[node 3, s1, node 2]`, i.e. in the region of the permanent normal node `S A_i B` at height 3) — replaces Stage 446's 83-state automaton by Lemma B. `deq97_not_joinable` (all 97 deep-equal pairs, contexts = `deq_f47 ++ deq_fr50` by `deq97_ctx`; exposure rounds 1: 7, 2: 50, 3: 29, 4: 9, 5: 1, 6: 1; filled terms ≤ 226 leaves). Previously these were kernel-proved per family by tree automata (C0Family / C0Family2 / NPLift's `census50_not_joinable` for the fr50 rows); now one lemma and one checker cover all 97 with no automaton. `census_not_joinable`: 200 H-rejected rows of R49's `fz3` scan (25 per class P1–P4 × stratum nf / budget, round-robin over exposure rounds 0–12, fillings ≤ 3,000 leaves). Fuel 24. No row needed the twin rule (the R_Y checker is proved but has no instance).
+
+**(4) Python twin and tests.** The generator re-implements the checker token for token; tests: byte-identical block, PYTHONHASHSEED independence, deq contexts = stage492's `deq_pairs`, sample re-selection from fz3.jsonl (sha256 pinned), C30 address, negative control (no certified census context of Certify.lean exposes within 6 rounds), and a Lemma B/F/N property test on 3,000 random S-terms (all addresses of length ≤ 3 persist with an equal or one-step-reduct subterm; dropping the state-34 test in headOk breaks it). On a random 1,500-row fz3 sample the twin exposes 1,499 (one budget row hit the size cap).
+
+**(5) Not done.** Item 4 of the brief (A_τ^bot as a kernel TreeAut) was not attempted; the exposure route makes it unnecessary for the 97 pairs. The census sample is a sample (200 of 220,951 rows). C46 itself (every H-rejected context exposes) is unchanged: it is the hard direction, and the kernel now has its consequence (C46 ⟹ C43's hard direction, per instance, via `exposed_not_joinable`) but not C46.
+
+Unchanged: C33, C33', C35-C44, C46, BEKW Q10 are conjectures; C45 is PROVED [kernel]; C30 is REFUTED modulo the paper INF link; C31 and RTA #97 are open.
+
