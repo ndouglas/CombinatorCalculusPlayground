@@ -10562,3 +10562,16 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Independent review: no blocking findings; 1 important + 6 minor corrections applied. Nothing in R44 is [kernel]. Notes §77.
 - Next: Stage 485 — Sig_GF0h as the C40 procedure, 17-leaf stratum.
 
+## 2026-12-11 — Stage 485 (Lean, kernel): the (P Q)^n family, uniformly
+
+- Python spike: the Stage 472 / 473 family GF0.0 completion (generic watch of the n = 0 pair), seeded with n = 0..3 and
+  with P Q layers quotiented to one, closes at 22 states / 136 transitions / 56 reach pairs and separates every member
+  n = 0..40 (layer quotient m = 2 / 3 gives 30 / 38 states; m = 3 seeded at n <= 3 fails from n = 4). No per-n growth:
+  R44's 48 + 8n came from GF0.0 naming every layer apart.
+- Uniformity is a layer invariant, not a run fixed point: P Q has the single run 9; side sets L1 = {7, 11} (R in 7),
+  L2 = {10, 12} (R' in 10) are closed under the 9-layer and no L1 x L2 pair is in reach.
+- `Universality/PQFamily.lean` [kernel, axioms propext + Quot.sound]: `pq_family_not_joinable : ∀ n, ¬ Joinable (pq n R)
+  (pq n R')`, `pq_family_not_joinable₂` (all n, m), `pq_not_joinable_of_acc` (any x in L1, y in L2),
+  `pq_family_not_conv`; generic schema `not_joinable_of_layers`. Generator `probes/stage485_pqgen.py` + 9 tests.
+  File builds in ~1.6 s, < 0.8 GB. Notes §78.
+
