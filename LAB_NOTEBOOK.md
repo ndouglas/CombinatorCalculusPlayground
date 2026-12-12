@@ -10734,3 +10734,17 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Build 23–36 s incremental, peak ~1.36 GB; 90 Audit pins; tests 15 new (+ stage485/487/488/492: 66 pass, 1 skip).
   Notes §87.
 - Next: C43's hard direction against H (H-rejected ⇒ twin fillings not joinable), or the twin rule (YCertified).
+
+## 2026-12-12 — Stage 495 (docs, R49): persistent spine-bottom addresses expose every H-rejected twin context
+
+- Product idea (H/M x twin, merged Genet completion) separates 0 of 220,951 rows. What works is bottom-up: Lemma B (the
+  frozen tail of the right spine is never touched except inside regions), Lemma F (persistent addresses), Lemma N
+  (no-hnf prefixes), hnf rule; Corollary: distinct normal subterms at a common persistent address ⇒ not joinable.
+- C30 pair in two steps; corrected 25-state certificate (746 transitions, reach 71) [checked in Python]. Uniform per-class
+  automata A_τ^bot (21–26 st) and A_τ^σ (145–148 st): 83/97 and 95/97 deep-equal pairs certified.
+- Coverage (reviewer's independent implementation): ALL 220,951 H-rejected rows expose (220,916 ≤ 12 R₀ rounds, 2 twin
+  rule, 33 at rounds 13–15); 0 firings on 177,698 joined rows. The 48-row residue was the scanner's depth cap 6.
+- C46 registered per class, multi-hole form (⟹ C43's hard direction for that class; with C45 decidable). Lemma P restated
+  (X*). Nothing [kernel]. Notes §88.
+- Review: 1 blocking (C30 certificate built for the wrong A), 4 important, 9 minor, all applied.
+- Next: Stage 496 — kernel `SpineBottom.lean`, then the C33' frontier at large.
