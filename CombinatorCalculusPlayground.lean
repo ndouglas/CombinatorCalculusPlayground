@@ -90,3 +90,5 @@ import CombinatorCalculusPlayground.Universality.C43PCheck
 import CombinatorCalculusPlayground.Universality.C43PData
 import CombinatorCalculusPlayground.Universality.C43P
 import CombinatorCalculusPlayground.Universality.C43PInst
+import CombinatorCalculusPlayground.Universality.SpineHole
+import CombinatorCalculusPlayground.Universality.SpineHoleInst

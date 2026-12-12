@@ -69,6 +69,8 @@ import CombinatorCalculusPlayground.Universality.C43PCheck
 import CombinatorCalculusPlayground.Universality.C43PData
 import CombinatorCalculusPlayground.Universality.C43P
 import CombinatorCalculusPlayground.Universality.C43PInst
+import CombinatorCalculusPlayground.Universality.SpineHole
+import CombinatorCalculusPlayground.Universality.SpineHoleInst
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -3595,3 +3597,148 @@ import CombinatorCalculusPlayground.Universality.C43PInst
 #guard_msgs in #print axioms C43P.p1_nf_holes
 /-- info: 'C43P.inPM_rejected'' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms C43P.inPM_rejected'
+
+-- ## Stage 500: R51's P*A in the kernel (`Universality/SpineHole*.lean`): Spine lemma, SpineBottom-address exposure
+-- (bridge from C43P's `sx`), generalized Transfer, Lemma N, Lemma A (EA), Theorem P*A, C43 on L(H) ∪ P ∪ P*A; instances
+/-- info: 'SpineHole.st_fillG' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineHole.st_fillG
+/-- info: 'SpineHole.stG_noC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineHole.stG_noC
+/-- info: 'SpineHole.d34' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineHole.d34
+/-- info: 'SpineHole.kfree_fillG' does not depend on any axioms -/
+#guard_msgs in #print axioms SpineHole.kfree_fillG
+/-- info: 'SpineHole.anchored_of_normal' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineHole.anchored_of_normal
+/-- info: 'SpineHole.XE.of_exp' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.XE.of_exp
+/-- info: 'SpineHole.not_joinable_of_XE' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.not_joinable_of_XE
+/-- info: 'SpineHole.spine_nodeAt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.spine_nodeAt
+/-- info: 'SpineHole.XE.spine' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.XE.spine
+/-- info: 'SpineHole.spine_extract' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.spine_extract
+/-- info: 'SpineHole.spine_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.spine_not_joinable
+/-- info: 'SpineHole.extract_node_app' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.extract_node_app
+/-- info: 'SpineHole.XB.app_left' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.XB.app_left
+/-- info: 'SpineHole.XE.sc' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineHole.XE.sc
+/-- info: 'SpineHole.XE.s1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineHole.XE.s1
+/-- info: 'SpineHole.XE.s2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineHole.XE.s2
+/-- info: 'SpineHole.XE.na' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineHole.XE.na
+/-- info: 'SpineHole.XE.nf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.XE.nf
+/-- info: 'SpineHole.XE.viaSS' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineHole.XE.viaSS
+/-- info: 'SpineHole.transferX' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.transferX
+/-- info: 'SpineHole.node_route' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.node_route
+/-- info: 'SpineHole.eaHead_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.eaHead_sound
+/-- info: 'SpineHole.eaStep_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.eaStep_sound
+/-- info: 'SpineHole.eaF_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.eaF_sound
+/-- info: 'SpineHole.ea_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.ea_sound
+/-- info: 'SpineHole.pA_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.pA_sound
+/-- info: 'SpineHole.exposed_of_inPStarA' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.exposed_of_inPStarA
+/-- info: 'SpineHole.not_joinable_of_inPStarA' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.not_joinable_of_inPStarA
+/-- info: 'SpineHole.inPStarA_rejected' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.inPStarA_rejected
+/-- info: 'SpineHole.joinable_iff_Hacc_on'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.joinable_iff_Hacc_on'
+/-- info: 'SpineHole.cls_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineHole.cls_P1
+/-- info: 'SpineHole.cls_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineHole.cls_P2
+/-- info: 'SpineHole.cls_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineHole.cls_P3
+/-- info: 'SpineHole.cls_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineHole.cls_P4
+/-- info: 'SpineHole.P1.spine_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.P1.spine_not_joinable
+/-- info: 'SpineHole.P2.spine_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.P2.spine_not_joinable
+/-- info: 'SpineHole.P3.spine_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.P3.spine_not_joinable
+/-- info: 'SpineHole.P4.spine_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.P4.spine_not_joinable
+/-- info: 'SpineHole.P1.c43_on_PStarA' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.P1.c43_on_PStarA
+/-- info: 'SpineHole.P2.c43_on_PStarA' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.P2.c43_on_PStarA
+/-- info: 'SpineHole.P3.c43_on_PStarA' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.P3.c43_on_PStarA
+/-- info: 'SpineHole.P4.c43_on_PStarA' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.P4.c43_on_PStarA
+/-- info: 'SpineHole.P1.inPStarA_rejected' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.P1.inPStarA_rejected
+/-- info: 'SpineHole.P3.inPStarA_rejected' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.P3.inPStarA_rejected
+/-- info: 'SpineHole.P4.inPStarA_rejected' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.P4.inPStarA_rejected
+/-- info: 'SpineHole.P1.joinable_iff_Hacc_on'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.P1.joinable_iff_Hacc_on'
+/-- info: 'SpineHole.P2.joinable_iff_Hacc_on'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.P2.joinable_iff_Hacc_on'
+/-- info: 'SpineHole.P3.joinable_iff_Hacc_on'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.P3.joinable_iff_Hacc_on'
+/-- info: 'SpineHole.P4.joinable_iff_Hacc_on'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.P4.joinable_iff_Hacc_on'
+/-- info: 'SpineHole.pA_of_inPT' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.pA_of_inPT
+/-- info: 'SpineHole.inPStarA_of_inP' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.inPStarA_of_inP
+/-- info: 'SpineHole.pA_of_pStar' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineHole.pA_of_pStar
+/-- info: 'SpineHole.deq97_PStarA' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineHole.deq97_PStarA
+/-- info: 'SpineHole.deqPA_classes' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineHole.deqPA_classes
+/-- info: 'SpineHole.deqPA_split' does not depend on any axioms -/
+#guard_msgs in #print axioms SpineHole.deqPA_split
+/-- info: 'SpineHole.deq97_not_pStar' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineHole.deq97_not_pStar
+/-- info: 'SpineHole.deq97_classes' does not depend on any axioms -/
+#guard_msgs in #print axioms SpineHole.deq97_classes
+/-- info: 'SpineHole.deq97_PStarA_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.deq97_PStarA_not_joinable
+/-- info: 'SpineHole.c30_inPStarA' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineHole.c30_inPStarA
+/-- info: 'SpineHole.c30_PStarA' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.c30_PStarA
+/-- info: 'SpineHole.census_PStarA_count' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineHole.census_PStarA_count
+/-- info: 'SpineHole.nf_PStarA_count' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineHole.nf_PStarA_count
+/-- info: 'SpineHole.census_P_sub' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineHole.census_P_sub
+/-- info: 'SpineHole.slice_tot' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineHole.slice_tot
+/-- info: 'SpineHole.slice_holes' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineHole.slice_holes
+/-- info: 'SpineHole.slice24_eq' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineHole.slice24_eq
+/-- info: 'SpineHole.slice23_eq' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineHole.slice23_eq
+/-- info: 'SpineHole.slice25_eq' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineHole.slice25_eq
+/-- info: 'SpineHole.st_ne_34_of_normal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.st_ne_34_of_normal
+/-- info: 'SpineHole.cls34_not_normal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.cls34_not_normal
+/-- info: 'SpineHole.P2.inPStarA_rejected' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineHole.P2.inPStarA_rejected
