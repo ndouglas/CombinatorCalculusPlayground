@@ -3032,3 +3032,7 @@ import CombinatorCalculusPlayground.Universality.Certify
 #guard_msgs in #print axioms Certify.p1_cert_length
 /-- info: 'Certify.p1_nf_length' does not depend on any axioms -/
 #guard_msgs in #print axioms Certify.p1_nf_length
+/-- info: 'Certify.csteps_hasHole' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.csteps_hasHole
+/-- info: 'Certify.Certified.ycertified' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Certify.Certified.ycertified

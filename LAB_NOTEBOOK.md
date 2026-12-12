@@ -10663,3 +10663,7 @@ separation stands; `stage425_pairs16w40_4m.out`).
   `decide +kernel` (59 certified rows joinable, 55 normal-form rows not joinable / not certified, P1–P4; < 1 s kernel).
 - Build: full `lake build` 15 s, peak 583 MB; 76 Audit pins. Notes §83.
 - Not done: Lemma 3 (cofinality), Lemma 8, the whole normal-form stratum as one theorem, the Cert learning probe.
+- Review (APPROVE, no blocking): added `csteps_hasHole` (R₀ never erases a hole, so `nf_joinable_iff₀` on holed
+  contexts says only "not joinable, not certified"; a hole-free R_Y-normal form needs the twin rule); STATUS wording
+  for the twin-rule form of Lemma 2 fixed; P2–P4 nf rows are complete populations (3 per class, same contexts);
+  sampling scripts in untracked `probes/prototypes/stage490/`.

@@ -16,6 +16,9 @@
 --   fillings are NOT joinable, for any two distinct normal fillers of the shape `S a b` (no twin property is needed
 --   in the R₀ form). So on contexts with an R_Y-normal form: joinable ⟺ certified ⟺ the normal form has no hole —
 --   C42 (and C43, when the normal form is reached by R₀ steps) on the normalising stratum.
+--   Since R₀ steps never erase a hole (`csteps_hasHole`), in `nf_joinable_iff₀` 'D has no hole' just means 'C has
+--   no hole': on holed contexts it says that an R₀ path to an R_Y-normal form proves non-joinability (and
+--   non-certification). In `nf_joinable_iff` a hole-free D can arise only when the twin rule consumes every hole.
 --   R₀-normal forms that still have an APPLIED hole are not covered (they are not R_Y-normal: the twin rule fires).
 -- * **Checkers** (`certCheck`, `nfCheck`, `nfCheck₀`): Gross–Knuth rounds (`gk`, `gkY`: complete development of all
 --   redexes, R₀ / R_Y) with soundness theorems; kernel instances for census contexts follow.
@@ -359,6 +362,27 @@ theorem nf_joinable_iff₀ {τ₁ τ₂ : Term} (hτ : ∀ v, Joinable (Term.app
     · exact absurd hj (nf_not_joinable₀ hS₁ hS₂ hn₁ hn₂ hne hs hD hh)
   exact ⟨⟨fun h => hc (hj h), certified_joinable hτ⟩, ⟨fun h => hj (certified_joinable hτ h), hc⟩⟩
 
+/-- One marked S step never erases a hole (S duplicates and never drops an argument). -/
+theorem cstep_hasHole {C D : Ctx} (h : CStep C D) (hC : hasHole C = true) : hasHole D = true := by
+  induction h with
+  | S_red a b c => simp_all [hasHole]; rcases hC with (h | h) | h <;> simp [h]
+  | appL _ ih =>
+    simp only [hasHole, Bool.or_eq_true] at hC ⊢
+    rcases hC with h | h
+    · exact .inl (ih h)
+    · exact .inr h
+  | appR _ ih =>
+    simp only [hasHole, Bool.or_eq_true] at hC ⊢
+    rcases hC with h | h
+    · exact .inl h
+    · exact .inr (ih h)
+
+/-- **R₀ never erases a hole.** Hence in `nf_joinable_iff₀` "`D` has no hole" just means "`C` has no hole". -/
+theorem csteps_hasHole {C D : Ctx} (h : CSteps C D) (hC : hasHole C = true) : hasHole D = true := by
+  induction h with
+  | refl => exact hC
+  | tail s _ ih => exact ih (cstep_hasHole s hC)
+
 -- ## Checkers: Gross–Knuth rounds (complete developments), sound for `Certified` and Lemma 9
 
 /-- The Boolean `AppliedHoles`. -/
@@ -678,11 +702,13 @@ theorem nfSep₀_not_certified {C : Ctx} (h : NfSep₀ C) : ¬ Certified C :=
 end P4
 
 -- ## Census instances (R46 §2.2: the 12-leaf P1 census and R42's slot census for P2–P4)
--- A stratified sample (seed 490; per twin class, verdict and Gross–Knuth round count, the rows with the smallest
--- intermediate terms among 40 drawn) of the R46 rows `probes/prototypes/stage489/ct_out.jsonl` (P1) and
--- `ct_o2_out.jsonl` (P2–P4): `(k, C)` with `k` the R_Y round at which R46 reached its verdict (`cert`: every hole
--- applied; `nf`: an R_Y-normal form with a hole). The kernel re-runs every check with R₀ rounds (`certCheck`,
--- `nfCheck₀`: the twin rule is never needed) and, for the `nf` rows, also with R_Y rounds (`nfCheck`).
+-- 114 rows chosen from R46's (untracked) `probes/prototypes/stage489/ct_out.jsonl` (P1) and `ct_o2_out.jsonl`
+-- (P2–P4) by the untracked scripts `probes/prototypes/stage490/pick.py`, `pick2.py`, `emit.py` (seed 490; per class,
+-- verdict and round count, the rows with the smallest intermediate terms among 40 drawn). The P2–P4 `nf` lists are
+-- not samples: they are all 3 R_Y-normal-form rows of each class's slot census (the same three contexts). Each row
+-- is `(k, C)` with `k` the R_Y round at which R46 reached its verdict (`cert`: every hole applied; `nf`: an
+-- R_Y-normal form with a hole), and each is re-verified by the kernel: every check is re-run with R₀ rounds
+-- (`certCheck`, `nfCheck₀`: the twin rule is never needed) and, for the `nf` rows, also with R_Y rounds (`nfCheck`).
 
 /-- P1 census rows (R46 `cert`): `S (S (S (S (S (S (S S) (S Y S S))))))` (1); `S (S (S (S (S (S S S S) S))) Y S)` (1); `S (S (S (S S S) (S (S Y S S))) S)` (1); `S S (S (S (S S S) (S (S Y)))) S S` (10); `S (S S (S S) S S S) (S Y) S S` (10); `S S (S S) S S S S (S Y S) S` (10); `S (S S S S S S S) (S Y) S S` (11); `S S S S S S S S (S Y S) S` (11); `S S S S S S S S (S S Y) S` (11); `S S (S S) S S S S S S Y S` (12); `S S S S S S S S S S Y S` (13); `S (S (S (S (S S) Y) (S (S S)) S S))` (2); `S (S (S (S Y S) (S (S (S (S S)))) S))` (2); `S (S (S S (S (S Y (S S)) (S S) S)))` (2); `S (S (S (S (S (S S) S)) Y) S) S S` (3); `S S (S (S (S (S (S S)) Y) S) S S)` (3); `S (S (S (S (S (S Y) S) (S S) S))) S` (3); `S (S (S S (S S (S Y)) S S) S) S` (4); `S S (S (S Y (S S (S S)))) S S S` (4); `S (S (S S (S (S Y)) S S S S) S)` (4); `S (S S (S (S (S Y S) S)) S S S)` (5); `S S (S (S (S S Y) S)) S S S S` (5); `S (S S (S S (S (S (S Y) S)) S S))` (5); `S S (S (S (S (S S Y) S) S)) S S` (6); `S S (S (S (S (S Y) S) (S S))) S S` (6); `S (S S (S (S (S S Y) (S S)))) S S` (6); `S (S S (S (S (S (S Y) S) S))) S S` (7); `S S (S (S (S (S (S Y S)) S))) S S` (7); `S (S S (S (S (S (S (S Y))) S)) S S)` (7); `S S (S (S S (S (S (S Y) S)))) S S` (8); `S S (S (S (S (S (S (S Y)))) S)) S S` (8); `S (S S (S S (S (S (S (S Y)))))) S S` (8); `S S (S (S S (S (S (S (S Y)))))) S S` (9); `S (S (S (S S S) (S (S Y))) S) S S` (9); `S S (S (S (S S S) (S (S Y))) S) S` (9). -/
 def p1_cert : List (Nat × Ctx) := [
