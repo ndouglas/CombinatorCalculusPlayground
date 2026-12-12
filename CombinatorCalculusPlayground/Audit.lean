@@ -2634,3 +2634,19 @@ import CombinatorCalculusPlayground.Universality.PQFamily
 #guard_msgs in #print axioms PQFamily.pq_family_not_joinable
 /-- info: 'PQFamily.pq_family_not_conv' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms PQFamily.pq_family_not_conv
+-- Stage 485 review: the acceptance leaves, and R43's 16 / 17-leaf nesting-7 pair (t, u) via its reductions to the n = 3
+-- member (`PQFamily.tu_not_joinable`).
+/-- info: 'PQFamily.pq_acc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PQFamily.pq_acc
+/-- info: 'PQFamily.R_acc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PQFamily.R_acc
+/-- info: 'PQFamily.R'_acc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PQFamily.R'_acc
+/-- info: 'PQFamily.t_steps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PQFamily.t_steps
+/-- info: 'PQFamily.u_steps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PQFamily.u_steps
+/-- info: 'PQFamily.tu_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PQFamily.tu_not_joinable
+/-- info: 'PQFamily.autPQ_sideSep' does not depend on any axioms -/
+#guard_msgs in #print axioms PQFamily.autPQ_sideSep

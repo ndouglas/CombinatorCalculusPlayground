@@ -7,7 +7,10 @@
 # * the emitted literal re-parses to an automaton passing TreeAut.lean's Boolean checks (closedS, reachClosed);
 # * P Q has exactly one run; the side sets L1 / L2 contain the runs of R / R' and are closed under one P Q layer;
 #   no pair of L1 x L2 is in reach (so every (P Q)^n R / (P Q)^m R' pair is separated);
-# * direct runs separate members n = 0..12, and stage447_sep.check accepts the certificates for n = 0..6.
+# * direct runs separate members n = 0..12, and stage447_sep.check accepts the certificates for n = 0..6;
+# * single-member completions: 14 + 8n states with no quotient, constant 22 with the one-layer quotient (n >= 1);
+# * R43's (t, u) replays to the n = 3 member in 14 / 11 steps, and stage447_sep.check accepts autPQ on (t, u) through
+#   those recorded steps.
 import os
 import subprocess
 import sys
@@ -87,3 +90,23 @@ def test_control_rejected(d):
     q = min(G.runs_set(d, t))
     cert = P.Cert(d.sv, tuple(d.trip), tuple(d.reach), q, q, (), (), 'stage485', d.n)
     assert P.check(cert, t, t) is not True
+
+
+def test_single_member_sizes():
+    assert [G.plain_states(n) for n in range(6)] == [14 + 8 * n for n in range(6)]
+    assert [G.quot_states(n) for n in range(1, 6)] == [22] * 5
+
+
+def test_tu_replays_to_member_3(d):
+    t, u = P.parse(G.TU_T), P.parse(G.TU_U)
+    assert (P.size(t), P.size(u)) == (16, 17)
+    assert (len(d.tu_t), len(d.tu_u)) == (14, 11)
+    assert G.replay(d.tu_t, t) == G.member(3, G.R) and G.replay(d.tu_u, u) == G.member(3, G.R2)
+
+
+def test_stage447_check_accepts_tu(d):
+    t, u = P.parse(G.TU_T), P.parse(G.TU_U)
+    lr = lambda ps: tuple(''.join('L' if b else 'R' for b in p) for p in ps)
+    q1, q2 = min(G.runs_set(d, G.member(3, G.R))), min(G.runs_set(d, G.member(3, G.R2)))
+    cert = P.Cert(d.sv, tuple(d.trip), tuple(d.reach), q1, q2, lr(d.tu_t), lr(d.tu_u), 'stage485', d.n)
+    assert P.check(cert, t, u) is True

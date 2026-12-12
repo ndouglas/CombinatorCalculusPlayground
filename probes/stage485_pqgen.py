@@ -19,7 +19,16 @@
 #   * `TreeAut.autPQ` in the encoding of TreeAut.lean (trans indexed by first state, sorted (b, r) rows; reach = the
 #     closed common-pair set of the completion; Lean only checks closure, minimality is never used);
 #   * `PQFamily.autPQ_pq : Nat` (the run of P Q), `autPQ_L₁`, `autPQ_L₂ : List Nat` (the side sets), and
-#     `autPQ_q₁`, `autPQ_q₂ : Nat` (the runs of R, R').
+#     `autPQ_q₁`, `autPQ_q₂ : Nat` (the runs of R, R');
+#   * `PQFamily.tu_steps_t`, `tu_steps_u : List (List Bool)`: redex paths (true = left, from the root; ItemLift.replay)
+#     of shortest reductions t ->* (P Q)^3 R (14 steps) and u ->* (P Q)^3 R' (11 steps), for R43's 16 / 17-leaf pair
+#     t = S (S (S S S S S S S)) (S (S (S S))) (S (S S)), u = S (S (S S (S S (S S S) S))) (S (S (S S))) (S (S S)),
+#     found by breadth-first search over S-steps (deterministic order: root, then left, then right subterm).
+#
+# Size measurement (R44 consistency): plain GF0.0 on member n alone, no quotient, has 14 + 8n states (n = 0..5); with
+# the one-layer quotient the count is 22 for every n >= 1 (`plain_states`, `quot_states`). R44's 48 + 8n root
+# certificates are consistent with this (R44 adds the N-leaf lift on top). A single n = 1 seed also closes at 22 states,
+# but its table is not identical to the emitted one (its watch is that of the n = 1 pair); the seeds n = 0..3 are kept.
 # The Boolean re-checks below re-implement TreeAut.lean's checks on the re-parsed literal (transcription guard only);
 # the kernel checks in PQFamily.lean are what the theorem rests on.
 # Deterministic; single process; tiny (< 50 MB, < 1 s).
@@ -47,6 +56,9 @@ Q = (B, PP)
 PQ = (PP, Q)
 R = ((P.S, PP), Q)
 R2 = ((P.S, Q), PQ)
+TU_T = 'S (S (S S S S S S S)) (S (S (S S))) (S (S S))'
+TU_U = 'S (S (S S (S S (S S S) S))) (S (S (S S))) (S (S S))'
+TU_N = 3
 SEED_NS = (0, 1, 2, 3)       # members seeding the completion
 LAYER_M = 1                  # P Q layer quotient: more than m layers are named as m
 
@@ -81,6 +93,80 @@ def layer_canon(m):
     return canon
 
 
+def plain_states(n):
+    """states of plain GF0.0 (generic watch, no quotient) on the single member n"""
+    pair = (member(n, R), member(n, R2))
+    return F.fam_gf([pair], 0, 0, GF._generic_watch(*pair), lambda t: t).nstates
+
+
+def quot_states(n):
+    """states of the one-layer-quotient completion seeded with the single member n"""
+    pair = (member(n, R), member(n, R2))
+    return F.fam_gf([pair], 0, 0, GF._generic_watch(*pair), layer_canon(LAYER_M)).nstates
+
+
+def _redexes(t, path=()):
+    """(path, contractum-in-context) for every S-redex of t; path entries True = left; root, left, right order"""
+    if t == P.S:
+        return
+    f, x = t
+    if f != P.S and f[0] != P.S and f[0][0] == P.S:
+        yield path, ((f[0][1], x), (f[1], x))
+    for p, f2 in _redexes(f, path + (True,)):
+        yield p, (f2, x)
+    for p, x2 in _redexes(x, path + (False,)):
+        yield p, (f, x2)
+
+
+def contract_path(t, path):
+    """contract the S-redex at path (True = left), as ItemLift.contractAt; None if there is none"""
+    if not path:
+        if t != P.S and t[0] != P.S and t[0][0] != P.S and t[0][0][0] == P.S:
+            return ((t[0][0][1], t[1]), (t[0][1], t[1]))
+        return None
+    if t == P.S:
+        return None
+    if path[0]:
+        r = contract_path(t[0], path[1:])
+        return None if r is None else (r, t[1])
+    r = contract_path(t[1], path[1:])
+    return None if r is None else (t[0], r)
+
+
+def replay(paths, t):
+    for p in paths:
+        t = contract_path(t, p)
+        if t is None:
+            return None
+    return t
+
+
+def shortest_paths(t, target, max_states=200000):
+    """redex paths of a shortest reduction t ->* target (breadth-first)"""
+    prev = {t: None}
+    frontier = [t]
+    while frontier and len(prev) < max_states:
+        nxt = []
+        for s in frontier:
+            for p, s2 in _redexes(s):
+                if s2 in prev:
+                    continue
+                prev[s2] = (s, p)
+                if s2 == target:
+                    out = []
+                    while prev[s2] is not None:
+                        s2, pp = prev[s2]
+                        out.append(pp)
+                    return out[::-1]
+                nxt.append(s2)
+        frontier = nxt
+    raise RuntimeError('stage485_pqgen: no reduction to the target found')
+
+
+def tu_paths():
+    return (shortest_paths(P.parse(TU_T), member(TU_N, R)), shortest_paths(P.parse(TU_U), member(TU_N, R2)))
+
+
 class Data(NamedTuple):
     n: int
     sv: int
@@ -92,6 +178,8 @@ class Data(NamedTuple):
     L2: tuple
     q1: int              # the run of R
     q2: int              # the run of R'
+    tu_t: list           # redex paths t ->* (P Q)^3 R
+    tu_u: list           # redex paths u ->* (P Q)^3 R'
 
 
 def runs_set(d, t):
@@ -139,7 +227,7 @@ def build():
         raise RuntimeError('stage485_pqgen: duplicate transitions')
     rows = [sorted((b, r) for (a, b, r) in trip if a == st) for st in range(n)]
     reach = sorted(set(map(tuple, cert.reach)))
-    d = Data(n, cert.sv, trip, rows, reach, 0, (), (), 0, 0)
+    d = Data(n, cert.sv, trip, rows, reach, 0, (), (), 0, 0, [], [])
     pq = _single(runs_set(d, PQ), 'P Q')
     q1 = _single(runs_set(d, R), 'R')
     q2 = _single(runs_set(d, R2), "R'")
@@ -148,7 +236,12 @@ def build():
     bad = [(a, b) for a in d.L1 for b in d.L2 if (a, b) in Rs]
     if bad:
         raise RuntimeError('stage485_pqgen: side pairs in reach: %s' % bad)
-    return d
+    pt, pu = tu_paths()
+    return d._replace(tu_t=pt, tu_u=pu)
+
+
+def _paths(ps):
+    return '[' + ', '.join('[' + ', '.join('true' if b else 'false' for b in p) + ']' for p in ps) + ']'
 
 
 def _nats(xs):
@@ -196,6 +289,14 @@ def emit(d):
     out.append('/-- Side 2: the least set containing the run of `R\'` closed under one `P Q` layer. -/')
     out.append(f'def autPQ_L₂ : List Nat := {_nats(d.L2)}')
     out.append('')
+    out.append(f'/-- Redex paths (`true` = left; `ItemLift.replay`) of a {len(d.tu_t)}-step reduction')
+    out.append(f'`{TU_T}` ⟶* `(P Q)³ R`. -/')
+    out.append(f'def tu_steps_t : List (List Bool) := {_paths(d.tu_t)}')
+    out.append('')
+    out.append(f'/-- Redex paths (`true` = left; `ItemLift.replay`) of a {len(d.tu_u)}-step reduction')
+    out.append(f'`{TU_U}` ⟶* `(P Q)³ R\'`. -/')
+    out.append(f'def tu_steps_u : List (List Bool) := {_paths(d.tu_u)}')
+    out.append('')
     out.append('end PQFamily')
     out.append(END)
     return '\n'.join(out)
@@ -235,7 +336,11 @@ def check(d, nmax=40):
         ok.append(bool(a) and bool(b) and a <= set(d.L1) and b <= set(d.L2)
                   and not any((x, y) in Rs for x in a for y in b))
     print('separates n = 0..%d:' % nmax, all(ok), 'pq', d.pq, 'L1', d.L1, 'L2', d.L2)
-    return same and bad == 0 and rbad == 0 and all(ok)
+    tu = (replay(d.tu_t, P.parse(TU_T)) == member(TU_N, R) and replay(d.tu_u, P.parse(TU_U)) == member(TU_N, R2))
+    print('(t, u) replays to the n = %d member:' % TU_N, tu, 'steps', len(d.tu_t), len(d.tu_u))
+    sizes = [(plain_states(k), quot_states(k)) for k in range(6)]
+    print('single-member states (no quotient, one-layer quotient), n = 0..5:', sizes)
+    return same and bad == 0 and rbad == 0 and all(ok) and tu
 
 
 def main(argv):
