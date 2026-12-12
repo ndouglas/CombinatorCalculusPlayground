@@ -57,6 +57,8 @@ import CombinatorCalculusPlayground.Universality.SAlg
 import CombinatorCalculusPlayground.Universality.ItemLift
 import CombinatorCalculusPlayground.Universality.PQFamily
 import CombinatorCalculusPlayground.Universality.C0Family
+import CombinatorCalculusPlayground.Universality.C0Family2
+import CombinatorCalculusPlayground.Universality.NPLift
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -2737,3 +2739,138 @@ import CombinatorCalculusPlayground.Universality.C0Family
 #guard_msgs in #print axioms C0Family.autG_closedS
 /-- info: 'C0Family.censusG_params' does not depend on any axioms -/
 #guard_msgs in #print axioms C0Family.censusG_params
+
+-- Stage 488: stars over SETS of layer words (`C0Family2.WExp`, `wmem_coll`, `not_joinable_of_wexpR`); three more
+-- uniform C₀ families O / D / W (`Universality/C0Family2.lean`); the NP (new-prefix) lift as a semantic lemma
+-- (`NPLift.np_lift`, rigid prefixes, `rigid_of_acc`), the NP family uniform in the tower, and all 50 R43 census
+-- frontier pairs not joinable (`NPLift.census50_not_joinable`) (`Universality/NPLift.lean`).
+/-- info: 'C0Family2.peelW_sound' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C0Family2.peelW_sound
+/-- info: 'C0Family2.memW_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C0Family2.memW_sound
+/-- info: 'C0Family2.repP_word' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C0Family2.repP_word
+/-- info: 'C0Family2.wmem_coll' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C0Family2.wmem_coll
+/-- info: 'C0Family2.not_joinable_of_wexpR' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C0Family2.not_joinable_of_wexpR
+/-- info: 'C0Family2.wmem_wrapW' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C0Family2.wmem_wrapW
+/-- info: 'C0Family2.autO_closedS' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C0Family2.autO_closedS
+/-- info: 'C0Family2.autO_reachClosedR' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C0Family2.autO_reachClosedR
+/-- info: 'C0Family2.famO_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C0Family2.famO_ok
+/-- info: 'C0Family2.famO_sep' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C0Family2.famO_sep
+/-- info: 'C0Family2.censusO_mem' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C0Family2.censusO_mem
+/-- info: 'C0Family2.famO_mem_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C0Family2.famO_mem_not_joinable
+/-- info: 'C0Family2.famO_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C0Family2.famO_not_joinable
+/-- info: 'C0Family2.famO_not_conv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C0Family2.famO_not_conv
+/-- info: 'C0Family2.censusO_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C0Family2.censusO_not_joinable
+/-- info: 'C0Family2.autD_closedS' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C0Family2.autD_closedS
+/-- info: 'C0Family2.autD_reachClosedR' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C0Family2.autD_reachClosedR
+/-- info: 'C0Family2.famD_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C0Family2.famD_ok
+/-- info: 'C0Family2.famD_sep' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C0Family2.famD_sep
+/-- info: 'C0Family2.censusD_mem' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C0Family2.censusD_mem
+/-- info: 'C0Family2.famD_mem_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C0Family2.famD_mem_not_joinable
+/-- info: 'C0Family2.famD_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C0Family2.famD_not_joinable
+/-- info: 'C0Family2.famD_not_conv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C0Family2.famD_not_conv
+/-- info: 'C0Family2.censusD_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C0Family2.censusD_not_joinable
+/-- info: 'C0Family2.autW_closedS' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C0Family2.autW_closedS
+/-- info: 'C0Family2.autW_reachClosedR' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C0Family2.autW_reachClosedR
+/-- info: 'C0Family2.famW_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C0Family2.famW_ok
+/-- info: 'C0Family2.famW_sep' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C0Family2.famW_sep
+/-- info: 'C0Family2.censusW_mem' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C0Family2.censusW_mem
+/-- info: 'C0Family2.famW_mem_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C0Family2.famW_mem_not_joinable
+/-- info: 'C0Family2.famW_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C0Family2.famW_not_joinable
+/-- info: 'C0Family2.famW_not_conv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C0Family2.famW_not_conv
+/-- info: 'C0Family2.censusW_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C0Family2.censusW_not_joinable
+/-- info: 'NPLift.Steps.apps_of_rigid' does not depend on any axioms -/
+#guard_msgs in #print axioms NPLift.Steps.apps_of_rigid
+/-- info: 'NPLift.Step.app_of_rigid' does not depend on any axioms -/
+#guard_msgs in #print axioms NPLift.Step.app_of_rigid
+/-- info: 'NPLift.Rigid.app' does not depend on any axioms -/
+#guard_msgs in #print axioms NPLift.Rigid.app
+/-- info: 'NPLift.apps_inj' does not depend on any axioms -/
+#guard_msgs in #print axioms NPLift.apps_inj
+/-- info: 'NPLift.np_lift' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NPLift.np_lift
+/-- info: 'NPLift.Rigid.of_noHnf' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NPLift.Rigid.of_noHnf
+/-- info: 'NPLift.rigid_of_acc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NPLift.rigid_of_acc
+/-- info: 'NPLift.np_of_pexpR' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NPLift.np_of_pexpR
+/-- info: 'NPLift.np_apps_of_pexpR' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NPLift.np_apps_of_pexpR
+/-- info: 'NPLift.autNP_closedS' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NPLift.autNP_closedS
+/-- info: 'NPLift.autNP_reachClosedR' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NPLift.autNP_reachClosedR
+/-- info: 'NPLift.npE_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NPLift.npE_ok
+/-- info: 'NPLift.npE_sepNP' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NPLift.npE_sepNP
+/-- info: 'NPLift.npFam_apps_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NPLift.npFam_apps_not_joinable
+/-- info: 'NPLift.npA_replay' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NPLift.npA_replay
+/-- info: 'NPLift.npA_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NPLift.npA_not_joinable
+/-- info: 'NPLift.npB_replay' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NPLift.npB_replay
+/-- info: 'NPLift.npB_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NPLift.npB_not_joinable
+/-- info: 'NPLift.npC_replay' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NPLift.npC_replay
+/-- info: 'NPLift.npC_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NPLift.npC_not_joinable
+/-- info: 'NPLift.npD_replay' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NPLift.npD_replay
+/-- info: 'NPLift.npD_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NPLift.npD_not_joinable
+/-- info: 'NPLift.npE_replay' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NPLift.npE_replay
+/-- info: 'NPLift.npE_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NPLift.npE_not_joinable
+/-- info: 'NPLift.np_family_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NPLift.np_family_not_joinable
+/-- info: 'NPLift.np_family_not_conv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NPLift.np_family_not_conv
+/-- info: 'NPLift.npB3_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NPLift.npB3_sound
+/-- info: 'NPLift.covered_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NPLift.covered_sound
+/-- info: 'NPLift.census50_length' does not depend on any axioms -/
+#guard_msgs in #print axioms NPLift.census50_length
+/-- info: 'NPLift.census50_covered' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NPLift.census50_covered
+/-- info: 'NPLift.census50_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NPLift.census50_not_joinable
+/-- info: 'NPLift.census50_not_conv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NPLift.census50_not_conv

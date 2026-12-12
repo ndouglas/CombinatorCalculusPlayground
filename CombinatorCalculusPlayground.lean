@@ -78,3 +78,5 @@ import CombinatorCalculusPlayground.Universality.SAlg
 import CombinatorCalculusPlayground.Universality.ItemLift
 import CombinatorCalculusPlayground.Universality.PQFamily
 import CombinatorCalculusPlayground.Universality.C0Family
+import CombinatorCalculusPlayground.Universality.C0Family2
+import CombinatorCalculusPlayground.Universality.NPLift

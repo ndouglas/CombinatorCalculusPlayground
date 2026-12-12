@@ -10609,3 +10609,31 @@ separation stands; `stage425_pairs16w40_4m.out`).
   row-range chunks; the leaf state's row (262 transitions) needed its own chunks of 30. Elaborator `decide` hit
   maxRecDepth on `closedS`; `decide +kernel` throughout. `rfl` on `autT_rr.length = 293` hit maxRecDepth too.
 - Build: C0Family 68 s, `lake build` peak 2.3 GB. Generator `probes/stage487_c0gen.py` + 18 tests. Notes §80.
+
+## 2026-12-12 — Stage 488 (spike + Lean, kernel): word-set stars, the NP lift, all 50 census frontier pairs
+
+- Spike (`probes/prototypes/stage488/`): single-pair GF0.0 separates all 9 non-NP leftovers of Stage 487 at the root.
+  Stars over sets of layer words need the matching naming quotient: name a run of more than two layer words by its top
+  two. Without it, `{S □, S S □}* S S z` keeps one merged top pair at every unroll depth; with it, it closes at 82
+  states. Several combinations merge even with every seed separated, so the families keep only the stars that close:
+  the chain star with the `S S □` / `□ S` wrappers, trailing S with the mixed wrappers, and O + D with trailing words
+  (GF caps).
+- NP rows: GF0.h at the root (h ≤ 3) never separates `S (S S S) W T S` or `S (S (S S)) W T S`. Instead, 3-7 head steps
+  that never look inside w = S^k z reach `P(w) a⃗`. The prefix family (three shapes, every w an independent tower) is
+  separated by 137 states, with all compared states outside Pre, for k ≥ 1.
+- Lean `Universality/C0Family2.lean` [kernel]:
+  - `WExp` / `WMem` / `wok` / `wmem_coll` / `not_joinable_of_wexpR` and `memW`;
+  - families `famO/D/W_not_joinable` (225 / 145 / 347 states) with census corollaries (+9 rows).
+- Lean `Universality/NPLift.lean` [kernel]:
+  - `Rigid`, `Steps.apps_of_rigid`, `np_lift` (any equally long argument lists), `Rigid.of_noHnf`, `rigid_of_acc`
+    (state outside Pre ⇒ rigid), `np_apps_of_pexpR`;
+  - `np_family_not_joinable` (∀ k ≥ 1), using head steps checked by `rfl` with w a variable;
+  - `census50_not_joinable`: **50 / 50**.
+  - Axioms ⊆ propext, Quot.sound.
+- Friction:
+  - `preB` with `==` on Nat pulled in Classical.choice (through `beq_self_eq_true`'s instance); switched to `Nat.beq`.
+  - One `decide` of `pairRow autW autW_rr 0` exceeded 6.5 GB. The generator now emits `reachClosedR` in cost-estimated
+    chunks: transition segments per partner for heavy rows, row ranges otherwise.
+  - The `rw [tow_add2, tow_add2]` rewrite looped into the inner `tow 2`; it now names its arguments.
+- Build: full rebuild of the two new modules 2 min 08 s, memguard peak 4.18 GB (C0Family2 117 s, NPLift 8.7 s).
+  Generator `probes/stage488_c0gen2.py` + 12 tests; the stage473/481/485/487 generator tests pass (63). Notes §81.
