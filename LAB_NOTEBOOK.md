@@ -10718,3 +10718,19 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Next: Stage 494 — kernel HAut.lean (accept direction, fresh inert Z instead of ω, proof trees as certificates), or
   C43's hard direction.
 
+## 2026-12-12 — Stage 494 (Lean, kernel): C45 in the kernel — Certified C ↔ H accepts
+
+- New `Universality/C45Core.lean`, `C45Sem.lean`, `C45Check.lean`, `C45Data.lean` (generated), `C45.lean` [kernel,
+  axioms ⊆ propext, Quot.sound]: `certified_iff_Hacc : Certified C ↔ Hacc C = true` (any number of holes),
+  `instance decCertified : DecidablePred Certified`, one-hole `certified_of_H` / `certified_iff_H`.
+- R48's proof: confluence over inert constants (GT α), Q_r for {S, Z}-terms by induction, the symbolic certifier as a
+  token-stream checker with one soundness lemma per rule (split via labelled holes + confluence, Z instead of ω, no
+  no-hnf), 929 obligations regenerated (`probes/stage494_c45_gen.py`) and checked by decide +kernel (~10 s), strata
+  A–D with strong induction on a structural index (7) and size (8).
+- Multi-hole: label holes, keep one as Y, others Z; M-bridge (`msig`, `rmask`) by decide. Corollaries
+  `joinable_of_Hacc`, `joinable_iff_Hacc_of_C43`.
+- Nothing in R48 failed in the kernel; deviations recorded in notes §87 (profiles over all accepting words, structural
+  measure, desc only along same-state chains). Lemma dependencies used: B ← 0, 2; C ← 0; D ← 7, 8.
+- Build 23–36 s incremental, peak ~1.36 GB; 90 Audit pins; tests 15 new (+ stage485/487/488/492: 66 pass, 1 skip).
+  Notes §87.
+- Next: C43's hard direction against H (H-rejected ⇒ twin fillings not joinable), or the twin rule (YCertified).
