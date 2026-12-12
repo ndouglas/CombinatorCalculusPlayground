@@ -60,6 +60,7 @@ import CombinatorCalculusPlayground.Universality.C0Family
 import CombinatorCalculusPlayground.Universality.C0Family2
 import CombinatorCalculusPlayground.Universality.NPLift
 import CombinatorCalculusPlayground.Universality.Certify
+import CombinatorCalculusPlayground.Universality.CertAut
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -3036,3 +3037,98 @@ import CombinatorCalculusPlayground.Universality.Certify
 #guard_msgs in #print axioms Certify.csteps_hasHole
 /-- info: 'Certify.Certified.ycertified' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Certify.Certified.ycertified
+
+-- ## Stage 492: the certifiability automaton H in the kernel (`Universality/CertAut.lean`): the 40-state multi-hole
+-- quotient M is an S-algebra, applied-hole terms are accepted, M agrees with the 39-state H on ≤ 1 hole; certified ⇒ H
+-- accepts; H rejects the contexts of all 97 known deep-equal pairs
+/-- info: 'CertAut.M_ranges' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CertAut.M_ranges
+/-- info: 'CertAut.M_rows_0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CertAut.M_rows_0
+/-- info: 'CertAut.M_rows_1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CertAut.M_rows_1
+/-- info: 'CertAut.M_rows_2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CertAut.M_rows_2
+/-- info: 'CertAut.M_rows_3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CertAut.M_rows_3
+/-- info: 'CertAut.M_check' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CertAut.M_check
+/-- info: 'CertAut.goodCheck_eq' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CertAut.goodCheck_eq
+/-- info: 'CertAut.hCheck_eq' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CertAut.hCheck_eq
+/-- info: 'CertAut.rtrip_closed' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CertAut.rtrip_closed
+/-- info: 'CertAut.rtrip_acc' does not depend on any axioms -/
+#guard_msgs in #print axioms CertAut.rtrip_acc
+/-- info: 'CertAut.base_mem' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CertAut.base_mem
+/-- info: 'CertAut.mval_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CertAut.mval_lt
+/-- info: 'CertAut.mval_cstep' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CertAut.mval_cstep
+/-- info: 'CertAut.mval_csteps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CertAut.mval_csteps
+/-- info: 'CertAut.Hacc_csteps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CertAut.Hacc_csteps
+/-- info: 'CertAut.mgood_of_ah' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CertAut.mgood_of_ah
+/-- info: 'CertAut.macc_of_good' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CertAut.macc_of_good
+/-- info: 'CertAut.Hacc_of_ah' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CertAut.Hacc_of_ah
+/-- info: 'CertAut.certified_imp_Hacc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CertAut.certified_imp_Hacc
+/-- info: 'CertAut.Hacc_false_not_certified' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CertAut.Hacc_false_not_certified
+/-- info: 'CertAut.hrun_spec' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CertAut.hrun_spec
+/-- info: 'CertAut.link' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CertAut.link
+/-- info: 'CertAut.Hacc_eq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CertAut.Hacc_eq
+/-- info: 'CertAut.certified_imp_H' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CertAut.certified_imp_H
+/-- info: 'CertAut.H_reject_not_certified' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CertAut.H_reject_not_certified
+/-- info: 'CertAut.joinable_imp_Hacc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CertAut.joinable_imp_Hacc
+/-- info: 'CertAut.not_joinable_of_C43' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CertAut.not_joinable_of_C43
+/-- info: 'CertAut.deq_f47_length' does not depend on any axioms -/
+#guard_msgs in #print axioms CertAut.deq_f47_length
+/-- info: 'CertAut.deq_fr50_length' does not depend on any axioms -/
+#guard_msgs in #print axioms CertAut.deq_fr50_length
+/-- info: 'CertAut.deq_f47_reject' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CertAut.deq_f47_reject
+/-- info: 'CertAut.deq_fr50_reject' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CertAut.deq_fr50_reject
+/-- info: 'CertAut.deq_not_certified' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CertAut.deq_not_certified
+/-- info: 'CertAut.census_nf_reject' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CertAut.census_nf_reject
+/-- info: 'CertAut.census_cert_accept' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CertAut.census_cert_accept
+-- Stage 492 review I1: R_Y-normal terms with a hole are H-rejected (55-class closure)
+/-- info: 'CertAut.shp_app' does not depend on any axioms -/
+#guard_msgs in #print axioms CertAut.shp_app
+/-- info: 'CertAut.shpApp_cases' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CertAut.shpApp_cases
+/-- info: 'CertAut.shp_eq_one' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CertAut.shp_eq_one
+/-- info: 'CertAut.shp_eq_two' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CertAut.shp_eq_two
+/-- info: 'CertAut.shp_ne_zero' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CertAut.shp_ne_zero
+/-- info: 'CertAut.shp_ne_three' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CertAut.shp_ne_three
+/-- info: 'CertAut.nfclsCheck_eq' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CertAut.nfclsCheck_eq
+/-- info: 'CertAut.nfcls_mem' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CertAut.nfcls_mem
+/-- info: 'CertAut.ynormal_hole_rejected' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CertAut.ynormal_hole_rejected
+/-- info: 'CertAut.nfSep₀_rejected' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CertAut.nfSep₀_rejected
+/-- info: 'CertAut.Hacc_of_ynormal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CertAut.Hacc_of_ynormal
