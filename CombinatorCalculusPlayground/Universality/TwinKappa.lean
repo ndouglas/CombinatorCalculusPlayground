@@ -1056,8 +1056,8 @@ def InSchemas (τ₁ τ₂ : Term) : Prop :=
 (R56's sense: the same normal form after one free atom, `Free.NfTwin1`; also joinable under every closed application)
 that is irreducible in R56's sense (`¬ Free.R56Reducible` on the `C45.GT` copies) is, up to orientation, a member of Θ
 or of some Ω_k (any parameters). The extra closed-joinability hypothesis and the parameters left unrestricted (R56 asks
-for normal X, Y) only weaken the statement, so R56's C55 implies it. The one relaxation is that R56's "smaller" is
-not asked of the hole pairs, which holds anyway (a hole of a context `C ≠ □` sits at a proper subterm). -/
+for normal X, Y) only weaken the statement, so R56's C55 implies it. The irreducibility is exactly R56's: R56's
+"smaller" is not written out because it holds automatically (a hole of a context `C ≠ □` sits at a proper subterm). -/
 def C55 : Prop :=
   ∀ (τ₁ τ₂ : Term) (x₁ x₂ : GT Nat), NormalForm τ₁ → NormalForm τ₂ → τ₁ ≠ τ₂ →
     (∀ a, Joinable (app τ₁ a) (app τ₂ a)) → emb τ₁ = some x₁ → emb τ₂ = some x₂ → Free.NfTwin1 x₁ x₂ →
@@ -1127,10 +1127,12 @@ theorem Sw_C55Counterexample (j : Nat) : C55Counterexample (K₁ (Sw (j + 2))) (
   exact ⟨_, _, K₁_nf (Sw_nf _), K₂_nf (Sw_nf _), K_ne_term _, K_app_joinable _, h₁, h₂, Free.Sw_nfTwin1 j,
     Free.K_irreducible _, K_not_InSchemas _⟩
 
-/-- **C55 has infinitely many counterexamples** (kernel): κ = K(S) and the pairwise distinct K(Sw (j + 2)). -/
+/-- **C55 has infinitely many counterexamples** (kernel): κ = K(S) and the K(Sw (j + 2)), pairwise distinct and
+distinct from κ. -/
 theorem C55_infinitely_many_counterexamples :
     C55Counterexample κ₁ κ₂ ∧ (∀ j, C55Counterexample (K₁ (Sw (j + 2))) (K₂ (Sw (j + 2)))) ∧
-      ∀ i j, K₁ (Sw (i + 2)) = K₁ (Sw (j + 2)) → i = j :=
-  ⟨kappa_C55Counterexample, Sw_C55Counterexample, fun _ _ h => Nat.add_right_cancel (Sw_injective (K₁_injective h))⟩
+      (∀ i j, K₁ (Sw (i + 2)) = K₁ (Sw (j + 2)) → i = j) ∧ ∀ j, κ₁ ≠ K₁ (Sw (j + 2)) :=
+  ⟨kappa_C55Counterexample, Sw_C55Counterexample, fun _ _ h => Nat.add_right_cancel (Sw_injective (K₁_injective h)),
+    fun j h => Nat.succ_ne_zero _ (Sw_injective (i := 0) (j := j + 2) (K₁_injective h)).symm⟩
 
 end TwinKappa
