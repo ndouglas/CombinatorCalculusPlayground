@@ -11049,3 +11049,26 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Recommendation: Stage 513 ports Lemma U / Lemma H / st-chain check, XE-FH + `not_joinable_of_inPStarA` under rh-SUF,
   one attempt each at C58 and C60's one-argument-layer case. Notes §105.
 - Review: 0 critical, 1 major (rh-SUF trade overstated, MJ1), 9 minor (m2–m10), all applied. Nothing [kernel] in R59.
+
+## 2026-12-13 — Stage 513 (Lean): R59's bad-state lemmas (`TwinBad.lean`) and XE-FH / Lemma S under rh-SUF (`TwinFinalHit.lean`)
+
+- Table facts by `decide` over `HnfAut.tab`: st U_m = min(m, 5), row 5 ≡ 10, the st-chain plateaus at (34, 34) after 7
+  steps, `chain_sep` (equal chains of lengths m ≠ n at all 35 starts ⇒ m, n ≥ 5); `sepCheck_*` by `decide +kernel`, seconds.
+- Over `C45.GT`: Lemma T (a) and (b) (`TowRed` invariant), Lemma U for every m (`Free.lemmaU`; closed
+  `FreeTwin.not_S_tow`), Lemma H for U_m (m ≥ 1) and `S S S` (`lemmaH_tow`, `lemmaH_SSS`; R56-reducible through `S a □`,
+  closed `tow_R56reducible`). Lemma H needs the common normal form (`NfTwin1`), as in R59.
+- `tower_mixed_ge5`: a `TwinPair` of towers of different heights has both heights ≥ 5, at every σ (R59 §1.4(a) at σ = 10
+  only): realisers + closed Lemma T(a) + `steps_S2` + `st_conv` + `chain_sep`.
+- `TwinFinalHit.XEFH σ`: prefix β extracting a fixed `Y`-ended E's filling for every K-free anchored `S a b` filler of
+  state σ, any height. Lemma S `not_joinable_of_XEFH` under rh-SUF (`RhSuf`, implied by rh-EQ); `pA_soundFH` replays
+  SpineHole's P*A routes, so `not_joinable_of_inPStarA_FH` / `inPStarA_rejected_FH` / `joinable_iff_Hacc_on_FH` need
+  rh-SUF + `S a b` sides instead of rh-EQ.
+- 33 declarations pinned in `Audit.lean`, [propext, Quot.sound] or less; no sorry, no native_decide, no Classical.
+- Proof friction: almost none. Two first-build errors in `TwinFinalHit` (an existential witness Lean could not infer;
+  `not_joinable_of_XEFH` inside `_root_.C43P.TwinPair.…` resolving to itself), one in `TwinBad` (`Nat.even_or_odd'`
+  is Mathlib; replaced by `m / 2`), `==` vs `Nat.beq` in a `decide` check.
+- Python twin `probes/stage513_twinbad.py` + tests: tower states, row 5, plateau length 7, separation, mutation tests
+  (d(0, 3), row 5, d(34, 34), d(0, 4)), a non-vacuity test for the separation search, Lean-constant drift test. No
+  single-entry mutation among those tried breaks only the separation fact (the plateau/tower checks catch them first).
+- Not done (out of scope or open): C49-FH → XE-FH checker; C58, C59, C60; the §1.4(b)–(d) parity / leaf-count parts;
+  no focused attempt at C58 / C60. Notes §106.
