@@ -10986,3 +10986,21 @@ separation stands; `stage425_pairs16w40_4m.out`).
   common normal form by induction on j (`Free.Sw_nfTwin1`), giving `C55_infinitely_many_counterexamples` [kernel];
   `K_violates_C55` renamed `K_violates_C55_reduct` (reduct-form variant only); docs and Python header reworded; the
   drift-test regex anchored. 124 theorems pinned.
+
+## 2026-12-13 — Stage 510 (docs, R58): architecture after C55; st-EQ and C42 ≡ C43 generically; C49 (R₀) false at 13 A2 states; C57
+
+- Synthesis `docs/rta97-r58-synthesis-2026-12-13.md`. C55's refutation breaks no kernel link: the twin layer
+  (`TwinPair`, H, `joinable_of_Hacc`, `exposed_not_joinable`, P / P*A) is pair-generic; C55 only carried EQ and
+  sigma-confinement.
+- st-EQ for every arity-1 `TwinPair` [paper + table]: equal BEKW rows force equal states except 23 / 34, and
+  `SpineHole.st_ne_34_of_normal` excludes 34. C52 reduces to rh-EQ.
+- C42 ≡ C43 for every irreducible arity-1 free-atom twin pair (R56's law; `TwinPair` alone gives no template) [paper +
+  M table]: every side has M = 4 = row(1) unless both sides are `S S b` (then reducible).
+- C49 (R₀) false at 13 of 22 A2 states {6, 8, 9, 10, 11, 13, 14, 16, 17, 18, 20, 26, 31}: K = `S (S (S S S □ S S))`, K₂ =
+  `S (S (S (S S) S □ S))` (8 leaves, H-rejected), exhaustive on finite R₀ graphs; holds on all H-rejected one-Y terms
+  with 8 / 9 leaves at the other nine [measured]. C57 (sigma-confinement) registered.
+- Review case analysis for C57 [paper sketch, unreviewed]: every bad state is reducible or twin-free except sigma = 10
+  (mixed-height towers) and sigma = 31 (irreducible `S c S` twins).
+- Recommendation: Stage 511 kernel `TwinEQ.lean` (st_eq, st-free P*A variants, FreeTwin → TwinPair bridge,
+  twinCheck_of_twin); Stage 512 C57 residual searches + rh escape hatch; Stage 513 C56(b) at sigma = 23, MH.
+- Review: 0 blocking, 3 major, 9 minor, all applied. Nothing [kernel] in R58. Notes §103.
