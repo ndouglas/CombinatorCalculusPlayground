@@ -10856,3 +10856,18 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Recommendation: stop stratum rules (exact-size residual 21.96 / 27.3 / 30.75 % at <= 11 / 12 / 13); Stage 503 candidate
   search for C44 / AC + EQ checklist; Stage 504 theory on parameter hiding.
 - Review: 1 blocking, 4 important, 12 minor, all applied. Nothing [kernel] in R53. Notes §95.
+
+## 2026-12-12 — Stage 504 (docs, R55): Theorem H (S cannot hold an inert atom in the head); W never anchors; descent statement C54
+
+- Theorem H [paper, reviewed]: no infinite head reduction holds an inert atom Y in the operator (every (B) transition has
+  k = 0 and strictly decreases the minimal Y-prefix; all occurrences, no TopTerm, bound mu_0). The unapplied hold is
+  C32-L1 (`exposure_level1`, kernel modulo HnfOracle + TopTerm) with y := S; Theorem H is strictly more. Explains the
+  lambda-I analogue (`G G w` is a hold).
+- W = S (S S S) S (S (S S)) never anchors [paper, reviewed, fully by hand: W ->^6 Sigma_3 plus the stage-invariant step].
+- Descent statement (D) registered as C54; (D) => C48 [paper, modulo top termination and Q10]. C49 is NOT reduced: an
+  applied Y at the head is a dead end and `S S S [] S` at sigma = 24 / 25 is visible only at `[node 1, s1]`.
+- Census (laptop): 0 violations on 3,461,640 one-Y terms (8, 10, 12, 13 leaves); review's multi-Y check 2- and 3-Y <= 10
+  leaves, 0 violations; 3,660,442 one-Y terms <= 13 leaves, 0 held, 0 open spirals.
+- Recommendation: Stage 505 = kernel port of Theorem H (needs HnfOracle or a given run) + "(D) => C48"; re-run the 1,815
+  C32-deep recursions with an inert atom; node-token / st-34 lemma for C49.
+- Review: 1 blocking, 4 important, 11 minor, all applied. Nothing [kernel] in R55. Notes §96.
