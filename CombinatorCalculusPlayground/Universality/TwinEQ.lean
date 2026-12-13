@@ -28,8 +28,8 @@
 -- * **Instances** (pure-S parameters, i.e. K-free; normality not needed): Θ(X, Y) (`Θ_c42_eq_c43`), every Ω_k(X, Y)
 --   (`Ω_c42_eq_c43`, the core lemma replayed over `C45.GT`: `FreeΩ`), K(V) (`K_c42_eq_c43`), each with an explicit
 --   template; and the free-atom twin property of all three (`Θ_twinAt1`, `Ω_twinAt1`, via `emb_Θ`, `emb_Ω`).
--- Not here: rh-EQ (open, R58 §4.5), σ-confinement C57, the kernel `not_C49` for K / K₂, address lift and
--- `decidable_of_AC` (deferred; see notes §104).
+-- R53's address lift and `decidable_of_AC` are in `AddressAC.lean`. Not here: rh-EQ (open, R58 §4.5),
+-- σ-confinement C57, the kernel `not_C49` for K / K₂ (deferred; notes §104).
 import CombinatorCalculusPlayground.Universality.SpineHole
 import CombinatorCalculusPlayground.Universality.C43PTwin
 import CombinatorCalculusPlayground.Universality.TwinKappa

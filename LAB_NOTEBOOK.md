@@ -11004,3 +11004,26 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Recommendation: Stage 511 kernel `TwinEQ.lean` (st_eq, st-free P*A variants, FreeTwin → TwinPair bridge,
   twinCheck_of_twin); Stage 512 C57 residual searches + rh escape hatch; Stage 513 C56(b) at sigma = 23, MH.
 - Review: 0 blocking, 3 major, 9 minor, all applied. Nothing [kernel] in R58. Notes §103.
+
+## 2026-12-13 — Stage 511 (Lean): the generic twin layer (`TwinEQ.lean`) and R53's address lift / `decidable_of_AC` (`AddressAC.lean`)
+
+- `C43P.TwinPair.st_eq`: st-EQ for every twin pair, from 35 generated realisers, `st_conv` and row-injectivity of the
+  BEKW table below 34 (one `decide +kernel`, quick); `SpineHole.st_ne_34_of_normal` removes 34 (rows 23 = 34).
+- SpineHole's P*A lemmas restated for any `TwinPair` at σ = `st τ₁`, only `rh τ₁ = rh τ₂` left
+  (`TwinEQ.not_joinable_of_inPStarA`, `inPStarA_rejected`, `joinable_iff_Hacc_on'`, `not_joinable_of_XE`).
+- `FreeTwin` (copies twin at one free atom) → `TwinPair` by substituting the atom (`GT.map` + `TwinKappa.ev_steps`);
+  the common reduct with the atom as hole is a template (`template_of_join`).
+- `twinCheck_of_twin`: `twinCheck` holds for every free-atom twin pair unless both sides are `S S _`; both `S S _` ⇒
+  `Free.Reducible` (`ss_reducible`). Stronger than R58 §4.3: the `S` / `S u` sides are excluded by normal forms and the
+  shape of reducts of `S S b c₁`, so no standardisation is needed. Instances Θ, every Ω_k (core lemma replayed over
+  `C45.GT`), K(V), κ, for K-free parameters; st-EQ for the schemas (`schemas_st_eq`).
+- `AddressAC.lean`: `address_lift`, `Sep` / `AddrWitness` (normal forms, BEKW state, hnf arity), `AC` / `ACd`,
+  `decidable_of_AC` (sound and complete bounded test + well-founded search `findNat`; core has no `Nat.find`).
+- 74 + 18 declarations pinned in `Audit.lean` within [propext, Quot.sound]; no sorry, no native_decide, no Classical.
+- Proof friction: little. `NormalForm.steps_eq` returns the equation reversed from the one guessed; `simp` needed
+  `and_assoc` / `or_assoc` for the Boolean form of `Sep`; a first `Below` relation (one step while `p` fails) was not
+  well-founded above the hit and was replaced by "p failed at every point so far".
+- Python twin `probes/stage511_twineq.py` + tests (written first): table facts from the Lean sources, realiser emitter
+  with drift test, mutation tests on `HnfAut.tab` and `CertAut.mrows`.
+- Not done: kernel `not_C49` for K / K₂ (needs C49 over `C45.GT` with a σ-valued atom and a no-address proof for every
+  token list; a stage of its own). Notes §104.
