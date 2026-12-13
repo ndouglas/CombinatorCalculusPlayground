@@ -10906,3 +10906,22 @@ separation stands; `stage425_pairs16w40_4m.out`).
   leaves; the symbolic path list replays on every normal X <= 4 leaves) and its tests; emits the Lean chains.
 - C47 restated per family / per σ as a note (no renumbering). Open: finitely many families? The two 12 / 15 primitive
   pairs of R54 are in none. Not formalised: primitivity, EQ. Notes §98.
+
+## 2026-12-13 — Stage 506 (docs, R56): descent adversary; parameter depth; twin schemas Θ / Ω_k; C55; Proposition R
+
+- Descent adversary: the 1,815 C32-deep runs with an inert atom (1,677 distinct contexts) are all C48-visible (level 1:
+  1,750, level 2: 65) and all 953 H-rejected rows are C49-visible at sigma = 23, 24, 25 (whole-graph explorer + fixed
+  hv2). Not a stress test: the population collapses to level-1 / 2 visibility; nothing added beyond R52's censuses; the
+  one-Y N = 10 census was not completed. Surfacing gap <= 8 among explored nodes (truncation / dedup / timeout caveats).
+- Parameter depth: <= 4 (<= 5 once) in head-divergent runs, no growth [measured]; per E a corollary of Theorem H / H1
+  (modulo top termination); a uniform bound is refuted on the evidence by Xi_k = S^k C (depth about k/2 + 2, 34 at
+  k = 64; measured to 50,000 steps, mechanism sketched, not proved).
+- Twin schemas: a core lemma with an S-wrap induction gives Omega_k(X, Y) (contains U and both unplaced 12 / 15 pairs);
+  Theta(X, Y) contains T and V (renamed from the draft's T2(X, Y) to avoid the Lean `TwinFamilies.T₂`). EQ for every
+  member and parameter. Census <= 17 leaves (lefford): 312 twin pairs, EQ on all, 24 R54-primitive pairs, all placed.
+- C55 registered for irreducible pairs (not a multi-hole substitution of smaller twins); the review's counterexample
+  `S p p` / `S p' p'` (P1) shows R54's primitivity is too weak. EQ is preserved under multi-hole substitution.
+- Proposition R: an H-accepted context (r349) has an infinite descent with an unapplied y one node above the anchored
+  segment at every level and no address; refutes the C49 analogue of R55's anchored-region candidate. The C48 / C54
+  candidate is neither refuted nor proved.
+- Review: 1 blocking, 5 important, 12 minor, all applied. Nothing [kernel] in R56. Notes §99.
