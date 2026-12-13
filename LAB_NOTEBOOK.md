@@ -10899,6 +10899,9 @@ separation stands; `stage425_pairs16w40_4m.out`).
   (via `Certify.fill_joinable_of_app`), `F_ne` (for every normal X the bare twins are distinct normal forms, so not
   convertible). Instances by rfl: T(S) = P1, T(S S) = P2, U(S) = P4, V(S) = P3. Pins in `Audit.lean`, within
   [propext, Quot.sound].
+- After review (0 B, 1 M, 6 m, all applied): per-family corollaries `F_certified_joinable`, `F_Hacc_joinable`,
+  `F_nf_joinable_iff` (generic Certify / C45 lemmas), `F₁_injective`; docstrings scoped (the path is leftmost-outermost
+  only for free X, a); a test that the Lean chains equal the emitter's output; a CLI usage message.
 - Python twin `probes/stage505_twinfam.py` (symbolic laws with X and v free; concrete joins for every normal X <= 5
   leaves; the symbolic path list replays on every normal X <= 4 leaves) and its tests; emits the Lean chains.
 - C47 restated per family / per σ as a note (no renumbering). Open: finitely many families? The two 12 / 15 primitive
