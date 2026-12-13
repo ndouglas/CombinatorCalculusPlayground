@@ -87,10 +87,19 @@ def lean_step(path):
 def lean_chain(t):
     return ['refine Steps.tail (%s) ?_' % lean_step(p) for p in lo_paths(t)] + ['exact Steps.refl _']
 
-if __name__ == '__main__':
-    if sys.argv[1] == 'check':
+USAGE = 'usage: stage505_twinfam.py check | lean {T,U,V} {0,1}'
+
+def main(argv):
+    if argv[:1] == ['check'] and len(argv) == 1:
         for fam in FAMILIES:
             ok = all(concrete_join(fam, x) for x in normal_params(5))
             print(fam, 'FN =', show(family_nf(fam)), 'steps', CHAIN_LENGTHS[fam], 'concrete<=5', ok)
-    elif sys.argv[1] == 'lean':
-        print('\n'.join('  ' + l for l in lean_chain(app(instance(sys.argv[2], 'X')[int(sys.argv[3])], 'v'))))
+        return 0
+    if argv[:1] == ['lean'] and len(argv) == 3 and argv[1] in FAMILIES and argv[2] in ('0', '1'):
+        print('\n'.join('  ' + l for l in lean_chain(app(instance(argv[1], 'X')[int(argv[2])], 'v'))))
+        return 0
+    print(USAGE, file=sys.stderr)
+    return 2
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

@@ -1,7 +1,9 @@
 # Stage 505 tests: the three parametric twin families T(X), U(y), V(z) of R54 (Lean: Universality/TwinFamilies.lean).
 # The family laws are checked symbolically (parameter X and argument v both free atoms), against the instances P1-P4 of
-# Twins.lean, concretely for every normal parameter <= 5 leaves, and the emitted Lean contraction chains are checked to
-# stay in the fixed prefix (they replay verbatim on concrete parameters).
+# Twins.lean, and concretely for every normal parameter <= 5 leaves. The symbolic contraction path list is replayed on every
+# normal parameter <= 4 leaves (evidence that the paths stay in the fixed prefix; the kernel proof is generic in X), and
+# the `refine` chains in TwinFamilies.lean are checked to be exactly the emitter's output (drift test).
+import os, re
 import stage442_twins as T
 import stage505_twinfam as F
 
@@ -65,3 +67,18 @@ def test_lean_chain_format():
     lines = F.lean_chain(T.app(F.instance('T', 'X')[0], 'v'))
     assert lines[0] == 'refine Steps.tail (Step.S_red _ _ _) ?_'
     assert lines[-1] == 'exact Steps.refl _'
+
+LEAN = os.path.join(os.path.dirname(__file__), '..', 'CombinatorCalculusPlayground', 'Universality', 'TwinFamilies.lean')
+
+def test_lean_chains_match_emitter():
+    src = open(LEAN).read()
+    for fam in F.FAMILIES:
+        for side in (0, 1):
+            m = re.search(r'theorem %s%s_app \(X a : Term\).*?:= by\n(.*?exact Steps\.refl _)' % (fam, '₁₂'[side]), src, re.S)
+            assert m, (fam, side)
+            got = [l.strip() for l in m.group(1).splitlines()]
+            assert got == F.lean_chain(T.app(F.instance(fam, 'X')[side], 'v')), (fam, side)
+
+def test_cli_without_args_prints_usage(capsys):
+    assert F.main([]) == 2
+    assert 'usage' in capsys.readouterr().err

@@ -3785,3 +3785,27 @@ import CombinatorCalculusPlayground.Universality.TwinFamilies
 #guard_msgs in #print axioms TwinFamilies.V_S
 /-- info: 'TwinFamilies.TN_S' does not depend on any axioms -/
 #guard_msgs in #print axioms TwinFamilies.TN_S
+/-- info: 'TwinFamilies.T₁_injective' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinFamilies.T₁_injective
+/-- info: 'TwinFamilies.T_certified_joinable' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinFamilies.T_certified_joinable
+/-- info: 'TwinFamilies.T_Hacc_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFamilies.T_Hacc_joinable
+/-- info: 'TwinFamilies.T_nf_joinable_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFamilies.T_nf_joinable_iff
+/-- info: 'TwinFamilies.U₁_injective' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinFamilies.U₁_injective
+/-- info: 'TwinFamilies.U_certified_joinable' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinFamilies.U_certified_joinable
+/-- info: 'TwinFamilies.U_Hacc_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFamilies.U_Hacc_joinable
+/-- info: 'TwinFamilies.U_nf_joinable_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFamilies.U_nf_joinable_iff
+/-- info: 'TwinFamilies.V₁_injective' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinFamilies.V₁_injective
+/-- info: 'TwinFamilies.V_certified_joinable' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinFamilies.V_certified_joinable
+/-- info: 'TwinFamilies.V_Hacc_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFamilies.V_Hacc_joinable
+/-- info: 'TwinFamilies.V_nf_joinable_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFamilies.V_nf_joinable_iff
