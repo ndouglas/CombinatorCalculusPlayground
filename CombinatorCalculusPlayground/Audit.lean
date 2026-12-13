@@ -77,6 +77,7 @@ import CombinatorCalculusPlayground.Universality.TwinKappa
 import CombinatorCalculusPlayground.Universality.TwinEQ
 import CombinatorCalculusPlayground.Universality.AddressAC
 import CombinatorCalculusPlayground.Universality.TwinBad
+import CombinatorCalculusPlayground.Universality.TwinFinalHit
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -4399,3 +4400,35 @@ import CombinatorCalculusPlayground.Universality.TwinBad
 #guard_msgs in #print axioms TwinBad.tow_R56reducible
 /-- info: 'TwinBad.tower_mixed_ge5' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinBad.tower_mixed_ge5
+
+-- Stage 513 (3): final-hit exposure XE-FH and Lemma S under rh-SUF (`Universality/TwinFinalHit.lean`, R59 §3.2): P*A
+-- is XE-FH, and TwinEQ's P*A lemmas hold with rh-EQ replaced by rh-SUF plus the shape `S a b` of both sides
+
+/-- info: 'TwinFinalHit.XEFH.of_exp' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFinalHit.XEFH.of_exp
+/-- info: 'TwinFinalHit.transferFH' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFinalHit.transferFH
+/-- info: 'TwinFinalHit.node_routeFH' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFinalHit.node_routeFH
+/-- info: 'TwinFinalHit.pA_soundFH' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFinalHit.pA_soundFH
+/-- info: 'TwinFinalHit.exposedFH_of_inPStarA' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFinalHit.exposedFH_of_inPStarA
+/-- info: 'TwinFinalHit.rhSuf_of_rh_eq' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinFinalHit.rhSuf_of_rh_eq
+/-- info: 'TwinFinalHit.nodeAt_fillG' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFinalHit.nodeAt_fillG
+/-- info: 'TwinFinalHit.extract_final' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFinalHit.extract_final
+/-- info: 'TwinFinalHit.not_joinable_of_XEFH_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFinalHit.not_joinable_of_XEFH_le
+/-- info: 'TwinFinalHit.not_joinable_of_XEFH' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFinalHit.not_joinable_of_XEFH
+/-- info: 'C43P.TwinPair.not_joinable_of_XEFH' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.TwinPair.not_joinable_of_XEFH
+/-- info: 'TwinFinalHit.not_joinable_of_inPStarA_FH' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFinalHit.not_joinable_of_inPStarA_FH
+/-- info: 'TwinFinalHit.inPStarA_rejected_FH' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFinalHit.inPStarA_rejected_FH
+/-- info: 'TwinFinalHit.joinable_iff_Hacc_on_FH' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFinalHit.joinable_iff_Hacc_on_FH
