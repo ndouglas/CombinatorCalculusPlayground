@@ -10871,3 +10871,23 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Recommendation: Stage 505 = kernel port of Theorem H (needs HnfOracle or a given run) + "(D) => C48"; re-run the 1,815
   C32-deep recursions with an inert atom; node-token / st-34 lemma for C49.
 - Review: 1 blocking, 4 important, 11 minor, all applied. Nothing [kernel] in R55. Notes §96.
+
+## 2026-12-12 — Stage 503 (docs, R54): C44 / AC candidate search; 18-leaf slice clean; positive control; twin families T(X), U(y), V(z)
+
+- 18-leaf slice (lefford, A18 / sharded B18 / C18 / D18 with pivot transfer): all 14,725,413,262,287,585 pairs with one
+  side 18 and the other <= 18 decided; 0 deep-equal non-convertible, modulo the B18 hash joins. The one budget pair
+  (18 / 17) is convertible by an explicit < 40-step derivation; deepest separation b = 8 (one pair).
+- B18 hash joins, sample replay after review: 16 / 256 shards, union-find replicated, 1,412 / 1,412 effective edges
+  (208 per source + 164 extra) confirmed by `jr483`. D18 after the budget merge: 0 of 2,865,072 separations inside a join
+  class. s3 sample re-run 3,000 / 3,000.
+- Positive control: all 82,500 terms `S S S (S (S Y)) (S (S S))`, Y <= 12 (9-20 leaves), via `minislice.py`: exactly
+  one Sig_GF0h verdict = C0[P1]. Known-answer control for the shared components, not the sharded code.
+- Birthday search (1.2 M random state-34 terms): no deep-equal collision. Near-spirals over 310,571 `S a b` <= 16:
+  8 candidates, all separated at b = 1; x never hides in the 1,863 head-divergent runs (budgeted); 66,706 `hidden`
+  runs all end in an hnf.
+- Twin census <= 16: 117 pairs, EQ on all; 10 primitive pairs; T(X), U(y), V(z) are parametric twin families by a
+  symbolic nf with a free parameter, EQ for every parameter: infinitely many primitive twin pairs. Open: finitely many
+  families? Affects only C47's per-class phrasing in R53.
+- Recommendation: additions to R55's Stage 505 (task-4 depth target, parametric `twinN`, C47 per sigma / family, C40'
+  hnf-argument lookup).
+- Review: 3 blocking, 6 important, 9 minor, all applied. Nothing [kernel] in R54. Notes §97.
