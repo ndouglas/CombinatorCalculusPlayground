@@ -10843,3 +10843,16 @@ separation stands; `stage425_pairs16w40_4m.out`).
   (`rc12.log`, `resid4_p1_12.txt`, `acc2_11_*.log`) are partial. Standing rule: workers × cap ≤ 80 GB, kill by PID.
 - Review: 0 blocking, 5 important, 11 minor, all applied. Next: Stage 502 (`pA` rule for R2s, `exposed_of_atom_address`;
   no R2 / Q10). Notes §94.
+
+## 2026-12-12 — Stage 502 (docs, R53): decidability architecture synthesis; AC / EQ / MH registered as C51 / C52 / C53
+
+- Synthesis of the decidability architecture: L0 (witness completeness => decidable, trivial), strata S1 / S2 / S3, the
+  C44 + transfer + C45 + C46 route, the address lift and AC (every non-convertible pair has an address witness). AC is a
+  completeness conjecture like C33', not a reduction; computation yields C44 / AC candidates, never refutations.
+- Minimal open set: C44, C49(sigma) for P1-P4 (24, 24, 23, 25), MH (C53), EQ (C52: twins share BEKW state and right-spine
+  height), Q10 if needed; or AC (C51) alone; or C33' alone. Weakest link: C44 (vacuous evidence in whole slices <= 17).
+- Light census (laptop, ~150 s, ~1.05 GB, reproduced by the reviewer): 9 arity-1 twin classes <= 14 leaves, one arity-2-strict
+  pair `S S (S (S t))` (an `S a b`, sigma 13, a P1 substitution); reviewer's `S a` search found only P1 / P2 / P4 substitutions.
+- Recommendation: stop stratum rules (exact-size residual 21.96 / 27.3 / 30.75 % at <= 11 / 12 / 13); Stage 503 candidate
+  search for C44 / AC + EQ checklist; Stage 504 theory on parameter hiding.
+- Review: 1 blocking, 4 important, 12 minor, all applied. Nothing [kernel] in R53. Notes §95.
