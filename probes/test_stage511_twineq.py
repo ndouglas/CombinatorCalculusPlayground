@@ -74,13 +74,35 @@ def test_check_passes():
     T, MR = tabs()
     assert E.check(T, MR) == []
 
-def test_mutation_bekw_row23():
+def test_mutation_bekw_row23_detected():
+    # makes the table MORE injective (rows 23 and 34 stop coinciding): a change the check detects, not a broken fact
     T, MR = tabs()
     T2 = copy.deepcopy(T); T2[23][0] = 33
     assert E.check(T2, MR) != []
 
+def test_mutation_bekw_rows_5_6_merge_breaks_injectivity():
+    # a fact Lean relies on (`injCheck`): make row 5 equal to row 6
+    T, MR = tabs()
+    T2 = copy.deepcopy(T); T2[5] = list(T2[6])
+    assert not E.inj_below_34(T2)
+    assert any('below 34 not injective' in f for f in E.check(T2, MR))
+
+def test_mutation_unrealised_state_breaks_coverage():
+    # a fact Lean relies on (`rzCheck`): redirect every entry 33 to 32, so state 33 has no realiser
+    T, MR = tabs()
+    T2 = [[32 if v == 33 else v for v in row] for row in T]
+    assert 33 not in E.realisers(T2)
+    assert any('not every state realised' in f for f in E.check(T2, MR))
+
+def test_mutation_m_closed_values_change():
+    # the cv closure Lean relies on (`cvCheck`): make M(S S) = M(0, 0) leave the closed set
+    T, MR = tabs()
+    MR2 = E.set_md(MR, 0, 0, 13)
+    assert sorted(E.m_closed(MR2)) != [0, 2, 4, 6, 7, 9, 10, 11]
+    assert any('M closed values' in f for f in E.check(T, MR2))
+
 def test_mutation_bekw_row_merge():
-    # make row 10 equal to row 17 except column 0 -> then row 17 = row 10 after the edit
+    # rows 10 and 17 differ only at column 0, so copying that entry merges them (breaks injectivity)
     T, MR = tabs()
     T2 = copy.deepcopy(T); T2[17][0] = T2[10][0]
     assert any('arity-1' in f for f in E.check(T2, MR))

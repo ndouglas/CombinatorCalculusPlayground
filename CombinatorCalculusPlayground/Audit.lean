@@ -4155,7 +4155,8 @@ import CombinatorCalculusPlayground.Universality.AddressAC
 #guard_msgs in #print axioms TwinKappa.C55_infinitely_many_counterexamples
 
 -- ## Stage 511: the generic twin layer (`Universality/TwinEQ.lean`): st-EQ for every TwinPair, P*A without st
--- hypotheses, the FreeTwin → TwinPair bridge, twinCheck (C42 ≡ C43) for every irreducible free-atom twin pair,
+-- hypotheses, the FreeTwin → TwinPair bridge, twinCheck (C42 ≡ C43) for every free-atom twin pair whose sides are not
+-- both `S S _` (hence for every pair irreducible in TwinKappa's liberal sense, and every R56-irreducible `NfTwin1` pair),
 -- instances Θ, Ω_k, K(V)
 
 /-- info: 'TwinEQ.rzCheck_ok' depends on axioms: [propext] -/
@@ -4306,6 +4307,14 @@ import CombinatorCalculusPlayground.Universality.AddressAC
 #guard_msgs in #print axioms TwinEQ.K_freeTwin
 /-- info: 'TwinEQ.schemas_st_eq' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinEQ.schemas_st_eq
+/-- info: 'TwinEQ.coincCheck_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinEQ.coincCheck_ok
+/-- info: 'TwinEQ.normal_appR_G' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinEQ.normal_appR_G
+/-- info: 'TwinEQ.ss_R56reducible' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinEQ.ss_R56reducible
+/-- info: 'TwinEQ.FreeTwin.c42_eq_c43_of_R56irreducible' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinEQ.FreeTwin.c42_eq_c43_of_R56irreducible
 
 -- ## Stage 511 (part 2): R53's address lift, address witnesses and `decidable_of_AC` (`Universality/AddressAC.lean`)
 

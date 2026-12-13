@@ -15,6 +15,10 @@
 --   unbounded search that terminates because `ACd` guarantees a hit (`findNat`, by well-founded recursion; core
 --   Lean has no `Nat.find`). Both parts of the bounded test are sound (`joinB_sound`, `witB_sound`) and complete
 --   (`joinB_complete`, `witB_complete`).
+-- Where the content lies: `joinable_or_not_of_AC` is an instance of excluded middle, classically trivial. The point is
+-- that `decidable_of_AC` is a Classical-free `Decidable`, i.e. an actual algorithm; `ACd` is used only in its
+-- termination proof. From R53's `AC` one gets the same algorithm with `Classical.em` inside the termination proof
+-- only; the axiom policy (no Classical), not the mathematics, forces the `ACd` form.
 -- AC itself is a conjecture (R53 §1.4, C51); nothing here proves it.
 import CombinatorCalculusPlayground.Universality.SpineBottom
 import CombinatorCalculusPlayground.Universality.Certificates
