@@ -31,7 +31,8 @@
 --   (`Ω_c42_eq_c43`, the core lemma replayed over `C45.GT`: `FreeΩ`), K(V) (`K_c42_eq_c43`), each with an explicit
 --   template; and the free-atom twin property of all three (`Θ_twinAt1`, `Ω_twinAt1`, via `emb_Θ`, `emb_Ω`).
 -- R53's address lift and `decidable_of_AC` are in `AddressAC.lean`. Not here: rh-EQ (open, R58 §4.5),
--- σ-confinement C57, the kernel `not_C49` for K / K₂ (deferred; notes §104).
+-- σ-confinement C57, the kernel `not_C49` for K / K₂ (deferred; notes §104). Stage 513: the P*A lemmas below with rh-EQ
+-- replaced by rh-SUF (C60), for every twin pair, are in `TwinFinalHit.lean`; R59's bad-state lemmas in `TwinBad.lean`.
 import CombinatorCalculusPlayground.Universality.SpineHole
 import CombinatorCalculusPlayground.Universality.C43PTwin
 import CombinatorCalculusPlayground.Universality.TwinKappa

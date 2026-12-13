@@ -76,6 +76,8 @@ import CombinatorCalculusPlayground.Universality.TwinSchemas
 import CombinatorCalculusPlayground.Universality.TwinKappa
 import CombinatorCalculusPlayground.Universality.TwinEQ
 import CombinatorCalculusPlayground.Universality.AddressAC
+import CombinatorCalculusPlayground.Universality.TwinBad
+import CombinatorCalculusPlayground.Universality.TwinFinalHit
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -4354,3 +4356,100 @@ import CombinatorCalculusPlayground.Universality.AddressAC
 #guard_msgs in #print axioms AddressAC.findNat
 /-- info: 'AddressAC.decidable_of_AC' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms AddressAC.decidable_of_AC
+
+-- ## Stage 513: the bad-state ports of R59 (`Universality/TwinBad.lean`): tower st-chain table facts (R59 §1.1, §1.4(a))
+
+/-- info: 'TwinBad.st_tow' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinBad.st_tow
+/-- info: 'TwinBad.row5Check_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinBad.row5Check_ok
+/-- info: 'TwinBad.row5_const' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinBad.row5_const
+/-- info: 'TwinBad.st_S_tow_ge5' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinBad.st_S_tow_ge5
+/-- info: 'TwinBad.plateauCheck_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinBad.plateauCheck_ok
+/-- info: 'TwinBad.chain_plateau' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinBad.chain_plateau
+/-- info: 'TwinBad.sepCheck_0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinBad.sepCheck_0
+/-- info: 'TwinBad.sepCheck_1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinBad.sepCheck_1
+/-- info: 'TwinBad.sepCheck_2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinBad.sepCheck_2
+/-- info: 'TwinBad.sepCheck_3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinBad.sepCheck_3
+/-- info: 'TwinBad.sepCheck_4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinBad.sepCheck_4
+/-- info: 'TwinBad.chain_sep' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinBad.chain_sep
+
+-- Stage 513 (2): Lemma T over `C45.GT`, Lemma U, Lemma H (R59 §1.2), and R59 §1.4(a) for every `TwinPair` of towers
+
+/-- info: 'TwinBad.Free.towerT_a' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinBad.Free.towerT_a
+/-- info: 'TwinBad.Free.towerT_b' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinBad.Free.towerT_b
+/-- info: 'TwinBad.Free.lemmaU' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinBad.Free.lemmaU
+/-- info: 'TwinBad.Free.lemmaH_tow' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinBad.Free.lemmaH_tow
+/-- info: 'TwinBad.Free.lemmaH_SSS' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinBad.Free.lemmaH_SSS
+/-- info: 'TwinBad.Free.R56reducible_tow' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinBad.Free.R56reducible_tow
+/-- info: 'TwinBad.Free.R56reducible_SSS' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinBad.Free.R56reducible_SSS
+/-- info: 'TwinBad.FreeTwin.not_S_tow' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinBad.FreeTwin.not_S_tow
+/-- info: 'TwinBad.tow_R56reducible' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinBad.tow_R56reducible
+/-- info: 'TwinBad.tower_mixed_ge5' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinBad.tower_mixed_ge5
+
+-- Stage 513 (3): final-hit exposure XE-FH and Lemma S under rh-SUF (`Universality/TwinFinalHit.lean`, R59 §3.2): P*A
+-- is shape-free XE-FH, so TwinEQ's P*A lemmas hold with rh-EQ replaced by rh-SUF for every twin pair (and subsume the
+-- rh-EQ forms); non-vacuity at state 13
+
+/-- info: 'TwinFinalHit.XEFH0.of_exp' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFinalHit.XEFH0.of_exp
+/-- info: 'TwinFinalHit.XEFH0.toXEFH' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinFinalHit.XEFH0.toXEFH
+/-- info: 'TwinFinalHit.transferFH' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFinalHit.transferFH
+/-- info: 'TwinFinalHit.node_routeFH' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFinalHit.node_routeFH
+/-- info: 'TwinFinalHit.pA_soundFH' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFinalHit.pA_soundFH
+/-- info: 'TwinFinalHit.exposedFH_of_inPStarA' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFinalHit.exposedFH_of_inPStarA
+/-- info: 'TwinFinalHit.rhSuf_of_rh_eq' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinFinalHit.rhSuf_of_rh_eq
+/-- info: 'TwinFinalHit.nodeAt_fillG' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFinalHit.nodeAt_fillG
+/-- info: 'TwinFinalHit.extract_final' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFinalHit.extract_final
+/-- info: 'TwinFinalHit.not_joinable_of_final_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFinalHit.not_joinable_of_final_le
+/-- info: 'TwinFinalHit.not_joinable_of_final' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFinalHit.not_joinable_of_final
+/-- info: 'TwinFinalHit.not_joinable_of_XEFH' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFinalHit.not_joinable_of_XEFH
+/-- info: 'TwinFinalHit.not_joinable_of_XEFH0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFinalHit.not_joinable_of_XEFH0
+/-- info: 'C43P.TwinPair.not_joinable_of_XEFH0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.TwinPair.not_joinable_of_XEFH0
+/-- info: 'C43P.TwinPair.not_joinable_of_XEFH' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.TwinPair.not_joinable_of_XEFH
+/-- info: 'TwinFinalHit.not_joinable_of_inPStarA_FH' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFinalHit.not_joinable_of_inPStarA_FH
+/-- info: 'TwinFinalHit.not_joinable_of_inPStarA_of_rh_eq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFinalHit.not_joinable_of_inPStarA_of_rh_eq
+/-- info: 'TwinFinalHit.inPStarA_rejected_FH' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFinalHit.inPStarA_rejected_FH
+/-- info: 'TwinFinalHit.joinable_iff_Hacc_on_FH' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFinalHit.joinable_iff_Hacc_on_FH
+/-- info: 'TwinFinalHit.t13_separated' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFinalHit.t13_separated
+/-- info: 'TwinFinalHit.t13_not_rhSuf' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinFinalHit.t13_not_rhSuf

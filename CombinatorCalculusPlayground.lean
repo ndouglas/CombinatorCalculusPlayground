@@ -97,3 +97,5 @@ import CombinatorCalculusPlayground.Universality.TwinSchemas
 import CombinatorCalculusPlayground.Universality.TwinKappa
 import CombinatorCalculusPlayground.Universality.TwinEQ
 import CombinatorCalculusPlayground.Universality.AddressAC
+import CombinatorCalculusPlayground.Universality.TwinBad
+import CombinatorCalculusPlayground.Universality.TwinFinalHit
