@@ -5536,3 +5536,25 @@ No new conjecture. Unchanged: C33, C33', C35-C44, C46-C54, BEKW Q10 are conjectu
 Independent review: 1 blocking (C55 as first stated, for R54-primitive pairs, was false: multi-hole substitutions such as `S p p` / `S p′ p′`; restated for irreducible pairs, EQ-preservation under substitution argued), 5 important (surfacing claim scoped to explored nodes; Proposition R scoped to the C49 analogue; no uniform depth bound labelled measured + sketch; only r349 proved infinite; task 1 not a stress test), 12 minor (including the rename T₂(X, Y) → Θ(X, Y)), all applied.
 
 New: C55 (twin-schema coverage for irreducible arity-1 pairs), conjecture. Unchanged: C33, C33', C35-C44, C46-C54, BEKW Q10 are conjectures; C45 is PROVED [kernel]; C43 on L(H) U P U P*A is [kernel]; C30 is REFUTED modulo the paper INF link; C31 and RTA #97 are open.
+
+## 100. The twin schemas Θ(X, Y) and Ω_k(X, Y) in the kernel (Stage 507)
+
+**Kernel** `CombinatorCalculusPlayground/Universality/TwinSchemas.lean` (namespace `TwinSchemas`, axiom pins in `Audit.lean` for every theorem, all within [propext, Quot.sound]); Python twin `probes/stage507_twinschemas.py` (tests `probes/test_stage507_twinschemas.py`). The schemas are R56's (§99 (3), `docs/rta97-r56-recon-2026-12-13.md` §3.1).
+
+**(1) Θ(X, Y)** [kernel]. `Θ₁ X Y = S (S (S S) Y) (S X Y)`, `Θ₂ X Y = S (S Y (S X Y)) (S (S S X) Y)`, common reduct `ΘN X Y a = Y a (X a (Y a)) (a (Y a) (X a (Y a)))`; `Θ₁_app`, `Θ₂_app : app (Θ_i X Y) a ⟶* ΘN X Y a` for every X, Y, a (6 / 6 contractions of the leftmost-outermost path for free X, Y, a, touching only the fixed prefix; emitted by `stage507_twinschemas.py lean NAME`, replayed in the probe on every pair of normal parameters ≤ 3 leaves). `Θ_app_joinable`, `Θ_fill_joinable` (applied-hole contexts), `Θ_certified_joinable` (R₀-certified ⇒ joinable), `Θ_Hacc_joinable` (C45), and for normal X, Y: `Θ₁_nf`, `Θ₂_nf`, `Θ_ne_term` (distinct for every X, Y: equality would force `X = S S X`), `Θ_ne` (not convertible), `Θ_nf_joinable_iff` (Lemma 9). `Θ₁_injective`: Θ₁ X Y = Θ₁ X′ Y′ ⇒ X = X′ ∧ Y = Y′.
+
+**(2) The core lemma and Ω_k(X, Y)** [kernel]. With `core A B p q = A p q (B p q)` (R56's C_{A,B}(p, q)), `sWrap k` the k-fold S-wrap (recursive: `sWrap (k + 1) A = S (sWrap k A)`) and `wpair k p q` the k-th iterate of (p, q) ↦ (q, p q):
+* `core_app A B Y a : S (S A Y) (S B Y) a ⟶* core A B a (Y a)` (3 contractions);
+* `core_wrap A B p q : core (S A) (S B) p q ⟶* core A B q (p q)` (2 contractions);
+* `core_wrap_iter k : core (sWrap k A) (sWrap k B) p q ⟶* core A B p_k q_k` (induction on k), hence `sWrap_core_app`;
+* the Ω core identity `Ωcore₁_red`, `Ωcore₂_red : core (S (S S)) (S X) p q, core (S S (S X)) (S (S S X)) p q ⟶* OmN X p q`, `OmN X p q = p q (X q (p q)) (q (p q) (X q (p q)))` (5 / 6 contractions, generic in X, p, q).
+
+`Ω₁ k X Y = S (S (S^k (S (S S))) Y) (S (S^k (S X)) Y)`, `Ω₂ k X Y = S (S (S^k (S S (S X))) Y) (S (S^k (S (S S X))) Y)`; `Ω₁_app`, `Ω₂_app : app (Ω_i k X Y) a ⟶* ΩN k X Y a = OmN X p_k q_k`, (p_k, q_k) = `wpair k a (Y a)`, **for every k, X, Y, a**; `Ω_app_joinable`, `Ω_fill_joinable`, `Ω_certified_joinable`, `Ω_Hacc_joinable`, and for normal X, Y and every k: `Ω₁_nf`, `Ω₂_nf` (via `sWrap_nf`), `Ω_ne_term` (`S (S S)` against `S S (S X)` under the same prefix, via `sWrap_inj`), `Ω_ne`, `Ω_nf_joinable_iff`. `Ω₁_injective`: Ω₁ k X Y = Ω₁ k′ X′ Y′ ⇒ k = k′ ∧ X = X′ ∧ Y = Y′ (k from `leafCount_sWrap`). So Θ and every Ω_k are infinite sets of twin pairs, pairwise distinct for distinct (k, X, Y), kernel-checked.
+
+**(3) Instances** [kernel, `rfl`]. `T_eq_Θ` (T(X) = Θ(X, S)), `V_eq_Θ` (V(X) = Θ(X, S S)), `U_eq_Ω` (U(X) = Ω₀(X, S)): Stage 505's three families are instances of the two schemas, so P1–P4 are too. The old common reducts are one or two contractions further: `ΘN_S : ΘN X S a ⟶* TN X a`, `ΘN_SS : ΘN X (S S) a ⟶* VN X a`, `ΩN_U : ΩN 0 X S a ⟶* UN X a`. R56's pair A (`pairA_eq`: = Ω₀(S, S S)) and pair B (`pairB_eq`: = Ω₁(S, S)), the two 12 / 15 pairs §98 (3) left unplaced, are twin pairs in the kernel (`pairA_twin`, `pairB_twin`: joinable under every application, not convertible).
+
+**(4) What is not formalised.** EQ for the schemas (R56's 35 × 35 BEKW check and the orbit bound for s ↦ δ(0, s); R56 §6 suggested `decide`), primitivity / irreducibility of members, and the census placement of the 24 primitive pairs ≤ 17 leaves remain [checked in Python]. The probe re-checks the schema laws symbolically (Θ; Ω_k for k ≤ 4; the core lemma and S-wrap step with free A, B, p, q) and concretely (parameters ≤ 3 leaves, k ≤ 2).
+
+**(5) C55 is unchanged.** The schemas are now kernel facts (each member is a twin pair, for all parameters and all k); **coverage** (every irreducible arity-1 twin pair is a member of Θ or some Ω_k) is the conjecture, and nothing here bears on it.
+
+No new conjecture. Unchanged: C33, C33', C35-C44, C46-C55, BEKW Q10 are conjectures; C45 is PROVED [kernel]; C43 on L(H) U P U P*A is [kernel]; C30 is REFUTED modulo the paper INF link; C31 and RTA #97 are open.

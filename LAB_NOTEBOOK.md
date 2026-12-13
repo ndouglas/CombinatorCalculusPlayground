@@ -10925,3 +10925,18 @@ separation stands; `stage425_pairs16w40_4m.out`).
   segment at every level and no address; refutes the C49 analogue of R55's anchored-region candidate. The C48 / C54
   candidate is neither refuted nor proved.
 - Review: 1 blocking, 5 important, 12 minor, all applied. Nothing [kernel] in R56. Notes §99.
+
+## 2026-12-13 — Stage 507 (Lean): the twin schemas Θ(X, Y) and Ω_k(X, Y) in the kernel
+
+- New `Universality/TwinSchemas.lean`: Θ₁ / Θ₂ with `Θ₁_app`, `Θ₂_app` (generic in X, Y, a; 6 / 6 contractions),
+  `Θ_app_joinable`, `Θ_fill_joinable`, `Θ_certified_joinable`, `Θ_Hacc_joinable`, and for normal X, Y `Θ₁_nf`, `Θ₂_nf`,
+  `Θ_ne`, `Θ_nf_joinable_iff`; `Θ₁_injective`.
+- R56's core lemma: `core_app` (S (S A Y) (S B Y) a ->* core A B a (Y a)), `core_wrap` (one S-wrap peeled),
+  `core_wrap_iter` (induction on k, `sWrap` / `wpair` recursive), the Ω core identity (`Ωcore₁_red`, `Ωcore₂_red`).
+  Hence Ω₁ / Ω₂ joinable under every application for every k, X, Y, a (`Ω_app_joinable`), with the same corollaries and
+  `Ω_ne` for normal X, Y and every k; `Ω₁_injective` in (k, X, Y).
+- Instances by rfl: T(X) = Θ(X, S), V(X) = Θ(X, S S), U(X) = Ω₀(X, S); pair A = Ω₀(S, S S), pair B = Ω₁(S, S), both
+  proved twin pairs (`pairA_twin`, `pairB_twin`). Pins in `Audit.lean` for every theorem, within [propext, Quot.sound].
+- Python twin `probes/stage507_twinschemas.py` + tests (symbolic Θ, Ω_k for k <= 4, core lemma; chain replay on
+  parameters <= 3 leaves; drift test against the Lean chains).
+- Not formalised: EQ for the schemas, irreducibility, coverage. C55 unchanged (coverage is the conjecture). Notes §100.
