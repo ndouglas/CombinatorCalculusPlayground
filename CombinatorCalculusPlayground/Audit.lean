@@ -73,6 +73,7 @@ import CombinatorCalculusPlayground.Universality.SpineHole
 import CombinatorCalculusPlayground.Universality.SpineHoleInst
 import CombinatorCalculusPlayground.Universality.TwinFamilies
 import CombinatorCalculusPlayground.Universality.TwinSchemas
+import CombinatorCalculusPlayground.Universality.TwinKappa
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -3902,3 +3903,251 @@ import CombinatorCalculusPlayground.Universality.TwinSchemas
 #guard_msgs in #print axioms TwinSchemas.pairA_twin
 /-- info: 'TwinSchemas.pairB_twin' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinSchemas.pairB_twin
+/-- info: 'TwinKappa.Free.Θh₁_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.Θh₁_app
+/-- info: 'TwinKappa.Free.Θh₂_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.Θh₂_app
+/-- info: 'TwinKappa.Free.Θh_app_joinable' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.Θh_app_joinable
+/-- info: 'TwinKappa.Free.Θside_red' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.Θside_red
+/-- info: 'TwinKappa.Free.K_eq_Θh' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.K_eq_Θh
+/-- info: 'TwinKappa.Free.Kside₁' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.Kside₁
+/-- info: 'TwinKappa.Free.Kside₂' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.Kside₂
+/-- info: 'TwinKappa.Free.K_side' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.K_side
+/-- info: 'TwinKappa.Free.K₁_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.K₁_app
+/-- info: 'TwinKappa.Free.K₂_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.K₂_app
+/-- info: 'TwinKappa.Free.K_app_joinable' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.K_app_joinable
+/-- info: 'TwinKappa.Free.K_app_joinable_Θh' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.K_app_joinable_Θh
+/-- info: 'TwinKappa.Free.Normal.steps_eq' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.Normal.steps_eq
+/-- info: 'TwinKappa.Free.Join.eq_of_normal' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.Join.eq_of_normal
+/-- info: 'TwinKappa.Free.nf_S' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.nf_S
+/-- info: 'TwinKappa.Free.nf_c' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.nf_c
+/-- info: 'TwinKappa.Free.nf_SA' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.nf_SA
+/-- info: 'TwinKappa.Free.nf_SAB' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.nf_SAB
+/-- info: 'TwinKappa.Free.nf_cA' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.nf_cA
+/-- info: 'TwinKappa.Free.K₁_nf' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.K₁_nf
+/-- info: 'TwinKappa.Free.K₂_nf' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.K₂_nf
+/-- info: 'TwinKappa.Free.K_ne_term' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.K_ne_term
+/-- info: 'TwinKappa.Free.K_ne' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.K_ne
+/-- info: 'TwinKappa.Free.TwinAt.add' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.TwinAt.add
+/-- info: 'TwinKappa.Free.step_hd' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.step_hd
+/-- info: 'TwinKappa.Free.steps_hd' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.steps_hd
+/-- info: 'TwinKappa.Free.appN_hd' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.appN_hd
+/-- info: 'TwinKappa.Free.not_twin_of_hd' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.not_twin_of_hd
+/-- info: 'TwinKappa.Free.step_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.step_app
+/-- info: 'TwinKappa.Free.step_arg1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.step_arg1
+/-- info: 'TwinKappa.Free.steps_arg1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.steps_arg1
+/-- info: 'TwinKappa.Free.appN_hd_arg1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.appN_hd_arg1
+/-- info: 'TwinKappa.Free.not_twin_of_arg1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.not_twin_of_arg1
+/-- info: 'TwinKappa.Free.step_sub' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.step_sub
+/-- info: 'TwinKappa.Free.steps_sub' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.steps_sub
+/-- info: 'TwinKappa.Free.not_join_of_sub' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.not_join_of_sub
+/-- info: 'TwinKappa.Free.B₁_red' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.B₁_red
+/-- info: 'TwinKappa.Free.B₂_red' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.B₂_red
+/-- info: 'TwinKappa.Free.P10₁_red' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.P10₁_red
+/-- info: 'TwinKappa.Free.P10₂_red' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.P10₂_red
+/-- info: 'TwinKappa.Free.P101₁_red' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.P101₁_red
+/-- info: 'TwinKappa.Free.P101₂_red' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.P101₂_red
+/-- info: 'TwinKappa.Free.P1010₁_red' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.P1010₁_red
+/-- info: 'TwinKappa.Free.P1010₂_red' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.P1010₂_red
+/-- info: 'TwinKappa.Free.not_twin_1010' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.not_twin_1010
+/-- info: 'TwinKappa.Free.not_twin_101' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.not_twin_101
+/-- info: 'TwinKappa.Free.not_twin_10' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.not_twin_10
+/-- info: 'TwinKappa.Free.not_join_SV' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.not_join_SV
+/-- info: 'TwinKappa.Free.not_twin_1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.not_twin_1
+/-- info: 'TwinKappa.Free.not_rel_1010' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.not_rel_1010
+/-- info: 'TwinKappa.Free.not_rel_101' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.not_rel_101
+/-- info: 'TwinKappa.Free.not_rel_10' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.not_rel_10
+/-- info: 'TwinKappa.Free.not_rel_1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.not_rel_1
+/-- info: 'TwinKappa.Free.K_irreducible' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.K_irreducible
+/-- info: 'TwinKappa.Free.K_twinAt1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.K_twinAt1
+/-- info: 'TwinKappa.Free.κ₁_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.κ₁_app
+/-- info: 'TwinKappa.Free.κ₂_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.κ₂_app
+/-- info: 'TwinKappa.Free.nf_app_of_hd' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.nf_app_of_hd
+/-- info: 'TwinKappa.Free.κN_nf' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.κN_nf
+/-- info: 'TwinKappa.Free.kappa_nfTwin1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.kappa_nfTwin1
+/-- info: 'TwinKappa.Free.Sw_nf' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.Sw_nf
+/-- info: 'TwinKappa.Free.Sw_injective' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.Sw_injective
+/-- info: 'TwinKappa.Free.reps_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.reps_steps
+/-- info: 'TwinKappa.Free.reps_nf' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.reps_nf
+/-- info: 'TwinKappa.Free.Sw_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.Sw_app
+/-- info: 'TwinKappa.Free.W_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.W_steps
+/-- info: 'TwinKappa.Free.KN_eq' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.KN_eq
+/-- info: 'TwinKappa.Free.KNW_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.KNW_steps
+/-- info: 'TwinKappa.Free.Wn_nf' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.Wn_nf
+/-- info: 'TwinKappa.Free.Sw_nfTwin1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.Sw_nfTwin1
+/-- info: 'TwinKappa.Free.R56Rel.rel' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.R56Rel.rel
+/-- info: 'TwinKappa.Free.R56Reducible.reducible' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.R56Reducible.reducible
+/-- info: 'TwinKappa.Free.Irreducible.not_R56Reducible' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.Irreducible.not_R56Reducible
+/-- info: 'TwinKappa.Free.kappa_irreducible' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.kappa_irreducible
+/-- info: 'TwinKappa.Free.kappa_twinAt1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.kappa_twinAt1
+/-- info: 'TwinKappa.Free.K_counterexample' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.K_counterexample
+/-- info: 'TwinKappa.ev_step' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.ev_step
+/-- info: 'TwinKappa.ev_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.ev_steps
+/-- info: 'TwinKappa.Θh₁_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Θh₁_app
+/-- info: 'TwinKappa.Θh₂_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Θh₂_app
+/-- info: 'TwinKappa.Θh_app_joinable' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Θh_app_joinable
+/-- info: 'TwinKappa.Θ_eq_Θh' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Θ_eq_Θh
+/-- info: 'TwinKappa.Θ_side' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Θ_side
+/-- info: 'TwinKappa.Θ_app_joinable_Θh' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Θ_app_joinable_Θh
+/-- info: 'TwinKappa.K_eq_Θh' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.K_eq_Θh
+/-- info: 'TwinKappa.ev_K' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.ev_K
+/-- info: 'TwinKappa.K_side' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.K_side
+/-- info: 'TwinKappa.K₁_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.K₁_app
+/-- info: 'TwinKappa.K₂_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.K₂_app
+/-- info: 'TwinKappa.K_app_joinable' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.K_app_joinable
+/-- info: 'TwinKappa.K_app_joinable_Θh' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.K_app_joinable_Θh
+/-- info: 'TwinKappa.K_fill_joinable' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.K_fill_joinable
+/-- info: 'TwinKappa.K_ne_term' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.K_ne_term
+/-- info: 'TwinKappa.K₁_nf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinKappa.K₁_nf
+/-- info: 'TwinKappa.K₂_nf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinKappa.K₂_nf
+/-- info: 'TwinKappa.K_ne' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinKappa.K_ne
+/-- info: 'TwinKappa.K₁_injective' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.K₁_injective
+/-- info: 'TwinKappa.K_certified_joinable' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.K_certified_joinable
+/-- info: 'TwinKappa.K_Hacc_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinKappa.K_Hacc_joinable
+/-- info: 'TwinKappa.K_nf_joinable_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinKappa.K_nf_joinable_iff
+/-- info: 'TwinKappa.K_twin' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinKappa.K_twin
+/-- info: 'TwinKappa.kappa_eq' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.kappa_eq
+/-- info: 'TwinKappa.kappa_twin' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinKappa.kappa_twin
+/-- info: 'TwinKappa.emb_kappa' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.emb_kappa
+/-- info: 'TwinKappa.Θ₁_shape' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Θ₁_shape
+/-- info: 'TwinKappa.Θ₂_shape' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Θ₂_shape
+/-- info: 'TwinKappa.Ω₁_shape' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Ω₁_shape
+/-- info: 'TwinKappa.Ω₂_shape' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Ω₂_shape
+/-- info: 'TwinKappa.K₁_not_shape' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.K₁_not_shape
+/-- info: 'TwinKappa.K₂_not_shape' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.K₂_not_shape
+/-- info: 'TwinKappa.K_not_in_schemas' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.K_not_in_schemas
+/-- info: 'TwinKappa.K_pair_not_in_schemas' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.K_pair_not_in_schemas
+/-- info: 'TwinKappa.C55_counterexample' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinKappa.C55_counterexample
+/-- info: 'TwinKappa.emb_K' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.emb_K
+/-- info: 'TwinKappa.not_C55_of' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.not_C55_of
+/-- info: 'TwinKappa.K_not_InSchemas' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.K_not_InSchemas
+/-- info: 'TwinKappa.K_violates_C55_reduct' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinKappa.K_violates_C55_reduct
+/-- info: 'TwinKappa.kappa_C55Counterexample' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinKappa.kappa_C55Counterexample
+/-- info: 'TwinKappa.not_C55' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinKappa.not_C55
+/-- info: 'TwinKappa.Sw_nf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinKappa.Sw_nf
+/-- info: 'TwinKappa.emb_Sw' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.emb_Sw
+/-- info: 'TwinKappa.Sw_injective' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Sw_injective
+/-- info: 'TwinKappa.Sw_C55Counterexample' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinKappa.Sw_C55Counterexample
+/-- info: 'TwinKappa.C55_infinitely_many_counterexamples' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinKappa.C55_infinitely_many_counterexamples
