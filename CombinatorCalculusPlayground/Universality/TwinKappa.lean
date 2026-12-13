@@ -35,11 +35,13 @@
 -- (`v_i = c i`), `Twin x y` = `∃ n, TwinAt n x y`; `Rel x y` (x = C[σ⃗], y = C[σ⃗′] for a context C, possibly □, with a
 -- `Twin` pair at every hole); `Reducible x y` = both are applications whose two children are `Rel`-related (C ≠ □ has
 -- an application at its root: a hole-free leaf S has no hole). `Twin` drops R56's normality / distinctness conditions
--- and `Reducible` drops "n ≥ 1", so `Irreducible` (= ¬ `Reducible`) is **stronger** than R56's notion; "smaller" is
--- automatic (the holes sit at proper subterms). `K_irreducible`: K(V) is irreducible for **every** V : GT Nat. The proof
--- is the R57 hand argument: the right root children B₁ = `S (S S (S V)) S` / B₂ = `S (S (S S V)) S` must be
--- `Rel`-related, which forces the sub-pairs at positions 1, 10, 101, 1010 (0 = function, 1 = argument) to be `Twin` or
--- decomposed, and position 1010 is `S S` / `S` (no decomposition). None of the four pairs is a twin at any arity:
+-- and asks for a common reduct rather than a common normal form, and `Reducible` drops "n ≥ 1", so `Irreducible`
+-- (= ¬ `Reducible`) is **stronger** than R56's notion: `R56Reducible` (R56's definition verbatim, holes `R56Twin`,
+-- n ≥ 1) implies `Reducible` (`R56Reducible.reducible`); "smaller" is automatic (the holes sit at proper subterms).
+-- `K_irreducible`: K(V) is irreducible for **every** V : GT Nat. The proof is the R57 hand argument: the right root
+-- children B₁ = `S (S S (S V)) S` / B₂ = `S (S (S S V)) S` must be `Rel`-related, which forces the sub-pairs at
+-- positions 1, 10, 101, 1010 (0 = function, 1 = argument) to be `Twin` or decomposed, and position 1010 is `S S` / `S`
+-- (no decomposition). None of the four pairs is a twin at any arity:
 --   * 10, 101 (arity 2), 1010 (arity 3): the two sides reduce to terms headed by **different** atoms (`P10₁_red` …),
 --     and the head atom of a term is preserved by every step (`steps_hd`; `not_twin_of_hd`);
 --   * 1 (arity 1): `B₁ v₁ ⟶* v₁ (S v₁) R`, `B₂ v₁ ⟶* v₁ Q R′` with `Q = V (S v₁) (v₁ (S v₁))`; the first argument of
@@ -48,12 +50,16 @@
 --     (`not_twin_of_arg1`, `not_join_SV`).
 -- `κ₁ a`, `κ₂ a ⟶* κN a` (26 / 23 contractions, every a), and `κN v₁` is normal (`kappa_nfTwin1`: R56's exact twin
 -- condition, a common normal form after one free atom). `emb κ₁ = some Free.κ₁` ties the S-term κ to its free-atom
--- copy. `C55` transcribes R56's conjecture with hypotheses that imply R56's and a conclusion that R56's implies, so
--- R56's C55 implies `C55`; `not_C55 : ¬ C55` (κ), and `K_violates_C55` (every normal K-free V, with a common reduct in
--- place of a common normal form) gives infinitely many violations. `C55_counterexample` collects the facts for κ.
+-- copy. For general V the common reduct `KN V a` need not be normal (it contains `V (S a) (a (S a))`), and R57's "one
+-- counterexample per normal V" silently assumes nf(K₁(V) v) exists; here it is proved for the infinite subfamily
+-- V = `Sw (j + 2)`, `Sw (j + 1) = S (Sw j) S` (`Free.Sw_nfTwin1`, by an induction on j).
+-- `C55` transcribes R56's conjecture with R56's twin condition and R56's reducibility (`Free.R56Reducible`); R56's C55
+-- implies it. `not_C55 : ¬ C55` (κ) and `C55_infinitely_many_counterexamples` (κ and every K(Sw (j + 2)), pairwise
+-- distinct) are kernel facts; `K_violates_C55_reduct` covers every normal K-free V for the reduct-form variant only
+-- (a common reduct in place of a common normal form). `C55_counterexample` collects the facts for κ.
 -- The chains were emitted by `probes/stage509_kappa.py lean NAME`.
--- Not formalised: EQ for K(V) (checked in Python, R57), the census claims of R57, and the irreducibility notion with
--- R56's exact side conditions (only the stronger variant above is proved).
+-- Not formalised: EQ for K(V) (checked in Python, R57), the census claims of R57, and a common normal form of
+-- K(V) v for normal V outside {S} ∪ {Sw (j + 2)}.
 import CombinatorCalculusPlayground.Universality.TwinSchemas
 
 namespace TwinKappa
@@ -260,7 +266,8 @@ def appN (t : GT Nat) : Nat → GT Nat
 /-- `x`, `y` are twins at arity `n`: `x v₁ … v_n` and `y v₁ … v_n` join. -/
 def TwinAt (n : Nat) (x y : GT Nat) : Prop := Join (appN x n) (appN y n)
 
-/-- `x`, `y` are twins at some arity (R56's twin condition, without its normality / distinctness side conditions). -/
+/-- `x`, `y` are twins at some arity (R56's twin condition without its normality / distinctness side conditions, and
+with a common reduct rather than a common normal form). -/
 def Twin (x y : GT Nat) : Prop := ∃ n, TwinAt n x y
 
 /-- `Rel x y`: `x = C[σ⃗]`, `y = C[σ⃗′]` for a multi-hole context `C` (possibly `□`) with a `Twin` pair at each hole. -/
@@ -669,6 +676,118 @@ def NfTwin1 (x y : GT Nat) : Prop := ∃ w, Normal w ∧ GT.Steps (appN x 1) w �
 /-- **κ is an arity-1 twin pair in R56's exact sense** (same normal form after one free atom). -/
 theorem kappa_nfTwin1 : NfTwin1 κ₁ κ₂ := ⟨_, κN_nf, κ₁_app _, κ₂_app _⟩
 
+-- ### An infinite normalising subfamily: `V = Sw (j + 2)`, `Sw (j + 1) = S (Sw j) S`
+
+/-- `Sw 0 = S`, `Sw (j + 1) = S (Sw j) S`. -/
+def Sw : Nat → GT α
+  | 0 => S
+  | j + 1 => S ⬝ Sw j ⬝ S
+
+/-- Every `Sw j` is normal. -/
+theorem Sw_nf : ∀ j, Normal (Sw j : GT α)
+  | 0 => nf_S
+  | j + 1 => nf_SAB (Sw_nf j) nf_S
+
+/-- `Sw` is injective. -/
+theorem Sw_injective : ∀ {i j : Nat}, (Sw i : GT α) = Sw j → i = j
+  | 0, 0, _ => rfl
+  | 0, _ + 1, h => by simp [Sw] at h
+  | _ + 1, 0, h => by simp [Sw] at h
+  | i + 1, j + 1, h => by
+    simp only [Sw, GT.app.injEq, true_and, and_true] at h
+    rw [Sw_injective h]
+
+/-- `reps t x j = t x … x` (`j` copies of `x`). -/
+def reps (t x : GT α) : Nat → GT α
+  | 0 => t
+  | j + 1 => reps t x j ⬝ x
+
+theorem reps_steps {t t' : GT α} (x : GT α) (h : GT.Steps t t') : ∀ j, GT.Steps (reps t x j) (reps t' x j)
+  | 0 => h
+  | j + 1 => GT.Steps.congL (reps_steps x h j)
+
+/-- An atom-headed normal `t` followed by `j` copies of a normal `x` is normal and keeps its head. -/
+theorem reps_nf {t x : GT α} {i : α} (ht : Normal t) (hh : hd t = c i) (hx : Normal x) :
+    ∀ j, Normal (reps t x j) ∧ hd (reps t x j) = c i
+  | 0 => ⟨ht, hh⟩
+  | j + 1 => ⟨nf_app_of_hd (reps_nf ht hh hx j).1 hx (reps_nf ht hh hx j).2, (reps_nf ht hh hx j).2⟩
+
+/-- `Sw (j + 2) p ⟶* p (S p) (S p (S p)) (S p) … (S p)` (`j` trailing copies; induction on `j`). -/
+theorem Sw_app (p : GT α) : ∀ j, GT.Steps (Sw (j + 2) ⬝ p) (reps (p ⬝ (S ⬝ p) ⬝ (S ⬝ p ⬝ (S ⬝ p))) (S ⬝ p) j)
+  | 0 => by
+    refine GT.Steps.tail (GT.Step.S_red _ _ _) ?_
+    refine GT.Steps.tail (GT.Step.appL (GT.Step.S_red _ _ _)) ?_
+    refine GT.Steps.tail (GT.Step.S_red _ _ _) ?_
+    exact GT.Steps.refl _
+  | j + 1 => GT.Steps.tail (GT.Step.S_red _ _ _) (GT.Steps.congL (Sw_app p j))
+
+/-- The normal form of `Sw (j + 2) (S a) (a (S a))`:
+`a (S (S a) (S (S a))) (S (S a) (S (S a) (S (S a)))) (S (S a)) … (S (S a)) (a (S a))`. -/
+def Wn (j : Nat) (a : GT α) : GT α :=
+  reps (a ⬝ (S ⬝ (S ⬝ a) ⬝ (S ⬝ (S ⬝ a))) ⬝ (S ⬝ (S ⬝ a) ⬝ (S ⬝ (S ⬝ a) ⬝ (S ⬝ (S ⬝ a))))) (S ⬝ (S ⬝ a)) j ⬝
+    (a ⬝ (S ⬝ a))
+
+theorem W_steps (j : Nat) (a : GT α) : GT.Steps (Sw (j + 2) ⬝ (S ⬝ a) ⬝ (a ⬝ (S ⬝ a))) (Wn j a) :=
+  GT.Steps.congL ((Sw_app (S ⬝ a) j).trans (reps_steps _ (GT.Steps.single (GT.Step.S_red _ _ _)) j))
+
+/-- `KN V a` with its three copies of `W = V (S a) (a (S a))` made explicit. -/
+def KNW (W a : GT α) : GT α := W ⬝ (a ⬝ (S ⬝ a) ⬝ W) ⬝ (a ⬝ W ⬝ (a ⬝ (S ⬝ a) ⬝ W))
+
+theorem KN_eq (V a : GT α) : KN V a = KNW (V ⬝ (S ⬝ a) ⬝ (a ⬝ (S ⬝ a))) a := rfl
+
+theorem KNW_steps {W W' : GT α} (a : GT α) (h : GT.Steps W W') : GT.Steps (KNW W a) (KNW W' a) :=
+  GT.Steps.congApp (GT.Steps.congApp h (GT.Steps.congR h)) (GT.Steps.congApp (GT.Steps.congR h) (GT.Steps.congR h))
+
+/-- `Wn j v₁` is normal and `v₁`-headed. -/
+theorem Wn_nf (j : Nat) : Normal (Wn j (c 1 : GT Nat)) ∧ hd (Wn j (c 1 : GT Nat)) = c 1 := by
+  have hA : Normal (S ⬝ (S ⬝ c 1) ⬝ (S ⬝ (S ⬝ c 1)) : GT Nat) := nf_SAB (nf_SA (nf_c 1)) (nf_SA (nf_SA (nf_c 1)))
+  have hB : Normal (S ⬝ (S ⬝ c 1) ⬝ (S ⬝ (S ⬝ c 1) ⬝ (S ⬝ (S ⬝ c 1))) : GT Nat) :=
+    nf_SAB (nf_SA (nf_c 1)) (nf_SAB (nf_SA (nf_c 1)) (nf_SA (nf_SA (nf_c 1))))
+  have h := reps_nf (nf_app_of_hd (nf_app_of_hd (nf_c 1) hA rfl) hB rfl) rfl (nf_SA (nf_SA (nf_c 1))) j
+  exact ⟨nf_app_of_hd h.1 (nf_cA (nf_SA (nf_c 1))) h.2, h.2⟩
+
+/-- **`K(Sw (j + 2))` is an arity-1 twin pair in R56's exact sense** (a common normal form), for every `j`. -/
+theorem Sw_nfTwin1 (j : Nat) : NfTwin1 (K₁ (Sw (j + 2))) (K₂ (Sw (j + 2))) := by
+  have hW := Wn_nf j
+  have hR : Normal (c 1 ⬝ (S ⬝ c 1) ⬝ Wn j (c 1) : GT Nat) := nf_app_of_hd (nf_cA (nf_SA (nf_c 1))) hW.1 rfl
+  have hT : Normal (c 1 ⬝ Wn j (c 1) ⬝ (c 1 ⬝ (S ⬝ c 1) ⬝ Wn j (c 1)) : GT Nat) :=
+    nf_app_of_hd (nf_cA hW.1) hR rfl
+  refine ⟨KNW (Wn j (c 1)) (c 1), nf_app_of_hd (nf_app_of_hd hW.1 hR hW.2) hT hW.2, ?_, ?_⟩
+  · exact (K₁_app _ _).trans (KNW_steps _ (W_steps j (c 1)))
+  · exact (K₂_app _ _).trans (KNW_steps _ (W_steps j (c 1)))
+
+-- ### R56's reducibility, verbatim, implies `Reducible`
+
+/-- R56's twin condition: normal, distinct, and a common normal form after `n` free atoms, for some `n`. -/
+def R56Twin (x y : GT Nat) : Prop :=
+  Normal x ∧ Normal y ∧ x ≠ y ∧ ∃ n w, Normal w ∧ GT.Steps (appN x n) w ∧ GT.Steps (appN y n) w
+
+/-- `R56Rel b x y`: `x = C[σ⃗]`, `y = C[σ⃗′]` for a context `C` over `{S, □}` with an `R56Twin` pair at each hole;
+`b` records whether `C` has a hole. -/
+inductive R56Rel : Bool → GT Nat → GT Nat → Prop
+  | leafS : R56Rel false S S
+  | hole {x y : GT Nat} : R56Twin x y → R56Rel true x y
+  | app {b b' : Bool} {f f' x x' : GT Nat} : R56Rel b f f' → R56Rel b' x x' → R56Rel (b || b') (f ⬝ x) (f' ⬝ x')
+
+/-- **R56's reducibility** (§3.3): a context `C ≠ □` with `n ≥ 1` holes and `R56Twin` pairs at the holes (each hole
+pair is a proper sub-pair, hence smaller). -/
+def R56Reducible (x y : GT Nat) : Prop :=
+  ∃ b b' f x' f' y', x = f ⬝ x' ∧ y = f' ⬝ y' ∧ R56Rel b f f' ∧ R56Rel b' x' y' ∧ (b || b') = true
+
+theorem R56Rel.rel {b : Bool} {x y : GT Nat} (h : R56Rel b x y) : Rel x y := by
+  induction h with
+  | leafS => exact .hole ⟨0, GT.S, GT.Steps.refl _, GT.Steps.refl _⟩
+  | hole ht => obtain ⟨-, -, -, n, w, -, h₁, h₂⟩ := ht; exact .hole ⟨n, w, h₁, h₂⟩
+  | app _ _ ihf ihx => exact .app ihf ihx
+
+/-- **R56-reducible ⇒ `Reducible`**; so `Irreducible` implies R56's irreducibility. -/
+theorem R56Reducible.reducible {x y : GT Nat} (h : R56Reducible x y) : Reducible x y :=
+  let ⟨_, _, f, x', f', y', h₁, h₂, hf, hx, _⟩ := h
+  ⟨f, x', f', y', h₁, h₂, hf.rel, hx.rel⟩
+
+theorem Irreducible.not_R56Reducible {x y : GT Nat} (h : Irreducible x y) : ¬ R56Reducible x y :=
+  fun h' => h h'.reducible
+
 /-- **κ is irreducible** (free atoms). -/
 theorem kappa_irreducible : Irreducible κ₁ κ₂ := K_irreducible S
 
@@ -928,39 +1047,90 @@ theorem emb_K {V : Term} {x : GT Nat} (hx : emb V = some x) :
     emb (K₁ V) = some (Free.K₁ x) ∧ emb (K₂ V) = some (Free.K₂ x) := by
   simp [K₁, K₂, Free.K₁, Free.K₂, emb, hx]
 
-/-- **C55** (R56 §5), transcribed: every arity-1 twin pair of distinct normal K-free terms (R56's sense: the same normal
-form after one free atom, `Free.NfTwin1`; also joinable under every closed application) that is irreducible
-(`Free.Irreducible` on the `C45.GT` copies) is, up to orientation, a member of Θ or of some Ω_k (any parameters). The
-hypotheses imply R56's (`Free.Irreducible` is stronger than R56's irreducibility) and the conclusion is implied by R56's
-(no normality of X, Y required), so R56's C55 implies this statement. -/
+/-- The conclusion of C55 for `(τ₁, τ₂)`: up to orientation a member of Θ or of some Ω_k (any parameters). -/
+def InSchemas (τ₁ τ₂ : Term) : Prop :=
+  ∃ k X Y, (τ₁, τ₂) = (Θ₁ X Y, Θ₂ X Y) ∨ (τ₁, τ₂) = (Θ₂ X Y, Θ₁ X Y) ∨
+    (τ₁, τ₂) = (Ω₁ k X Y, Ω₂ k X Y) ∨ (τ₁, τ₂) = (Ω₂ k X Y, Ω₁ k X Y)
+
+/-- **C55** (R56 §5), transcribed with R56's own reducibility: every arity-1 twin pair of distinct normal K-free terms
+(R56's sense: the same normal form after one free atom, `Free.NfTwin1`; also joinable under every closed application)
+that is irreducible in R56's sense (`¬ Free.R56Reducible` on the `C45.GT` copies) is, up to orientation, a member of Θ
+or of some Ω_k (any parameters). The extra closed-joinability hypothesis and the parameters left unrestricted (R56 asks
+for normal X, Y) only weaken the statement, so R56's C55 implies it. The one relaxation is that R56's "smaller" is
+not asked of the hole pairs, which holds anyway (a hole of a context `C ≠ □` sits at a proper subterm). -/
 def C55 : Prop :=
   ∀ (τ₁ τ₂ : Term) (x₁ x₂ : GT Nat), NormalForm τ₁ → NormalForm τ₂ → τ₁ ≠ τ₂ →
     (∀ a, Joinable (app τ₁ a) (app τ₂ a)) → emb τ₁ = some x₁ → emb τ₂ = some x₂ → Free.NfTwin1 x₁ x₂ →
-    Free.Irreducible x₁ x₂ →
-    ∃ k X Y, (τ₁, τ₂) = (Θ₁ X Y, Θ₂ X Y) ∨ (τ₁, τ₂) = (Θ₂ X Y, Θ₁ X Y) ∨
-      (τ₁, τ₂) = (Ω₁ k X Y, Ω₂ k X Y) ∨ (τ₁, τ₂) = (Ω₂ k X Y, Ω₁ k X Y)
+    ¬ Free.R56Reducible x₁ x₂ → InSchemas τ₁ τ₂
 
-/-- **Every K(V) with V normal and K-free violates C55 with joinability for the twin condition**: it satisfies every
-hypothesis of `C55` with `Free.TwinAt 1` (a common reduct after one free atom) in place of `Free.NfTwin1` (a common
-normal form; not proved for general V), and no conclusion. -/
-theorem K_violates_C55 {V : Term} {x : GT Nat} (hV : NormalForm V) (hx : emb V = some x) :
-    NormalForm (K₁ V) ∧ NormalForm (K₂ V) ∧ K₁ V ≠ K₂ V ∧ (∀ a, Joinable (app (K₁ V) a) (app (K₂ V) a)) ∧
-      emb (K₁ V) = some (Free.K₁ x) ∧ emb (K₂ V) = some (Free.K₂ x) ∧ Free.TwinAt 1 (Free.K₁ x) (Free.K₂ x) ∧
-      Free.Irreducible (Free.K₁ x) (Free.K₂ x) ∧
-      ¬ ∃ k X Y, (K₁ V, K₂ V) = (Θ₁ X Y, Θ₂ X Y) ∨ (K₁ V, K₂ V) = (Θ₂ X Y, Θ₁ X Y) ∨
-        (K₁ V, K₂ V) = (Ω₁ k X Y, Ω₂ k X Y) ∨ (K₁ V, K₂ V) = (Ω₂ k X Y, Ω₁ k X Y) := by
-  refine ⟨K₁_nf hV, K₂_nf hV, K_ne_term V, K_app_joinable V, (emb_K hx).1, (emb_K hx).2, Free.K_twinAt1 x,
-    Free.K_irreducible x, ?_⟩
+/-- A counterexample to `C55`; it carries the stronger `Free.Irreducible`. -/
+def C55Counterexample (τ₁ τ₂ : Term) : Prop :=
+  ∃ x₁ x₂ : GT Nat, NormalForm τ₁ ∧ NormalForm τ₂ ∧ τ₁ ≠ τ₂ ∧ (∀ a, Joinable (app τ₁ a) (app τ₂ a)) ∧
+    emb τ₁ = some x₁ ∧ emb τ₂ = some x₂ ∧ Free.NfTwin1 x₁ x₂ ∧ Free.Irreducible x₁ x₂ ∧ ¬ InSchemas τ₁ τ₂
+
+/-- A counterexample refutes `C55`. -/
+theorem not_C55_of {τ₁ τ₂ : Term} (h : C55Counterexample τ₁ τ₂) : ¬ C55 := fun hC =>
+  let ⟨_, _, h₁, h₂, h₃, h₄, h₅, h₆, h₇, h₈, h₉⟩ := h
+  h₉ (hC _ _ _ _ h₁ h₂ h₃ h₄ h₅ h₆ h₇ h₈.not_R56Reducible)
+
+/-- K(V) is never in the schemas. -/
+theorem K_not_InSchemas (V : Term) : ¬ InSchemas (K₁ V) (K₂ V) := by
   rintro ⟨k, X, Y, h | h | h | h⟩
   · exact (K_pair_not_in_schemas V k X Y).1 h
   · exact (K_pair_not_in_schemas V k X Y).2.1 h
   · exact (K_pair_not_in_schemas V k X Y).2.2.1 h
   · exact (K_pair_not_in_schemas V k X Y).2.2.2 h
 
+/-- **Every K(V) with V normal and K-free violates the reduct-form variant of C55**: it satisfies every hypothesis of
+`C55` with `Free.TwinAt 1` (a common reduct after one free atom) in place of `Free.NfTwin1` (a common normal form, not
+proved for general V; `Free.Sw_nfTwin1` gives it for `V = Sw (j + 2)`), with the stronger `Free.Irreducible`, and
+violates the conclusion. -/
+theorem K_violates_C55_reduct {V : Term} {x : GT Nat} (hV : NormalForm V) (hx : emb V = some x) :
+    NormalForm (K₁ V) ∧ NormalForm (K₂ V) ∧ K₁ V ≠ K₂ V ∧ (∀ a, Joinable (app (K₁ V) a) (app (K₂ V) a)) ∧
+      emb (K₁ V) = some (Free.K₁ x) ∧ emb (K₂ V) = some (Free.K₂ x) ∧ Free.TwinAt 1 (Free.K₁ x) (Free.K₂ x) ∧
+      Free.Irreducible (Free.K₁ x) (Free.K₂ x) ∧ ¬ InSchemas (K₁ V) (K₂ V) :=
+  ⟨K₁_nf hV, K₂_nf hV, K_ne_term V, K_app_joinable V, (emb_K hx).1, (emb_K hx).2, Free.K_twinAt1 x,
+    Free.K_irreducible x, K_not_InSchemas V⟩
+
+/-- **κ is a counterexample to C55.** -/
+theorem kappa_C55Counterexample : C55Counterexample κ₁ κ₂ :=
+  ⟨_, _, K₁_nf nf_S, K₂_nf nf_S, K_ne_term S, K_app_joinable S, rfl, rfl, Free.kappa_nfTwin1, Free.kappa_irreducible,
+    K_not_InSchemas S⟩
+
 /-- **C55 is false** (kernel): κ = K(S) is a counterexample. -/
-theorem not_C55 : ¬ C55 := by
-  intro h
-  obtain ⟨h₁, h₂, h₃, h₄, h₅, h₆, -, h₈, h₉⟩ := K_violates_C55 (V := S) (x := .S) nf_S rfl
-  exact h₉ (h _ _ _ _ h₁ h₂ h₃ h₄ h₅ h₆ Free.kappa_nfTwin1 h₈)
+theorem not_C55 : ¬ C55 := not_C55_of kappa_C55Counterexample
+
+/-- `Sw 0 = S`, `Sw (j + 1) = S (Sw j) S` (closed terms). -/
+def Sw : Nat → Term
+  | 0 => S
+  | j + 1 => app (app S (Sw j)) S
+
+theorem Sw_nf : ∀ j, NormalForm (Sw j)
+  | 0 => nf_S
+  | j + 1 => nf_SAB (Sw_nf j) nf_S
+
+theorem emb_Sw : ∀ j, emb (Sw j) = some (Free.Sw j)
+  | 0 => rfl
+  | j + 1 => by simp [Sw, Free.Sw, emb, emb_Sw j]
+
+theorem Sw_injective : ∀ {i j : Nat}, Sw i = Sw j → i = j
+  | 0, 0, _ => rfl
+  | 0, _ + 1, h => by simp [Sw] at h
+  | _ + 1, 0, h => by simp [Sw] at h
+  | i + 1, j + 1, h => by
+    simp only [Sw, Term.app.injEq, true_and, and_true] at h
+    rw [Sw_injective h]
+
+/-- **K(Sw (j + 2)) is a counterexample to C55**, for every `j`. -/
+theorem Sw_C55Counterexample (j : Nat) : C55Counterexample (K₁ (Sw (j + 2))) (K₂ (Sw (j + 2))) := by
+  obtain ⟨h₁, h₂⟩ := emb_K (emb_Sw (j + 2))
+  exact ⟨_, _, K₁_nf (Sw_nf _), K₂_nf (Sw_nf _), K_ne_term _, K_app_joinable _, h₁, h₂, Free.Sw_nfTwin1 j,
+    Free.K_irreducible _, K_not_InSchemas _⟩
+
+/-- **C55 has infinitely many counterexamples** (kernel): κ = K(S) and the pairwise distinct K(Sw (j + 2)). -/
+theorem C55_infinitely_many_counterexamples :
+    C55Counterexample κ₁ κ₂ ∧ (∀ j, C55Counterexample (K₁ (Sw (j + 2))) (K₂ (Sw (j + 2)))) ∧
+      ∀ i j, K₁ (Sw (i + 2)) = K₁ (Sw (j + 2)) → i = j :=
+  ⟨kappa_C55Counterexample, Sw_C55Counterexample, fun _ _ h => Nat.add_right_cancel (Sw_injective (K₁_injective h))⟩
 
 end TwinKappa

@@ -10,7 +10,10 @@
 #       common reduct of K1(V) a, K2(V) a: KN(V, a) (16 / 13 leftmost-outermost contractions, V and a free).
 #   kappa = K(S) (14 / 18 leaves), the R57 counterexample to C55.
 # Not in the schemas: every Omega_k side and Theta_1 have the shape S (S A Y) (S B Y) with the SAME Y in both positions;
-# K1(V) has (S (S V) S, S), K2(V) has (S (S S (S V)) S, S); Theta_2 = S (S Y (S X Y)) (S (S S X) Y) forces equal Ys too.
+# K1(V) has (S (S V) S, S), K2(V) has (S (S S (S V)) S, S); Theta_2 = S (S Y (S X Y)) (S (S S X) Y) has W = S X Y != Y,
+# but its A is its Y (S (S Y _) (S _ Y)); K(V) has A != Y on both sides (Lean `SchemaShape`: W = Y or A = Y).
+# Normalising subfamily: V = Sw(j + 2), Sw(0) = S, Sw(j + 1) = S (Sw j) S; nf(K_i(V) a) = KNW(Wn(j, a), a) (Lean
+# `Free.Sw_nfTwin1`); for general V the common reduct KN(V, a) need not be normal.
 # Irreducibility certificate (sub-pairs of the right root child B, positions as 0 = function, 1 = argument):
 #   10, 101 (arity 2), 1010 (arity 3): the two normal forms are headed by DIFFERENT argument atoms (for every V);
 #   1 (arity 1): both v1-headed; first arguments S v1 (normal) and V (S v1) (v1 (S v1)), which contains the normal,
@@ -50,6 +53,21 @@ def kn(v, a):
                  {'V': v, 'a': a})
 
 KAPPA = kfam('S')
+
+def sw(j):
+    t = 'S'
+    for _ in range(j): t = app(app('S', t), 'S')
+    return t
+
+def wn(j, a):
+    """Normal form of Sw(j + 2) (S a) (a (S a))."""
+    t = subst(P('a (S (S a) (S (S a))) (S (S a) (S (S a) (S (S a))))'), {'a': a})
+    for _ in range(j): t = app(t, subst(P('S (S a)'), {'a': a}))
+    return app(t, subst(P('a (S a)'), {'a': a}))
+
+def knw(w, a):
+    """KN(V, a) with W = V (S a) (a (S a)) abstracted: W (a (S a) W) (a W (a (S a) W))."""
+    return subst(P('W (a (S a) W) (a W (a (S a) W))'), {'W': w, 'a': a})
 # nf(kappa_1 a) = nf(kappa_2 a), a free (50 leaves; R57 §3.2)
 KAPPA_NF = ('a (a (S a) (a (S a) (S (S a) (a (S a))))) (a (S a) (S (S a) (a (S a))) (a (S a) (a (S a) (S (S a) (a (S a))))))'
             ' (a (S (S a) (a (S a))) (a (S a) (S (S a) (a (S a)))))')

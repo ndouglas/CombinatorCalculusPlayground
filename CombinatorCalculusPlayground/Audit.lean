@@ -4023,6 +4023,32 @@ import CombinatorCalculusPlayground.Universality.TwinKappa
 #guard_msgs in #print axioms TwinKappa.Free.κN_nf
 /-- info: 'TwinKappa.Free.kappa_nfTwin1' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinKappa.Free.kappa_nfTwin1
+/-- info: 'TwinKappa.Free.Sw_nf' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.Sw_nf
+/-- info: 'TwinKappa.Free.Sw_injective' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.Sw_injective
+/-- info: 'TwinKappa.Free.reps_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.reps_steps
+/-- info: 'TwinKappa.Free.reps_nf' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.reps_nf
+/-- info: 'TwinKappa.Free.Sw_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.Sw_app
+/-- info: 'TwinKappa.Free.W_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.W_steps
+/-- info: 'TwinKappa.Free.KN_eq' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.KN_eq
+/-- info: 'TwinKappa.Free.KNW_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.KNW_steps
+/-- info: 'TwinKappa.Free.Wn_nf' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.Wn_nf
+/-- info: 'TwinKappa.Free.Sw_nfTwin1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Free.Sw_nfTwin1
+/-- info: 'TwinKappa.Free.R56Rel.rel' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.R56Rel.rel
+/-- info: 'TwinKappa.Free.R56Reducible.reducible' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.R56Reducible.reducible
+/-- info: 'TwinKappa.Free.Irreducible.not_R56Reducible' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinKappa.Free.Irreducible.not_R56Reducible
 /-- info: 'TwinKappa.Free.kappa_irreducible' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinKappa.Free.kappa_irreducible
 /-- info: 'TwinKappa.Free.kappa_twinAt1' does not depend on any axioms -/
@@ -4105,7 +4131,23 @@ import CombinatorCalculusPlayground.Universality.TwinKappa
 #guard_msgs in #print axioms TwinKappa.C55_counterexample
 /-- info: 'TwinKappa.emb_K' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinKappa.emb_K
-/-- info: 'TwinKappa.K_violates_C55' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms TwinKappa.K_violates_C55
+/-- info: 'TwinKappa.not_C55_of' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.not_C55_of
+/-- info: 'TwinKappa.K_not_InSchemas' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.K_not_InSchemas
+/-- info: 'TwinKappa.K_violates_C55_reduct' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinKappa.K_violates_C55_reduct
+/-- info: 'TwinKappa.kappa_C55Counterexample' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinKappa.kappa_C55Counterexample
 /-- info: 'TwinKappa.not_C55' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinKappa.not_C55
+/-- info: 'TwinKappa.Sw_nf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinKappa.Sw_nf
+/-- info: 'TwinKappa.emb_Sw' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.emb_Sw
+/-- info: 'TwinKappa.Sw_injective' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinKappa.Sw_injective
+/-- info: 'TwinKappa.Sw_C55Counterexample' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinKappa.Sw_C55Counterexample
+/-- info: 'TwinKappa.C55_infinitely_many_counterexamples' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinKappa.C55_infinitely_many_counterexamples

@@ -51,6 +51,17 @@ def test_kappa_normal_form_50_leaves():
     a, b = (T.nf(T.app(t, 'a')) for t in K.KAPPA)
     assert a == b == P(K.KAPPA_NF) and T.leaves(a) == 50 and T.step(a) is None
 
+def test_Sw_family_normal_form():
+    for j in range(5):
+        v = K.sw(j + 2)
+        assert T.step(v) is None
+        w = K.wn(j, 'a')
+        assert T.nf(T.app(T.app(v, T.P('S a')), T.P('a (S a)'))) == w
+        n = K.knw(w, 'a')
+        assert T.step(n) is None
+        assert T.nf(T.app(K.kfam(v)[0], 'a')) == T.nf(T.app(K.kfam(v)[1], 'a')) == n
+        assert K.knw(T.P('V (S a) (a (S a))'), 'a') == K.kn('V', 'a')
+
 def test_K_concrete_members_normal_distinct_join():
     for v in F5.normal_params(3):
         k1, k2 = K.kfam(v)
@@ -113,7 +124,8 @@ LEAN = os.path.join(os.path.dirname(__file__), '..', 'CombinatorCalculusPlaygrou
 def test_lean_chains_match_emitter():
     src = open(LEAN).read()
     for name, sym, _, _ in K.chains():
-        m = re.search(r'theorem %s .*?:= by\n(.*?exact GT\.Steps\.refl _)' % re.escape(name), src, re.S)
+        # anchored: the theorem header may not run into a following `theorem` (closed and free versions share names)
+        m = re.search(r'theorem %s (?:(?!\ntheorem ).)*?:= by\n(.*?exact GT\.Steps\.refl _)' % re.escape(name), src, re.S)
         assert m, name
         got = [l.strip() for l in m.group(1).splitlines()]
         assert got == K.lean_chain(sym), name

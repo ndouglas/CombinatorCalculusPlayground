@@ -10973,7 +10973,7 @@ separation stands; `stage425_pairs16w40_4m.out`).
   `Free.K_irreducible` for every V. Certificates: distinct head atoms at positions 10, 101, 1010 (`not_twin_of_hd`),
   and at position 1 the first argument `S v₁` (normal) against `V (S v₁) (v₁ (S v₁))`, whose normal atom-headed
   occurrence `v₁ (S v₁)` survives every S-step (`steps_sub`, `not_twin_of_arg1`).
-- `TwinKappa.C55` (R56's C55 implies it) and `not_C55`; `K_violates_C55` for every normal K-free V (with a common
+- `TwinKappa.C55` (R56's C55 implies it) and `not_C55`; `K_violates_C55_reduct` for every normal K-free V (with a common
   reduct as the twin condition). 103 theorems, all pinned in `Audit.lean` within [propext, Quot.sound]; no sorry,
   no native_decide, no Classical.
 - Proof friction: almost none. The `C45.GT` route avoided duplicating chains; `cases` on the indexed `Sub` / `Rel` /
@@ -10981,3 +10981,8 @@ separation stands; `stage425_pairs16w40_4m.out`).
   plain `simp` instead (the conjunction shape after `injEq` was not the one guessed).
 - Python twin `probes/stage509_kappa.py` + tests (written first): Θ̂ / K symbolic laws, κ = K(S), schema shape matcher,
   sub-pair certificates, chain emitter, drift test vs the Lean file, CLI usage. Notes §102.
+- Review fixes (0 B / 0 M / 7 m): R56's reducibility stated verbatim (`Free.R56Reducible`, proved to imply
+  `Reducible`) and used in `C55`; an infinite normalising subfamily V = Sw (j + 2), Sw (j + 1) = S (Sw j) S, with a
+  common normal form by induction on j (`Free.Sw_nfTwin1`), giving `C55_infinitely_many_counterexamples` [kernel];
+  `K_violates_C55` renamed `K_violates_C55_reduct` (reduct-form variant only); docs and Python header reworded; the
+  drift-test regex anchored. 124 theorems pinned.
