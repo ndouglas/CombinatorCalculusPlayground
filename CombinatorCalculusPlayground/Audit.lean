@@ -74,6 +74,7 @@ import CombinatorCalculusPlayground.Universality.SpineHoleInst
 import CombinatorCalculusPlayground.Universality.TwinFamilies
 import CombinatorCalculusPlayground.Universality.TwinSchemas
 import CombinatorCalculusPlayground.Universality.TwinKappa
+import CombinatorCalculusPlayground.Universality.TwinEQ
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -4151,3 +4152,156 @@ import CombinatorCalculusPlayground.Universality.TwinKappa
 #guard_msgs in #print axioms TwinKappa.Sw_C55Counterexample
 /-- info: 'TwinKappa.C55_infinitely_many_counterexamples' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinKappa.C55_infinitely_many_counterexamples
+
+-- ## Stage 511: the generic twin layer (`Universality/TwinEQ.lean`): st-EQ for every TwinPair, P*A without st
+-- hypotheses, the FreeTwin → TwinPair bridge, twinCheck (C42 ≡ C43) for every irreducible free-atom twin pair,
+-- instances Θ, Ω_k, K(V)
+
+/-- info: 'TwinEQ.rzCheck_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinEQ.rzCheck_ok
+/-- info: 'TwinEQ.rzv_spec' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinEQ.rzv_spec
+/-- info: 'TwinEQ.injCheck_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinEQ.injCheck_ok
+/-- info: 'TwinEQ.row_23_eq_34' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinEQ.row_23_eq_34
+/-- info: 'TwinEQ.row_inj' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinEQ.row_inj
+/-- info: 'TwinEQ.st_lt_34' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinEQ.st_lt_34
+/-- info: 'TwinEQ.st_eq_of_app' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinEQ.st_eq_of_app
+/-- info: 'C43P.TwinPair.st_eq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C43P.TwinPair.st_eq
+/-- info: 'TwinEQ.cls_pair' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinEQ.cls_pair
+/-- info: 'TwinEQ.not_joinable_of_XE' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinEQ.not_joinable_of_XE
+/-- info: 'TwinEQ.not_joinable_of_inPStarA' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinEQ.not_joinable_of_inPStarA
+/-- info: 'TwinEQ.inPStarA_rejected' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinEQ.inPStarA_rejected
+/-- info: 'TwinEQ.joinable_iff_Hacc_on'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinEQ.joinable_iff_Hacc_on'
+/-- info: 'TwinEQ.emb_S' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinEQ.emb_S
+/-- info: 'TwinEQ.emb_app' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinEQ.emb_app
+/-- info: 'TwinEQ.emb_kfree' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinEQ.emb_kfree
+/-- info: 'TwinEQ.emb_of_kfree' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinEQ.emb_of_kfree
+/-- info: 'TwinEQ.emb_noC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinEQ.emb_noC
+/-- info: 'TwinEQ.ev_map_emb' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinEQ.ev_map_emb
+/-- info: 'TwinEQ.emb_inj' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinEQ.emb_inj
+/-- info: 'TwinEQ.emb_normal' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinEQ.emb_normal
+/-- info: 'TwinEQ.cstep_toCtx' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinEQ.cstep_toCtx
+/-- info: 'TwinEQ.csteps_toCtx' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinEQ.csteps_toCtx
+/-- info: 'TwinEQ.ev_map_toCtx' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinEQ.ev_map_toCtx
+/-- info: 'TwinEQ.app_steps_fill' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinEQ.app_steps_fill
+/-- info: 'TwinEQ.FreeTwin.of_nfTwin1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinEQ.FreeTwin.of_nfTwin1
+/-- info: 'TwinEQ.template_of_join' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinEQ.template_of_join
+/-- info: 'TwinEQ.FreeTwin.twinPair' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinEQ.FreeTwin.twinPair
+/-- info: 'TwinEQ.FreeTwin.st_eq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinEQ.FreeTwin.st_eq
+/-- info: 'TwinEQ.mvalAt_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinEQ.mvalAt_lt
+/-- info: 'TwinEQ.mvalAt_cstep' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinEQ.mvalAt_cstep
+/-- info: 'TwinEQ.mvalAt_csteps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinEQ.mvalAt_csteps
+/-- info: 'TwinEQ.mvalAt_toCtx_emb' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinEQ.mvalAt_toCtx_emb
+/-- info: 'TwinEQ.cvCheck_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinEQ.cvCheck_ok
+/-- info: 'TwinEQ.sabCheck_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinEQ.sabCheck_ok
+/-- info: 'TwinEQ.cv_app' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinEQ.cv_app
+/-- info: 'TwinEQ.mT_cv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinEQ.mT_cv
+/-- info: 'TwinEQ.mT_Sab' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinEQ.mT_Sab
+/-- info: 'TwinEQ.mT_of_eq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinEQ.mT_of_eq
+/-- info: 'TwinEQ.twinCheck_of_mT4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinEQ.twinCheck_of_mT4
+/-- info: 'TwinEQ.side_cases' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinEQ.side_cases
+/-- info: 'TwinEQ.small_normal' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinEQ.small_normal
+/-- info: 'TwinEQ.steps_Spq' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinEQ.steps_Spq
+/-- info: 'TwinEQ.ss_reduct' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinEQ.ss_reduct
+/-- info: 'TwinEQ.emb_SS' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinEQ.emb_SS
+/-- info: 'TwinEQ.not_small_ss' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinEQ.not_small_ss
+/-- info: 'TwinEQ.twinCheck_of_twin' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinEQ.twinCheck_of_twin
+/-- info: 'TwinEQ.ss_reducible' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinEQ.ss_reducible
+/-- info: 'TwinEQ.FreeTwin.c42_eq_c43' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinEQ.FreeTwin.c42_eq_c43
+/-- info: 'TwinEQ.FreeTwin.c42_eq_c43_of_irreducible' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinEQ.FreeTwin.c42_eq_c43_of_irreducible
+/-- info: 'TwinEQ.ycertified_iff_of_twinCheck' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinEQ.ycertified_iff_of_twinCheck
+/-- info: 'TwinEQ.FreeTwin.ycertified_iff_certified' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinEQ.FreeTwin.ycertified_iff_certified
+/-- info: 'TwinEQ.c42_eq_c43_of_side' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinEQ.c42_eq_c43_of_side
+/-- info: 'TwinEQ.emb_Θ' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinEQ.emb_Θ
+/-- info: 'TwinEQ.Θ_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinEQ.Θ_steps
+/-- info: 'TwinEQ.Θ_twinAt1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinEQ.Θ_twinAt1
+/-- info: 'TwinEQ.Θ_c42_eq_c43' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinEQ.Θ_c42_eq_c43
+/-- info: 'TwinEQ.K_c42_eq_c43' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinEQ.K_c42_eq_c43
+/-- info: 'TwinEQ.kappa_c42_eq_c43' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinEQ.kappa_c42_eq_c43
+/-- info: 'TwinEQ.FreeΩ.core_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinEQ.FreeΩ.core_app
+/-- info: 'TwinEQ.FreeΩ.core_wrap' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinEQ.FreeΩ.core_wrap
+/-- info: 'TwinEQ.FreeΩ.core_wrap_iter' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinEQ.FreeΩ.core_wrap_iter
+/-- info: 'TwinEQ.FreeΩ.Ωcore₁_red' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinEQ.FreeΩ.Ωcore₁_red
+/-- info: 'TwinEQ.FreeΩ.Ωcore₂_red' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinEQ.FreeΩ.Ωcore₂_red
+/-- info: 'TwinEQ.FreeΩ.Ω₁_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinEQ.FreeΩ.Ω₁_app
+/-- info: 'TwinEQ.FreeΩ.Ω₂_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinEQ.FreeΩ.Ω₂_app
+/-- info: 'TwinEQ.emb_sWrap' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinEQ.emb_sWrap
+/-- info: 'TwinEQ.emb_Ω' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinEQ.emb_Ω
+/-- info: 'TwinEQ.Ω_twinAt1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinEQ.Ω_twinAt1
+/-- info: 'TwinEQ.Ω_c42_eq_c43' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinEQ.Ω_c42_eq_c43
+/-- info: 'TwinEQ.Θ_freeTwin' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinEQ.Θ_freeTwin
+/-- info: 'TwinEQ.Ω_freeTwin' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinEQ.Ω_freeTwin
+/-- info: 'TwinEQ.K_freeTwin' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinEQ.K_freeTwin
+/-- info: 'TwinEQ.schemas_st_eq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinEQ.schemas_st_eq
