@@ -72,6 +72,7 @@ import CombinatorCalculusPlayground.Universality.C43PInst
 import CombinatorCalculusPlayground.Universality.SpineHole
 import CombinatorCalculusPlayground.Universality.SpineHoleInst
 import CombinatorCalculusPlayground.Universality.TwinFamilies
+import CombinatorCalculusPlayground.Universality.TwinSchemas
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -3809,3 +3810,91 @@ import CombinatorCalculusPlayground.Universality.TwinFamilies
 #guard_msgs in #print axioms TwinFamilies.V_Hacc_joinable
 /-- info: 'TwinFamilies.V_nf_joinable_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinFamilies.V_nf_joinable_iff
+/-- info: 'TwinSchemas.app_ne_self_right' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinSchemas.app_ne_self_right
+/-- info: 'TwinSchemas.Θ₁_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinSchemas.Θ₁_app
+/-- info: 'TwinSchemas.Θ₂_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinSchemas.Θ₂_app
+/-- info: 'TwinSchemas.Θ_app_joinable' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinSchemas.Θ_app_joinable
+/-- info: 'TwinSchemas.Θ_fill_joinable' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinSchemas.Θ_fill_joinable
+/-- info: 'TwinSchemas.Θ_ne_term' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinSchemas.Θ_ne_term
+/-- info: 'TwinSchemas.Θ₁_nf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinSchemas.Θ₁_nf
+/-- info: 'TwinSchemas.Θ₂_nf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinSchemas.Θ₂_nf
+/-- info: 'TwinSchemas.Θ_ne' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinSchemas.Θ_ne
+/-- info: 'TwinSchemas.Θ₁_injective' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinSchemas.Θ₁_injective
+/-- info: 'TwinSchemas.Θ_certified_joinable' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinSchemas.Θ_certified_joinable
+/-- info: 'TwinSchemas.Θ_Hacc_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinSchemas.Θ_Hacc_joinable
+/-- info: 'TwinSchemas.Θ_nf_joinable_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinSchemas.Θ_nf_joinable_iff
+/-- info: 'TwinSchemas.core_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinSchemas.core_app
+/-- info: 'TwinSchemas.core_wrap' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinSchemas.core_wrap
+/-- info: 'TwinSchemas.core_wrap_iter' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinSchemas.core_wrap_iter
+/-- info: 'TwinSchemas.sWrap_core_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinSchemas.sWrap_core_app
+/-- info: 'TwinSchemas.sWrap_nf' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinSchemas.sWrap_nf
+/-- info: 'TwinSchemas.sWrap_inj' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinSchemas.sWrap_inj
+/-- info: 'TwinSchemas.leafCount_sWrap' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinSchemas.leafCount_sWrap
+/-- info: 'TwinSchemas.Ωcore₁_red' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinSchemas.Ωcore₁_red
+/-- info: 'TwinSchemas.Ωcore₂_red' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinSchemas.Ωcore₂_red
+/-- info: 'TwinSchemas.Ω₁_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinSchemas.Ω₁_app
+/-- info: 'TwinSchemas.Ω₂_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinSchemas.Ω₂_app
+/-- info: 'TwinSchemas.Ω_app_joinable' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinSchemas.Ω_app_joinable
+/-- info: 'TwinSchemas.Ω_fill_joinable' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinSchemas.Ω_fill_joinable
+/-- info: 'TwinSchemas.Ω_ne_term' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinSchemas.Ω_ne_term
+/-- info: 'TwinSchemas.Ω₁_nf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinSchemas.Ω₁_nf
+/-- info: 'TwinSchemas.Ω₂_nf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinSchemas.Ω₂_nf
+/-- info: 'TwinSchemas.Ω_ne' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinSchemas.Ω_ne
+/-- info: 'TwinSchemas.Ω₁_injective' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinSchemas.Ω₁_injective
+/-- info: 'TwinSchemas.Ω_certified_joinable' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinSchemas.Ω_certified_joinable
+/-- info: 'TwinSchemas.Ω_Hacc_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinSchemas.Ω_Hacc_joinable
+/-- info: 'TwinSchemas.Ω_nf_joinable_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinSchemas.Ω_nf_joinable_iff
+/-- info: 'TwinSchemas.T_eq_Θ' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinSchemas.T_eq_Θ
+/-- info: 'TwinSchemas.V_eq_Θ' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinSchemas.V_eq_Θ
+/-- info: 'TwinSchemas.U_eq_Ω' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinSchemas.U_eq_Ω
+/-- info: 'TwinSchemas.ΘN_S' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinSchemas.ΘN_S
+/-- info: 'TwinSchemas.ΘN_SS' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinSchemas.ΘN_SS
+/-- info: 'TwinSchemas.ΩN_U' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinSchemas.ΩN_U
+/-- info: 'TwinSchemas.pairA_eq' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinSchemas.pairA_eq
+/-- info: 'TwinSchemas.pairB_eq' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinSchemas.pairB_eq
+/-- info: 'TwinSchemas.pairA_twin' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinSchemas.pairA_twin
+/-- info: 'TwinSchemas.pairB_twin' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinSchemas.pairB_twin
