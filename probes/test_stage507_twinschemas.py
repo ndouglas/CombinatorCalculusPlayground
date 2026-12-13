@@ -95,6 +95,23 @@ def test_lean_chains_match_emitter():
         got = [l.strip() for l in m.group(1).splitlines()]
         assert got == F5.lean_chain(sym), name
 
+def test_instances_P1_to_P4():
+    assert W.theta('S', 'S') == (T.P('S (S (S S) S) (S S S)'), T.P('S (S S (S S S)) (S (S S S) S)'))
+    assert W.theta(T.P('S S'), 'S') == (T.P('S (S (S S) S) (S (S S) S)'), T.P('S (S S (S (S S) S)) (S (S S (S S)) S)'))
+    assert W.theta('S', T.P('S S')) == (T.P('S (S (S S) (S S)) (S S (S S))'),
+                                        T.P('S (S (S S) (S S (S S))) (S (S S S) (S S))'))
+    assert W.omega(0, 'S', 'S') == (T.P('S (S (S (S S)) S) (S (S S) S)'), T.P('S (S (S S (S S)) S) (S (S (S S S)) S)'))
+
+def test_cli_check(capsys):
+    assert W.main(['check']) == 0
+    out = capsys.readouterr().out
+    assert 'True' in out and 'False' not in out
+
+def test_cli_lean_chain(capsys):
+    assert W.main(['lean', 'core_wrap']) == 0
+    got = [l.strip() for l in capsys.readouterr().out.splitlines()]
+    assert got == F5.lean_chain(W.core(T.app('S', 'A'), T.app('S', 'B'), 'p', 'q'))
+
 def test_cli_without_args_prints_usage(capsys):
     assert W.main([]) == 2
     assert 'usage' in capsys.readouterr().err

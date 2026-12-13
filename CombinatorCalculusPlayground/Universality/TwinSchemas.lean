@@ -6,19 +6,20 @@
 --     Ω_k(X, Y) = S (S (S^k (S (S S))) Y) (S (S^k (S X)) Y) / S (S (S^k (S S (S X))) Y) (S (S^k (S (S S X))) Y)
 --
 -- (`S^k` = `sWrap k`, the k-fold S-wrap.) Θ is one symbolic reduction per side (`Θ₁_app`, `Θ₂_app`, common reduct
--- `ΘN X Y a = Y a (X a (Y a)) (a (Y a) (X a (Y a)))`), generic in `X`, `Y`, `a` by the genericity argument of
--- `TwinFamilies.lean` (the contractions touch only the fixed prefix). Ω_k rests on R56's **core lemma**: with
+-- `ΘN X Y a = Y a (X a (Y a)) (a (Y a) (X a (Y a)))`), stated and proved for arbitrary `X`, `Y`, `a` (the chain is
+-- uniform because its contractions touch only the fixed prefix). Ω_k rests on R56's **core lemma**: with
 -- `core A B p q = A p q (B p q)`,
 --   (1) `S (S A Y) (S B Y) a ⟶* core A B a (Y a)`                         (`core_app`, 3 contractions),
 --   (2) `core (S A) (S B) p q ⟶* core A B q (p q)`                        (`core_wrap`, 2 contractions),
 --   (3) `core (S^k A) (S^k B) p q ⟶* core A B p_k q_k`                    (`core_wrap_iter`, induction on k),
 --       with `(p_k, q_k) = wpair k p q`: k iterations of `(p, q) ↦ (q, p q)`,
 -- and the **Ω core identity** `core (S (S S)) (S X) p q ⟶* OmN X p q ⟵* core (S S (S X)) (S (S S X)) p q`
--- (`Ωcore₁_red`, `Ωcore₂_red`; `OmN X p q = p q (X q (p q)) (q (p q) (X q (p q)))`), generic in `X`, `p`, `q`.
+-- (`Ωcore₁_red`, `Ωcore₂_red`; `OmN X p q = p q (X q (p q)) (q (p q) (X q (p q)))`), for arbitrary `X`, `p`, `q`.
 -- Hence `Ω₁ k X Y a` and `Ω₂ k X Y a` both reduce to `ΩN k X Y a = OmN X p_k q_k`, `(p_k, q_k) = wpair k a (Y a)`, for
 -- every k, X, Y, a (`Ω_app_joinable`). Per schema, as in `TwinFamilies.lean`: the certificate theorem
--- (`_fill_joinable`), R₀-certified / H-accepted ⇒ joinable (`_certified_joinable`, `_Hacc_joinable`), and for normal
--- `X`, `Y` (every k): both sides normal (`_nf`), distinct (`_ne_term`), hence not convertible (`_ne`), and Lemma 9
+-- (`_fill_joinable`), R₀-certified / H-accepted ⇒ joinable (`_certified_joinable`, `_Hacc_joinable`); the two sides
+-- are distinct for every `X`, `Y` (`_ne_term`); for normal `X`, `Y` (every k) both sides are normal (`_nf`), hence not
+-- convertible (`_ne`), so each such member is a twin pair (`Θ_twin`, `Ω_twin`), and Lemma 9 holds
 -- (`_nf_joinable_iff`). Injectivity: `Θ₁_injective` (in (X, Y)) and `Ω₁_injective` (in (k, X, Y)).
 -- Instances (by `rfl`): `T(X) = Θ(X, S)`, `V(X) = Θ(X, S S)`, `U(X) = Ω₀(X, S)` of `TwinFamilies`, with the old common
 -- reducts one or two contractions further (`ΘN_S`, `ΘN_SS`, `ΩN_U`); R56's pair A = Ω₀(S, S S) and pair B = Ω₁(S, S),
@@ -122,6 +123,11 @@ theorem Θ_nf_joinable_iff {X Y : Term} (hX : NormalForm X) (hY : NormalForm Y) 
     (Joinable (fill C (Θ₁ X Y)) (fill C (Θ₂ X Y)) ↔ Certified C) ∧ (Certified C ↔ Certify.hasHole D = false) :=
   Certify.nf_joinable_iff₀ (Θ_app_joinable X Y) ⟨_, _, rfl⟩ ⟨_, _, rfl⟩ (Θ₁_nf hX hY) (Θ₂_nf hX hY)
     (Θ_ne_term X Y) hs hD
+
+/-- **Every Θ member with normal parameters is a twin pair**: joinable under every application, not convertible. -/
+theorem Θ_twin {X Y : Term} (hX : NormalForm X) (hY : NormalForm Y) :
+    (∀ a, Joinable (app (Θ₁ X Y) a) (app (Θ₂ X Y) a)) ∧ ¬ Joinable (Θ₁ X Y) (Θ₂ X Y) :=
+  ⟨Θ_app_joinable X Y, Θ_ne hX hY⟩
 
 -- ## The core lemma and the S-wrap
 
@@ -283,6 +289,12 @@ theorem Ω_nf_joinable_iff (k : Nat) {X Y : Term} (hX : NormalForm X) (hY : Norm
   Certify.nf_joinable_iff₀ (Ω_app_joinable k X Y) ⟨_, _, rfl⟩ ⟨_, _, rfl⟩ (Ω₁_nf k hX hY) (Ω₂_nf k hX hY)
     (Ω_ne_term k X Y) hs hD
 
+/-- **Every Ω_k member with normal parameters is a twin pair** (every k): joinable under every application, not
+convertible. -/
+theorem Ω_twin (k : Nat) {X Y : Term} (hX : NormalForm X) (hY : NormalForm Y) :
+    (∀ a, Joinable (app (Ω₁ k X Y) a) (app (Ω₂ k X Y) a)) ∧ ¬ Joinable (Ω₁ k X Y) (Ω₂ k X Y) :=
+  ⟨Ω_app_joinable k X Y, Ω_ne k hX hY⟩
+
 -- ## Instances: T, U, V of `TwinFamilies`, pair A, pair B
 
 /-- `T(X) = Θ(X, S)`. -/
@@ -326,10 +338,10 @@ theorem pairB_eq : pairB₁ = Ω₁ 1 S S ∧ pairB₂ = Ω₂ 1 S S := ⟨rfl, 
 
 /-- Pair A is a twin pair: joinable under every application, not convertible. -/
 theorem pairA_twin : (∀ a, Joinable (app pairA₁ a) (app pairA₂ a)) ∧ ¬ Joinable pairA₁ pairA₂ :=
-  ⟨Ω_app_joinable 0 S (app S S), Ω_ne 0 nf_S (nf_SA nf_S)⟩
+  Ω_twin 0 nf_S (nf_SA nf_S)
 
 /-- Pair B is a twin pair: joinable under every application, not convertible. -/
 theorem pairB_twin : (∀ a, Joinable (app pairB₁ a) (app pairB₂ a)) ∧ ¬ Joinable pairB₁ pairB₂ :=
-  ⟨Ω_app_joinable 1 S S, Ω_ne 1 nf_S nf_S⟩
+  Ω_twin 1 nf_S nf_S
 
 end TwinSchemas

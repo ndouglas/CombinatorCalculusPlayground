@@ -3836,6 +3836,8 @@ import CombinatorCalculusPlayground.Universality.TwinSchemas
 #guard_msgs in #print axioms TwinSchemas.Θ_Hacc_joinable
 /-- info: 'TwinSchemas.Θ_nf_joinable_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinSchemas.Θ_nf_joinable_iff
+/-- info: 'TwinSchemas.Θ_twin' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinSchemas.Θ_twin
 /-- info: 'TwinSchemas.core_app' does not depend on any axioms -/
 #guard_msgs in #print axioms TwinSchemas.core_app
 /-- info: 'TwinSchemas.core_wrap' does not depend on any axioms -/
@@ -3878,6 +3880,8 @@ import CombinatorCalculusPlayground.Universality.TwinSchemas
 #guard_msgs in #print axioms TwinSchemas.Ω_Hacc_joinable
 /-- info: 'TwinSchemas.Ω_nf_joinable_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinSchemas.Ω_nf_joinable_iff
+/-- info: 'TwinSchemas.Ω_twin' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinSchemas.Ω_twin
 /-- info: 'TwinSchemas.T_eq_Θ' does not depend on any axioms -/
 #guard_msgs in #print axioms TwinSchemas.T_eq_Θ
 /-- info: 'TwinSchemas.V_eq_Θ' does not depend on any axioms -/
