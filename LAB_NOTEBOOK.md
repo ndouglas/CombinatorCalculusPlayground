@@ -10825,3 +10825,21 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Python twin reproduces R51 exactly (≤ 11: 53,718 / 53,843 / 53,760 of 70,652; ≤ 12: 189,980 of 265,096) and agrees
   row by row with R51's `pstar3.py` ≤ 9 leaves; six twin mutants rejected. Tests: 42 passed with stage496/498.
 - Not done: C47 (the gap), multi-hole P*A, C48 / rule V. Notes §93.
+
+## 2026-12-12 — Stage 501 (docs, R52): C48 census ≤ 16 leaves (open), R2s stratum rule, C49 / C50 registered; lefford incident
+
+- C48 stays open: all 209,295,261 one-atom contexts ≤ 16 leaves visible by hnf + item tokens only (no node token); routes
+  re-checked literally by the reviewer (targeted reduction) on 5,900+ contexts, the 12–16-leaf census not re-run.
+  λI analogue of C48 is false (G G w), so a proof must use the S-clone.
+- C49 (bare-atom visibility, per σ) registered; C49 at σ = 24 / 23 / 25 ⇒ C47 for P1/P2, P3, P4 [paper, reviewed]. C50 (no
+  mute no-hnf S-term) registered and holds for all 251,409 pure BEKW-34 S-terms ≤ 14 leaves (proper state-34 prefix within
+  31 head steps, reviewer, [checked in Python]).
+- R2s = `SpineHole.XE.s1` [kernel], new only as a stratum rule; R2 (pairwise exposure, modulo Q10) adds 0 rows beyond R2s.
+  P1 ≤ 12 residual 75,116 → 68,624, unconditional (62,790 with rule V). Nothing in R52 is [kernel].
+- Found by review: hv2's budget and depth are not enforced (`nodesearch` resets depth; non-terminating on one accepted
+  9-leaf row); hv2 routes are symbolic and never replayed; GK route checks give spurious FAILs.
+- Incident: an acctest launch on lefford (30 workers × 3 GB = 90 GB > 80 GB budget) left lefford unreachable for ~40 min.
+  The leftover driver `run8.sh`, wait loops and acctest pools were killed by the controller at ~20:55; pending logs
+  (`rc12.log`, `resid4_p1_12.txt`, `acc2_11_*.log`) are partial. Standing rule: workers × cap ≤ 80 GB, kill by PID.
+- Review: 0 blocking, 5 important, 11 minor, all applied. Next: Stage 502 (`pA` rule for R2s, `exposed_of_atom_address`;
+  no R2 / Q10). Notes §94.
