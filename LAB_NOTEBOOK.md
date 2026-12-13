@@ -10891,3 +10891,18 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Recommendation: additions to R55's Stage 505 (task-4 depth target, parametric `twinN`, C47 per sigma / family, C40'
   hnf-argument lookup).
 - Review: 3 blocking, 6 important, 9 minor, all applied. Nothing [kernel] in R54. Notes §97.
+
+## 2026-12-13 — Stage 505 (Lean): the twin families T(X), U(X), V(X) in the kernel
+
+- New `Universality/TwinFamilies.lean`: for each family F in {T, U, V}, `F₁_app` / `F₂_app` (generic in the parameter X
+  and the argument a; 8 / 10, 12 / 10, 10 / 12 leftmost-outermost contractions), `F_app_joinable`, `F_fill_joinable`
+  (via `Certify.fill_joinable_of_app`), `F_ne` (for every normal X the bare twins are distinct normal forms, so not
+  convertible). Instances by rfl: T(S) = P1, T(S S) = P2, U(S) = P4, V(S) = P3. Pins in `Audit.lean`, within
+  [propext, Quot.sound].
+- After review (0 B, 1 M, 6 m, all applied): per-family corollaries `F_certified_joinable`, `F_Hacc_joinable`,
+  `F_nf_joinable_iff` (generic Certify / C45 lemmas), `F₁_injective`; docstrings scoped (the path is leftmost-outermost
+  only for free X, a); a test that the Lean chains equal the emitter's output; a CLI usage message.
+- Python twin `probes/stage505_twinfam.py` (symbolic laws with X and v free; concrete joins for every normal X <= 5
+  leaves; the symbolic path list replays on every normal X <= 4 leaves) and its tests; emits the Lean chains.
+- C47 restated per family / per σ as a note (no renumbering). Open: finitely many families? The two 12 / 15 primitive
+  pairs of R54 are in none. Not formalised: primitivity, EQ. Notes §98.

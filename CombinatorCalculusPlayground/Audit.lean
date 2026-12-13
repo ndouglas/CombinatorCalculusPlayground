@@ -71,6 +71,7 @@ import CombinatorCalculusPlayground.Universality.C43P
 import CombinatorCalculusPlayground.Universality.C43PInst
 import CombinatorCalculusPlayground.Universality.SpineHole
 import CombinatorCalculusPlayground.Universality.SpineHoleInst
+import CombinatorCalculusPlayground.Universality.TwinFamilies
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -3742,3 +3743,69 @@ import CombinatorCalculusPlayground.Universality.SpineHoleInst
 #guard_msgs in #print axioms SpineHole.cls34_not_normal
 /-- info: 'SpineHole.P2.inPStarA_rejected' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SpineHole.P2.inPStarA_rejected
+
+-- ## Stage 505: R54's parametric twin families T(X), U(X), V(X) in the kernel (`Universality/TwinFamilies.lean`)
+/-- info: 'TwinFamilies.T₁_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinFamilies.T₁_app
+/-- info: 'TwinFamilies.T₂_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinFamilies.T₂_app
+/-- info: 'TwinFamilies.T_app_joinable' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinFamilies.T_app_joinable
+/-- info: 'TwinFamilies.T_fill_joinable' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinFamilies.T_fill_joinable
+/-- info: 'TwinFamilies.T_ne' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFamilies.T_ne
+/-- info: 'TwinFamilies.U₁_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinFamilies.U₁_app
+/-- info: 'TwinFamilies.U₂_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinFamilies.U₂_app
+/-- info: 'TwinFamilies.U_app_joinable' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinFamilies.U_app_joinable
+/-- info: 'TwinFamilies.U_fill_joinable' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinFamilies.U_fill_joinable
+/-- info: 'TwinFamilies.U_ne' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFamilies.U_ne
+/-- info: 'TwinFamilies.V₁_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinFamilies.V₁_app
+/-- info: 'TwinFamilies.V₂_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinFamilies.V₂_app
+/-- info: 'TwinFamilies.V_app_joinable' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinFamilies.V_app_joinable
+/-- info: 'TwinFamilies.V_fill_joinable' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinFamilies.V_fill_joinable
+/-- info: 'TwinFamilies.V_ne' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFamilies.V_ne
+/-- info: 'TwinFamilies.T_S' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinFamilies.T_S
+/-- info: 'TwinFamilies.T_SS' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinFamilies.T_SS
+/-- info: 'TwinFamilies.U_S' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinFamilies.U_S
+/-- info: 'TwinFamilies.V_S' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinFamilies.V_S
+/-- info: 'TwinFamilies.TN_S' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinFamilies.TN_S
+/-- info: 'TwinFamilies.T₁_injective' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinFamilies.T₁_injective
+/-- info: 'TwinFamilies.T_certified_joinable' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinFamilies.T_certified_joinable
+/-- info: 'TwinFamilies.T_Hacc_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFamilies.T_Hacc_joinable
+/-- info: 'TwinFamilies.T_nf_joinable_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFamilies.T_nf_joinable_iff
+/-- info: 'TwinFamilies.U₁_injective' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinFamilies.U₁_injective
+/-- info: 'TwinFamilies.U_certified_joinable' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinFamilies.U_certified_joinable
+/-- info: 'TwinFamilies.U_Hacc_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFamilies.U_Hacc_joinable
+/-- info: 'TwinFamilies.U_nf_joinable_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFamilies.U_nf_joinable_iff
+/-- info: 'TwinFamilies.V₁_injective' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinFamilies.V₁_injective
+/-- info: 'TwinFamilies.V_certified_joinable' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinFamilies.V_certified_joinable
+/-- info: 'TwinFamilies.V_Hacc_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFamilies.V_Hacc_joinable
+/-- info: 'TwinFamilies.V_nf_joinable_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinFamilies.V_nf_joinable_iff
