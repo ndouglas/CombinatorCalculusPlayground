@@ -2,6 +2,7 @@
 # BEKW (`HnfAut.tab`, read from HnfAut.lean): st U_m = min(m, 5); row 5 constant 10; the st-chain plateaus at (34, 34)
 # after exactly 7 steps; chains of lengths m <= 4 and n != m never agree at all 35 start states. Mutation tests: one
 # perturbed entry makes `check` fail. Drift test: the Lean constants (plateau 7, short lengths <= 4) match.
+# `sep_failures` re-implements the Lean `sepCheck`; `sep_by_sets` is a second formulation (see the module header).
 import copy, os, re
 import stage511_twineq as E
 import stage513_twinbad as B
@@ -24,6 +25,15 @@ def test_plateau_is_7():
 def test_separation_holds():
     T = table()
     assert B.sep_failures(lambda a, b: E.bd(T, a, b)) == []
+
+def test_separation_set_formulation():
+    # the second formulation (per-length vector sets, lengths <= 12, no plateau shortcut) agrees
+    T = table()
+    assert B.sep_by_sets(lambda a, b: E.bd(T, a, b)) == []
+
+def test_set_formulation_detects_coincidence():
+    T2 = [[34] * 35 for _ in range(35)]
+    assert (1, 2) in B.sep_by_sets(lambda a, b: E.bd(T2, a, b))
 
 def test_long_lengths_do_coincide():
     # the bound 5 is sharp in the sense that lengths 5, 6, 7 do share chain vectors (the plateau)

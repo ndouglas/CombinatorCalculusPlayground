@@ -11061,9 +11061,9 @@ separation stands; `stage425_pairs16w40_4m.out`).
   only): realisers + closed Lemma T(a) + `steps_S2` + `st_conv` + `chain_sep`.
 - `TwinFinalHit.XEFH σ`: prefix β extracting a fixed `Y`-ended E's filling for every K-free anchored `S a b` filler of
   state σ, any height. Lemma S `not_joinable_of_XEFH` under rh-SUF (`RhSuf`, implied by rh-EQ); `pA_soundFH` replays
-  SpineHole's P*A routes, so `not_joinable_of_inPStarA_FH` / `inPStarA_rejected_FH` / `joinable_iff_Hacc_on_FH` need
-  rh-SUF + `S a b` sides instead of rh-EQ.
-- 33 declarations pinned in `Audit.lean`, [propext, Quot.sound] or less; no sorry, no native_decide, no Classical.
+  SpineHole's P*A routes into the shape-free `XEFH0`, so `not_joinable_of_inPStarA_FH` / `inPStarA_rejected_FH` /
+  `joinable_iff_Hacc_on_FH` need rh-SUF instead of rh-EQ for every twin pair (they subsume the rh-EQ forms).
+- 43 declarations pinned (after the review) in `Audit.lean`, [propext, Quot.sound] or less; no sorry, no native_decide, no Classical.
 - Proof friction: almost none. Two first-build errors in `TwinFinalHit` (an existential witness Lean could not infer;
   `not_joinable_of_XEFH` inside `_root_.C43P.TwinPair.…` resolving to itself), one in `TwinBad` (`Nat.even_or_odd'`
   is Mathlib; replaced by `m / 2`), `==` vs `Nat.beq` in a `decide` check.
@@ -11072,3 +11072,6 @@ separation stands; `stage425_pairs16w40_4m.out`).
   single-entry mutation among those tried breaks only the separation fact (the plateau/tower checks catch them first).
 - Not done (out of scope or open): C49-FH → XE-FH checker; C58, C59, C60; the §1.4(b)–(d) parity / leaf-count parts;
   no focused attempt at C58 / C60. Notes §106.
+- Review: 0 critical, 1 major (unused `S a b` hypotheses on the P*A twin forms; fixed by the shape-free class and
+  an rh-EQ corollary), 7 minor (state-13 non-vacuity + negative case, STATUS wording, "unconditional" wording, test
+  count, sepCheck pins, Python labelled a re-implementation + a set formulation, deviation note), all applied.

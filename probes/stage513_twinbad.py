@@ -6,6 +6,10 @@
 #     * the st-chain (P, Q) -> (Q, d(P, Q)) from (s, d(beta, s)): after 7 steps it is (34, 34) for every beta, s (and
 #       not after 6), and two chains of different lengths m != n that agree at all 35 start states have m, n >= 5.
 #   `check(T)` returns the list of failed facts (empty = all hold); the tests perturb one entry and expect failure.
+# Independence: the table is read from the Lean source independently, but `sep_failures` re-implements the Lean
+# `sepCheck` loop (same bounds m <= 4, n <= 7), so it is a re-implementation, not an independent check. `sep_by_sets`
+# is a second formulation (per-length sets of 35-vectors, pairwise disjointness, lengths up to 12 with no plateau
+# shortcut); `check` requires both.
 # CLI:  python3 probes/stage513_twinbad.py check
 import sys
 import stage511_twineq as E
@@ -45,6 +49,12 @@ def sep_failures(d):
                     if vec(d, b2, n) == v: out.append((m, b1, n, b2))
     return out
 
+def sep_by_sets(d, max_len=12):
+    """Second formulation: for each length k <= max_len the set of chain vectors {vec(beta, k)}; every set for k <= 4
+    must be disjoint from the set of every other length (no use of the plateau). Returns the offending (k, l) pairs."""
+    sets = {k: {vec(d, b, k) for b in range(35)} for k in range(max_len + 1)}
+    return [(k, l) for k in range(SEP_MAX_SHORT + 1) for l in range(max_len + 1) if l != k and sets[k] & sets[l]]
+
 def check(T):
     fails = []
     d = lambda a, b: E.bd(T, a, b)
@@ -52,6 +62,7 @@ def check(T):
     if any(d(5, s) != 10 for s in range(35)): fails.append('row 5 not constantly 10')
     if plateau_len(d) != PLATEAU: fails.append('chain plateau length != %d' % PLATEAU)
     if sep_failures(d): fails.append('chain separation fails (a length <= 4 coincides with another length)')
+    if sep_by_sets(d): fails.append('chain separation fails (set formulation)')
     return fails
 
 def main(argv):
