@@ -75,6 +75,7 @@ import CombinatorCalculusPlayground.Universality.TwinFamilies
 import CombinatorCalculusPlayground.Universality.TwinSchemas
 import CombinatorCalculusPlayground.Universality.TwinKappa
 import CombinatorCalculusPlayground.Universality.TwinEQ
+import CombinatorCalculusPlayground.Universality.AddressAC
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -4305,3 +4306,42 @@ import CombinatorCalculusPlayground.Universality.TwinEQ
 #guard_msgs in #print axioms TwinEQ.K_freeTwin
 /-- info: 'TwinEQ.schemas_st_eq' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinEQ.schemas_st_eq
+
+-- ## Stage 511 (part 2): R53's address lift, address witnesses and `decidable_of_AC` (`Universality/AddressAC.lean`)
+
+/-- info: 'AddressAC.address_lift' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddressAC.address_lift
+/-- info: 'AddressAC.sArity_apps' depends on axioms: [propext] -/
+#guard_msgs in #print axioms AddressAC.sArity_apps
+/-- info: 'AddressAC.Sep.not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddressAC.Sep.not_joinable
+/-- info: 'AddressAC.AddrWitness.not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddressAC.AddrWitness.not_joinable
+/-- info: 'AddressAC.ACd.ac' depends on axioms: [propext] -/
+#guard_msgs in #print axioms AddressAC.ACd.ac
+/-- info: 'AddressAC.isNormal_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddressAC.isNormal_iff
+/-- info: 'AddressAC.sepB_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddressAC.sepB_iff
+/-- info: 'AddressAC.mem_tokAlph' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddressAC.mem_tokAlph
+/-- info: 'AddressAC.mem_toks' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddressAC.mem_toks
+/-- info: 'AddressAC.le_maxIdx' depends on axioms: [propext] -/
+#guard_msgs in #print axioms AddressAC.le_maxIdx
+/-- info: 'AddressAC.joinB_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddressAC.joinB_sound
+/-- info: 'AddressAC.joinB_complete' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddressAC.joinB_complete
+/-- info: 'AddressAC.witB_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddressAC.witB_sound
+/-- info: 'AddressAC.witB_complete' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddressAC.witB_complete
+/-- info: 'AddressAC.below_wf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddressAC.below_wf
+/-- info: 'AddressAC.joinable_or_not_of_AC' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddressAC.joinable_or_not_of_AC
+/-- info: 'AddressAC.findNat' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddressAC.findNat
+/-- info: 'AddressAC.decidable_of_AC' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddressAC.decidable_of_AC
