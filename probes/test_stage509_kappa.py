@@ -47,6 +47,10 @@ def test_kappa_joins_and_is_normal_distinct():
     assert k1 != k2 and T.step(k1) is None and T.step(k2) is None
     assert T.nf(T.app(k1, 'a')) == T.nf(T.app(k2, 'a')) is not None
 
+def test_kappa_normal_form_50_leaves():
+    a, b = (T.nf(T.app(t, 'a')) for t in K.KAPPA)
+    assert a == b == P(K.KAPPA_NF) and T.leaves(a) == 50 and T.step(a) is None
+
 def test_K_concrete_members_normal_distinct_join():
     for v in F5.normal_params(3):
         k1, k2 = K.kfam(v)

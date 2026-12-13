@@ -50,6 +50,9 @@ def kn(v, a):
                  {'V': v, 'a': a})
 
 KAPPA = kfam('S')
+# nf(kappa_1 a) = nf(kappa_2 a), a free (50 leaves; R57 §3.2)
+KAPPA_NF = ('a (a (S a) (a (S a) (S (S a) (a (S a))))) (a (S a) (S (S a) (a (S a))) (a (S a) (a (S a) (S (S a) (a (S a))))))'
+            ' (a (S (S a) (a (S a))) (a (S a) (S (S a) (a (S a)))))')
 
 # ## Schema shape matching (both sides of Theta, both sides of every Omega_k)
 
@@ -165,11 +168,13 @@ def chains():
         _chain('P101₂_red', 'S (S S V) v1 v2', 'v2 (v1 v2) (V v2 (v1 v2))'),
         _chain('P1010₁_red', 'S S v1 v2 v3', 'v2 v3 (v1 v2 v3)'),
         _chain('P1010₂_red', 'S v1 v2 v3', 'v1 v3 (v2 v3)'),
+        _chain('κ₁_app', '(%s) a' % show(KAPPA[0]), KAPPA_NF),
+        _chain('κ₂_app', '(%s) a' % show(KAPPA[1]), KAPPA_NF),
     ]
 
 CHAIN_LENGTHS = {'Θh₁_app': 6, 'Θh₂_app': 4, 'Θside_red': 2, 'Kside₁': 4, 'Kside₂': 5, 'K₁_app': 16, 'K₂_app': 13,
                  'B₁_red': 4, 'B₂_red': 5, 'P10₁_red': 4, 'P10₂_red': 4, 'P101₁_red': 3, 'P101₂_red': 3,
-                 'P1010₁_red': 2, 'P1010₂_red': 1}
+                 'P1010₁_red': 2, 'P1010₂_red': 1, 'κ₁_app': 26, 'κ₂_app': 23}
 
 def lean_step(path):
     s = 'GT.Step.S_red _ _ _'

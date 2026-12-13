@@ -46,8 +46,11 @@
 --     an atom-headed spine only reduces in place (`steps_arg1`), `S v₁` is normal, and `Q` contains the normal,
 --     atom-headed `v₁ (S v₁)`, an occurrence that every S-step preserves (`steps_sub`), while `S v₁` does not
 --     (`not_twin_of_arg1`, `not_join_SV`).
--- `emb κ₁ = some Free.κ₁` ties the S-term κ to its free-atom copy; `C55_counterexample` collects everything for κ and
--- `K_counterexample` for every normal V: C55 (as stated in R56 §5) is false, with infinitely many counterexamples.
+-- `κ₁ a`, `κ₂ a ⟶* κN a` (26 / 23 contractions, every a), and `κN v₁` is normal (`kappa_nfTwin1`: R56's exact twin
+-- condition, a common normal form after one free atom). `emb κ₁ = some Free.κ₁` ties the S-term κ to its free-atom
+-- copy. `C55` transcribes R56's conjecture with hypotheses that imply R56's and a conclusion that R56's implies, so
+-- R56's C55 implies `C55`; `not_C55 : ¬ C55` (κ), and `K_violates_C55` (every normal K-free V, with a common reduct in
+-- place of a common normal form) gives infinitely many violations. `C55_counterexample` collects the facts for κ.
 -- The chains were emitted by `probes/stage509_kappa.py lean NAME`.
 -- Not formalised: EQ for K(V) (checked in Python, R57), the census claims of R57, and the irreducibility notion with
 -- R56's exact side conditions (only the stronger variant above is proved).
@@ -585,6 +588,87 @@ def κ₁ : GT α := K₁ S
 /-- κ with free atoms: `Free.κ₂ = K₂ S`. -/
 def κ₂ : GT α := K₂ S
 
+/-- The normal form of `κ₁ a` and `κ₂ a` for an atom `a` (50 leaves; R57 §3.2). -/
+def κN (a : GT α) : GT α :=
+  a ⬝ (a ⬝ (S ⬝ a) ⬝ (a ⬝ (S ⬝ a) ⬝ (S ⬝ (S ⬝ a) ⬝ (a ⬝ (S ⬝ a))))) ⬝
+    (a ⬝ (S ⬝ a) ⬝ (S ⬝ (S ⬝ a) ⬝ (a ⬝ (S ⬝ a))) ⬝ (a ⬝ (S ⬝ a) ⬝ (a ⬝ (S ⬝ a) ⬝ (S ⬝ (S ⬝ a) ⬝ (a ⬝ (S ⬝ a)))))) ⬝
+    (a ⬝ (S ⬝ (S ⬝ a) ⬝ (a ⬝ (S ⬝ a))) ⬝ (a ⬝ (S ⬝ a) ⬝ (S ⬝ (S ⬝ a) ⬝ (a ⬝ (S ⬝ a)))))
+
+/-- **`κ₁ a ⟶* κN a`** (26 contractions; every `a`). -/
+theorem κ₁_app (a : GT α) : GT.Steps (κ₁ ⬝ a) (κN a) := by
+  refine GT.Steps.tail (GT.Step.S_red _ _ _) ?_
+  refine GT.Steps.tail (GT.Step.appL (GT.Step.S_red _ _ _)) ?_
+  refine GT.Steps.tail (GT.Step.appL (GT.Step.S_red _ _ _)) ?_
+  refine GT.Steps.tail (GT.Step.S_red _ _ _) ?_
+  refine GT.Steps.tail (GT.Step.appL (GT.Step.appL (GT.Step.S_red _ _ _))) ?_
+  refine GT.Steps.tail (GT.Step.appL (GT.Step.appL (GT.Step.S_red _ _ _))) ?_
+  refine GT.Steps.tail (GT.Step.appL (GT.Step.S_red _ _ _)) ?_
+  refine GT.Steps.tail (GT.Step.appL (GT.Step.S_red _ _ _)) ?_
+  refine GT.Steps.tail (GT.Step.appL (GT.Step.appL (GT.Step.appR (GT.Step.appR (GT.Step.S_red _ _ _))))) ?_
+  refine GT.Steps.tail (GT.Step.appL (GT.Step.appL (GT.Step.appR (GT.Step.appR (GT.Step.appL (GT.Step.S_red _ _ _)))))) ?_
+  refine GT.Steps.tail (GT.Step.appL (GT.Step.appL (GT.Step.appR (GT.Step.appR (GT.Step.S_red _ _ _))))) ?_
+  refine GT.Steps.tail (GT.Step.appL (GT.Step.appL (GT.Step.appR (GT.Step.appR (GT.Step.appR (GT.Step.S_red _ _ _)))))) ?_
+  refine GT.Steps.tail (GT.Step.appL (GT.Step.appR (GT.Step.appL (GT.Step.S_red _ _ _)))) ?_
+  refine GT.Steps.tail (GT.Step.appL (GT.Step.appR (GT.Step.appL (GT.Step.appL (GT.Step.S_red _ _ _))))) ?_
+  refine GT.Steps.tail (GT.Step.appL (GT.Step.appR (GT.Step.appL (GT.Step.S_red _ _ _)))) ?_
+  refine GT.Steps.tail (GT.Step.appL (GT.Step.appR (GT.Step.appL (GT.Step.appR (GT.Step.S_red _ _ _))))) ?_
+  refine GT.Steps.tail (GT.Step.appL (GT.Step.appR (GT.Step.appR (GT.Step.appR (GT.Step.S_red _ _ _))))) ?_
+  refine GT.Steps.tail (GT.Step.appL (GT.Step.appR (GT.Step.appR (GT.Step.appR (GT.Step.appL (GT.Step.S_red _ _ _)))))) ?_
+  refine GT.Steps.tail (GT.Step.appL (GT.Step.appR (GT.Step.appR (GT.Step.appR (GT.Step.S_red _ _ _))))) ?_
+  refine GT.Steps.tail (GT.Step.appL (GT.Step.appR (GT.Step.appR (GT.Step.appR (GT.Step.appR (GT.Step.S_red _ _ _)))))) ?_
+  refine GT.Steps.tail (GT.Step.appR (GT.Step.appL (GT.Step.appR (GT.Step.S_red _ _ _)))) ?_
+  refine GT.Steps.tail (GT.Step.appR (GT.Step.appL (GT.Step.appR (GT.Step.S_red _ _ _)))) ?_
+  refine GT.Steps.tail (GT.Step.appR (GT.Step.appR (GT.Step.S_red _ _ _))) ?_
+  refine GT.Steps.tail (GT.Step.appR (GT.Step.appR (GT.Step.appL (GT.Step.S_red _ _ _)))) ?_
+  refine GT.Steps.tail (GT.Step.appR (GT.Step.appR (GT.Step.S_red _ _ _))) ?_
+  refine GT.Steps.tail (GT.Step.appR (GT.Step.appR (GT.Step.appR (GT.Step.S_red _ _ _)))) ?_
+  exact GT.Steps.refl _
+
+/-- **`κ₂ a ⟶* κN a`** (23 contractions; every `a`). -/
+theorem κ₂_app (a : GT α) : GT.Steps (κ₂ ⬝ a) (κN a) := by
+  refine GT.Steps.tail (GT.Step.S_red _ _ _) ?_
+  refine GT.Steps.tail (GT.Step.appL (GT.Step.S_red _ _ _)) ?_
+  refine GT.Steps.tail (GT.Step.appL (GT.Step.appL (GT.Step.S_red _ _ _))) ?_
+  refine GT.Steps.tail (GT.Step.appL (GT.Step.appL (GT.Step.S_red _ _ _))) ?_
+  refine GT.Steps.tail (GT.Step.appL (GT.Step.S_red _ _ _)) ?_
+  refine GT.Steps.tail (GT.Step.appL (GT.Step.S_red _ _ _)) ?_
+  refine GT.Steps.tail (GT.Step.appL (GT.Step.appL (GT.Step.appR (GT.Step.appR (GT.Step.S_red _ _ _))))) ?_
+  refine GT.Steps.tail (GT.Step.appL (GT.Step.appL (GT.Step.appR (GT.Step.appR (GT.Step.appL (GT.Step.S_red _ _ _)))))) ?_
+  refine GT.Steps.tail (GT.Step.appL (GT.Step.appL (GT.Step.appR (GT.Step.appR (GT.Step.S_red _ _ _))))) ?_
+  refine GT.Steps.tail (GT.Step.appL (GT.Step.appL (GT.Step.appR (GT.Step.appR (GT.Step.appR (GT.Step.S_red _ _ _)))))) ?_
+  refine GT.Steps.tail (GT.Step.appL (GT.Step.appR (GT.Step.appL (GT.Step.S_red _ _ _)))) ?_
+  refine GT.Steps.tail (GT.Step.appL (GT.Step.appR (GT.Step.appL (GT.Step.appL (GT.Step.S_red _ _ _))))) ?_
+  refine GT.Steps.tail (GT.Step.appL (GT.Step.appR (GT.Step.appL (GT.Step.S_red _ _ _)))) ?_
+  refine GT.Steps.tail (GT.Step.appL (GT.Step.appR (GT.Step.appL (GT.Step.appR (GT.Step.S_red _ _ _))))) ?_
+  refine GT.Steps.tail (GT.Step.appL (GT.Step.appR (GT.Step.appR (GT.Step.appR (GT.Step.S_red _ _ _))))) ?_
+  refine GT.Steps.tail (GT.Step.appL (GT.Step.appR (GT.Step.appR (GT.Step.appR (GT.Step.appL (GT.Step.S_red _ _ _)))))) ?_
+  refine GT.Steps.tail (GT.Step.appL (GT.Step.appR (GT.Step.appR (GT.Step.appR (GT.Step.S_red _ _ _))))) ?_
+  refine GT.Steps.tail (GT.Step.appL (GT.Step.appR (GT.Step.appR (GT.Step.appR (GT.Step.appR (GT.Step.S_red _ _ _)))))) ?_
+  refine GT.Steps.tail (GT.Step.appR (GT.Step.S_red _ _ _)) ?_
+  refine GT.Steps.tail (GT.Step.appR (GT.Step.S_red _ _ _)) ?_
+  refine GT.Steps.tail (GT.Step.appR (GT.Step.appL (GT.Step.S_red _ _ _))) ?_
+  refine GT.Steps.tail (GT.Step.appR (GT.Step.S_red _ _ _)) ?_
+  refine GT.Steps.tail (GT.Step.appR (GT.Step.S_red _ _ _)) ?_
+  exact GT.Steps.refl _
+
+/-- An atom-headed application of normal terms is normal. -/
+theorem nf_app_of_hd {f x : GT α} {a : α} (hf : Normal f) (hx : Normal x) (hh : hd f = c a) : Normal (f ⬝ x) := by
+  intro u h
+  cases h with
+  | S_red => simp [hd] at hh
+  | appL h => exact hf _ h
+  | appR h => exact hx _ h
+
+/-- `κN v₁` is normal. -/
+theorem κN_nf : Normal (κN (c 1 : GT Nat)) := by
+  repeat (first | exact nf_S | exact nf_c _ | refine nf_SAB ?_ ?_ | refine nf_SA ?_ | refine nf_app_of_hd ?_ ?_ rfl)
+
+/-- `x`, `y` are arity-1 twins in R56's exact sense: `x v₁` and `y v₁` have the same normal form. -/
+def NfTwin1 (x y : GT Nat) : Prop := ∃ w, Normal w ∧ GT.Steps (appN x 1) w ∧ GT.Steps (appN y 1) w
+
+/-- **κ is an arity-1 twin pair in R56's exact sense** (same normal form after one free atom). -/
+theorem kappa_nfTwin1 : NfTwin1 κ₁ κ₂ := ⟨_, κN_nf, κ₁_app _, κ₂_app _⟩
+
 /-- **κ is irreducible** (free atoms). -/
 theorem kappa_irreducible : Irreducible κ₁ κ₂ := K_irreducible S
 
@@ -830,13 +914,53 @@ theorem K_pair_not_in_schemas (V : Term) (k : Nat) (X Y : Term) :
     fun h => h₄ (Prod.mk.inj h).1⟩
 
 /-- **The C55 counterexample**: κ is a pair of distinct normal S-terms, an arity-1 twin pair (closed: under every
-application; free atoms: `Free.TwinAt 1`), not convertible, irreducible (free atoms, `Free.Irreducible`, on its
-`C45.GT` copy), and neither side is a side of any member of Θ or Ω_k. -/
+application; free atoms: `Free.TwinAt 1` and a common normal form, `Free.NfTwin1`), not convertible, irreducible
+(`Free.Irreducible` on its `C45.GT` copy), and neither side is a side of any member of Θ or Ω_k. -/
 theorem C55_counterexample :
     NormalForm κ₁ ∧ NormalForm κ₂ ∧ κ₁ ≠ κ₂ ∧ (∀ a, Joinable (app κ₁ a) (app κ₂ a)) ∧ ¬ Joinable κ₁ κ₂ ∧
       emb κ₁ = some Free.κ₁ ∧ emb κ₂ = some Free.κ₂ ∧ Free.TwinAt 1 Free.κ₁ Free.κ₂ ∧
-      Free.Irreducible Free.κ₁ Free.κ₂ ∧ ¬ SchemaShape κ₁ ∧ ¬ SchemaShape κ₂ :=
+      Free.NfTwin1 Free.κ₁ Free.κ₂ ∧ Free.Irreducible Free.κ₁ Free.κ₂ ∧ ¬ SchemaShape κ₁ ∧ ¬ SchemaShape κ₂ :=
   ⟨K₁_nf nf_S, K₂_nf nf_S, K_ne_term S, kappa_twin.1, kappa_twin.2, rfl, rfl, Free.kappa_twinAt1,
-    Free.kappa_irreducible, K₁_not_shape S, K₂_not_shape S⟩
+    Free.kappa_nfTwin1, Free.kappa_irreducible, K₁_not_shape S, K₂_not_shape S⟩
+
+/-- `emb` commutes with K: the `C45.GT` copy of `K(V)` is `Free.K` at the copy of `V`. -/
+theorem emb_K {V : Term} {x : GT Nat} (hx : emb V = some x) :
+    emb (K₁ V) = some (Free.K₁ x) ∧ emb (K₂ V) = some (Free.K₂ x) := by
+  simp [K₁, K₂, Free.K₁, Free.K₂, emb, hx]
+
+/-- **C55** (R56 §5), transcribed: every arity-1 twin pair of distinct normal K-free terms (R56's sense: the same normal
+form after one free atom, `Free.NfTwin1`; also joinable under every closed application) that is irreducible
+(`Free.Irreducible` on the `C45.GT` copies) is, up to orientation, a member of Θ or of some Ω_k (any parameters). The
+hypotheses imply R56's (`Free.Irreducible` is stronger than R56's irreducibility) and the conclusion is implied by R56's
+(no normality of X, Y required), so R56's C55 implies this statement. -/
+def C55 : Prop :=
+  ∀ (τ₁ τ₂ : Term) (x₁ x₂ : GT Nat), NormalForm τ₁ → NormalForm τ₂ → τ₁ ≠ τ₂ →
+    (∀ a, Joinable (app τ₁ a) (app τ₂ a)) → emb τ₁ = some x₁ → emb τ₂ = some x₂ → Free.NfTwin1 x₁ x₂ →
+    Free.Irreducible x₁ x₂ →
+    ∃ k X Y, (τ₁, τ₂) = (Θ₁ X Y, Θ₂ X Y) ∨ (τ₁, τ₂) = (Θ₂ X Y, Θ₁ X Y) ∨
+      (τ₁, τ₂) = (Ω₁ k X Y, Ω₂ k X Y) ∨ (τ₁, τ₂) = (Ω₂ k X Y, Ω₁ k X Y)
+
+/-- **Every K(V) with V normal and K-free violates C55 with joinability for the twin condition**: it satisfies every
+hypothesis of `C55` with `Free.TwinAt 1` (a common reduct after one free atom) in place of `Free.NfTwin1` (a common
+normal form; not proved for general V), and no conclusion. -/
+theorem K_violates_C55 {V : Term} {x : GT Nat} (hV : NormalForm V) (hx : emb V = some x) :
+    NormalForm (K₁ V) ∧ NormalForm (K₂ V) ∧ K₁ V ≠ K₂ V ∧ (∀ a, Joinable (app (K₁ V) a) (app (K₂ V) a)) ∧
+      emb (K₁ V) = some (Free.K₁ x) ∧ emb (K₂ V) = some (Free.K₂ x) ∧ Free.TwinAt 1 (Free.K₁ x) (Free.K₂ x) ∧
+      Free.Irreducible (Free.K₁ x) (Free.K₂ x) ∧
+      ¬ ∃ k X Y, (K₁ V, K₂ V) = (Θ₁ X Y, Θ₂ X Y) ∨ (K₁ V, K₂ V) = (Θ₂ X Y, Θ₁ X Y) ∨
+        (K₁ V, K₂ V) = (Ω₁ k X Y, Ω₂ k X Y) ∨ (K₁ V, K₂ V) = (Ω₂ k X Y, Ω₁ k X Y) := by
+  refine ⟨K₁_nf hV, K₂_nf hV, K_ne_term V, K_app_joinable V, (emb_K hx).1, (emb_K hx).2, Free.K_twinAt1 x,
+    Free.K_irreducible x, ?_⟩
+  rintro ⟨k, X, Y, h | h | h | h⟩
+  · exact (K_pair_not_in_schemas V k X Y).1 h
+  · exact (K_pair_not_in_schemas V k X Y).2.1 h
+  · exact (K_pair_not_in_schemas V k X Y).2.2.1 h
+  · exact (K_pair_not_in_schemas V k X Y).2.2.2 h
+
+/-- **C55 is false** (kernel): κ = K(S) is a counterexample. -/
+theorem not_C55 : ¬ C55 := by
+  intro h
+  obtain ⟨h₁, h₂, h₃, h₄, h₅, h₆, -, h₈, h₉⟩ := K_violates_C55 (V := S) (x := .S) nf_S rfl
+  exact h₉ (h _ _ _ _ h₁ h₂ h₃ h₄ h₅ h₆ Free.kappa_nfTwin1 h₈)
 
 end TwinKappa
