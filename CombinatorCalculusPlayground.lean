@@ -94,3 +94,4 @@ import CombinatorCalculusPlayground.Universality.SpineHole
 import CombinatorCalculusPlayground.Universality.SpineHoleInst
 import CombinatorCalculusPlayground.Universality.TwinFamilies
 import CombinatorCalculusPlayground.Universality.TwinSchemas
+import CombinatorCalculusPlayground.Universality.TwinKappa
