@@ -4376,3 +4376,26 @@ import CombinatorCalculusPlayground.Universality.TwinBad
 #guard_msgs in #print axioms TwinBad.sepCheck_4
 /-- info: 'TwinBad.chain_sep' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinBad.chain_sep
+
+-- Stage 513 (2): Lemma T over `C45.GT`, Lemma U, Lemma H (R59 §1.2), and R59 §1.4(a) for every `TwinPair` of towers
+
+/-- info: 'TwinBad.Free.towerT_a' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinBad.Free.towerT_a
+/-- info: 'TwinBad.Free.towerT_b' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinBad.Free.towerT_b
+/-- info: 'TwinBad.Free.lemmaU' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinBad.Free.lemmaU
+/-- info: 'TwinBad.Free.lemmaH_tow' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinBad.Free.lemmaH_tow
+/-- info: 'TwinBad.Free.lemmaH_SSS' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinBad.Free.lemmaH_SSS
+/-- info: 'TwinBad.Free.R56reducible_tow' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinBad.Free.R56reducible_tow
+/-- info: 'TwinBad.Free.R56reducible_SSS' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinBad.Free.R56reducible_SSS
+/-- info: 'TwinBad.FreeTwin.not_S_tow' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinBad.FreeTwin.not_S_tow
+/-- info: 'TwinBad.tow_R56reducible' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinBad.tow_R56reducible
+/-- info: 'TwinBad.tower_mixed_ge5' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinBad.tower_mixed_ge5
