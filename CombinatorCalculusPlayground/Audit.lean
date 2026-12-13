@@ -76,6 +76,7 @@ import CombinatorCalculusPlayground.Universality.TwinSchemas
 import CombinatorCalculusPlayground.Universality.TwinKappa
 import CombinatorCalculusPlayground.Universality.TwinEQ
 import CombinatorCalculusPlayground.Universality.AddressAC
+import CombinatorCalculusPlayground.Universality.TwinBad
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -4354,3 +4355,24 @@ import CombinatorCalculusPlayground.Universality.AddressAC
 #guard_msgs in #print axioms AddressAC.findNat
 /-- info: 'AddressAC.decidable_of_AC' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms AddressAC.decidable_of_AC
+
+-- ## Stage 513: the bad-state ports of R59 (`Universality/TwinBad.lean`): tower st-chain table facts (R59 §1.1, §1.4(a))
+
+/-- info: 'TwinBad.st_tow' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinBad.st_tow
+/-- info: 'TwinBad.row5Check_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinBad.row5Check_ok
+/-- info: 'TwinBad.row5_const' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinBad.row5_const
+/-- info: 'TwinBad.st_S_tow_ge5' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinBad.st_S_tow_ge5
+/-- info: 'TwinBad.plateauCheck_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinBad.plateauCheck_ok
+/-- info: 'TwinBad.chain_plateau' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinBad.chain_plateau
+/-- info: 'TwinBad.sepCheck_0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinBad.sepCheck_0
+/-- info: 'TwinBad.sepCheck_4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinBad.sepCheck_4
+/-- info: 'TwinBad.chain_sep' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinBad.chain_sep
