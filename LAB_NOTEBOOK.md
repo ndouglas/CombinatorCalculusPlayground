@@ -11029,3 +11029,23 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Not done: kernel `not_C49` for K / K₂ (needs C49 over `C45.GT` with a σ-valued atom and a no-address proof for every
   token list; a stage of its own). Notes §104.
 - Review: 0 blocking, 1 major (R56-irreducibility, fixed by a lemma), 4 minor, all applied.
+
+## 2026-12-13 — Stage 512 (docs, R59): C57 on the bad states modulo C58 ∧ C59; residual searches; rh-SUF trade (C60); C49 at N = 10
+
+- Recon `docs/rta97-r59-recon-2026-12-13.md`. R58 §3.2's table facts confirmed from `HnfAut.lean` (14 checks,
+  mutation-tested); correction: state 8 has infinitely many normal realisers (`S u`), exactly two of shape `S a b`.
+- C57 on the 13 bad states ⇔ C58 ∧ C59 [paper, R59]: Lemma U (no `S u` side against a tower; no standardisation),
+  Lemma H (head chain) and `ss_R56reducible` settle 11 states; sigma = 10 narrowed to mixed tower heights ≥ 5 of
+  opposite parity (C58, R1′); sigma = 31 is exactly an `S c S` question (C59, R2′, the likelier to fail).
+- Searches [measured]: `S c S`, c ≤ 18 leaves (3.7 M, 15.7 % capped): 806 twins, all R56-reducible (7 of them via the
+  review's unsaved re-run); towers m ≤ 10, b ≤ 16: 620 twins, all equal height, 0 mixed. Lefford used for these two
+  (deviation from R58's laptop brief).
+- rh escape hatch: C49 (R₀) without y-ended `node` tokens is false (44 / 184 / 688 exact counterexamples at N = 8 / 9 /
+  10, every good state). Every such term has a route with the y-ended token only as the final hit, so C49-FH + C60
+  (rh-SUF) ⇒ C47 (Lemma S): a trade that strengthens C49 (evidence: N ≤ 10 one-Y runs only). Kernel P*A lemmas still
+  assume rh-EQ; porting needs XE-FH (filler-independent prefix + final `node ρ`).
+- C49 (R₀) at N = 10 holds on all 13,820 H-rejected one-Y terms at all nine good states (per-term witnesses; 177 via
+  hv2fix).
+- Recommendation: Stage 513 ports Lemma U / Lemma H / st-chain check, XE-FH + `not_joinable_of_inPStarA` under rh-SUF,
+  one attempt each at C58 and C60's one-argument-layer case. Notes §105.
+- Review: 0 critical, 1 major (rh-SUF trade overstated, MJ1), 9 minor (m2–m10), all applied. Nothing [kernel] in R59.
