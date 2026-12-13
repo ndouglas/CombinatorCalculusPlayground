@@ -10940,3 +10940,21 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Python twin `probes/stage507_twinschemas.py` + tests (symbolic Θ, Ω_k for k <= 4, core lemma; chain replay on
   parameters <= 3 leaves; drift test against the Lean chains).
 - Not formalised: EQ for the schemas, irreducibility, coverage. C55 unchanged (coverage is the conjecture). Notes §100.
+
+## 2026-12-13 — Stage 508 (docs, R57): C55 refuted by κ = K(S); family K(V); Lemma P; Proposition R′; C56
+
+- Twin census to 19 leaves (lefford; arity 1 <= 19, arities 1-3 <= 18; 7.9 M forms, hash-consed normal order, 20,000
+  head steps / 1.5 M nodes, 10 s per term hit by 0): 1,244 arity-1 + 369 arity-2-strict twin pairs, EQ on all; 58
+  irreducible, 57 in Theta / Omega_0-3. The 58th, kappa = K(S) (14 / 18 leaves, sigma = 23), is in neither: **C55 is
+  REFUTED** [checked in Python by two independent reducers (R57's and the reviewer's), irreducibility and
+  non-membership also by hand; review-confirmed; kernel pending].
+- K(V) = Theta-hat(S S (S V), S (S V) S, S, S (S S V)): a twin pair with EQ for every normal V; post-review (not
+  reviewed) irreducible and outside the schemas for every normal V, so infinitely many counterexamples.
+- C49 with H: Lemma P (paper sketch; multi-hole R52 §2.2 unchecked) lets the descent prune H-accepted nodes; the pruned
+  descent has no dead end on the 953 rows x 3 sigma and 13,820 census terms [measured]; Proposition R′: an infinite
+  H-rejected descent, every node visible (H-rejection for all n by a constant M-state).
+- C48: with every edge kept, non-surfacing paths of 118 nodes / 95 na edges on the explored graphs; R56's "<= 8"
+  withdrawn. Existential item-distance <= 2 on every node that reaches a surfacing node; C56 registered.
+- One-Y census N = 10 with per-term caps: C48 visible on all 48,620; C49 13,807 / 13,820 in the refined descent, the 13
+  others visible by hv2fix [measured].
+- Review: 0 blocking, 3 major, 7 minor, all applied. Nothing [kernel] in R57. Notes §101.
