@@ -27,9 +27,15 @@
 --   anchored terms only step inside heads and arguments. The right-spine leaf is itself a reduction invariant
 --   (`spineC_steps`), so a certificate on any reduct is one on every further reduct (`extractH_persist_final`).
 --
+-- * **Uniform specialisation** (`fillH_toCtx`, `liftRoute_congr`, `extractPH_fill_ctx`, `not_joinable_multi`): R57's
+--   Lemma P multi-hole step in its `Ctx` form (one lifted route reads both sides of an equal-height pair); uniform
+--   links to `TwinRoute` at the certificate and exposure level (`certOK_of_certOKH`, `XEFH0_of_XEFH0H`).
+--
 -- Not here: C61^H (every H-rejected multi-hole context has a certificate where it can), the head-hole contexts
--- (applied-hole elimination), and R57's Lemma P as a whole (its multi-hole step is P^H, its persistence step is
--- `extractG_persist`; its remaining steps are [paper sketch, R57]).
+-- (applied-hole elimination), and R57's Lemma P as a whole: the assembly of its step (2) (common reduct by
+-- confluence, route append in the extended reading, the persistent image of the atom), the use of `joinable_of_Hacc`
+-- in steps (3)–(4), consequence (a), and the identification of the C49 descent's children with `tokPH` routes are
+-- [paper sketch, R57].
 import CombinatorCalculusPlayground.Universality.TwinRoute
 
 open Term
@@ -1095,8 +1101,9 @@ theorem spineC_steps {t u : GT α} (h : C45.GT.Steps t u) : spineC u = spineC t 
   | tail s _ ih => rw [ih, spineC_step s]
 
 /-- **certificates persist** [kernel]: a route read on `D` with a `c j`-ended result is read on every S-reduct `E` of
-`D` with a `c j`-ended result (σ-persistence + `spineC_steps`). So a certificate on some reduct gives one on the
-normal form, when it exists (R62 §3.3's "exact modulo σ-persistence"). -/
+`D` with a `c j`-ended result (σ-persistence + `spineC_steps`). With confluence (`C45.GT.Steps.confluence`) a
+certificate on some reduct gives one on the normal form, when it exists (`extractH_at_nf`; R62 §3.3's "exact modulo
+σ-persistence"). -/
 theorem extractH_persist_final (hσ : ∀ i, σ i < 35) {β : List Tok} {D E u : GT α} {j : α}
     (hs : C45.GT.Steps D E) (h : extractH σ β D = some u) (hj : spineC u = some j) :
     ∃ uE, extractH σ β E = some uE ∧ spineC uE = some j := by
@@ -1111,6 +1118,16 @@ theorem XEFH0H.of_reduct (hσ : ∀ i, σ i < 35) {j : α} {t D E : GT α} {β :
   obtain ⟨uE, h1, h2⟩ := extractH_persist_final hσ hDE h hj
   exact ⟨E, uE, β, htD.trans hDE, h2, fun τ c => extractH_fill c β h1⟩
 
+/-- **a certificate on any reduct is read on the normal form** [kernel]: if `t ⟶* D` carries a `c j`-ended route
+result and `t ⟶* N` with `N` irreducible, then `N` carries one too (confluence + `extractH_persist_final`). -/
+theorem extractH_at_nf (hσ : ∀ i, σ i < 35) {β : List Tok} {t D N u : GT α} {j : α} (htD : C45.GT.Steps t D)
+    (htN : C45.GT.Steps t N) (hN : ∀ w, C45.GT.Steps N w → w = N) (h : extractH σ β D = some u)
+    (hj : spineC u = some j) : ∃ uN, extractH σ β N = some uN ∧ spineC uN = some j := by
+  obtain ⟨w, hDw, hNw⟩ := C45.GT.Steps.confluence htD htN
+  have e := hN w hNw
+  subst e
+  exact extractH_persist_final hσ hDw h hj
+
 end Persist
 
 /-- **σ-persistence, one-`Y` form** [kernel] (R62 §3.1): `TwinRoute`'s reading at a state `σ < 35` persists along
@@ -1121,6 +1138,90 @@ theorem extractG_persist {σ : Nat} (hσ : σ < 35) (β : List Tok) {D E u : Tm}
   rw [← extractH_uniform] at h
   obtain ⟨uE, h1, h2⟩ := extractH_persist (σ := fun _ => σ) (fun _ => hσ) β hs h
   exact ⟨uE, by rw [← extractH_uniform]; exact h1, h2⟩
+
+-- ## 8b. The uniform specialisation: R57's Lemma P multi-hole step, and the link to `certOK` / `XEFH0`
+
+/-- the uniform filling is the filling of the multi-hole context `toCtx w` (every constant a hole). -/
+theorem fillH_toCtx (τ : Term) : ∀ w : GT α, fillH (fun _ => τ) w = fill (TwinEQ.toCtx w) τ
+  | .S => rfl
+  | .c _ => rfl
+  | .app f x => by simp only [fillH, TwinEQ.toCtx, fill, fillH_toCtx τ f, fillH_toCtx τ x]
+
+theorem liftTok_congr {τ₁ τ₂ : α → Term} (h : ∀ i, rh (τ₁ i) = rh (τ₂ i)) (v : GT α) :
+    ∀ k, liftTok τ₁ v k = liftTok τ₂ v k
+  | .node j => by
+    simp only [liftTok]
+    cases spineC v with
+    | none => rfl
+    | some i => simp only [h]
+  | .s1 => rfl
+  | .s2 => rfl
+  | .sc => rfl
+  | .nf => rfl
+  | .na => rfl
+
+/-- **filler maps with equal heights lift to the same route** [kernel]. -/
+theorem liftRoute_congr {σ : α → Nat} {τ₁ τ₂ : α → Term} (h : ∀ i, rh (τ₁ i) = rh (τ₂ i)) :
+    ∀ (β : List Tok) (v : GT α), liftRoute σ τ₁ β v = liftRoute σ τ₂ β v
+  | [], _ => rfl
+  | k :: β, v => by
+    simp only [liftRoute, liftTok_congr h v k]
+    cases tokPH σ k v with
+    | none => rfl
+    | some u => simp only [liftRoute_congr h β u]
+
+/-- **Lemma P^H, uniform `Ctx` form** [kernel]: for `ClsFH0 σ τ`, a route of the extended reading on `v` is read on the
+multi-hole filling `fill (toCtx v) τ` by the lifted route, with the filled result. -/
+theorem extractPH_fill_ctx {σ : Nat} {τ : Term} (c : ClsFH0 σ τ) {β : List Tok} {v u : GT α}
+    (h : extractPH (fun _ => σ) β v = some u) :
+    extract (liftRoute (fun _ => σ) (fun _ => τ) β v) (fill (TwinEQ.toCtx v) τ) = some (fill (TwinEQ.toCtx u) τ) := by
+  rw [← fillH_toCtx, ← fillH_toCtx]
+  exact extractPH_fill (fun _ => c) β h
+
+/-- **R57's Lemma P multi-hole step** [kernel] (R52 §2.2's α⁺, uniform case of P^H): let `t ⟶* D` (S-steps, every
+constant an inert hole) and let a route β of the extended reading reach a bare constant `c j` of `D` at state `σ`.
+For two distinct normal K-free fillers of `ClsFH0 σ` with **equal right-spine heights**, the **single** lifted route
+`liftRoute … β D` reads `τ₁` on one filling of `D` and `τ₂` on the other, so the multi-hole fillings
+`fill (toCtx t) τ₁`, `fill (toCtx t) τ₂` do not join. -/
+theorem not_joinable_multi {σ : Nat} {τ₁ τ₂ : Term} (c₁ : ClsFH0 σ τ₁) (c₂ : ClsFH0 σ τ₂) (hn₁ : NormalForm τ₁)
+    (hn₂ : NormalForm τ₂) (hne : τ₁ ≠ τ₂) (hrh : rh τ₁ = rh τ₂) {t D : GT α} {β : List Tok} {j : α}
+    (hs : C45.GT.Steps t D) (h : extractPH (fun _ => σ) β D = some (.c j)) :
+    ¬ Joinable (fill (TwinEQ.toCtx t) τ₁) (fill (TwinEQ.toCtx t) τ₂) := by
+  have e₁ := extractPH_fill (τ := fun _ => τ₁) (fun _ => c₁) β h
+  have e₂ := extractPH_fill (τ := fun _ => τ₂) (fun _ => c₂) β h
+  rw [liftRoute_congr (τ₂ := fun _ => τ₂) (fun _ => hrh)] at e₁
+  rw [← fillH_toCtx, ← fillH_toCtx]
+  exact SpineBottom.not_joinable_of_extract (kfree_fillH (fun _ => c₁.kf) t) (kfree_fillH (fun _ => c₂.kf) t)
+    (fillH_steps hs) (fillH_steps hs) e₁ e₂ hn₁ hn₂ hne
+
+theorem ySpine_of_spineC {j : Bool} : ∀ {E : Tm}, spineC E = some j → TwinFinalHit.ySpine E = true
+  | .S, h => by simp [spineC] at h
+  | .c _, _ => rfl
+  | .app _ x, h => by simp only [spineC] at h; exact ySpine_of_spineC (E := x) h
+
+/-- **uniform link, certificate level** [kernel]: a uniform heterogeneous certificate on `Tm` is a `TwinRoute`
+certificate. -/
+theorem certOK_of_certOKH {σ : Nat} {j : Bool} {t : Tm} {ps : List (List Bool)} {β : List Tok}
+    (h : certOKH (fun _ => σ) j t ps β = true) : TwinRoute.certOK σ t ps β = true := by
+  simp only [certOKH, replayH_eq] at h
+  simp only [TwinRoute.certOK]
+  cases hD : TwinRoute.replay ps t with
+  | none => rw [hD] at h; cases h
+  | some D =>
+    rw [hD] at h
+    simp only [extractH_uniform] at h ⊢
+    cases hE : TwinRoute.extractG σ β D with
+    | none => rw [hE] at h; cases h
+    | some E =>
+      rw [hE] at h
+      exact ySpine_of_spineC (of_decide_eq_true h)
+
+/-- **uniform link, exposure level** [kernel]: uniform heterogeneous exposure on `Tm` is `XEFH0`. -/
+theorem XEFH0_of_XEFH0H {σ : Nat} {j : Bool} {t : Tm} (h : XEFH0H (fun _ => σ) j t) : TwinFinalHit.XEFH0 σ t := by
+  obtain ⟨D, E, β, hs, hE, hA⟩ := h
+  refine ⟨D, E, β, hs, ySpine_of_spineC hE, fun τ c => ?_⟩
+  have := hA (fun _ => τ) (fun _ => c)
+  rwa [fillH_uniform, fillH_uniform] at this
 
 -- ## 9. Non-vacuity: a two-constant certificate at a heterogeneous state map
 
@@ -1201,6 +1302,18 @@ example : liftRoute σ2 τA [.node 0] (.app (.app .S .S) (.c 1)) = [.node 2] := 
 
 theorem pH_example : extract [.node 2] (fillH τA (.app (.app .S .S) (.c 1))) = some t13a :=
   extractPH_fill clsA [.node 0] (by decide : extractPH σ2 [.node 0] (.app (.app .S .S) (.c 1)) = some (.c 1))
+
+/-- `c₀ S c₁`: its top node has the head `c₀ S`, anchored only because `stH σ2 (c₀ S) = d 23 0 = 34`. -/
+def vP : GT Nat := .app (.app (.c 0) .S) (.c 1)
+
+/-- **Lemma P^H with a state-dependent head and a real shift** [kernel]: `node 1` (extended) reads `vP` itself at σ2,
+lifts to `node 3` at τA (`rh t13a = 2`), and reads the filling; at the uniform map 13 the head is not inert and the
+token fails. -/
+theorem pH_example2 : extract [.node 3] (fillH τA vP) = some (fillH τA vP) := by
+  have h := extractPH_fill clsA [.node 1] (v := vP) (u := vP) (by decide)
+  rwa [show liftRoute σ2 τA [.node 1] vP = [.node 3] by decide] at h
+
+example : extractPH (fun _ => 13) [.node 1] vP = none := by decide
 
 /-- `c₀ S (S S S c₁)` and its reduct `c₀ S (S c₁ (S c₁))` (one step in the argument). -/
 def dP : GT Nat := .app (.app (.c 0) .S) (.app (.app (.app .S .S) .S) (.c 1))

@@ -11239,3 +11239,11 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Non-vacuity: `t2 = S c₀ (S c₁) S` certified at (23, 13) and not at uniform 13; `t2_separated` (κ₁/κ₂ at c₀,
   t13a/t13b at c₁). 38 pins in `Audit.lean`, axioms ⊆ [propext, Quot.sound]; full `lake build` passes. Notes §112.
 - Not done: applied-hole elimination in the kernel; C61^H; head-hole contexts.
+- Review (0 major, 2 minor, 6 nits; all applied): **m1** R57's multi-hole step stated in Lean in `Ctx` form —
+  `fillH_toCtx`, `liftRoute_congr`, `extractPH_fill_ctx`, `not_joinable_multi` (one lifted route reads both sides of an
+  equal-height pair; distinct normal fillers ⇒ multi-hole fillings not joinable). **m2** Lemma P's unformalised parts
+  listed in full (assembly of (2): confluence, route append, atom image; (3)–(4) beyond `not_joinable_multi`;
+  consequence (a); descent-children ↔ `tokPH` identification); "no longer conditional" qualified as "in R62 §3.1's
+  formulation". n1 three more pins; n2 count 93 theorems (49 pinned); n3 `extractH_at_nf` (confluence + persistence);
+  n4 `certOK_of_certOKH`, `XEFH0_of_XEFH0H`; n5 `pH_example2` (`node 1` on `c₀ S c₁` ↦ `node 3`, fails at uniform 13);
+  n6 §112 notes R62's `Tm = GT Nat` slip (`Tm = GT Bool`).

@@ -4653,6 +4653,30 @@ import CombinatorCalculusPlayground.Universality.TwinRouteH
 #guard_msgs in #print axioms TwinRouteH.extractH_persist_final
 /-- info: 'TwinRouteH.XEFH0H.of_reduct' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinRouteH.XEFH0H.of_reduct
+-- Stage 519 review (m1, n1, n3–n5): uniform `Ctx` bridge and R57's multi-hole step, uniform links to certOK / XEFH0,
+-- the normal-form transport, the named step lemmas, the state-dependent P^H instance.
+/-- info: 'TwinRouteH.fillH_uniform' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinRouteH.fillH_uniform
+/-- info: 'TwinRouteH.headOkH_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRouteH.headOkH_step
+/-- info: 'TwinRouteH.anchoredH_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRouteH.anchoredH_step
+/-- info: 'TwinRouteH.extractH_at_nf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRouteH.extractH_at_nf
+/-- info: 'TwinRouteH.fillH_toCtx' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinRouteH.fillH_toCtx
+/-- info: 'TwinRouteH.liftRoute_congr' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinRouteH.liftRoute_congr
+/-- info: 'TwinRouteH.extractPH_fill_ctx' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRouteH.extractPH_fill_ctx
+/-- info: 'TwinRouteH.not_joinable_multi' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRouteH.not_joinable_multi
+/-- info: 'TwinRouteH.certOK_of_certOKH' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinRouteH.certOK_of_certOKH
+/-- info: 'TwinRouteH.XEFH0_of_XEFH0H' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinRouteH.XEFH0_of_XEFH0H
+/-- info: 'TwinRouteH.Ex.pH_example2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRouteH.Ex.pH_example2
 /-- info: 'TwinRouteH.Ex.t2_cert' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinRouteH.Ex.t2_cert
 /-- info: 'TwinRouteH.Ex.t2_separated' depends on axioms: [propext, Quot.sound] -/
