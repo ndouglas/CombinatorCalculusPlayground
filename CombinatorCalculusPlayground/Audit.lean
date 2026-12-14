@@ -78,6 +78,8 @@ import CombinatorCalculusPlayground.Universality.TwinEQ
 import CombinatorCalculusPlayground.Universality.AddressAC
 import CombinatorCalculusPlayground.Universality.TwinBad
 import CombinatorCalculusPlayground.Universality.TwinFinalHit
+import CombinatorCalculusPlayground.Universality.TwinOmega
+import CombinatorCalculusPlayground.Universality.TwinTowers
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -4453,3 +4455,53 @@ import CombinatorCalculusPlayground.Universality.TwinFinalHit
 #guard_msgs in #print axioms TwinFinalHit.t13_separated
 /-- info: 'TwinFinalHit.t13_not_rhSuf' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinFinalHit.t13_not_rhSuf
+
+-- ## Stage 515: Lemma Ω, ω-EQ, C60 and Lemma U′ in the kernel (`Universality/TwinOmega.lean`, R60 §2): every R56 twin
+-- pair (`NfTwin1`) satisfies rh-SUF, so TwinFinalHit's shape-free P*A lemmas need no rh hypothesis for such pairs
+
+/-- info: 'TwinOmega.Free.step_bf' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinOmega.Free.step_bf
+/-- info: 'TwinOmega.Free.lemmaOmega' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinOmega.Free.lemmaOmega
+/-- info: 'TwinOmega.Free.omega_eq' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinOmega.Free.omega_eq
+/-- info: 'TwinOmega.Free.not_rsub' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinOmega.Free.not_rsub
+/-- info: 'TwinOmega.Free.lemmaU'' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinOmega.Free.lemmaU'
+/-- info: 'TwinOmega.Free.lemmaU'_nfTwin1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinOmega.Free.lemmaU'_nfTwin1
+/-- info: 'TwinOmega.rhSuf_of_nfTwin1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinOmega.rhSuf_of_nfTwin1
+/-- info: 'TwinOmega.not_joinable_of_XEFH0_nfTwin1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinOmega.not_joinable_of_XEFH0_nfTwin1
+/-- info: 'TwinOmega.not_joinable_of_inPStarA_nfTwin1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinOmega.not_joinable_of_inPStarA_nfTwin1
+/-- info: 'TwinOmega.inPStarA_rejected_nfTwin1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinOmega.inPStarA_rejected_nfTwin1
+/-- info: 'TwinOmega.joinable_iff_Hacc_on_nfTwin1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinOmega.joinable_iff_Hacc_on_nfTwin1
+/-- info: 'TwinOmega.FreeTwin.not_S_Sab' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinOmega.FreeTwin.not_S_Sab
+/-- info: 'TwinOmega.kappa_rhSuf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinOmega.kappa_rhSuf
+
+-- Stage 515 (2): Lemma D and Theorem C58 in the kernel (`Universality/TwinTowers.lean`, R60 §1): no mixed-height
+-- tower twin (`NfTwin1`), table-free
+
+/-- info: 'TwinTowers.Free.lift_steps' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinTowers.Free.lift_steps
+/-- info: 'TwinTowers.Free.mono_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTowers.Free.mono_lt
+/-- info: 'TwinTowers.Free.not_same_alpha' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTowers.Free.not_same_alpha
+/-- info: 'TwinTowers.Free.lemmaD' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTowers.Free.lemmaD
+/-- info: 'TwinTowers.Free.lemmaD_twin' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTowers.Free.lemmaD_twin
+/-- info: 'TwinTowers.Free.not_TW' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTowers.Free.not_TW
+/-- info: 'TwinTowers.Free.C58' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTowers.Free.C58
+/-- info: 'TwinTowers.tower_mixed_not_nfTwin1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTowers.tower_mixed_not_nfTwin1
