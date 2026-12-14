@@ -4527,3 +4527,19 @@ import CombinatorCalculusPlayground.Universality.TwinRoute
 #guard_msgs in #print axioms TwinRoute.tokG_fill
 /-- info: 'TwinRoute.extractG_fill' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinRoute.extractG_fill
+
+-- Stage 517 (3): the checker `certOK` and its soundness (certificate ⇒ XEFH0), consumption by twin pairs, and κ
+-- separated by a certified H-rejected context outside P*A
+
+/-- info: 'TwinRoute.certOK_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRoute.certOK_sound
+/-- info: 'TwinRoute.certsOK_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRoute.certsOK_sound
+/-- info: 'TwinRoute.not_joinable_of_certOK' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRoute.not_joinable_of_certOK
+/-- info: 'TwinRoute.not_joinable_of_certOK_nfTwin1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRoute.not_joinable_of_certOK_nfTwin1
+/-- info: 'TwinRoute.kCtx_new' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinRoute.kCtx_new
+/-- info: 'TwinRoute.kappa_not_joinable_kCtx' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRoute.kappa_not_joinable_kCtx

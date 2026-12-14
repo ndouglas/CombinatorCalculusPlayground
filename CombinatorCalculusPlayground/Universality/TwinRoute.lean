@@ -18,6 +18,8 @@
 -- * **Consumption** (`not_joinable_of_certOK`, `not_joinable_of_certOK_nfTwin1`): with `TwinPair.not_joinable_of_XEFH0`
 --   (under rh-SUF) or `TwinOmega.not_joinable_of_XEFH0_nfTwin1` (R56 twin pairs, no rh hypothesis), a certified
 --   one-`Y` context separates the two fillings. Instances: `TwinRouteCerts*.lean` (decide-checked certificates).
+-- * **Non-vacuity** (`kappa_not_joinable_kCtx`): R57's κ (state 23) is separated by an H-rejected context outside P*A
+--   (`kCtx_new`) whose certificate reduces after a `node` token (`kCtx_cert`).
 --
 -- What this does **not** do: C61 itself (every H-rejected one-hole context at a good state has a certificate) stays
 -- open; this file turns per-term certificates into kernel facts. Lemma F (flattening) is not needed: the emitted
@@ -309,5 +311,83 @@ theorem extractG_fill {σ : Nat} {τ : Term} (c : ClsFH0 σ τ) :
       simp only [extract, tokG_fill c k hw]
       exact extractG_fill c β h
     · cases h
+
+-- ## 4. The checker
+
+/-- **the flat route checker** (R61 §2.4): replay `ps` from `t` to `D`, read `β` on `D`, demand a `Y`-ended result. -/
+def certOK (σ : Nat) (t : Tm) (ps : List (List Bool)) (β : List Tok) : Bool :=
+  match replay ps t with
+  | some D =>
+    match extractG σ β D with
+    | some E => ySpine E
+    | none => false
+  | none => false
+
+/-- **`certOK` is sound** [kernel]: a certificate gives shape-free final-hit exposure. -/
+theorem certOK_sound {σ : Nat} {t : Tm} {ps : List (List Bool)} {β : List Tok} (h : certOK σ t ps β = true) :
+    XEFH0 σ t := by
+  simp only [certOK] at h
+  split at h
+  · rename_i D hD
+    split at h
+    · rename_i E hE
+      exact ⟨D, E, β, replay_sound ps hD, h, fun τ c => extractG_fill c β hE⟩
+    · cases h
+  · cases h
+
+/-- a bundle of certificates: every entry passes. -/
+def certsOK (σ : Nat) (L : List (Tm × List (List Bool) × List Tok)) : Bool :=
+  L.all fun e => certOK σ e.1 e.2.1 e.2.2
+
+theorem certsOK_sound {σ : Nat} {L : List (Tm × List (List Bool) × List Tok)} (h : certsOK σ L = true) :
+    ∀ e ∈ L, XEFH0 σ e.1 := by
+  intro e he
+  simp only [certsOK, List.all_eq_true] at h
+  exact certOK_sound (h e he)
+
+-- ## 5. Consumption
+
+/-- **a certified context separates every twin pair under rh-SUF** [kernel]. -/
+theorem not_joinable_of_certOK {τ₁ τ₂ : Term} (tp : C43P.TwinPair τ₁ τ₂) (hsuf : TwinFinalHit.RhSuf τ₁ τ₂)
+    {C : Ctx} {ps : List (List Bool)} {β : List Tok} (hc : certOK (st τ₁) (C45.emb C) ps β = true) :
+    ¬ Joinable (fill C τ₁) (fill C τ₂) :=
+  tp.not_joinable_of_XEFH0 hsuf (certOK_sound hc)
+
+/-- **a certified context separates every R56 twin pair** [kernel] (no rh hypothesis: `rhSuf_of_nfTwin1`). -/
+theorem not_joinable_of_certOK_nfTwin1 {τ₁ τ₂ : Term} {x₁ x₂ : C45.GT Nat} (n₁ : NormalForm τ₁)
+    (n₂ : NormalForm τ₂) (ne : τ₁ ≠ τ₂) (h₁ : TwinKappa.emb τ₁ = some x₁) (h₂ : TwinKappa.emb τ₂ = some x₂)
+    (h : TwinKappa.Free.NfTwin1 x₁ x₂) {C : Ctx} {ps : List (List Bool)} {β : List Tok}
+    (hc : certOK (st τ₁) (C45.emb C) ps β = true) : ¬ Joinable (fill C τ₁) (fill C τ₂) :=
+  TwinOmega.not_joinable_of_XEFH0_nfTwin1 n₁ n₂ ne h₁ h₂ h (certOK_sound hc)
+
+-- ## 6. Literals for emitted certificates
+
+namespace Lit
+/-- `S` -/
+abbrev s : Tm := .S
+/-- the hole `Y` -/
+abbrev y : Tm := .c true
+/-- application -/
+abbrev a : Tm → Tm → Tm := .app
+end Lit
+
+-- ## 7. Non-vacuity: κ separated by a certified context outside P*A
+
+/-- `S (S S) S (S S) (S S □) S`: an H-rejected one-hole context (N = 10) of R59's hv2fix-only list. -/
+def kCtx : Ctx := .app (.app (.app (.app (.app .S (.app .S .S)) .S) (.app .S .S)) (.app (.app .S .S) .hole)) .S
+
+/-- its flat certificate at state 23 (six head reductions, then `node 1`, `nf`): a reduction after a `node` token. -/
+theorem kCtx_cert : certOK 23 (C45.emb kCtx) [[false, false], [false, false], [false], [false], [false], []]
+    [.node 1, .nf] = true := by decide +kernel
+
+/-- `kCtx` is H-rejected and **not** in P*A at state 23, so no earlier kernel lemma separates fillings of it. -/
+theorem kCtx_new : CertAut.Hacc kCtx = false ∧ SpineHole.inPStarA 23 kCtx = false := by decide
+
+/-- **κ is separated by `kCtx`** [kernel]: R57's irreducible R56 twin pair κ (state 23) has non-joinable fillings of
+a context outside L(H) ∪ P*A, via `certOK_sound` and `rhSuf_of_nfTwin1`. -/
+theorem kappa_not_joinable_kCtx : ¬ Joinable (fill kCtx TwinKappa.κ₁) (fill kCtx TwinKappa.κ₂) := by
+  have hst : st TwinKappa.κ₁ = 23 := by decide
+  exact not_joinable_of_certOK_nfTwin1 TwinOmega.kappa_normal.1 TwinOmega.kappa_normal.2 (by decide)
+    TwinKappa.emb_kappa.1 TwinKappa.emb_kappa.2 TwinKappa.Free.kappa_nfTwin1 (hst ▸ kCtx_cert)
 
 end TwinRoute
