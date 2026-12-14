@@ -349,23 +349,28 @@ theorem certsOK_sound {σ : Nat} {L : List (Tm × List (List Bool) × List Tok)}
   simp only [certsOK, List.all_eq_true] at h
   exact certOK_sound (h e he)
 
-/-- the certified term is a **new** one-`Y` instance at `σ`: exactly one `Y`, H-rejected, and not in P*A at `σ`
-(`SpineHole.pA σ t = false`; for `t = C45.emb C` this is `SpineHole.inPStarA σ C = false` by definition). -/
+/-- the certified term is a **new** one-`Y` instance at `σ`: it is the embedding of its context (`emb (back t) = t`, so
+no `Z` constant), has exactly one `Y`, is H-rejected and is not in P*A at `σ`. -/
 def isNewAt (σ : Nat) (t : Tm) : Bool :=
-  C45.countY t == 1 && !CertAut.Hacc (C45.back t) && !SpineHole.pA σ t
+  C45.emb (C45.back t) == t && C45.countY t == 1 && !CertAut.Hacc (C45.back t) && !SpineHole.pA σ t
 
 /-- a bundle of certificates for new instances: every entry passes and is new at `σ`. -/
 def certsNewOK (σ : Nat) (L : List (Tm × List (List Bool) × List Tok)) : Bool :=
   L.all fun e => certOK σ e.1 e.2.1 e.2.2 && isNewAt σ e.1
 
+/-- every entry of a `certsNewOK` bundle is the embedding of a one-hole context `C = back t` that is H-rejected, not in
+P*A at `σ`, and final-hit exposed. -/
 theorem certsNewOK_sound {σ : Nat} {L : List (Tm × List (List Bool) × List Tok)} (h : certsNewOK σ L = true) :
-    ∀ e ∈ L, XEFH0 σ e.1 ∧ C45.countY e.1 = 1 ∧ CertAut.Hacc (C45.back e.1) = false ∧
-      SpineHole.pA σ e.1 = false := by
+    ∀ e ∈ L, XEFH0 σ e.1 ∧ C45.emb (C45.back e.1) = e.1 ∧ C45.countY e.1 = 1 ∧
+      CertAut.Hacc (C45.back e.1) = false ∧ SpineHole.inPStarA σ (C45.back e.1) = false := by
   intro e he
   simp only [certsNewOK, List.all_eq_true] at h
   have h1 := h e he
   simp only [isNewAt, Bool.and_eq_true, Bool.not_eq_true'] at h1
-  exact ⟨certOK_sound h1.1, beq_iff_eq.mp h1.2.1.1, h1.2.1.2, h1.2.2⟩
+  have hb : C45.emb (C45.back e.1) = e.1 := beq_iff_eq.mp h1.2.1.1.1
+  refine ⟨certOK_sound h1.1, hb, beq_iff_eq.mp h1.2.1.1.2, h1.2.1.2, ?_⟩
+  show SpineHole.pA σ (C45.emb (C45.back e.1)) = false
+  rw [hb]; exact h1.2.2
 
 /-- a bundle of certificates for terms that are **already in P*A** at `σ` (regression data: for these, `XEFH0` was
 already derivable from `TwinFinalHit.pA_soundFH`). -/

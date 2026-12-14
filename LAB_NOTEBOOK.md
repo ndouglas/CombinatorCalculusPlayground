@@ -11187,3 +11187,12 @@ separation stands; `stage425_pairs16w40_4m.out`).
   negative `example`s in `TwinRoute.lean` (wrong node height, dropped last step: `certOK … = false`), Python mutants
   (9,560 rejected, never `fill_mismatch`, 160 node-height mutants are themselves valid) and a liveness test of the
   filling comparison (a filler outside `ClsFH0 σ` trips it). Notes §110 rewritten.
+
+## 2026-12-14 — Stage 517 (re-review n1, n2)
+
+- n1: completeness ("every H-rejected one-Y pair outside P*A at N ≤ 10 has a certificate") labelled [Python enumeration
+  + Lean `#eval` census] in STATUS, notes §110 and here (the fix-round entry above overstated it); only per-listed-pair
+  facts are [kernel].
+- n2: `isNewAt` also checks `emb (back t) == t` (no `Z`), and `certsNewOK_sound` now states, per entry,
+  `XEFH0 σ t ∧ emb (back t) = t ∧ countY t = 1 ∧ Hacc (back t) = false ∧ inPStarA σ (back t) = false`, tying newness to
+  the context `back t`.
