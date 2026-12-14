@@ -1,7 +1,8 @@
 # Stage 515 tests: R60 §2 on small terms (the Python twin of TwinOmega.lean).
 # Lemma Ω (bf(N(τ x)) = ω(τ)) on every normal τ <= 9 leaves (all normalise); ω-EQ / C60 / Lemma U′ on the R56 twin pairs
 # <= 11 leaves (one pair) and on κ (R57's 14 / 18-leaf pair). Mutation tests: a wrong ω fails Lemma Ω, and the C60 /
-# Lemma U′ detectors fire on synthetic inputs.
+# Lemma U′ detectors fire on synthetic inputs. C58 (TwinTowers.lean): no mixed-height tower twin, (M) and Lemma T on
+# b <= 6 leaves, heights <= 5; a fake tower makes the C58 detector fire.
 import os
 import stage515_omega as O
 
@@ -57,8 +58,32 @@ def test_lemma_u_shape():
     # S u x is normal, S a b x is not
     assert O.step(app(P(S, S), 'x')) is None and O.step(app(P(S, S, S), 'x')) is not None
 
+def test_towers_no_mixed_twin():
+    # C58 / (M) / Lemma T on normal b <= 6 leaves, heights <= 5
+    stats, fails = O.towers(6, 5)
+    assert fails == [] and stats['b'] == 38 and stats['capped'] == 0
+
+def test_towers_detector(monkeypatch):
+    # a fake tower (every height the same term) must produce mixed-height buckets
+    monkeypatch.setattr(O, 'tower', lambda m: S)
+    _, fails = O.towers(3, 2)
+    assert any(f[0] == 'C58' for f in fails)
+
+def test_pseq():
+    ps = O.pseq(S, 3)
+    assert ps[0] == 'x' and ps[1] == app(S, 'x') and ps[3] == app(ps[1], ps[2])
+
 LEAN = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'CombinatorCalculusPlayground', 'Universality',
                     'TwinOmega.lean')
+
+LEAN_T = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'CombinatorCalculusPlayground', 'Universality',
+                      'TwinTowers.lean')
+
+def test_lean_towers_no_drift():
+    src = open(LEAN_T).read()
+    for name in ['theorem lemmaD ', 'theorem lemmaD_twin', 'theorem C58', 'theorem tower_mixed_not_nfTwin1',
+                 'theorem mono_lt', 'theorem lift_steps']:
+        assert name in src
 
 def test_lean_no_drift():
     src = open(LEAN).read()

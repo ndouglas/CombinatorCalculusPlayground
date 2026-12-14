@@ -7,6 +7,9 @@
 #       right-spine node of another;
 #     * Lemma U′: no bucket holds both an `S u` and an `S a b` side.
 #   `check(N, omega=...)` returns (stats, failures); the tests pass a wrong ω and expect failures.
+#   C58 (TwinTowers.lean): `towers(B, H)` normalises S U_m b x for every normal b <= B leaves and m <= H and reports
+#   (i) (M): the leaf counts of N(p_k) strictly grow, (ii) buckets of equal normal forms with different heights
+#   (mixed tower twins; C58 says none).
 # Independence: a separate normal-order reducer (no hash-consing), the definitions re-implemented from R60's text,
 # not from the Lean file.
 # CLI:  python3 probes/stage515_omega.py check [N]
@@ -108,13 +111,50 @@ def check(N, omega=omega):
                 if (is_su(t1) and is_sab(t2)) or (is_su(t2) and is_sab(t1)): fails.append(('U', show(t1), show(t2)))
     return stats, fails
 
+def tower(m):
+    t = 'S'
+    for _ in range(m): t = app('S', t)
+    return t
+
+def pseq(b, K):
+    """p_0 .. p_K of Lemma T at x: p_0 = x, p_1 = b x, p_{k+2} = p_k p_{k+1}."""
+    ps = ['x', app(b, 'x')]
+    while len(ps) <= K: ps.append(app(ps[-2], ps[-1]))
+    return ps[:K + 1]
+
+def towers(B, H, max_steps=4000, max_leaves=4000):
+    stats = {'b': 0, 'capped': 0, 'twins': 0}
+    fails = []
+    buckets = defaultdict(set)
+    for n in range(1, B + 1):
+        for b in normal_terms(n):
+            stats['b'] += 1
+            cs = [normalize(t, max_steps, max_leaves) for t in pseq(b, H + 1)]
+            ok = [c for c in cs if c is not None]
+            if any(leaves(ok[k]) >= leaves(ok[k + 1]) for k in range(len(ok) - 1) if cs[k + 1] is not None):
+                fails.append(('M', show(b)))
+            for m in range(H + 1):
+                w = normalize(app(app(app('S', tower(m)), b), 'x'), max_steps, max_leaves)
+                if w is None: stats['capped'] += 1; continue
+                if cs[m] is not None and cs[m + 1] is not None and w != app(app('S', cs[m]), cs[m + 1]):
+                    fails.append(('T', show(b), m))
+                buckets[w].add((m, b))
+    for w, sides in buckets.items():
+        hs = {m for m, _ in sides}
+        if len(sides) > 1: stats['twins'] += 1
+        if len(hs) > 1: fails.append(('C58', sorted((m, show(b)) for m, b in sides)))
+    return stats, fails
+
 def main(argv):
     if argv and argv[0] == 'check' and len(argv) <= 2:
         N = int(argv[1]) if len(argv) == 2 else 9
         stats, fails = check(N)
         print(stats)
         print('OK' if not fails else 'FAIL: %d, first %s' % (len(fails), fails[:3]))
-        return 0 if not fails else 1
+        tstats, tfails = towers(7, 5)
+        print('towers', tstats)
+        print('OK' if not tfails else 'FAIL: %d, first %s' % (len(tfails), tfails[:3]))
+        return 0 if not fails and not tfails else 1
     print(USAGE, file=sys.stderr)
     return 2
 

@@ -79,6 +79,7 @@ import CombinatorCalculusPlayground.Universality.AddressAC
 import CombinatorCalculusPlayground.Universality.TwinBad
 import CombinatorCalculusPlayground.Universality.TwinFinalHit
 import CombinatorCalculusPlayground.Universality.TwinOmega
+import CombinatorCalculusPlayground.Universality.TwinTowers
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -4484,3 +4485,23 @@ import CombinatorCalculusPlayground.Universality.TwinOmega
 #guard_msgs in #print axioms TwinOmega.FreeTwin.not_S_Sab
 /-- info: 'TwinOmega.kappa_rhSuf' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinOmega.kappa_rhSuf
+
+-- Stage 515 (2): Lemma D and Theorem C58 in the kernel (`Universality/TwinTowers.lean`, R60 §1): no mixed-height
+-- tower twin (`NfTwin1`), table-free
+
+/-- info: 'TwinTowers.Free.lift_steps' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinTowers.Free.lift_steps
+/-- info: 'TwinTowers.Free.mono_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTowers.Free.mono_lt
+/-- info: 'TwinTowers.Free.not_same_alpha' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTowers.Free.not_same_alpha
+/-- info: 'TwinTowers.Free.lemmaD' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTowers.Free.lemmaD
+/-- info: 'TwinTowers.Free.lemmaD_twin' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTowers.Free.lemmaD_twin
+/-- info: 'TwinTowers.Free.not_TW' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTowers.Free.not_TW
+/-- info: 'TwinTowers.Free.C58' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTowers.Free.C58
+/-- info: 'TwinTowers.tower_mixed_not_nfTwin1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTowers.tower_mixed_not_nfTwin1
