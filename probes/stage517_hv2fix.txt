@@ -1,0 +1,214 @@
+# Stage 517: the hv2fix-only one-Y terms of R59 (stage512 freqN.jsonl, Y-vis_hv at all nine good states), N = 8, 9, 10.
+# Source: probes/prototypes/stage516/fc{8,9,10}.json (R61 §2.5). Format: N<TAB>term (y = the hole).
+8	S (S S S) S (S S) y
+8	S S S (S (S S)) S y
+8	S (S (S S S)) S S y
+9	S (S (S S S) S (S S) y)
+9	S (S S S (S (S S)) S y)
+9	S (S (S (S S S)) S S y)
+9	S (S (S S S)) S (S S y)
+9	S S S (S S) S (S (S y))
+9	S S S (S S) S (S S y)
+9	S (S S) S S S (S (S y))
+9	S (S S) S S S (S S y)
+9	S S S (S (S (S S))) (S y)
+9	S (S S) S (S (S S)) (S y)
+9	S S S (S S) (S S) (S y)
+9	S (S S S) S (S S) (S y)
+9	S (S S) S S (S S) (S y)
+9	S (S (S S S)) S S (S y)
+9	S (S (S S) S) S S (S y)
+9	S (S S) S (S (S S) S) y
+9	S S S (S S) (S (S S)) y
+9	S (S S S) S (S (S S)) y
+9	S (S S) S S (S (S S)) y
+9	S (S (S S)) (S S) (S S) y
+9	S (S (S (S S))) S (S S) y
+9	S (S (S S) S) S (S S) y
+9	S (S (S S)) (S (S S)) S y
+9	S (S (S S)) S (S S) S y
+9	S (S S S) S (S S) y S
+9	S (S (S (S (S S)))) S S y
+9	S (S (S (S S) S)) S S y
+9	S S S (S (S S)) S y S
+9	S S S (S S S) S S y
+9	S (S (S (S S))) S S S y
+9	S (S (S S S)) S S y S
+9	S (S S) (S S) S S S y
+10	S (S (S (S S S) S (S S) y))
+10	S (S (S S S (S (S S)) S y))
+10	S (S (S (S (S S S)) S S y))
+10	S (S (S (S S S)) S (S S y))
+10	S (S S S (S S) S (S (S y)))
+10	S (S S S (S S) S (S S y))
+10	S (S (S S) S S S (S (S y)))
+10	S (S (S S) S S S (S S y))
+10	S (S S S (S (S (S S))) (S y))
+10	S (S (S S) S (S (S S)) (S y))
+10	S (S S S (S S) (S S) (S y))
+10	S (S (S S S) S (S S) (S y))
+10	S (S (S S) S S (S S) (S y))
+10	S (S (S (S S S)) S S (S y))
+10	S (S (S (S S) S) S S (S y))
+10	S (S (S S) S (S (S S) S) y)
+10	S (S S S (S S) (S (S S)) y)
+10	S (S (S S S) S (S (S S)) y)
+10	S (S (S S) S S (S (S S)) y)
+10	S (S (S (S S)) (S S) (S S) y)
+10	S (S (S (S (S S))) S (S S) y)
+10	S (S (S (S S) S) S (S S) y)
+10	S (S (S (S S)) (S (S S)) S y)
+10	S (S (S (S S)) S (S S) S y)
+10	S (S (S S S) S (S S) y S)
+10	S (S (S (S (S (S S)))) S S y)
+10	S (S (S (S (S S) S)) S S y)
+10	S (S S S (S (S S)) S y S)
+10	S (S S S (S S S) S S y)
+10	S (S (S (S (S S))) S S S y)
+10	S (S (S (S S S)) S S y S)
+10	S (S (S S) (S S) S S S y)
+10	S S (S (S S S) S (S S) y)
+10	S S (S S S (S (S S)) S y)
+10	S S (S (S (S S S)) S S y)
+10	S (S S S) S (S (S (S S y)))
+10	S (S (S S S)) S (S S (S y))
+10	S S S (S S) S (S (S (S y)))
+10	S S S (S S) S (S S (S y))
+10	S (S S) S S S (S (S (S y)))
+10	S (S S) S S S (S S (S y))
+10	S S S (S (S S) S) (S (S y))
+10	S S S (S (S S) S) (S S y)
+10	S S S (S S S S) (S (S y))
+10	S (S S) S (S (S S)) (S (S y))
+10	S (S S) S (S (S S)) (S S y)
+10	S (S (S S) S) (S S) (S S y)
+10	S S S (S S) (S S) (S S y)
+10	S (S (S S)) S (S S) (S S y)
+10	S (S S S) S (S S) (S S y)
+10	S (S S) S S (S S) (S S y)
+10	S (S (S S (S S))) S (S S y)
+10	S (S (S (S S) S)) S (S S y)
+10	S (S (S S S S)) S (S S y)
+10	S (S S (S S S)) S (S S y)
+10	S (S (S S) (S S)) S (S S y)
+10	S (S S S (S S)) S (S S y)
+10	S (S S (S S) S) S (S S y)
+10	S (S (S S) S S) S (S S y)
+10	S (S S S S S) S (S S y)
+10	S (S S) (S (S S)) S (S (S y))
+10	S (S S) (S (S S)) S (S S y)
+10	S (S S) (S S S) S (S (S y))
+10	S S S (S (S S)) S (S S y)
+10	S (S (S (S S))) S S (S S y)
+10	S (S (S S S)) S S (S S y)
+10	S (S (S S) S) S S (S S y)
+10	S S S (S (S (S (S S)))) (S y)
+10	S S S (S (S (S S) S)) (S y)
+10	S S (S S) (S (S (S S))) (S y)
+10	S (S S) S (S (S (S S))) (S y)
+10	S S S S (S (S (S S))) (S y)
+10	S S S (S S) (S (S S)) (S y)
+10	S (S (S S)) S (S (S S)) (S y)
+10	S (S S S) S (S (S S)) (S y)
+10	S (S S) S S (S (S S)) (S y)
+10	S (S S) (S (S S)) (S S) (S y)
+10	S (S S) (S S S) (S S) (S y)
+10	S (S (S S) S) S (S S) (S y)
+10	S (S S) (S S) (S S) S (S y)
+10	S (S S S) S (S S) y (S S)
+10	S (S (S (S S) S)) S S (S y)
+10	S S S (S (S S)) S y (S S)
+10	S S S (S S S) S S (S y)
+10	S (S (S S S)) S S y (S S)
+10	S (S S) (S S) S S S (S y)
+10	S (S (S S S) S (S S) y) S
+10	S (S S S (S (S S)) S y) S
+10	S (S (S (S S S)) S S y) S
+10	S S (S S) (S (S (S S) S)) y
+10	S (S S) S (S (S (S S S))) y
+10	S (S S) S (S (S (S S) S)) y
+10	S (S S) S (S (S S S S)) y
+10	S (S S) S (S S (S S S)) y
+10	S (S S) S (S S S (S S)) y
+10	S (S S) S (S (S (S S)) S) y
+10	S (S S) S (S S (S S) S) y
+10	S (S S) S (S (S S) S S) y
+10	S (S S) S (S S S S S) y
+10	S S S S (S (S (S S) S)) y
+10	S (S S) (S S) (S S (S S)) y
+10	S S S (S S) (S S S S) y
+10	S (S (S S)) S (S (S S) S) y
+10	S (S S) S S (S S S S) y
+10	S (S S) (S (S S)) (S (S S)) y
+10	S S S (S (S S)) (S (S S)) y
+10	S S S (S (S S)) (S S y) S
+10	S (S (S S)) (S S) (S (S S)) y
+10	S (S S) S (S S) (S (S S)) y
+10	S (S S) S (S S) (S S y) S
+10	S (S (S (S S))) S (S (S S)) y
+10	S (S (S S S)) S (S S y) S
+10	S (S S (S S)) S (S (S S)) y
+10	S (S S S S) S (S (S S)) y
+10	S S S (S S) S (S (S y)) S
+10	S S S (S S) S (S S y) S
+10	S (S (S S)) S S (S (S S)) y
+10	S (S (S S)) S S (S S y) S
+10	S (S S) S S S (S (S y)) S
+10	S (S S) S S S (S S y) S
+10	S S (S (S S S) S) (S S) y
+10	S S S (S (S (S S))) (S y) S
+10	S S (S S) (S S S) (S S) y
+10	S (S S) S (S (S S)) (S y) S
+10	S S S S (S S S) (S S) y
+10	S S S (S S) (S S) (S y) S
+10	S (S S S) S (S S) (S y) S
+10	S (S S) S S (S S) (S y) S
+10	S (S S (S S S)) S (S S) y
+10	S (S S (S S) S) S (S S) y
+10	S (S S S S S) S (S S) y
+10	S S (S (S S S)) S (S S) y
+10	S (S S S) (S S) S (S S) y
+10	S (S (S S S)) S S (S y) S
+10	S (S (S S) S) S S (S y) S
+10	S (S (S S)) (S (S (S S))) S y
+10	S (S (S S)) (S S (S S)) S y
+10	S (S (S S)) (S (S S) S) S y
+10	S (S (S S)) (S S S S) S y
+10	S S (S S) (S (S (S S))) S y
+10	S S (S S) (S S S S) S y
+10	S (S S) S (S (S S) S) y S
+10	S S S S (S (S (S S))) S y
+10	S S S S (S S S S) S y
+10	S (S (S (S S))) (S (S S)) S y
+10	S (S (S S) S) (S S S) S y
+10	S S (S (S S)) (S (S S)) S y
+10	S S (S S S) (S (S S)) S y
+10	S (S S) (S S) (S (S S)) S y
+10	S S S (S S) (S (S S)) y S
+10	S (S S S) S (S (S S)) y S
+10	S S (S S) S (S (S S)) S y
+10	S (S S) S S (S (S S)) y S
+10	S S S S S (S (S S)) S y
+10	S (S (S S)) (S S) (S S) y S
+10	S (S (S (S S))) S (S S) y S
+10	S (S (S S) S) S (S S) y S
+10	S (S (S S (S S S))) S S y
+10	S (S (S S (S S) S)) S S y
+10	S (S (S S S S S)) S S y
+10	S (S S (S (S S S))) S S y
+10	S (S (S S S) (S S)) S S y
+10	S (S (S S)) (S (S S)) S y S
+10	S (S S S) (S S S) S S y
+10	S S (S S) (S S S) S S y
+10	S S S S (S S S) S S y
+10	S (S S) (S S) (S S) S S y
+10	S (S (S S)) S (S S) S y S
+10	S (S S S) S (S S) y S S
+10	S (S (S (S (S S)))) S S y S
+10	S (S (S (S S) S)) S S y S
+10	S S S (S (S S)) S y S S
+10	S S S (S S S) S S y S
+10	S (S S S) (S S) S S S y
+10	S (S (S (S S))) S S S y S
+10	S (S (S S S)) S S y S S
+10	S (S S) (S S) S S S y S
