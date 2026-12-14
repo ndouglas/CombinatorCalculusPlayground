@@ -611,7 +611,8 @@ theorem tw_of_nfTwin1 {bA bB : GT Nat} {m n : Nat} (h : NfTwin1 (S ⬝ U m ⬝ b
   exact ⟨P, Q, ⟨hP, nP⟩, ⟨hQ, nQ⟩, ⟨hP', nP⟩, ⟨hQ', nQ⟩⟩
 
 /-- **Lemma D, twin form** [kernel] (R60 §1.2): a mixed twin `S U_{2i+2} b_A`, `S U_{2j+3} b_B` (R56's `NfTwin1`)
-descends to the mixed twin `S U_{2i+1} b_A`, `S U_{2j+2} b_B` (the other orientation by `NfTwin1`'s symmetry). -/
+descends to the mixed twin `S U_{2i+1} b_A`, `S U_{2j+2} b_B` (the other orientation by `NfTwin1`'s symmetry, with
+the swapped side condition `occ2 bA = false`). -/
 theorem lemmaD_twin {bA bB : GT Nat} {i j : Nat} (cB : occ2 bB = false)
     (h : NfTwin1 (S ⬝ U (2 * i + 2) ⬝ bA) (S ⬝ U (2 * j + 3) ⬝ bB)) :
     NfTwin1 (S ⬝ U (2 * i + 1) ⬝ bA) (S ⬝ U (2 * j + 2) ⬝ bB) := by

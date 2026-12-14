@@ -9,7 +9,8 @@
 #   `check(N, omega=...)` returns (stats, failures); the tests pass a wrong ω and expect failures.
 #   C58 (TwinTowers.lean): `towers(B, H)` normalises S U_m b x for every normal b <= B leaves and m <= H and reports
 #   (i) (M): the leaf counts of N(p_k) strictly grow, (ii) buckets of equal normal forms with different heights
-#   (mixed tower twins; C58 says none).
+#   (mixed tower twins; C58 says none); `extra` adds b's, e.g. the sides of `TWIN_PAIRS`, which make real
+#   equal-height twin buckets. `alpha_space(A, K)`: R60 §1.3's check in α-space (no coincidence of (c_k, c_{k+1})).
 # Independence: a separate normal-order reducer (no hash-consing), the definitions re-implemented from R60's text,
 # not from the Lean file.
 # CLI:  python3 probes/stage515_omega.py check [N]
@@ -122,16 +123,42 @@ def pseq(b, K):
     while len(ps) <= K: ps.append(app(ps[-2], ps[-1]))
     return ps[:K + 1]
 
-def towers(B, H, max_steps=4000, max_leaves=4000):
+def parse(s):
+    """Parse 'S (S S) x' (left-associated application, atoms S and x)."""
+    toks = s.replace('(', ' ( ').replace(')', ' ) ').split()
+    pos = 0
+    def seq():
+        nonlocal pos
+        t = None
+        while pos < len(toks) and toks[pos] != ')':
+            if toks[pos] == '(':
+                pos += 1; a = seq(); pos += 1
+            else:
+                a = toks[pos]; pos += 1
+            t = a if t is None else app(t, a)
+        return t
+    return seq()
+
+# R56 twin pairs (common N(τ x)) found by the review census (normal τ <= 15 leaves): b-pairs for real equal-height
+# tower twins (Lemma H's converse: S U_m b1, S U_m b2 twin at every m), and the ω = S S / S (S S) twin-side checks.
+TWIN_PAIRS = [
+    ('S (S (S S) S) (S S S)', 'S (S S (S S S)) (S (S S S) S)'),                                  # ω = S, rh 2
+    ('S (S (S S) (S S)) (S S (S S))', 'S (S (S S) (S S (S S))) (S (S S S) (S S))'),              # ω = S S, rh 3
+    ('S (S (S (S S) S) (S S S)) (S S)', 'S (S (S S (S S S)) (S (S S S) S)) (S S)'),              # ω = S S, rh 2
+    ('S (S (S (S S) S) (S S S)) (S (S S))', 'S (S (S S (S S S)) (S (S S S) S)) (S (S S))'),      # ω = S (S S), rh 3
+]
+
+def towers(B, H, max_steps=4000, max_leaves=4000, extra=()):
+    """All normal b <= B leaves plus the terms `extra`, heights <= H."""
     stats = {'b': 0, 'capped': 0, 'twins': 0}
     fails = []
     buckets = defaultdict(set)
-    for n in range(1, B + 1):
-        for b in normal_terms(n):
+    bs = [b for n in range(1, B + 1) for b in normal_terms(n)] + list(extra)
+    for b in bs:
             stats['b'] += 1
             cs = [normalize(t, max_steps, max_leaves) for t in pseq(b, H + 1)]
-            ok = [c for c in cs if c is not None]
-            if any(leaves(ok[k]) >= leaves(ok[k + 1]) for k in range(len(ok) - 1) if cs[k + 1] is not None):
+            if any(cs[k] is not None and cs[k + 1] is not None and leaves(cs[k]) >= leaves(cs[k + 1])
+                   for k in range(len(cs) - 1)):
                 fails.append(('M', show(b)))
             for m in range(H + 1):
                 w = normalize(app(app(app('S', tower(m)), b), 'x'), max_steps, max_leaves)
@@ -145,13 +172,49 @@ def towers(B, H, max_steps=4000, max_leaves=4000):
         if len(hs) > 1: fails.append(('C58', sorted((m, show(b)) for m, b in sides)))
     return stats, fails
 
+def xterms(n):
+    """All terms over {S, x} with exactly n leaves."""
+    if n == 1: return ['S', 'x']
+    return [app(f, a) for i in range(1, n) for f in xterms(i) for a in xterms(n - i)]
+
+def has_x(t): return t == 'x' if isinstance(t, str) else has_x(t[1]) or has_x(t[2])
+
+def cseq(alpha, K, max_steps=2000, max_leaves=2000):
+    """R60 §1.1: c_0 = x, c_1 = α, c_{2l} = x c_1 c_3 … c_{2l−1}, c_{2l+1} = N(c_{2l−1} c_{2l}); None after a cap."""
+    cs = ['x', alpha]
+    while len(cs) <= K:
+        k = len(cs)
+        if k % 2 == 0:
+            t = 'x'
+            for i in range(1, k, 2): t = app(t, cs[i])
+            cs.append(t)
+        else:
+            w = normalize(app(cs[k - 2], cs[k - 1]), max_steps, max_leaves)
+            if w is None: break
+            cs.append(w)
+    return cs
+
+def alpha_space(A, K):
+    """R60 §1.3 check: over all normal x-containing applications α over {S, x} with <= A leaves, the pairs
+    (c_k, c_{k+1}), k < K, never coincide for different (α, k). Returns (number of pairs, coincidences)."""
+    seen, bad, count = {}, [], 0
+    for n in range(2, A + 1):
+        for alpha in xterms(n):
+            if not has_x(alpha) or step(alpha) is not None: continue
+            cs = cseq(alpha, K)
+            for k in range(len(cs) - 1):
+                key = (cs[k], cs[k + 1]); count += 1
+                if key in seen and seen[key] != (alpha, k): bad.append((show(alpha), k, show(seen[key][0]), seen[key][1]))
+                seen.setdefault(key, (alpha, k))
+    return count, bad
+
 def main(argv):
     if argv and argv[0] == 'check' and len(argv) <= 2:
         N = int(argv[1]) if len(argv) == 2 else 9
         stats, fails = check(N)
         print(stats)
         print('OK' if not fails else 'FAIL: %d, first %s' % (len(fails), fails[:3]))
-        tstats, tfails = towers(7, 5)
+        tstats, tfails = towers(7, 5, extra=[parse(b) for pr in TWIN_PAIRS for b in pr])
         print('towers', tstats)
         print('OK' if not tfails else 'FAIL: %d, first %s' % (len(tfails), tfails[:3]))
         return 0 if not fails and not tfails else 1
