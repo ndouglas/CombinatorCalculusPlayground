@@ -11098,3 +11098,24 @@ separation stands; `stage425_pairs16w40_4m.out`).
   Lemma D is. Next: Stage 515 kernel ports (Lemma Ω ⇒ `NfTwin1 → RhSuf`; Lemma D / C58; C61 commutation lemma + route
   checker), then a C59 proof attempt. Notes §107.
 - Review: 0 critical, 1 major (MJ1: "for every V" unsupported; reworded + instance check), 9 minor (m1–m9), all applied.
+
+## 2026-12-14 — Stage 515 (kernel): Lemma Ω ⇒ every R56 twin pair satisfies rh-SUF; Lemma D and C58 in the kernel
+
+- `Universality/TwinOmega.lean` (R60 §2 over `C45.GT`): `step_bf` (a step moves the bottom function by a step, not at
+  all, or `S A B ↦ B`), `lemmaOmega` (bf N(τ x) = ω τ for normal τ; no closedness needed), `omega_eq` (ω-EQ for
+  NfTwin1), `not_rsub` (C60: no twin side is a right-spine node of the other; the all-`S a` case by confluence + F5,
+  without normal forms of subterms), `lemmaU'` (`S u` / `S a b`: no common reduct). Headline
+  `TwinOmega.rhSuf_of_nfTwin1`: NfTwin1 ⇒ `TwinFinalHit.RhSuf`; corollaries `not_joinable_of_inPStarA_nfTwin1`,
+  `not_joinable_of_XEFH0_nfTwin1`, `inPStarA_rejected_nfTwin1`, `joinable_iff_Hacc_on_nfTwin1` with no rh hypothesis.
+- `Universality/TwinTowers.lean` (R60 §1): normal forms of the lower p_k from the x-headed even terms (no conservation
+  theorem), (M) `mono_lt`, α ≠ β `not_same_alpha`, rigid substitution `lift_steps`, `lemmaD` / `lemmaD_twin`, and
+  `TwinTowers.Free.C58`: no NfTwin1 pair `S U_m b₁`, `S U_n b₂` with m ≠ n (b's free of `c 2`, normal or not);
+  table-free (`tower_mixed_ge5` unused). Closed form `tower_mixed_not_nfTwin1`.
+- 21 Audit pins, all ⊆ [propext, Quot.sound]. Trap: an `omega` closing a leaf-count contradiction inside `lemmaD`
+  pulled in `Classical.choice`; replaced by an explicit `Nat.lt_of_lt_of_le` chain.
+- Python twin `probes/stage515_omega.py` (+ 15 tests): Lemma Ω on all 539 normal τ ≤ 9 (CLI `check 13`: 24,341
+  normalised τ ≤ 13, 530 capped, 5 twin pairs, 0 failures); towers b ≤ 6, heights ≤ 5: no mixed twin, (M), Lemma T.
+- Ledger: C60 PROVED [kernel] for NfTwin1; C58 PROVED [kernel] (NfTwin1 form); `RhSuf` no longer a hypothesis for
+  NfTwin1 pairs. Still paper: C57-bad's case split (σ = 10 uses kernel C58 but the split is paper). Not attempted: the
+  C61 commutation lemma / route checker. Not yet reviewed. Notes §108.
+- Tests: `lake build` (full) clean; full pytest (`--ignore=probes/prototypes probes`): 1027 passed, 48 skipped (19 min 13 s).
