@@ -24,7 +24,12 @@
 --   a token route read on `D` in the heterogeneous reading is read on every S-reduct `E` of `D` (constants inert),
 --   and the result on `E` is an S-reduct of the result on `D`. The proof is `SpineBottom.extract_persist` with `st`
 --   replaced by `stH σ`: `stH σ` is a reduction invariant (`HnfAut.model`), state 34 is never `S a b` (`hnf2`), so
---   anchored terms only step inside heads and arguments.
+--   anchored terms only step inside heads and arguments. The right-spine leaf is itself a reduction invariant
+--   (`spineC_steps`), so a certificate on any reduct is one on every further reduct (`extractH_persist_final`).
+--
+-- Not here: C61^H (every H-rejected multi-hole context has a certificate where it can), the head-hole contexts
+-- (applied-hole elimination), and R57's Lemma P as a whole (its multi-hole step is P^H, its persistence step is
+-- `extractG_persist`; its remaining steps are [paper sketch, R57]).
 import CombinatorCalculusPlayground.Universality.TwinRoute
 
 open Term

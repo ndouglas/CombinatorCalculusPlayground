@@ -11221,3 +11221,21 @@ separation stands; `stage425_pairs16w40_4m.out`).
   re-run (`cap1.log`); class A by rnf hash; 182 vs 184; Lean `#eval` re-run (184 × (false, false), `rows.lean` /
   `rows_eval.out` saved); C62′; ordered placements; `lemch.py` invocation; D built from C; 28 capped-root class-A
   descents. All applied (report §7).
+
+## 2026-12-14 — Stage 519 (kernel): TwinRouteH.lean — Lemma C^H, certOKH_sound, Lemma S^H, Lemma P^H; σ-persistence proved
+
+- `Universality/TwinRouteH.lean` over `C45.GT α` with state map σ and filler map τ: `fillH`, `stH`, `st_fillH`,
+  `ClsH`, the heterogeneous reading (`tokH`, `extractH`), uniform agreement with `TwinRoute` (`tokH_uniform`,
+  `extractH_uniform`, `replayH_eq`). **Lemma C^H** (`tokH_fill`, `extractH_fill`), **`certOKH_sound`** →
+  `XEFH0H σ j t` (exposure whose final term ends in `c j`; the final hit reads only `τ j`, `nodeAt_fillH`),
+  **Lemma S^H** (`not_joinable_of_XEFH0H`: other constants' fillers arbitrary inside their classes), **Lemma P^H**
+  (`nodeAt_fillH_cEnded`, `tokNode_fillH_cEnded`) and its route form (`extractPH_fill` with `liftRoute` = α⁺_τ).
+- **σ-persistence (R62 §3.1 open item): proved in the kernel**, not refuted: `extractH_persist` (all σ i < 35),
+  `extractG_persist`, `extractPH_persist`. Proof = SpineBottom's Lemma F with `st` ↦ `stH σ` (BEKW model ⇒ `stH`
+  invariant; `hnf2` ⇒ anchored heads never redexes; Lemmas B / N). Bonus: the right-spine leaf is an S-reduction
+  invariant (`spineC_steps`), so certificates transport to every reduct (`extractH_persist_final`). R57's Lemma P is
+  no longer conditional on σ-persistence (still a paper sketch for its other steps); R62 §3.3's 182 are exact
+  relative to the Python NF reading.
+- Non-vacuity: `t2 = S c₀ (S c₁) S` certified at (23, 13) and not at uniform 13; `t2_separated` (κ₁/κ₂ at c₀,
+  t13a/t13b at c₁). 38 pins in `Audit.lean`, axioms ⊆ [propext, Quot.sound]; full `lake build` passes. Notes §112.
+- Not done: applied-hole elimination in the kernel; C61^H; head-hole contexts.
