@@ -1088,4 +1088,100 @@ theorem extractG_persist {σ : Nat} (hσ : σ < 35) (β : List Tok) {D E u : Tm}
   obtain ⟨uE, h1, h2⟩ := extractH_persist (σ := fun _ => σ) (fun _ => hσ) β hs h
   exact ⟨uE, by rw [← extractH_uniform]; exact h1, h2⟩
 
+-- ## 9. Non-vacuity: a two-constant certificate at a heterogeneous state map
+
+namespace Ex
+
+open TwinFinalHit (t13a t13b)
+
+/-- `S c₀ (S c₁) S`: two constants, one occurrence each. -/
+def t2 : GT Nat := .app (.app (.app .S (.c 0)) (.app .S (.c 1))) .S
+
+/-- the heterogeneous state map `c₀ ↦ 23` (κ's state), `c₁ ↦ 13`. -/
+def σ2 : Nat → Nat
+  | 0 => 23
+  | _ => 13
+
+/-- the certificate: one head reduction (`⟶ c₀ S (S c₁ S)`), then `[na, s1]`, ending in `c₁`; `na` needs
+`stH σ2 (c₀ S) = d 23 0 = 34`. -/
+theorem t2_cert : certOKH σ2 1 t2 [[]] [.na, .s1] = true := by decide +kernel
+
+/-- negative checks: at the uniform map 13 the `na` test fails; the wrong final constant is rejected. -/
+example : certOKH (fun _ => 13) 1 t2 [[]] [.na, .s1] = false := by decide +kernel
+example : certOKH σ2 0 t2 [[]] [.na, .s1] = false := by decide +kernel
+
+/-- the uniform map 23 also certifies (the test reads only `c₀`'s state). -/
+example : certOKH (fun _ => 23) 1 t2 [[]] [.na, .s1] = true := by decide +kernel
+
+/-- two filler maps of the class `ClsH σ2`: `c₀ ↦ κ₁ / κ₂` (state 23), `c₁ ↦ t13a / t13b` (state 13). -/
+def τA : Nat → Term
+  | 0 => TwinKappa.κ₁
+  | _ => t13a
+
+def τB : Nat → Term
+  | 0 => TwinKappa.κ₂
+  | _ => t13b
+
+theorem τA_normal : ∀ i, NormalForm (τA i)
+  | 0 => TwinOmega.kappa_normal.1
+  | _ + 1 => TwinFinalHit.t13a_normal
+
+theorem τB_normal : ∀ i, NormalForm (τB i)
+  | 0 => TwinOmega.kappa_normal.2
+  | _ + 1 => TwinFinalHit.t13b_normal
+
+theorem τA_kfree : ∀ i, KFree (τA i)
+  | 0 => (kFree_iff).1 rfl
+  | _ + 1 => (kFree_iff).1 rfl
+
+theorem τB_kfree : ∀ i, KFree (τB i)
+  | 0 => (kFree_iff).1 rfl
+  | _ + 1 => (kFree_iff).1 rfl
+
+theorem τA_st : ∀ i, st (τA i) = σ2 i
+  | 0 => by decide
+  | _ + 1 => (by decide : st t13a = 13)
+
+theorem τB_st : ∀ i, st (τB i) = σ2 i
+  | 0 => by decide
+  | _ + 1 => (by decide : st t13b = 13)
+
+theorem clsA : ClsH σ2 τA := fun i =>
+  ⟨τA_kfree i, SpineHole.anchored_of_normal (τA_kfree i) (τA_normal i), τA_st i⟩
+
+theorem clsB : ClsH σ2 τB := fun i =>
+  ⟨τB_kfree i, SpineHole.anchored_of_normal (τB_kfree i) (τB_normal i), τB_st i⟩
+
+/-- **Lemma S^H, non-vacuity** [kernel]: the two fillings of `S c₀ (S c₁) S` by different fillers at **both**
+constants, in **different** states (23 at `c₀`, 13 at `c₁`), are not joinable; the final hit reads only `c₁`'s
+fillers `t13a` / `t13b` (rh 2 ≠ 3, rh-SUF), whatever fills `c₀` inside state 23. -/
+theorem t2_separated : ¬ Joinable (fillH τA t2) (fillH τB t2) :=
+  not_joinable_of_certOKH clsA clsB (τA_normal 1) (τB_normal 1) TwinFinalHit.t13_facts.2.2.2.2 t2_cert
+
+/-- **Lemma P^H, non-vacuity** [kernel]: on `S S c₁` (right spine ending in `c₁`), the extended `node 0` token reads
+the constant `c₁` itself, and the lifted route on the filling is `node (0 + rh (τ 1))`; at `τA`, `node 2` reads
+`t13a`. -/
+example : extractPH σ2 [.node 0] (.app (.app .S .S) (.c 1)) = some (.c 1) := by decide
+
+example : liftRoute σ2 τA [.node 0] (.app (.app .S .S) (.c 1)) = [.node 2] := by decide
+
+theorem pH_example : extract [.node 2] (fillH τA (.app (.app .S .S) (.c 1))) = some t13a :=
+  extractPH_fill clsA [.node 0] (by decide : extractPH σ2 [.node 0] (.app (.app .S .S) (.c 1)) = some (.c 1))
+
+/-- `c₀ S (S S S c₁)` and its reduct `c₀ S (S c₁ (S c₁))` (one step in the argument). -/
+def dP : GT Nat := .app (.app (.c 0) .S) (.app (.app (.app .S .S) .S) (.c 1))
+def eP : GT Nat := .app (.app (.c 0) .S) (.app (.app .S (.c 1)) (.app .S (.c 1)))
+
+theorem dP_eP : C45.GT.Steps dP eP := replayH_sound [[true]] (by decide)
+
+/-- **σ-persistence, non-vacuity** [kernel]: `[na]` (needing `stH σ2 (c₀ S) = 34`) reads `S S S c₁` on `dP`; by
+`extractH_persist` it is read on the reduct `eP`, with a reduct of the old result (here `S c₁ (S c₁)`). -/
+theorem dP_persist : ∃ uE, extractH σ2 [.na] eP = some uE ∧
+    C45.GT.Steps (.app (.app (.app .S .S) .S) (.c 1)) uE :=
+  extractH_persist (fun i => (clsA i).hst ▸ HnfAut.st_lt _) [.na] dP_eP (by decide)
+
+example : extractH σ2 [.na] eP = some (.app (.app .S (.c 1)) (.app .S (.c 1))) := by decide
+
+end Ex
+
 end TwinRouteH
