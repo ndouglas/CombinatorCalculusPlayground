@@ -11075,3 +11075,26 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Review: 0 critical, 1 major (unused `S a b` hypotheses on the P*A twin forms; fixed by the shape-free class and
   an rh-EQ corollary), 7 minor (state-13 non-vacuity + negative case, STATUS wording, "unconditional" wording, test
   count, sepCheck pins, Python labelled a re-implementation + a set formulation, deviation note), all applied.
+
+## 2026-12-14 — Stage 514 (docs, R60): C58 and C60 proved on paper; C59 simplified and searched to c = 19; C61 (C49-FH) registered
+
+- Recon `docs/rta97-r60-recon-2026-12-13.md`. C58 [paper, R60, reviewed once]: Lemma D (descent) — a mixed tower twin
+  at (m, n) is one at (m − 1, n − 1), by rigid substitution, non-erasure and leaf counts on the sequence c^α
+  (α = N(b x)); bases by leaf count or `tower_mixed_ge5` [kernel]. No mixed tower twin at any heights or state.
+- C60 [paper, R60, reviewed once] for NfTwin1 pairs: Lemma Ω (the bottom function of N(τ x) is ω(τ), the first
+  non-`S A B` right-spine node), so ω-EQ, so no twin side is a proper right-spine node of the other. Lemma U′: `S u`
+  never twins with `S a b`. Checked on 9,251 τ ≤ 12 leaves (109 capped).
+- C59 [measured]: κ-type {S, V} census ≤ 13 leaves (8.39 M terms) → 13 families, R56-decomposable for inert V; c = 19
+  level (6.54 M, 17.4 % capped) → 1,334 new pairs, all R56-reducible. 0 candidates. Lefford for both.
+- Review simplification, checked: the `S c` hole ⇔ a hole at c, so C59 ⇔ every `S c S` twin is R56-reducible.
+- MJ1 instance check (post-review, laptop): the 13 families pulled read-only from lefford's `par_all.sorted`, saved as
+  `probes/prototypes/stage514/out/kappa_families.json` (untracked); at v ∈ {S, S S, S (S S), S S S, S (S (S S)),
+  S (S S) S, S S (S S), S (S S S)}: 99 / 104 instance NfTwin1 pairs twin and R56-reducible, 3 of them with non-normal
+  c(v); 5 (family `S (S (S S) V) (S S V)`) capped at 300 k steps / 3 M leaves.
+- C49-FH → XE-FH [paper, R60 sketch]: vis512 routes commute with filling for `S a b` fillers of state σ ≠ 34 (shape
+  used in `s1` / `s2` / headOk(y)); kernel link needs tok_σ, the commutation lemma over `fillG`, a route checker and
+  `IsSab` for both sides. Registered C61 (C49-FH on Σ_good).
+- Kernel caveat: `RhSuf` stays a hypothesis of the kernel twin forms until Lemma Ω is ported; σ = 10 is paper until
+  Lemma D is. Next: Stage 515 kernel ports (Lemma Ω ⇒ `NfTwin1 → RhSuf`; Lemma D / C58; C61 commutation lemma + route
+  checker), then a C59 proof attempt. Notes §107.
+- Review: 0 critical, 1 major (MJ1: "for every V" unsupported; reworded + instance check), 9 minor (m1–m9), all applied.
