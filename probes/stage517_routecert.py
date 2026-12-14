@@ -1,6 +1,6 @@
 # Stage 517: flat final-hit certificates (R61 §2.4–2.5) for one-Y terms, a Python checker, and the emitter of the
 # decide-checked Lean data `CombinatorCalculusPlayground/Universality/TwinRouteCerts*.lean` (checked there by
-# `TwinRoute.certsOK` with `decide +kernel`; soundness `TwinRoute.certOK_sound`).
+# `TwinRoute.certsNewOK` / `certsPAOK` with `decide +kernel`; soundness `TwinRoute.certOK_sound`).
 #
 # A certificate for (t, σ) is (ps, β): redex paths ps (0 = function, 1 = argument) replayed from t to a reduct D (R₀:
 # S-steps, y inert) and a token list β read on D in the one-Y reading at σ (st y = σ; headOk y = false; a `node j`
@@ -11,22 +11,25 @@
 #   check  — own replay, own one-Y reading (separate st / headOk code from `find`), y-endedness, and extraction with
 #            SpineBottom's pure semantics on fillings fill(τ, D) by sample normal ClsFH0 fillers τ (≤ 11 leaves).
 # Selection (`select`): every hv2fix-only term (probes/stage517_hv2fix.txt) at N = 8 and 9 at all nine good states
-# (27 + 288 pairs), the N = 10 hv2fix-only pairs whose certificate has reductions (45: R61's "reductions after
-# `node`"), and a seeded random sample of the H-rejected one-Y population at N = 8, 9, 10 per good state.
+# (27 + 288 pairs; all already in P*A, emitted as regression chunks), the 45 N = 10 hv2fix-only pairs whose certificate
+# has reductions (R61 §2.5), and EVERY H-rejected one-Y pair at N = 8, 9, 10 that is not in P*A at its state (the
+# "new" pairs). P*A membership is computed by Lean (`SpineHole.pA`, CLI `pastar-script` / `pastar-parse`) and stored
+# in probes/stage517_pastar.txt; the kernel re-checks it per chunk (`TwinRoute.certsNewOK`).
 # The BEKW table and CertAut's M are parsed from the Lean sources (HnfAut.lean, CertAut.lean).
-# CLI:  python3 probes/stage517_routecert.py emit      (writes the Lean files)
+# CLI:  python3 probes/stage517_routecert.py emit      (writes the Lean files, incl. the pin file TwinRouteCertsPins)
 #       python3 probes/stage517_routecert.py check     (re-checks the selection; exit 1 on a failure)
-import os, re, sys, random, collections
+#       python3 probes/stage517_routecert.py pastar-script OUT.lean ; lake env lean OUT.lean > out.txt ;
+#       python3 probes/stage517_routecert.py pastar-parse out.txt   (regenerates stage517_pastar.txt)
+import os, re, sys, collections
 
 sys.setrecursionlimit(100000)
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..'))
 U = os.path.join(ROOT, 'CombinatorCalculusPlayground', 'Universality')
 GOOD = [22, 23, 24, 25, 28, 29, 30, 32, 33]
-SAMPLE = 20          # population sample per (N, σ)
-SEED = 517
-CHUNK = 40           # certificates per decide bundle
-USAGE = 'usage: stage517_routecert.py emit|check'
+CHUNK = 100          # certificates per decide bundle
+USAGE = ('usage: stage517_routecert.py emit|check  |  pastar-script OUT.lean  |  pastar-parse LEAN_OUTPUT\n'
+         '  (P*A table: pastar-script, then `lake env lean OUT.lean > out.txt`, then pastar-parse out.txt)')
 
 
 # ---------------- tables (from the Lean sources) ----------------
@@ -339,15 +342,70 @@ def fillers(sg, per=6, nmax=11, memo={}):
     return out
 
 
-def check(t, sg, steps, beta):
+def check(t, sg, steps, beta, taus=None):
+    """'ok' or the first failure; `taus` overrides the filler sample (tests use it to show the filling comparison is live)."""
     D = replay(t, steps)
     if D is None: return 'bad_steps'
     E = extract(beta, D, st_y(sg), headOk_y(sg), True)
     if E is None: return 'extract_fail'
     if leaf(E) != 'y': return 'not_y_ended'
-    for tau in fillers(sg):
+    for tau in (fillers(sg) if taus is None else taus):
         if extract(beta, fill(tau, D), st_pure, headOk_pure, False) != fill(tau, E): return 'fill_mismatch'
     return 'ok'
+
+
+# ---------------- P*A table (computed by Lean: SpineHole.pA, via `lake env lean` on a generated #eval script) ----------------
+PASTAR = os.path.join(HERE, 'stage517_pastar.txt')
+
+
+def prefix(t):
+    return 'S' if t == 'S' else 'y' if t == 'y' else '@' + prefix(t[0]) + prefix(t[1])
+
+
+def pastar_script(path):
+    """write a Lean script printing, per N and per population term (population order), the mask of good states
+    (bit i = GOOD[i]) at which the term is in P*A (`SpineHole.pA σ t = true`)."""
+    lines = ['import CombinatorCalculusPlayground.Universality.TwinRoute', '',
+             'instance : Inhabited C45.Tm := ⟨.S⟩', '',
+             'partial def preTm : List Char → C45.Tm × List Char',
+             "  | '@' :: r => let (f, r1) := preTm r; let (x, r2) := preTm r1; (.app f x, r2)",
+             "  | 'y' :: r => (.c true, r)",
+             '  | _ :: r => (.S, r)',
+             '  | [] => (.S, [])', '',
+             'def goods : List Nat := [%s]' % ', '.join(map(str, GOOD)), '',
+             'def maskOf (t : C45.Tm) : Nat :=',
+             '  (goods.zip (List.range goods.length)).foldl',
+             '    (fun acc (p : Nat × Nat) => if SpineHole.pA p.1 t then acc + 2 ^ p.2 else acc) 0', '',
+             'def masks (s : String) : String :=',
+             '  " ".intercalate ((s.splitOn " ").map fun w => toString (maskOf (preTm w.toList).1))', '']
+    for n in (8, 9, 10):
+        lines.append('#eval IO.println ("%d " ++ masks "%s")' % (n, ' '.join(prefix(t) for t in population(n))))
+    open(path, 'w').write('\n'.join(lines) + '\n')
+
+
+def pastar_parse(out_text):
+    """Lean output -> PASTAR file text (one line per N: N then the masks)."""
+    rows = [l.split() for l in out_text.splitlines() if l.strip() and l.split()[0] in ('8', '9', '10')]
+    assert [r[0] for r in rows] == ['8', '9', '10'], 'unexpected Lean output'
+    for r in rows: assert len(r) - 1 == len(population(int(r[0])))
+    return ('# Stage 517: P*A membership (SpineHole.pA, evaluated by Lean) of the H-rejected one-Y population, in\n'
+            '# population order; bit i of each mask = in P*A at GOOD[i] = %s. Generated by stage517_routecert.py pastar.\n'
+            % GOOD) + '\n'.join(' '.join(r) for r in rows) + '\n'
+
+
+def pastar_masks():
+    out = {}
+    for line in open(PASTAR):
+        if line.startswith('#') or not line.strip(): continue
+        r = line.split(); out[int(r[0])] = [int(x) for x in r[1:]]
+    return out
+
+
+def new_pairs(n):
+    """(sg, t) for H-rejected one-Y terms with n leaves NOT in P*A at sg, population order within each sg."""
+    P = population(n); M = pastar_masks()[n]
+    assert len(M) == len(P)
+    return [(sg, t) for i, sg in enumerate(GOOD) for t, m in zip(P, M) if not (m >> i) & 1]
 
 
 # ---------------- selection ----------------
@@ -360,23 +418,23 @@ def hv2fix_terms():
     return out
 
 
-def select():
-    """groups: name -> list of (sg, t, steps, beta); every certificate found by `find`."""
-    hv = hv2fix_terms(); groups = collections.OrderedDict()
+def cert(t, sg):
+    f = find(t, sg)
+    if f is None: raise RuntimeError('no certificate for %s at %d' % (show(t), sg))
+    return (sg, t, f[0], f[1])
 
-    def cert(t, sg):
-        f = find(t, sg)
-        if f is None: raise RuntimeError('no certificate for %s at %d' % (show(t), sg))
-        return (sg, t, f[0], f[1])
+
+def select():
+    """groups: name -> list of (sg, t, steps, beta); every certificate found by `find`.
+    hv8 / hv9: every hv2fix-only pair at N = 8 / 9 (all in P*A: regression data); hv10r: the 45 N = 10 hv2fix-only
+    pairs whose certificate uses reductions (all outside P*A); new8 / new9 / new10: EVERY H-rejected one-Y pair at
+    N = 8 / 9 / 10 that is not in P*A at its state (P*A table `stage517_pastar.txt`, re-checked by the kernel)."""
+    hv = hv2fix_terms(); groups = collections.OrderedDict()
     groups['hv8'] = [cert(t, sg) for sg in GOOD for t in hv[8]]
     groups['hv9'] = [cert(t, sg) for sg in GOOD for t in hv[9]]
     groups['hv10r'] = [c for c in (cert(t, sg) for sg in GOOD for t in hv[10]) if c[2]]
-    rng = random.Random(SEED); pop = []
     for n in (8, 9, 10):
-        P = population(n)
-        for sg in GOOD:
-            pop += [cert(t, sg) for t in rng.sample(P, SAMPLE)]
-    groups['pop'] = pop
+        groups['new%d' % n] = [cert(t, sg) for sg, t in new_pairs(n)]
     return groups
 
 
@@ -400,14 +458,16 @@ def lean_tok(k):
 
 
 def lean_entry(t, steps, beta):
-    return '(%s,\n    [%s],\n    [%s])' % (lean_tm(t), ', '.join(lean_path(p) for p in steps),
+    return '(%s, [%s], [%s])' % (lean_tm(t), ', '.join(lean_path(p) for p in steps),
                                          ', '.join(lean_tok(k) for k in beta))
 
 
 HEADER = '''-- generated by probes/stage517_routecert.py emit; do not edit by hand
 --! # Stage 517 certificates: %s
--- Flat final-hit certificates (t, ps, β) (R61 §2.4) checked by `TwinRoute.certsOK` with `decide +kernel`, chunked;
--- each chunk gives `XEFH0 σ t` for its terms (`TwinRoute.certsOK_sound`).
+-- Flat final-hit certificates (t, ps, β) (R61 §2.4), chunked, each chunk checked by `decide +kernel`:
+-- `certsNewOK σ L` (every certificate passes `certOK` and every term has one `Y`, is H-rejected and is not in P*A at
+-- σ: `TwinRoute.certsNewOK_sound`) or, for regression chunks of terms already in P*A, `certsPAOK σ L`
+-- (`TwinRoute.certsPAOK_sound`).
 -- %s
 import CombinatorCalculusPlayground.Universality.TwinRoute
 
@@ -417,44 +477,83 @@ namespace TwinRouteCerts
 
 open C45 (Tm)
 open SpineBottom (Tok)
-open TwinRoute (certsOK certsOK_sound)
+open TwinRoute (certsNewOK certsNewOK_sound certsPAOK certsPAOK_sound)
 open TwinRoute.Lit
 '''
 
 
-def emit_file(title, note, groups):
+def emit_file(title, note, groups, states=GOOD):
+    """groups: list of (name, mode, certs) with mode 'new' or 'pa'. Returns (text, [theorem names])."""
     out = [HEADER % (title, note)]
-    names = []
-    for gname, certs in groups:
-        for sg in GOOD:
+    oks = []
+    for gname, mode, certs in groups:
+        for sg in states:
             cs = [c for c in certs if c[0] == sg]
             for i in range(0, len(cs), CHUNK):
                 ch = cs[i:i + CHUNK]
                 nm = '%s_%d_%d' % (gname, sg, i // CHUNK)
-                names.append((nm, sg, len(ch)))
+                oks.append(nm + '_ok')
                 out.append('/-- %s at σ = %d, chunk %d (%d certificates). -/' % (gname, sg, i // CHUNK, len(ch)))
                 out.append('def %s : List (Tm × List (List Bool) × List Tok) := [\n  %s]\n' %
                            (nm, ',\n  '.join(lean_entry(c[1], c[2], c[3]) for c in ch)))
-                out.append('theorem %s_ok : certsOK %d %s = true := by decide +kernel\n' % (nm, sg, nm))
-                out.append('theorem %s_xefh0 : ∀ e ∈ %s, TwinFinalHit.XEFH0 %d e.1 := certsOK_sound %s_ok\n' %
-                           (nm, nm, sg, nm))
+                if mode == 'new':
+                    out.append('theorem %s_ok : certsNewOK %d %s = true := by decide +kernel\n' % (nm, sg, nm))
+                    out.append('theorem %s_sound : ∀ e ∈ %s, TwinFinalHit.XEFH0 %d e.1 ∧ C45.countY e.1 = 1 ∧\n'
+                               '    CertAut.Hacc (C45.back e.1) = false ∧ SpineHole.pA %d e.1 = false :=\n'
+                               '  certsNewOK_sound %s_ok\n' % (nm, nm, sg, sg, nm))
+                else:
+                    out.append('theorem %s_ok : certsPAOK %d %s = true := by decide +kernel\n' % (nm, sg, nm))
+                    out.append('theorem %s_sound : ∀ e ∈ %s, TwinFinalHit.XEFH0 %d e.1 ∧ SpineHole.pA %d e.1 = true :=\n'
+                               '  certsPAOK_sound %s_ok\n' % (nm, nm, sg, sg, nm))
     out.append('end TwinRouteCerts\n')
-    return '\n'.join(out), names
+    return '\n'.join(out), oks
+
+
+SPLIT10 = [('a', [22, 23, 24]), ('b', [25, 28, 29]), ('c', [30, 32, 33])]
 
 
 def files(groups=None):
     g = groups or select()
-    hv = [('hv8', g['hv8']), ('hv9', g['hv9']), ('hv10r', g['hv10r'])]
-    a, _ = emit_file('the hv2fix-only one-Y terms',
-                     'All 3 / 32 hv2fix-only terms at N = 8 / 9 at the nine good states (27 + 288 pairs) and the %d\n-- '
-                     'N = 10 pairs whose certificate uses reductions (R61 §2.5: those of the hv2fix route come after a `node` token).' % len(g['hv10r']), hv)
-    b, _ = emit_file('a population sample',
-                     'A seeded random sample (%d per N and state, seed %d) of the H-rejected one-Y terms with\n-- '
-                     'N = 8, 9, 10 leaves at each of the nine good states.' % (SAMPLE, SEED), [('pop', g['pop'])])
-    return {os.path.join(U, 'TwinRouteCertsHV.lean'): a, os.path.join(U, 'TwinRouteCertsPop.lean'): b}
+    out = {}; pins = []
+    n8, n9 = len(g['hv8']), len(g['hv9'])
+    text, oks = emit_file(
+        'the hv2fix-only one-Y terms',
+        'hv8 / hv9: all %d / %d hv2fix-only pairs at N = 8 / 9 at the nine good states. "hv2fix-only" is R59\'s C49 route\n'
+        '-- label, not a hardness mark: every one of these pairs is already in P*A (regression chunks, `certsPAOK`).\n'
+        '-- hv10r: the %d N = 10 hv2fix-only pairs whose certificate uses reductions (R61 §2.5; their interleaved hv2fix\n'
+        '-- routes reduce after a `node` token, the flat certificates reduce first); all outside P*A (`certsNewOK`).'
+        % (n8, n9, len(g['hv10r'])),
+        [('hv8', 'pa', g['hv8']), ('hv9', 'pa', g['hv9']), ('hv10r', 'new', g['hv10r'])])
+    out[os.path.join(U, 'TwinRouteCertsHV.lean')] = text; pins.append(('TwinRouteCertsHV', oks))
+    for n in (8, 9):
+        text, oks = emit_file('new pairs, N = %d' % n,
+                              'Every H-rejected one-Y term with %d leaves at every good state at which it is not in P*A (%d pairs).'
+                              % (n, len(g['new%d' % n])), [('new%d' % n, 'new', g['new%d' % n])])
+        out[os.path.join(U, 'TwinRouteCertsNew%d.lean' % n)] = text; pins.append(('TwinRouteCertsNew%d' % n, oks))
+    for suf, sts in SPLIT10:
+        cs = [c for c in g['new10'] if c[0] in sts]
+        text, oks = emit_file('new pairs, N = 10, states %s' % ', '.join(map(str, sts)),
+                              'Every H-rejected one-Y term with 10 leaves at the states %s at which it is not in P*A (%d pairs).'
+                              % (', '.join(map(str, sts)), len(cs)), [('new10', 'new', cs)], sts)
+        out[os.path.join(U, 'TwinRouteCertsNew10%s.lean' % suf)] = text; pins.append(('TwinRouteCertsNew10' + suf, oks))
+    pin = ['-- generated by probes/stage517_routecert.py emit; do not edit by hand',
+           '--! # Stage 517: axiom pins for every decide-checked certificate bundle (TwinRouteCerts*.lean)']
+    pin += ['import CombinatorCalculusPlayground.Universality.%s' % m for m, _ in pins]
+    for m, oks in pins:
+        pin.append('')
+        pin.append('-- %s' % m)
+        for o in oks:
+            pin.append("/-- info: 'TwinRouteCerts.%s' depends on axioms: [propext] -/" % o)
+            pin.append('#guard_msgs in #print axioms TwinRouteCerts.%s' % o)
+    out[os.path.join(U, 'TwinRouteCertsPins.lean')] = '\n'.join(pin) + '\n'
+    return out
 
 
 def main(argv):
+    if len(argv) == 3 and argv[1] == 'pastar-script':
+        pastar_script(argv[2]); return 0
+    if len(argv) == 3 and argv[1] == 'pastar-parse':
+        open(PASTAR, 'w').write(pastar_parse(open(argv[2]).read())); return 0
     if len(argv) != 2 or argv[1] not in ('emit', 'check'): print(USAGE); return 2
     g = select()
     cnt = collections.Counter()

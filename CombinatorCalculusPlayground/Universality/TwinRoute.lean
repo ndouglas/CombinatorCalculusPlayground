@@ -18,8 +18,12 @@
 -- * **Consumption** (`not_joinable_of_certOK`, `not_joinable_of_certOK_nfTwin1`): with `TwinPair.not_joinable_of_XEFH0`
 --   (under rh-SUF) or `TwinOmega.not_joinable_of_XEFH0_nfTwin1` (R56 twin pairs, no rh hypothesis), a certified
 --   one-`Y` context separates the two fillings. Instances: `TwinRouteCerts*.lean` (decide-checked certificates).
--- * **Non-vacuity** (`kappa_not_joinable_kCtx`): R57's κ (state 23) is separated by an H-rejected context outside P*A
---   (`kCtx_new`) whose certificate reduces after a `node` token (`kCtx_cert`).
+-- * **New instances** (`isNewAt`, `certsNewOK`, `certsNewOK_sound`): a bundle check that also records in the kernel that
+--   each certified term has one `Y`, is H-rejected and is not in P*A at `σ`; `certsPAOK` marks regression bundles of
+--   terms already in P*A.
+-- * **Non-vacuity** (`kappa_not_joinable_kCtx`): R57's κ (state 23) is separated by an H-rejected context that is not
+--   an instance of the P, Spine or P*A theorems (`kCtx_new`); its flat certificate (`kCtx_cert`) is six head
+--   reductions followed by `[node 1, nf]`.
 --
 -- What this does **not** do: C61 itself (every H-rejected one-hole context at a good state has a certificate) stays
 -- open; this file turns per-term certificates into kernel facts. Lemma F (flattening) is not needed: the emitted
@@ -345,6 +349,37 @@ theorem certsOK_sound {σ : Nat} {L : List (Tm × List (List Bool) × List Tok)}
   simp only [certsOK, List.all_eq_true] at h
   exact certOK_sound (h e he)
 
+/-- the certified term is a **new** one-`Y` instance at `σ`: exactly one `Y`, H-rejected, and not in P*A at `σ`
+(`SpineHole.pA σ t = false`; for `t = C45.emb C` this is `SpineHole.inPStarA σ C = false` by definition). -/
+def isNewAt (σ : Nat) (t : Tm) : Bool :=
+  C45.countY t == 1 && !CertAut.Hacc (C45.back t) && !SpineHole.pA σ t
+
+/-- a bundle of certificates for new instances: every entry passes and is new at `σ`. -/
+def certsNewOK (σ : Nat) (L : List (Tm × List (List Bool) × List Tok)) : Bool :=
+  L.all fun e => certOK σ e.1 e.2.1 e.2.2 && isNewAt σ e.1
+
+theorem certsNewOK_sound {σ : Nat} {L : List (Tm × List (List Bool) × List Tok)} (h : certsNewOK σ L = true) :
+    ∀ e ∈ L, XEFH0 σ e.1 ∧ C45.countY e.1 = 1 ∧ CertAut.Hacc (C45.back e.1) = false ∧
+      SpineHole.pA σ e.1 = false := by
+  intro e he
+  simp only [certsNewOK, List.all_eq_true] at h
+  have h1 := h e he
+  simp only [isNewAt, Bool.and_eq_true, Bool.not_eq_true'] at h1
+  exact ⟨certOK_sound h1.1, beq_iff_eq.mp h1.2.1.1, h1.2.1.2, h1.2.2⟩
+
+/-- a bundle of certificates for terms that are **already in P*A** at `σ` (regression data: for these, `XEFH0` was
+already derivable from `TwinFinalHit.pA_soundFH`). -/
+def certsPAOK (σ : Nat) (L : List (Tm × List (List Bool) × List Tok)) : Bool :=
+  L.all fun e => certOK σ e.1 e.2.1 e.2.2 && SpineHole.pA σ e.1
+
+theorem certsPAOK_sound {σ : Nat} {L : List (Tm × List (List Bool) × List Tok)} (h : certsPAOK σ L = true) :
+    ∀ e ∈ L, XEFH0 σ e.1 ∧ SpineHole.pA σ e.1 = true := by
+  intro e he
+  simp only [certsPAOK, List.all_eq_true] at h
+  have h1 := h e he
+  simp only [Bool.and_eq_true] at h1
+  exact ⟨certOK_sound h1.1, h1.2⟩
+
 -- ## 5. Consumption
 
 /-- **a certified context separates every twin pair under rh-SUF** [kernel]. -/
@@ -376,15 +411,26 @@ end Lit
 /-- `S (S S) S (S S) (S S □) S`: an H-rejected one-hole context (N = 10) of R59's hv2fix-only list. -/
 def kCtx : Ctx := .app (.app (.app (.app (.app .S (.app .S .S)) .S) (.app .S .S)) (.app (.app .S .S) .hole)) .S
 
-/-- its flat certificate at state 23 (six head reductions, then `node 1`, `nf`): a reduction after a `node` token. -/
+/-- its flat certificate at state 23: six reductions at the head of the term, then `[node 1, nf]`. (`kCtx` is one of
+R61's 45 N = 10 pairs whose interleaved hv2fix route reduces after a `node` token; the flat certificate performs all
+reductions first.) -/
 theorem kCtx_cert : certOK 23 (C45.emb kCtx) [[false, false], [false, false], [false], [false], [false], []]
     [.node 1, .nf] = true := by decide +kernel
 
-/-- `kCtx` is H-rejected and **not** in P*A at state 23, so no earlier kernel lemma separates fillings of it. -/
-theorem kCtx_new : CertAut.Hacc kCtx = false ∧ SpineHole.inPStarA 23 kCtx = false := by decide
+/-- `kCtx` is H-rejected and not an instance of the P, P (multi-hole), Spine or P*A (state 23) theorems. -/
+theorem kCtx_new : CertAut.Hacc kCtx = false ∧ C43P.inP kCtx = false ∧ C43P.inPM kCtx = false ∧
+    SpineHole.spineC kCtx = false ∧ SpineHole.inPStarA 23 kCtx = false := by decide
+
+/-- negative checks: the certificate with the wrong node height, or without its last reduction, is rejected. -/
+example : certOK 23 (C45.emb kCtx) [[false, false], [false, false], [false], [false], [false], []]
+    [.node 2, .nf] = false := by decide +kernel
+
+example : certOK 23 (C45.emb kCtx) [[false, false], [false, false], [false], [false], [false]]
+    [.node 1, .nf] = false := by decide +kernel
 
 /-- **κ is separated by `kCtx`** [kernel]: R57's irreducible R56 twin pair κ (state 23) has non-joinable fillings of
-a context outside L(H) ∪ P*A, via `certOK_sound` and `rhSuf_of_nfTwin1`. -/
+a context that is not an instance of the L(H), P, Spine or P*A theorems (`kCtx_new`), via `certOK_sound` and
+`rhSuf_of_nfTwin1`. -/
 theorem kappa_not_joinable_kCtx : ¬ Joinable (fill kCtx TwinKappa.κ₁) (fill kCtx TwinKappa.κ₂) := by
   have hst : st TwinKappa.κ₁ = 23 := by decide
   exact not_joinable_of_certOK_nfTwin1 TwinOmega.kappa_normal.1 TwinOmega.kappa_normal.2 (by decide)
