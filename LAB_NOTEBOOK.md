@@ -11125,3 +11125,29 @@ separation stands; `stage425_pairs16w40_4m.out`).
   was vacuous (no twin bucket for b ≤ 6) — now with the census pairs' sides (24 real twin buckets) and R60's α-space
   check (19,512 pairs, no coincidence); m4 twin-side checks on census pairs with ω = `S S`, `S (S S)`; m5 minimal
   open set restated in §108, §107's RhSuf caveat superseded for NfTwin1; m6 `lemmaD_twin` docstring side condition.
+
+## 2026-12-14 — Stage 516 (docs, R61): C59 split into class A / B; C62 registered; Lemma C (shape-free) and Lemma F; flat certificates for all N ≤ 10 term-state pairs
+
+- Recon `docs/rta97-r61-recon-2026-12-14.md`. C59 [paper, R61, reviewed once]: with G(c) = N(c x w), P(c) = Φ(G(c)),
+  Lemma A makes class A (G(c₁) = G(c₂)) always R56-reducible, so C59 ⇔ every class-B twin is R56-reducible. Census of
+  the 2,140 `S c S` pairs (c ≤ 19): 1,246 + 868 class A, 26 class B, all reducible by an activated c-internal
+  arity-1 twin (Prop. 1.4; H₁ / H₂ in 21 of them). `cls516.py`, untracked.
+- Constraints on an irreducible class-B twin: Lemmas W, NBS, R [paper, R61, reviewed once]; Lemma NBS⁺ (atom-containing
+  arguments; found by the reviewer, 827,654 random-strategy reducts, 0 violations); invariants (I1)–(I6).
+- Conditional-twin searches [measured]: 10 activation patterns, h ≤ 13 (laptop) and h ≤ 15 + 18 / 156 chunks of 16
+  (lefford, 32 workers): 0 irreducible; the bare-S patterns have 18 + 11 irreducible conditional twins, unusable by NBS
+  (0 of 113,257 activation contexts). Registered C62.
+- C61 [paper, R61, reviewed once]: Lemma C (tokens commute with filling in the soundness direction for every
+  `ClsFH0 σ` filler, no shape), correcting R60 §4 (shape only matters for the converse; §4(d) `IsSab` not needed);
+  Lemma F (flattening interleaved routes; σ realised by a K-free term). `flatcert.py` / `popcert.py`: flat certificates
+  for all 167,472 term-state pairs (N = 8–10, nine good states), sample fillers 1–6 per state, 0 failures; reviewer's
+  independent re-check (≤ 40 fillers per state) also 167,472 / 167,472.
+- Triage and next stages: 517 kernel `TwinRoute.lean` (replay, one-Y reading, Lemma C, `certOK_sound`, `decide`-checked
+  certificates); 518 C59 class-B activation analysis + c = 20 census with the A/B classifier and C62 at 16 leaves.
+  Notes §109.
+- Review: 0 critical, 3 major (MJ1 (I6) state 31 is the Big pair's — Small `S c S` is at 23 / 24 / 25 / 31 / 33; the ω
+  clause is syntactic and holds for both, recomputed on all 4,280 census sides; MJ2 (I3) restated for multi-hole
+  decompositions; MJ3 R61's Lemma P renamed Lemma F, R57's Lemma P keeps its name), 12 minor (example term, minimal vs
+  `coll.decomp` holes saved in `dec26.log`, Prop. 1.4 hedged, (I2) disjuncts, NBS⁺ and C62's rigid-entry omission,
+  cap rate 16.5 %, 156 chunks, checker independence, Lemma C for every v, Lemma F's hypothesis, `lemw.log` saved,
+  Lemma A's witness), all applied.
