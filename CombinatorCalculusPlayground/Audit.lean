@@ -80,6 +80,7 @@ import CombinatorCalculusPlayground.Universality.TwinBad
 import CombinatorCalculusPlayground.Universality.TwinFinalHit
 import CombinatorCalculusPlayground.Universality.TwinOmega
 import CombinatorCalculusPlayground.Universality.TwinTowers
+import CombinatorCalculusPlayground.Universality.TwinRoute
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -4505,3 +4506,11 @@ import CombinatorCalculusPlayground.Universality.TwinTowers
 #guard_msgs in #print axioms TwinTowers.Free.C58
 /-- info: 'TwinTowers.tower_mixed_not_nfTwin1' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinTowers.tower_mixed_not_nfTwin1
+
+-- Stage 517 (1): the flat route checker (`Universality/TwinRoute.lean`, R61 §2.4): replay of redex paths is an R₀
+-- reduction
+
+/-- info: 'TwinRoute.contractAt_step' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinRoute.contractAt_step
+/-- info: 'TwinRoute.replay_sound' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinRoute.replay_sound
