@@ -4647,6 +4647,12 @@ import CombinatorCalculusPlayground.Universality.TwinRouteH
 #guard_msgs in #print axioms TwinRouteH.extractPH_persist
 /-- info: 'TwinRouteH.extractG_persist' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinRouteH.extractG_persist
+/-- info: 'TwinRouteH.spineC_steps' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinRouteH.spineC_steps
+/-- info: 'TwinRouteH.extractH_persist_final' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRouteH.extractH_persist_final
+/-- info: 'TwinRouteH.XEFH0H.of_reduct' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRouteH.XEFH0H.of_reduct
 /-- info: 'TwinRouteH.Ex.t2_cert' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinRouteH.Ex.t2_cert
 /-- info: 'TwinRouteH.Ex.t2_separated' depends on axioms: [propext, Quot.sound] -/

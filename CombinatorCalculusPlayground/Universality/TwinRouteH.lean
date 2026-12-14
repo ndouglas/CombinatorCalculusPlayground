@@ -1077,6 +1077,35 @@ theorem extractPH_persist (hσ : ∀ i, σ i < 35) : ∀ (β : List Tok) {D E u 
       exact ⟨uE, by simp only [hw', h1], h2⟩
     · cases h
 
+/-- the right-spine leaf is an S-reduction invariant (`S a b c ⟶ a c (b c)` keeps `c`'s right spine at the bottom). -/
+theorem spineC_step {t u : GT α} (h : C45.GT.Step t u) : spineC u = spineC t := by
+  induction h with
+  | S_red _ _ _ => rfl
+  | appL _ _ => rfl
+  | appR _ ih => simp only [spineC, ih]
+
+theorem spineC_steps {t u : GT α} (h : C45.GT.Steps t u) : spineC u = spineC t := by
+  induction h with
+  | refl => rfl
+  | tail s _ ih => rw [ih, spineC_step s]
+
+/-- **certificates persist** [kernel]: a route read on `D` with a `c j`-ended result is read on every S-reduct `E` of
+`D` with a `c j`-ended result (σ-persistence + `spineC_steps`). So a certificate on some reduct gives one on the
+normal form, when it exists (R62 §3.3's "exact modulo σ-persistence"). -/
+theorem extractH_persist_final (hσ : ∀ i, σ i < 35) {β : List Tok} {D E u : GT α} {j : α}
+    (hs : C45.GT.Steps D E) (h : extractH σ β D = some u) (hj : spineC u = some j) :
+    ∃ uE, extractH σ β E = some uE ∧ spineC uE = some j := by
+  obtain ⟨uE, h1, h2⟩ := extractH_persist hσ β hs h
+  exact ⟨uE, h1, (spineC_steps h2).trans hj⟩
+
+/-- the exposure witness of a certificate on a reduct `D` can be moved to any further reduct `E` (in particular the
+normal form): the same route `β`, read on `E`, ends in the same constant. -/
+theorem XEFH0H.of_reduct (hσ : ∀ i, σ i < 35) {j : α} {t D E : GT α} {β : List Tok} {u : GT α}
+    (htD : C45.GT.Steps t D) (hDE : C45.GT.Steps D E) (h : extractH σ β D = some u) (hj : spineC u = some j) :
+    XEFH0H σ j t := by
+  obtain ⟨uE, h1, h2⟩ := extractH_persist_final hσ hDE h hj
+  exact ⟨E, uE, β, htD.trans hDE, h2, fun τ c => extractH_fill c β h1⟩
+
 end Persist
 
 /-- **σ-persistence, one-`Y` form** [kernel] (R62 §3.1): `TwinRoute`'s reading at a state `σ < 35` persists along
