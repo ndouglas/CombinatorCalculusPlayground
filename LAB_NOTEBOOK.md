@@ -11151,3 +11151,48 @@ separation stands; `stage425_pairs16w40_4m.out`).
   `coll.decomp` holes saved in `dec26.log`, Prop. 1.4 hedged, (I2) disjuncts, NBS⁺ and C62's rigid-entry omission,
   cap rate 16.5 %, 156 chunks, checker independence, Lemma C for every v, Lemma F's hypothesis, `lemw.log` saved,
   Lemma A's witness), all applied.
+
+## 2026-12-14 — Stage 517 (kernel): TwinRoute.lean — replay, one-Y reading, Lemma C, certOK_sound; decide-checked flat certificates; κ separated outside P*A
+
+- `Universality/TwinRoute.lean`: `contractAt` / `replay` / `replay_sound` (R₀ reduction); `headOkG`, `anchoredG`,
+  `nodeAtG`, `tokG`, `extractG` (R61 §2.1); **Lemma C** `tokG_fill` / `extractG_fill` for every `ClsFH0 σ` filler, no
+  shape (node case `nodeAt_fillG_of_sEnded`); `certOK`, **`certOK_sound : certOK σ t ps β = true → XEFH0 σ t`**,
+  `certsOK_sound`; consumption `not_joinable_of_certOK` (TwinPair + RhSuf) and `not_joinable_of_certOK_nfTwin1`.
+- Non-vacuity: `kappa_not_joinable_kCtx` — κ (state 23) separated by `S (S S) S (S S) (S S □) S`, H-rejected and not in
+  P*A (`kCtx_new`), certificate with six reductions then `[node 1, nf]`.
+- Certificates (`probes/stage517_routecert.py`, generated `TwinRouteCertsHV.lean` / `TwinRouteCertsPop.lean`, `decide
+  +kernel`, chunks of 40): 27 + 288 hv2fix-only pairs (N = 8 / 9), the 45 N = 10 pairs with reductions, 540 sampled
+  population pairs (20 per N ∈ {8, 9, 10} and good state); ≈ 2 s to build. Certificates coincide with R61's
+  `flatcert.find` on the 360 hv2fix-only pairs. Scratch: whole N = 8 population (9,288) checks in 19 s.
+- Test `probes/test_stage517_routecert.py` (13 tests: population / filler counts as R61, all certificates pass, mutations
+  fail, Lean files equal the emitter output). Axioms ⊆ [propext, Quot.sound], pinned. One `Classical.choice` leak
+  (a `simp` call in `headOk_fillG`) found by the pins and removed.
+- Per-term C61 evidence is now kernel fact for these 900 pairs; C61's universal content is untouched. Notes §110.
+
+## 2026-12-14 — Stage 517 (review MJ1, m1–m6): all 32,679 new pairs (H-rejected, outside P*A, N ≤ 10) decide-certified
+
+- Review: 0 critical, 1 major, 6 minor; soundness and `kappa_not_joinable_kCtx` confirmed (independent re-check 900 /
+  900). **MJ1**: 776 of the first 900 certified pairs were already in P*A (all 315 hv2fix-only N = 8 / 9 pairs; 461 of
+  the 540 sampled), only 124 new (45 hv10r + 79 sampled).
+- Fix: P*A membership of the whole population evaluated by Lean (`SpineHole.pA`, `probes/stage517_pastar.txt`); new
+  bundle check `certsNewOK` (certificate + one Y + H-rejected + not in P*A, all by `decide +kernel`,
+  `certsNewOK_sound`); regression bundles `certsPAOK` for the hv2fix-only N = 8 / 9 pairs (all in P*A). Emitted
+  **every** new pair: 1,029 / 5,495 / 26,155 at N = 8 / 9 / 10 (per good state 3,600–3,641; 32,679 total), files
+  `TwinRouteCertsNew8/9/10{a,b,c}.lean`; the 540-pair sample file is gone. Build ≈ 110 s wall for the certificate
+  files (N = 10 files ≈ 110 s / 2.35 GB each).
+- m1 flat-certificate wording (reductions first, at the head); m2 `kCtx_new` extended (`inP`, `inPM`, `spineC` false
+  too) and the claim reduced to "not an instance of the L(H), P, Spine, P*A theorems"; m3 STATUS: no rh hypothesis only
+  for NfTwin1 pairs; m4 pins for `kCtx_cert`, `rh_fillG_of_sEnded`, `nodeAtG_ySpine`, the bundle soundness lemmas and,
+  in the generated `TwinRouteCertsPins.lean`, all 376 bundle theorems; m5 newness in the kernel (as MJ1); m6 two
+  negative `example`s in `TwinRoute.lean` (wrong node height, dropped last step: `certOK … = false`), Python mutants
+  (9,560 rejected, never `fill_mismatch`, 160 node-height mutants are themselves valid) and a liveness test of the
+  filling comparison (a filler outside `ClsFH0 σ` trips it). Notes §110 rewritten.
+
+## 2026-12-14 — Stage 517 (re-review n1, n2)
+
+- n1: completeness ("every H-rejected one-Y pair outside P*A at N ≤ 10 has a certificate") labelled [Python enumeration
+  + Lean `#eval` census] in STATUS, notes §110 and here (the fix-round entry above overstated it); only per-listed-pair
+  facts are [kernel].
+- n2: `isNewAt` also checks `emb (back t) == t` (no `Z`), and `certsNewOK_sound` now states, per entry,
+  `XEFH0 σ t ∧ emb (back t) = t ∧ countY t = 1 ∧ Hacc (back t) = false ∧ inPStarA σ (back t) = false`, tying newness to
+  the context `back t`.
