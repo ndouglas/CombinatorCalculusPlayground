@@ -87,6 +87,7 @@ import CombinatorCalculusPlayground.Universality.TwinRouteCertsNew9
 import CombinatorCalculusPlayground.Universality.TwinRouteCertsNew10a
 import CombinatorCalculusPlayground.Universality.TwinRouteCertsNew10b
 import CombinatorCalculusPlayground.Universality.TwinRouteCertsNew10c
+import CombinatorCalculusPlayground.Universality.TwinRouteH
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -4579,3 +4580,78 @@ import CombinatorCalculusPlayground.Universality.TwinRouteCertsNew10c
 #guard_msgs in #print axioms TwinRouteCerts.new9_28_0_sound
 /-- info: 'TwinRouteCerts.new10_33_0_sound' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinRouteCerts.new10_33_0_sound
+
+-- Stage 519: the heterogeneous route (`Universality/TwinRouteH.lean`, R62 §3.1): terms over several inert constants
+-- (`GT α`), state map σ and filler map τ. Lemma C^H (`tokH_fill`/`extractH_fill`), uniform agreement with TwinRoute,
+-- `certOKH_sound` (exposure at the final constant j), Lemma S^H, Lemma P^H (node and route form α⁺_τ), and
+-- σ-persistence (`extractH_persist`, `extractG_persist`; R62's open item, proved), with non-vacuity instances.
+/-- info: 'TwinRouteH.st_fillH' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinRouteH.st_fillH
+/-- info: 'TwinRouteH.ClsH.st_fill' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinRouteH.ClsH.st_fill
+/-- info: 'TwinRouteH.fillH_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinRouteH.fillH_steps
+/-- info: 'TwinRouteH.tokH_uniform' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinRouteH.tokH_uniform
+/-- info: 'TwinRouteH.extractH_uniform' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinRouteH.extractH_uniform
+/-- info: 'TwinRouteH.replayH_eq' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinRouteH.replayH_eq
+/-- info: 'TwinRouteH.nodeAt_fillH_of_sEnded' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinRouteH.nodeAt_fillH_of_sEnded
+/-- info: 'TwinRouteH.headOk_fillH' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRouteH.headOk_fillH
+/-- info: 'TwinRouteH.anchored_fillH' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRouteH.anchored_fillH
+/-- info: 'TwinRouteH.tokH_fill' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRouteH.tokH_fill
+/-- info: 'TwinRouteH.extractH_fill' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRouteH.extractH_fill
+/-- info: 'TwinRouteH.replayH_sound' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinRouteH.replayH_sound
+/-- info: 'TwinRouteH.certOKH_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRouteH.certOKH_sound
+/-- info: 'TwinRouteH.nodeAt_fillH' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRouteH.nodeAt_fillH
+/-- info: 'TwinRouteH.not_joinable_of_XEFH0H' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRouteH.not_joinable_of_XEFH0H
+/-- info: 'TwinRouteH.not_joinable_of_certOKH' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRouteH.not_joinable_of_certOKH
+/-- info: 'TwinRouteH.not_joinable_of_certOKH_twin' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRouteH.not_joinable_of_certOKH_twin
+/-- info: 'TwinRouteH.nodeAt_fillH_cEnded' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinRouteH.nodeAt_fillH_cEnded
+/-- info: 'TwinRouteH.tokNode_fillH_cEnded' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRouteH.tokNode_fillH_cEnded
+/-- info: 'TwinRouteH.tokPH_fill' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRouteH.tokPH_fill
+/-- info: 'TwinRouteH.extractPH_fill' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRouteH.extractPH_fill
+/-- info: 'TwinRouteH.stH_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRouteH.stH_step
+/-- info: 'TwinRouteH.stH_steps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRouteH.stH_steps
+/-- info: 'TwinRouteH.anchoredH_steps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRouteH.anchoredH_steps
+/-- info: 'TwinRouteH.nodeAtH_persist' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRouteH.nodeAtH_persist
+/-- info: 'TwinRouteH.noHnf_app_persistH' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRouteH.noHnf_app_persistH
+/-- info: 'TwinRouteH.tokH_persist' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRouteH.tokH_persist
+/-- info: 'TwinRouteH.extractH_persist' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRouteH.extractH_persist
+/-- info: 'TwinRouteH.tokPH_persist' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRouteH.tokPH_persist
+/-- info: 'TwinRouteH.extractPH_persist' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRouteH.extractPH_persist
+/-- info: 'TwinRouteH.extractG_persist' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRouteH.extractG_persist
+/-- info: 'TwinRouteH.Ex.t2_cert' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinRouteH.Ex.t2_cert
+/-- info: 'TwinRouteH.Ex.t2_separated' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRouteH.Ex.t2_separated
+/-- info: 'TwinRouteH.Ex.pH_example' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRouteH.Ex.pH_example
+/-- info: 'TwinRouteH.Ex.dP_persist' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRouteH.Ex.dP_persist
