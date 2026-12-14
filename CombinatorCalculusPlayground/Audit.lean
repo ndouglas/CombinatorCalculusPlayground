@@ -4514,3 +4514,16 @@ import CombinatorCalculusPlayground.Universality.TwinRoute
 #guard_msgs in #print axioms TwinRoute.contractAt_step
 /-- info: 'TwinRoute.replay_sound' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinRoute.replay_sound
+
+-- Stage 517 (2): the one-Y reading and Lemma C (R61 §2.2, soundness direction, shape-free: every ClsFH0 filler)
+
+/-- info: 'TwinRoute.nodeAt_fillG_of_sEnded' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinRoute.nodeAt_fillG_of_sEnded
+/-- info: 'TwinRoute.headOk_fillG' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRoute.headOk_fillG
+/-- info: 'TwinRoute.anchored_fillG' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRoute.anchored_fillG
+/-- info: 'TwinRoute.tokG_fill' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRoute.tokG_fill
+/-- info: 'TwinRoute.extractG_fill' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinRoute.extractG_fill

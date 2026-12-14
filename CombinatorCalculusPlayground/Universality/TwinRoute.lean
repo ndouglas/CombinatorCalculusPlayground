@@ -93,4 +93,221 @@ theorem replay_sound : ∀ (ps : List (List Bool)) {t D : Tm}, replay ps t = som
       exact .tail (contractAt_step p hu) (replay_sound ps h)
     · cases h
 
+-- ## 2. The one-`Y` reading
+
+/-- `headOk` with every constant read as an anchored leaf of state `σ` that is not `S` (R61 §2.1). -/
+def headOkG (σ : Nat) : Tm → Bool
+  | .S => true
+  | .c _ => false
+  | .app .S _ => true
+  | .app (.c b) u => stG σ (.app (.c b) u) == 34
+  | .app (.app a b) u => stG σ (.app (.app a b) u) == 34
+
+/-- `anchored` in the one-`Y` reading (a constant leaf counts as anchored). -/
+def anchoredG (σ : Nat) : Tm → Bool
+  | .S => true
+  | .c _ => true
+  | .app f x => headOkG σ f && anchoredG σ x
+
+/-- right-spine height. -/
+def rhG : Tm → Nat
+  | .app _ x => rhG x + 1
+  | _ => 0
+
+/-- the right-spine node of height `j` (`SpineBottom.nodeAt` on `Tm`). -/
+def nodeAtG (j : Nat) : Tm → Option Tm
+  | .app f x => if rhG x + 1 = j then some (.app f x) else nodeAtG j x
+  | t => if j = 0 then some t else none
+
+/-- the `node j` token: an S-ended, anchored right-spine node. -/
+def tokNodeG (σ : Nat) (j : Nat) (v : Tm) : Option Tm :=
+  match nodeAtG j v with
+  | some n => if (!ySpine n && anchoredG σ n) = true then some n else none
+  | none => none
+
+def tokS1G : Tm → Option Tm
+  | .app (.app .S u) _ => some u
+  | _ => none
+
+def tokS2G : Tm → Option Tm
+  | .app (.app .S _) c => some c
+  | _ => none
+
+def tokScG : Tm → Option Tm
+  | .app .S c => some c
+  | _ => none
+
+def tokNfG (σ : Nat) : Tm → Option Tm
+  | .app P _ => if stG σ P = 34 then some P else none
+  | _ => none
+
+def tokNaG (σ : Nat) : Tm → Option Tm
+  | .app P c => if stG σ P = 34 then some c else none
+  | _ => none
+
+/-- a token in the one-`Y` reading at state `σ`. -/
+def tokG (σ : Nat) : Tok → Tm → Option Tm
+  | .node j => tokNodeG σ j
+  | .s1 => tokS1G
+  | .s2 => tokS2G
+  | .sc => tokScG
+  | .nf => tokNfG σ
+  | .na => tokNaG σ
+
+/-- a token list in the one-`Y` reading. -/
+def extractG (σ : Nat) : List Tok → Tm → Option Tm
+  | [], t => some t
+  | k :: A, t =>
+    match tokG σ k t with
+    | some u => extractG σ A u
+    | none => none
+
+-- ## 3. Lemma C
+
+/-- an S-ended term keeps its right-spine height under filling. -/
+theorem rh_fillG_of_sEnded {τ : Term} : ∀ {v : Tm}, ySpine v = false → rh (fillG τ v) = rhG v
+  | .S, _ => rfl
+  | .c _, h => by simp [ySpine] at h
+  | .app _ x, h => by
+    simp only [ySpine] at h
+    simp only [fillG, rh, rhG, rh_fillG_of_sEnded (v := x) h]
+
+/-- **the S-ended node lemma** [kernel]: on an S-ended term, `nodeAt` commutes with filling (the companion of
+`TwinFinalHit.nodeAt_fillG`, which treats `Y`-ended terms below the filler's height). -/
+theorem nodeAt_fillG_of_sEnded {τ : Term} {j : Nat} : ∀ {v n : Tm}, ySpine v = false → nodeAtG j v = some n →
+    nodeAt j (fillG τ v) = some (fillG τ n)
+  | .S, n, _, h => by
+    simp only [nodeAtG] at h
+    split at h
+    · rename_i hj; simp only [Option.some.injEq] at h; subst h; simp [fillG, nodeAt, hj]
+    · cases h
+  | .c _, _, hs, _ => by simp [ySpine] at hs
+  | .app f x, n, hs, h => by
+    simp only [ySpine] at hs
+    simp only [nodeAtG] at h
+    simp only [fillG, nodeAt, rh_fillG_of_sEnded (τ := τ) hs]
+    split at h
+    · rename_i hj; simp only [Option.some.injEq] at h; subst h; simp [hj, fillG]
+    · rename_i hj; simp only [hj, if_false]; exact nodeAt_fillG_of_sEnded hs h
+
+/-- a right-spine node has the same right-spine leaf. -/
+theorem nodeAtG_ySpine {j : Nat} : ∀ {v n : Tm}, nodeAtG j v = some n → ySpine n = ySpine v
+  | .S, n, h => by
+    simp only [nodeAtG] at h
+    split at h
+    · simp only [Option.some.injEq] at h; subst h; rfl
+    · cases h
+  | .c _, n, h => by
+    simp only [nodeAtG] at h
+    split at h
+    · simp only [Option.some.injEq] at h; subst h; rfl
+    · cases h
+  | .app f x, n, h => by
+    simp only [nodeAtG] at h
+    split at h
+    · simp only [Option.some.injEq] at h; subst h; rfl
+    · simp only [ySpine]; exact nodeAtG_ySpine h
+
+theorem headOk_fillG {σ : Nat} {τ : Term} (c : ClsFH0 σ τ) : ∀ {f : Tm}, headOkG σ f = true →
+    headOk (fillG τ f) = true
+  | .S, _ => rfl
+  | .c _, h => by simp [headOkG] at h
+  | .app .S _, _ => rfl
+  | .app (.c b) u, h => by
+    have h' : stG σ (.app (.c b) u) = 34 := by
+      simp only [headOkG] at h; exact beq_iff_eq.mp h
+    have e : st (fillG τ (.app (.c b) u)) = 34 := by rw [st_fillG, c.hst, h']
+    have hk := c.kf
+    simp only [fillG] at e ⊢
+    cases τ with
+    | S => rfl
+    | K => cases hk
+    | app a b' => simp only [headOk, e]; rfl
+  | .app (.app a b) u, h => by
+    have h' : stG σ (.app (.app a b) u) = 34 := by
+      simp only [headOkG] at h; exact beq_iff_eq.mp h
+    have e : st (fillG τ (.app (.app a b) u)) = 34 := by rw [st_fillG, c.hst, h']
+    simp only [fillG] at e ⊢
+    simp only [headOk, e]; rfl
+
+theorem anchored_fillG {σ : Nat} {τ : Term} (c : ClsFH0 σ τ) : ∀ {n : Tm}, ySpine n = false →
+    anchoredG σ n = true → anchored (fillG τ n) = true
+  | .S, _, _ => rfl
+  | .c _, hs, _ => by simp [ySpine] at hs
+  | .app f x, hs, h => by
+    simp only [ySpine] at hs
+    simp only [anchoredG, Bool.and_eq_true] at h
+    simp only [fillG, anchored, headOk_fillG c h.1, anchored_fillG c hs h.2, Bool.and_self]
+
+/-- **Lemma C** [kernel] (R61 §2.2, soundness direction, shape-free): for every filler of `ClsFH0 σ` and every term
+`v`, a token read in the one-`Y` reading is read on the filling, with the filled result. -/
+theorem tokG_fill {σ : Nat} {τ : Term} (c : ClsFH0 σ τ) :
+    ∀ (k : Tok) {v u : Tm}, tokG σ k v = some u → SpineBottom.tok k (fillG τ v) = some (fillG τ u)
+  | .node j, v, u, h => by
+    simp only [tokG, tokNodeG] at h
+    split at h
+    · rename_i n hn
+      split at h
+      · rename_i hc
+        simp only [Option.some.injEq] at h; subst h
+        simp only [Bool.and_eq_true, Bool.not_eq_true'] at hc
+        have hv : ySpine v = false := by
+          cases e : ySpine v
+          · rfl
+          · exfalso
+            have := nodeAtG_ySpine hn
+            rw [e] at this; rw [this] at hc; exact Bool.noConfusion hc.1
+        simp only [SpineBottom.tok, SpineBottom.tokNode, nodeAt_fillG_of_sEnded hv hn,
+          anchored_fillG c hc.1 hc.2, if_true]
+      · cases h
+    · cases h
+  | .s1, v, u, h => by
+    match v, h with
+    | .app (.app .S _) _, h =>
+      simp only [tokG, tokS1G, Option.some.injEq] at h; subst h
+      simp only [fillG, SpineBottom.tok, SpineBottom.tokS1]
+  | .s2, v, u, h => by
+    match v, h with
+    | .app (.app .S _) _, h =>
+      simp only [tokG, tokS2G, Option.some.injEq] at h; subst h
+      simp only [fillG, SpineBottom.tok, SpineBottom.tokS2]
+  | .sc, v, u, h => by
+    match v, h with
+    | .app .S _, h =>
+      simp only [tokG, tokScG, Option.some.injEq] at h; subst h
+      simp only [fillG, SpineBottom.tok, SpineBottom.tokSc]
+  | .nf, v, u, h => by
+    match v, h with
+    | .app P _, h =>
+      simp only [tokG, tokNfG] at h
+      split at h
+      · rename_i hP
+        simp only [Option.some.injEq] at h; subst h
+        have e : st (fillG τ P) = 34 := by rw [st_fillG, c.hst, hP]
+        simp only [fillG, SpineBottom.tok, SpineBottom.tokNf, e, if_true]
+      · cases h
+  | .na, v, u, h => by
+    match v, h with
+    | .app P _, h =>
+      simp only [tokG, tokNaG] at h
+      split at h
+      · rename_i hP
+        simp only [Option.some.injEq] at h; subst h
+        have e : st (fillG τ P) = 34 := by rw [st_fillG, c.hst, hP]
+        simp only [fillG, SpineBottom.tok, SpineBottom.tokNa, e, if_true]
+      · cases h
+
+/-- **Lemma C, token lists** [kernel]. -/
+theorem extractG_fill {σ : Nat} {τ : Term} (c : ClsFH0 σ τ) :
+    ∀ (β : List Tok) {v u : Tm}, extractG σ β v = some u → extract β (fillG τ v) = some (fillG τ u)
+  | [], v, u, h => by
+    simp only [extractG, Option.some.injEq] at h; subst h; rfl
+  | k :: β, v, u, h => by
+    simp only [extractG] at h
+    split at h
+    · rename_i w hw
+      simp only [extract, tokG_fill c k hw]
+      exact extractG_fill c β h
+    · cases h
+
 end TwinRoute
