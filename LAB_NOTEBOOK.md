@@ -11196,3 +11196,28 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - n2: `isNewAt` also checks `emb (back t) == t` (no `Z`), and `certsNewOK_sound` now states, per entry,
   `XEFH0 σ t ∧ emb (back t) = t ∧ countY t = 1 ∧ Hacc (back t) = false ∧ inPStarA σ (back t) = false`, tying newness to
   the context `back t`.
+
+## 2026-12-14 — Stage 518 (docs, R62): C59 by descent (Theorem D, C63); census c = 20; heterogeneous Lemma C / P; σ-persistence named
+
+- Recon `docs/rta97-r62-recon-2026-12-14.md`. C59 [paper, R62, reviewed once]: Lemma K (normal forms of filled inert
+  contexts are bottom-up spine evaluations; no cancellation between outermost occurrences), the descent from
+  (c₁, c₂; x, `S x`) with twin / S1 / S2 leaves, Lemma NBS⁺_𝒫 (patterns x-containing, x-saturated), Theorem D
+  (reducible ⇔ no S1 leaf and S2 leaves decomposable; essentially R61-review MJ2's cover criterion), Lemma S1₀.
+  Registered C63 (every descent leaf a twin leaf; ⇒ C59) and C62′ (C62 over all of 𝒫; C62 unchanged).
+- Searches [checked in Python / measured]: descent on all 2,140 pairs ≤ 19 and the 56 class-B pairs at 20, twin
+  leaves only; slices at 21–22 leaves (6,994,608 terms): 1,708 new pairs, all class A1. Census c = 20 on lefford
+  (18,199,284 terms, 18.3 % capped): 3,632 new pairs, 56 class B, all reducible by one c-internal arity-1 twin.
+- MH [paper, R62, reviewed once]: Lemma C^H and Lemma P^H (53.6 M Python tests, 0 failures); two-hole heterogeneous
+  certificates ≤ 9 leaves 99.84 %; 184 H-rejected placements outside P_Z ([Lean `#eval`]) without certificates at
+  18–63 of 81 maps (head-hole normal forms). Notes §111.
+- Review: 0 critical, 3 major, 10 minor, 4 nits. **MJ1**: applied-hole elimination holds only for twins of arity
+  ≤ m_j (m_j = 1 / 2 / 3 in 148 / 30 / 4 of 182); the 1,376 derived contexts came from 172 contexts built from C, the
+  12 NF-only contexts re-run (`nfhole.py`, 96 D's); 992 of 1,472 D's uncertified (all 736 κ-inserted), reported as
+  open C61 instances. **MJ2**: "Lemma P complete on paper" withdrawn; Lemma P conditional on σ-persistence (named open
+  item); §3.3's exactness modulo it. **MJ3**: "S2 is κ's mechanism" withdrawn (P1's reducible pair gives the same S2
+  verdict; κ is a twin); both-children-differ S2 never exercised (0 / 195 two-hole nodes), self-nested form
+  non-vacuous (84 nodes). Minor / nits: every S1 leaf fatal; Theorem D's content placed; C63's spine choice fixed;
+  Corollary K vs Lemma K checks (`lemk.py` ≤ 3 leaves, 420 capped unresolved); desc_le19 capped 1, `ok` at depth 2 on
+  re-run (`cap1.log`); class A by rnf hash; 182 vs 184; Lean `#eval` re-run (184 × (false, false), `rows.lean` /
+  `rows_eval.out` saved); C62′; ordered placements; `lemch.py` invocation; D built from C; 28 capped-root class-A
+  descents. All applied (report §7).
