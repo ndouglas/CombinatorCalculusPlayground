@@ -99,3 +99,4 @@ import CombinatorCalculusPlayground.Universality.TwinEQ
 import CombinatorCalculusPlayground.Universality.AddressAC
 import CombinatorCalculusPlayground.Universality.TwinBad
 import CombinatorCalculusPlayground.Universality.TwinFinalHit
+import CombinatorCalculusPlayground.Universality.TwinOmega
