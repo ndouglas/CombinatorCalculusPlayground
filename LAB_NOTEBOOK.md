@@ -11151,3 +11151,20 @@ separation stands; `stage425_pairs16w40_4m.out`).
   `coll.decomp` holes saved in `dec26.log`, Prop. 1.4 hedged, (I2) disjuncts, NBS⁺ and C62's rigid-entry omission,
   cap rate 16.5 %, 156 chunks, checker independence, Lemma C for every v, Lemma F's hypothesis, `lemw.log` saved,
   Lemma A's witness), all applied.
+
+## 2026-12-14 — Stage 517 (kernel): TwinRoute.lean — replay, one-Y reading, Lemma C, certOK_sound; decide-checked flat certificates; κ separated outside P*A
+
+- `Universality/TwinRoute.lean`: `contractAt` / `replay` / `replay_sound` (R₀ reduction); `headOkG`, `anchoredG`,
+  `nodeAtG`, `tokG`, `extractG` (R61 §2.1); **Lemma C** `tokG_fill` / `extractG_fill` for every `ClsFH0 σ` filler, no
+  shape (node case `nodeAt_fillG_of_sEnded`); `certOK`, **`certOK_sound : certOK σ t ps β = true → XEFH0 σ t`**,
+  `certsOK_sound`; consumption `not_joinable_of_certOK` (TwinPair + RhSuf) and `not_joinable_of_certOK_nfTwin1`.
+- Non-vacuity: `kappa_not_joinable_kCtx` — κ (state 23) separated by `S (S S) S (S S) (S S □) S`, H-rejected and not in
+  P*A (`kCtx_new`), certificate with six reductions then `[node 1, nf]`.
+- Certificates (`probes/stage517_routecert.py`, generated `TwinRouteCertsHV.lean` / `TwinRouteCertsPop.lean`, `decide
+  +kernel`, chunks of 40): 27 + 288 hv2fix-only pairs (N = 8 / 9), the 45 N = 10 pairs with reductions, 540 sampled
+  population pairs (20 per N ∈ {8, 9, 10} and good state); ≈ 2 s to build. Certificates coincide with R61's
+  `flatcert.find` on the 360 hv2fix-only pairs. Scratch: whole N = 8 population (9,288) checks in 19 s.
+- Test `probes/test_stage517_routecert.py` (13 tests: population / filler counts as R61, all certificates pass, mutations
+  fail, Lean files equal the emitter output). Axioms ⊆ [propext, Quot.sound], pinned. One `Classical.choice` leak
+  (a `simp` call in `headOk_fillG`) found by the pins and removed.
+- Per-term C61 evidence is now kernel fact for these 900 pairs; C61's universal content is untouched. Notes §110.
