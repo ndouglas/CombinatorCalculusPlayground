@@ -748,4 +748,344 @@ theorem extractPH_fill {σ : α → Nat} {τ : α → Term} (c : ClsH σ τ) :
       exact extractPH_fill c β h
     · cases h
 
+-- ## 8. σ-persistence (R62 §3.1's open item)
+
+section Persist
+
+variable {σ : α → Nat}
+
+theorem stH_lt (hσ : ∀ i, σ i < 35) : ∀ t : GT α, stH σ t < 35
+  | .S => by show (0 : Nat) < 35; decide
+  | .c i => hσ i
+  | .app _ _ => HnfAut.d_lt _ _
+
+/-- **`stH σ` is a reduction invariant** [kernel] (constants inert; `HnfAut.model`). -/
+theorem stH_step (hσ : ∀ i, σ i < 35) {t u : GT α} (h : C45.GT.Step t u) : stH σ u = stH σ t := by
+  induction h with
+  | S_red a b c =>
+    simp only [stH]
+    exact (HnfAut.model _ _ _ (stH_lt hσ a) (stH_lt hσ b) (stH_lt hσ c)).symm
+  | appL _ ih => simp only [stH, ih]
+  | appR _ ih => simp only [stH, ih]
+
+theorem stH_steps (hσ : ∀ i, σ i < 35) {t u : GT α} (h : C45.GT.Steps t u) : stH σ u = stH σ t := by
+  induction h with
+  | refl => rfl
+  | tail s _ ih => rw [ih, stH_step hσ s]
+
+/-- `S a b` is never in state 34 (BEKW (C1), `hnf2`). -/
+theorem stH_S2_ne (hσ : ∀ i, σ i < 35) (a b : GT α) : stH σ (.app (.app .S a) b) ≠ 34 := by
+  simp only [stH]; exact HnfAut.hnf2 _ _ (stH_lt hσ a) (stH_lt hσ b)
+
+theorem step_app_shape {t u : GT α} (h : C45.GT.Step t u) : ∃ f x, u = .app f x := by
+  cases h <;> exact ⟨_, _, rfl⟩
+
+theorem headOkH_of_st {f x : GT α} (h : stH σ (.app f x) = 34) : headOkH σ (.app f x) = true := by
+  match f, h with
+  | .S, _ => rfl
+  | .c _, h => simp only [headOkH, h]; rfl
+  | .app _ _, h => simp only [headOkH, h]; rfl
+
+/-- inert heads stay inert (heterogeneous reading). -/
+theorem headOkH_step (hσ : ∀ i, σ i < 35) {f f' : GT α} (hh : headOkH σ f = true) (h : C45.GT.Step f f') :
+    headOkH σ f' = true := by
+  obtain ⟨g, y, rfl⟩ := step_app_shape h
+  have key : stH σ f = 34 → headOkH σ (.app g y) = true := fun e =>
+    headOkH_of_st (by rw [stH_step hσ h]; exact e)
+  match f, hh, h with
+  | .S, _, h => cases h
+  | .c _, hh, _ => simp [headOkH] at hh
+  | .app .S _, _, h =>
+    cases h with
+    | appL s => cases s
+    | appR _ => rfl
+  | .app (.c _) _, hh, _ => exact key (by simp only [headOkH] at hh; exact beq_iff_eq.mp hh)
+  | .app (.app _ _) _, hh, _ => exact key (by simp only [headOkH] at hh; exact beq_iff_eq.mp hh)
+
+/-- **anchored terms are stable, heterogeneous reading** [kernel]: one S-step of an anchored term gives an anchored
+term with the same right-spine height and the same right-spine leaf. -/
+theorem anchoredH_step (hσ : ∀ i, σ i < 35) {t t' : GT α} (ha : anchoredH σ t = true) (h : C45.GT.Step t t') :
+    anchoredH σ t' = true ∧ rhH t' = rhH t ∧ spineC t' = spineC t := by
+  induction h with
+  | S_red a b x =>
+    exfalso
+    simp only [anchoredH, headOkH, Bool.and_eq_true, beq_iff_eq] at ha
+    exact stH_S2_ne hσ a b ha.1
+  | appL s _ =>
+    simp only [anchoredH, Bool.and_eq_true] at ha ⊢
+    exact ⟨⟨headOkH_step hσ ha.1 s, ha.2⟩, rfl, rfl⟩
+  | appR _ ih =>
+    simp only [anchoredH, Bool.and_eq_true] at ha ⊢
+    obtain ⟨h3, h4, h5⟩ := ih ha.2
+    exact ⟨⟨ha.1, h3⟩, by simp only [rhH, h4], by simp only [spineC, h5]⟩
+
+theorem anchoredH_steps (hσ : ∀ i, σ i < 35) {t t' : GT α} (ha : anchoredH σ t = true)
+    (h : C45.GT.Steps t t') : anchoredH σ t' = true ∧ rhH t' = rhH t ∧ spineC t' = spineC t := by
+  induction h with
+  | refl => exact ⟨ha, rfl, rfl⟩
+  | tail s _ ih =>
+    obtain ⟨h1, h2, h3⟩ := anchoredH_step hσ ha s
+    obtain ⟨h4, h5, h6⟩ := ih h1
+    exact ⟨h4, h5.trans h2, h6.trans h3⟩
+
+theorem ySpineH_eq : ∀ t : GT α, ySpineH t = (spineC t).isSome
+  | .S => rfl
+  | .c _ => rfl
+  | .app _ x => by simp only [ySpineH, spineC, ySpineH_eq x]
+
+theorem nodeAtH_le : ∀ {j : Nat} {t n : GT α}, nodeAtH j t = some n → j ≤ rhH t
+  | j, .app f x, n, h => by
+    simp only [nodeAtH] at h
+    split at h
+    · simp only [rhH]; omega
+    · have := nodeAtH_le h; simp only [rhH]; omega
+  | j, .S, n, h => by
+    simp only [nodeAtH] at h; split at h
+    · simp only [rhH]; omega
+    · cases h
+  | j, .c _, n, h => by
+    simp only [nodeAtH] at h; split at h
+    · simp only [rhH]; omega
+    · cases h
+
+theorem nodeAtH_self : ∀ t : GT α, nodeAtH (rhH t) t = some t
+  | .app f x => by simp [nodeAtH, rhH]
+  | .S => by simp [nodeAtH, rhH]
+  | .c _ => by simp [nodeAtH, rhH]
+
+theorem nodeAtH_eq_self : ∀ {j : Nat} {t n : GT α}, nodeAtH j t = some n → j = rhH t → n = t
+  | j, .app f x, n, h, hj => by
+    simp only [nodeAtH] at h
+    simp only [rhH] at hj
+    rw [if_pos hj.symm] at h
+    exact (Option.some.inj h).symm
+  | j, .S, n, h, _ => by
+    simp only [nodeAtH] at h; split at h
+    · exact (Option.some.inj h).symm
+    · cases h
+  | j, .c _, n, h, _ => by
+    simp only [nodeAtH] at h; split at h
+    · exact (Option.some.inj h).symm
+    · cases h
+
+theorem nodeAtH_app_lt {j : Nat} {f x : GT α} (hj : j < rhH x + 1) : nodeAtH j (.app f x) = nodeAtH j x := by
+  simp only [nodeAtH]
+  rw [if_neg (by omega)]
+
+/-- **Lemma B, heterogeneous reading, one step.** -/
+theorem nodeAtH_step (hσ : ∀ i, σ i < 35) {j : Nat} {t t' n : GT α} (h : C45.GT.Step t t')
+    (hn : nodeAtH j t = some n) (ha : anchoredH σ n = true) :
+    ∃ n', nodeAtH j t' = some n' ∧ anchoredH σ n' = true ∧ C45.GT.Steps n n' := by
+  by_cases hj : j = rhH t
+  · have e := nodeAtH_eq_self hn hj
+    subst e
+    obtain ⟨h1, h2, _⟩ := anchoredH_step hσ ha h
+    refine ⟨t', ?_, h1, .single h⟩
+    rw [hj, ← h2]; exact nodeAtH_self t'
+  · have hlt : j < rhH t := Nat.lt_of_le_of_ne (nodeAtH_le hn) hj
+    induction h generalizing n with
+    | S_red f g x =>
+      simp only [rhH] at hlt
+      rw [nodeAtH_app_lt hlt] at hn
+      refine ⟨n, ?_, ha, .refl n⟩
+      rw [nodeAtH_app_lt (by simp only [rhH]; omega), nodeAtH_app_lt (by omega), hn]
+    | appL s _ =>
+      simp only [rhH] at hlt
+      rw [nodeAtH_app_lt hlt] at hn
+      exact ⟨n, by rw [nodeAtH_app_lt hlt, hn], ha, .refl n⟩
+    | appR s ih =>
+      rename_i f x x'
+      simp only [rhH] at hlt
+      rw [nodeAtH_app_lt hlt] at hn
+      by_cases hj' : j = rhH x
+      · have e := nodeAtH_eq_self hn hj'
+        subst e
+        obtain ⟨h3, h4, _⟩ := anchoredH_step hσ ha s
+        refine ⟨x', ?_, h3, .single s⟩
+        rw [nodeAtH_app_lt (by omega), hj', ← h4]; exact nodeAtH_self x'
+      · obtain ⟨n', h5, h6, h7⟩ := ih hn ha hj' (Nat.lt_of_le_of_ne (nodeAtH_le hn) hj')
+        have hle := nodeAtH_le h5
+        exact ⟨n', by rw [nodeAtH_app_lt (by omega), h5], h6, h7⟩
+
+/-- **Lemma B, heterogeneous reading** [kernel]. -/
+theorem nodeAtH_persist (hσ : ∀ i, σ i < 35) {j : Nat} {t t' n : GT α} (h : C45.GT.Steps t t')
+    (hn : nodeAtH j t = some n) (ha : anchoredH σ n = true) :
+    ∃ n', nodeAtH j t' = some n' ∧ anchoredH σ n' = true ∧ C45.GT.Steps n n' := by
+  induction h generalizing n with
+  | refl => exact ⟨n, hn, ha, .refl n⟩
+  | tail s _ ih =>
+    obtain ⟨n₁, h1, h2, h3⟩ := nodeAtH_step hσ s hn ha
+    obtain ⟨n', h4, h5, h6⟩ := ih h1 h2
+    exact ⟨n', h4, h5, h3.trans h6⟩
+
+theorem step_S1H {u v : GT α} (h : C45.GT.Step (.app .S u) v) : ∃ u', v = .app .S u' ∧ C45.GT.Steps u u' := by
+  cases h with
+  | appL s => cases s
+  | appR s => exact ⟨_, rfl, .single s⟩
+
+theorem steps_S2H {u c v : GT α} (h : C45.GT.Steps (.app (.app .S u) c) v) :
+    ∃ u' c', v = .app (.app .S u') c' ∧ C45.GT.Steps u u' ∧ C45.GT.Steps c c' := by
+  generalize ht : GT.app (.app .S u) c = t at h
+  induction h generalizing u c with
+  | refl => exact ⟨u, c, ht.symm, .refl u, .refl c⟩
+  | tail s _ ih =>
+    subst ht
+    cases s with
+    | appL s =>
+      obtain ⟨u₁, rfl, h1⟩ := step_S1H s
+      obtain ⟨u', c', e, h2, h3⟩ := ih rfl
+      exact ⟨u', c', e, h1.trans h2, h3⟩
+    | appR s =>
+      obtain ⟨u', c', e, h2, h3⟩ := ih rfl
+      exact ⟨u', c', e, h2, (C45.GT.Steps.single s).trans h3⟩
+
+theorem steps_S1H {c v : GT α} (h : C45.GT.Steps (.app .S c) v) : ∃ c', v = .app .S c' ∧ C45.GT.Steps c c' := by
+  generalize ht : GT.app .S c = t at h
+  induction h generalizing c with
+  | refl => exact ⟨c, ht.symm, .refl c⟩
+  | tail s _ ih =>
+    subst ht
+    obtain ⟨c₁, rfl, h1⟩ := step_S1H s
+    obtain ⟨c', e, h2⟩ := ih rfl
+    exact ⟨c', e, h1.trans h2⟩
+
+/-- **Lemma N, heterogeneous reading** [kernel]: if `stH σ P = 34`, every reduct of `P c` is `P' c'` with `P ⟶* P'`,
+`c ⟶* c'`, `stH σ P' = 34` (a root step would need `P = S a b`, never in state 34). -/
+theorem noHnf_app_persistH (hσ : ∀ i, σ i < 35) {P c v : GT α} (hP : stH σ P = 34)
+    (h : C45.GT.Steps (.app P c) v) :
+    ∃ P' c', v = .app P' c' ∧ C45.GT.Steps P P' ∧ C45.GT.Steps c c' ∧ stH σ P' = 34 := by
+  generalize ht : GT.app P c = t at h
+  induction h generalizing P c with
+  | refl => exact ⟨P, c, ht.symm, .refl P, .refl c, hP⟩
+  | tail s _ ih =>
+    subst ht
+    cases s with
+    | S_red a b x => exact absurd hP (stH_S2_ne hσ a b)
+    | appL s =>
+      obtain ⟨P', c', e, h2, h3, h4⟩ := ih (by rw [stH_step hσ s]; exact hP) rfl
+      exact ⟨P', c', e, .tail s h2, h3, h4⟩
+    | appR s =>
+      obtain ⟨P', c', e, h2, h3, h4⟩ := ih hP rfl
+      exact ⟨P', c', e, h2, .tail s h3, h4⟩
+
+/-- **token persistence, heterogeneous reading** [kernel]. -/
+theorem tokH_persist (hσ : ∀ i, σ i < 35) : ∀ (k : Tok) {t t' x : GT α}, C45.GT.Steps t t' →
+    tokH σ k t = some x → ∃ x', tokH σ k t' = some x' ∧ C45.GT.Steps x x'
+  | .node j, t, t', x, hs, h => by
+    simp only [tokH, tokNodeH] at h ⊢
+    split at h
+    · rename_i n hn
+      split at h
+      · rename_i hc
+        cases h
+        simp only [Bool.and_eq_true] at hc
+        obtain ⟨n', h1, h2, h3⟩ := nodeAtH_persist hσ hs hn hc.2
+        have e : ySpineH n' = ySpineH x := by
+          rw [ySpineH_eq, ySpineH_eq, (anchoredH_steps hσ hc.2 h3).2.2]
+        refine ⟨n', ?_, h3⟩
+        simp only [h1, e, hc.1, h2, Bool.and_self, if_true]
+      · cases h
+    · cases h
+  | .s1, t, t', x, hs, h => by
+    simp only [tokH] at h ⊢
+    unfold tokS1H at h; split at h
+    · cases h
+      obtain ⟨u', c', rfl, h1, _⟩ := steps_S2H hs
+      exact ⟨u', rfl, h1⟩
+    · cases h
+  | .s2, t, t', x, hs, h => by
+    simp only [tokH] at h ⊢
+    unfold tokS2H at h; split at h
+    · cases h
+      obtain ⟨u', c', rfl, _, h2⟩ := steps_S2H hs
+      exact ⟨c', rfl, h2⟩
+    · cases h
+  | .sc, t, t', x, hs, h => by
+    simp only [tokH] at h ⊢
+    unfold tokScH at h; split at h
+    · cases h
+      obtain ⟨c', rfl, h1⟩ := steps_S1H hs
+      exact ⟨c', rfl, h1⟩
+    · cases h
+  | .nf, t, t', x, hs, h => by
+    simp only [tokH] at h ⊢
+    unfold tokNfH at h; split at h
+    · split at h
+      · rename_i hP
+        cases h
+        obtain ⟨P', c', rfl, h3, _, h5⟩ := noHnf_app_persistH hσ hP hs
+        exact ⟨P', by simp only [tokNfH, h5, if_true], h3⟩
+      · cases h
+    · cases h
+  | .na, t, t', x, hs, h => by
+    simp only [tokH] at h ⊢
+    unfold tokNaH at h; split at h
+    · split at h
+      · rename_i hP
+        cases h
+        obtain ⟨P', c', rfl, _, h4, h5⟩ := noHnf_app_persistH hσ hP hs
+        exact ⟨c', by simp only [tokNaH, h5, if_true], h4⟩
+      · cases h
+    · cases h
+
+/-- **σ-persistence, heterogeneous form** [kernel] (R62 §3.1's open item): if every `σ i < 35`, a route read on `D` in
+the heterogeneous reading is read on every S-reduct `E` of `D` (constants inert), and the result there is an S-reduct
+of the result on `D`. -/
+theorem extractH_persist (hσ : ∀ i, σ i < 35) : ∀ (β : List Tok) {D E u : GT α}, C45.GT.Steps D E →
+    extractH σ β D = some u → ∃ uE, extractH σ β E = some uE ∧ C45.GT.Steps u uE
+  | [], D, E, u, hs, h => by
+    simp only [extractH] at h ⊢; cases h; exact ⟨E, rfl, hs⟩
+  | k :: β, D, E, u, hs, h => by
+    simp only [extractH] at h ⊢
+    split at h
+    · rename_i w hw
+      obtain ⟨w', hw', hs'⟩ := tokH_persist hσ k hs hw
+      obtain ⟨uE, h1, h2⟩ := extractH_persist hσ β hs' h
+      exact ⟨uE, by simp only [hw', h1], h2⟩
+    · cases h
+
+/-- the extended reading persists too (a `node` on any anchored node; its leaf, hence its kind, is kept). -/
+theorem tokPH_persist (hσ : ∀ i, σ i < 35) : ∀ (k : Tok) {t t' x : GT α}, C45.GT.Steps t t' →
+    tokPH σ k t = some x → ∃ x', tokPH σ k t' = some x' ∧ C45.GT.Steps x x'
+  | .node j, t, t', x, hs, h => by
+    simp only [tokPH, tokNodePH] at h ⊢
+    split at h
+    · rename_i n hn
+      split at h
+      · rename_i ha
+        cases h
+        obtain ⟨n', h1, h2, h3⟩ := nodeAtH_persist hσ hs hn ha
+        exact ⟨n', by simp only [h1, h2, if_true], h3⟩
+      · cases h
+    · cases h
+  | .s1, _, _, _, hs, h => tokH_persist hσ .s1 hs h
+  | .s2, _, _, _, hs, h => tokH_persist hσ .s2 hs h
+  | .sc, _, _, _, hs, h => tokH_persist hσ .sc hs h
+  | .nf, _, _, _, hs, h => tokH_persist hσ .nf hs h
+  | .na, _, _, _, hs, h => tokH_persist hσ .na hs h
+
+theorem extractPH_persist (hσ : ∀ i, σ i < 35) : ∀ (β : List Tok) {D E u : GT α}, C45.GT.Steps D E →
+    extractPH σ β D = some u → ∃ uE, extractPH σ β E = some uE ∧ C45.GT.Steps u uE
+  | [], D, E, u, hs, h => by
+    simp only [extractPH] at h ⊢; cases h; exact ⟨E, rfl, hs⟩
+  | k :: β, D, E, u, hs, h => by
+    simp only [extractPH] at h ⊢
+    split at h
+    · rename_i w hw
+      obtain ⟨w', hw', hs'⟩ := tokPH_persist hσ k hs hw
+      obtain ⟨uE, h1, h2⟩ := extractPH_persist hσ β hs' h
+      exact ⟨uE, by simp only [hw', h1], h2⟩
+    · cases h
+
+end Persist
+
+/-- **σ-persistence, one-`Y` form** [kernel] (R62 §3.1): `TwinRoute`'s reading at a state `σ < 35` persists along
+S-reduction. -/
+theorem extractG_persist {σ : Nat} (hσ : σ < 35) (β : List Tok) {D E u : Tm} (hs : C45.GT.Steps D E)
+    (h : TwinRoute.extractG σ β D = some u) :
+    ∃ uE, TwinRoute.extractG σ β E = some uE ∧ C45.GT.Steps u uE := by
+  rw [← extractH_uniform] at h
+  obtain ⟨uE, h1, h2⟩ := extractH_persist (σ := fun _ => σ) (fun _ => hσ) β hs h
+  exact ⟨uE, by rw [← extractH_uniform]; exact h1, h2⟩
+
 end TwinRouteH
