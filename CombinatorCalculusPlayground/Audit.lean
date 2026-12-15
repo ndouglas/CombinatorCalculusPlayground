@@ -90,6 +90,7 @@ import CombinatorCalculusPlayground.Universality.TwinRouteCertsNew10c
 import CombinatorCalculusPlayground.Universality.TwinRouteH
 import CombinatorCalculusPlayground.Universality.TwinElim
 import CombinatorCalculusPlayground.Universality.TwinHeadHoleCerts
+import CombinatorCalculusPlayground.Universality.TwinMH
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -4764,3 +4765,29 @@ import CombinatorCalculusPlayground.Universality.TwinHeadHoleCerts
 #guard_msgs in #print axioms TwinElim.HRow.joinable_pair2
 /-- info: 'TwinElim.pairedOK_sound' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinElim.pairedOK_sound
+
+-- Stage 523: the MH head-hole glue theorem (`Universality/TwinMH.lean`, R64 review n2): substitution commutes with
+-- filling (`fillH_Dof`), separation on a reduct (`not_joinable_of_steps`), `mh_headhole_sep`, the `MHCert` bundle,
+-- relabelling (`fillH_swap01`, `separates_swap`), non-vacuity (P1 at both holes, `Ex.C1_P1_P1`).
+/-- info: 'TwinMH.mh_headhole_sep' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinMH.mh_headhole_sep
+/-- info: 'TwinMH.fillH_Dof' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMH.fillH_Dof
+/-- info: 'TwinMH.not_joinable_of_steps' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMH.not_joinable_of_steps
+/-- info: 'TwinMH.hmap_joinable' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMH.hmap_joinable
+/-- info: 'TwinMH.MHCert.separates' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinMH.MHCert.separates
+/-- info: 'TwinMH.mhOK_separates' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinMH.mhOK_separates
+/-- info: 'TwinMH.fillH_swap01' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinMH.fillH_swap01
+/-- info: 'TwinMH.separates_swap' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinMH.separates_swap
+/-- info: 'TwinMH.fillH_hmap_one' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMH.fillH_hmap_one
+/-- info: 'TwinMH.Ex.e1_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMH.Ex.e1_ok
+/-- info: 'TwinMH.Ex.C1_P1_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinMH.Ex.C1_P1_P1

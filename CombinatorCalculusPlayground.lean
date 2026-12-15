@@ -114,3 +114,4 @@ import CombinatorCalculusPlayground.Universality.TwinElim
 import CombinatorCalculusPlayground.Universality.TwinHeadHoleCerts
 import CombinatorCalculusPlayground.Universality.TwinHeadHoleCertsNeg
 import CombinatorCalculusPlayground.Universality.TwinHeadHoleCertsPins
+import CombinatorCalculusPlayground.Universality.TwinMH
