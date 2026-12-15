@@ -108,6 +108,18 @@ import CombinatorCalculusPlayground.Universality.TwinInvariantDeferCertsM8
 import CombinatorCalculusPlayground.Universality.TwinInvariantDeferCertsM9
 import CombinatorCalculusPlayground.Universality.TwinInvariantObstr
 import CombinatorCalculusPlayground.Universality.TwinInvariantObstrCerts
+import CombinatorCalculusPlayground.Universality.TwinPP
+import CombinatorCalculusPlayground.Universality.TwinPPCerts
+import CombinatorCalculusPlayground.Universality.TwinPPCertsB1
+import CombinatorCalculusPlayground.Universality.TwinPPCertsB2
+import CombinatorCalculusPlayground.Universality.TwinPPCertsB3
+import CombinatorCalculusPlayground.Universality.TwinPPCertsB4
+import CombinatorCalculusPlayground.Universality.TwinPPCertsB5
+import CombinatorCalculusPlayground.Universality.TwinPPCertsB6
+import CombinatorCalculusPlayground.Universality.TwinPPCertsB7
+import CombinatorCalculusPlayground.Universality.TwinPPCertsB8
+import CombinatorCalculusPlayground.Universality.TwinPPCertsB9
+import CombinatorCalculusPlayground.Universality.TwinPPCertsB10
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -5579,3 +5591,1042 @@ theorem Stage530.t3_link : TwinInvDeferCerts.t3 = TwinInvCerts.t3 := rfl
 #guard_msgs in #print axioms TwinObstrCerts.pos_fails
 /-- info: 'TwinObstrCerts.elimSep_m6_P3' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinObstrCerts.elimSep_m6_P3
+
+/-- info: 'TwinPP.hasY_ofT' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPP.hasY_ofT
+/-- info: 'TwinPP.sub_of_hasY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPP.sub_of_hasY
+/-- info: 'TwinPP.ofT_inj' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPP.ofT_inj
+/-- info: 'TwinPP.sub_eq_S' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPP.sub_eq_S
+/-- info: 'TwinPP.sub_eq_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPP.sub_eq_app
+/-- info: 'TwinPP.GSub.app_inv' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPP.GSub.app_inv
+/-- info: 'TwinPP.gsub_sub' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPP.gsub_sub
+/-- info: 'TwinPP.subterm_of_gsub' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPP.subterm_of_gsub
+/-- info: 'TwinPP.ofT_step' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPP.ofT_step
+/-- info: 'TwinPP.ofT_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPP.ofT_steps
+/-- info: 'TwinPP.ofT_eq_S' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPP.ofT_eq_S
+/-- info: 'TwinPP.ofT_eq_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPP.ofT_eq_app
+/-- info: 'TwinPP.step_of_ofT' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPP.step_of_ofT
+/-- info: 'TwinPP.normal_ofT' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPP.normal_ofT
+/-- info: 'TwinPP.ofT_fill' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPP.ofT_fill
+/-- info: 'TwinPP.kfree_fill' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPP.kfree_fill
+/-- info: 'TwinPP.expose' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPP.expose
+/-- info: 'TwinPP.lift_redex' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPP.lift_redex
+/-- info: 'TwinPP.lift_step' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPP.lift_step
+/-- info: 'TwinPP.lift_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPP.lift_steps
+/-- info: 'TwinPP.lemmaL' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPP.lemmaL
+/-- info: 'TwinPP.leafL' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPP.leafL
+/-- info: 'TwinPP.leafR' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPP.leafR
+/-- info: 'TwinPP.lemmaJ' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPP.lemmaJ
+/-- info: 'TwinPP.lt_of_mem_look' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPP.lt_of_mem_look
+/-- info: 'TwinPP.covers_look' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPP.covers_look
+/-- info: 'TwinPP.covers_of_coverOK' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPP.covers_of_coverOK
+/-- info: 'TwinPP.pairClosedF_eq' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPP.pairClosedF_eq
+/-- info: 'TwinPP.closedOn_append' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPP.closedOn_append
+/-- info: 'TwinPP.pairOKF_intro' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPP.pairOKF_intro
+/-- info: 'TwinPP.runStates_complete' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPP.runStates_complete
+/-- info: 'TwinPP.closed_app' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPP.closed_app
+/-- info: 'TwinPP.inR_of_PRunsF' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPP.inR_of_PRunsF
+/-- info: 'TwinPP.pairOKF_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPP.pairOKF_sound
+/-- info: 'TwinPP.pairOKR_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPP.pairOKR_sound
+/-- info: 'TwinPP.psubB_iff' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPP.psubB_iff
+/-- info: 'TwinPP.not_subterm' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPP.not_subterm
+/-- info: 'TwinPP.sides_of_sidesOK' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPP.sides_of_sidesOK
+/-- info: 'TwinPP.not_joinable_of_noPRuns' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPP.not_joinable_of_noPRuns
+/-- info: 'TwinPP.not_joinable_of_pairOKR' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPP.not_joinable_of_pairOKR
+/-- info: 'TwinPP.not_joinable_of_pairOK' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPP.not_joinable_of_pairOK
+/-- info: 'TwinPP.not_joinable_of_checks' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPP.not_joinable_of_checks
+/-- info: 'TwinPP.not_joinable_of_ppOK' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPP.not_joinable_of_ppOK
+/-- info: 'TwinPP.diag_mem' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPP.diag_mem
+/-- info: 'TwinPP.yy_root' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPP.yy_root
+/-- info: 'TwinPP.pure_mem' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPP.pure_mem
+/-- info: 'TwinPP.no_pairOKF_of_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPP.no_pairOKF_of_pure
+/-- info: 'TwinPP.no_pairOKR_of_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPP.no_pairOKR_of_pure
+/-- info: 'TwinPPCerts.sides_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.sides_P1
+/-- info: 'TwinPPCerts.pair_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.pair_P1
+/-- info: 'TwinPPCerts.sides_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.sides_P2
+/-- info: 'TwinPPCerts.pair_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.pair_P2
+/-- info: 'TwinPPCerts.sides_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.sides_P3
+/-- info: 'TwinPPCerts.pair_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.pair_P3
+/-- info: 'TwinPPCerts.sides_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.sides_P4
+/-- info: 'TwinPPCerts.pair_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.pair_P4
+/-- info: 'TwinPPCerts.ctx_b1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.ctx_b1
+/-- info: 'TwinPPCerts.b1_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.b1_rej
+/-- info: 'TwinPPCerts.ctx_b2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.ctx_b2
+/-- info: 'TwinPPCerts.b2_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.b2_rej
+/-- info: 'TwinPPCerts.ctx_b3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.ctx_b3
+/-- info: 'TwinPPCerts.b3_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.b3_rej
+/-- info: 'TwinPPCerts.ctx_b4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.ctx_b4
+/-- info: 'TwinPPCerts.b4_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.b4_rej
+/-- info: 'TwinPPCerts.ctx_b5' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.ctx_b5
+/-- info: 'TwinPPCerts.b5_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.b5_rej
+/-- info: 'TwinPPCerts.ctx_b6' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.ctx_b6
+/-- info: 'TwinPPCerts.b6_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.b6_rej
+/-- info: 'TwinPPCerts.ctx_b7' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.ctx_b7
+/-- info: 'TwinPPCerts.b7_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.b7_rej
+/-- info: 'TwinPPCerts.ctx_b8' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.ctx_b8
+/-- info: 'TwinPPCerts.b8_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.b8_rej
+/-- info: 'TwinPPCerts.ctx_b9' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.ctx_b9
+/-- info: 'TwinPPCerts.b9_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.b9_rej
+/-- info: 'TwinPPCerts.ctx_b10' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.ctx_b10
+/-- info: 'TwinPPCerts.b10_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.b10_rej
+/-- info: 'TwinPPCerts.acc_yS_acc' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.acc_yS_acc
+/-- info: 'TwinPPCerts.acc_yS_fails' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.acc_yS_fails
+/-- info: 'TwinPPCerts.acc_yS_noPP' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.acc_yS_noPP
+/-- info: 'TwinPPCerts.acc_SSyS_acc' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.acc_SSyS_acc
+/-- info: 'TwinPPCerts.acc_SSyS_fails' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.acc_SSyS_fails
+/-- info: 'TwinPPCerts.acc_SSyS_noPP' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.acc_SSyS_noPP
+/-- info: 'TwinPPCerts.noy_fails' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.noy_fails
+/-- info: 'TwinPPCerts.ctx_t1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.ctx_t1
+/-- info: 'TwinPPCerts.mem_pos_t1_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_pos_t1_P3
+/-- info: 'TwinPPCerts.closed_pos_t1_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_pos_t1_P3
+/-- info: 'TwinPPCerts.y1_pos_t1_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_pos_t1_P3
+/-- info: 'TwinPPCerts.y2_pos_t1_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_pos_t1_P3
+/-- info: 'TwinPPCerts.cover_pos_t1_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_pos_t1_P3
+/-- info: 'TwinPPCerts.seeds_pos_t1_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_pos_t1_P3
+/-- info: 'TwinPPCerts.range_pos_t1_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_pos_t1_P3
+/-- info: 'TwinPPCerts.cl0_pos_t1_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_pos_t1_P3
+/-- info: 'TwinPPCerts.pp_pos_t1_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_pos_t1_P3
+/-- info: 'TwinPPCerts.pos_sep' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.pos_sep
+/-- info: 'TwinPPCerts.mem_b1_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b1_P1
+/-- info: 'TwinPPCerts.closed_b1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b1_P1
+/-- info: 'TwinPPCerts.y1_b1_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b1_P1
+/-- info: 'TwinPPCerts.y2_b1_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b1_P1
+/-- info: 'TwinPPCerts.cover_b1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b1_P1
+/-- info: 'TwinPPCerts.seeds_b1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b1_P1
+/-- info: 'TwinPPCerts.range_b1_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b1_P1
+/-- info: 'TwinPPCerts.cl0_b1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b1_P1
+/-- info: 'TwinPPCerts.pp_b1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b1_P1
+/-- info: 'TwinPPCerts.sep_b1_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b1_P1
+/-- info: 'TwinPPCerts.mem_b1_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b1_P2
+/-- info: 'TwinPPCerts.closed_b1_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b1_P2
+/-- info: 'TwinPPCerts.y1_b1_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b1_P2
+/-- info: 'TwinPPCerts.y2_b1_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b1_P2
+/-- info: 'TwinPPCerts.cover_b1_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b1_P2
+/-- info: 'TwinPPCerts.seeds_b1_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b1_P2
+/-- info: 'TwinPPCerts.range_b1_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b1_P2
+/-- info: 'TwinPPCerts.cl0_b1_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b1_P2
+/-- info: 'TwinPPCerts.pp_b1_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b1_P2
+/-- info: 'TwinPPCerts.sep_b1_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b1_P2
+/-- info: 'TwinPPCerts.mem_b1_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b1_P3
+/-- info: 'TwinPPCerts.closed_b1_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b1_P3
+/-- info: 'TwinPPCerts.y1_b1_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b1_P3
+/-- info: 'TwinPPCerts.y2_b1_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b1_P3
+/-- info: 'TwinPPCerts.cover_b1_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b1_P3
+/-- info: 'TwinPPCerts.seeds_b1_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b1_P3
+/-- info: 'TwinPPCerts.range_b1_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b1_P3
+/-- info: 'TwinPPCerts.cl0_b1_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b1_P3
+/-- info: 'TwinPPCerts.pp_b1_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b1_P3
+/-- info: 'TwinPPCerts.sep_b1_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b1_P3
+/-- info: 'TwinPPCerts.yy_b1_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.yy_b1_P3
+/-- info: 'TwinPPCerts.yy_b1_P3_seed' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.yy_b1_P3_seed
+/-- info: 'TwinPPCerts.mem_b1_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b1_P4
+/-- info: 'TwinPPCerts.closed_b1_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b1_P4
+/-- info: 'TwinPPCerts.y1_b1_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b1_P4
+/-- info: 'TwinPPCerts.y2_b1_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b1_P4
+/-- info: 'TwinPPCerts.cover_b1_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b1_P4
+/-- info: 'TwinPPCerts.seeds_b1_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b1_P4
+/-- info: 'TwinPPCerts.range_b1_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b1_P4
+/-- info: 'TwinPPCerts.cl0_b1_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b1_P4
+/-- info: 'TwinPPCerts.pp_b1_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b1_P4
+/-- info: 'TwinPPCerts.sep_b1_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b1_P4
+/-- info: 'TwinPPCerts.mem_b2_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b2_P1
+/-- info: 'TwinPPCerts.closed_b2_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b2_P1
+/-- info: 'TwinPPCerts.y1_b2_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b2_P1
+/-- info: 'TwinPPCerts.y2_b2_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b2_P1
+/-- info: 'TwinPPCerts.cover_b2_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b2_P1
+/-- info: 'TwinPPCerts.seeds_b2_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b2_P1
+/-- info: 'TwinPPCerts.range_b2_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b2_P1
+/-- info: 'TwinPPCerts.cl0_b2_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b2_P1
+/-- info: 'TwinPPCerts.pp_b2_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b2_P1
+/-- info: 'TwinPPCerts.sep_b2_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b2_P1
+/-- info: 'TwinPPCerts.mem_b2_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b2_P2
+/-- info: 'TwinPPCerts.closed_b2_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b2_P2
+/-- info: 'TwinPPCerts.y1_b2_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b2_P2
+/-- info: 'TwinPPCerts.y2_b2_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b2_P2
+/-- info: 'TwinPPCerts.cover_b2_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b2_P2
+/-- info: 'TwinPPCerts.seeds_b2_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b2_P2
+/-- info: 'TwinPPCerts.range_b2_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b2_P2
+/-- info: 'TwinPPCerts.cl0_b2_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b2_P2
+/-- info: 'TwinPPCerts.pp_b2_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b2_P2
+/-- info: 'TwinPPCerts.sep_b2_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b2_P2
+/-- info: 'TwinPPCerts.mem_b2_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b2_P3
+/-- info: 'TwinPPCerts.closed_b2_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b2_P3
+/-- info: 'TwinPPCerts.y1_b2_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b2_P3
+/-- info: 'TwinPPCerts.y2_b2_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b2_P3
+/-- info: 'TwinPPCerts.cover_b2_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b2_P3
+/-- info: 'TwinPPCerts.seeds_b2_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b2_P3
+/-- info: 'TwinPPCerts.range_b2_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b2_P3
+/-- info: 'TwinPPCerts.cl0_b2_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b2_P3
+/-- info: 'TwinPPCerts.pp_b2_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b2_P3
+/-- info: 'TwinPPCerts.sep_b2_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b2_P3
+/-- info: 'TwinPPCerts.mem_b2_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b2_P4
+/-- info: 'TwinPPCerts.closed_b2_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b2_P4
+/-- info: 'TwinPPCerts.y1_b2_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b2_P4
+/-- info: 'TwinPPCerts.y2_b2_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b2_P4
+/-- info: 'TwinPPCerts.cover_b2_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b2_P4
+/-- info: 'TwinPPCerts.seeds_b2_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b2_P4
+/-- info: 'TwinPPCerts.range_b2_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b2_P4
+/-- info: 'TwinPPCerts.cl0_b2_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b2_P4
+/-- info: 'TwinPPCerts.pp_b2_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b2_P4
+/-- info: 'TwinPPCerts.sep_b2_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b2_P4
+/-- info: 'TwinPPCerts.mem_b3_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b3_P1
+/-- info: 'TwinPPCerts.closed_b3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b3_P1
+/-- info: 'TwinPPCerts.y1_b3_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b3_P1
+/-- info: 'TwinPPCerts.y2_b3_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b3_P1
+/-- info: 'TwinPPCerts.cover_b3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b3_P1
+/-- info: 'TwinPPCerts.seeds_b3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b3_P1
+/-- info: 'TwinPPCerts.range_b3_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b3_P1
+/-- info: 'TwinPPCerts.cl0_b3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b3_P1
+/-- info: 'TwinPPCerts.pp_b3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b3_P1
+/-- info: 'TwinPPCerts.sep_b3_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b3_P1
+/-- info: 'TwinPPCerts.mem_b3_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b3_P2
+/-- info: 'TwinPPCerts.closed_b3_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b3_P2
+/-- info: 'TwinPPCerts.y1_b3_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b3_P2
+/-- info: 'TwinPPCerts.y2_b3_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b3_P2
+/-- info: 'TwinPPCerts.cover_b3_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b3_P2
+/-- info: 'TwinPPCerts.seeds_b3_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b3_P2
+/-- info: 'TwinPPCerts.range_b3_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b3_P2
+/-- info: 'TwinPPCerts.cl0_b3_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b3_P2
+/-- info: 'TwinPPCerts.pp_b3_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b3_P2
+/-- info: 'TwinPPCerts.sep_b3_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b3_P2
+/-- info: 'TwinPPCerts.mem_b3_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b3_P3
+/-- info: 'TwinPPCerts.closed_b3_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b3_P3
+/-- info: 'TwinPPCerts.y1_b3_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b3_P3
+/-- info: 'TwinPPCerts.y2_b3_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b3_P3
+/-- info: 'TwinPPCerts.cover_b3_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b3_P3
+/-- info: 'TwinPPCerts.seeds_b3_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b3_P3
+/-- info: 'TwinPPCerts.range_b3_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b3_P3
+/-- info: 'TwinPPCerts.cl0_b3_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b3_P3
+/-- info: 'TwinPPCerts.pp_b3_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b3_P3
+/-- info: 'TwinPPCerts.sep_b3_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b3_P3
+/-- info: 'TwinPPCerts.mem_b3_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b3_P4
+/-- info: 'TwinPPCerts.closed_b3_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b3_P4
+/-- info: 'TwinPPCerts.y1_b3_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b3_P4
+/-- info: 'TwinPPCerts.y2_b3_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b3_P4
+/-- info: 'TwinPPCerts.cover_b3_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b3_P4
+/-- info: 'TwinPPCerts.seeds_b3_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b3_P4
+/-- info: 'TwinPPCerts.range_b3_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b3_P4
+/-- info: 'TwinPPCerts.cl0_b3_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b3_P4
+/-- info: 'TwinPPCerts.pp_b3_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b3_P4
+/-- info: 'TwinPPCerts.sep_b3_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b3_P4
+/-- info: 'TwinPPCerts.mem_b4_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b4_P1
+/-- info: 'TwinPPCerts.closed_b4_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b4_P1
+/-- info: 'TwinPPCerts.y1_b4_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b4_P1
+/-- info: 'TwinPPCerts.y2_b4_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b4_P1
+/-- info: 'TwinPPCerts.cover_b4_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b4_P1
+/-- info: 'TwinPPCerts.seeds_b4_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b4_P1
+/-- info: 'TwinPPCerts.range_b4_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b4_P1
+/-- info: 'TwinPPCerts.cl0_b4_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b4_P1
+/-- info: 'TwinPPCerts.pp_b4_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b4_P1
+/-- info: 'TwinPPCerts.sep_b4_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b4_P1
+/-- info: 'TwinPPCerts.mem_b4_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b4_P2
+/-- info: 'TwinPPCerts.closed_b4_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b4_P2
+/-- info: 'TwinPPCerts.y1_b4_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b4_P2
+/-- info: 'TwinPPCerts.y2_b4_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b4_P2
+/-- info: 'TwinPPCerts.cover_b4_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b4_P2
+/-- info: 'TwinPPCerts.seeds_b4_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b4_P2
+/-- info: 'TwinPPCerts.range_b4_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b4_P2
+/-- info: 'TwinPPCerts.cl0_b4_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b4_P2
+/-- info: 'TwinPPCerts.pp_b4_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b4_P2
+/-- info: 'TwinPPCerts.sep_b4_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b4_P2
+/-- info: 'TwinPPCerts.mem_b4_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b4_P3
+/-- info: 'TwinPPCerts.closed_b4_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b4_P3
+/-- info: 'TwinPPCerts.y1_b4_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b4_P3
+/-- info: 'TwinPPCerts.y2_b4_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b4_P3
+/-- info: 'TwinPPCerts.cover_b4_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b4_P3
+/-- info: 'TwinPPCerts.seeds_b4_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b4_P3
+/-- info: 'TwinPPCerts.range_b4_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b4_P3
+/-- info: 'TwinPPCerts.cl0_b4_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b4_P3
+/-- info: 'TwinPPCerts.pp_b4_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b4_P3
+/-- info: 'TwinPPCerts.sep_b4_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b4_P3
+/-- info: 'TwinPPCerts.mem_b4_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b4_P4
+/-- info: 'TwinPPCerts.closed_b4_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b4_P4
+/-- info: 'TwinPPCerts.y1_b4_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b4_P4
+/-- info: 'TwinPPCerts.y2_b4_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b4_P4
+/-- info: 'TwinPPCerts.cover_b4_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b4_P4
+/-- info: 'TwinPPCerts.seeds_b4_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b4_P4
+/-- info: 'TwinPPCerts.range_b4_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b4_P4
+/-- info: 'TwinPPCerts.cl0_b4_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b4_P4
+/-- info: 'TwinPPCerts.pp_b4_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b4_P4
+/-- info: 'TwinPPCerts.sep_b4_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b4_P4
+/-- info: 'TwinPPCerts.mem_b5_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b5_P1
+/-- info: 'TwinPPCerts.closed_b5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b5_P1
+/-- info: 'TwinPPCerts.y1_b5_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b5_P1
+/-- info: 'TwinPPCerts.y2_b5_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b5_P1
+/-- info: 'TwinPPCerts.cover_b5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b5_P1
+/-- info: 'TwinPPCerts.seeds_b5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b5_P1
+/-- info: 'TwinPPCerts.range_b5_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b5_P1
+/-- info: 'TwinPPCerts.cl0_b5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b5_P1
+/-- info: 'TwinPPCerts.pp_b5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b5_P1
+/-- info: 'TwinPPCerts.sep_b5_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b5_P1
+/-- info: 'TwinPPCerts.mem_b5_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b5_P2
+/-- info: 'TwinPPCerts.closed_b5_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b5_P2
+/-- info: 'TwinPPCerts.y1_b5_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b5_P2
+/-- info: 'TwinPPCerts.y2_b5_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b5_P2
+/-- info: 'TwinPPCerts.cover_b5_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b5_P2
+/-- info: 'TwinPPCerts.seeds_b5_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b5_P2
+/-- info: 'TwinPPCerts.range_b5_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b5_P2
+/-- info: 'TwinPPCerts.cl0_b5_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b5_P2
+/-- info: 'TwinPPCerts.pp_b5_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b5_P2
+/-- info: 'TwinPPCerts.sep_b5_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b5_P2
+/-- info: 'TwinPPCerts.mem_b5_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b5_P3
+/-- info: 'TwinPPCerts.closed_b5_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b5_P3
+/-- info: 'TwinPPCerts.y1_b5_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b5_P3
+/-- info: 'TwinPPCerts.y2_b5_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b5_P3
+/-- info: 'TwinPPCerts.cover_b5_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b5_P3
+/-- info: 'TwinPPCerts.seeds_b5_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b5_P3
+/-- info: 'TwinPPCerts.range_b5_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b5_P3
+/-- info: 'TwinPPCerts.cl0_b5_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b5_P3
+/-- info: 'TwinPPCerts.pp_b5_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b5_P3
+/-- info: 'TwinPPCerts.sep_b5_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b5_P3
+/-- info: 'TwinPPCerts.mem_b5_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b5_P4
+/-- info: 'TwinPPCerts.closed_b5_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b5_P4
+/-- info: 'TwinPPCerts.y1_b5_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b5_P4
+/-- info: 'TwinPPCerts.y2_b5_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b5_P4
+/-- info: 'TwinPPCerts.cover_b5_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b5_P4
+/-- info: 'TwinPPCerts.seeds_b5_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b5_P4
+/-- info: 'TwinPPCerts.range_b5_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b5_P4
+/-- info: 'TwinPPCerts.cl0_b5_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b5_P4
+/-- info: 'TwinPPCerts.pp_b5_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b5_P4
+/-- info: 'TwinPPCerts.sep_b5_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b5_P4
+/-- info: 'TwinPPCerts.mem_b6_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b6_P1
+/-- info: 'TwinPPCerts.closed_b6_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b6_P1
+/-- info: 'TwinPPCerts.y1_b6_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b6_P1
+/-- info: 'TwinPPCerts.y2_b6_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b6_P1
+/-- info: 'TwinPPCerts.cover_b6_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b6_P1
+/-- info: 'TwinPPCerts.seeds_b6_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b6_P1
+/-- info: 'TwinPPCerts.range_b6_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b6_P1
+/-- info: 'TwinPPCerts.cl0_b6_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b6_P1
+/-- info: 'TwinPPCerts.pp_b6_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b6_P1
+/-- info: 'TwinPPCerts.sep_b6_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b6_P1
+/-- info: 'TwinPPCerts.mem_b6_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b6_P2
+/-- info: 'TwinPPCerts.closed_b6_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b6_P2
+/-- info: 'TwinPPCerts.y1_b6_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b6_P2
+/-- info: 'TwinPPCerts.y2_b6_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b6_P2
+/-- info: 'TwinPPCerts.cover_b6_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b6_P2
+/-- info: 'TwinPPCerts.seeds_b6_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b6_P2
+/-- info: 'TwinPPCerts.range_b6_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b6_P2
+/-- info: 'TwinPPCerts.cl0_b6_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b6_P2
+/-- info: 'TwinPPCerts.pp_b6_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b6_P2
+/-- info: 'TwinPPCerts.sep_b6_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b6_P2
+/-- info: 'TwinPPCerts.mem_b6_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b6_P3
+/-- info: 'TwinPPCerts.closed_b6_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b6_P3
+/-- info: 'TwinPPCerts.y1_b6_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b6_P3
+/-- info: 'TwinPPCerts.y2_b6_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b6_P3
+/-- info: 'TwinPPCerts.cover_b6_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b6_P3
+/-- info: 'TwinPPCerts.seeds_b6_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b6_P3
+/-- info: 'TwinPPCerts.range_b6_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b6_P3
+/-- info: 'TwinPPCerts.cl0_b6_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b6_P3
+/-- info: 'TwinPPCerts.pp_b6_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b6_P3
+/-- info: 'TwinPPCerts.sep_b6_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b6_P3
+/-- info: 'TwinPPCerts.mem_b6_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b6_P4
+/-- info: 'TwinPPCerts.closed_b6_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b6_P4
+/-- info: 'TwinPPCerts.y1_b6_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b6_P4
+/-- info: 'TwinPPCerts.y2_b6_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b6_P4
+/-- info: 'TwinPPCerts.cover_b6_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b6_P4
+/-- info: 'TwinPPCerts.seeds_b6_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b6_P4
+/-- info: 'TwinPPCerts.range_b6_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b6_P4
+/-- info: 'TwinPPCerts.cl0_b6_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b6_P4
+/-- info: 'TwinPPCerts.pp_b6_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b6_P4
+/-- info: 'TwinPPCerts.sep_b6_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b6_P4
+/-- info: 'TwinPPCerts.mem_b7_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b7_P1
+/-- info: 'TwinPPCerts.closed_b7_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b7_P1
+/-- info: 'TwinPPCerts.y1_b7_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b7_P1
+/-- info: 'TwinPPCerts.y2_b7_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b7_P1
+/-- info: 'TwinPPCerts.cover_b7_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b7_P1
+/-- info: 'TwinPPCerts.seeds_b7_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b7_P1
+/-- info: 'TwinPPCerts.range_b7_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b7_P1
+/-- info: 'TwinPPCerts.cl0_b7_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b7_P1
+/-- info: 'TwinPPCerts.pp_b7_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b7_P1
+/-- info: 'TwinPPCerts.sep_b7_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b7_P1
+/-- info: 'TwinPPCerts.mem_b7_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b7_P2
+/-- info: 'TwinPPCerts.closed_b7_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b7_P2
+/-- info: 'TwinPPCerts.y1_b7_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b7_P2
+/-- info: 'TwinPPCerts.y2_b7_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b7_P2
+/-- info: 'TwinPPCerts.cover_b7_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b7_P2
+/-- info: 'TwinPPCerts.seeds_b7_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b7_P2
+/-- info: 'TwinPPCerts.range_b7_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b7_P2
+/-- info: 'TwinPPCerts.cl0_b7_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b7_P2
+/-- info: 'TwinPPCerts.pp_b7_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b7_P2
+/-- info: 'TwinPPCerts.sep_b7_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b7_P2
+/-- info: 'TwinPPCerts.mem_b7_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b7_P3
+/-- info: 'TwinPPCerts.closed_b7_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b7_P3
+/-- info: 'TwinPPCerts.y1_b7_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b7_P3
+/-- info: 'TwinPPCerts.y2_b7_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b7_P3
+/-- info: 'TwinPPCerts.cover_b7_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b7_P3
+/-- info: 'TwinPPCerts.seeds_b7_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b7_P3
+/-- info: 'TwinPPCerts.range_b7_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b7_P3
+/-- info: 'TwinPPCerts.cl0_b7_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b7_P3
+/-- info: 'TwinPPCerts.pp_b7_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b7_P3
+/-- info: 'TwinPPCerts.sep_b7_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b7_P3
+/-- info: 'TwinPPCerts.mem_b7_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b7_P4
+/-- info: 'TwinPPCerts.closed_b7_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b7_P4
+/-- info: 'TwinPPCerts.y1_b7_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b7_P4
+/-- info: 'TwinPPCerts.y2_b7_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b7_P4
+/-- info: 'TwinPPCerts.cover_b7_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b7_P4
+/-- info: 'TwinPPCerts.seeds_b7_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b7_P4
+/-- info: 'TwinPPCerts.range_b7_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b7_P4
+/-- info: 'TwinPPCerts.cl0_b7_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b7_P4
+/-- info: 'TwinPPCerts.pp_b7_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b7_P4
+/-- info: 'TwinPPCerts.sep_b7_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b7_P4
+/-- info: 'TwinPPCerts.mem_b8_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b8_P1
+/-- info: 'TwinPPCerts.closed_b8_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b8_P1
+/-- info: 'TwinPPCerts.y1_b8_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b8_P1
+/-- info: 'TwinPPCerts.y2_b8_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b8_P1
+/-- info: 'TwinPPCerts.cover_b8_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b8_P1
+/-- info: 'TwinPPCerts.seeds_b8_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b8_P1
+/-- info: 'TwinPPCerts.range_b8_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b8_P1
+/-- info: 'TwinPPCerts.cl0_b8_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b8_P1
+/-- info: 'TwinPPCerts.pp_b8_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b8_P1
+/-- info: 'TwinPPCerts.sep_b8_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b8_P1
+/-- info: 'TwinPPCerts.mem_b8_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b8_P2
+/-- info: 'TwinPPCerts.closed_b8_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b8_P2
+/-- info: 'TwinPPCerts.y1_b8_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b8_P2
+/-- info: 'TwinPPCerts.y2_b8_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b8_P2
+/-- info: 'TwinPPCerts.cover_b8_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b8_P2
+/-- info: 'TwinPPCerts.seeds_b8_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b8_P2
+/-- info: 'TwinPPCerts.range_b8_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b8_P2
+/-- info: 'TwinPPCerts.cl0_b8_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b8_P2
+/-- info: 'TwinPPCerts.pp_b8_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b8_P2
+/-- info: 'TwinPPCerts.sep_b8_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b8_P2
+/-- info: 'TwinPPCerts.mem_b8_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b8_P3
+/-- info: 'TwinPPCerts.closed_b8_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b8_P3
+/-- info: 'TwinPPCerts.y1_b8_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b8_P3
+/-- info: 'TwinPPCerts.y2_b8_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b8_P3
+/-- info: 'TwinPPCerts.cover_b8_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b8_P3
+/-- info: 'TwinPPCerts.seeds_b8_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b8_P3
+/-- info: 'TwinPPCerts.range_b8_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b8_P3
+/-- info: 'TwinPPCerts.cl0_b8_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b8_P3
+/-- info: 'TwinPPCerts.pp_b8_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b8_P3
+/-- info: 'TwinPPCerts.sep_b8_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b8_P3
+/-- info: 'TwinPPCerts.mem_b8_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b8_P4
+/-- info: 'TwinPPCerts.closed_b8_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b8_P4
+/-- info: 'TwinPPCerts.y1_b8_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b8_P4
+/-- info: 'TwinPPCerts.y2_b8_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b8_P4
+/-- info: 'TwinPPCerts.cover_b8_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b8_P4
+/-- info: 'TwinPPCerts.seeds_b8_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b8_P4
+/-- info: 'TwinPPCerts.range_b8_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b8_P4
+/-- info: 'TwinPPCerts.cl0_b8_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b8_P4
+/-- info: 'TwinPPCerts.pp_b8_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b8_P4
+/-- info: 'TwinPPCerts.sep_b8_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b8_P4
+/-- info: 'TwinPPCerts.mem_b9_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b9_P1
+/-- info: 'TwinPPCerts.closed_b9_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b9_P1
+/-- info: 'TwinPPCerts.y1_b9_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b9_P1
+/-- info: 'TwinPPCerts.y2_b9_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b9_P1
+/-- info: 'TwinPPCerts.cover_b9_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b9_P1
+/-- info: 'TwinPPCerts.seeds_b9_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b9_P1
+/-- info: 'TwinPPCerts.range_b9_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b9_P1
+/-- info: 'TwinPPCerts.cl0_b9_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b9_P1
+/-- info: 'TwinPPCerts.cl1_b9_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl1_b9_P1
+/-- info: 'TwinPPCerts.cl2_b9_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl2_b9_P1
+/-- info: 'TwinPPCerts.pp_b9_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b9_P1
+/-- info: 'TwinPPCerts.sep_b9_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b9_P1
+/-- info: 'TwinPPCerts.mem_b9_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b9_P2
+/-- info: 'TwinPPCerts.closed_b9_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b9_P2
+/-- info: 'TwinPPCerts.y1_b9_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b9_P2
+/-- info: 'TwinPPCerts.y2_b9_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b9_P2
+/-- info: 'TwinPPCerts.cover_b9_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b9_P2
+/-- info: 'TwinPPCerts.seeds_b9_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b9_P2
+/-- info: 'TwinPPCerts.range_b9_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b9_P2
+/-- info: 'TwinPPCerts.cl0_b9_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b9_P2
+/-- info: 'TwinPPCerts.cl1_b9_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl1_b9_P2
+/-- info: 'TwinPPCerts.cl2_b9_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl2_b9_P2
+/-- info: 'TwinPPCerts.pp_b9_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b9_P2
+/-- info: 'TwinPPCerts.sep_b9_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b9_P2
+/-- info: 'TwinPPCerts.mem_b9_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b9_P3
+/-- info: 'TwinPPCerts.closed_b9_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b9_P3
+/-- info: 'TwinPPCerts.y1_b9_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b9_P3
+/-- info: 'TwinPPCerts.y2_b9_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b9_P3
+/-- info: 'TwinPPCerts.cover_b9_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b9_P3
+/-- info: 'TwinPPCerts.seeds_b9_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b9_P3
+/-- info: 'TwinPPCerts.range_b9_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b9_P3
+/-- info: 'TwinPPCerts.cl0_b9_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b9_P3
+/-- info: 'TwinPPCerts.cl1_b9_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl1_b9_P3
+/-- info: 'TwinPPCerts.cl2_b9_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl2_b9_P3
+/-- info: 'TwinPPCerts.pp_b9_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b9_P3
+/-- info: 'TwinPPCerts.sep_b9_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b9_P3
+/-- info: 'TwinPPCerts.mem_b9_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b9_P4
+/-- info: 'TwinPPCerts.closed_b9_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b9_P4
+/-- info: 'TwinPPCerts.y1_b9_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b9_P4
+/-- info: 'TwinPPCerts.y2_b9_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b9_P4
+/-- info: 'TwinPPCerts.cover_b9_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b9_P4
+/-- info: 'TwinPPCerts.seeds_b9_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b9_P4
+/-- info: 'TwinPPCerts.range_b9_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b9_P4
+/-- info: 'TwinPPCerts.cl0_b9_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b9_P4
+/-- info: 'TwinPPCerts.cl1_b9_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl1_b9_P4
+/-- info: 'TwinPPCerts.cl2_b9_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl2_b9_P4
+/-- info: 'TwinPPCerts.pp_b9_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b9_P4
+/-- info: 'TwinPPCerts.sep_b9_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b9_P4
+/-- info: 'TwinPPCerts.mem_b10_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b10_P1
+/-- info: 'TwinPPCerts.closed_b10_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b10_P1
+/-- info: 'TwinPPCerts.y1_b10_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b10_P1
+/-- info: 'TwinPPCerts.y2_b10_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b10_P1
+/-- info: 'TwinPPCerts.cover_b10_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b10_P1
+/-- info: 'TwinPPCerts.seeds_b10_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b10_P1
+/-- info: 'TwinPPCerts.range_b10_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b10_P1
+/-- info: 'TwinPPCerts.cl0_b10_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b10_P1
+/-- info: 'TwinPPCerts.cl1_b10_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl1_b10_P1
+/-- info: 'TwinPPCerts.cl2_b10_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl2_b10_P1
+/-- info: 'TwinPPCerts.cl3_b10_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl3_b10_P1
+/-- info: 'TwinPPCerts.pp_b10_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b10_P1
+/-- info: 'TwinPPCerts.sep_b10_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b10_P1
+/-- info: 'TwinPPCerts.mem_b10_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b10_P2
+/-- info: 'TwinPPCerts.closed_b10_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b10_P2
+/-- info: 'TwinPPCerts.y1_b10_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b10_P2
+/-- info: 'TwinPPCerts.y2_b10_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b10_P2
+/-- info: 'TwinPPCerts.cover_b10_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b10_P2
+/-- info: 'TwinPPCerts.seeds_b10_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b10_P2
+/-- info: 'TwinPPCerts.range_b10_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b10_P2
+/-- info: 'TwinPPCerts.cl0_b10_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b10_P2
+/-- info: 'TwinPPCerts.cl1_b10_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl1_b10_P2
+/-- info: 'TwinPPCerts.cl2_b10_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl2_b10_P2
+/-- info: 'TwinPPCerts.cl3_b10_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl3_b10_P2
+/-- info: 'TwinPPCerts.cl4_b10_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl4_b10_P2
+/-- info: 'TwinPPCerts.pp_b10_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b10_P2
+/-- info: 'TwinPPCerts.sep_b10_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b10_P2
+/-- info: 'TwinPPCerts.mem_b10_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b10_P3
+/-- info: 'TwinPPCerts.closed_b10_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b10_P3
+/-- info: 'TwinPPCerts.y1_b10_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b10_P3
+/-- info: 'TwinPPCerts.y2_b10_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b10_P3
+/-- info: 'TwinPPCerts.cover_b10_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b10_P3
+/-- info: 'TwinPPCerts.seeds_b10_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b10_P3
+/-- info: 'TwinPPCerts.range_b10_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b10_P3
+/-- info: 'TwinPPCerts.cl0_b10_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b10_P3
+/-- info: 'TwinPPCerts.cl1_b10_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl1_b10_P3
+/-- info: 'TwinPPCerts.cl2_b10_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl2_b10_P3
+/-- info: 'TwinPPCerts.cl3_b10_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl3_b10_P3
+/-- info: 'TwinPPCerts.cl4_b10_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl4_b10_P3
+/-- info: 'TwinPPCerts.pp_b10_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b10_P3
+/-- info: 'TwinPPCerts.sep_b10_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b10_P3
+/-- info: 'TwinPPCerts.mem_b10_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.mem_b10_P4
+/-- info: 'TwinPPCerts.closed_b10_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.closed_b10_P4
+/-- info: 'TwinPPCerts.y1_b10_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y1_b10_P4
+/-- info: 'TwinPPCerts.y2_b10_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.y2_b10_P4
+/-- info: 'TwinPPCerts.cover_b10_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cover_b10_P4
+/-- info: 'TwinPPCerts.seeds_b10_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.seeds_b10_P4
+/-- info: 'TwinPPCerts.range_b10_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPCerts.range_b10_P4
+/-- info: 'TwinPPCerts.cl0_b10_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl0_b10_P4
+/-- info: 'TwinPPCerts.cl1_b10_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl1_b10_P4
+/-- info: 'TwinPPCerts.cl2_b10_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl2_b10_P4
+/-- info: 'TwinPPCerts.cl3_b10_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl3_b10_P4
+/-- info: 'TwinPPCerts.cl4_b10_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.cl4_b10_P4
+/-- info: 'TwinPPCerts.pp_b10_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPCerts.pp_b10_P4
+/-- info: 'TwinPPCerts.sep_b10_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPCerts.sep_b10_P4
