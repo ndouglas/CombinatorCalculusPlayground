@@ -11367,3 +11367,21 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Review (1 critical, 2 major, 6 minor, 5 nits; all applied): CR1, MJ1, MJ2 as above; m1 evaluator coverage not
   Theorem N; m2 converse not claimed; m3 Lemma Per wording and open set; m4 632,124 / 635,868; m5 nine-σ census;
   m6 C68 evidence; n1–n5 (redex-root sub-claim, strategy-relative grammar, glue steps, routes not written, labels).
+
+## 2026-12-15 — Stage 525 (kernel): the Gross–Knuth form of C61; the 99 frontier pairs, C67 and every H-rejected one-Y term with N ≤ 9 pinned
+
+- `Universality/TwinGK.lean`: `gkT` = `C45.GT.dev`; `dev_mono` (`Par a b → Par (dev a) (dev b)`, via a shape clause
+  `Q`); `cofinal` (`Steps t u → ∃ k, Steps u (gkT^[k] t)`); `steps_replay` (replay completeness); `routeOK` and
+  `routeOK_persist` (same β; `extractG_persist` + `spineC_steps`); **`c61_gk_iff`** (σ < 35); `gkCertOK` /
+  `gkCertOK_sound`; bundles `gkBundleOK` (+ `rejOneY`); enumeration `oneYT` with completeness `mem_enum`, `coverOK`,
+  `all_of_cover`; `noRoute` / `noRoute_sound`; `C67.bcore` / `routes` / `exposed`. Axioms ⊆ [propext, Quot.sound],
+  23 pins in Audit.lean.
+- Emitter `probes/stage525_gkcerts.py` (+ fixture, test, 9 tests < 1 s): DAG development + exact route search,
+  independent tuple development + Stage 517 `check`. Generated `TwinGKCerts*.lean` (10 files, 1.58 MB): frontier
+  (99 pairs, iterates 2–10, = reviewer), C67 (k = 2), N ≤ 9 (5,204 terms, 46,836 pairs; histograms = reviewer's
+  census), 1,525 negative controls (neg_k, neg_tok), coverage `cover1`–`cover9`, and **`gk_le9`**: every H-rejected
+  one-Y term with ≤ 9 leaves is XEFH0 at all nine good states (closed kernel theorem).
+- Builds: each certificate file ≤ 17 s / 1.4 GB; `TwinGKCertsCover` 26 s / 5.6 GB; full `lake build` green.
+- Not done: N = 10 coverage (≈ 4× cover9's memory, over the 12 GB guard); D ∈ Stab_σ for C67 (Python); Theorem N,
+  C67′, C68; a bound on k (the GK form is a semi-decision). Notes §118.
+
