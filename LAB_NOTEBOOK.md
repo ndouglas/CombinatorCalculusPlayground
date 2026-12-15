@@ -11527,5 +11527,6 @@ separation stands; `stage425_pairs16w40_4m.out`).
   `blocked_b6_P2`** [kernel]; controls: no-y-closure automaton fails `yRuleOK`, t₁ / P3 fails `valsOK`,
   `elimSep_m6_P3` (the predicate is inhabited). Build 27 s, 2.1 GB.
 - 262 new axiom pins ⊆ [propext, Quot.sound]. Notes §123.
+- Review fixes (n1–n6): `TwinObstrCerts.noDefer_*` — each blocked instance stated over the hypotheses of `sep_of_elim_defer` (σ = `st` of the pair, any `C₀` with `toCtx C₀ = back b`, either side) [kernel]; `b1_rej`, `b5_rej`, `b6_rej` [kernel]; the positive control's least table is [checked in Python]; pin split 183 / 51 / 28; 10 more pins. Notes §123, Review corrections.
 - Not done: mixed sides / iterated elimination in the kernel; the other 35 blocked instances (automata not saved);
   C72; C71(b′); the 7 undecided N = 16 terms. No joinable pair; RTA #97 open.
