@@ -552,10 +552,13 @@ good states. -/
 theorem c70 : ∀ σ ∈ TwinGK.good, ∀ D, C45.GT.Steps t1 D → ∀ β, TwinGK.routeOK σ D β = false := t1_noRoute
 
 /-- **C61 is false** [kernel] (R67 §1.5; R65 (1a) as stated): t₁ is an H-rejected one-`Y` term without a flat
-certificate at any good state. -/
-theorem c61_false : ¬ (∀ t : Tm, TwinGK.oneYP t = true → CertAut.Hacc (C45.back t) = false →
-    ∀ σ ∈ TwinGK.good, ∃ ps β, TwinRoute.certOK σ t ps β = true) :=
+certificate at any good state (`C61_iff`: `TwinInv.C61` is R65 (1a) as stated). -/
+theorem c61_false : ¬ TwinInv.C61 :=
   TwinInv.not_C61_of_invOK t1_rej.1 t1_rej.2.1 t1_invOK
+
+/-- `TwinInv.C61` is literally R65 (1a): every H-rejected one-`Y` term has a flat certificate at every good state. -/
+theorem C61_iff : TwinInv.C61 ↔ (∀ t : Tm, TwinGK.oneYP t = true → CertAut.Hacc (C45.back t) = false →
+    ∀ σ ∈ TwinGK.good, ∃ ps β, TwinRoute.certOK σ t ps β = true) := Iff.rfl
 
 -- ## Negative controls: the checks are live
 

@@ -252,10 +252,13 @@ good states. -/
 theorem c70 : ∀ σ ∈ TwinGK.good, ∀ D, C45.GT.Steps t1 D → ∀ β, TwinGK.routeOK σ D β = false := t1_noRoute
 
 /-- **C61 is false** [kernel] (R67 §1.5; R65 (1a) as stated): t₁ is an H-rejected one-`Y` term without a flat
-certificate at any good state. -/
-theorem c61_false : ¬ (∀ t : Tm, TwinGK.oneYP t = true → CertAut.Hacc (C45.back t) = false →
-    ∀ σ ∈ TwinGK.good, ∃ ps β, TwinRoute.certOK σ t ps β = true) :=
+certificate at any good state (`C61_iff`: `TwinInv.C61` is R65 (1a) as stated). -/
+theorem c61_false : ¬ TwinInv.C61 :=
   TwinInv.not_C61_of_invOK t1_rej.1 t1_rej.2.1 t1_invOK
+
+/-- `TwinInv.C61` is literally R65 (1a): every H-rejected one-`Y` term has a flat certificate at every good state. -/
+theorem C61_iff : TwinInv.C61 ↔ (∀ t : Tm, TwinGK.oneYP t = true → CertAut.Hacc (C45.back t) = false →
+    ∀ σ ∈ TwinGK.good, ∃ ps β, TwinRoute.certOK σ t ps β = true) := Iff.rfl
 
 -- ## Negative controls: the checks are live
 
@@ -455,8 +458,9 @@ abbrev y2 : GT Nat := .c 2
 /-- `t₂ = S (S (S (S (S S S (S y))))) (S (S S)) (S S)` (R67), as a `Tm`. -/
 def t2 : Tm := %s
 
-/-- t₂ is an H-rejected one-`Y` term with 14 leaves and `mval` 5 [kernel] (C61 fails there too, R67 §1.5: [checked in
-Python, exact certificate, 450 states]; its invariant certificate is not pinned in the kernel). -/
+/-- t₂ is an H-rejected one-`Y` term with 14 leaves and `mval` 5 [kernel]. C61 fails there too [kernel]: its invariant
+certificate is `TwinInvCerts.t2_noCert` (`TwinInvariantCertsT2.lean`, not imported here to keep this file light; the two
+definitions of t₂ are equal by `rfl`, `Audit.lean`). -/
 theorem t2_rej : TwinGK.oneYP t2 = true ∧ CertAut.Hacc (C45.back t2) = false ∧ TwinGK.leavesT t2 = 14 ∧
     CertAut.mval (C45.back t2) = 5 := by decide +kernel
 """
@@ -528,8 +532,8 @@ def build(fx):
                           'import CombinatorCalculusPlayground.Universality.TwinInvariantCerts')
              % ('C70 at %s — the %d-state invariant certificate (R67 §1.5)' % (nm, c['nstates']),
                 '-- Stage 527\'s `cert_%s_K3.json` (fixture `probes/stage528_invcert_fixture.json`).' % nm)]
-        L.append('-- the 706-group literal of t3 exceeds the default recursion depth of the list-literal elaborator.\n'
-                 'set_option maxRecDepth 20000\n')
+        L.append('-- the %d-group literal of %s needs more than the default recursion depth of the list-literal '
+                 'elaborator.\nset_option maxRecDepth 20000\n' % (c['nstates'], nm))
         L += grouped_block(nm, c)
         L.append('end TwinInvCerts\n')
         files[os.path.join(U, 'TwinInvariantCerts%s.lean' % nm.upper())] = '\n'.join(L)

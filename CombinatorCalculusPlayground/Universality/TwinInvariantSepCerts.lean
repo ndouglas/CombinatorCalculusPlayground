@@ -20,8 +20,9 @@ abbrev y2 : GT Nat := .c 2
 /-- `t₂ = S (S (S (S (S S S (S y))))) (S (S S)) (S S)` (R67), as a `Tm`. -/
 def t2 : Tm := .app (.app (.app (.S) (.app (.S) (.app (.S) (.app (.S) (.app (.app (.app (.S) (.S)) (.S)) (.app (.S) (.c true))))))) (.app (.S) (.app (.S) (.S)))) (.app (.S) (.S))
 
-/-- t₂ is an H-rejected one-`Y` term with 14 leaves and `mval` 5 [kernel] (C61 fails there too, R67 §1.5: [checked in
-Python, exact certificate, 450 states]; its invariant certificate is not pinned in the kernel). -/
+/-- t₂ is an H-rejected one-`Y` term with 14 leaves and `mval` 5 [kernel]. C61 fails there too [kernel]: its invariant
+certificate is `TwinInvCerts.t2_noCert` (`TwinInvariantCertsT2.lean`, not imported here to keep this file light; the two
+definitions of t₂ are equal by `rfl`, `Audit.lean`). -/
 theorem t2_rej : TwinGK.oneYP t2 = true ∧ CertAut.Hacc (C45.back t2) = false ∧ TwinGK.leavesT t2 = 14 ∧
     CertAut.mval (C45.back t2) = 5 := by decide +kernel
 

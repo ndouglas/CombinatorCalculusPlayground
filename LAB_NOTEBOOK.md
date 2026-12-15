@@ -11470,3 +11470,9 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Ledger: C70 PROVED [kernel]; C61 REFUTED [kernel]; C68 REFUTED modulo N1 (unchanged, Stab product Python); t₁ / t₂
   twin instances separated [kernel]. Notes §121. Axioms ⊆ [propext, Quot.sound], pinned in `Audit.lean`.
 - Not done: t₃'s separation and the 19 other resisting members; C71; the Stab_σ product in the kernel.
+- C61's failure yields no joinable twin instance; RTA #97 unaffected. C61^H: only the C61 instance is kernel (the
+  reduction C61^H ⇒ C61 is paper).
+- Review (0 critical, 0 major, 3 minor, 6 nits; all applied): m1 stale `t2_rej` docstring fixed, the two t₂ tied by
+  `rfl` (`Stage528.t2_link`); m2 no joinable pair / RTA #97 unaffected stated; m3 C61^H label; n1 per-file
+  `maxRecDepth` comment; n2 counts; n3 `c61_false : ¬ TwinInv.C61` (`C61_iff`); n4 mutation count is Python; n5
+  kill by PID, not pkill; n6 remaining lemmas pinned.

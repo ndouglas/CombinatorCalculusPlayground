@@ -4988,3 +4988,27 @@ import CombinatorCalculusPlayground.Universality.TwinInvariantSepCerts
 #guard_msgs in #print axioms TwinInvSepCerts.sep_t2_P3
 /-- info: 'TwinInvSepCerts.sep_t2_P4' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinInvSepCerts.sep_t2_P4
+
+-- Stage 528 review m1: the two definitions of t₂ (separations / invariant certificate) are the same term.
+theorem Stage528.t2_link : TwinInvSepCerts.t2 = TwinInvCerts.t2 := rfl
+/-- info: 'Stage528.t2_link' does not depend on any axioms -/
+#guard_msgs in #print axioms Stage528.t2_link
+-- Stage 528 review n3, n6: `c61_false` states `¬ TwinInv.C61`, `C61_iff` unfolds it; the remaining lemmas pinned.
+/-- info: 'TwinInvCerts.C61_iff' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinInvCerts.C61_iff
+/-- info: 'TwinInv.closeAt_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInv.closeAt_sound
+/-- info: 'TwinInv.closedOK_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInv.closedOK_sound
+/-- info: 'TwinInv.mem_flat' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInv.mem_flat
+/-- info: 'TwinInvCerts.t1_noRoute' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInvCerts.t1_noRoute
+/-- info: 'TwinInvCerts.t1_mem' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinInvCerts.t1_mem
+/-- info: 'TwinInvCerts.t1_closed' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinInvCerts.t1_closed
+/-- info: 'TwinInvCerts.t2_vals' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinInvCerts.t2_vals
+/-- info: 'TwinInvCerts.t3_vals' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinInvCerts.t3_vals

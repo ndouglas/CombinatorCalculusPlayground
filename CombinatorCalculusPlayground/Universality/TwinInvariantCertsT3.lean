@@ -11,7 +11,7 @@ open C45 (Tm)
 open TwinInv (Trans Val InvCert memOK closedOK valsOK invOK)
 open TwinRoute.Lit
 
--- the 706-group literal of t3 exceeds the default recursion depth of the list-literal elaborator.
+-- the 706-group literal of t3 needs more than the default recursion depth of the list-literal elaborator.
 set_option maxRecDepth 20000
 
 /-- `t3` = `S (S (S (S (S (S S) (S y))))) (S (S S)) (S S)` (14 leaves). -/
