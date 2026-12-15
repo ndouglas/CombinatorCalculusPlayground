@@ -91,6 +91,7 @@ import CombinatorCalculusPlayground.Universality.TwinRouteH
 import CombinatorCalculusPlayground.Universality.TwinElim
 import CombinatorCalculusPlayground.Universality.TwinHeadHoleCerts
 import CombinatorCalculusPlayground.Universality.TwinMH
+import CombinatorCalculusPlayground.Universality.TwinMHTheta
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -4791,3 +4792,24 @@ import CombinatorCalculusPlayground.Universality.TwinMH
 #guard_msgs in #print axioms TwinMH.Ex.e1_ok
 /-- info: 'TwinMH.Ex.C1_P1_P1' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinMH.Ex.C1_P1_P1
+
+-- Stage 523: the Θ(X, S) family glue (`Universality/TwinMHTheta.lean`, R64 §1.4): two-constant certificates on
+-- Dof i (ΘG x̂) B ⇒ MH separation for every V ∈ ClsFH0 s at c₁ (`theta_family_sep`, `ThCert` bundle).
+/-- info: 'TwinMH.fillH_Dof_gen' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinMH.fillH_Dof_gen
+/-- info: 'TwinMH.theta_family_sep' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinMH.theta_family_sep
+/-- info: 'TwinMH.ThCert.separates' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinMH.ThCert.separates
+/-- info: 'TwinMH.thOK_separates' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinMH.thOK_separates
+/-- info: 'TwinMH.ThCert.separates_Θ' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinMH.ThCert.separates_Θ
+/-- info: 'TwinMH.ThCert.separates_swap' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinMH.ThCert.separates_swap
+/-- info: 'TwinMH.Θ₂_law' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMH.Θ₂_law
+/-- info: 'TwinMH.cls_of_normal' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMH.cls_of_normal
+/-- info: 'TwinMH.cls_S' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMH.cls_S
