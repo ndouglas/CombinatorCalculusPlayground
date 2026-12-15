@@ -3,8 +3,8 @@
 -- `TwinPP` instances (R69 §4.4): the four kernel twin pairs pass `TwinPP.sidesOK` (K-free, normal, distinct, neither a
 -- proper subterm of the other) and are the `C43P.TwinPair` sides; the ten blocked members of R68 §1.3 (`bN` = row N)
 -- as one-`Y` terms and contexts (`ctx_*`). The per-member separations are in `TwinPPCertsB*.lean`.
--- Controls (all [kernel]): the H-accepted contexts `y S` and `S S y S` fail PP — their least tables contain
--- `(root, root)` (`acc_*_fails`) and a pure term is in `L(root)`, so no table passes (`acc_*_noPP`, review m1);
+-- Controls (all [kernel]): the H-accepted contexts `y S` and `S S y S` fail PP — `pairOK` is false at the given fuel
+-- (`acc_*_fails`; that the least table contains `(root, root)` is checked in Python) and a pure term is in `L(root)`, so no table passes (`acc_*_noPP`, review m1);
 -- the Stage 530 `noy` mutation fails (Y); the least table with the forbidden `(y, y)` seed contains `(root, root)`
 -- (`yy_*`); the positive control t₁ / P3 (separated) passes PP as well (`pos_sep`).
 -- Data: fixture `probes/stage532_ppcert_fixture.json`.
@@ -214,8 +214,8 @@ def G_acc_yS : List (List (Nat × Nat)) := [
   [(40, 45), (44, 40)],
   [(36, 47)]]
 
-/-- the H-accepted control fails PP [kernel]: (M), (C), (Y) hold, the kernel's least table (10 rounds)
-contains `(root, root)`. -/
+/-- the H-accepted control fails PP [kernel]: (M), (C), (Y) hold and `pairOK` with fuel 12 is false (that the
+least table contains `(root, root)` is checked in Python; `_noPP` shows no table passes). -/
 theorem acc_yS_fails : TwinInv.memOK (TwinInv.flatFrom 0 G_acc_yS) 2 acc_yS = true ∧ TwinInv.closedOKG G_acc_yS = true ∧
     yRuleOK (TwinInv.flatFrom 0 G_acc_yS) (ofT twinP3₁) = true ∧ yRuleOK (TwinInv.flatFrom 0 G_acc_yS) (ofT twinP3₂) = true ∧
     pairOK G_acc_yS (ofT twinP3₁) (ofT twinP3₂) 2 12 = false := by decide +kernel
@@ -287,8 +287,8 @@ def G_acc_SSyS : List (List (Nat × Nat)) := [
   [(42, 47), (46, 42)],
   [(38, 49)]]
 
-/-- the H-accepted control fails PP [kernel]: (M), (C), (Y) hold, the kernel's least table (10 rounds)
-contains `(root, root)`. -/
+/-- the H-accepted control fails PP [kernel]: (M), (C), (Y) hold and `pairOK` with fuel 12 is false (that the
+least table contains `(root, root)` is checked in Python; `_noPP` shows no table passes). -/
 theorem acc_SSyS_fails : TwinInv.memOK (TwinInv.flatFrom 0 G_acc_SSyS) 4 acc_SSyS = true ∧ TwinInv.closedOKG G_acc_SSyS = true ∧
     yRuleOK (TwinInv.flatFrom 0 G_acc_SSyS) (ofT twinP3₁) = true ∧ yRuleOK (TwinInv.flatFrom 0 G_acc_SSyS) (ofT twinP3₂) = true ∧
     pairOK G_acc_SSyS (ofT twinP3₁) (ofT twinP3₂) 4 12 = false := by decide +kernel
