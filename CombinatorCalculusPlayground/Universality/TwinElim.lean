@@ -193,7 +193,89 @@ theorem stH_S_not_good {σ : α → Nat} (hσ : ∀ i, σ i < 35) (x : GT α) :
 theorem not_good_of_clsFH0_S {σ : Nat} {a : Term} (c : ClsFH0 σ (app S a)) : σ ∉ goodStates :=
   c.hst ▸ st_S_not_good a
 
--- ## 4. Non-vacuity
+-- ## 4. Certificate and elimination bundles (consumed by the generated `TwinHeadHoleCerts*.lean`)
+
+/-- a heterogeneous two-constant certificate: the map `(a, b)` (`c₀ ↦ a`, `cᵢ ↦ b`), the final constant `fin`, the
+context `C`, the redex paths `ps` and the tokens `β`. -/
+structure HCert where
+  a : Nat
+  b : Nat
+  fin : Nat
+  C : GT Nat
+  ps : List (List Bool)
+  β : List SpineBottom.Tok
+
+/-- the certificate passes `certOKH`. -/
+def HCert.ok (e : HCert) : Bool := certOKH (mp e.a e.b) e.fin e.C e.ps e.β
+
+/-- every certificate of the bundle passes. -/
+def bundleOK (L : List HCert) : Bool := L.all HCert.ok
+
+/-- every entry of the bundle fails (negative controls). -/
+def bundleNeg (L : List HCert) : Bool := L.all fun e => !e.ok
+
+theorem bundleOK_mem {L : List HCert} (h : bundleOK L = true) {e : HCert} (he : e ∈ L) : e.ok = true :=
+  List.all_eq_true.mp h e he
+
+/-- **bundle soundness** [kernel]: every entry is heterogeneous final-hit exposure at its final constant. -/
+theorem bundleOK_sound {L : List HCert} (h : bundleOK L = true) :
+    ∀ e ∈ L, TwinRouteH.XEFH0H (mp e.a e.b) e.fin e.C :=
+  fun _ he => TwinRouteH.certOKH_sound (bundleOK_mem h he)
+
+/-- **a passing certificate separates** [kernel] (Lemma 2E at the bundle's map): fillers in `ClsFH0 a` at `c₀`, in
+`ClsFH0 b` at `c₁`; the final constant's fillers normal and rh-SUF; the other constant's fillers arbitrary. -/
+theorem HCert.separates {e : HCert} (h : e.ok = true) {x₁ x₂ z₁ z₂ : Term} (cx₁ : ClsFH0 e.a x₁)
+    (cx₂ : ClsFH0 e.a x₂) (cz₁ : ClsFH0 e.b z₁) (cz₂ : ClsFH0 e.b z₂) (hn₁ : NormalForm (pair2 x₁ z₁ e.fin))
+    (hn₂ : NormalForm (pair2 x₂ z₂ e.fin)) (hsuf : RhSuf (pair2 x₁ z₁ e.fin) (pair2 x₂ z₂ e.fin)) :
+    ¬ Joinable (fillH (pair2 x₁ z₁) e.C) (fillH (pair2 x₂ z₂) e.C) :=
+  TwinRouteH.not_joinable_of_certOKH (clsH_pair2 cx₁ cz₁) (clsH_pair2 cx₂ cz₂) hn₁ hn₂ hsuf h
+
+/-- an elimination row: the context `C`, the applied hole `j`, and redex paths `ps` from `C` to `C′` (empty: `C′ = C`;
+otherwise the R₀ normal form) in which `c j` occurs only applied. -/
+structure HRow where
+  C : GT Nat
+  j : Nat
+  ps : List (List Bool)
+
+/-- the row's check: `ps` replays from `C` to some `C′` with `appliedGE j 1 C′`. -/
+def HRow.ok (r : HRow) : Bool :=
+  match TwinRouteH.replayH r.ps r.C with
+  | some C' => appliedGE r.j 1 C'
+  | none => false
+
+def rowsOK (L : List HRow) : Bool := L.all HRow.ok
+
+theorem HRow.ok_sound {r : HRow} (h : r.ok = true) : ∃ C', C45.GT.Steps r.C C' ∧ appliedGE r.j 1 C' = true := by
+  simp only [HRow.ok] at h
+  split at h
+  · rename_i C' hC'
+    exact ⟨C', TwinRouteH.replayH_sound r.ps hC', h⟩
+  · cases h
+
+/-- **Lemma E at a checked row** [kernel]: an arity-1 twin pair at the applied hole gives convertible fillings for
+every filling of the other constants. -/
+theorem HRow.sideRule {r : HRow} (h : r.ok = true) {x x' : Term} (hx : ∀ v, Joinable (app x v) (app x' v))
+    (ρ : Nat → Term) : Joinable (fillH (upd ρ r.j x) r.C) (fillH (upd ρ r.j x') r.C) := by
+  obtain ⟨C', hs, hC'⟩ := HRow.ok_sound h
+  exact TwinElim.sideRule hs hC' (TwinLaw.one hx) ρ
+
+theorem rowsOK_sound {L : List HRow} (h : rowsOK L = true) :
+    ∀ r ∈ L, ∃ C', C45.GT.Steps r.C C' ∧ appliedGE r.j 1 C' = true :=
+  fun r hr => HRow.ok_sound (List.all_eq_true.mp h r hr)
+
+-- literals for the generated files.
+namespace Lit
+/-- `S` -/
+abbrev s : GT Nat := .S
+/-- the constant `c₀` (`y₀`) -/
+abbrev y0 : GT Nat := .c 0
+/-- the constant `c₁` (`y₁`) -/
+abbrev y1 : GT Nat := .c 1
+/-- application -/
+abbrev a : GT Nat → GT Nat → GT Nat := .app
+end Lit
+
+-- ## 5. Non-vacuity
 
 namespace Ex
 
