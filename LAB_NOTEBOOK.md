@@ -11530,3 +11530,27 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Review fixes (n1–n6): `TwinObstrCerts.noDefer_*` — each blocked instance stated over the hypotheses of `sep_of_elim_defer` (σ = `st` of the pair, any `C₀` with `toCtx C₀ = back b`, either side) [kernel]; `b1_rej`, `b5_rej`, `b6_rej` [kernel]; the positive control's least table is [checked in Python]; pin split 183 / 51 / 28; 10 more pins. Notes §123, Review corrections.
 - Not done: mixed sides / iterated elimination in the kernel; the other 35 blocked instances (automata not saved);
   C72; C71(b′); the 7 undecided N = 16 terms. No joinable pair; RTA #97 open.
+
+## 2026-12-15 — Stage 531 (docs, R69): synthesis; the ledger C42–C73; a pair-product certificate separates the 40 blocked instances; C73 with NN / NN^H; C51 false modulo PP and Proposition T
+
+- Synthesis `docs/rta97-r69-synthesis-2026-12-15.md` (first since R58): the chain and route T restated per twin pair
+  after ¬C61; ledger C42–C73 recomputed; minimal open set verified against §§122–123.
+- **Proposition PP** (pair-product certificate) with **Lemma L** (marked lifting: raw copies are the y's of a lift in a
+  y-rule-closed automaton) and **Lemma J** (a join must cross-generate) [paper, R69, reviewed once — reviewer could not
+  break it]: if (root, root) is not in the least pair relation over the automaton with leaves (S, S), (y, runs τ¹),
+  (runs τ², y), then C[τ¹], C[τ²] are not joinable, for normal, distinct, non-nested τ¹, τ². No σ, rh-SUF, route or
+  (N) needed.
+- PP holds on **all 40 blocked (member, pair) instances** (automata now saved) and on the **28 undecided N = 16
+  (term, pair)** instances [checked in Python, three implementations: `pp.py`, the reviewer's `mypp.py` on all 174
+  automata + fixture, `pp2.py` R only on 93]; **C72 on the 40 modulo PP**. H-accepted controls fail PP (43 + 193) but
+  cannot detect a PP bug (a pure term in L(root) on every one; review m1).
+- New: **C73** (PP-completeness, non-nested pairs), **C73^H** (multi-mark, under NN^H), open items **NN** (twin sides
+  never nested, or nested case separately) and **NN^H** (no cross-hole / same-side nesting) (review m2). Sufficient set
+  with PP: {C44′, C73, NN, C73^H, NN^H, Q10}.
+- **Proposition T** [paper sketch, four gaps] puts C72 against AC: C51 false modulo PP and Proposition T (three
+  unwritten gaps, plus the (N) point the reviewer raises) (review m3). RTA #97 open. Notes §124.
+- Not done: PP in the kernel (next, Stage 532); C73 at scale; Proposition T's gaps; C73^H not run; NN.
+- Review (0 blocking, 3 major, 5 minor, 2 nits; all applied): m1 controls vs soundness; m2 nested pairs (NN, NN^H;
+  "generalise verbatim" withdrawn); m3 ¬AC softened, gap (d) added, "no finite-address semantics" dropped; n1 Lemma L
+  r00 / r000; n2 `pp2.py` scope; n3 label; n4 `not_joinable_of_pairOK` hypotheses; n5 C73 evidence caveat. Reviewer's
+  scripts and outputs in `probes/prototypes/stage531/review_r69/` (untracked).
