@@ -19,7 +19,8 @@
 -- (`MHCert.separates`). Redex paths are stored as binary numerals (`decPath`; leading 1 bit, then the path).
 --
 -- **Non-vacuity** (`Ex`): P1 = Θ(S, S) at both holes of `S S S (S y₁) (y₀ (S S))` at σ_i = 24 (a widened R64 instance at
--- the uncertified map (24, 24)): `C[twin₁, twin₁]` vs `C[twin₂, twin₂]` not joinable, entirely in the kernel (the
+-- the map (24, 24), uncertified by R62's Python verdict; the theorem does not depend on that): `C[twin₁, twin₁]` vs
+-- `C[twin₂, twin₂]` not joinable, entirely in the kernel (the
 -- twin law is `TwinSchemas.Θ_app_joinable`).
 --
 -- Not here: the placement list and the certified / uncertified map sets (R62's Python verdict); twin laws of census
@@ -266,14 +267,16 @@ theorem emb_twin₁ : TwinKappa.emb twin₁ = some wP1 := rfl
 theorem P1_law : TwinLaw 1 twin₂ twin₁ :=
   TwinElim.TwinLaw.one fun a => (TwinSchemas.Θ_app_joinable S S a).symm
 
-/-- R64's widened certificate (pair P1, side 0, σ_i = 24, map (24, 24) uncertified for this placement). -/
+/-- R64's widened certificate (pair P1, side 0, σ_i = 24; the map (24, 24) is uncertified for this placement by R62's
+Python verdict). -/
 def e1 : MHCert := ⟨C1, 1, [], wP1, 24,
   [2, 1, 1, 6, 12, 12, 6, 6, 6, 3], [.na, .na, .na, .s1]⟩
 
 theorem e1_ok : e1.ok = true := by decide +kernel
 
 /-- **non-vacuity of the glue theorem** [kernel]: P1's sides at both holes of `S S S (S y₁) (y₀ (S S))` (head hole
-`y₁` at state 24, an uncertified map of the inert reading): not joinable. Every ingredient is in the kernel,
+`y₁` at state 24; the map (24, 24) is uncertified for the inert reading by R62's Python verdict, not used here): not
+joinable. Every ingredient is in the kernel,
 including P1's twin law. -/
 theorem C1_P1_P1 : ¬ Joinable (fillH (hmap 1 twin₁ twin₁) C1) (fillH (hmap 1 twin₂ twin₂) C1) :=
   MHCert.separates e1_ok emb_twin₁ (TwinLaw.refl 1 _) P1_law TwinElim.Ex.cls_twin₁ TwinElim.Ex.cls_twin₂

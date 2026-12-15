@@ -1,11 +1,12 @@
 # Stage 523: R64's D-level MH head-hole certificates and the reviewer's C-level certified-map certificates pinned in the
 # kernel, a Python checker, and the emitter of the decide-checked Lean data
 # `CombinatorCalculusPlayground/Universality/TwinMHCerts*.lean` (checked there by `TwinMH.mhOK` / `mhNeg`,
-# `TwinElim.bundleOK` / `bundleNeg` / `pairedOK`, `TwinMH.orientOK`, all `decide +kernel`; soundness
+# `TwinElim.bundleOK` / `bundleNeg` / `pairedOK`, `TwinMH.thOK` / `thNeg`, all `decide +kernel`; soundness
 # `TwinMH.MHCert.separates` / `mhOK_separates` / `separates_swap`, `TwinElim.HCert.separates`).
 #
-# Data: the committed fixture probes/stage523_mhcerts_fixture.json (provenance inside; built once from the untracked
-# Stage 522 research data) and probes/stage521_headhole_fixture.json (R62's 184 derived placements: applied hole j,
+# Data: the committed fixtures probes/stage523_mhcerts_fixture.json and probes/stage523_theta_fixture.json
+# (provenance inside; built by probes/stage523_build_fixtures.py from the untracked Stage 522 research data — that
+# builder is not used here or by the test) and probes/stage521_headhole_fixture.json (R62's 184 derived placements: applied hole j,
 # base C or its R0 normal form). Populations:
 #   side0 / side1 — R63's 292 open head-hole instances (R64 §1.3 / §1.5), side 0 resp. side 1 of the twin pair at
 #                   the applied hole: 147 + 147 distinct (σ_i, D) statements on 50 + 50 distinct D's;
@@ -14,10 +15,13 @@
 #                   certified maps outside {23,24,25}^2 (that those maps are certified is R62's Python verdict).
 # Each MH entry is checked here (own replay of the base and of the certificate on D = C[y_i := y, y_j := τ_d], the
 # one-Y reading, the final y, extraction on sample ClsFH0(σ_i) fillers; c_j only applied in the base) and in the
-# kernel (MHCert.ok). Both hole labellings of an entry are recorded (members); the second is pinned as an
-# orientation row (swap01 C = C′). Negative controls, for every MH entry: neg_w (τ_d := S; the route runs through the
-# inserted side, so the replay fails), neg_drop (last token dropped; the final y is not reached); cmap: neg_fin (wrong
-# final constant).
+# kernel (MHCert.ok). Both hole labellings of an entry are recorded (members). The second labelling is covered in the
+# kernel by `TwinMH.separates_swap` / `ThCert.separates_swap` for every passing entry; that it is the R62 placement
+# swap01 C (head hole flipped) is checked here in Python only (`orient_rows`, review m1: no orientation rows pinned).
+# Negative controls, for every MH entry: neg_w (τ_d := S; the route runs through the inserted side, so the replay
+# fails), neg_drop (last token dropped; the final y is not reached); cmap: neg_fin (wrong final constant); for every
+# Θ entry: neg_flip (head hole i := 1 - i; the applied-hole check `appliedGE` fails) and neg_x0 (x̂ := c₀; the
+# `!occursC 0 x̂` check fails), and on every 10th Θ entry the final-constant control neg_drop (review m2).
 # CLI:  python3 probes/stage523_mhcerts.py emit     (re-checks, then writes the Lean files)
 #       python3 probes/stage523_mhcerts.py check    (re-checks only; exit 1 on a failure)
 import collections, json, os, sys
@@ -114,7 +118,7 @@ def check_cmap(c, taus=None):
 
 # ---------------- the Θ(X, S) family (R64 §1.4) ----------------
 THETA_FIXTURE = os.path.join(HERE, 'stage523_theta_fixture.json')
-THETA_NEG_STEP = 1
+THETA_NEG_STEP = 10
 
 
 def load_theta():
@@ -142,6 +146,7 @@ def entry_th(e, place):
 
 def check_th(x, beta=None, taus=None):
     """'ok' or the first failure (TwinMH.ThCert.ok, plus the filling comparison at both constants)."""
+    if _occurs(x['xg'], 'y0'): return 'xg_has_c0'
     if x['B'] is None: return 'bad_base'
     if H.min_args(x['B'], 'y%d' % (1 - x['i'])) < 1: return 'not_applied'
     D = Dof2(x['B'], 'y%d' % x['i'], th1(x['xg']))
@@ -158,6 +163,10 @@ def check_th(x, beta=None, taus=None):
     return 'ok'
 
 
+def _occurs(t, c):
+    return t == c if isinstance(t, str) else (_occurs(t[0], c) or _occurs(t[1], c))
+
+
 def theta_orient(T, place):
     """one orientation row per distinct representative context (the other labelling of each member)."""
     rows = {}
@@ -170,9 +179,9 @@ def theta_orient(T, place):
     return [rows[k] for k in sorted(rows)]
 
 
-def lean_th(x, beta=None):
+def lean_th(x, beta=None, i=None, xg=None):
     return '⟨%s, %d, %s, %s, %d, %d, %s, %s⟩' % (
-        lean_tm(x['C']), x['i'], lean_nats([enc(p) for p in x['bps']]), lean_tm(x['xg']), x['si'], x['s'],
+        lean_tm(x['C']), x['i'] if i is None else i, lean_nats([enc(p) for p in x['bps']]), lean_tm(x['xg'] if xg is None else xg), x['si'], x['s'],
         lean_nats([enc(p) for p in x['steps']]), H.lean_toks(x['beta'] if beta is None else beta))
 
 
@@ -285,14 +294,12 @@ def build(F, place, TH=None):
     prev = [MOD + 'TwinMHCertsW']
     X = {p: [entry(e, F, place) for e in F[p]] for p in POPS}
     files, pins = {}, []
-    # (a) the 292: both sides, orientation rows, negatives
+    # (a) the 292: both sides, negatives
     parts = []
     for p in ('side0', 'side1'):
         for n, ch in enumerate(chunks(X[p])):
             parts.append(('%s_%d' % (p, n), 'mh', [lean_mh(x, W[(e['pair'], e['side'])]) for x, e in
                                                    zip(ch, F[p][n * CHUNK:(n + 1) * CHUNK])]))
-        orows = ['(%s, %s)' % (lean_tm(x['C']), lean_tm(R5.parse(t))) for x in X[p] for t in orient_rows(x, place)]
-        parts.append(('%s_orient' % p, 'orient', orows))
         for n, ch in enumerate(chunks(X[p])):
             parts.append(('%s_neg_w_%d' % (p, n), 'mhneg', [lean_mh(x, None, wlit='s') for x in ch]))
             parts.append(('%s_neg_drop_%d' % (p, n), 'mhneg', [lean_mh(x, W[(e['pair'], e['side'])], beta=x['beta'][:-1])
@@ -312,8 +319,6 @@ def build(F, place, TH=None):
         base = f * PER_FILE // CHUNK
         for n, ch in enumerate(chunks(part)):
             parts.append(('wide_%d' % (base + n), 'mh', [lean_mh(x, W[(e['pair'], e['side'])]) for x, e in ch]))
-        parts.append(('wide_orient_%d' % f, 'orient', ['(%s, %s)' % (lean_tm(x['C']), lean_tm(R5.parse(t)))
-                                                      for x, _ in part for t in orient_rows(x, place)]))
         body, oks = mh_file('R64\'s widened MH population, distinct (σ_i, D) certificates, file %d' % f,
                             'R64 §1.5 (14,652 searched instances; 7,326 distinct up to relabelling, 814 D\'s); '
                             'kernel per certificate (`mhOK`).', parts, prev)
@@ -350,6 +355,7 @@ def build(F, place, TH=None):
     files['TwinMHCertsCmap'] = '\n'.join(body + ['end TwinMHCerts\n'])
     pins.append(('TwinMHCertsCmap', oks))
     files['TwinMHCertsW'] = emit_w(F)
+    pins.insert(0, ('TwinMHCertsW', ['emb_' + nm for _, nm in sorted(W.items())]))
     prev = [MOD + 'TwinMHCertsCmap', MOD + 'TwinMHTheta']
     T = [entry_th(e, place) for e in TH['certs']]
     ex = 'open TwinMH (ThCert thOK thNeg)\n'
@@ -358,26 +364,29 @@ def build(F, place, TH=None):
         base = f * PER_FILE // CHUNK
         for n, ch in enumerate(chunks(part)):
             parts.append(('theta_%d' % (base + n), 'th', [lean_th(x) for x in ch]))
-        if f == 0:
-            parts.append(('theta_orient', 'orient', theta_orient(T, place)))
         body, oks = mh_file('Θ(X, S) family certificates at σ_i ∈ {23, 24, 25}, file %d' % f,
                             'R64 §1.4: two-constant certificates on D(x) = C[y_i := c₀, y_j := Θ₁(x̂, S)] (`ThCert.ok`, '
                             'kernel per certificate); rows / coverage a Python verdict (fixture provenance).',
                             parts, prev, ex)
         if f == 0:
             body.append(THETA_NONVAC)
-            oks += ['theta_entry0', 'theta_sep0']
+            oks += ['theta_entry0', 'theta_sep0', 'theta_sep0_inst']
         nm = 'TwinMHThetaCerts%d' % f
         files[nm] = '\n'.join(body + ['end TwinMHCerts\n'])
         pins.append((nm, oks))
         prev = [MOD + nm]
-    for f, part in enumerate(chunks(T[::THETA_NEG_STEP], PER_FILE)):
+    for f, part in enumerate(chunks(T, PER_FILE)):
         base = f * PER_FILE // CHUNK
-        parts = [('theta_neg_drop_%d' % (base + n), 'thneg', [lean_th(x, beta=x['beta'][:-1]) for x in ch])
-                 for n, ch in enumerate(chunks(part))]
+        parts = []
+        for n, ch in enumerate(chunks(part)):
+            parts.append(('theta_neg_flip_%d' % (base + n), 'thneg', [lean_th(x, i=1 - x['i']) for x in ch]))
+            parts.append(('theta_neg_x0_%d' % (base + n), 'thneg', [lean_th(x, xg='y0') for x in ch]))
+            parts.append(('theta_neg_drop_%d' % (base + n), 'thneg',
+                          [lean_th(x, beta=x['beta'][:-1]) for x in ch[::THETA_NEG_STEP]]))
         body, oks = mh_file('negative controls for the Θ-family certificates, file %d' % f,
-                            'neg_drop: every certificate with its last token dropped (the final c₀ is not reached); '
-                            '`thNeg`: every entry fails `ThCert.ok`.', parts, prev, ex)
+                            'neg_flip: head hole i := 1 - i (`appliedGE` fails); neg_x0: x̂ := c₀ (`!occursC 0 x̂` '
+                            'fails); neg_drop (every %d-th entry): last token dropped, a final-constant control. '
+                            '`thNeg`: every entry fails `ThCert.ok`.' % THETA_NEG_STEP, parts, prev, ex)
         nm = 'TwinMHThetaNeg%d' % f
         files[nm] = '\n'.join(body + ['end TwinMHCerts\n'])
         pins.append((nm, oks))
@@ -388,7 +397,7 @@ def build(F, place, TH=None):
     pin.append('')
     for _, oks in pins:
         for o in oks:
-            ax = PIN_AX.get(o, '' if ('orient' in o or o.endswith('_paired')) else '[propext]')
+            ax = PIN_AX.get(o, '' if o.endswith('_paired') else '[propext]')
             msg = 'does not depend on any axioms' if ax == '' else 'depends on axioms: %s' % ax
             pin.append("/-- info: 'TwinMHCerts.%s' %s -/" % (o, msg))
             pin.append('#guard_msgs in #print axioms TwinMHCerts.%s' % o)
@@ -396,9 +405,11 @@ def build(F, place, TH=None):
     return {os.path.join(U, nm + '.lean'): txt for nm, txt in files.items()}, X
 
 
-PIN_AX = {'side0_sep0': '[propext, Quot.sound]', 'theta_sep0': '[propext, Quot.sound]'}
+PIN_AX = {'side0_sep0': '[propext, Quot.sound]', 'theta_sep0': '[propext, Quot.sound]',
+          'theta_sep0_inst': '[propext, Quot.sound]'}
 
-NONVAC = '''/-- the first side-0 entry: `S S S (S (S y₁)) (y₀ S)`, head hole y₁ at σ_i = 24, pair 2 = Θ(S (S S), S) side 0. -/
+NONVAC = '''/-- the first side-0 entry: `S S S (S (S y₁)) (y₀ S)`, head hole y₁ at σ_i = 24, fixture pair 0
+(t2wide pair 2) = Θ(S (S S), S), side 0. -/
 theorem side0_entry0 : side0_0[0]? = some ⟨a (a (a (a s s) s) (a s (a s y1))) (a y0 s), 1, [], w0_0, 24,
     [2, 1, 1, 1, 3, 3, 3, 60, 120, 120, 60, 60, 30, 60, 60, 30, 492, 492, 492, 246, 246, 246, 123],
     [.na, .na, .na, .nf, .na, .na, .na, .na, .s1]⟩ := rfl
@@ -428,6 +439,8 @@ def run_checks(F, place):
     res['cmap_neg_fin'] = collections.Counter(check_cmap(dict(c, fin=1 - c['fin']), taus=[]) for c in F['cmap'])
     T = [entry_th(e, place) for e in load_theta()['certs']]
     res['theta'] = collections.Counter(check_th(x) for x in T)
+    res['theta_neg_flip'] = collections.Counter(check_th(dict(x, i=1 - x['i']), taus=[]) for x in T)
+    res['theta_neg_x0'] = collections.Counter(check_th(dict(x, xg='y0'), taus=[]) for x in T)
     res['theta_neg_drop'] = collections.Counter(check_th(x, beta=x['beta'][:-1], taus=[]) for x in T[::THETA_NEG_STEP])
     theta_orient(T, place)
     return res
@@ -448,6 +461,17 @@ theorem theta_sep0 : ∀ e, theta_0[0]? = some e → e.σ = 23 → ∀ {X : Term
   have hok := List.all_eq_true.mp theta_0_ok e (List.mem_of_getElem? he)
   exact TwinMH.ThCert.separates_Θ hok hk hn hs (hσ ▸ TwinElim.Ex.cls_κ₁) (hσ ▸ TwinElim.Ex.cls_κ₂) TwinOmega.kappa_normal.1
     TwinOmega.kappa_normal.2 (TwinFinalHit.rhSuf_of_rh_eq (by decide) rfl) b b'
+
+/-- **a concrete Θ instance** [kernel] (review m3): `theta_sep0` at X = `S (S (S S))` (normal, K-free, state 3 = the
+first entry's c₁-state), on `S S S (S y₀) (y₁ S)`: κ₁ / κ₂ at the head hole y₀, Θ₁ / Θ₂(`S (S (S S))`, S) at the
+applied hole y₁ — not joinable. -/
+theorem theta_sep0_inst : ¬ Joinable
+    (TwinRouteH.fillH (TwinMH.hmap 0 TwinKappa.κ₁ (TwinSchemas.Θ₁ (app S (app S (app S S))) S))
+      (a (a (a (a s s) s) (a s y0)) (a y1 s)))
+    (TwinRouteH.fillH (TwinMH.hmap 0 TwinKappa.κ₂ (TwinSchemas.Θ₂ (app S (app S (app S S))) S))
+      (a (a (a (a s s) s) (a s y0)) (a y1 s))) :=
+  theta_sep0 _ (by rfl) rfl (X := app S (app S (app S S))) ((kFree_iff).1 rfl) (stepOnce_none_normal rfl)
+    (by decide) true false
 '''
 
 

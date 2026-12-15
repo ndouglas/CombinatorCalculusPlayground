@@ -2,12 +2,46 @@
 --! # Stage 523: axiom pins for the decide-checked MH bundles (TwinMHCerts*.lean)
 import CombinatorCalculusPlayground.Universality.TwinMHThetaNeg14
 
+/-- info: 'TwinMHCerts.emb_w0_0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.emb_w0_0
+/-- info: 'TwinMHCerts.emb_w0_1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.emb_w0_1
+/-- info: 'TwinMHCerts.emb_w1_0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.emb_w1_0
+/-- info: 'TwinMHCerts.emb_w1_1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.emb_w1_1
+/-- info: 'TwinMHCerts.emb_w2_0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.emb_w2_0
+/-- info: 'TwinMHCerts.emb_w2_1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.emb_w2_1
+/-- info: 'TwinMHCerts.emb_w3_0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.emb_w3_0
+/-- info: 'TwinMHCerts.emb_w3_1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.emb_w3_1
+/-- info: 'TwinMHCerts.emb_w4_0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.emb_w4_0
+/-- info: 'TwinMHCerts.emb_w4_1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.emb_w4_1
+/-- info: 'TwinMHCerts.emb_w5_0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.emb_w5_0
+/-- info: 'TwinMHCerts.emb_w5_1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.emb_w5_1
+/-- info: 'TwinMHCerts.emb_w6_0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.emb_w6_0
+/-- info: 'TwinMHCerts.emb_w6_1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.emb_w6_1
+/-- info: 'TwinMHCerts.emb_w7_0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.emb_w7_0
+/-- info: 'TwinMHCerts.emb_w8_0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.emb_w8_0
+/-- info: 'TwinMHCerts.emb_w9_0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.emb_w9_0
+/-- info: 'TwinMHCerts.emb_w10_0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.emb_w10_0
 /-- info: 'TwinMHCerts.side0_0_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.side0_0_ok
 /-- info: 'TwinMHCerts.side0_1_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.side0_1_ok
-/-- info: 'TwinMHCerts.side0_orient_ok' does not depend on any axioms -/
-#guard_msgs in #print axioms TwinMHCerts.side0_orient_ok
 /-- info: 'TwinMHCerts.side0_neg_w_0_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.side0_neg_w_0_ok
 /-- info: 'TwinMHCerts.side0_neg_drop_0_ok' depends on axioms: [propext] -/
@@ -20,8 +54,6 @@ import CombinatorCalculusPlayground.Universality.TwinMHThetaNeg14
 #guard_msgs in #print axioms TwinMHCerts.side1_0_ok
 /-- info: 'TwinMHCerts.side1_1_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.side1_1_ok
-/-- info: 'TwinMHCerts.side1_orient_ok' does not depend on any axioms -/
-#guard_msgs in #print axioms TwinMHCerts.side1_orient_ok
 /-- info: 'TwinMHCerts.side1_neg_w_0_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.side1_neg_w_0_ok
 /-- info: 'TwinMHCerts.side1_neg_drop_0_ok' depends on axioms: [propext] -/
@@ -54,8 +86,6 @@ import CombinatorCalculusPlayground.Universality.TwinMHThetaNeg14
 #guard_msgs in #print axioms TwinMHCerts.wide_8_ok
 /-- info: 'TwinMHCerts.wide_9_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.wide_9_ok
-/-- info: 'TwinMHCerts.wide_orient_0_ok' does not depend on any axioms -/
-#guard_msgs in #print axioms TwinMHCerts.wide_orient_0_ok
 /-- info: 'TwinMHCerts.wide_10_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.wide_10_ok
 /-- info: 'TwinMHCerts.wide_11_ok' depends on axioms: [propext] -/
@@ -76,8 +106,6 @@ import CombinatorCalculusPlayground.Universality.TwinMHThetaNeg14
 #guard_msgs in #print axioms TwinMHCerts.wide_18_ok
 /-- info: 'TwinMHCerts.wide_19_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.wide_19_ok
-/-- info: 'TwinMHCerts.wide_orient_1_ok' does not depend on any axioms -/
-#guard_msgs in #print axioms TwinMHCerts.wide_orient_1_ok
 /-- info: 'TwinMHCerts.wide_20_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.wide_20_ok
 /-- info: 'TwinMHCerts.wide_21_ok' depends on axioms: [propext] -/
@@ -98,8 +126,6 @@ import CombinatorCalculusPlayground.Universality.TwinMHThetaNeg14
 #guard_msgs in #print axioms TwinMHCerts.wide_28_ok
 /-- info: 'TwinMHCerts.wide_29_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.wide_29_ok
-/-- info: 'TwinMHCerts.wide_orient_2_ok' does not depend on any axioms -/
-#guard_msgs in #print axioms TwinMHCerts.wide_orient_2_ok
 /-- info: 'TwinMHCerts.wide_30_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.wide_30_ok
 /-- info: 'TwinMHCerts.wide_31_ok' depends on axioms: [propext] -/
@@ -120,8 +146,6 @@ import CombinatorCalculusPlayground.Universality.TwinMHThetaNeg14
 #guard_msgs in #print axioms TwinMHCerts.wide_38_ok
 /-- info: 'TwinMHCerts.wide_39_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.wide_39_ok
-/-- info: 'TwinMHCerts.wide_orient_3_ok' does not depend on any axioms -/
-#guard_msgs in #print axioms TwinMHCerts.wide_orient_3_ok
 /-- info: 'TwinMHCerts.wide_40_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.wide_40_ok
 /-- info: 'TwinMHCerts.wide_41_ok' depends on axioms: [propext] -/
@@ -142,8 +166,6 @@ import CombinatorCalculusPlayground.Universality.TwinMHThetaNeg14
 #guard_msgs in #print axioms TwinMHCerts.wide_48_ok
 /-- info: 'TwinMHCerts.wide_49_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.wide_49_ok
-/-- info: 'TwinMHCerts.wide_orient_4_ok' does not depend on any axioms -/
-#guard_msgs in #print axioms TwinMHCerts.wide_orient_4_ok
 /-- info: 'TwinMHCerts.wide_50_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.wide_50_ok
 /-- info: 'TwinMHCerts.wide_51_ok' depends on axioms: [propext] -/
@@ -164,8 +186,6 @@ import CombinatorCalculusPlayground.Universality.TwinMHThetaNeg14
 #guard_msgs in #print axioms TwinMHCerts.wide_58_ok
 /-- info: 'TwinMHCerts.wide_59_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.wide_59_ok
-/-- info: 'TwinMHCerts.wide_orient_5_ok' does not depend on any axioms -/
-#guard_msgs in #print axioms TwinMHCerts.wide_orient_5_ok
 /-- info: 'TwinMHCerts.wide_60_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.wide_60_ok
 /-- info: 'TwinMHCerts.wide_61_ok' depends on axioms: [propext] -/
@@ -186,8 +206,6 @@ import CombinatorCalculusPlayground.Universality.TwinMHThetaNeg14
 #guard_msgs in #print axioms TwinMHCerts.wide_68_ok
 /-- info: 'TwinMHCerts.wide_69_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.wide_69_ok
-/-- info: 'TwinMHCerts.wide_orient_6_ok' does not depend on any axioms -/
-#guard_msgs in #print axioms TwinMHCerts.wide_orient_6_ok
 /-- info: 'TwinMHCerts.wide_70_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.wide_70_ok
 /-- info: 'TwinMHCerts.wide_71_ok' depends on axioms: [propext] -/
@@ -196,8 +214,6 @@ import CombinatorCalculusPlayground.Universality.TwinMHThetaNeg14
 #guard_msgs in #print axioms TwinMHCerts.wide_72_ok
 /-- info: 'TwinMHCerts.wide_73_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.wide_73_ok
-/-- info: 'TwinMHCerts.wide_orient_7_ok' does not depend on any axioms -/
-#guard_msgs in #print axioms TwinMHCerts.wide_orient_7_ok
 /-- info: 'TwinMHCerts.wide_neg_drop_0_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.wide_neg_drop_0_ok
 /-- info: 'TwinMHCerts.wide_neg_w_0_ok' depends on axioms: [propext] -/
@@ -622,12 +638,12 @@ import CombinatorCalculusPlayground.Universality.TwinMHThetaNeg14
 #guard_msgs in #print axioms TwinMHCerts.theta_8_ok
 /-- info: 'TwinMHCerts.theta_9_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_9_ok
-/-- info: 'TwinMHCerts.theta_orient_ok' does not depend on any axioms -/
-#guard_msgs in #print axioms TwinMHCerts.theta_orient_ok
 /-- info: 'TwinMHCerts.theta_entry0' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_entry0
 /-- info: 'TwinMHCerts.theta_sep0' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_sep0
+/-- info: 'TwinMHCerts.theta_sep0_inst' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_sep0_inst
 /-- info: 'TwinMHCerts.theta_10_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_10_ok
 /-- info: 'TwinMHCerts.theta_11_ok' depends on axioms: [propext] -/
@@ -898,293 +914,873 @@ import CombinatorCalculusPlayground.Universality.TwinMHThetaNeg14
 #guard_msgs in #print axioms TwinMHCerts.theta_143_ok
 /-- info: 'TwinMHCerts.theta_144_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_144_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_0_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_0_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_0_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_0_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_0_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_0_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_1_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_1_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_1_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_1_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_1_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_1_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_2_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_2_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_2_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_2_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_2_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_2_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_3_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_3_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_3_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_3_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_3_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_3_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_4_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_4_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_4_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_4_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_4_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_4_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_5_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_5_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_5_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_5_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_5_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_5_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_6_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_6_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_6_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_6_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_6_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_6_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_7_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_7_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_7_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_7_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_7_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_7_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_8_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_8_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_8_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_8_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_8_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_8_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_9_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_9_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_9_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_9_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_9_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_9_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_10_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_10_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_10_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_10_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_10_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_10_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_11_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_11_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_11_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_11_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_11_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_11_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_12_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_12_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_12_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_12_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_12_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_12_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_13_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_13_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_13_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_13_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_13_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_13_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_14_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_14_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_14_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_14_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_14_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_14_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_15_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_15_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_15_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_15_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_15_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_15_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_16_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_16_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_16_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_16_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_16_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_16_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_17_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_17_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_17_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_17_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_17_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_17_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_18_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_18_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_18_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_18_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_18_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_18_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_19_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_19_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_19_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_19_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_19_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_19_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_20_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_20_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_20_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_20_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_20_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_20_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_21_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_21_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_21_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_21_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_21_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_21_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_22_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_22_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_22_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_22_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_22_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_22_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_23_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_23_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_23_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_23_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_23_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_23_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_24_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_24_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_24_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_24_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_24_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_24_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_25_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_25_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_25_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_25_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_25_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_25_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_26_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_26_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_26_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_26_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_26_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_26_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_27_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_27_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_27_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_27_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_27_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_27_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_28_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_28_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_28_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_28_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_28_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_28_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_29_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_29_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_29_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_29_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_29_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_29_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_30_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_30_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_30_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_30_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_30_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_30_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_31_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_31_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_31_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_31_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_31_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_31_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_32_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_32_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_32_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_32_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_32_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_32_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_33_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_33_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_33_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_33_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_33_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_33_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_34_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_34_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_34_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_34_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_34_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_34_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_35_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_35_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_35_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_35_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_35_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_35_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_36_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_36_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_36_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_36_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_36_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_36_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_37_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_37_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_37_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_37_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_37_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_37_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_38_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_38_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_38_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_38_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_38_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_38_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_39_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_39_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_39_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_39_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_39_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_39_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_40_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_40_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_40_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_40_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_40_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_40_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_41_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_41_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_41_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_41_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_41_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_41_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_42_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_42_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_42_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_42_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_42_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_42_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_43_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_43_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_43_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_43_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_43_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_43_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_44_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_44_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_44_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_44_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_44_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_44_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_45_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_45_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_45_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_45_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_45_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_45_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_46_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_46_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_46_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_46_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_46_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_46_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_47_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_47_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_47_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_47_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_47_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_47_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_48_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_48_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_48_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_48_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_48_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_48_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_49_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_49_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_49_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_49_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_49_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_49_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_50_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_50_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_50_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_50_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_50_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_50_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_51_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_51_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_51_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_51_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_51_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_51_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_52_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_52_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_52_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_52_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_52_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_52_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_53_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_53_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_53_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_53_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_53_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_53_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_54_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_54_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_54_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_54_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_54_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_54_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_55_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_55_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_55_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_55_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_55_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_55_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_56_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_56_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_56_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_56_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_56_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_56_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_57_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_57_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_57_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_57_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_57_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_57_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_58_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_58_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_58_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_58_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_58_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_58_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_59_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_59_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_59_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_59_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_59_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_59_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_60_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_60_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_60_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_60_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_60_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_60_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_61_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_61_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_61_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_61_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_61_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_61_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_62_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_62_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_62_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_62_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_62_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_62_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_63_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_63_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_63_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_63_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_63_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_63_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_64_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_64_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_64_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_64_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_64_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_64_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_65_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_65_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_65_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_65_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_65_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_65_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_66_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_66_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_66_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_66_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_66_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_66_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_67_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_67_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_67_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_67_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_67_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_67_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_68_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_68_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_68_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_68_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_68_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_68_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_69_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_69_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_69_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_69_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_69_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_69_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_70_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_70_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_70_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_70_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_70_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_70_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_71_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_71_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_71_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_71_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_71_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_71_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_72_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_72_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_72_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_72_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_72_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_72_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_73_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_73_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_73_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_73_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_73_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_73_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_74_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_74_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_74_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_74_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_74_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_74_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_75_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_75_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_75_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_75_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_75_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_75_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_76_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_76_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_76_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_76_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_76_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_76_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_77_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_77_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_77_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_77_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_77_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_77_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_78_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_78_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_78_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_78_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_78_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_78_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_79_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_79_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_79_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_79_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_79_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_79_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_80_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_80_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_80_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_80_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_80_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_80_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_81_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_81_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_81_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_81_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_81_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_81_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_82_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_82_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_82_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_82_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_82_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_82_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_83_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_83_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_83_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_83_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_83_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_83_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_84_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_84_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_84_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_84_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_84_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_84_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_85_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_85_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_85_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_85_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_85_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_85_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_86_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_86_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_86_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_86_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_86_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_86_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_87_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_87_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_87_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_87_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_87_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_87_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_88_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_88_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_88_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_88_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_88_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_88_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_89_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_89_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_89_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_89_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_89_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_89_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_90_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_90_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_90_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_90_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_90_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_90_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_91_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_91_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_91_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_91_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_91_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_91_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_92_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_92_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_92_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_92_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_92_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_92_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_93_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_93_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_93_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_93_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_93_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_93_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_94_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_94_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_94_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_94_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_94_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_94_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_95_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_95_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_95_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_95_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_95_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_95_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_96_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_96_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_96_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_96_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_96_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_96_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_97_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_97_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_97_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_97_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_97_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_97_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_98_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_98_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_98_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_98_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_98_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_98_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_99_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_99_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_99_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_99_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_99_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_99_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_100_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_100_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_100_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_100_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_100_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_100_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_101_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_101_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_101_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_101_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_101_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_101_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_102_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_102_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_102_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_102_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_102_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_102_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_103_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_103_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_103_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_103_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_103_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_103_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_104_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_104_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_104_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_104_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_104_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_104_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_105_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_105_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_105_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_105_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_105_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_105_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_106_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_106_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_106_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_106_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_106_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_106_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_107_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_107_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_107_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_107_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_107_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_107_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_108_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_108_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_108_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_108_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_108_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_108_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_109_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_109_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_109_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_109_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_109_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_109_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_110_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_110_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_110_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_110_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_110_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_110_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_111_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_111_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_111_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_111_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_111_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_111_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_112_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_112_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_112_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_112_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_112_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_112_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_113_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_113_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_113_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_113_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_113_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_113_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_114_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_114_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_114_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_114_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_114_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_114_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_115_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_115_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_115_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_115_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_115_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_115_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_116_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_116_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_116_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_116_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_116_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_116_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_117_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_117_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_117_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_117_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_117_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_117_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_118_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_118_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_118_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_118_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_118_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_118_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_119_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_119_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_119_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_119_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_119_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_119_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_120_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_120_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_120_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_120_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_120_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_120_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_121_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_121_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_121_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_121_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_121_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_121_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_122_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_122_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_122_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_122_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_122_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_122_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_123_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_123_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_123_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_123_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_123_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_123_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_124_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_124_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_124_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_124_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_124_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_124_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_125_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_125_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_125_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_125_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_125_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_125_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_126_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_126_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_126_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_126_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_126_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_126_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_127_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_127_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_127_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_127_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_127_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_127_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_128_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_128_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_128_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_128_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_128_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_128_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_129_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_129_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_129_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_129_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_129_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_129_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_130_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_130_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_130_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_130_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_130_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_130_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_131_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_131_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_131_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_131_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_131_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_131_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_132_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_132_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_132_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_132_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_132_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_132_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_133_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_133_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_133_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_133_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_133_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_133_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_134_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_134_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_134_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_134_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_134_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_134_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_135_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_135_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_135_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_135_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_135_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_135_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_136_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_136_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_136_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_136_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_136_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_136_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_137_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_137_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_137_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_137_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_137_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_137_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_138_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_138_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_138_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_138_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_138_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_138_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_139_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_139_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_139_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_139_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_139_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_139_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_140_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_140_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_140_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_140_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_140_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_140_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_141_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_141_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_141_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_141_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_141_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_141_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_142_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_142_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_142_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_142_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_142_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_142_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_143_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_143_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_143_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_143_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_143_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_143_ok
+/-- info: 'TwinMHCerts.theta_neg_flip_144_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_flip_144_ok
+/-- info: 'TwinMHCerts.theta_neg_x0_144_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMHCerts.theta_neg_x0_144_ok
 /-- info: 'TwinMHCerts.theta_neg_drop_144_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMHCerts.theta_neg_drop_144_ok

@@ -12,7 +12,8 @@
 --   applied-hole fillers τ, τ′ ∈ {Θ₁(X, S), Θ₂(X, S)} (or anything twin with Θ₁(X, S)): `C[x, τ]`, `C[x′, τ′]` not
 --   joinable.
 -- * `ThCert` / `ThCert.ok` / `ThCert.separates`: the bundle form consumed by the generated `TwinMHThetaCerts*.lean`.
--- * `theta_family_normal`: the same for normal X directly (`ClsFH0` from normality).
+-- * `ThCert.separates_Θ`: the same for normal K-free V directly (`ClsFH0` from normality, `cls_of_normal`), with the
+--   Θ₁ / Θ₂ sides; `ThCert.separates_swap`: the other hole labelling.
 --
 -- Not here: which (placement, σ_i, x̂) carry a certificate and that every normal X falls under one x̂ (R64 §1.4's
 -- table facts and coverage, [checked in Python]); the placement list (R62, Python).

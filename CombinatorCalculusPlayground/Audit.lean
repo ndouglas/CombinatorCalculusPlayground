@@ -4813,3 +4813,21 @@ import CombinatorCalculusPlayground.Universality.TwinMHTheta
 #guard_msgs in #print axioms TwinMH.cls_of_normal
 /-- info: 'TwinMH.cls_S' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMH.cls_S
+
+-- Stage 523 review n3: the small lemmas of TwinMH / TwinMHTheta.
+/-- info: 'TwinMH.hmap_zero' depends on axioms: [Quot.sound] -/
+#guard_msgs in #print axioms TwinMH.hmap_zero
+/-- info: 'TwinMH.TwinLaw.refl' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinMH.TwinLaw.refl
+/-- info: 'TwinMH.TwinLaw.symm' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinMH.TwinLaw.symm
+/-- info: 'TwinMH.occ_of_constsLE1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinMH.occ_of_constsLE1
+/-- info: 'TwinMH.ne_one_sub' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinMH.ne_one_sub
+/-- info: 'TwinMH.Θ₁_law' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinMH.Θ₁_law
+/-- info: 'TwinMH.fillH_ΘG' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinMH.fillH_ΘG
+/-- info: 'TwinMH.fillH_pair2_xg' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinMH.fillH_pair2_xg

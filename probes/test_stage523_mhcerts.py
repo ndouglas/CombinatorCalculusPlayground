@@ -23,6 +23,14 @@ def distinct_D(p):
 
 def test_provenance():
     assert 'Python' in F['provenance'] and 'R62' in F['provenance']
+    assert 'stage523_build_fixtures.py' in F['provenance'] and 'stage523_build_fixtures.py' in TH['provenance']
+
+
+def test_tracked_only():
+    # the emitter and this test never import the fixture builder (which reads untracked prototypes)
+    import sys
+    assert 'stage523_build_fixtures' not in sys.modules
+    assert 'import stage523_build_fixtures' not in open(M.__file__).read()
 
 
 def test_counts():
@@ -54,6 +62,8 @@ def test_negatives_fail():
 
 
 def test_orientations_are_hole_exchanges():
+    # Python only (review m1): the second member of each entry is R62's placement swap01 C with the head hole flipped;
+    # the kernel side is TwinMH.separates_swap, which needs no rows
     n = sum(len(M.orient_rows(x, PLACE)) for p in M.POPS for x in X[p])
     assert n == 145 + 145 + 7326
 
@@ -100,4 +110,6 @@ def test_theta_counts_and_scope():
 def test_theta_certificates_pass_and_negatives_fail():
     assert collections.Counter(M.check_th(x) for x in T) == {'ok': 14430}
     assert all(M.check_th(x, beta=x['beta'][:-1], taus=[]) == 'wrong_final' for x in T)
+    assert all(M.check_th(dict(x, i=1 - x['i']), taus=[]) == 'not_applied' for x in T)
+    assert all(M.check_th(dict(x, xg='y0'), taus=[]) == 'xg_has_c0' for x in T)
     assert len(M.theta_orient(T, PLACE)) == 74

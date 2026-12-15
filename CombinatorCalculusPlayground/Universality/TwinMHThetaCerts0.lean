@@ -1065,85 +1065,6 @@ def theta_9 : List ThCert := [
 
 theorem theta_9_ok : thOK theta_9 = true := by decide +kernel
 
-/-- orientation rows, theta_orient (74): the second hole labelling is the hole exchange. -/
-def theta_orient : List (GT Nat × GT Nat) := [
-  (a (a (a s (a s (a (a s (a s s)) (a s y0)))) y1) s, a (a (a s (a s (a (a s (a s s)) (a s y1)))) y0) s),
-  (a s (a s (a (a (a (a s (a s s)) s) y0) (a y1 s))), a s (a s (a (a (a (a s (a s s)) s) y1) (a y0 s)))),
-  (a (a (a s (a s (a (a (a s (a s s)) s) y0))) y1) s, a (a (a s (a s (a (a (a s (a s s)) s) y1))) y0) s),
-  (a s (a (a (a s (a s (a s s))) (a s y0)) (a y1 s)), a s (a (a (a s (a s (a s s))) (a s y1)) (a y0 s))),
-  (a (a (a s (a s (a s (a s s)))) (a s y0)) (a y1 s), a (a (a s (a s (a s (a s s)))) (a s y1)) (a y0 s)),
-  (a s (a s (a (a (a (a s s) s) (a s y0)) (a y1 s))), a s (a s (a (a (a (a s s) s) (a s y1)) (a y0 s)))),
-  (a (a (a s (a s (a (a (a s s) s) (a s y0)))) y1) s, a (a (a s (a s (a (a (a s s) s) (a s y1)))) y0) s),
-  (a s (a (a (a (a s (a s s)) (a s y0)) (a y1 s)) s), a s (a (a (a (a s (a s s)) (a s y1)) (a y0 s)) s)),
-  (a (a (a s (a (a s (a s s)) (a s y0))) s) (a y1 s), a (a (a s (a (a s (a s s)) (a s y1))) s) (a y0 s)),
-  (a s (a (a (a (a s (a s s)) s) y0) (a y1 (a s s))), a s (a (a (a (a s (a s s)) s) y1) (a y0 (a s s)))),
-  (a s (a (a (a (a (a s (a s s)) s) y0) (a y1 s)) s), a s (a (a (a (a (a s (a s s)) s) y1) (a y0 s)) s)),
-  (a s (a (a (a (a s (a s s)) s) y0) (a y1 s)), a s (a (a (a (a s (a s s)) s) y1) (a y0 s))),
-  (a (a s (a (a (a (a s (a s s)) s) y0) (a y1 s))) s, a (a s (a (a (a (a s (a s s)) s) y1) (a y0 s))) s),
-  (a (a (a s (a (a (a s (a s s)) s) y0)) s) (a y1 s), a (a (a s (a (a (a s (a s s)) s) y1)) s) (a y0 s)),
-  (a (a (a s (a (a s (a s s)) s)) (a s y0)) (a y1 s), a (a (a s (a (a s (a s s)) s)) (a s y1)) (a y0 s)),
-  (a (a (a s (a s (a s s))) (a s (a s y0))) (a y1 s), a (a (a s (a s (a s s))) (a s (a s y1))) (a y0 s)),
-  (a (a (a s (a s (a s s))) (a s y0)) (a y1 (a s s)), a (a (a s (a s (a s s))) (a s y1)) (a y0 (a s s))),
-  (a (a (a s (a s (a s s))) (a s y0)) (a y1 s), a (a (a s (a s (a s s))) (a s y1)) (a y0 s)),
-  (a (a (a (a s (a s (a s s))) (a s y0)) (a y1 s)) s, a (a (a (a s (a s (a s s))) (a s y1)) (a y0 s)) s),
-  (a s (a (a (a (a s s) (a s s)) (a s y0)) (a y1 s)), a s (a (a (a (a s s) (a s s)) (a s y1)) (a y0 s))),
-  (a s (a (a (a (a s s) s) (a s (a s y0))) (a y1 s)), a s (a (a (a (a s s) s) (a s (a s y1))) (a y0 s))),
-  (a s (a (a (a (a s s) s) (a s y0)) (a y1 (a s s))), a s (a (a (a (a s s) s) (a s y1)) (a y0 (a s s)))),
-  (a s (a (a (a (a (a s s) s) (a s y0)) (a y1 s)) s), a s (a (a (a (a (a s s) s) (a s y1)) (a y0 s)) s)),
-  (a s (a (a (a (a s s) s) (a s y0)) (a y1 s)), a s (a (a (a (a s s) s) (a s y1)) (a y0 s))),
-  (a (a s (a (a (a (a s s) s) (a s y0)) (a y1 s))) s, a (a s (a (a (a (a s s) s) (a s y1)) (a y0 s))) s),
-  (a (a (a s (a (a (a s s) s) (a s y0))) s) (a y1 s), a (a (a s (a (a (a s s) s) (a s y1))) s) (a y0 s)),
-  (a s (a (a (a (a (a s s) s) s) (a s y0)) (a y1 s)), a s (a (a (a (a (a s s) s) s) (a s y1)) (a y0 s))),
-  (a (a (a (a s (a s s)) (a s (a s y0))) (a y1 s)) s, a (a (a (a s (a s s)) (a s (a s y1))) (a y0 s)) s),
-  (a (a (a (a s (a s s)) (a s s)) (a s y0)) (a y1 s), a (a (a (a s (a s s)) (a s s)) (a s y1)) (a y0 s)),
-  (a (a (a (a s (a s s)) (a s y0)) (a y1 (a s s))) s, a (a (a (a s (a s s)) (a s y1)) (a y0 (a s s))) s),
-  (a (a (a (a s (a s s)) (a s y0)) (a y1 s)) (a s s), a (a (a (a s (a s s)) (a s y1)) (a y0 s)) (a s s)),
-  (a (a (a (a s (a s s)) (a s y0)) (a y1 s)) s, a (a (a (a s (a s s)) (a s y1)) (a y0 s)) s),
-  (a (a (a (a (a s (a s s)) (a s y0)) (a y1 s)) s) s, a (a (a (a (a s (a s s)) (a s y1)) (a y0 s)) s) s),
-  (a (a (a (a s (a s s)) s) (a s (a s y0))) (a y1 s), a (a (a (a s (a s s)) s) (a s (a s y1))) (a y0 s)),
-  (a (a (a (a s (a s s)) s) y0) (a y1 (a s (a s s))), a (a (a (a s (a s s)) s) y1) (a y0 (a s (a s s)))),
-  (a (a (a (a s (a s s)) s) y0) (a y1 (a s s)), a (a (a (a s (a s s)) s) y1) (a y0 (a s s))),
-  (a (a (a (a (a s (a s s)) s) y0) (a y1 (a s s))) s, a (a (a (a (a s (a s s)) s) y1) (a y0 (a s s))) s),
-  (a (a (a (a s (a s s)) s) y0) (a y1 s), a (a (a (a s (a s s)) s) y1) (a y0 s)),
-  (a (a (a (a (a s (a s s)) s) y0) (a y1 s)) (a s s), a (a (a (a (a s (a s s)) s) y1) (a y0 s)) (a s s)),
-  (a (a (a (a (a s (a s s)) s) y0) (a y1 s)) s, a (a (a (a (a s (a s s)) s) y1) (a y0 s)) s),
-  (a (a (a (a (a (a s (a s s)) s) y0) (a y1 s)) s) s, a (a (a (a (a (a s (a s s)) s) y1) (a y0 s)) s) s),
-  (a (a (a (a s s) (a s (a (a (a s s) s) y0))) y1) s, a (a (a (a s s) (a s (a (a (a s s) s) y1))) y0) s),
-  (a (a s s) (a (a (a (a s (a s s)) s) y0) (a y1 s)), a (a s s) (a (a (a (a s (a s s)) s) y1) (a y0 s))),
-  (a (a (a s s) (a (a (a s (a s s)) s) y0)) (a y1 s), a (a (a s s) (a (a (a s (a s s)) s) y1)) (a y0 s)),
-  (a (a (a (a s s) (a (a s (a s s)) s)) y0) (a y1 s), a (a (a (a s s) (a (a s (a s s)) s)) y1) (a y0 s)),
-  (a (a (a (a s s) (a s (a s s))) (a s y0)) (a y1 s), a (a (a (a s s) (a s (a s s))) (a s y1)) (a y0 s)),
-  (a (a (a (a (a s s) (a s (a s s))) s) y0) (a y1 s), a (a (a (a (a s s) (a s (a s s))) s) y1) (a y0 s)),
-  (a (a s s) (a (a (a (a s s) s) (a s y0)) (a y1 s)), a (a s s) (a (a (a (a s s) s) (a s y1)) (a y0 s))),
-  (a (a (a s s) (a (a (a s s) s) (a s y0))) (a y1 s), a (a (a s s) (a (a (a s s) s) (a s y1))) (a y0 s)),
-  (a (a (a (a s s) (a (a s s) s)) (a s y0)) (a y1 s), a (a (a (a s s) (a (a s s) s)) (a s y1)) (a y0 s)),
-  (a (a (a (a s s) (a s s)) (a s (a s y0))) (a y1 s), a (a (a (a s s) (a s s)) (a s (a s y1))) (a y0 s)),
-  (a (a (a (a s s) (a s s)) (a s y0)) (a y1 (a s s)), a (a (a (a s s) (a s s)) (a s y1)) (a y0 (a s s))),
-  (a (a (a (a s s) (a s s)) (a s y0)) (a y1 s), a (a (a (a s s) (a s s)) (a s y1)) (a y0 s)),
-  (a (a (a (a (a s s) (a s s)) (a s y0)) (a y1 s)) s, a (a (a (a (a s s) (a s s)) (a s y1)) (a y0 s)) s),
-  (a (a (a (a (a s s) (a s s)) s) (a s y0)) (a y1 s), a (a (a (a (a s s) (a s s)) s) (a s y1)) (a y0 s)),
-  (a (a (a (a s s) s) (a s (a s (a s y0)))) (a y1 s), a (a (a (a s s) s) (a s (a s (a s y1)))) (a y0 s)),
-  (a (a (a (a s s) s) (a s (a (a s s) y0))) (a y1 s), a (a (a (a s s) s) (a s (a (a s s) y1))) (a y0 s)),
-  (a (a (a (a s s) s) (a s (a s y0))) (a s (a y1 s)), a (a (a (a s s) s) (a s (a s y1))) (a s (a y0 s))),
-  (a (a (a (a s s) s) (a s (a s y0))) (a y1 (a s s)), a (a (a (a s s) s) (a s (a s y1))) (a y0 (a s s))),
-  (a (a (a (a s s) s) (a s (a s y0))) (a y1 s), a (a (a (a s s) s) (a s (a s y1))) (a y0 s)),
-  (a (a (a (a (a s s) s) (a s (a s y0))) (a y1 s)) s, a (a (a (a (a s s) s) (a s (a s y1))) (a y0 s)) s),
-  (a (a (a (a s s) s) (a (a s s) (a s y0))) (a y1 s), a (a (a (a s s) s) (a (a s s) (a s y1))) (a y0 s)),
-  (a (a (a (a s s) s) (a s y0)) (a y1 (a s (a s s))), a (a (a (a s s) s) (a s y1)) (a y0 (a s (a s s)))),
-  (a (a (a (a s s) s) (a s y0)) (a y1 (a s s)), a (a (a (a s s) s) (a s y1)) (a y0 (a s s))),
-  (a (a (a (a (a s s) s) (a s y0)) (a y1 (a s s))) s, a (a (a (a (a s s) s) (a s y1)) (a y0 (a s s))) s),
-  (a (a (a (a s s) s) (a s y0)) (a y1 s), a (a (a (a s s) s) (a s y1)) (a y0 s)),
-  (a (a (a (a (a s s) s) (a s y0)) (a y1 s)) (a s s), a (a (a (a (a s s) s) (a s y1)) (a y0 s)) (a s s)),
-  (a (a (a (a (a s s) s) (a s y0)) (a y1 s)) s, a (a (a (a (a s s) s) (a s y1)) (a y0 s)) s),
-  (a (a (a (a (a (a s s) s) (a s y0)) (a y1 s)) s) s, a (a (a (a (a (a s s) s) (a s y1)) (a y0 s)) s) s),
-  (a (a (a (a (a s s) s) s) (a s (a s y0))) (a y1 s), a (a (a (a (a s s) s) s) (a s (a s y1))) (a y0 s)),
-  (a (a (a (a (a s s) s) s) (a s y0)) (a y1 (a s s)), a (a (a (a (a s s) s) s) (a s y1)) (a y0 (a s s))),
-  (a (a (a (a (a s s) s) s) (a s y0)) (a y1 s), a (a (a (a (a s s) s) s) (a s y1)) (a y0 s)),
-  (a (a (a (a (a (a s s) s) s) (a s y0)) (a y1 s)) s, a (a (a (a (a (a s s) s) s) (a s y1)) (a y0 s)) s),
-  (a (a (a (a (a (a s s) s) s) s) (a s y0)) (a y1 s), a (a (a (a (a (a s s) s) s) s) (a s y1)) (a y0 s))]
-
-theorem theta_orient_ok : theta_orient.all (fun p => orientOK p.1 p.2) = true := by decide +kernel
-
 /-- the first Θ-family entry: X symbolic (x̂ = c₁), the first placement `S S S (S y₀) (y₁ S)`, σ_i = 23. -/
 theorem theta_entry0 : ∃ e, theta_0[0]? = some e ∧ e.xg = .c 1 ∧ e.σ = 23 ∧ e.i = 0 := ⟨_, rfl, rfl, rfl, rfl⟩
 
@@ -1159,5 +1080,16 @@ theorem theta_sep0 : ∀ e, theta_0[0]? = some e → e.σ = 23 → ∀ {X : Term
   have hok := List.all_eq_true.mp theta_0_ok e (List.mem_of_getElem? he)
   exact TwinMH.ThCert.separates_Θ hok hk hn hs (hσ ▸ TwinElim.Ex.cls_κ₁) (hσ ▸ TwinElim.Ex.cls_κ₂) TwinOmega.kappa_normal.1
     TwinOmega.kappa_normal.2 (TwinFinalHit.rhSuf_of_rh_eq (by decide) rfl) b b'
+
+/-- **a concrete Θ instance** [kernel] (review m3): `theta_sep0` at X = `S (S (S S))` (normal, K-free, state 3 = the
+first entry's c₁-state), on `S S S (S y₀) (y₁ S)`: κ₁ / κ₂ at the head hole y₀, Θ₁ / Θ₂(`S (S (S S))`, S) at the
+applied hole y₁ — not joinable. -/
+theorem theta_sep0_inst : ¬ Joinable
+    (TwinRouteH.fillH (TwinMH.hmap 0 TwinKappa.κ₁ (TwinSchemas.Θ₁ (app S (app S (app S S))) S))
+      (a (a (a (a s s) s) (a s y0)) (a y1 s)))
+    (TwinRouteH.fillH (TwinMH.hmap 0 TwinKappa.κ₂ (TwinSchemas.Θ₂ (app S (app S (app S S))) S))
+      (a (a (a (a s s) s) (a s y0)) (a y1 s))) :=
+  theta_sep0 _ (by rfl) rfl (X := app S (app S (app S S))) ((kFree_iff).1 rfl) (stepOnce_none_normal rfl)
+    (by decide) true false
 
 end TwinMHCerts
