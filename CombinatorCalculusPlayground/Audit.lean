@@ -88,6 +88,7 @@ import CombinatorCalculusPlayground.Universality.TwinRouteCertsNew10a
 import CombinatorCalculusPlayground.Universality.TwinRouteCertsNew10b
 import CombinatorCalculusPlayground.Universality.TwinRouteCertsNew10c
 import CombinatorCalculusPlayground.Universality.TwinRouteH
+import CombinatorCalculusPlayground.Universality.TwinElim
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -4685,3 +4686,45 @@ import CombinatorCalculusPlayground.Universality.TwinRouteH
 #guard_msgs in #print axioms TwinRouteH.Ex.pH_example
 /-- info: 'TwinRouteH.Ex.dP_persist' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinRouteH.Ex.dP_persist
+
+-- Stage 521: applied-hole elimination (`Universality/TwinElim.lean`, R63 §2.1–2.3): Lemma E (closed twin law at
+-- arity k, every occurrence of the applied constant with ≥ k arguments), the side rule, the elimination iff, Lemma 2E
+-- at two holes (`ClsH` from two `ClsFH0` fillers), the `S a` state fact (d(0, s) ∉ Σ_good), non-vacuity instances.
+/-- info: 'TwinElim.lemmaE' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinElim.lemmaE
+/-- info: 'TwinElim.lemmaE_conv' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinElim.lemmaE_conv
+/-- info: 'TwinElim.fillH_joinable_of_appliedGE' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinElim.fillH_joinable_of_appliedGE
+/-- info: 'TwinElim.elim_aux' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinElim.elim_aux
+/-- info: 'TwinElim.TwinLaw.one' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinElim.TwinLaw.one
+/-- info: 'TwinElim.sideRule' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinElim.sideRule
+/-- info: 'TwinElim.elim_iff' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinElim.elim_iff
+/-- info: 'TwinElim.clsH_pair2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinElim.clsH_pair2
+/-- info: 'TwinElim.lemma2E_0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinElim.lemma2E_0
+/-- info: 'TwinElim.lemma2E_1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinElim.lemma2E_1
+/-- info: 'TwinElim.d0_not_good' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinElim.d0_not_good
+/-- info: 'TwinElim.st_S_not_good' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinElim.st_S_not_good
+/-- info: 'TwinElim.stH_S_not_good' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinElim.stH_S_not_good
+/-- info: 'TwinElim.not_good_of_clsFH0_S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinElim.not_good_of_clsFH0_S
+/-- info: 'TwinElim.Ex.C0_kappa_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinElim.Ex.C0_kappa_joinable
+/-- info: 'TwinElim.Ex.C0_cert' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinElim.Ex.C0_cert
+/-- info: 'TwinElim.Ex.C0_P1_kappa' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinElim.Ex.C0_P1_kappa
+/-- info: 'TwinElim.Ex.C0_P1_kappa₂' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinElim.Ex.C0_P1_kappa₂
+/-- info: 'TwinElim.Ex.C0_elim' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinElim.Ex.C0_elim
