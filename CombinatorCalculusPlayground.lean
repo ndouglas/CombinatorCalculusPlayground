@@ -119,3 +119,4 @@ import CombinatorCalculusPlayground.Universality.TwinMHTheta
 import CombinatorCalculusPlayground.Universality.TwinMHCertsPins
 import CombinatorCalculusPlayground.Universality.TwinGK
 import CombinatorCalculusPlayground.Universality.TwinGKCertsPins
+import CombinatorCalculusPlayground.Universality.TwinInvariant
