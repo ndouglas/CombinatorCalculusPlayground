@@ -11271,3 +11271,23 @@ separation stands; `stage425_pairs16w40_4m.out`).
   population (states 23 / 24 / 25, σ_i ∈ {23, 24, 25}, C57-conditional); m5 histogram (21: 17, 22: 64, 23: 15, 24: 53);
   m2 / m3 / m8 labels; m9 Prop. 2H.4 recomputed; n1–n6. The reviewer kernel-checked all 5,044 D-level and 834 C-level
   certificates (0 failures) and re-ran the 436; scripts in `stage520/review_r63/` (untracked).
+
+## 2026-12-14 — Stage 521 (kernel): TwinElim.lean — Lemma E, Lemma 2E at two holes, S a state fact; 834 head-hole certificates pinned (kernel per certificate)
+
+- `Universality/TwinElim.lean`: **Lemma E** (`appliedGE`, closed `TwinLaw k`, `lemmaE`, `lemmaE_occ`, `lemmaE_conv`,
+  `pair2` forms), side rule (`sideRule`), elimination iff (`elim_iff`), free-atom bridge `twinLaw_of_twinAt`;
+  **Lemma 2E at two holes** (`mp`, `pair2`, `clsH_pair2`, `lemma2E_0/1`); **`d0_not_good`** (∀ s < 35,
+  d(0, s) ∉ Σ_good; `st_S_not_good`, `stH_S_not_good`); bundles `HCert` / `bundleOK` / `bundleNeg` / `HRow` /
+  `rowsOK` / `pairedOK` with soundness; non-vacuity on `S S S (S y₀) (y₁ S)` (P1 at y₀, κ at y₁).
+- `probes/stage521_headhole.py` (+ fixture, + 9 tests) emits `TwinHeadHoleCerts*.lean`: 834 C-level certificates,
+  one per certified map in {23,24,25}² of the 184 placements — the placement list (R62's enumeration + H verdict), the
+  certified-map sets and the coverage are [checked in Python]; each certificate is [kernel decide]. 822
+  uncertified-map controls (only σ_j changed) + 834 wrong-final controls, 184 Lemma E rows (kernel: S-steps +
+  appliedGE; Python: the 12 paths are the LO route to the NF), certificate-row pairing in the kernel. Flip control fails.
+- The MH head-hole claim is "kernel per certificate": it also rests on the placement list, coverage, the census
+  fillers' ClsFH0 / normal / rh-SUF (not kernel-checked beyond κ, P1) and C65 for arity-≥ 2 head-hole pairs.
+- C65 check (Python, R57 data): 55 / 55 `S a b` arity-2-strict pairs ≤ 18 leaves at state 13; none good; evidence only.
+- Full `lake build` passes; Audit pins (axioms ⊆ [propext, Quot.sound]). Notes §114.
+- Review (0 major, 2 minor, 6 nits; all applied): m1, m2 labels; n1 `fillH_congr` / `lemmaE_occ`; n2
+  `twinLaw_of_twinAt`; n3 row labels; n4 `pairedOK`; n5 controls change only σ_j; n6 wording.
+- Not done: the 5,044 D-level certificates; `TwinAt` for the census pairs; C65 for `S a b`; uncertified maps; H side.
