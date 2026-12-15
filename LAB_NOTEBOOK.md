@@ -11389,3 +11389,34 @@ separation stands; `stage425_pairs16w40_4m.out`).
   ledger cites it; m2 `C67.bcore` docstring (kernel part; D ∈ Stab_σ Python); m3 `good_eq` (= `TwinElim.goodStates`);
   n1 `cover_neg`; n2 frontier identity a fixture fact; n3 path encoding; n4 N = 10 memory an estimate, per-split-index
   coverage the likely route; n5 timing qualified.
+
+## 2026-12-15 — Stage 526 (docs, R66): the Gross–Knuth depth of C61; C69; three unexposed N = 14 terms, C70; the conveyor lemma; hard placement on a Python basis
+
+- Recon `docs/rta97-r66-recon-2026-12-15.md`. **GK census N ≤ 14** [checked in Python; reproduced by the reviewer]:
+  2,817,864 H-rejected one-Y terms at N = 14; y-passive terms (t ∈ Stab_σ) always k\* = 0, all depth in y-duplicating
+  terms (max k\* 16 at N = 14); k\* ≤ knf and k\*_σ ≤ kstab_σ on the whole census; depth is reduction time, not route
+  length.
+- Paper lemmas [paper, R66, reviewed once]: H (head shapes), M (α_σ monotone, ≤ 5 changes, limit α^∞), SC (Stab_σ
+  closed, no y-redex), P (passive = stable, Q10-conditional; σ-independence via SC, m6), C (α^∞ compositional away
+  from S2). α^∞ is not a congruence at S2-forming nodes (exact witness `S y (S y)` vs `S (S y) (S y)` on `y S`); no
+  finite S-model of this shape in sight on one refinement family, not a proof (m5).
+- **C69** (new, conjecture): every Stab_σ reduct of an H-rejected one-Y term has R_σ; C61 ⇐ C69 ∧ C68. Evidence: GK
+  iterates N ≤ 14, random walks N = 9–12 (15.2 M Stab instances), the reviewer's BFS (80,010 / 774,945 Stab pairs at
+  N = 9 / 10), 0 without R.
+- **Three N = 14 terms with no route** (t₁ = `S S S (S y) (S (S (S S)) (S (S S)) (S S))`, t₂, t₃): GK rounds 0–40 /
+  0–50 (author), 0–96 / 0–93 / 0–85 (reviewer), plus lazy, on-demand GK and 783,000 random contractions for t₁ — a
+  capped negative. **Conveyor lemma** [paper, R66 review] (MJ2): P₁ = `S (S (S S)) (S (S S)) (S S)` has exactly one
+  redex at every step and is never anchored (checked: one redex 0–300, pattern 3–300, unanchored to 2,000), closing
+  the `node` channel for all rounds; a route on a reduct of t₁ exists iff a W-copy `S (S y) P′` becomes
+  token-reachable (channel (ii), open).
+- **C70** (new, conjecture, open; candidate refutation of C61): t₁ is never exposed. C70 ⇒ ¬C61 ∧ ¬(C68 ∧ C69) (MJ1;
+  ¬C68 needs "t₁ has no Stab_σ reduct", unproved). A C61 failure gives no joinable pair (m7). C61 **in doubt**.
+- Task 2: Θ₂ certified for x at every sx (525 certificates pass `hetcert.check`; filler samples empty at sx = 34), for
+  every X by the paper substitution transfer (m3); Θ₁ levels 1–4 at all 35 states (n ≤ 12 at σ_i = 23); R65's open
+  set certified on a Python basis from three ingredients (m4).
+- Not done: C70 (the channel (ii) reachability statement); whether t₁ has a Stab_σ reduct; C69, C68; Θ₂ in the kernel;
+  Θ₁ uniform in n. Notes §119.
+- Review (0 critical, 2 major, 7 minor, 5 nits; all applied): MJ1, MJ2 as above; m1 N = 15 twin a reduct of t₁;
+  m2 30-round family cap; m3 Θ₂ labels; m4 three bases; m5 finite-model hedge; m6 Lemma P wording; m7 no joinable
+  pair; n1–n5 (DAG size, lazy strategy, "show a y-redex", t₃ y-headed at round 8, process). Reviewer's scripts in
+  `probes/prototypes/stage526/review_r66/` (untracked).
