@@ -11291,3 +11291,30 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Review (0 major, 2 minor, 6 nits; all applied): m1, m2 labels; n1 `fillH_congr` / `lemmaE_occ`; n2
   `twinLaw_of_twinAt`; n3 row labels; n4 `pairedOK`; n5 controls change only σ_j; n6 wording.
 - Not done: the 5,044 D-level certificates; `TwinAt` for the census pairs; C65 for `S a b`; uncertified maps; H side.
+
+## 2026-12-15 — Stage 522 (docs, R64): filler-aware reading; R63's 292 open head-hole instances certified; widened MH population closed; Θ(X, S) family; Observation A; C64 / C66
+
+- Recon `docs/rta97-r64-recon-2026-12-15.md`. Filler-aware reading [paper, R64, reviewed once]: search on D with the
+  twin side τ abstracted to an inert T, gadget routes through τ's own reductions, every hit flattened to an ordinary
+  `certOKH … 0 D ps β` (soundness `not_joinable_of_certOKH` + Lemma E [kernel]; Lemma G only explains the search).
+- R63's 292 open instances all certified, both sides: 584 D-certificates (100 distinct D's; placements counted with
+  both hole labellings, 184 = 92 shapes), all `decide +kernel` (untracked); R63's 24,288 settled. Widened: 45 census
+  pairs × 184 × nine σ_i = 74,520 / 74,520 (57,960 non-vacuous); 14,652 D-certificates `decide +kernel`; of the 59,868
+  Lemma 2E instances 19,944 at Stage 521's pinned maps, 39,924 outside on a Python verdict + the reviewer's 1,704
+  C-level kernel certificates (untracked).
+- Θ(X, S) family (state 24 always): settled for every normal X at σ_i ∈ {23, 24, 25} except at one hard placement for
+  (`S S`)² v (three v) and (`S S`)³ w (w arbitrary normal; level 3 not run); at 22, 29, 30, 33 the hard placement is
+  open for `S S v`, st v ∈ {2, 6, 11, 13}. 87,864 two-constant certificates `decide +kernel` (43,932 distinct).
+- Observation A: R62's certified maps match a state-34-prefix predicate on 184 / 184 placements (finite match).
+  Sixteen singleton states among normal terms; 28 and 32 make MH vacuous.
+- C64 not proved; Proposition R (router pair ⇒ S2-shaped conditional twin); router census: S the only router among
+  9,393 decided pieces ≤ 12 leaves (138 capped undecided); **C66** registered. C64 search (lefford): no coincidence other
+  than the arity-1 free twins, which coincide by construction (capped negative, 48 % capped at `S x`-first patterns).
+  Notes §115.
+- Review: 0 critical, 1 major, 6 minor, 7 nits; all applied (report §6). **MJ1**: the "528 positive instances of C64"
+  are 132 forced arity-1 free twins counted six times — withdrawn as evidence, restated as a capped negative. m1 the
+  39,924 Lemma 2E instances outside {23, 24, 25}² labelled (Python + reviewer kernel re-check); m2 deduplicated counts;
+  m3 Θ claim restricted to σ_i ∈ {23, 24, 25}; m4 open set stated exactly (not "one chain"); m5 router claim except
+  138 capped; m6 Proposition A → Observation A; n1–n7 (empty-log caveat, glue steps, inclusion labels, 16 singleton
+  states, C66 normal-form condition, 16,560 vacuous instances, pattern A not widened). The reviewer re-ran every Task 1
+  certificate and 7,664 family certificates in the kernel (0 failures); scripts in `stage522/review_r64/` (untracked).
