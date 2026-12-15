@@ -1,0 +1,103 @@
+{
+ "provenance": "Stage 525 fixture (hand-assembled from the R65 review data, kept untracked in probes/prototypes/stage524/review_r65/): frontier = frontier11.txt (the 11 N = 12 frontier terms of the submitted R65 report, 99 pairs with the nine good states; review MJ2) with the Gross-Knuth iterates of gk_frontier.out; c67 = the C67 counterexample of review CR1 (c67confirm.out: 5-step reduct D, redex paths, B-core w); census_hist = the reviewer's Gross-Knuth census (gkcensusN.json, Python): for each N, the histogram of the first iterate at which all nine good states have a route, over every H-rejected one-Y term with N leaves. The emitter recomputes everything; the fixture is the cross-check.",
+ "frontier": [
+  "S S (S S) (S (S (S y))) (S (S (S S)))",
+  "S S S S (S (S (S y))) (S (S (S S)))",
+  "S S (S S) (S (S (S (S (S y))))) (S S)",
+  "S S (S (S S)) (S (S (S y))) (S (S S))",
+  "S S S S (S (S (S (S (S y))))) (S S)",
+  "S (S (S (S (S (S S) (S y))))) S (S S)",
+  "S (S S) (S S) (S (S (S (S y)))) (S S)",
+  "S (S (S (S (S (S (S S) (S y)))))) S S",
+  "S (S (S (S (S S))) S) (S S (S y)) S",
+  "S S S (S S (S S y)) S (S S S)",
+  "S (S S S (S S (S S y))) (S S) S"
+ ],
+ "frontier_iterates": [
+  3,
+  4,
+  3,
+  3,
+  4,
+  9,
+  5,
+  10,
+  2,
+  6,
+  6
+ ],
+ "c67": {
+  "t": "S S S (S y) (S S S S)",
+  "D": "y (S (S y) (S S S S)) (S (S (S y) (S S S S)) (S S (S (S y) (S S S S))))",
+  "paths": [
+   [
+    0
+   ],
+   [],
+   [],
+   [
+    1,
+    0
+   ],
+   [
+    1
+   ]
+  ],
+  "w": "y (S (S y) (S S S S))"
+ },
+ "census_hist": {
+  "1": {
+   "0": 1
+  },
+  "2": {
+   "0": 1
+  },
+  "3": {
+   "0": 3
+  },
+  "4": {
+   "0": 8
+  },
+  "5": {
+   "0": 24,
+   "1": 1,
+   "2": 1
+  },
+  "6": {
+   "0": 75,
+   "1": 4,
+   "2": 4,
+   "3": 1
+  },
+  "7": {
+   "0": 244,
+   "1": 16,
+   "2": 19,
+   "3": 7,
+   "4": 5,
+   "5": 2
+  },
+  "8": {
+   "0": 821,
+   "1": 60,
+   "2": 76,
+   "3": 31,
+   "4": 24,
+   "5": 14,
+   "6": 4,
+   "7": 2
+  },
+  "9": {
+   "0": 2841,
+   "1": 227,
+   "2": 299,
+   "3": 144,
+   "4": 119,
+   "5": 74,
+   "6": 33,
+   "7": 16,
+   "8": 2,
+   "11": 1
+  }
+ }
+}
