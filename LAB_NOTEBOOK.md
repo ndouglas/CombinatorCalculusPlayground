@@ -11318,3 +11318,27 @@ separation stands; `stage425_pairs16w40_4m.out`).
   138 capped; m6 Proposition A → Observation A; n1–n7 (empty-log caveat, glue steps, inclusion labels, 16 singleton
   states, C66 normal-form condition, 16,560 vacuous instances, pattern A not widened). The reviewer re-ran every Task 1
   certificate and 7,664 family certificates in the kernel (0 failures); scripts in `stage522/review_r64/` (untracked).
+
+## 2026-12-15 — Stage 523 (kernel): MH head-hole glue theorem; R64's certificates pinned; Θ(X, S) family theorem
+
+- `Universality/TwinMH.lean`: `fillH_Dof` (substitution commutes with filling), `not_joinable_of_steps` (separation
+  on an S-reduct ⇒ on C), **`mh_headhole_sep`** (D-level one-Y certificate + Lemma E on both sides + CR ⇒
+  `C[x, τ]` vs `C[x′, τ′]` not joinable; closes R64 review n2). Also the `MHCert` bundle, relabelling
+  (`separates_swap`), and `Ex.C1_P1_P1` (P1 at both holes, at an uncertified map, entirely kernel).
+- `Universality/TwinMHTheta.lean`: **`theta_family_sep`** (two-constant certificate on `Dof i (ΘG x̂) B` ⇒ separation
+  for every V ∈ ClsFH0 s, X = x̂[c₁ := V], Θ₁ / Θ₂(X, S) at the applied hole), `ThCert` bundle.
+- Generated (`probes/stage523_mhcerts.py`, fixtures `stage523_mhcerts_fixture.json`, `stage523_theta_fixture.json`
+  built by the tracked `probes/stage523_build_fixtures.py` from untracked prototypes; 50 files, 12.5 MB, chained
+  imports so lake checks one file at a time): 147 + 147 D-certificates for R63's 292 (50 + 50 D's), 7,326 widened
+  (814 D's), 1,704 C-level (paired with Stage 521's rows), 14,430 Θ-family certificates (σ_i ∈ {23, 24, 25}, 148
+  non-hard placements, x̂ ∈ {c₁, `S S c₁`, five singletons}), 47,247 negative controls; all `decide +kernel`, pinned in
+  `TwinMHCertsPins.lean` (891 pins). The second hole labelling: `separates_swap` (kernel); that it is R62's placement:
+  Python. Non-vacuity incl. `theta_sep0_inst` (X = `S (S (S S))`).
+- Still Python: placement list and certified-map sets (R62), census twin laws (except Θ(X, S), κ), census fillers'
+  ClsFH0 / normal / rh-SUF, coverage of instances by fixture entries and of the 39,924 Lemma 2E instances by the 1,704
+  maps, Θ-family coverage (every normal X under one row; which placements have 24 ∉ A).
+- Not done: the hard placement (none of its certificates pinned: 342 certified family rows, 171 distinct, and R64's
+  210); the family at the six other σ_i; a kernel coverage theorem for the family. Notes §116.
+- Review (0 major, 5 minor, 7 nits; all applied): m1 tautological orientation rows dropped; m2 Θ negatives
+  `neg_flip` / `neg_x0` (stage-specific), `neg_drop` sampled; m3 `theta_sep0_inst`; m4 Python labels; m5 hard
+  placement scope; n1–n7 (header, pair index, small-lemma and `emb_w*` pins, (24, 24) label, size, tracked builder).
