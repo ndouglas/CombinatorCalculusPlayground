@@ -11342,3 +11342,28 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Review (0 major, 5 minor, 7 nits; all applied): m1 tautological orientation rows dropped; m2 Θ negatives
   `neg_flip` / `neg_x0` (stage-specific), `neg_drop` sampled; m3 `theta_sep0_inst`; m4 Python labels; m5 hard
   placement scope; n1–n7 (header, pair index, small-lemma and `emb_w*` pins, (24, 24) label, size, tracked builder).
+
+## 2026-12-15 — Stage 524 (docs, R65): Theorem N; C67 refuted, C67′; C68; every H-rejected one-Y pair N ≤ 13 on a Gross–Knuth iterate; Lemma Per
+
+- Recon `docs/rta97-r65-recon-2026-12-15.md`. **Theorem N** [paper, R65, reviewed once; closure checked in Python]:
+  an H-rejected one-Y term with a B-core-free Stab_σ reduct has a flat certificate (exact finite closure of a
+  compositional abstract value, 760–764 values per σ; Lemma V / B / N1). Corollary N0 (reviewer, exact): one-Y terms
+  already in Stab_σ have no B-core.
+- **C67 refuted** (review CR1): `S S S (S y) (S S S S)` has a 5-step Stab_σ reduct containing the B-core
+  `y (S (S y) (S S S S))` at all nine σ (8 / 270 / 1,326 capped cases at N = 9–11, all with a non-normal pure
+  subterm). Replaced by the existential **C67′**; C61 ⇐ C67′ ∧ C68 is a sound but existential case split.
+- Persistence is not new: `TwinRouteH.extractG_persist`, `extractH_persist_final`, `extractH_at_nf` [kernel, Stage
+  519] (review MJ1). Gross–Knuth form C61(t) ⇔ ∃ k R_σ(GKᵏ t) [paper, R65 review]: a per-term semi-decision procedure.
+- Coverage [checked in Python]: G0–G3 certify all 167,472 pairs N ≤ 10, G4 all 464,652 at N = 11. The submitted
+  N = 12 frontier (11 terms, 99 pairs) was a strategy artefact (review MJ2): the reviewer certified all 99 and found
+  R_σ on a GK iterate for **every H-rejected one-Y pair with N ≤ 13** (9,029,583 pairs, ≤ 15 rounds; 383,166
+  explicit certificates pass Stage 517's `check`).
+- C68 (new, conjecture): terms with no Stab_σ reduct expose through a stable, anchored, H-rejected, B-core-free
+  right-spine node; evidence on the cap-relative ACT class, B-core clause unchecked (m6).
+- Task 2: Lemma Per (`S S X S (S S) z ⟶⁴ S F (z F)`), a candidate mechanism for R64's recurrence (m3); hard-placement
+  open set at σ_i ∈ {23, 24, 25} shrinks on a Python basis (level-2 `S S (S S)` and nine level-3 states certified).
+- Not done: Theorem N in Lean; C67′; C68; explicit certificates for every pair N ≤ 13; the Lemma Per transformer.
+  Notes §117.
+- Review (1 critical, 2 major, 6 minor, 5 nits; all applied): CR1, MJ1, MJ2 as above; m1 evaluator coverage not
+  Theorem N; m2 converse not claimed; m3 Lemma Per wording and open set; m4 632,124 / 635,868; m5 nine-σ census;
+  m6 C68 evidence; n1–n5 (redex-root sub-claim, strategy-relative grammar, glue steps, routes not written, labels).
