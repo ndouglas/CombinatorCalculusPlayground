@@ -47,6 +47,24 @@ import CombinatorCalculusPlayground.Universality.TwinHeadHoleCertsNeg
 #guard_msgs in #print axioms TwinHeadHoleCerts.rows_1_ok
 /-- info: 'TwinHeadHoleCerts.rows_1_sound' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinHeadHoleCerts.rows_1_sound
+/-- info: 'TwinHeadHoleCerts.certs_0_paired' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinHeadHoleCerts.certs_0_paired
+/-- info: 'TwinHeadHoleCerts.certs_1_paired' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinHeadHoleCerts.certs_1_paired
+/-- info: 'TwinHeadHoleCerts.certs_2_paired' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinHeadHoleCerts.certs_2_paired
+/-- info: 'TwinHeadHoleCerts.certs_3_paired' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinHeadHoleCerts.certs_3_paired
+/-- info: 'TwinHeadHoleCerts.certs_4_paired' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinHeadHoleCerts.certs_4_paired
+/-- info: 'TwinHeadHoleCerts.certs_5_paired' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinHeadHoleCerts.certs_5_paired
+/-- info: 'TwinHeadHoleCerts.certs_6_paired' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinHeadHoleCerts.certs_6_paired
+/-- info: 'TwinHeadHoleCerts.certs_7_paired' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinHeadHoleCerts.certs_7_paired
+/-- info: 'TwinHeadHoleCerts.certs_8_paired' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinHeadHoleCerts.certs_8_paired
 /-- info: 'TwinHeadHoleCerts.C0_entry' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinHeadHoleCerts.C0_entry
 /-- info: 'TwinHeadHoleCerts.C0_separated' depends on axioms: [propext, Quot.sound] -/

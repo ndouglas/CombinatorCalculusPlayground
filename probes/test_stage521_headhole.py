@@ -37,12 +37,17 @@ def test_coverage():
     want = {(p, tuple(m)) for p, r in enumerate(P) for m in r['ok']}
     assert set(got) == want and max(got.values()) == 1
     assert all(c['fin'] == P[c['p']]['i'] for c in C)
+    assert all(r['i'] == 1 - r['j'] for r in P)
 
 
 def test_negative_controls():
     negs = H.negatives(FX)
     assert len(negs['map']) == 822 and len(negs['fin']) == 834
     assert all(H.check(c, FX[0]) != 'ok' for c in negs['map'] + negs['fin'])
+    # neg_map changes only the applied-hole state (review n5): the source map is certified and differs only at j
+    for c in negs['map']:
+        j = FX[0][c['p']]['j']
+        assert c['src'] in FX[0][c['p']]['ok'] and c['src'][1 - j] == c['map'][1 - j] and c['src'][j] == 23
 
 
 def test_fill_comparison_is_live():

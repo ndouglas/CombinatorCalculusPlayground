@@ -4745,3 +4745,22 @@ import CombinatorCalculusPlayground.Universality.TwinHeadHoleCerts
 #guard_msgs in #print axioms TwinElim.rowsOK_sound
 /-- info: 'TwinHeadHoleCerts.C0_separated' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinHeadHoleCerts.C0_separated
+
+-- Stage 521 review (n1, n2, n4): Lemma E on occurring constants (`fillH_congr`, `lemmaE_occ`, `pair2` forms), the
+-- closed twin law from free-atom `TwinAt` (`twinLaw_of_twinAt`), certificate-row pairing (`pairedOK_sound`).
+/-- info: 'TwinElim.fillH_congr' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinElim.fillH_congr
+/-- info: 'TwinElim.lemmaE_occ' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinElim.lemmaE_occ
+/-- info: 'TwinElim.twinLaw_of_twinAt' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinElim.twinLaw_of_twinAt
+/-- info: 'TwinElim.kappa_twinLaw' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinElim.kappa_twinLaw
+/-- info: 'TwinElim.lemmaE_pair2_0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinElim.lemmaE_pair2_0
+/-- info: 'TwinElim.lemmaE_pair2_1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinElim.lemmaE_pair2_1
+/-- info: 'TwinElim.HRow.joinable_pair2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinElim.HRow.joinable_pair2
+/-- info: 'TwinElim.pairedOK_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinElim.pairedOK_sound

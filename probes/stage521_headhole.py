@@ -6,15 +6,20 @@
 # Data: the committed fixture probes/stage521_headhole_fixture.json (provenance inside): R62's 184 H-rejected two-hole
 # head-hole placements <= 9 leaves with their certified maps in {23,24,25}^2 (R62's hetcert verdict, [checked in
 # Python]) and the 834 C-level certificates of the Stage 520 review (hetcert.find on C, final constant = the head
-# hole). The placements and certified-map sets are NOT regenerated here (R62's exhaustive reading on the R0 normal
-# form lives in untracked prototypes); the certificates are re-checked here and in the kernel.
+# hole). The placement list (R62's Python enumeration + H verdict) and the certified-map sets (R62's hetcert verdict)
+# are a Python verdict, NOT regenerated here; coverage of the certified maps by the certificates is checked here in
+# Python; each certificate is re-checked here and in the kernel (kernel per certificate).
 #   check      — own replay, own two-constant reading (state map c0 -> a, c1 -> b; headOk / anchored / tokens as in
 #                TwinRouteH.extractH), final constant, and extraction with SpineBottom's pure semantics on fillings by
 #                sample normal ClsFH0 fillers at both constants (Lemma C^H).
-#   negatives  — per placement, the route of its first certificate at every uncertified map in {23,24,25}^2 (must
-#                fail: the map is uncertified), and every certificate with the wrong final constant.
+#   negatives  — per placement and uncertified map m in {23,24,25}^2, the certificate of the certified map with the
+#                same head-hole state m[i] and applied-hole state 23 (23 is certified for every placement), read at m:
+#                only the applied-hole state changes, and it must fail; and every certificate with the wrong final
+#                constant.
 #   elim_rows  — Lemma E's hypothesis per placement: the applied hole j occurs only applied in C (172) or in C's R0
-#                normal form (12), reached by recorded leftmost-outermost redex paths (replayed in the kernel).
+#                normal form (12), reached by recorded redex paths [kernel: valid S-steps + appliedGE j 1 + only c0, c1;
+#                Python: the paths are leftmost-outermost and end in the normal form]. Each certificate is paired in
+#                the kernel with the row of its context whose applied hole is the non-final constant (`pairedOK`).
 # CLI:  python3 probes/stage521_headhole.py emit     (re-checks, then writes the Lean files)
 #       python3 probes/stage521_headhole.py check    (re-checks only; exit 1 on a failure)
 import collections, json, os, sys
@@ -105,11 +110,16 @@ def check(c, P, taus=None):
 
 
 def negatives(FX):
-    """{'map': first route of each placement at each uncertified map, 'fin': every certificate with the other final}."""
+    """{'map': at each uncertified map, the route of the certified map differing only at the applied hole (state 23),
+    'fin': every certificate with the other final constant}."""
     P, C = FX
-    first = {}
-    for c in C: first.setdefault(c['p'], c)
-    neg_map = [dict(first[p], map=m) for p, r in enumerate(P) for m in MAPS if m not in r['ok']]
+    by = {(c['p'], c['map']): c for c in C}
+    neg_map = []
+    for p, r in enumerate(P):
+        for m in MAPS:
+            if m in r['ok']: continue
+            src = tuple(23 if h == r['j'] else m[h] for h in (0, 1))
+            neg_map.append(dict(by[(p, src)], map=m, src=src))
     neg_fin = [dict(c, fin=1 - c['fin']) for c in C]
     return {'map': neg_map, 'fin': neg_fin}
 
@@ -203,11 +213,15 @@ def chunks(L):
 def emit_certs(FX):
     P, C = FX
     out = [HEADER % ('the 834 C-level head-hole certificates of R63 §2.2 and the 184 elimination rows',
-                     'R62\'s 184 H-rejected two-hole placements <= 9 leaves; for each, every certified map (σ₀, σ₁) in\n'
-                     '-- {23, 24, 25}² (R62\'s hetcert verdict [checked in Python]; fixture probes/stage521_headhole_fixture.json)\n'
-                     '-- has a certificate on C ending in the head hole (`bundleOK`, `decide +kernel`); `bundleOK_sound` gives\n'
-                     '-- XEFH0H, `TwinElim.HCert.separates` Lemma 2E. Rows: the applied-only hole occurs only applied in C or in\n'
-                     '-- its R₀ normal form (`rowsOK`: replay + `appliedGE j 1`), Lemma E\'s hypothesis (`TwinElim.HRow.sideRule`).')]
+                     'R62\'s 184 H-rejected two-hole placements <= 9 leaves (R62\'s Python enumeration and H verdict) with their\n'
+                     '-- certified maps (σ₀, σ₁) in {23, 24, 25}² (R62\'s hetcert verdict) [both checked in Python, not regenerated\n'
+                     '-- here; fixture probes/stage521_headhole_fixture.json]; coverage of the certified maps by the 834 certificates\n'
+                     '-- [checked in Python, emitter / test]. Kernel per certificate: each passes `certOKH` on C, ending in the head\n'
+                     '-- hole (`bundleOK`, `decide +kernel`); `bundleOK_sound` gives XEFH0H, `TwinElim.HCert.separates` Lemma 2E.\n'
+                     '-- Rows: the applied hole occurs only applied in C or in a recorded S-reduct of C (`rowsOK`: replay +\n'
+                     '-- `appliedGE j 1` + only c₀, c₁; that the reduct is the leftmost-outermost R₀ normal form is a Python fact),\n'
+                     '-- Lemma E\'s hypothesis (`TwinElim.HRow.sideRule`, `HRow.joinable_pair2`); `pairedOK`: each certificate\'s\n'
+                     '-- context has a row whose applied hole is the non-final constant.')]
     oks = []
     for n, ch in enumerate(chunks(C)):
         nm = 'certs_%d' % n
@@ -218,6 +232,7 @@ def emit_certs(FX):
                    '  bundleOK_sound %s_ok\n' % (nm, nm, nm))
         oks += [nm + '_ok', nm + '_sound']
     rows = elim_rows(P)
+    nrc = len(chunks(rows))
     for n, ch in enumerate(chunks(rows)):
         nm = 'rows_%d' % n
         out.append('/-- elimination rows, chunk %d (%d). -/' % (n, len(ch)))
@@ -227,6 +242,12 @@ def emit_certs(FX):
         out.append('theorem %s_sound : ∀ r ∈ %s, ∃ C\', C45.GT.Steps r.C C\' ∧ TwinElim.appliedGE r.j 1 C\' = true :=\n'
                    '  rowsOK_sound %s_ok\n' % (nm, nm, nm))
         oks += [nm + '_ok', nm + '_sound']
+    out.append('/-- all elimination rows. -/')
+    out.append('def allRows : List HRow := %s\n' % ' ++ '.join('rows_%d' % n for n in range(nrc)))
+    for n in range(len(chunks(C))):
+        nm = 'certs_%d' % n
+        out.append('theorem %s_paired : TwinElim.pairedOK %s allRows = true := by decide +kernel\n' % (nm, nm))
+        oks.append(nm + '_paired')
     out.append(NONVAC)
     oks += ['C0_entry', 'C0_separated']
     out.append('end TwinHeadHoleCerts\n')
@@ -250,8 +271,9 @@ def emit_neg(FX):
     P, _ = FX
     negs = negatives(FX)
     out = [HEADER % ('negative controls for the head-hole certificates',
-                     'neg_map: each placement\'s first route at every uncertified map in {23, 24, 25}² (%d; R62\'s\n'
-                     '-- verdict says no route exists there); neg_fin: every certificate with the wrong final constant (%d).\n'
+                     'neg_map: at every uncertified map in {23, 24, 25}² (%d; R62\'s Python verdict says no route exists there),\n'
+                     '-- the certificate of the certified map that differs only at the applied hole (state 23 there), so only the\n'
+                     '-- applied-hole state changes; neg_fin: every certificate with the wrong final constant (%d).\n'
                      '-- Each chunk: `bundleNeg` (every entry fails `certOKH`) by `decide +kernel`.'
                      % (len(negs['map']), len(negs['fin'])))]
     oks = []
@@ -281,7 +303,8 @@ def files(FX):
            'import CombinatorCalculusPlayground.Universality.TwinHeadHoleCertsNeg', '']
     for o in o1 + o2:
         ax = PIN_AX.get(o, '[propext, Quot.sound]' if o.endswith('_sound') else '[propext]')
-        pin.append("/-- info: 'TwinHeadHoleCerts.%s' depends on axioms: %s -/" % (o, ax))
+        msg = 'does not depend on any axioms' if o.endswith('_paired') else 'depends on axioms: %s' % ax
+        pin.append("/-- info: 'TwinHeadHoleCerts.%s' %s -/" % (o, msg))
         pin.append('#guard_msgs in #print axioms TwinHeadHoleCerts.%s' % o)
     out[os.path.join(U, 'TwinHeadHoleCertsPins.lean')] = '\n'.join(pin) + '\n'
     return out
