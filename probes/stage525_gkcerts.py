@@ -317,8 +317,10 @@ def bundle(nm, L, neg=False):
             'theorem %s_ok : %s %s = true := by decide +kernel\n' % (nm, chk, nm)]
 
 
-FRONTIER_EXTRA = '''/-- **the 99 frontier pairs** [kernel] (R65 review MJ2): each of the 11 N = 12 frontier terms of the submitted report
-is an H-rejected one-`Y` term, final-hit exposed at all nine good states. -/
+FRONTIER_EXTRA = '''/-- **the 99 frontier pairs** [kernel] (R65 review MJ2): each of the 11 terms of `frontier` is an H-rejected one-`Y`
+term, final-hit exposed at all nine good states. That `frontier` is the submitted report's N = 12 frontier is a fixture
+fact [checked against `probes/prototypes/stage524/review_r65/frontier11.txt`, Stage 525 review]; the kernel pins its
+leaf count and iterates (`frontier_shape`). -/
 theorem frontier_exposed : ∀ e ∈ frontier, TwinGK.rejOneY e.1 = true ∧ ∀ σ ∈ TwinGK.good, TwinFinalHit.XEFH0 σ e.1 :=
   TwinGK.gkBundleOK_sound frontier_ok
 
@@ -395,8 +397,8 @@ def build(P):
     body = [header('coverage: the certified terms are every H-rejected one-Y term with N ≤ %d leaves' % NMAX,
                    ['`TwinGK.coverOK n`: the H-rejected members of `TwinGK.oneYT n` (every one-Y term with n leaves,',
                     '`TwinGK.mem_enum`) are exactly the certified terms, in order; with the chunk theorems this gives',
-                    '`gk_le%d`: every H-rejected one-Y term with at most %d leaves is final-hit exposed at all nine good' % (NMAX, NMAX),
-                    'states (kernel; no Python in the statement).'], prev)]
+                    '`c61_le%d`: every H-rejected one-Y term with at most %d leaves has a flat certificate (C61) at all nine' % (NMAX, NMAX),
+                    'good states, and `gk_le%d` its consequence XEFH0 (kernel; no Python in the statements).' % NMAX], prev)]
     oks = []
     for n in range(1, NMAX + 1):
         cs = names[n]
@@ -420,6 +422,26 @@ theorem gk_le%d {t : Tm} (h1 : TwinGK.oneYP t = true) (hn : TwinGK.leavesT t ≤
 ''' % (NMAX, NMAX, NMAX, ' ∨ '.join('TwinGK.leavesT t = %d' % n for n in range(1, NMAX + 1)),
        ' | '.join('h' for _ in range(NMAX)), cases))
     oks.append('gk_le%d' % NMAX)
+    cases2 = cases.replace('TwinGK.all_of_cover', 'TwinGK.cert_of_cover')
+    body.append('''/-- **C61 for every H-rejected one-`Y` term with at most %d leaves** [kernel] (Stage 525 review m1): at every good
+state the term has a flat certificate (`∃ ps β, certOK σ t ps β = true`, C61 in the certificate form of notes §107);
+`gk_le%d` is its consequence `XEFH0` (`certOK_sound`). -/
+theorem c61_le%d {t : Tm} (h1 : TwinGK.oneYP t = true) (hn : TwinGK.leavesT t ≤ %d)
+    (h2 : CertAut.Hacc (C45.back t) = false) : ∀ σ ∈ TwinGK.good, ∃ ps β, TwinRoute.certOK σ t ps β = true := by
+  have hp := TwinGK.leavesT_pos t
+  rcases (show %s by omega) with %s
+%s
+''' % (NMAX, NMAX, NMAX, NMAX, ' ∨ '.join('TwinGK.leavesT t = %d' % n for n in range(1, NMAX + 1)),
+       ' | '.join('h' for _ in range(NMAX)), cases2))
+    oks.append('c61_le%d' % NMAX)
+    body.append('''/-- negative controls for coverage and H-rejection (Stage 525 review n1): dropping a certified term breaks `coverOK`,
+an extra term breaks it, and `rejOneY` rejects an H-accepted term (`y S`), a two-`Y` term and a term with `Z`. -/
+theorem cover_neg : TwinGK.coverOK %d (all%d.tail.map Prod.fst) = false ∧
+    TwinGK.coverOK 5 ((all5 ++ all5.take 1).map Prod.fst) = false ∧
+    TwinGK.rejOneY (a y s) = false ∧ TwinGK.rejOneY (a (a s y) y) = false ∧ TwinGK.rejOneY (a (a s y) (.c false)) = false := by
+  decide +kernel
+''' % (NMAX, NMAX))
+    oks.append('cover_neg')
     files['TwinGKCertsCover'] = '\n'.join(body + ['end TwinGKCerts\n'])
     pins.append(('TwinGKCertsCover', oks))
     # pins
@@ -428,14 +450,15 @@ theorem gk_le%d {t : Tm} (h1 : TwinGK.oneYP t = true) (hn : TwinGK.leavesT t ≤
            'import ' + MOD + 'TwinGKCertsCover', '']
     for _, oks in pins:
         for o in oks:
-            ax = PIN_AX.get(o.split('_')[0] if o.startswith(('frontier_exposed', 'c67_exposed', 'gk_le')) else o, '[propext]')
+            ax = PIN_AX.get(o.split('_')[0] if o.startswith(('frontier_exposed', 'c67_exposed', 'gk_le', 'c61_le')) else o, '[propext]')
             pin.append("/-- info: 'TwinGKCerts.%s' depends on axioms: %s -/" % (o, ax))
             pin.append('#guard_msgs in #print axioms TwinGKCerts.%s' % o)
     files['TwinGKCertsPins'] = '\n'.join(pin) + '\n'
     return {os.path.join(U, nm + '.lean'): txt for nm, txt in files.items()}
 
 
-PIN_AX = {'frontier': '[propext, Quot.sound]', 'c67': '[propext, Quot.sound]', 'gk': '[propext, Quot.sound]'}
+PIN_AX = {'frontier': '[propext, Quot.sound]', 'c67': '[propext, Quot.sound]', 'gk': '[propext, Quot.sound]',
+          'c61': '[propext, Quot.sound]'}
 
 
 def stats(P):

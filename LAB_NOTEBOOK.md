@@ -11380,8 +11380,12 @@ separation stands; `stage425_pairs16w40_4m.out`).
   independent tuple development + Stage 517 `check`. Generated `TwinGKCerts*.lean` (10 files, 1.58 MB): frontier
   (99 pairs, iterates 2–10, = reviewer), C67 (k = 2), N ≤ 9 (5,204 terms, 46,836 pairs; histograms = reviewer's
   census), 1,525 negative controls (neg_k, neg_tok), coverage `cover1`–`cover9`, and **`gk_le9`**: every H-rejected
-  one-Y term with ≤ 9 leaves is XEFH0 at all nine good states (closed kernel theorem).
+  one-Y term with ≤ 9 leaves is XEFH0 at all nine good states (closed kernel theorem); after review m1 also
+  **`c61_le9`**: the same terms have a flat certificate (C61 itself) at every good state.
 - Builds: each certificate file ≤ 17 s / 1.4 GB; `TwinGKCertsCover` 26 s / 5.6 GB; full `lake build` green.
 - Not done: N = 10 coverage (≈ 4× cover9's memory, over the 12 GB guard); D ∈ Stab_σ for C67 (Python); Theorem N,
   C67′, C68; a bound on k (the GK form is a semi-decision). Notes §118.
-
+- Review (0 critical, 0 major, 3 minor, 5 nits; all applied): m1 `c61_le9` (+ `gkEntryOK_cert`, `cert_of_cover`),
+  ledger cites it; m2 `C67.bcore` docstring (kernel part; D ∈ Stab_σ Python); m3 `good_eq` (= `TwinElim.goodStates`);
+  n1 `cover_neg`; n2 frontier identity a fixture fact; n3 path encoding; n4 N = 10 memory an estimate, per-split-index
+  coverage the likely route; n5 timing qualified.

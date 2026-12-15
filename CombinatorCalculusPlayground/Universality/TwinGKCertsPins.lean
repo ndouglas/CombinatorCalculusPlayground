@@ -208,3 +208,7 @@ import CombinatorCalculusPlayground.Universality.TwinGKCertsCover
 #guard_msgs in #print axioms TwinGKCerts.cover9
 /-- info: 'TwinGKCerts.gk_le9' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinGKCerts.gk_le9
+/-- info: 'TwinGKCerts.c61_le9' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinGKCerts.c61_le9
+/-- info: 'TwinGKCerts.cover_neg' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinGKCerts.cover_neg

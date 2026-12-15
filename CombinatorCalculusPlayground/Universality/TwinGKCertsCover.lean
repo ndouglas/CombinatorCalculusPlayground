@@ -2,8 +2,8 @@
 --! # Stage 525: coverage: the certified terms are every H-rejected one-Y term with N ≤ 9 leaves
 -- `TwinGK.coverOK n`: the H-rejected members of `TwinGK.oneYT n` (every one-Y term with n leaves,
 -- `TwinGK.mem_enum`) are exactly the certified terms, in order; with the chunk theorems this gives
--- `gk_le9`: every H-rejected one-Y term with at most 9 leaves is final-hit exposed at all nine good
--- states (kernel; no Python in the statement).
+-- `c61_le9`: every H-rejected one-Y term with at most 9 leaves has a flat certificate (C61) at all nine
+-- good states, and `gk_le9` its consequence XEFH0 (kernel; no Python in the statements).
 import CombinatorCalculusPlayground.Universality.TwinGKCertsNeg
 
 set_option Elab.async false
@@ -95,5 +95,29 @@ theorem gk_le9 {t : Tm} (h1 : TwinGK.oneYP t = true) (hn : TwinGK.leavesT t ≤ 
   · exact TwinGK.all_of_cover all7_ok cover7 h1 h h2
   · exact TwinGK.all_of_cover all8_ok cover8 h1 h h2
   · exact TwinGK.all_of_cover all9_ok cover9 h1 h h2
+
+/-- **C61 for every H-rejected one-`Y` term with at most 9 leaves** [kernel] (Stage 525 review m1): at every good
+state the term has a flat certificate (`∃ ps β, certOK σ t ps β = true`, C61 in the certificate form of notes §107);
+`gk_le9` is its consequence `XEFH0` (`certOK_sound`). -/
+theorem c61_le9 {t : Tm} (h1 : TwinGK.oneYP t = true) (hn : TwinGK.leavesT t ≤ 9)
+    (h2 : CertAut.Hacc (C45.back t) = false) : ∀ σ ∈ TwinGK.good, ∃ ps β, TwinRoute.certOK σ t ps β = true := by
+  have hp := TwinGK.leavesT_pos t
+  rcases (show TwinGK.leavesT t = 1 ∨ TwinGK.leavesT t = 2 ∨ TwinGK.leavesT t = 3 ∨ TwinGK.leavesT t = 4 ∨ TwinGK.leavesT t = 5 ∨ TwinGK.leavesT t = 6 ∨ TwinGK.leavesT t = 7 ∨ TwinGK.leavesT t = 8 ∨ TwinGK.leavesT t = 9 by omega) with h | h | h | h | h | h | h | h | h
+  · exact TwinGK.cert_of_cover all1_ok cover1 h1 h h2
+  · exact TwinGK.cert_of_cover all2_ok cover2 h1 h h2
+  · exact TwinGK.cert_of_cover all3_ok cover3 h1 h h2
+  · exact TwinGK.cert_of_cover all4_ok cover4 h1 h h2
+  · exact TwinGK.cert_of_cover all5_ok cover5 h1 h h2
+  · exact TwinGK.cert_of_cover all6_ok cover6 h1 h h2
+  · exact TwinGK.cert_of_cover all7_ok cover7 h1 h h2
+  · exact TwinGK.cert_of_cover all8_ok cover8 h1 h h2
+  · exact TwinGK.cert_of_cover all9_ok cover9 h1 h h2
+
+/-- negative controls for coverage and H-rejection (Stage 525 review n1): dropping a certified term breaks `coverOK`,
+an extra term breaks it, and `rejOneY` rejects an H-accepted term (`y S`), a two-`Y` term and a term with `Z`. -/
+theorem cover_neg : TwinGK.coverOK 9 (all9.tail.map Prod.fst) = false ∧
+    TwinGK.coverOK 5 ((all5 ++ all5.take 1).map Prod.fst) = false ∧
+    TwinGK.rejOneY (a y s) = false ∧ TwinGK.rejOneY (a (a s y) y) = false ∧ TwinGK.rejOneY (a (a s y) (.c false)) = false := by
+  decide +kernel
 
 end TwinGKCerts

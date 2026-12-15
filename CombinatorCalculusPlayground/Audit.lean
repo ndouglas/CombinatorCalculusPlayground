@@ -4883,3 +4883,14 @@ import CombinatorCalculusPlayground.Universality.TwinGKCertsCover
 #guard_msgs in #print axioms TwinGKCerts.c67_exposed
 /-- info: 'TwinGKCerts.gk_le9' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinGKCerts.gk_le9
+-- Stage 525 review: C61 itself (flat certificates) at N ≤ 9 (m1), `good` = Σ_good (m3), coverage negatives (n1).
+/-- info: 'TwinGK.good_eq' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinGK.good_eq
+/-- info: 'TwinGK.gkEntryOK_cert' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinGK.gkEntryOK_cert
+/-- info: 'TwinGK.cert_of_cover' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinGK.cert_of_cover
+/-- info: 'TwinGKCerts.c61_le9' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinGKCerts.c61_le9
+/-- info: 'TwinGKCerts.cover_neg' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinGKCerts.cover_neg

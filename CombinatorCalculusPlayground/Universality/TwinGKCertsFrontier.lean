@@ -80,8 +80,10 @@ def c67_neg_tok : List GKCert := [
 
 theorem c67_neg_tok_ok : gkBundleNeg c67_neg_tok = true := by decide +kernel
 
-/-- **the 99 frontier pairs** [kernel] (R65 review MJ2): each of the 11 N = 12 frontier terms of the submitted report
-is an H-rejected one-`Y` term, final-hit exposed at all nine good states. -/
+/-- **the 99 frontier pairs** [kernel] (R65 review MJ2): each of the 11 terms of `frontier` is an H-rejected one-`Y`
+term, final-hit exposed at all nine good states. That `frontier` is the submitted report's N = 12 frontier is a fixture
+fact [checked against `probes/prototypes/stage524/review_r65/frontier11.txt`, Stage 525 review]; the kernel pins its
+leaf count and iterates (`frontier_shape`). -/
 theorem frontier_exposed : ∀ e ∈ frontier, TwinGK.rejOneY e.1 = true ∧ ∀ σ ∈ TwinGK.good, TwinFinalHit.XEFH0 σ e.1 :=
   TwinGK.gkBundleOK_sound frontier_ok
 
