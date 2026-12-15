@@ -19,6 +19,7 @@
 --   (`TwinInv.R_of_route`) against (N).)
 -- * **Checker** (`ObstrCert`, `obstrOK`, `no_elimSep_of_obstrOK`): (M) `memOK`, (C) `closedOKG` (grouped transitions),
 --   (Y) `yRuleOK` for both twin sides, (N) `valsOK` at the pair's state; sound for every instance of the scheme.
+--   `no_elimSep_of_obstrOK_ctx` (review n1): the same for every context with the same `toCtx` (`toY_of_toCtx`).
 --
 -- Not covered here: mixed sides per eliminated label (one `x` for all of `c 2`) and iterated elimination (R68 §1.3,
 -- review n6) — both [paper, R68, reviewed once].
@@ -308,5 +309,32 @@ theorem no_elimSep_of_obstrOK {A : ObstrCert} {σ : Nat} {C₀ x₁ x₂ : GT Na
   have hm' := TwinInv.memOK_sound hm
   have hc' : Closed (TwinInv.flatFrom 0 A.G) := TwinInv.closed_of_closedOKG hc
   exact ⟨no_elimSep hm' hc' (yRule_of_yRuleOK hy₁) hv hσ, no_elimSep hm' hc' (yRule_of_yRuleOK hy₂) hv hσ⟩
+
+/-- the `Y` reading sees only the shape of the context [kernel]: contexts with the same `toCtx` (any constant labels)
+have the same `toY`. -/
+theorem toY_of_toCtx : ∀ {C C' : GT Nat}, TwinEQ.toCtx C = TwinEQ.toCtx C' → toY C = toY C'
+  | .S, .S, _ => rfl
+  | .c _, .c _, _ => rfl
+  | .app f x, .app f' x', h => by
+    simp only [TwinEQ.toCtx, Ctx.app.injEq] at h
+    show GT.app (toY f) (toY x) = GT.app (toY f') (toY x')
+    rw [toY_of_toCtx h.1, toY_of_toCtx h.2]
+  | .S, .c _, h => by cases h
+  | .S, .app _ _, h => by cases h
+  | .c _, .S, h => by cases h
+  | .c _, .app _ _, h => by cases h
+  | .app _ _, .S, h => by cases h
+  | .app _ _, .c _, h => by cases h
+
+/-- **the checker covers every context of the same shape and either side** [kernel] (Stage 530 review n1): a passing
+certificate at `toY C` rules out every instance of the scheme at any `C₀` with `toCtx C₀ = toCtx C` (any hole
+labels), for a side `x` equal to either twin side. -/
+theorem no_elimSep_of_obstrOK_ctx {A : ObstrCert} {σ : Nat} {C x₁ x₂ : GT Nat}
+    (h : obstrOK A σ (toY C) (toY x₁) (toY x₂) = true) {C₀ x : GT Nat} (hC : TwinEQ.toCtx C₀ = TwinEQ.toCtx C)
+    (hx : x = x₁ ∨ x = x₂) : ¬ ∃ L k₀ n k β, ElimSepInstance σ C₀ x L k₀ n k β := by
+  rw [← toY_of_toCtx hC] at h
+  rcases hx with rfl | rfl
+  · exact (no_elimSep_of_obstrOK h).1
+  · exact (no_elimSep_of_obstrOK h).2
 
 end TwinObstr

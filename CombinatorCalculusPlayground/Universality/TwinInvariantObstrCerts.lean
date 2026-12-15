@@ -5,6 +5,10 @@
 -- by `TwinObstr.no_elimSep_of_obstrOK` no instance of the scheme of `TwinInvSep.sep_of_elim_defer` (any labelling round,
 -- eliminated set, elimination round, route round, route; either twin side) exists there. Data: fixture
 -- `probes/stage530_obstrcert_fixture.json` (the Stage 529 reviewer's regenerated automata, `review_r68/aut_*.json`).
+-- `noDefer_*` (review n1): the same over the hypotheses of `sep_of_elim_defer` themselves (σ = `st` of the pair, any
+-- context `C₀` with `toCtx C₀ = back b`, either side); `b*_rej` (review n2): the blocked members are one-Y, H-rejected.
+-- Naming (review n4): the reviewer's source files `aut_m1_*`, `aut_m5_*`, `aut_m6_*`, `noy_m1_P1` name the blocked
+-- members `b1`, `b5`, `b6` here — not the separated members `TwinInvDeferCerts.m1`, `m5`, `m6`.
 import CombinatorCalculusPlayground.Universality.TwinInvariantObstr
 import CombinatorCalculusPlayground.Universality.TwinInvariantSepCerts
 import CombinatorCalculusPlayground.Universality.TwinInvariantDeferCertsM6
@@ -18,6 +22,9 @@ namespace TwinObstrCerts
 open C45 (GT Tm)
 open TwinInv (Val)
 open TwinObstr (ObstrCert obstrOK toY ElimSepInstance no_elimSep_of_obstrOK yRuleOK)
+open TwinInvSep (gkCertOKH erase subst2)
+open SpineBottom (Tok)
+open HnfAut (st)
 open TwinElim.Lit
 
 /-- the embeddings of the twin pair P1 (σ = 24). -/
@@ -51,6 +58,9 @@ theorem emb_P4 : TwinKappa.emb twinP4₁ = some x1_P4 ∧ TwinKappa.emb twinP4�
 /-- `b1` = `S S S (S (S y)) (S (S (S S)) (S (S S)) (S S))` (15 leaves). -/
 def b1 : Tm := .app (.app (.app (.app (.S) (.S)) (.S)) (.app (.S) (.app (.S) (.c true)))) (.app (.app (.app (.S) (.app (.S) (.app (.S) (.S)))) (.app (.S) (.app (.S) (.S)))) (.app (.S) (.S)))
 
+/-- `b1` is an H-rejected one-`Y` term [kernel] (review n2). -/
+theorem b1_rej : TwinGK.oneYP b1 = true ∧ CertAut.Hacc (C45.back b1) = false := by decide +kernel
+
 /-- `b1` with the hole as `c 0`. -/
 def C0_b1 : GT Nat := a (a (a (a s s) s) (a s (a s y0))) (a (a (a s (a s (a s s))) (a s (a s s))) (a s s))
 
@@ -59,6 +69,9 @@ theorem ctx_b1 : TwinEQ.toCtx C0_b1 = C45.back b1 := by decide
 /-- `b5` = `S (S (S S)) (S (S y)) (S (S (S S)) (S (S S)) (S S))` (16 leaves). -/
 def b5 : Tm := .app (.app (.app (.S) (.app (.S) (.app (.S) (.S)))) (.app (.S) (.app (.S) (.c true)))) (.app (.app (.app (.S) (.app (.S) (.app (.S) (.S)))) (.app (.S) (.app (.S) (.S)))) (.app (.S) (.S)))
 
+/-- `b5` is an H-rejected one-`Y` term [kernel] (review n2). -/
+theorem b5_rej : TwinGK.oneYP b5 = true ∧ CertAut.Hacc (C45.back b5) = false := by decide +kernel
+
 /-- `b5` with the hole as `c 0`. -/
 def C0_b5 : GT Nat := a (a (a s (a s (a s s))) (a s (a s y0))) (a (a (a s (a s (a s s))) (a s (a s s))) (a s s))
 
@@ -66,6 +79,9 @@ theorem ctx_b5 : TwinEQ.toCtx C0_b5 = C45.back b5 := by decide
 
 /-- `b6` = `S S (S S) (S (S y)) (S (S (S S)) (S (S S)) (S S))` (16 leaves). -/
 def b6 : Tm := .app (.app (.app (.app (.S) (.S)) (.app (.S) (.S))) (.app (.S) (.app (.S) (.c true)))) (.app (.app (.app (.S) (.app (.S) (.app (.S) (.S)))) (.app (.S) (.app (.S) (.S)))) (.app (.S) (.S)))
+
+/-- `b6` is an H-rejected one-`Y` term [kernel] (review n2). -/
+theorem b6_rej : TwinGK.oneYP b6 = true ∧ CertAut.Hacc (C45.back b6) = false := by decide +kernel
 
 /-- `b6` with the hole as `c 0`. -/
 def C0_b6 : GT Nat := a (a (a (a s s) (a s s)) (a s (a s y0))) (a (a (a s (a s (a s s))) (a s (a s s))) (a s s))
@@ -430,6 +446,21 @@ theorem blocked_b1_P1 : (¬ ∃ L k₀ n k β, ElimSepInstance 24 C0_b1 x1_P1 L 
     (¬ ∃ L k₀ n k β, ElimSepInstance 24 C0_b1 x2_P1 L k₀ n k β) :=
   no_elimSep_of_obstrOK ok_b1_P1
 
+/-- **no deferred-elimination separation of `b1` for P1** [kernel] (review n1): the hypotheses of
+`TwinInvSep.sep_of_elim_defer` for the pair P1 — `σ = st twin₁`, `x` the embedding of either twin side, any context
+`C₀` with `toCtx C₀ = back b1` (any hole labels), any labelling `L`, rounds `k₀`, `n`, `k` and route `β` — are
+never all satisfied. -/
+theorem noDefer_b1_P1 {C₀ L x : GT Nat} {σ k₀ n k : Nat} {β : List Tok}
+    (hC : TwinEQ.toCtx C₀ = C45.back b1) (h₁ : st twin₁ = σ)
+    (hx : TwinKappa.emb twin₁ = some x ∨ TwinKappa.emb twin₂ = some x)
+    (he : erase L = C45.GT.dev^[k₀] C₀) (ha : TwinElim.appliedGE 2 1 (C45.GT.dev^[n] L) = true)
+    (hc : gkCertOKH (fun _ => σ) 0 (subst2 x L) k β = true) : False := by
+  obtain rfl : σ = 24 := h₁.symm.trans SpineHole.cls_P1.2.2.1
+  refine TwinObstr.no_elimSep_of_obstrOK_ctx ok_b1_P1 (hC.trans ctx_b1.symm) ?_ ⟨L, k₀, n, k, β, he, ha, hc⟩
+  rcases hx with hx | hx
+  · exact .inl (Option.some.inj (hx.symm.trans emb_P1.1))
+  · exact .inr (Option.some.inj (hx.symm.trans emb_P1.2))
+
 /-- `b1_P3` (`aut_m1_P3.json`): 78 states, 382 transitions, K = 1, grouped by source state. -/
 def G_b1_P3 : List (List (Nat × Nat)) := [
   [(0, 2), (1, 4), (2, 7), (3, 60), (4, 5), (5, 12), (7, 8), (13, 55), (14, 16), (15, 34), (20, 32), (21, 16), (23, 32), (25, 32), (31, 32), (36, 39), (37, 42), (46, 32), (47, 67), (52, 32), (54, 42), (58, 59), (63, 67), (65, 67), (68, 39), (70, 32), (72, 32)],
@@ -603,6 +634,21 @@ either twin side. -/
 theorem blocked_b1_P3 : (¬ ∃ L k₀ n k β, ElimSepInstance 23 C0_b1 x1_P3 L k₀ n k β) ∧
     (¬ ∃ L k₀ n k β, ElimSepInstance 23 C0_b1 x2_P3 L k₀ n k β) :=
   no_elimSep_of_obstrOK ok_b1_P3
+
+/-- **no deferred-elimination separation of `b1` for P3** [kernel] (review n1): the hypotheses of
+`TwinInvSep.sep_of_elim_defer` for the pair P3 — `σ = st twinP3₁`, `x` the embedding of either twin side, any context
+`C₀` with `toCtx C₀ = back b1` (any hole labels), any labelling `L`, rounds `k₀`, `n`, `k` and route `β` — are
+never all satisfied. -/
+theorem noDefer_b1_P3 {C₀ L x : GT Nat} {σ k₀ n k : Nat} {β : List Tok}
+    (hC : TwinEQ.toCtx C₀ = C45.back b1) (h₁ : st twinP3₁ = σ)
+    (hx : TwinKappa.emb twinP3₁ = some x ∨ TwinKappa.emb twinP3₂ = some x)
+    (he : erase L = C45.GT.dev^[k₀] C₀) (ha : TwinElim.appliedGE 2 1 (C45.GT.dev^[n] L) = true)
+    (hc : gkCertOKH (fun _ => σ) 0 (subst2 x L) k β = true) : False := by
+  obtain rfl : σ = 23 := h₁.symm.trans SpineHole.cls_P3.2.2.1
+  refine TwinObstr.no_elimSep_of_obstrOK_ctx ok_b1_P3 (hC.trans ctx_b1.symm) ?_ ⟨L, k₀, n, k, β, he, ha, hc⟩
+  rcases hx with hx | hx
+  · exact .inl (Option.some.inj (hx.symm.trans emb_P3.1))
+  · exact .inr (Option.some.inj (hx.symm.trans emb_P3.2))
 
 /-- `b1_P4` (`aut_m1_P4.json`): 91 states, 404 transitions, K = 1, grouped by source state. -/
 def G_b1_P4 : List (List (Nat × Nat)) := [
@@ -804,6 +850,21 @@ theorem blocked_b1_P4 : (¬ ∃ L k₀ n k β, ElimSepInstance 25 C0_b1 x1_P4 L 
     (¬ ∃ L k₀ n k β, ElimSepInstance 25 C0_b1 x2_P4 L k₀ n k β) :=
   no_elimSep_of_obstrOK ok_b1_P4
 
+/-- **no deferred-elimination separation of `b1` for P4** [kernel] (review n1): the hypotheses of
+`TwinInvSep.sep_of_elim_defer` for the pair P4 — `σ = st twinP4₁`, `x` the embedding of either twin side, any context
+`C₀` with `toCtx C₀ = back b1` (any hole labels), any labelling `L`, rounds `k₀`, `n`, `k` and route `β` — are
+never all satisfied. -/
+theorem noDefer_b1_P4 {C₀ L x : GT Nat} {σ k₀ n k : Nat} {β : List Tok}
+    (hC : TwinEQ.toCtx C₀ = C45.back b1) (h₁ : st twinP4₁ = σ)
+    (hx : TwinKappa.emb twinP4₁ = some x ∨ TwinKappa.emb twinP4₂ = some x)
+    (he : erase L = C45.GT.dev^[k₀] C₀) (ha : TwinElim.appliedGE 2 1 (C45.GT.dev^[n] L) = true)
+    (hc : gkCertOKH (fun _ => σ) 0 (subst2 x L) k β = true) : False := by
+  obtain rfl : σ = 25 := h₁.symm.trans SpineHole.cls_P4.2.2.1
+  refine TwinObstr.no_elimSep_of_obstrOK_ctx ok_b1_P4 (hC.trans ctx_b1.symm) ?_ ⟨L, k₀, n, k, β, he, ha, hc⟩
+  rcases hx with hx | hx
+  · exact .inl (Option.some.inj (hx.symm.trans emb_P4.1))
+  · exact .inr (Option.some.inj (hx.symm.trans emb_P4.2))
+
 /-- `b5_P3` (`aut_m5_P3.json`): 64 states, 224 transitions, K = 1, grouped by source state. -/
 def G_b5_P3 : List (List (Nat × Nat)) := [
   [(0, 2), (1, 5), (2, 3), (3, 4), (5, 6), (12, 31), (13, 47), (14, 37), (15, 21), (17, 18), (24, 21), (25, 18), (35, 21), (36, 40), (46, 37), (50, 51), (52, 53), (56, 61), (58, 21), (62, 21)],
@@ -949,6 +1010,21 @@ either twin side. -/
 theorem blocked_b5_P3 : (¬ ∃ L k₀ n k β, ElimSepInstance 23 C0_b5 x1_P3 L k₀ n k β) ∧
     (¬ ∃ L k₀ n k β, ElimSepInstance 23 C0_b5 x2_P3 L k₀ n k β) :=
   no_elimSep_of_obstrOK ok_b5_P3
+
+/-- **no deferred-elimination separation of `b5` for P3** [kernel] (review n1): the hypotheses of
+`TwinInvSep.sep_of_elim_defer` for the pair P3 — `σ = st twinP3₁`, `x` the embedding of either twin side, any context
+`C₀` with `toCtx C₀ = back b5` (any hole labels), any labelling `L`, rounds `k₀`, `n`, `k` and route `β` — are
+never all satisfied. -/
+theorem noDefer_b5_P3 {C₀ L x : GT Nat} {σ k₀ n k : Nat} {β : List Tok}
+    (hC : TwinEQ.toCtx C₀ = C45.back b5) (h₁ : st twinP3₁ = σ)
+    (hx : TwinKappa.emb twinP3₁ = some x ∨ TwinKappa.emb twinP3₂ = some x)
+    (he : erase L = C45.GT.dev^[k₀] C₀) (ha : TwinElim.appliedGE 2 1 (C45.GT.dev^[n] L) = true)
+    (hc : gkCertOKH (fun _ => σ) 0 (subst2 x L) k β = true) : False := by
+  obtain rfl : σ = 23 := h₁.symm.trans SpineHole.cls_P3.2.2.1
+  refine TwinObstr.no_elimSep_of_obstrOK_ctx ok_b5_P3 (hC.trans ctx_b5.symm) ?_ ⟨L, k₀, n, k, β, he, ha, hc⟩
+  rcases hx with hx | hx
+  · exact .inl (Option.some.inj (hx.symm.trans emb_P3.1))
+  · exact .inr (Option.some.inj (hx.symm.trans emb_P3.2))
 
 /-- `b6_P2` (`aut_m6_P2.json`): 156 states, 740 transitions, K = 2, grouped by source state. -/
 def G_b6_P2 : List (List (Nat × Nat)) := [
@@ -1279,6 +1355,21 @@ either twin side. -/
 theorem blocked_b6_P2 : (¬ ∃ L k₀ n k β, ElimSepInstance 24 C0_b6 x1_P2 L k₀ n k β) ∧
     (¬ ∃ L k₀ n k β, ElimSepInstance 24 C0_b6 x2_P2 L k₀ n k β) :=
   no_elimSep_of_obstrOK ok_b6_P2
+
+/-- **no deferred-elimination separation of `b6` for P2** [kernel] (review n1): the hypotheses of
+`TwinInvSep.sep_of_elim_defer` for the pair P2 — `σ = st twinP2₁`, `x` the embedding of either twin side, any context
+`C₀` with `toCtx C₀ = back b6` (any hole labels), any labelling `L`, rounds `k₀`, `n`, `k` and route `β` — are
+never all satisfied. -/
+theorem noDefer_b6_P2 {C₀ L x : GT Nat} {σ k₀ n k : Nat} {β : List Tok}
+    (hC : TwinEQ.toCtx C₀ = C45.back b6) (h₁ : st twinP2₁ = σ)
+    (hx : TwinKappa.emb twinP2₁ = some x ∨ TwinKappa.emb twinP2₂ = some x)
+    (he : erase L = C45.GT.dev^[k₀] C₀) (ha : TwinElim.appliedGE 2 1 (C45.GT.dev^[n] L) = true)
+    (hc : gkCertOKH (fun _ => σ) 0 (subst2 x L) k β = true) : False := by
+  obtain rfl : σ = 24 := h₁.symm.trans SpineHole.cls_P2.2.2.1
+  refine TwinObstr.no_elimSep_of_obstrOK_ctx ok_b6_P2 (hC.trans ctx_b6.symm) ?_ ⟨L, k₀, n, k, β, he, ha, hc⟩
+  rcases hx with hx | hx
+  · exact .inl (Option.some.inj (hx.symm.trans emb_P2.1))
+  · exact .inr (Option.some.inj (hx.symm.trans emb_P2.2))
 
 -- ## Controls: the checks are live
 
@@ -1700,8 +1791,9 @@ def V_pos_t1_P3 : List (List Val) := [
 
 def A_pos_t1_P3 : ObstrCert := ⟨G_pos_t1_P3, 10, V_pos_t1_P3⟩
 
-/-- positive control: t₁ (separated for P3, `TwinInvSepCerts.sep_t1_P3`) closes with the y-rule but its least value
-table has a route value at the root, so the certificate fails (N) [kernel]. -/
+/-- positive control: t₁ (separated for P3, `TwinInvSepCerts.sep_t1_P3`) closes with the y-rule but the emitted value
+table fails (N) at the root [kernel]. That it is the least table (so that no table passes) is not a kernel fact: the
+least value table is checked in Python (review n3); the kernel non-vacuity control is `elimSep_m6_P3`. -/
 theorem pos_fails : TwinInv.closedOKG G_pos_t1_P3 = true ∧ yRuleOK (TwinInv.flatFrom 0 G_pos_t1_P3) (toY x2_P3) = true ∧
     TwinInv.valsOK 23 (TwinInv.flatFrom 0 G_pos_t1_P3) V_pos_t1_P3 10 = false := by decide +kernel
 

@@ -5515,6 +5515,10 @@ theorem Stage530.t3_link : TwinInvDeferCerts.t3 = TwinInvCerts.t3 := rfl
 #guard_msgs in #print axioms TwinObstr.yRule_of_yRuleOK
 /-- info: 'TwinObstr.no_elimSep_of_obstrOK' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinObstr.no_elimSep_of_obstrOK
+/-- info: 'TwinObstr.toY_of_toCtx' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinObstr.toY_of_toCtx
+/-- info: 'TwinObstr.no_elimSep_of_obstrOK_ctx' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinObstr.no_elimSep_of_obstrOK_ctx
 /-- info: 'TwinObstrCerts.emb_P1' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinObstrCerts.emb_P1
 /-- info: 'TwinObstrCerts.emb_P2' depends on axioms: [propext] -/
@@ -5523,10 +5527,16 @@ theorem Stage530.t3_link : TwinInvDeferCerts.t3 = TwinInvCerts.t3 := rfl
 #guard_msgs in #print axioms TwinObstrCerts.emb_P3
 /-- info: 'TwinObstrCerts.emb_P4' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinObstrCerts.emb_P4
+/-- info: 'TwinObstrCerts.b1_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinObstrCerts.b1_rej
 /-- info: 'TwinObstrCerts.ctx_b1' does not depend on any axioms -/
 #guard_msgs in #print axioms TwinObstrCerts.ctx_b1
+/-- info: 'TwinObstrCerts.b5_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinObstrCerts.b5_rej
 /-- info: 'TwinObstrCerts.ctx_b5' does not depend on any axioms -/
 #guard_msgs in #print axioms TwinObstrCerts.ctx_b5
+/-- info: 'TwinObstrCerts.b6_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinObstrCerts.b6_rej
 /-- info: 'TwinObstrCerts.ctx_b6' does not depend on any axioms -/
 #guard_msgs in #print axioms TwinObstrCerts.ctx_b6
 /-- info: 'TwinObstrCerts.ctx_t1' does not depend on any axioms -/
@@ -5535,22 +5545,32 @@ theorem Stage530.t3_link : TwinInvDeferCerts.t3 = TwinInvCerts.t3 := rfl
 #guard_msgs in #print axioms TwinObstrCerts.ok_b1_P1
 /-- info: 'TwinObstrCerts.blocked_b1_P1' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinObstrCerts.blocked_b1_P1
+/-- info: 'TwinObstrCerts.noDefer_b1_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinObstrCerts.noDefer_b1_P1
 /-- info: 'TwinObstrCerts.ok_b1_P3' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinObstrCerts.ok_b1_P3
 /-- info: 'TwinObstrCerts.blocked_b1_P3' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinObstrCerts.blocked_b1_P3
+/-- info: 'TwinObstrCerts.noDefer_b1_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinObstrCerts.noDefer_b1_P3
 /-- info: 'TwinObstrCerts.ok_b1_P4' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinObstrCerts.ok_b1_P4
 /-- info: 'TwinObstrCerts.blocked_b1_P4' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinObstrCerts.blocked_b1_P4
+/-- info: 'TwinObstrCerts.noDefer_b1_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinObstrCerts.noDefer_b1_P4
 /-- info: 'TwinObstrCerts.ok_b5_P3' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinObstrCerts.ok_b5_P3
 /-- info: 'TwinObstrCerts.blocked_b5_P3' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinObstrCerts.blocked_b5_P3
+/-- info: 'TwinObstrCerts.noDefer_b5_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinObstrCerts.noDefer_b5_P3
 /-- info: 'TwinObstrCerts.ok_b6_P2' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinObstrCerts.ok_b6_P2
 /-- info: 'TwinObstrCerts.blocked_b6_P2' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinObstrCerts.blocked_b6_P2
+/-- info: 'TwinObstrCerts.noDefer_b6_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinObstrCerts.noDefer_b6_P2
 /-- info: 'TwinObstrCerts.noy_closed' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinObstrCerts.noy_closed
 /-- info: 'TwinObstrCerts.noy_fails' depends on axioms: [propext] -/

@@ -84,12 +84,29 @@ def test_lean_file_matches_emitter():
         assert open(path).read() == text, path
 
 
+def test_scheme_corollaries_and_rejections_emitted():
+    # review n1: per blocked instance a corollary over the hypotheses of sep_of_elim_defer (any C0 with
+    # toCtx C0 = back b, sigma = st of the pair's first twin, either side); review n2: b*_rej (one-Y, H-rejected)
+    text = O.build(FX)[O.OUT]
+    for c in FX['certs']:
+        tag = '%s_%s' % (c['name'], c['pair'])
+        twin1 = O.PAIR_TWINS[c['pair']][0]
+        assert 'theorem noDefer_%s {C₀ L x : GT Nat}' % tag in text
+        assert '(hC : TwinEQ.toCtx C₀ = C45.back %s) (h₁ : st %s = σ)' % (c['name'], twin1) in text
+    for nm in sorted({c['name'] for c in FX['certs']}):
+        assert ('theorem %s_rej : TwinGK.oneYP %s = true ∧ CertAut.Hacc (C45.back %s) = false := by decide +kernel'
+                % (nm, nm, nm)) in text
+    assert 'theorem t1_rej' not in text
+    # review n3: the kernel shows only that the emitted table fails (N); "least" is a Python fact
+    assert 'least value table is checked in Python' in text
+
+
 def test_every_theorem_pinned():
     audit = open(os.path.join(D.ROOT, 'CombinatorCalculusPlayground', 'Audit.lean')).read()
     names = []
     for f, ns in (('TwinInvariantObstr.lean', 'TwinObstr'), ('TwinInvariantObstrCerts.lean', 'TwinObstrCerts')):
         names += [ns + '.' + m for m in re.findall(r'^theorem (\S+)', open(os.path.join(D.U, f)).read(), re.M)]
-    assert len(names) == 40
+    assert len(names) == 50
     for nm in names:
         assert '#guard_msgs in #print axioms %s\n' % nm in audit, nm
     for m in re.finditer(r"'(TwinObstr\S*)' depends on axioms: \[([^\]]*)\]", audit):
