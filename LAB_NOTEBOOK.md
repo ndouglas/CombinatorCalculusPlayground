@@ -11271,3 +11271,17 @@ separation stands; `stage425_pairs16w40_4m.out`).
   population (states 23 / 24 / 25, σ_i ∈ {23, 24, 25}, C57-conditional); m5 histogram (21: 17, 22: 64, 23: 15, 24: 53);
   m2 / m3 / m8 labels; m9 Prop. 2H.4 recomputed; n1–n6. The reviewer kernel-checked all 5,044 D-level and 834 C-level
   certificates (0 failures) and re-ran the 436; scripts in `stage520/review_r63/` (untracked).
+
+## 2026-12-14 — Stage 521 (kernel): TwinElim.lean — Lemma E, Lemma 2E at two holes, S a state fact; 834 head-hole certificates pinned
+
+- `Universality/TwinElim.lean`: **Lemma E** (`appliedGE`, closed `TwinLaw k`, `lemmaE`, `lemmaE_conv`), side rule
+  (`sideRule`), elimination iff (`elim_iff`); **Lemma 2E at two holes** (`mp`, `pair2`, `clsH_pair2`, `lemma2E_0/1`);
+  **`d0_not_good`** (∀ s < 35, d(0, s) ∉ Σ_good; `st_S_not_good`, `stH_S_not_good`); bundles `HCert` / `bundleOK` /
+  `bundleNeg` / `HRow` / `rowsOK` with soundness; non-vacuity on `S S S (S y₀) (y₁ S)` (P1 at y₀, κ at y₁).
+- `probes/stage521_headhole.py` (+ fixture, + 9 tests) emits `TwinHeadHoleCerts*.lean`: 834 C-level certificates
+  (every certified map in {23,24,25}² of the 184 placements; fixture = Stage 520 reviewer's set, regenerated and
+  compared), 822 uncertified-map + 834 wrong-final negative controls, 184 Lemma E rows (12 via the R₀ NF). All
+  `decide +kernel`; flip control fails.
+- C65 check (Python, R57 data): 55 / 55 `S a b` arity-2-strict pairs ≤ 18 leaves at state 13; none good.
+- Full `lake build` passes; Audit pins added (axioms ⊆ [propext, Quot.sound]). Notes §114.
+- Not done: the twin law in fresh-atom form; the 5,044 D-level certificates; C65 for `S a b`; uncertified maps; H side.
