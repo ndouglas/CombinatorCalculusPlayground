@@ -11476,3 +11476,35 @@ separation stands; `stage425_pairs16w40_4m.out`).
   `rfl` (`Stage528.t2_link`); m2 no joinable pair / RTA #97 unaffected stated; m3 C61^H label; n1 per-file
   `maxRecDepth` comment; n2 counts; n3 `c61_false : ¬ TwinInv.C61` (`C61_iff`); n4 mutation count is Python; n5
   kill by PID, not pkill; n6 remaining lemmas pinned.
+
+## 2026-12-15 — Stage 529 (docs, R68): deferred elimination separates t₃ and 9 more; 10 blocked by an obstruction; C71(a) through N = 15; C71(b) refuted as stated; C71(b′), C72
+
+- Recon `docs/rta97-r68-recon-2026-12-15.md`. **Deferred Lemma E elimination** (labels applied in GK^n of the labelled
+  term, `elim_iff` with `steps_dev_iter` in place of `.refl`; `sep_of_elim_defer`, a one-line generalisation of
+  `sep_of_elim`) separates **t₃** for P1–P4 (labelling round 10, 20 of 49 labels eliminated at GK², routes on GK⁸ /
+  GK¹¹) — `sep_of_elim_defer` and t₃ × P1–P4 checked by `decide +kernel` in the reviewer's scratch Lean, axioms
+  [propext, Quot.sound] [kernel, reviewer scratch, not yet in the library] — and **9 more** of the 19 other resisting
+  members (39 further certificates [checked in Python, reviewer]); 40 of the 50 tested certified members separated.
+- **Obstruction** [paper, R68, reviewed once; 5 of 40 automata independently checked in Python, with mutation +
+  positive controls]: a tree automaton with (M), (C), (N) and a **y-rule** (Y) (an applied y may be replaced by either
+  twin side) refutes every instance of the elimination + heterogeneous final-hit scheme, iterated elimination included.
+  The other **10** members (hole under `S (S ·)`) are blocked for each of P1–P4 (40 automata [checked in Python,
+  exact], not saved).
+- No joinable pair found (bounded searches, capped; not evidence). "No Lemma E join": proved at the first elimination
+  round, [measured] beyond (iterated elimination never extends E in the reviewer's capped test). **C72** (new,
+  conjecture, per twin pair): blocked (C, pair) are not joinable — C47(pair) on the blocked class.
+- **C71(a)** [checked in Python; recounted by the reviewer]: full lefford censuses — N = 15: 10,807,786 H-rejected,
+  19 certified, 0 undecided; N = 16: 41,606,208, 109 certified, **7 undecided** (slow-plug `S S S (S (S y)) (S (S (S
+  X)))`). Checked through N = 15. Known C61 failures N ≤ 16: **131, 81 primitive, plus 7 undecided**. No single uniform
+  family automaton.
+- Route T: **C71(b) REFUTED as stated** (10 blocked members). Ω = Ω_E (eliminable) ∪ Ω_B (blocked, C72) is not known:
+  **C71(b′)** (every certified (C, pair) eliminable or blocked; equivalently C47(pair) on the unsorted remainder, 774 +
+  109 certified terms) stays open beside C72. RTA #97 open. Notes §122.
+- Not done: `sep_of_elim_defer` and the 40 certificates in the library; the obstruction checker in the kernel; C72; the
+  7 undecided; the Ω split at scale.
+- Review (0 blocking, 1 major, 7 minor, 6 nits; all applied): m1 the unsorted part of Ω restored to the open set
+  (C71(b′)); n1 lefford cap breach (76.8 GB pool + an uncapped `und.py`) recorded; n2 131 / 81 + 7 undecided, Z
+  condition 873 of 876; n3 unsaved artefacts labelled; n4 C72 per pair; n5 overclaims narrowed; n6 "No Lemma E join"
+  gap, obstruction extended to iterated elimination; n7 real positive control; nits (t₃ tokens 15 / 17 / 18 / 16, four
+  `node 1`, und round 64 / 6,536,942 nodes, K ≤ 5–6, `zcheck.py` j ≤ 3, DAG cap). Reviewer's scripts, scratch Lean and
+  regenerated automata (`aut_*.json`) in `probes/prototypes/stage529/review_r68/` (untracked).
