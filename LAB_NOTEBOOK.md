@@ -11247,3 +11247,27 @@ separation stands; `stage425_pairs16w40_4m.out`).
   formulation". n1 three more pins; n2 count 93 theorems (49 pinned); n3 `extractH_at_nf` (confluence + persistence);
   n4 `certOK_of_certOKH`, `XEFH0_of_XEFH0H`; n5 `pH_example2` (`node 1` on `c₀ S c₁` ↦ `node 3`, fails at uniform 13);
   n6 §112 notes R62's `Tm = GT Nat` slip (`Tm = GT Bool`).
+
+## 2026-12-14 — Stage 520 (docs, R63): two-hole descent nodes, C64 / C65, applied-hole elimination; R62's 992 D's certified
+
+- Recon `docs/rta97-r63-recon-2026-12-14.md`. C63 at S2 [paper, R63, reviewed once]: Lemma 2H (two-hole node shape;
+  S2 ⇔ N(q₁ b₁) ≠ N(q₂ b₁)), 2H.1 (q-child a twin leaf on the root's p-chain), 2H.3 (twin children ⇒ twin node),
+  Corollary 2H (on the root's p-chain — in observed descents the root — a two-hole node at a non-twin node needs a
+  nested non-twin p-child). No heterogeneous Lemma K (Prop. 2H.4). Registered **C64** (S2-shaped conditional twins at
+  𝒫-patterns are free twins) with C63 ⇐ C64 ∧ no S1 ∧ no self-nested S2, and **C65** (no arity-≥ 2-strict twin at a
+  good state).
+- Targeted two-hole search on lefford (6,170,112 hashes, 15.1 % capped): no non-product common-Q both-differ pair at R,
+  167 S2-shaped coincidences all free twins; 149 new class-B pairs at 21–24 leaves, all reducible.
+- MH head hole: Lemma E (applied-hole elimination with its arity hypothesis) and side rule [paper]; Lemma 2E =
+  `not_joinable_of_certOKH` [kernel] at certified maps. R62's 992 uncertified D's all certified (872 transfer, 120
+  direct; R62's failures a search-order artefact), so the "992 open C61 instances" are withdrawn. Widened: 23,996 of
+  24,288 instances settled, 292 open (90 s time-outs, 198 D's). 436 C-certificates `decide +kernel` (untracked).
+  Notes §113.
+- Review: 0 critical, 2 major, 9 minor, 6 nits; all applied (report §6). **MJ1**: the 26,807 both-differ pairs are
+  mostly designed-in twin × twin products (14,868 per pattern); evidence re-scoped to the non-product negative at R and
+  the 167 S2-shaped pairs. **MJ2**: Corollary 2H reaches only the root's p-chain (the root in all 82 observed
+  descents); "explains why the census never showed one" withdrawn; off-chain two-hole nodes open. m6: the 292 are
+  time-outs, no obstruction looked for (9–16 leaves, 2 reducible P1 activations); m7 C61 ledger consistent; m4
+  population (states 23 / 24 / 25, σ_i ∈ {23, 24, 25}, C57-conditional); m5 histogram (21: 17, 22: 64, 23: 15, 24: 53);
+  m2 / m3 / m8 labels; m9 Prop. 2H.4 recomputed; n1–n6. The reviewer kernel-checked all 5,044 D-level and 834 C-level
+  certificates (0 failures) and re-ran the 436; scripts in `stage520/review_r63/` (untracked).
