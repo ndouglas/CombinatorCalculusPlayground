@@ -89,3 +89,22 @@ def test_checks_are_live():
 def test_lean_files_match_emitter():
     for path, text in I.build(FX).items():
         assert open(path).read() == text, path
+
+
+def test_separation_routes():
+    assert len(FX['sep']) == 8 and 'sepcert' in FX['sep_provenance']
+    for e in FX['sep']:
+        r = I.check_sep(FX, e)
+        assert r['ok'] and r['neg_tok'], e
+    # R67 §4.2: rounds 4 / 5 / 4 / 5 for P1–P4 at the side-2 elimination, for t1 and t2
+    assert [e['k'] for e in FX['sep']] == [4, 5, 4, 5] * 2
+
+
+def test_separation_checker_is_live():
+    e = FX['sep'][0]
+    C0, L, nap, nrest, x2, sg = I.sep_data(FX, e)
+    v = I.subst2(x2, L)
+    assert not I.gk_route_ok(v, e['k'] - 1, sg, e['beta'])          # one round too early
+    # with the final and the inert occurrence exchanged, the route does not end in c 0
+    sw = I.subst2(x2, I.put(I.put(L, (0, 1, 0, 1, 1), 1), (1, 1, 0, 1, 1), 0))
+    assert not I.gk_route_ok(sw, e['k'], sg, e['beta'])
