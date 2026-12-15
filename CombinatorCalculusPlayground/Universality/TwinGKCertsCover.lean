@@ -17,48 +17,42 @@ open TwinRoute.Lit
 /-- every certified term with 1 leaves (1). -/
 def all1 : List GKCert := n1_0
 
-theorem all1_ok : gkBundleOK all1 = true := by
-  simp only [all1, TwinGK.gkBundleOK_append, n1_0_ok, Bool.and_self]
+theorem all1_ok : gkBundleOK all1 = true := n1_0_ok
 
 theorem cover1 : TwinGK.coverOK 1 (all1.map Prod.fst) = true := by decide +kernel
 
 /-- every certified term with 2 leaves (1). -/
 def all2 : List GKCert := n2_0
 
-theorem all2_ok : gkBundleOK all2 = true := by
-  simp only [all2, TwinGK.gkBundleOK_append, n2_0_ok, Bool.and_self]
+theorem all2_ok : gkBundleOK all2 = true := n2_0_ok
 
 theorem cover2 : TwinGK.coverOK 2 (all2.map Prod.fst) = true := by decide +kernel
 
 /-- every certified term with 3 leaves (3). -/
 def all3 : List GKCert := n3_0
 
-theorem all3_ok : gkBundleOK all3 = true := by
-  simp only [all3, TwinGK.gkBundleOK_append, n3_0_ok, Bool.and_self]
+theorem all3_ok : gkBundleOK all3 = true := n3_0_ok
 
 theorem cover3 : TwinGK.coverOK 3 (all3.map Prod.fst) = true := by decide +kernel
 
 /-- every certified term with 4 leaves (8). -/
 def all4 : List GKCert := n4_0
 
-theorem all4_ok : gkBundleOK all4 = true := by
-  simp only [all4, TwinGK.gkBundleOK_append, n4_0_ok, Bool.and_self]
+theorem all4_ok : gkBundleOK all4 = true := n4_0_ok
 
 theorem cover4 : TwinGK.coverOK 4 (all4.map Prod.fst) = true := by decide +kernel
 
 /-- every certified term with 5 leaves (26). -/
 def all5 : List GKCert := n5_0
 
-theorem all5_ok : gkBundleOK all5 = true := by
-  simp only [all5, TwinGK.gkBundleOK_append, n5_0_ok, Bool.and_self]
+theorem all5_ok : gkBundleOK all5 = true := n5_0_ok
 
 theorem cover5 : TwinGK.coverOK 5 (all5.map Prod.fst) = true := by decide +kernel
 
 /-- every certified term with 6 leaves (84). -/
 def all6 : List GKCert := n6_0
 
-theorem all6_ok : gkBundleOK all6 = true := by
-  simp only [all6, TwinGK.gkBundleOK_append, n6_0_ok, Bool.and_self]
+theorem all6_ok : gkBundleOK all6 = true := n6_0_ok
 
 theorem cover6 : TwinGK.coverOK 6 (all6.map Prod.fst) = true := by decide +kernel
 

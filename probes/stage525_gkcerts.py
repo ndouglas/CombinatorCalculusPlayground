@@ -402,8 +402,11 @@ def build(P):
         cs = names[n]
         body.append('/-- every certified term with %d leaves (%d). -/' % (n, len(P[n])))
         body.append('def all%d : List GKCert := %s\n' % (n, ' ++ '.join(cs)))
-        body.append('theorem all%d_ok : gkBundleOK all%d = true := by\n  simp only [all%d, TwinGK.gkBundleOK_append, %s, Bool.and_self]\n'
-                    % (n, n, n, ', '.join(c + '_ok' for c in cs)))
+        if len(cs) == 1:
+            body.append('theorem all%d_ok : gkBundleOK all%d = true := %s_ok\n' % (n, n, cs[0]))
+        else:
+            body.append('theorem all%d_ok : gkBundleOK all%d = true := by\n  simp only [all%d, TwinGK.gkBundleOK_append, %s, Bool.and_self]\n'
+                        % (n, n, n, ', '.join(c + '_ok' for c in cs)))
         body.append('theorem cover%d : TwinGK.coverOK %d (all%d.map Prod.fst) = true := by decide +kernel\n' % (n, n, n))
         oks += ['all%d_ok' % n, 'cover%d' % n]
     cases = '\n'.join('  · exact TwinGK.all_of_cover all%d_ok cover%d h1 h h2' % (n, n) for n in range(1, NMAX + 1))

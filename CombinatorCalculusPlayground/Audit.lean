@@ -92,6 +92,7 @@ import CombinatorCalculusPlayground.Universality.TwinElim
 import CombinatorCalculusPlayground.Universality.TwinHeadHoleCerts
 import CombinatorCalculusPlayground.Universality.TwinMH
 import CombinatorCalculusPlayground.Universality.TwinMHTheta
+import CombinatorCalculusPlayground.Universality.TwinGKCertsCover
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -4831,3 +4832,54 @@ import CombinatorCalculusPlayground.Universality.TwinMHTheta
 #guard_msgs in #print axioms TwinMH.fillH_ΘG
 /-- info: 'TwinMH.fillH_pair2_xg' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinMH.fillH_pair2_xg
+
+-- Stage 525: the Gross–Knuth form of C61 (`Universality/TwinGK.lean`, R65 §1): gkT = complete development, monotone
+-- (`dev_mono`) and cofinal (`cofinal`); replay completeness; route persistence; `c61_gk_iff`; the decidable checker
+-- `gkCertOK` and bundles; the one-Y enumeration (`mem_enum`, `all_of_cover`); `noRoute_sound`; C67 (review CR1); the
+-- pinned certificates (`TwinGKCerts*.lean`): the 99 frontier pairs, C67, every H-rejected one-Y term with N ≤ 9 (`gk_le9`).
+/-- info: 'TwinGK.dev_mono' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinGK.dev_mono
+/-- info: 'TwinGK.cofinal_dev' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinGK.cofinal_dev
+/-- info: 'TwinGK.steps_gkT' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinGK.steps_gkT
+/-- info: 'TwinGK.steps_gkT_iter' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinGK.steps_gkT_iter
+/-- info: 'TwinGK.cofinal' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinGK.cofinal
+/-- info: 'TwinGK.steps_replay' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinGK.steps_replay
+/-- info: 'TwinGK.routeOK_persist' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinGK.routeOK_persist
+/-- info: 'TwinGK.routeOK_iter_mono' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinGK.routeOK_iter_mono
+/-- info: 'TwinGK.c61_gk_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinGK.c61_gk_iff
+/-- info: 'TwinGK.gkCertOK_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinGK.gkCertOK_sound
+/-- info: 'TwinGK.gkEntryOK_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinGK.gkEntryOK_sound
+/-- info: 'TwinGK.gkBundleOK_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinGK.gkBundleOK_sound
+/-- info: 'TwinGK.mem_enum' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinGK.mem_enum
+/-- info: 'TwinGK.rejOneY_of' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinGK.rejOneY_of
+/-- info: 'TwinGK.all_of_cover' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinGK.all_of_cover
+/-- info: 'TwinGK.noRoute_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinGK.noRoute_sound
+/-- info: 'TwinGK.C67.bcore' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinGK.C67.bcore
+/-- info: 'TwinGK.C67.routes' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinGK.C67.routes
+/-- info: 'TwinGK.C67.exposed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinGK.C67.exposed
+/-- info: 'TwinGK.C67.bcore_noRoute' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinGK.C67.bcore_noRoute
+/-- info: 'TwinGKCerts.frontier_exposed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinGKCerts.frontier_exposed
+/-- info: 'TwinGKCerts.c67_exposed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinGKCerts.c67_exposed
+/-- info: 'TwinGKCerts.gk_le9' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinGKCerts.gk_le9
