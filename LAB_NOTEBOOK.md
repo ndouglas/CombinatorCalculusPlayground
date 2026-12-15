@@ -11420,3 +11420,35 @@ separation stands; `stage425_pairs16w40_4m.out`).
   m2 30-round family cap; m3 Θ₂ labels; m4 three bases; m5 finite-model hedge; m6 Lemma P wording; m7 no joinable
   pair; n1–n5 (DAG size, lazy strategy, "show a y-redex", t₃ y-headed at round 8, process). Reviewer's scripts in
   `probes/prototypes/stage526/review_r66/` (untracked).
+
+## 2026-12-15 — Stage 527 (docs, R67): C70 by a tree-automaton invariant; C61 refuted, C68 modulo N1; the family dichotomy; t₁ / t₂ still separated; C71
+
+- Recon `docs/rta97-r67-recon-2026-12-15.md`. **C70 PROVED** [paper, R67, reviewed once; checked in Python, exact,
+  independently reproduced]: a nondeterministic bottom-up tree automaton 𝒜₁ (49 states, 159 transitions, built by
+  tree-automata completion at truncation depth K = 1) with t₁ ∈ L(root) (M), closure under one S-step (C: 163 redex
+  matches, ∃-run argument) and no route value at the root at all nine good σ (N: least fixpoint of sets of exact
+  reading values). Every replay result is an R₀ reduct (`TwinRoute.replay_sound`), so t₁ has no `certOK`
+  certificate. Not yet in the kernel; the kernel form (`memOK`, `closedOK`, `valsOK`) is designed.
+- **C61 REFUTED** (same label; on paper + exact Python certificate until the kernel pin) at t₁ =
+  `S S S (S y) (S (S (S S)) (S (S S)) (S S))`; t₂, t₃ also certified (K = 3); the only failures with N ≤ 14.
+  **C68 REFUTED** modulo Lemma N1 [paper, R65, reviewed once]: t₁ has no Stab_σ reduct (Stab product, 0 Stab values
+  at the root). C69, C67′ unchanged (vacuous at t₁). A C61 failure gives no joinable pair; RTA #97 unaffected.
+- Family [checked in Python]: exact dichotomy on every population run (exposed at all nine σ or certified at all
+  nine σ; 0 undecided, no σ-split): 259,881 H-rejected instances (259,880 distinct), 817 certificates (816 distinct
+  terms, 316 distinct primitive); failures grow ≈ ×4.3 per leaf, all through P₁'s conveyor.
+- Route T: C61 is used only for the one-hole residual C47(pair). t₁ and t₂ are still separated for all four kernel
+  twin pairs P1–P4 by Lemma E elimination (`elim_iff`) plus a heterogeneous final-hit certificate
+  (`not_joinable_of_certOKH_twin`; rh-SUF via `P1_rhSuf` / `rhSuf_of_rh_eq`, `TwinLaw 1` via `TwinLaw.one`); of the
+  50 certified members of ctx6–8, q8–9 and `plug12`, 30 separated, 20 resist (t₃ first) [measured].
+- **C71** (new, conjecture): (a) regular obstruction (route on a GK iterate or a certificate; C61 decidable per term);
+  (b) separation of the certified class by Lemma E + heterogeneous certificates. Minimal open set: C71 replaces C61
+  and C61^H. Notes §120.
+- Not done: the kernel pin of C70 / ¬C61 (Stage 528); the t₁ / t₂ separations in the kernel; t₃ and the 19 other
+  resisting members; C71; a syntactic description of the certified class.
+- Review (0 critical, 0 major, 6 minor, 4 nits; all applied): the reviewer's own checker from the Lean definitions
+  reproduced (M), (C), (N); the 8-part value exact on all 1,169,622 pairs N ≤ 8 and 54,000 random larger pairs across
+  4 implementations; GK / random-walk / BFS reducts accepted with no route; negative tests; mutation test 156 / 159
+  [checked in Python, reviewer]. m1 family total 259,881 (not 285,031); m2 816 / 316 distinct; m3 the 50 members'
+  population; m4 rh-SUF and `TwinLaw 1` stated; m5 review-status labels, not kernel; m6 C68 modulo N1; n1 `c true ↦
+  1`; n2 N = 13 max k\* 2; n3 `replay_sound` directly; n4 nondeterminism, no transition into states 0 / 1. Reviewer's
+  scripts in `probes/prototypes/stage527/review_r67/` (untracked).
