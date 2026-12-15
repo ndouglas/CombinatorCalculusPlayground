@@ -93,6 +93,9 @@ import CombinatorCalculusPlayground.Universality.TwinHeadHoleCerts
 import CombinatorCalculusPlayground.Universality.TwinMH
 import CombinatorCalculusPlayground.Universality.TwinMHTheta
 import CombinatorCalculusPlayground.Universality.TwinGKCertsCover
+import CombinatorCalculusPlayground.Universality.TwinInvariantCertsT2
+import CombinatorCalculusPlayground.Universality.TwinInvariantCertsT3
+import CombinatorCalculusPlayground.Universality.TwinInvariantSepCerts
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -4894,3 +4897,94 @@ import CombinatorCalculusPlayground.Universality.TwinGKCertsCover
 #guard_msgs in #print axioms TwinGKCerts.c61_le9
 /-- info: 'TwinGKCerts.cover_neg' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinGKCerts.cover_neg
+
+-- Stage 528: C70 and ¬C61 in the kernel (tree-automaton invariants, `Universality/TwinInvariant.lean`, R67 §1),
+-- t₂ / t₃ certificates (grouped), and the t₁ / t₂ separations for P1–P4 (`TwinInvariantSep.lean`, R67 §4.2).
+/-- info: 'TwinInv.runStates_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInv.runStates_sound
+/-- info: 'TwinInv.memOK_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInv.memOK_sound
+/-- info: 'TwinInv.closed_of_closedOK' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInv.closed_of_closedOK
+/-- info: 'TwinInv.runs_step' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinInv.runs_step
+/-- info: 'TwinInv.runs_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinInv.runs_steps
+/-- info: 'TwinInv.mem_flatFrom' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInv.mem_flatFrom
+/-- info: 'TwinInv.closed_of_closedOKG' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInv.closed_of_closedOKG
+/-- info: 'TwinInv.valOf_st' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinInv.valOf_st
+/-- info: 'TwinInv.valOf_ye' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinInv.valOf_ye
+/-- info: 'TwinInv.valOf_an' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinInv.valOf_an
+/-- info: 'TwinInv.R_of_tok' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInv.R_of_tok
+/-- info: 'TwinInv.R_of_route' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInv.R_of_route
+/-- info: 'TwinInv.runs_val' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInv.runs_val
+/-- info: 'TwinInv.noRoute_of_inv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInv.noRoute_of_inv
+/-- info: 'TwinInv.noCert_of_inv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInv.noCert_of_inv
+/-- info: 'TwinInv.noRoute_of_closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInv.noRoute_of_closed
+/-- info: 'TwinInv.noCert_of_closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInv.noCert_of_closed
+/-- info: 'TwinInv.noRoute_of_grouped' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInv.noRoute_of_grouped
+/-- info: 'TwinInv.noCert_of_grouped' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInv.noCert_of_grouped
+/-- info: 'TwinInv.noCert_of_invOK' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInv.noCert_of_invOK
+/-- info: 'TwinInv.noRoute_of_invOK' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInv.noRoute_of_invOK
+/-- info: 'TwinInv.not_C61_of_invOK' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInv.not_C61_of_invOK
+/-- info: 'TwinInvCerts.t1_invOK' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinInvCerts.t1_invOK
+/-- info: 'TwinInvCerts.t1_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinInvCerts.t1_rej
+/-- info: 'TwinInvCerts.c70' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInvCerts.c70
+/-- info: 'TwinInvCerts.c61_false' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInvCerts.c61_false
+/-- info: 'TwinInvCerts.t1_noCert' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInvCerts.t1_noCert
+/-- info: 'TwinInvCerts.t2_noRoute' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInvCerts.t2_noRoute
+/-- info: 'TwinInvCerts.t2_noCert' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInvCerts.t2_noCert
+/-- info: 'TwinInvCerts.t2_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinInvCerts.t2_rej
+/-- info: 'TwinInvCerts.t3_noRoute' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInvCerts.t3_noRoute
+/-- info: 'TwinInvCerts.t3_noCert' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInvCerts.t3_noCert
+/-- info: 'TwinInvCerts.t3_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinInvCerts.t3_rej
+/-- info: 'TwinInvSep.gkCertOKH_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInvSep.gkCertOKH_sound
+/-- info: 'TwinInvSep.sep_of_elim' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInvSep.sep_of_elim
+/-- info: 'TwinInvSepCerts.t2_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinInvSepCerts.t2_rej
+/-- info: 'TwinInvSepCerts.sep_t1_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInvSepCerts.sep_t1_P1
+/-- info: 'TwinInvSepCerts.sep_t1_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInvSepCerts.sep_t1_P2
+/-- info: 'TwinInvSepCerts.sep_t1_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInvSepCerts.sep_t1_P3
+/-- info: 'TwinInvSepCerts.sep_t1_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInvSepCerts.sep_t1_P4
+/-- info: 'TwinInvSepCerts.sep_t2_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInvSepCerts.sep_t2_P1
+/-- info: 'TwinInvSepCerts.sep_t2_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInvSepCerts.sep_t2_P2
+/-- info: 'TwinInvSepCerts.sep_t2_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInvSepCerts.sep_t2_P3
+/-- info: 'TwinInvSepCerts.sep_t2_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinInvSepCerts.sep_t2_P4

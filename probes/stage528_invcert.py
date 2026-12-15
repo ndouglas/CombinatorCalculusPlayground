@@ -27,7 +27,7 @@ U = os.path.join(ROOT, 'CombinatorCalculusPlayground', 'Universality')
 GOOD = R5.GOOD
 FIXTURE = os.path.join(HERE, 'stage528_invcert_fixture.json')
 PINNED = ['t1']          # certificates pinned in the kernel (t2, t3: see EXTRA)
-EXTRA = []               # t2, t3: larger K = 3 certificates (checked here; not pinned, see run_checks)
+EXTRA = ['t2', 't3']     # larger K = 3 certificates, grouped transitions (`TwinInv.closedOKG`), one file each
 USAGE = 'usage: stage528_invcert.py emit|check'
 
 
@@ -199,6 +199,51 @@ def cert_block(nm, c):
           '/-- **`%s` has no flat certificate at any good state** [kernel] (¬C61 at `%s`). -/' % (nm, nm),
           'theorem %s_noCert : ∀ σ ∈ TwinGK.good, ∀ ps β, TwinRoute.certOK σ %s ps β = false :=' % (nm, nm),
           '  TwinInv.noCert_of_invOK %s_invOK\n' % nm]
+    return L
+
+
+def lean_groups(trans, nstates, per=10):
+    G = [[] for _ in range(nstates)]
+    for q1, q2, q in trans: G[q1].append((q2, q))
+    rows = ['[' + ', '.join('(%d, %d)' % e for e in g) + ']' for g in G]
+    return '[\n  ' + ',\n  '.join(rows) + ']', G
+
+
+def grouped_block(nm, c):
+    t = R5.parse(c['term'])
+    gl, G = lean_groups(c['trans'], c['nstates'])
+    # the flattening is the fixture's transition list up to order
+    assert sorted((i, a, b) for i, g in enumerate(G) for a, b in g) == sorted(map(tuple, c['trans']))
+    d = 'TwinInv.flatFrom 0 G_%s' % nm
+    L = ['/-- `%s` = `%s` (%d leaves). -/' % (nm, c['term'], R5.size(t)),
+         'def %s : Tm := %s\n' % (nm, R5.lean_tm(t)),
+         '/-- the transitions of `𝒜_%s` grouped by source state (%d states, %d transitions, K = %d; Stage 527 '
+         '`cert_%s_K%d.json`). -/' % (nm, c['nstates'], len(c['trans']), c['K'], nm, c['K']),
+         'def G_%s : List (List (Nat × Nat)) := %s\n' % (nm, gl),
+         'def root_%s : Nat := %d\n' % (nm, c['root']),
+         'theorem %s_mem : memOK (%s) root_%s %s = true := by decide +kernel\n' % (nm, d, nm, nm),
+         'theorem %s_closed : TwinInv.closedOKG G_%s = true := by decide +kernel\n' % (nm, nm)]
+    for sg in GOOD:
+        V = values(c['trans'], c['nstates'], sg)
+        L += ['def V_%s_%d : List (List Val) := %s\n' % (nm, sg, lean_tab(V)),
+              'theorem %s_vals_%d : valsOK %d (%s) V_%s_%d root_%s = true := by decide +kernel\n'
+              % (nm, sg, sg, d, nm, sg, nm)]
+    L += ['theorem %s_vals : ∀ σ ∈ TwinGK.good, ∃ V, valsOK σ (%s) V root_%s = true := by' % (nm, d, nm),
+          '  intro σ hσ',
+          '  simp only [TwinGK.good, List.mem_cons, List.not_mem_nil, or_false] at hσ',
+          '  rcases hσ with ' + ' | '.join(['rfl'] * len(GOOD)),
+          '\n'.join('  · exact ⟨_, %s_vals_%d⟩' % (nm, sg) for sg in GOOD) + '\n',
+          '/-- `%s` is an H-rejected one-`Y` term with %d leaves and `mval` 5 [kernel]. -/' % (nm, R5.size(t)),
+          'theorem %s_rej : TwinGK.oneYP %s = true ∧ CertAut.Hacc (C45.back %s) = false ∧ TwinGK.leavesT %s = %d ∧'
+          % (nm, nm, nm, nm, R5.size(t)),
+          '    CertAut.mval (C45.back %s) = 5 := by decide +kernel\n' % nm,
+          '/-- **no reduct of `%s` has a route at any good state** [kernel] (C70 at `%s`). -/' % (nm, nm),
+          'theorem %s_noRoute : ∀ σ ∈ TwinGK.good, ∀ D, C45.GT.Steps %s D → ∀ β, TwinGK.routeOK σ D β = false :='
+          % (nm, nm),
+          '  TwinInv.noRoute_of_grouped %s_mem %s_closed %s_vals\n' % (nm, nm, nm),
+          '/-- **`%s` has no flat certificate at any good state** [kernel] (¬C61 at `%s`). -/' % (nm, nm),
+          'theorem %s_noCert : ∀ σ ∈ TwinGK.good, ∀ ps β, TwinRoute.certOK σ %s ps β = false :=' % (nm, nm),
+          '  TwinInv.noCert_of_grouped %s_mem %s_closed %s_vals\n' % (nm, nm, nm)]
     return L
 
 
@@ -483,7 +528,9 @@ def build(fx):
                           'import CombinatorCalculusPlayground.Universality.TwinInvariantCerts')
              % ('C70 at %s — the %d-state invariant certificate (R67 §1.5)' % (nm, c['nstates']),
                 '-- Stage 527\'s `cert_%s_K3.json` (fixture `probes/stage528_invcert_fixture.json`).' % nm)]
-        L += cert_block(nm, c)
+        L.append('-- the 706-group literal of t3 exceeds the default recursion depth of the list-literal elaborator.\n'
+                 'set_option maxRecDepth 20000\n')
+        L += grouped_block(nm, c)
         L.append('end TwinInvCerts\n')
         files[os.path.join(U, 'TwinInvariantCerts%s.lean' % nm.upper())] = '\n'.join(L)
     files[os.path.join(U, 'TwinInvariantSepCerts.lean')] = build_sep(fx)
