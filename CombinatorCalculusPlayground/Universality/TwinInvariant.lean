@@ -404,6 +404,11 @@ def invOK (A : InvCert) (t : Tm) : Bool :=
   memOK A.δ A.root t && closedOK A.δ && A.V.map Prod.fst == TwinGK.good &&
     A.V.all fun e => valsOK e.1 A.δ e.2 A.root
 
+theorem invOK_intro {A : InvCert} {t : Tm} (hm : memOK A.δ A.root t = true) (hc : closedOK A.δ = true)
+    (hg : (A.V.map Prod.fst == TwinGK.good) = true) (hv : (A.V.all fun e => valsOK e.1 A.δ e.2 A.root) = true) :
+    invOK A t = true := by
+  simp only [invOK, hm, hc, hg, hv, Bool.and_self]
+
 /-- **an invariant certificate refutes C61 at `t` at every good state** [kernel]. -/
 theorem noCert_of_invOK {A : InvCert} {t : Tm} (h : invOK A t = true) :
     ∀ σ ∈ TwinGK.good, ∀ ps β, TwinRoute.certOK σ t ps β = false := by
