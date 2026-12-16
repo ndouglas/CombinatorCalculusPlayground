@@ -17,9 +17,10 @@
 --     (pure sources give a pure target), without `root` — for automata that are not M-labelled.
 -- * **Proposition A** (`ArgFree`, `pairOK_of_argFree`, review n5): (Y) for `X₂`, no run state of `X₁` is the argument
 --   (right child) of any transition (A₁), `root` pure-free, both fillers `y`-free ⇒ no pair run into `(root, root)`.
---   Symmetric (A₂) by `pswap`. The paper's hypothesis "no transition targets state 1" is not needed here: a
---   pair `(1, root)` can only be the seed `(1, p)` with `p ∈ runs(X₁)`, and `root = 1` would then make `X₁` itself a
---   pure tree in `L(root)`.
+--   Symmetric (A₂) by `pswap`. The paper's hypothesis "no transition targets state 1" is not needed here (review n3):
+--   by `claimA`, the first state of a pair run is either a seed `(1, p)` with `p ∈ runs(X₁)` or reached by a pure tree
+--   — every state reached through a transition, state 1 included, falls in the second case. So `(root, root)` is
+--   either a seed (then `X₁`, pure, runs into `root`) or `root` is reached by a pure tree; pure-freeness excludes both.
 -- * **Main theorem** (`not_joinable_of_argFree`; Boolean forms `not_joinable_of_mlab`, `not_joinable_of_fix`):
 --   `sidesOK`, (M), (C), (Y) for both, (A₁) or (A₂), pure-freeness ⇒ `¬ Joinable (fill (toCtx C₀) τ¹) (fill …)`.
 --   No pair table anywhere.
@@ -198,7 +199,9 @@ theorem pswap {δ : Trans} {X₁ X₂ : Tm} {v₁ v₂ : Tm} {q₁ q₂ : Nat} (
   | app _ _ t t' ihf ihx => exact .app ihf ihx t' t
 
 /-- the claim of Proposition A's proof: a pair run's first state is either the `y` seed (with a run of `X₁` in the
-second component) or is reached by a pure tree (every applied `y` replaced by a literal `X₂` via (Y)). -/
+second component) or is reached by a pure tree (every applied `y` replaced by a literal `X₂` via (Y)). Every first
+state reached through a transition — state 1 included, if a transition targets it — is in the second case, which is
+why Proposition A needs no "no transition into state 1" hypothesis. -/
 theorem claimA {δ : Trans} {X₁ X₂ : Tm} (hY : YRule δ X₂) (hx₂ : hasY X₂ = false) (hA : ArgFree δ X₁)
     {v₁ v₂ : Tm} {q q' : Nat} (h : PRuns δ X₁ X₂ v₁ v₂ q q') :
     (q = 1 ∧ Runs δ X₁ q') ∨ ∃ t, hasY t = false ∧ Runs δ t q := by

@@ -2,8 +2,9 @@
 --! # Stage 535: product-free PP certificates — the C61 terms and the controls
 -- `TwinPPA` (Lemma M + Proposition A) instances: the C61 terms of the pinned instances (`ctx_*`, H-rejected `*_rej`);
 -- the per-instance separations are in `TwinPPACerts1.lean`, … .
--- Controls (all [kernel]): a mutation of the first pinned certificate with one run state of each twin side put in
--- argument position fails both (A) checks (`ctl_argFails`); a mutation with one transition whose target contradicts
+-- Controls (all [kernel]): on a mutation of the first pinned certificate with one run state of each twin side put in
+-- argument position, both Boolean (A) checks are false (`ctl_argFails`: the check rejects it; no pair run into the
+-- root is claimed); a mutation with one transition whose target contradicts
 -- the M-labelling fails `mlabT` for the original labelling and has no M-labelling at all (`ctl_noMlabel`: two trees of
 -- different M value run into one state); an M-labelled completion of the **H-accepted** context `S S y S` at P3 (fc
 -- mode 5, K = 1) passes the table, (M), (C), (Y), the M-labelling, (A₁) and (A₂) (`acc_*_checks`) but has a pure tree
@@ -1490,7 +1491,8 @@ noncomputable def O_ctlA : List (List (List (Nat × Nat))) := [
   [[(19, 70), (21, 69), (22, 69), (24, 69), (25, 71), (31, 69), (36, 69), (50, 69), (69, 69)], [(19, 70), (21, 69), (22, 69), (24, 69), (25, 71), (31, 69), (36, 69), (50, 69), (69, 69)], [(33, 76), (34, 59)], [(75, 59)], [(19, 70), (22, 69), (24, 69), (25, 71), (31, 69), (36, 69), (50, 69), (69, 69)], [(18, 2)], [(69, 66), (73, 67), (77, 68)], [(13, 56), (15, 56), (16, 57), (17, 59), (18, 58), (21, 58), (24, 58), (27, 60), (29, 58), (30, 60), (31, 58), (32, 58), (33, 58), (36, 58), (39, 51)], [(44, 37)], [(45, 38)], [(16, 37), (22, 38), (29, 38), (33, 38)], [(51, 2)], [(17, 32), (31, 21), (32, 21)], [(19, 50), (31, 21), (50, 21)], [(32, 37)], [(50, 38)], [(16, 32), (22, 50), (29, 50), (33, 50)], [(16, 37), (22, 38), (29, 38), (33, 38)], [], [(16, 18), (17, 33), (18, 22), (21, 22), (24, 22), (27, 29), (29, 22), (30, 29), (31, 22), (32, 22), (33, 22), (36, 22)], [(16, 2)], [(22, 66)], [(33, 67)], [(29, 68)], [(16, 18), (17, 33), (18, 22), (21, 22), (24, 22), (27, 29), (29, 22), (30, 29), (31, 22), (32, 22), (33, 22), (36, 22)], [(18, 24)], [(22, 24)], [(33, 24)], [(29, 24)], [(16, 18), (17, 33), (18, 22), (21, 22), (24, 22), (27, 29), (29, 22), (30, 29), (31, 22), (32, 22), (33, 22), (36, 22)], [(18, 18), (18, 21)], [(22, 21), (22, 22)]],
   [[(33, 21), (33, 33)], [(29, 24), (29, 29)], [(21, 18), (21, 21), (21, 37), (24, 18), (24, 21), (24, 69), (69, 21), (69, 33), (69, 36), (69, 69), (73, 21), (76, 36)], [(44, 31), (72, 32)], [(18, 69), (29, 69)], [(21, 21), (21, 22), (21, 24), (21, 29), (21, 38), (24, 21), (24, 22), (36, 24), (69, 21), (69, 24), (69, 29), (69, 69), (78, 21)], [(45, 31), (80, 50)], [(22, 69)], [], [(21, 21), (21, 33), (24, 21), (24, 33), (36, 36)], [(31, 37)], [(33, 36)], [(36, 24)], [(24, 21), (24, 24), (24, 29), (69, 21), (69, 24)], [], [(69, 24)], [], [(31, 38)], [(29, 24)], []]]
 
-/-- **an automaton violating (A₁) and (A₂) is rejected by the (A) check** [kernel] (its table is well formed). -/
+/-- **the (A) check rejects an automaton violating (A₁) and (A₂)** [kernel]: its table is well formed and both
+Boolean (A) checks are false (a check-level control: no pair run into the root is claimed). -/
 theorem ctl_argFails : TwinPPA.outOK 84 T2_ctlA (at2 [] O_ctlA) = true ∧ TwinPPA.argFreeT 84 (TwinPPA.tlit T2_ctlA) (ofT twin₁) = false ∧
     TwinPPA.argFreeT 84 (TwinPPA.tlit T2_ctlA) (ofT twin₂) = false := by decide +kernel
 

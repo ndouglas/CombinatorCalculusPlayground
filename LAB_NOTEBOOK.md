@@ -11623,7 +11623,8 @@ separation stands; `stage425_pairs16w40_4m.out`).
   fixpoint), `pairOK_of_argFree` / `pairOK_of_argFree₂` (Proposition A, A₁ / A₂), `not_joinable_of_argFree`, Boolean
   forms `not_joinable_of_mlab`, `not_joinable_of_fix`, `not_joinable_of_tab`; finite facts `pureVals_eq`,
   `M_row1_row4`, `M_rows_eq_row1`, `mv_sides`. All [kernel], axioms ⊆ [propext, Quot.sound]. Proposition A needs no
-  "no transition into state 1" hypothesis (the root = 1 corner is excluded by pure-freeness, since X₁ is pure).
+  "no transition into state 1" hypothesis: every first state of a pair run reached through a transition (state 1
+  included) is reached by a pure tree, and a seed root puts the pure X₁ into L(root); pure-freeness excludes both.
 - Emitter `probes/stage535_acert.py` + fixture + test; `TwinPPACerts.lean` (114 C61 terms, controls) and
   `TwinPPACerts1–34.lean`: **254 instances** — all 28 never-examined, 30 of the 44 all-four instances, 196 Ω
   instances smallest first; 443,954 transitions, 7.40 M redex matches.
@@ -11636,9 +11637,13 @@ separation stands; `stage425_pairs16w40_4m.out`).
   proved equal to the table rows in one pass (`outOK`), the closure split by first argument state — 8.5 s / 1.5 GB on
   the same certificate. Data defs `noncomputable` (no IR compilation of multi-MB literals).
 - Build: 34 files in 2 import chains, **1,518 s / 1,636 s wall (two builds), peak 7.25 / 7.33 GB**; ≈ 6.4 ms per transition,
-  ≈ 0.34 ms per redex match + 3.1 ms per transition. Skipped for cost: 14 all-four instances (≈ 0.56–14.7 M matches).
+  ≈ 0.38 ms per redex match all-in. Skipped for cost: 14 all-four instances (10 P1 ≈ 750 k, om11 P2/P4, om6 P2/P4).
+- Sizing (review m1): the other 393 certificates need ≈ 857 M redex matches (≈ 116× this stage; phase-2 certificates
+  77 %, the P1 all-four ones < 1 %) — ≈ 60–90 h of kernel time at the current check: a batch stage is infeasible
+  without a much cheaper closure check.
 - Friction: the axiom pins caught a `Classical.choice` leak from an `omega` call (inside an `rintro` branch of
   `mem_rowPairs`); isolated omega goals were clean — replaced by `Nat.le_sub_of_add_le`. `have ho := adj_of_outOK h`
   auto-instantiated the implicit binders of the `AdjOK` Prop; needed an explicit `fun ha => …`. `by_cases` on a `Nat`
   comparison replaced by `cases` on the `Nat.blt` Boolean.
-- Not reviewed. No joinable pair; RTA #97 open. Notes §128.
+- Reviewed once (0 blocking, 1 major, 3 minor, 2 nits; all applied: m1 sizing, n1 10 P1 skipped, n2 fit dropped,
+  n3 Proposition A reason, n4–n5 wording). No joinable pair; RTA #97 open. Notes §128.
