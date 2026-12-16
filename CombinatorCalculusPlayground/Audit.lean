@@ -158,6 +158,12 @@ import CombinatorCalculusPlayground.Universality.TwinPPACerts33
 import CombinatorCalculusPlayground.Universality.TwinPPACerts34
 import CombinatorCalculusPlayground.Universality.TwinPStar
 import CombinatorCalculusPlayground.Universality.TwinPStarCerts
+import CombinatorCalculusPlayground.Universality.TwinLemmaB
+import CombinatorCalculusPlayground.Universality.TwinLemmaBCerts1
+import CombinatorCalculusPlayground.Universality.TwinLemmaBCerts2
+import CombinatorCalculusPlayground.Universality.TwinLemmaBCerts3
+import CombinatorCalculusPlayground.Universality.TwinLemmaBCerts4
+import CombinatorCalculusPlayground.Universality.TwinLemmaBCerts5
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -14157,3 +14163,3007 @@ theorem Stage530.t3_link : TwinInvDeferCerts.t3 = TwinInvCerts.t3 := rfl
 #guard_msgs in #print axioms TwinPStarCerts.toy_mut
 /-- info: 'TwinPStarCerts.toy_root' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinPStarCerts.toy_root
+
+-- ## Stage 539: Lemma B, Pre*, L₀, Corollary B1 (`Universality/TwinLemmaB.lean`); R73's one-sided certificates (`Universality/TwinLemmaBCerts*.lean`)
+/-- info: 'TwinLemmaB.pre_refl' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaB.pre_refl
+/-- info: 'TwinLemmaB.pre_back' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaB.pre_back
+/-- info: 'TwinLemmaB.back_arg' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaB.back_arg
+/-- info: 'TwinLemmaB.back_upre' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaB.back_upre
+/-- info: 'TwinLemmaB.back_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaB.back_steps
+/-- info: 'TwinLemmaB.targ_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaB.targ_steps
+/-- info: 'TwinLemmaB.uocc_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaB.uocc_steps
+/-- info: 'TwinLemmaB.redex_step' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaB.redex_step
+/-- info: 'TwinLemmaB.reach_of_upre' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaB.reach_of_upre
+/-- info: 'TwinLemmaB.reach_of_redex' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaB.reach_of_redex
+/-- info: 'TwinLemmaB.lemmaB_a' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaB.lemmaB_a
+/-- info: 'TwinLemmaB.lemmaB_b' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaB.lemmaB_b
+/-- info: 'TwinLemmaB.lemmaB' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaB.lemmaB
+/-- info: 'TwinLemmaB.lc_pos' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaB.lc_pos
+/-- info: 'TwinLemmaB.lc_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaB.lc_step
+/-- info: 'TwinLemmaB.lc_steps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaB.lc_steps
+/-- info: 'TwinLemmaB.lc_pre' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaB.lc_pre
+/-- info: 'TwinLemmaB.mem_upTo' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaB.mem_upTo
+/-- info: 'TwinLemmaB.pre_finite' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaB.pre_finite
+/-- info: 'TwinLemmaB.step_of_mem_preRoot' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaB.step_of_mem_preRoot
+/-- info: 'TwinLemmaB.step_of_mem_pre1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaB.step_of_mem_pre1
+/-- info: 'TwinLemmaB.mem_pre1_of_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaB.mem_pre1_of_step
+/-- info: 'TwinLemmaB.mem_pre1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaB.mem_pre1
+/-- info: 'TwinLemmaB.pre_of_chainOK' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaB.pre_of_chainOK
+/-- info: 'TwinLemmaB.pre_iff_of_preOK' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaB.pre_iff_of_preOK
+/-- info: 'TwinLemmaB.preOK_sides' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaB.preOK_sides
+/-- info: 'TwinLemmaB.pre_iff_sides' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaB.pre_iff_sides
+/-- info: 'TwinLemmaB.preStar_card' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaB.preStar_card
+/-- info: 'TwinLemmaB.preStar_shape' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaB.preStar_shape
+/-- info: 'TwinLemmaB.targ_ofT' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaB.targ_ofT
+/-- info: 'TwinLemmaB.step_ofT_inv' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaB.step_ofT_inv
+/-- info: 'TwinLemmaB.steps_ofT_inv' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaB.steps_ofT_inv
+/-- info: 'TwinLemmaB.uocc_ofT_iff' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaB.uocc_ofT_iff
+/-- info: 'TwinLemmaB.reach_term_iff' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaB.reach_term_iff
+/-- info: 'TwinLemmaB.lemmaB_term' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaB.lemmaB_term
+/-- info: 'TwinLemmaB.h1_iff_tm' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaB.h1_iff_tm
+/-- info: 'TwinLemmaB.h1_iff_pi' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaB.h1_iff_pi
+/-- info: 'TwinLemmaB.sub_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaB.sub_app
+/-- info: 'TwinLemmaB.step_of_stepY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaB.step_of_stepY
+/-- info: 'TwinLemmaB.stepY_of_step' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaB.stepY_of_step
+/-- info: 'TwinLemmaB.lemmaL0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaB.lemmaL0
+/-- info: 'TwinLemmaB.side_data' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaB.side_data
+/-- info: 'TwinLemmaB.lemmaL0_term' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaB.lemmaL0_term
+/-- info: 'TwinLemmaB.corB1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaB.corB1
+/-- info: 'TwinLemmaB.targ_gsub' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaB.targ_gsub
+/-- info: 'TwinLemmaB.eq_of_sub_eq' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaB.eq_of_sub_eq
+/-- info: 'TwinLemmaB.targ_sub_of' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaB.targ_sub_of
+/-- info: 'TwinLemmaB.targ_of_sub' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaB.targ_of_sub
+/-- info: 'TwinLemmaB.uocc_sub_iff' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaB.uocc_sub_iff
+/-- info: 'TwinLemmaB.corB1_nest' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaB.corB1_nest
+/-- info: 'TwinLemmaB.tf_iff_pi' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaB.tf_iff_pi
+/-- info: 'TwinLemmaB.step_sub' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaB.step_sub
+/-- info: 'TwinLemmaB.steps_sub' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaB.steps_sub
+/-- info: 'TwinLemmaB.tf_of_h1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaB.tf_of_h1
+/-- info: 'TwinLemmaB.stepY_cases' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaB.stepY_cases
+/-- info: 'TwinLemmaB.steps_of_frozen' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaB.steps_of_frozen
+/-- info: 'TwinLemmaB.propFStar' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaB.propFStar
+/-- info: 'TwinLemmaB.targB_iff' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaB.targB_iff
+/-- info: 'TwinLemmaB.redexRootB_iff' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaB.redexRootB_iff
+/-- info: 'TwinLemmaB.redexB_iff' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaB.redexB_iff
+/-- info: 'TwinLemmaB.pi_iff_piB' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaB.pi_iff_piB
+/-- info: 'TwinLemmaB.pi_iff_sides' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaB.pi_iff_sides
+/-- info: 'TwinLemmaB.h1_iff_piB' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaB.h1_iff_piB
+/-- info: 'TwinLemmaB.gsubB_iff' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaB.gsubB_iff
+/-- info: 'TwinLemmaB.sepOK_pairs' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaB.sepOK_pairs
+/-- info: 'TwinLemmaB.upre_iff_upreB' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaB.upre_iff_upreB
+/-- info: 'TwinLemmaB.ctl_lemmaB_b' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaB.ctl_lemmaB_b
+/-- info: 'TwinLemmaBCerts.ctx_ft1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_ft1
+/-- info: 'TwinLemmaBCerts.ft1_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft1_oneY
+/-- info: 'TwinLemmaBCerts.ft1_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft1_rej
+/-- info: 'TwinLemmaBCerts.n_ft1_P1_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft1_P1_H2
+/-- info: 'TwinLemmaBCerts.out_ft1_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft1_P1_H2
+/-- info: 'TwinLemmaBCerts.mem_ft1_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft1_P1_H2
+/-- info: 'TwinLemmaBCerts.closed_ft1_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft1_P1_H2
+/-- info: 'TwinLemmaBCerts.arg_ft1_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft1_P1_H2
+/-- info: 'TwinLemmaBCerts.root_ft1_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft1_P1_H2
+/-- info: 'TwinLemmaBCerts.vac_ft1_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft1_P1_H2
+/-- info: 'TwinLemmaBCerts.one_ft1_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft1_P1_H2
+/-- info: 'TwinLemmaBCerts.sep_ft1_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft1_P1_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft1_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft1_P1_H2
+/-- info: 'TwinLemmaBCerts.n_ft1_P2_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft1_P2_H2
+/-- info: 'TwinLemmaBCerts.out_ft1_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft1_P2_H2
+/-- info: 'TwinLemmaBCerts.mem_ft1_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft1_P2_H2
+/-- info: 'TwinLemmaBCerts.closed_ft1_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft1_P2_H2
+/-- info: 'TwinLemmaBCerts.arg_ft1_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft1_P2_H2
+/-- info: 'TwinLemmaBCerts.root_ft1_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft1_P2_H2
+/-- info: 'TwinLemmaBCerts.vac_ft1_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft1_P2_H2
+/-- info: 'TwinLemmaBCerts.one_ft1_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft1_P2_H2
+/-- info: 'TwinLemmaBCerts.sep_ft1_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft1_P2_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft1_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft1_P2_H2
+/-- info: 'TwinLemmaBCerts.n_ft1_P3_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft1_P3_H2
+/-- info: 'TwinLemmaBCerts.out_ft1_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft1_P3_H2
+/-- info: 'TwinLemmaBCerts.mem_ft1_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft1_P3_H2
+/-- info: 'TwinLemmaBCerts.closed_ft1_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft1_P3_H2
+/-- info: 'TwinLemmaBCerts.arg_ft1_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft1_P3_H2
+/-- info: 'TwinLemmaBCerts.root_ft1_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft1_P3_H2
+/-- info: 'TwinLemmaBCerts.vac_ft1_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft1_P3_H2
+/-- info: 'TwinLemmaBCerts.one_ft1_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft1_P3_H2
+/-- info: 'TwinLemmaBCerts.sep_ft1_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft1_P3_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft1_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft1_P3_H2
+/-- info: 'TwinLemmaBCerts.n_ft1_P4_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft1_P4_H2
+/-- info: 'TwinLemmaBCerts.out_ft1_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft1_P4_H2
+/-- info: 'TwinLemmaBCerts.mem_ft1_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft1_P4_H2
+/-- info: 'TwinLemmaBCerts.closed_ft1_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft1_P4_H2
+/-- info: 'TwinLemmaBCerts.arg_ft1_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft1_P4_H2
+/-- info: 'TwinLemmaBCerts.root_ft1_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft1_P4_H2
+/-- info: 'TwinLemmaBCerts.vac_ft1_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft1_P4_H2
+/-- info: 'TwinLemmaBCerts.one_ft1_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft1_P4_H2
+/-- info: 'TwinLemmaBCerts.sep_ft1_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft1_P4_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft1_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft1_P4_H2
+/-- info: 'TwinLemmaBCerts.ft1_sep4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft1_sep4
+/-- info: 'TwinLemmaBCerts.ctx_ft2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_ft2
+/-- info: 'TwinLemmaBCerts.ft2_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft2_oneY
+/-- info: 'TwinLemmaBCerts.ft2_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft2_rej
+/-- info: 'TwinLemmaBCerts.n_ft2_P1_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft2_P1_H2
+/-- info: 'TwinLemmaBCerts.out_ft2_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft2_P1_H2
+/-- info: 'TwinLemmaBCerts.mem_ft2_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft2_P1_H2
+/-- info: 'TwinLemmaBCerts.closed_ft2_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft2_P1_H2
+/-- info: 'TwinLemmaBCerts.arg_ft2_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft2_P1_H2
+/-- info: 'TwinLemmaBCerts.root_ft2_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft2_P1_H2
+/-- info: 'TwinLemmaBCerts.vac_ft2_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft2_P1_H2
+/-- info: 'TwinLemmaBCerts.one_ft2_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft2_P1_H2
+/-- info: 'TwinLemmaBCerts.sep_ft2_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft2_P1_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft2_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft2_P1_H2
+/-- info: 'TwinLemmaBCerts.n_ft2_P2_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft2_P2_H2
+/-- info: 'TwinLemmaBCerts.out_ft2_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft2_P2_H2
+/-- info: 'TwinLemmaBCerts.mem_ft2_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft2_P2_H2
+/-- info: 'TwinLemmaBCerts.closed_ft2_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft2_P2_H2
+/-- info: 'TwinLemmaBCerts.arg_ft2_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft2_P2_H2
+/-- info: 'TwinLemmaBCerts.root_ft2_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft2_P2_H2
+/-- info: 'TwinLemmaBCerts.vac_ft2_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft2_P2_H2
+/-- info: 'TwinLemmaBCerts.one_ft2_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft2_P2_H2
+/-- info: 'TwinLemmaBCerts.sep_ft2_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft2_P2_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft2_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft2_P2_H2
+/-- info: 'TwinLemmaBCerts.n_ft2_P3_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft2_P3_H2
+/-- info: 'TwinLemmaBCerts.out_ft2_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft2_P3_H2
+/-- info: 'TwinLemmaBCerts.mem_ft2_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft2_P3_H2
+/-- info: 'TwinLemmaBCerts.closed_ft2_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft2_P3_H2
+/-- info: 'TwinLemmaBCerts.arg_ft2_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft2_P3_H2
+/-- info: 'TwinLemmaBCerts.root_ft2_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft2_P3_H2
+/-- info: 'TwinLemmaBCerts.vac_ft2_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft2_P3_H2
+/-- info: 'TwinLemmaBCerts.one_ft2_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft2_P3_H2
+/-- info: 'TwinLemmaBCerts.sep_ft2_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft2_P3_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft2_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft2_P3_H2
+/-- info: 'TwinLemmaBCerts.n_ft2_P4_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft2_P4_H2
+/-- info: 'TwinLemmaBCerts.out_ft2_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft2_P4_H2
+/-- info: 'TwinLemmaBCerts.mem_ft2_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft2_P4_H2
+/-- info: 'TwinLemmaBCerts.closed_ft2_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft2_P4_H2
+/-- info: 'TwinLemmaBCerts.arg_ft2_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft2_P4_H2
+/-- info: 'TwinLemmaBCerts.root_ft2_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft2_P4_H2
+/-- info: 'TwinLemmaBCerts.vac_ft2_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft2_P4_H2
+/-- info: 'TwinLemmaBCerts.one_ft2_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft2_P4_H2
+/-- info: 'TwinLemmaBCerts.sep_ft2_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft2_P4_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft2_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft2_P4_H2
+/-- info: 'TwinLemmaBCerts.ft2_sep4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft2_sep4
+/-- info: 'TwinLemmaBCerts.ctx_ft3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_ft3
+/-- info: 'TwinLemmaBCerts.ft3_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft3_oneY
+/-- info: 'TwinLemmaBCerts.ft3_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft3_rej
+/-- info: 'TwinLemmaBCerts.n_ft3_P1_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft3_P1_H2
+/-- info: 'TwinLemmaBCerts.out_ft3_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft3_P1_H2
+/-- info: 'TwinLemmaBCerts.mem_ft3_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft3_P1_H2
+/-- info: 'TwinLemmaBCerts.range_ft3_P1_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.range_ft3_P1_H2
+/-- info: 'TwinLemmaBCerts.cl0_ft3_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl0_ft3_P1_H2
+/-- info: 'TwinLemmaBCerts.cl1_ft3_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl1_ft3_P1_H2
+/-- info: 'TwinLemmaBCerts.cl2_ft3_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl2_ft3_P1_H2
+/-- info: 'TwinLemmaBCerts.cl3_ft3_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl3_ft3_P1_H2
+/-- info: 'TwinLemmaBCerts.cl4_ft3_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl4_ft3_P1_H2
+/-- info: 'TwinLemmaBCerts.closed_ft3_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft3_P1_H2
+/-- info: 'TwinLemmaBCerts.arg_ft3_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft3_P1_H2
+/-- info: 'TwinLemmaBCerts.root_ft3_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft3_P1_H2
+/-- info: 'TwinLemmaBCerts.vac_ft3_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft3_P1_H2
+/-- info: 'TwinLemmaBCerts.one_ft3_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft3_P1_H2
+/-- info: 'TwinLemmaBCerts.sep_ft3_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft3_P1_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft3_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft3_P1_H2
+/-- info: 'TwinLemmaBCerts.n_ft3_P2_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft3_P2_H2
+/-- info: 'TwinLemmaBCerts.out_ft3_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft3_P2_H2
+/-- info: 'TwinLemmaBCerts.mem_ft3_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft3_P2_H2
+/-- info: 'TwinLemmaBCerts.range_ft3_P2_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.range_ft3_P2_H2
+/-- info: 'TwinLemmaBCerts.cl0_ft3_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl0_ft3_P2_H2
+/-- info: 'TwinLemmaBCerts.cl1_ft3_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl1_ft3_P2_H2
+/-- info: 'TwinLemmaBCerts.cl2_ft3_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl2_ft3_P2_H2
+/-- info: 'TwinLemmaBCerts.cl3_ft3_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl3_ft3_P2_H2
+/-- info: 'TwinLemmaBCerts.cl4_ft3_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl4_ft3_P2_H2
+/-- info: 'TwinLemmaBCerts.closed_ft3_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft3_P2_H2
+/-- info: 'TwinLemmaBCerts.arg_ft3_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft3_P2_H2
+/-- info: 'TwinLemmaBCerts.root_ft3_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft3_P2_H2
+/-- info: 'TwinLemmaBCerts.vac_ft3_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft3_P2_H2
+/-- info: 'TwinLemmaBCerts.one_ft3_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft3_P2_H2
+/-- info: 'TwinLemmaBCerts.sep_ft3_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft3_P2_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft3_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft3_P2_H2
+/-- info: 'TwinLemmaBCerts.n_ft3_P3_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft3_P3_H1
+/-- info: 'TwinLemmaBCerts.out_ft3_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft3_P3_H1
+/-- info: 'TwinLemmaBCerts.mem_ft3_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft3_P3_H1
+/-- info: 'TwinLemmaBCerts.range_ft3_P3_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.range_ft3_P3_H1
+/-- info: 'TwinLemmaBCerts.cl0_ft3_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl0_ft3_P3_H1
+/-- info: 'TwinLemmaBCerts.cl1_ft3_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl1_ft3_P3_H1
+/-- info: 'TwinLemmaBCerts.cl2_ft3_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl2_ft3_P3_H1
+/-- info: 'TwinLemmaBCerts.cl3_ft3_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl3_ft3_P3_H1
+/-- info: 'TwinLemmaBCerts.cl4_ft3_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl4_ft3_P3_H1
+/-- info: 'TwinLemmaBCerts.closed_ft3_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft3_P3_H1
+/-- info: 'TwinLemmaBCerts.arg_ft3_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft3_P3_H1
+/-- info: 'TwinLemmaBCerts.root_ft3_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft3_P3_H1
+/-- info: 'TwinLemmaBCerts.vac_ft3_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft3_P3_H1
+/-- info: 'TwinLemmaBCerts.one_ft3_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft3_P3_H1
+/-- info: 'TwinLemmaBCerts.sep_ft3_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft3_P3_H1
+/-- info: 'TwinLemmaBCerts.sepB_ft3_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft3_P3_H1
+/-- info: 'TwinLemmaBCerts.n_ft3_P4_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft3_P4_H2
+/-- info: 'TwinLemmaBCerts.out_ft3_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft3_P4_H2
+/-- info: 'TwinLemmaBCerts.mem_ft3_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft3_P4_H2
+/-- info: 'TwinLemmaBCerts.range_ft3_P4_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.range_ft3_P4_H2
+/-- info: 'TwinLemmaBCerts.cl0_ft3_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl0_ft3_P4_H2
+/-- info: 'TwinLemmaBCerts.cl1_ft3_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl1_ft3_P4_H2
+/-- info: 'TwinLemmaBCerts.cl2_ft3_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl2_ft3_P4_H2
+/-- info: 'TwinLemmaBCerts.cl3_ft3_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl3_ft3_P4_H2
+/-- info: 'TwinLemmaBCerts.cl4_ft3_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl4_ft3_P4_H2
+/-- info: 'TwinLemmaBCerts.closed_ft3_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft3_P4_H2
+/-- info: 'TwinLemmaBCerts.arg_ft3_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft3_P4_H2
+/-- info: 'TwinLemmaBCerts.root_ft3_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft3_P4_H2
+/-- info: 'TwinLemmaBCerts.vac_ft3_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft3_P4_H2
+/-- info: 'TwinLemmaBCerts.one_ft3_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft3_P4_H2
+/-- info: 'TwinLemmaBCerts.sep_ft3_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft3_P4_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft3_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft3_P4_H2
+/-- info: 'TwinLemmaBCerts.ft3_sep4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft3_sep4
+/-- info: 'TwinLemmaBCerts.ctx_ft4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_ft4
+/-- info: 'TwinLemmaBCerts.ft4_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft4_oneY
+/-- info: 'TwinLemmaBCerts.ft4_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft4_rej
+/-- info: 'TwinLemmaBCerts.n_ft4_P1_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft4_P1_H2
+/-- info: 'TwinLemmaBCerts.out_ft4_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft4_P1_H2
+/-- info: 'TwinLemmaBCerts.mem_ft4_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft4_P1_H2
+/-- info: 'TwinLemmaBCerts.range_ft4_P1_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.range_ft4_P1_H2
+/-- info: 'TwinLemmaBCerts.cl0_ft4_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl0_ft4_P1_H2
+/-- info: 'TwinLemmaBCerts.cl1_ft4_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl1_ft4_P1_H2
+/-- info: 'TwinLemmaBCerts.cl2_ft4_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl2_ft4_P1_H2
+/-- info: 'TwinLemmaBCerts.closed_ft4_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft4_P1_H2
+/-- info: 'TwinLemmaBCerts.arg_ft4_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft4_P1_H2
+/-- info: 'TwinLemmaBCerts.root_ft4_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft4_P1_H2
+/-- info: 'TwinLemmaBCerts.vac_ft4_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft4_P1_H2
+/-- info: 'TwinLemmaBCerts.one_ft4_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft4_P1_H2
+/-- info: 'TwinLemmaBCerts.sep_ft4_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft4_P1_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft4_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft4_P1_H2
+/-- info: 'TwinLemmaBCerts.n_ft4_P2_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft4_P2_H2
+/-- info: 'TwinLemmaBCerts.out_ft4_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft4_P2_H2
+/-- info: 'TwinLemmaBCerts.mem_ft4_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft4_P2_H2
+/-- info: 'TwinLemmaBCerts.range_ft4_P2_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.range_ft4_P2_H2
+/-- info: 'TwinLemmaBCerts.cl0_ft4_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl0_ft4_P2_H2
+/-- info: 'TwinLemmaBCerts.cl1_ft4_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl1_ft4_P2_H2
+/-- info: 'TwinLemmaBCerts.cl2_ft4_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl2_ft4_P2_H2
+/-- info: 'TwinLemmaBCerts.closed_ft4_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft4_P2_H2
+/-- info: 'TwinLemmaBCerts.arg_ft4_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft4_P2_H2
+/-- info: 'TwinLemmaBCerts.root_ft4_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft4_P2_H2
+/-- info: 'TwinLemmaBCerts.vac_ft4_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft4_P2_H2
+/-- info: 'TwinLemmaBCerts.one_ft4_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft4_P2_H2
+/-- info: 'TwinLemmaBCerts.sep_ft4_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft4_P2_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft4_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft4_P2_H2
+/-- info: 'TwinLemmaBCerts.n_ft4_P3_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft4_P3_H2
+/-- info: 'TwinLemmaBCerts.out_ft4_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft4_P3_H2
+/-- info: 'TwinLemmaBCerts.mem_ft4_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft4_P3_H2
+/-- info: 'TwinLemmaBCerts.range_ft4_P3_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.range_ft4_P3_H2
+/-- info: 'TwinLemmaBCerts.cl0_ft4_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl0_ft4_P3_H2
+/-- info: 'TwinLemmaBCerts.cl1_ft4_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl1_ft4_P3_H2
+/-- info: 'TwinLemmaBCerts.cl2_ft4_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl2_ft4_P3_H2
+/-- info: 'TwinLemmaBCerts.closed_ft4_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft4_P3_H2
+/-- info: 'TwinLemmaBCerts.arg_ft4_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft4_P3_H2
+/-- info: 'TwinLemmaBCerts.root_ft4_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft4_P3_H2
+/-- info: 'TwinLemmaBCerts.vac_ft4_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft4_P3_H2
+/-- info: 'TwinLemmaBCerts.one_ft4_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft4_P3_H2
+/-- info: 'TwinLemmaBCerts.sep_ft4_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft4_P3_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft4_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft4_P3_H2
+/-- info: 'TwinLemmaBCerts.n_ft4_P4_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft4_P4_H2
+/-- info: 'TwinLemmaBCerts.out_ft4_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft4_P4_H2
+/-- info: 'TwinLemmaBCerts.mem_ft4_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft4_P4_H2
+/-- info: 'TwinLemmaBCerts.range_ft4_P4_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.range_ft4_P4_H2
+/-- info: 'TwinLemmaBCerts.cl0_ft4_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl0_ft4_P4_H2
+/-- info: 'TwinLemmaBCerts.cl1_ft4_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl1_ft4_P4_H2
+/-- info: 'TwinLemmaBCerts.cl2_ft4_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl2_ft4_P4_H2
+/-- info: 'TwinLemmaBCerts.closed_ft4_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft4_P4_H2
+/-- info: 'TwinLemmaBCerts.arg_ft4_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft4_P4_H2
+/-- info: 'TwinLemmaBCerts.root_ft4_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft4_P4_H2
+/-- info: 'TwinLemmaBCerts.vac_ft4_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft4_P4_H2
+/-- info: 'TwinLemmaBCerts.one_ft4_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft4_P4_H2
+/-- info: 'TwinLemmaBCerts.sep_ft4_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft4_P4_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft4_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft4_P4_H2
+/-- info: 'TwinLemmaBCerts.ft4_sep4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft4_sep4
+/-- info: 'TwinLemmaBCerts.ctx_ft5' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_ft5
+/-- info: 'TwinLemmaBCerts.ft5_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft5_oneY
+/-- info: 'TwinLemmaBCerts.ft5_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft5_rej
+/-- info: 'TwinLemmaBCerts.n_ft5_P1_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft5_P1_H2
+/-- info: 'TwinLemmaBCerts.out_ft5_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft5_P1_H2
+/-- info: 'TwinLemmaBCerts.mem_ft5_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft5_P1_H2
+/-- info: 'TwinLemmaBCerts.closed_ft5_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft5_P1_H2
+/-- info: 'TwinLemmaBCerts.arg_ft5_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft5_P1_H2
+/-- info: 'TwinLemmaBCerts.root_ft5_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft5_P1_H2
+/-- info: 'TwinLemmaBCerts.vac_ft5_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft5_P1_H2
+/-- info: 'TwinLemmaBCerts.one_ft5_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft5_P1_H2
+/-- info: 'TwinLemmaBCerts.sep_ft5_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft5_P1_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft5_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft5_P1_H2
+/-- info: 'TwinLemmaBCerts.n_ft5_P2_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft5_P2_H2
+/-- info: 'TwinLemmaBCerts.out_ft5_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft5_P2_H2
+/-- info: 'TwinLemmaBCerts.mem_ft5_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft5_P2_H2
+/-- info: 'TwinLemmaBCerts.closed_ft5_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft5_P2_H2
+/-- info: 'TwinLemmaBCerts.arg_ft5_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft5_P2_H2
+/-- info: 'TwinLemmaBCerts.root_ft5_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft5_P2_H2
+/-- info: 'TwinLemmaBCerts.vac_ft5_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft5_P2_H2
+/-- info: 'TwinLemmaBCerts.one_ft5_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft5_P2_H2
+/-- info: 'TwinLemmaBCerts.sep_ft5_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft5_P2_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft5_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft5_P2_H2
+/-- info: 'TwinLemmaBCerts.n_ft5_P3_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft5_P3_H2
+/-- info: 'TwinLemmaBCerts.out_ft5_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft5_P3_H2
+/-- info: 'TwinLemmaBCerts.mem_ft5_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft5_P3_H2
+/-- info: 'TwinLemmaBCerts.closed_ft5_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft5_P3_H2
+/-- info: 'TwinLemmaBCerts.arg_ft5_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft5_P3_H2
+/-- info: 'TwinLemmaBCerts.root_ft5_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft5_P3_H2
+/-- info: 'TwinLemmaBCerts.vac_ft5_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft5_P3_H2
+/-- info: 'TwinLemmaBCerts.one_ft5_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft5_P3_H2
+/-- info: 'TwinLemmaBCerts.sep_ft5_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft5_P3_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft5_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft5_P3_H2
+/-- info: 'TwinLemmaBCerts.n_ft5_P4_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft5_P4_H2
+/-- info: 'TwinLemmaBCerts.out_ft5_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft5_P4_H2
+/-- info: 'TwinLemmaBCerts.mem_ft5_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft5_P4_H2
+/-- info: 'TwinLemmaBCerts.closed_ft5_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft5_P4_H2
+/-- info: 'TwinLemmaBCerts.arg_ft5_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft5_P4_H2
+/-- info: 'TwinLemmaBCerts.root_ft5_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft5_P4_H2
+/-- info: 'TwinLemmaBCerts.vac_ft5_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft5_P4_H2
+/-- info: 'TwinLemmaBCerts.one_ft5_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft5_P4_H2
+/-- info: 'TwinLemmaBCerts.sep_ft5_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft5_P4_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft5_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft5_P4_H2
+/-- info: 'TwinLemmaBCerts.ft5_sep4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft5_sep4
+/-- info: 'TwinLemmaBCerts.ctx_ft6' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_ft6
+/-- info: 'TwinLemmaBCerts.ft6_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft6_oneY
+/-- info: 'TwinLemmaBCerts.ft6_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft6_rej
+/-- info: 'TwinLemmaBCerts.n_ft6_P1_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft6_P1_H2
+/-- info: 'TwinLemmaBCerts.out_ft6_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft6_P1_H2
+/-- info: 'TwinLemmaBCerts.mem_ft6_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft6_P1_H2
+/-- info: 'TwinLemmaBCerts.closed_ft6_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft6_P1_H2
+/-- info: 'TwinLemmaBCerts.arg_ft6_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft6_P1_H2
+/-- info: 'TwinLemmaBCerts.root_ft6_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft6_P1_H2
+/-- info: 'TwinLemmaBCerts.vac_ft6_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft6_P1_H2
+/-- info: 'TwinLemmaBCerts.one_ft6_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft6_P1_H2
+/-- info: 'TwinLemmaBCerts.sep_ft6_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft6_P1_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft6_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft6_P1_H2
+/-- info: 'TwinLemmaBCerts.n_ft6_P2_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft6_P2_H2
+/-- info: 'TwinLemmaBCerts.out_ft6_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft6_P2_H2
+/-- info: 'TwinLemmaBCerts.mem_ft6_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft6_P2_H2
+/-- info: 'TwinLemmaBCerts.closed_ft6_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft6_P2_H2
+/-- info: 'TwinLemmaBCerts.arg_ft6_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft6_P2_H2
+/-- info: 'TwinLemmaBCerts.root_ft6_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft6_P2_H2
+/-- info: 'TwinLemmaBCerts.vac_ft6_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft6_P2_H2
+/-- info: 'TwinLemmaBCerts.one_ft6_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft6_P2_H2
+/-- info: 'TwinLemmaBCerts.sep_ft6_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft6_P2_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft6_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft6_P2_H2
+/-- info: 'TwinLemmaBCerts.n_ft6_P3_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft6_P3_H2
+/-- info: 'TwinLemmaBCerts.out_ft6_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft6_P3_H2
+/-- info: 'TwinLemmaBCerts.mem_ft6_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft6_P3_H2
+/-- info: 'TwinLemmaBCerts.closed_ft6_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft6_P3_H2
+/-- info: 'TwinLemmaBCerts.arg_ft6_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft6_P3_H2
+/-- info: 'TwinLemmaBCerts.root_ft6_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft6_P3_H2
+/-- info: 'TwinLemmaBCerts.vac_ft6_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft6_P3_H2
+/-- info: 'TwinLemmaBCerts.one_ft6_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft6_P3_H2
+/-- info: 'TwinLemmaBCerts.sep_ft6_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft6_P3_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft6_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft6_P3_H2
+/-- info: 'TwinLemmaBCerts.n_ft6_P4_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft6_P4_H2
+/-- info: 'TwinLemmaBCerts.out_ft6_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft6_P4_H2
+/-- info: 'TwinLemmaBCerts.mem_ft6_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft6_P4_H2
+/-- info: 'TwinLemmaBCerts.closed_ft6_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft6_P4_H2
+/-- info: 'TwinLemmaBCerts.arg_ft6_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft6_P4_H2
+/-- info: 'TwinLemmaBCerts.root_ft6_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft6_P4_H2
+/-- info: 'TwinLemmaBCerts.vac_ft6_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft6_P4_H2
+/-- info: 'TwinLemmaBCerts.one_ft6_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft6_P4_H2
+/-- info: 'TwinLemmaBCerts.sep_ft6_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft6_P4_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft6_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft6_P4_H2
+/-- info: 'TwinLemmaBCerts.ft6_sep4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft6_sep4
+/-- info: 'TwinLemmaBCerts.ctx_ft7' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_ft7
+/-- info: 'TwinLemmaBCerts.ft7_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft7_oneY
+/-- info: 'TwinLemmaBCerts.ft7_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft7_rej
+/-- info: 'TwinLemmaBCerts.n_ft7_P1_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft7_P1_H2
+/-- info: 'TwinLemmaBCerts.out_ft7_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft7_P1_H2
+/-- info: 'TwinLemmaBCerts.mem_ft7_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft7_P1_H2
+/-- info: 'TwinLemmaBCerts.closed_ft7_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft7_P1_H2
+/-- info: 'TwinLemmaBCerts.arg_ft7_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft7_P1_H2
+/-- info: 'TwinLemmaBCerts.root_ft7_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft7_P1_H2
+/-- info: 'TwinLemmaBCerts.vac_ft7_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft7_P1_H2
+/-- info: 'TwinLemmaBCerts.one_ft7_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft7_P1_H2
+/-- info: 'TwinLemmaBCerts.sep_ft7_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft7_P1_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft7_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft7_P1_H2
+/-- info: 'TwinLemmaBCerts.n_ft7_P2_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft7_P2_H2
+/-- info: 'TwinLemmaBCerts.out_ft7_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft7_P2_H2
+/-- info: 'TwinLemmaBCerts.mem_ft7_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft7_P2_H2
+/-- info: 'TwinLemmaBCerts.closed_ft7_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft7_P2_H2
+/-- info: 'TwinLemmaBCerts.arg_ft7_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft7_P2_H2
+/-- info: 'TwinLemmaBCerts.root_ft7_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft7_P2_H2
+/-- info: 'TwinLemmaBCerts.vac_ft7_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft7_P2_H2
+/-- info: 'TwinLemmaBCerts.one_ft7_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft7_P2_H2
+/-- info: 'TwinLemmaBCerts.sep_ft7_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft7_P2_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft7_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft7_P2_H2
+/-- info: 'TwinLemmaBCerts.n_ft7_P3_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft7_P3_H2
+/-- info: 'TwinLemmaBCerts.out_ft7_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft7_P3_H2
+/-- info: 'TwinLemmaBCerts.mem_ft7_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft7_P3_H2
+/-- info: 'TwinLemmaBCerts.closed_ft7_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft7_P3_H2
+/-- info: 'TwinLemmaBCerts.arg_ft7_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft7_P3_H2
+/-- info: 'TwinLemmaBCerts.root_ft7_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft7_P3_H2
+/-- info: 'TwinLemmaBCerts.vac_ft7_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft7_P3_H2
+/-- info: 'TwinLemmaBCerts.one_ft7_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft7_P3_H2
+/-- info: 'TwinLemmaBCerts.sep_ft7_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft7_P3_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft7_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft7_P3_H2
+/-- info: 'TwinLemmaBCerts.n_ft7_P4_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft7_P4_H2
+/-- info: 'TwinLemmaBCerts.out_ft7_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft7_P4_H2
+/-- info: 'TwinLemmaBCerts.mem_ft7_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft7_P4_H2
+/-- info: 'TwinLemmaBCerts.closed_ft7_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft7_P4_H2
+/-- info: 'TwinLemmaBCerts.arg_ft7_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft7_P4_H2
+/-- info: 'TwinLemmaBCerts.root_ft7_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft7_P4_H2
+/-- info: 'TwinLemmaBCerts.vac_ft7_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft7_P4_H2
+/-- info: 'TwinLemmaBCerts.one_ft7_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft7_P4_H2
+/-- info: 'TwinLemmaBCerts.sep_ft7_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft7_P4_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft7_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft7_P4_H2
+/-- info: 'TwinLemmaBCerts.ft7_sep4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft7_sep4
+/-- info: 'TwinLemmaBCerts.ctx_ft8' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_ft8
+/-- info: 'TwinLemmaBCerts.ft8_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft8_oneY
+/-- info: 'TwinLemmaBCerts.ft8_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft8_rej
+/-- info: 'TwinLemmaBCerts.n_ft8_P1_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft8_P1_H2
+/-- info: 'TwinLemmaBCerts.out_ft8_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft8_P1_H2
+/-- info: 'TwinLemmaBCerts.mem_ft8_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft8_P1_H2
+/-- info: 'TwinLemmaBCerts.closed_ft8_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft8_P1_H2
+/-- info: 'TwinLemmaBCerts.arg_ft8_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft8_P1_H2
+/-- info: 'TwinLemmaBCerts.root_ft8_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft8_P1_H2
+/-- info: 'TwinLemmaBCerts.vac_ft8_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft8_P1_H2
+/-- info: 'TwinLemmaBCerts.one_ft8_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft8_P1_H2
+/-- info: 'TwinLemmaBCerts.sep_ft8_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft8_P1_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft8_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft8_P1_H2
+/-- info: 'TwinLemmaBCerts.n_ft8_P2_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft8_P2_H2
+/-- info: 'TwinLemmaBCerts.out_ft8_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft8_P2_H2
+/-- info: 'TwinLemmaBCerts.mem_ft8_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft8_P2_H2
+/-- info: 'TwinLemmaBCerts.closed_ft8_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft8_P2_H2
+/-- info: 'TwinLemmaBCerts.arg_ft8_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft8_P2_H2
+/-- info: 'TwinLemmaBCerts.root_ft8_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft8_P2_H2
+/-- info: 'TwinLemmaBCerts.vac_ft8_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft8_P2_H2
+/-- info: 'TwinLemmaBCerts.one_ft8_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft8_P2_H2
+/-- info: 'TwinLemmaBCerts.sep_ft8_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft8_P2_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft8_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft8_P2_H2
+/-- info: 'TwinLemmaBCerts.n_ft8_P3_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft8_P3_H2
+/-- info: 'TwinLemmaBCerts.out_ft8_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft8_P3_H2
+/-- info: 'TwinLemmaBCerts.mem_ft8_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft8_P3_H2
+/-- info: 'TwinLemmaBCerts.closed_ft8_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft8_P3_H2
+/-- info: 'TwinLemmaBCerts.arg_ft8_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft8_P3_H2
+/-- info: 'TwinLemmaBCerts.root_ft8_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft8_P3_H2
+/-- info: 'TwinLemmaBCerts.vac_ft8_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft8_P3_H2
+/-- info: 'TwinLemmaBCerts.one_ft8_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft8_P3_H2
+/-- info: 'TwinLemmaBCerts.sep_ft8_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft8_P3_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft8_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft8_P3_H2
+/-- info: 'TwinLemmaBCerts.n_ft8_P4_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft8_P4_H2
+/-- info: 'TwinLemmaBCerts.out_ft8_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft8_P4_H2
+/-- info: 'TwinLemmaBCerts.mem_ft8_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft8_P4_H2
+/-- info: 'TwinLemmaBCerts.closed_ft8_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft8_P4_H2
+/-- info: 'TwinLemmaBCerts.arg_ft8_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft8_P4_H2
+/-- info: 'TwinLemmaBCerts.root_ft8_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft8_P4_H2
+/-- info: 'TwinLemmaBCerts.vac_ft8_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft8_P4_H2
+/-- info: 'TwinLemmaBCerts.one_ft8_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft8_P4_H2
+/-- info: 'TwinLemmaBCerts.sep_ft8_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft8_P4_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft8_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft8_P4_H2
+/-- info: 'TwinLemmaBCerts.ft8_sep4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft8_sep4
+/-- info: 'TwinLemmaBCerts.ctx_ft9' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_ft9
+/-- info: 'TwinLemmaBCerts.ft9_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft9_oneY
+/-- info: 'TwinLemmaBCerts.ft9_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft9_rej
+/-- info: 'TwinLemmaBCerts.n_ft9_P1_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft9_P1_H2
+/-- info: 'TwinLemmaBCerts.out_ft9_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft9_P1_H2
+/-- info: 'TwinLemmaBCerts.mem_ft9_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft9_P1_H2
+/-- info: 'TwinLemmaBCerts.closed_ft9_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft9_P1_H2
+/-- info: 'TwinLemmaBCerts.arg_ft9_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft9_P1_H2
+/-- info: 'TwinLemmaBCerts.root_ft9_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft9_P1_H2
+/-- info: 'TwinLemmaBCerts.vac_ft9_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft9_P1_H2
+/-- info: 'TwinLemmaBCerts.one_ft9_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft9_P1_H2
+/-- info: 'TwinLemmaBCerts.sep_ft9_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft9_P1_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft9_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft9_P1_H2
+/-- info: 'TwinLemmaBCerts.n_ft9_P2_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft9_P2_H2
+/-- info: 'TwinLemmaBCerts.out_ft9_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft9_P2_H2
+/-- info: 'TwinLemmaBCerts.mem_ft9_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft9_P2_H2
+/-- info: 'TwinLemmaBCerts.closed_ft9_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft9_P2_H2
+/-- info: 'TwinLemmaBCerts.arg_ft9_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft9_P2_H2
+/-- info: 'TwinLemmaBCerts.root_ft9_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft9_P2_H2
+/-- info: 'TwinLemmaBCerts.vac_ft9_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft9_P2_H2
+/-- info: 'TwinLemmaBCerts.one_ft9_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft9_P2_H2
+/-- info: 'TwinLemmaBCerts.sep_ft9_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft9_P2_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft9_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft9_P2_H2
+/-- info: 'TwinLemmaBCerts.n_ft9_P3_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft9_P3_H2
+/-- info: 'TwinLemmaBCerts.out_ft9_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft9_P3_H2
+/-- info: 'TwinLemmaBCerts.mem_ft9_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft9_P3_H2
+/-- info: 'TwinLemmaBCerts.closed_ft9_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft9_P3_H2
+/-- info: 'TwinLemmaBCerts.arg_ft9_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft9_P3_H2
+/-- info: 'TwinLemmaBCerts.root_ft9_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft9_P3_H2
+/-- info: 'TwinLemmaBCerts.vac_ft9_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft9_P3_H2
+/-- info: 'TwinLemmaBCerts.one_ft9_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft9_P3_H2
+/-- info: 'TwinLemmaBCerts.sep_ft9_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft9_P3_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft9_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft9_P3_H2
+/-- info: 'TwinLemmaBCerts.n_ft9_P4_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft9_P4_H2
+/-- info: 'TwinLemmaBCerts.out_ft9_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft9_P4_H2
+/-- info: 'TwinLemmaBCerts.mem_ft9_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft9_P4_H2
+/-- info: 'TwinLemmaBCerts.closed_ft9_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft9_P4_H2
+/-- info: 'TwinLemmaBCerts.arg_ft9_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft9_P4_H2
+/-- info: 'TwinLemmaBCerts.root_ft9_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft9_P4_H2
+/-- info: 'TwinLemmaBCerts.vac_ft9_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft9_P4_H2
+/-- info: 'TwinLemmaBCerts.one_ft9_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft9_P4_H2
+/-- info: 'TwinLemmaBCerts.sep_ft9_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft9_P4_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft9_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft9_P4_H2
+/-- info: 'TwinLemmaBCerts.ft9_sep4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft9_sep4
+/-- info: 'TwinLemmaBCerts.ctx_ft11' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_ft11
+/-- info: 'TwinLemmaBCerts.ft11_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft11_oneY
+/-- info: 'TwinLemmaBCerts.ft11_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft11_rej
+/-- info: 'TwinLemmaBCerts.n_ft11_P1_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft11_P1_H2
+/-- info: 'TwinLemmaBCerts.out_ft11_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft11_P1_H2
+/-- info: 'TwinLemmaBCerts.mem_ft11_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft11_P1_H2
+/-- info: 'TwinLemmaBCerts.closed_ft11_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft11_P1_H2
+/-- info: 'TwinLemmaBCerts.arg_ft11_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft11_P1_H2
+/-- info: 'TwinLemmaBCerts.root_ft11_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft11_P1_H2
+/-- info: 'TwinLemmaBCerts.vac_ft11_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft11_P1_H2
+/-- info: 'TwinLemmaBCerts.one_ft11_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft11_P1_H2
+/-- info: 'TwinLemmaBCerts.sep_ft11_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft11_P1_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft11_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft11_P1_H2
+/-- info: 'TwinLemmaBCerts.n_ft11_P2_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft11_P2_H2
+/-- info: 'TwinLemmaBCerts.out_ft11_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft11_P2_H2
+/-- info: 'TwinLemmaBCerts.mem_ft11_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft11_P2_H2
+/-- info: 'TwinLemmaBCerts.closed_ft11_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft11_P2_H2
+/-- info: 'TwinLemmaBCerts.arg_ft11_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft11_P2_H2
+/-- info: 'TwinLemmaBCerts.root_ft11_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft11_P2_H2
+/-- info: 'TwinLemmaBCerts.vac_ft11_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft11_P2_H2
+/-- info: 'TwinLemmaBCerts.one_ft11_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft11_P2_H2
+/-- info: 'TwinLemmaBCerts.sep_ft11_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft11_P2_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft11_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft11_P2_H2
+/-- info: 'TwinLemmaBCerts.n_ft11_P3_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft11_P3_H2
+/-- info: 'TwinLemmaBCerts.out_ft11_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft11_P3_H2
+/-- info: 'TwinLemmaBCerts.mem_ft11_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft11_P3_H2
+/-- info: 'TwinLemmaBCerts.closed_ft11_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft11_P3_H2
+/-- info: 'TwinLemmaBCerts.arg_ft11_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft11_P3_H2
+/-- info: 'TwinLemmaBCerts.root_ft11_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft11_P3_H2
+/-- info: 'TwinLemmaBCerts.vac_ft11_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft11_P3_H2
+/-- info: 'TwinLemmaBCerts.one_ft11_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft11_P3_H2
+/-- info: 'TwinLemmaBCerts.sep_ft11_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft11_P3_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft11_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft11_P3_H2
+/-- info: 'TwinLemmaBCerts.n_ft11_P4_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft11_P4_H2
+/-- info: 'TwinLemmaBCerts.out_ft11_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft11_P4_H2
+/-- info: 'TwinLemmaBCerts.mem_ft11_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft11_P4_H2
+/-- info: 'TwinLemmaBCerts.closed_ft11_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft11_P4_H2
+/-- info: 'TwinLemmaBCerts.arg_ft11_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft11_P4_H2
+/-- info: 'TwinLemmaBCerts.root_ft11_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft11_P4_H2
+/-- info: 'TwinLemmaBCerts.vac_ft11_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft11_P4_H2
+/-- info: 'TwinLemmaBCerts.one_ft11_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft11_P4_H2
+/-- info: 'TwinLemmaBCerts.sep_ft11_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft11_P4_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft11_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft11_P4_H2
+/-- info: 'TwinLemmaBCerts.ft11_sep4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft11_sep4
+/-- info: 'TwinLemmaBCerts.ctx_ft12' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_ft12
+/-- info: 'TwinLemmaBCerts.ft12_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft12_oneY
+/-- info: 'TwinLemmaBCerts.ft12_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft12_rej
+/-- info: 'TwinLemmaBCerts.n_ft12_P1_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft12_P1_H2
+/-- info: 'TwinLemmaBCerts.out_ft12_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft12_P1_H2
+/-- info: 'TwinLemmaBCerts.mem_ft12_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft12_P1_H2
+/-- info: 'TwinLemmaBCerts.closed_ft12_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft12_P1_H2
+/-- info: 'TwinLemmaBCerts.arg_ft12_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft12_P1_H2
+/-- info: 'TwinLemmaBCerts.root_ft12_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft12_P1_H2
+/-- info: 'TwinLemmaBCerts.vac_ft12_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft12_P1_H2
+/-- info: 'TwinLemmaBCerts.one_ft12_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft12_P1_H2
+/-- info: 'TwinLemmaBCerts.sep_ft12_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft12_P1_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft12_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft12_P1_H2
+/-- info: 'TwinLemmaBCerts.n_ft12_P2_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft12_P2_H2
+/-- info: 'TwinLemmaBCerts.out_ft12_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft12_P2_H2
+/-- info: 'TwinLemmaBCerts.mem_ft12_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft12_P2_H2
+/-- info: 'TwinLemmaBCerts.closed_ft12_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft12_P2_H2
+/-- info: 'TwinLemmaBCerts.arg_ft12_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft12_P2_H2
+/-- info: 'TwinLemmaBCerts.root_ft12_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft12_P2_H2
+/-- info: 'TwinLemmaBCerts.vac_ft12_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft12_P2_H2
+/-- info: 'TwinLemmaBCerts.one_ft12_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft12_P2_H2
+/-- info: 'TwinLemmaBCerts.sep_ft12_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft12_P2_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft12_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft12_P2_H2
+/-- info: 'TwinLemmaBCerts.n_ft12_P3_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft12_P3_H2
+/-- info: 'TwinLemmaBCerts.out_ft12_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft12_P3_H2
+/-- info: 'TwinLemmaBCerts.mem_ft12_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft12_P3_H2
+/-- info: 'TwinLemmaBCerts.closed_ft12_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft12_P3_H2
+/-- info: 'TwinLemmaBCerts.arg_ft12_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft12_P3_H2
+/-- info: 'TwinLemmaBCerts.root_ft12_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft12_P3_H2
+/-- info: 'TwinLemmaBCerts.vac_ft12_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft12_P3_H2
+/-- info: 'TwinLemmaBCerts.one_ft12_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft12_P3_H2
+/-- info: 'TwinLemmaBCerts.sep_ft12_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft12_P3_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft12_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft12_P3_H2
+/-- info: 'TwinLemmaBCerts.n_ft12_P4_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft12_P4_H1
+/-- info: 'TwinLemmaBCerts.out_ft12_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft12_P4_H1
+/-- info: 'TwinLemmaBCerts.mem_ft12_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft12_P4_H1
+/-- info: 'TwinLemmaBCerts.closed_ft12_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft12_P4_H1
+/-- info: 'TwinLemmaBCerts.arg_ft12_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft12_P4_H1
+/-- info: 'TwinLemmaBCerts.root_ft12_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft12_P4_H1
+/-- info: 'TwinLemmaBCerts.vac_ft12_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft12_P4_H1
+/-- info: 'TwinLemmaBCerts.one_ft12_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft12_P4_H1
+/-- info: 'TwinLemmaBCerts.sep_ft12_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft12_P4_H1
+/-- info: 'TwinLemmaBCerts.sepB_ft12_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft12_P4_H1
+/-- info: 'TwinLemmaBCerts.ft12_sep4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft12_sep4
+/-- info: 'TwinLemmaBCerts.ctx_ft13' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_ft13
+/-- info: 'TwinLemmaBCerts.ft13_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft13_oneY
+/-- info: 'TwinLemmaBCerts.ft13_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft13_rej
+/-- info: 'TwinLemmaBCerts.n_ft13_P1_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft13_P1_H2
+/-- info: 'TwinLemmaBCerts.out_ft13_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft13_P1_H2
+/-- info: 'TwinLemmaBCerts.mem_ft13_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft13_P1_H2
+/-- info: 'TwinLemmaBCerts.closed_ft13_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft13_P1_H2
+/-- info: 'TwinLemmaBCerts.arg_ft13_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft13_P1_H2
+/-- info: 'TwinLemmaBCerts.root_ft13_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft13_P1_H2
+/-- info: 'TwinLemmaBCerts.vac_ft13_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft13_P1_H2
+/-- info: 'TwinLemmaBCerts.one_ft13_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft13_P1_H2
+/-- info: 'TwinLemmaBCerts.sep_ft13_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft13_P1_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft13_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft13_P1_H2
+/-- info: 'TwinLemmaBCerts.n_ft13_P2_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft13_P2_H2
+/-- info: 'TwinLemmaBCerts.out_ft13_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft13_P2_H2
+/-- info: 'TwinLemmaBCerts.mem_ft13_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft13_P2_H2
+/-- info: 'TwinLemmaBCerts.closed_ft13_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft13_P2_H2
+/-- info: 'TwinLemmaBCerts.arg_ft13_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft13_P2_H2
+/-- info: 'TwinLemmaBCerts.root_ft13_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft13_P2_H2
+/-- info: 'TwinLemmaBCerts.vac_ft13_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft13_P2_H2
+/-- info: 'TwinLemmaBCerts.one_ft13_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft13_P2_H2
+/-- info: 'TwinLemmaBCerts.sep_ft13_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft13_P2_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft13_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft13_P2_H2
+/-- info: 'TwinLemmaBCerts.n_ft13_P3_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft13_P3_H2
+/-- info: 'TwinLemmaBCerts.out_ft13_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft13_P3_H2
+/-- info: 'TwinLemmaBCerts.mem_ft13_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft13_P3_H2
+/-- info: 'TwinLemmaBCerts.closed_ft13_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft13_P3_H2
+/-- info: 'TwinLemmaBCerts.arg_ft13_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft13_P3_H2
+/-- info: 'TwinLemmaBCerts.root_ft13_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft13_P3_H2
+/-- info: 'TwinLemmaBCerts.vac_ft13_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft13_P3_H2
+/-- info: 'TwinLemmaBCerts.one_ft13_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft13_P3_H2
+/-- info: 'TwinLemmaBCerts.sep_ft13_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft13_P3_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft13_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft13_P3_H2
+/-- info: 'TwinLemmaBCerts.n_ft13_P4_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft13_P4_H2
+/-- info: 'TwinLemmaBCerts.out_ft13_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft13_P4_H2
+/-- info: 'TwinLemmaBCerts.mem_ft13_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft13_P4_H2
+/-- info: 'TwinLemmaBCerts.closed_ft13_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft13_P4_H2
+/-- info: 'TwinLemmaBCerts.arg_ft13_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft13_P4_H2
+/-- info: 'TwinLemmaBCerts.root_ft13_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft13_P4_H2
+/-- info: 'TwinLemmaBCerts.vac_ft13_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft13_P4_H2
+/-- info: 'TwinLemmaBCerts.one_ft13_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft13_P4_H2
+/-- info: 'TwinLemmaBCerts.sep_ft13_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft13_P4_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft13_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft13_P4_H2
+/-- info: 'TwinLemmaBCerts.ft13_sep4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft13_sep4
+/-- info: 'TwinLemmaBCerts.ctx_ft14' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_ft14
+/-- info: 'TwinLemmaBCerts.ft14_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft14_oneY
+/-- info: 'TwinLemmaBCerts.ft14_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft14_rej
+/-- info: 'TwinLemmaBCerts.n_ft14_P1_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft14_P1_H2
+/-- info: 'TwinLemmaBCerts.out_ft14_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft14_P1_H2
+/-- info: 'TwinLemmaBCerts.mem_ft14_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft14_P1_H2
+/-- info: 'TwinLemmaBCerts.range_ft14_P1_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.range_ft14_P1_H2
+/-- info: 'TwinLemmaBCerts.cl0_ft14_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl0_ft14_P1_H2
+/-- info: 'TwinLemmaBCerts.cl1_ft14_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl1_ft14_P1_H2
+/-- info: 'TwinLemmaBCerts.closed_ft14_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft14_P1_H2
+/-- info: 'TwinLemmaBCerts.arg_ft14_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft14_P1_H2
+/-- info: 'TwinLemmaBCerts.root_ft14_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft14_P1_H2
+/-- info: 'TwinLemmaBCerts.vac_ft14_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft14_P1_H2
+/-- info: 'TwinLemmaBCerts.one_ft14_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft14_P1_H2
+/-- info: 'TwinLemmaBCerts.sep_ft14_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft14_P1_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft14_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft14_P1_H2
+/-- info: 'TwinLemmaBCerts.n_ft14_P2_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft14_P2_H2
+/-- info: 'TwinLemmaBCerts.out_ft14_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft14_P2_H2
+/-- info: 'TwinLemmaBCerts.mem_ft14_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft14_P2_H2
+/-- info: 'TwinLemmaBCerts.range_ft14_P2_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.range_ft14_P2_H2
+/-- info: 'TwinLemmaBCerts.cl0_ft14_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl0_ft14_P2_H2
+/-- info: 'TwinLemmaBCerts.cl1_ft14_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl1_ft14_P2_H2
+/-- info: 'TwinLemmaBCerts.closed_ft14_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft14_P2_H2
+/-- info: 'TwinLemmaBCerts.arg_ft14_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft14_P2_H2
+/-- info: 'TwinLemmaBCerts.root_ft14_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft14_P2_H2
+/-- info: 'TwinLemmaBCerts.vac_ft14_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft14_P2_H2
+/-- info: 'TwinLemmaBCerts.one_ft14_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft14_P2_H2
+/-- info: 'TwinLemmaBCerts.sep_ft14_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft14_P2_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft14_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft14_P2_H2
+/-- info: 'TwinLemmaBCerts.n_ft14_P3_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft14_P3_H2
+/-- info: 'TwinLemmaBCerts.out_ft14_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft14_P3_H2
+/-- info: 'TwinLemmaBCerts.mem_ft14_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft14_P3_H2
+/-- info: 'TwinLemmaBCerts.range_ft14_P3_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.range_ft14_P3_H2
+/-- info: 'TwinLemmaBCerts.cl0_ft14_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl0_ft14_P3_H2
+/-- info: 'TwinLemmaBCerts.cl1_ft14_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl1_ft14_P3_H2
+/-- info: 'TwinLemmaBCerts.closed_ft14_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft14_P3_H2
+/-- info: 'TwinLemmaBCerts.arg_ft14_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft14_P3_H2
+/-- info: 'TwinLemmaBCerts.root_ft14_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft14_P3_H2
+/-- info: 'TwinLemmaBCerts.vac_ft14_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft14_P3_H2
+/-- info: 'TwinLemmaBCerts.one_ft14_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft14_P3_H2
+/-- info: 'TwinLemmaBCerts.sep_ft14_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft14_P3_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft14_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft14_P3_H2
+/-- info: 'TwinLemmaBCerts.n_ft14_P4_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft14_P4_H2
+/-- info: 'TwinLemmaBCerts.out_ft14_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft14_P4_H2
+/-- info: 'TwinLemmaBCerts.mem_ft14_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft14_P4_H2
+/-- info: 'TwinLemmaBCerts.range_ft14_P4_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.range_ft14_P4_H2
+/-- info: 'TwinLemmaBCerts.cl0_ft14_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl0_ft14_P4_H2
+/-- info: 'TwinLemmaBCerts.cl1_ft14_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.cl1_ft14_P4_H2
+/-- info: 'TwinLemmaBCerts.closed_ft14_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft14_P4_H2
+/-- info: 'TwinLemmaBCerts.arg_ft14_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft14_P4_H2
+/-- info: 'TwinLemmaBCerts.root_ft14_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft14_P4_H2
+/-- info: 'TwinLemmaBCerts.vac_ft14_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft14_P4_H2
+/-- info: 'TwinLemmaBCerts.one_ft14_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft14_P4_H2
+/-- info: 'TwinLemmaBCerts.sep_ft14_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft14_P4_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft14_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft14_P4_H2
+/-- info: 'TwinLemmaBCerts.ft14_sep4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft14_sep4
+/-- info: 'TwinLemmaBCerts.ctx_ft15' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_ft15
+/-- info: 'TwinLemmaBCerts.ft15_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft15_oneY
+/-- info: 'TwinLemmaBCerts.ft15_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft15_rej
+/-- info: 'TwinLemmaBCerts.n_ft15_P1_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft15_P1_H2
+/-- info: 'TwinLemmaBCerts.out_ft15_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft15_P1_H2
+/-- info: 'TwinLemmaBCerts.mem_ft15_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft15_P1_H2
+/-- info: 'TwinLemmaBCerts.closed_ft15_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft15_P1_H2
+/-- info: 'TwinLemmaBCerts.arg_ft15_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft15_P1_H2
+/-- info: 'TwinLemmaBCerts.root_ft15_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft15_P1_H2
+/-- info: 'TwinLemmaBCerts.vac_ft15_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft15_P1_H2
+/-- info: 'TwinLemmaBCerts.one_ft15_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft15_P1_H2
+/-- info: 'TwinLemmaBCerts.sep_ft15_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft15_P1_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft15_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft15_P1_H2
+/-- info: 'TwinLemmaBCerts.n_ft15_P2_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft15_P2_H2
+/-- info: 'TwinLemmaBCerts.out_ft15_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft15_P2_H2
+/-- info: 'TwinLemmaBCerts.mem_ft15_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft15_P2_H2
+/-- info: 'TwinLemmaBCerts.closed_ft15_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft15_P2_H2
+/-- info: 'TwinLemmaBCerts.arg_ft15_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft15_P2_H2
+/-- info: 'TwinLemmaBCerts.root_ft15_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft15_P2_H2
+/-- info: 'TwinLemmaBCerts.vac_ft15_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft15_P2_H2
+/-- info: 'TwinLemmaBCerts.one_ft15_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft15_P2_H2
+/-- info: 'TwinLemmaBCerts.sep_ft15_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft15_P2_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft15_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft15_P2_H2
+/-- info: 'TwinLemmaBCerts.n_ft15_P3_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft15_P3_H2
+/-- info: 'TwinLemmaBCerts.out_ft15_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft15_P3_H2
+/-- info: 'TwinLemmaBCerts.mem_ft15_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft15_P3_H2
+/-- info: 'TwinLemmaBCerts.closed_ft15_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft15_P3_H2
+/-- info: 'TwinLemmaBCerts.arg_ft15_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft15_P3_H2
+/-- info: 'TwinLemmaBCerts.root_ft15_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft15_P3_H2
+/-- info: 'TwinLemmaBCerts.vac_ft15_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft15_P3_H2
+/-- info: 'TwinLemmaBCerts.one_ft15_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft15_P3_H2
+/-- info: 'TwinLemmaBCerts.sep_ft15_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft15_P3_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft15_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft15_P3_H2
+/-- info: 'TwinLemmaBCerts.n_ft15_P4_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft15_P4_H2
+/-- info: 'TwinLemmaBCerts.out_ft15_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft15_P4_H2
+/-- info: 'TwinLemmaBCerts.mem_ft15_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft15_P4_H2
+/-- info: 'TwinLemmaBCerts.closed_ft15_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft15_P4_H2
+/-- info: 'TwinLemmaBCerts.arg_ft15_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft15_P4_H2
+/-- info: 'TwinLemmaBCerts.root_ft15_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft15_P4_H2
+/-- info: 'TwinLemmaBCerts.vac_ft15_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft15_P4_H2
+/-- info: 'TwinLemmaBCerts.one_ft15_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft15_P4_H2
+/-- info: 'TwinLemmaBCerts.sep_ft15_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft15_P4_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft15_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft15_P4_H2
+/-- info: 'TwinLemmaBCerts.ft15_sep4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft15_sep4
+/-- info: 'TwinLemmaBCerts.ctx_ft16' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_ft16
+/-- info: 'TwinLemmaBCerts.ft16_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft16_oneY
+/-- info: 'TwinLemmaBCerts.ft16_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft16_rej
+/-- info: 'TwinLemmaBCerts.n_ft16_P1_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft16_P1_H2
+/-- info: 'TwinLemmaBCerts.out_ft16_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft16_P1_H2
+/-- info: 'TwinLemmaBCerts.mem_ft16_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft16_P1_H2
+/-- info: 'TwinLemmaBCerts.closed_ft16_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft16_P1_H2
+/-- info: 'TwinLemmaBCerts.arg_ft16_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft16_P1_H2
+/-- info: 'TwinLemmaBCerts.root_ft16_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft16_P1_H2
+/-- info: 'TwinLemmaBCerts.vac_ft16_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft16_P1_H2
+/-- info: 'TwinLemmaBCerts.one_ft16_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft16_P1_H2
+/-- info: 'TwinLemmaBCerts.sep_ft16_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft16_P1_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft16_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft16_P1_H2
+/-- info: 'TwinLemmaBCerts.n_ft16_P2_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft16_P2_H2
+/-- info: 'TwinLemmaBCerts.out_ft16_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft16_P2_H2
+/-- info: 'TwinLemmaBCerts.mem_ft16_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft16_P2_H2
+/-- info: 'TwinLemmaBCerts.closed_ft16_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft16_P2_H2
+/-- info: 'TwinLemmaBCerts.arg_ft16_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft16_P2_H2
+/-- info: 'TwinLemmaBCerts.root_ft16_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft16_P2_H2
+/-- info: 'TwinLemmaBCerts.vac_ft16_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft16_P2_H2
+/-- info: 'TwinLemmaBCerts.one_ft16_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft16_P2_H2
+/-- info: 'TwinLemmaBCerts.sep_ft16_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft16_P2_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft16_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft16_P2_H2
+/-- info: 'TwinLemmaBCerts.n_ft16_P3_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft16_P3_H2
+/-- info: 'TwinLemmaBCerts.out_ft16_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft16_P3_H2
+/-- info: 'TwinLemmaBCerts.mem_ft16_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft16_P3_H2
+/-- info: 'TwinLemmaBCerts.closed_ft16_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft16_P3_H2
+/-- info: 'TwinLemmaBCerts.arg_ft16_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft16_P3_H2
+/-- info: 'TwinLemmaBCerts.root_ft16_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft16_P3_H2
+/-- info: 'TwinLemmaBCerts.vac_ft16_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft16_P3_H2
+/-- info: 'TwinLemmaBCerts.one_ft16_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft16_P3_H2
+/-- info: 'TwinLemmaBCerts.sep_ft16_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft16_P3_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft16_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft16_P3_H2
+/-- info: 'TwinLemmaBCerts.n_ft16_P4_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft16_P4_H2
+/-- info: 'TwinLemmaBCerts.out_ft16_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft16_P4_H2
+/-- info: 'TwinLemmaBCerts.mem_ft16_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft16_P4_H2
+/-- info: 'TwinLemmaBCerts.closed_ft16_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft16_P4_H2
+/-- info: 'TwinLemmaBCerts.arg_ft16_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft16_P4_H2
+/-- info: 'TwinLemmaBCerts.root_ft16_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft16_P4_H2
+/-- info: 'TwinLemmaBCerts.vac_ft16_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft16_P4_H2
+/-- info: 'TwinLemmaBCerts.one_ft16_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft16_P4_H2
+/-- info: 'TwinLemmaBCerts.sep_ft16_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft16_P4_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft16_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft16_P4_H2
+/-- info: 'TwinLemmaBCerts.ft16_sep4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft16_sep4
+/-- info: 'TwinLemmaBCerts.ctx_ft17' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_ft17
+/-- info: 'TwinLemmaBCerts.ft17_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft17_oneY
+/-- info: 'TwinLemmaBCerts.ft17_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft17_rej
+/-- info: 'TwinLemmaBCerts.n_ft17_P1_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft17_P1_H2
+/-- info: 'TwinLemmaBCerts.out_ft17_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft17_P1_H2
+/-- info: 'TwinLemmaBCerts.mem_ft17_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft17_P1_H2
+/-- info: 'TwinLemmaBCerts.closed_ft17_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft17_P1_H2
+/-- info: 'TwinLemmaBCerts.arg_ft17_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft17_P1_H2
+/-- info: 'TwinLemmaBCerts.root_ft17_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft17_P1_H2
+/-- info: 'TwinLemmaBCerts.vac_ft17_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft17_P1_H2
+/-- info: 'TwinLemmaBCerts.one_ft17_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft17_P1_H2
+/-- info: 'TwinLemmaBCerts.sep_ft17_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft17_P1_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft17_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft17_P1_H2
+/-- info: 'TwinLemmaBCerts.n_ft17_P2_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft17_P2_H2
+/-- info: 'TwinLemmaBCerts.out_ft17_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft17_P2_H2
+/-- info: 'TwinLemmaBCerts.mem_ft17_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft17_P2_H2
+/-- info: 'TwinLemmaBCerts.closed_ft17_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft17_P2_H2
+/-- info: 'TwinLemmaBCerts.arg_ft17_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft17_P2_H2
+/-- info: 'TwinLemmaBCerts.root_ft17_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft17_P2_H2
+/-- info: 'TwinLemmaBCerts.vac_ft17_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft17_P2_H2
+/-- info: 'TwinLemmaBCerts.one_ft17_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft17_P2_H2
+/-- info: 'TwinLemmaBCerts.sep_ft17_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft17_P2_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft17_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft17_P2_H2
+/-- info: 'TwinLemmaBCerts.n_ft17_P3_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft17_P3_H2
+/-- info: 'TwinLemmaBCerts.out_ft17_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft17_P3_H2
+/-- info: 'TwinLemmaBCerts.mem_ft17_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft17_P3_H2
+/-- info: 'TwinLemmaBCerts.closed_ft17_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft17_P3_H2
+/-- info: 'TwinLemmaBCerts.arg_ft17_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft17_P3_H2
+/-- info: 'TwinLemmaBCerts.root_ft17_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft17_P3_H2
+/-- info: 'TwinLemmaBCerts.vac_ft17_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft17_P3_H2
+/-- info: 'TwinLemmaBCerts.one_ft17_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft17_P3_H2
+/-- info: 'TwinLemmaBCerts.sep_ft17_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft17_P3_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft17_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft17_P3_H2
+/-- info: 'TwinLemmaBCerts.n_ft17_P4_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_ft17_P4_H2
+/-- info: 'TwinLemmaBCerts.out_ft17_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_ft17_P4_H2
+/-- info: 'TwinLemmaBCerts.mem_ft17_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_ft17_P4_H2
+/-- info: 'TwinLemmaBCerts.closed_ft17_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_ft17_P4_H2
+/-- info: 'TwinLemmaBCerts.arg_ft17_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_ft17_P4_H2
+/-- info: 'TwinLemmaBCerts.root_ft17_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_ft17_P4_H2
+/-- info: 'TwinLemmaBCerts.vac_ft17_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.vac_ft17_P4_H2
+/-- info: 'TwinLemmaBCerts.one_ft17_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_ft17_P4_H2
+/-- info: 'TwinLemmaBCerts.sep_ft17_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_ft17_P4_H2
+/-- info: 'TwinLemmaBCerts.sepB_ft17_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_ft17_P4_H2
+/-- info: 'TwinLemmaBCerts.ft17_sep4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ft17_sep4
+/-- info: 'TwinLemmaBCerts.ctx_nv1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv1
+/-- info: 'TwinLemmaBCerts.nv1_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv1_oneY
+/-- info: 'TwinLemmaBCerts.nv1_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv1_rej
+/-- info: 'TwinLemmaBCerts.n_nv1_P3_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv1_P3_H2
+/-- info: 'TwinLemmaBCerts.out_nv1_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv1_P3_H2
+/-- info: 'TwinLemmaBCerts.mem_nv1_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv1_P3_H2
+/-- info: 'TwinLemmaBCerts.closed_nv1_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv1_P3_H2
+/-- info: 'TwinLemmaBCerts.arg_nv1_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv1_P3_H2
+/-- info: 'TwinLemmaBCerts.root_nv1_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv1_P3_H2
+/-- info: 'TwinLemmaBCerts.runs_nv1_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv1_P3_H2
+/-- info: 'TwinLemmaBCerts.one_nv1_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv1_P3_H2
+/-- info: 'TwinLemmaBCerts.sep_nv1_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv1_P3_H2
+/-- info: 'TwinLemmaBCerts.sepB_nv1_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv1_P3_H2
+/-- info: 'TwinLemmaBCerts.ctx_nv2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv2
+/-- info: 'TwinLemmaBCerts.nv2_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv2_oneY
+/-- info: 'TwinLemmaBCerts.nv2_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv2_rej
+/-- info: 'TwinLemmaBCerts.n_nv2_P3_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv2_P3_H2
+/-- info: 'TwinLemmaBCerts.out_nv2_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv2_P3_H2
+/-- info: 'TwinLemmaBCerts.mem_nv2_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv2_P3_H2
+/-- info: 'TwinLemmaBCerts.closed_nv2_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv2_P3_H2
+/-- info: 'TwinLemmaBCerts.arg_nv2_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv2_P3_H2
+/-- info: 'TwinLemmaBCerts.root_nv2_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv2_P3_H2
+/-- info: 'TwinLemmaBCerts.runs_nv2_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv2_P3_H2
+/-- info: 'TwinLemmaBCerts.one_nv2_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv2_P3_H2
+/-- info: 'TwinLemmaBCerts.sep_nv2_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv2_P3_H2
+/-- info: 'TwinLemmaBCerts.sepB_nv2_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv2_P3_H2
+/-- info: 'TwinLemmaBCerts.ctx_nv3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv3
+/-- info: 'TwinLemmaBCerts.nv3_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv3_oneY
+/-- info: 'TwinLemmaBCerts.nv3_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv3_rej
+/-- info: 'TwinLemmaBCerts.n_nv3_P3_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv3_P3_H2
+/-- info: 'TwinLemmaBCerts.out_nv3_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv3_P3_H2
+/-- info: 'TwinLemmaBCerts.mem_nv3_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv3_P3_H2
+/-- info: 'TwinLemmaBCerts.closed_nv3_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv3_P3_H2
+/-- info: 'TwinLemmaBCerts.arg_nv3_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv3_P3_H2
+/-- info: 'TwinLemmaBCerts.root_nv3_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv3_P3_H2
+/-- info: 'TwinLemmaBCerts.runs_nv3_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv3_P3_H2
+/-- info: 'TwinLemmaBCerts.one_nv3_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv3_P3_H2
+/-- info: 'TwinLemmaBCerts.sep_nv3_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv3_P3_H2
+/-- info: 'TwinLemmaBCerts.sepB_nv3_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv3_P3_H2
+/-- info: 'TwinLemmaBCerts.ctx_nv4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv4
+/-- info: 'TwinLemmaBCerts.nv4_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv4_oneY
+/-- info: 'TwinLemmaBCerts.nv4_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv4_rej
+/-- info: 'TwinLemmaBCerts.n_nv4_P3_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv4_P3_H2
+/-- info: 'TwinLemmaBCerts.out_nv4_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv4_P3_H2
+/-- info: 'TwinLemmaBCerts.mem_nv4_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv4_P3_H2
+/-- info: 'TwinLemmaBCerts.closed_nv4_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv4_P3_H2
+/-- info: 'TwinLemmaBCerts.arg_nv4_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv4_P3_H2
+/-- info: 'TwinLemmaBCerts.root_nv4_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv4_P3_H2
+/-- info: 'TwinLemmaBCerts.runs_nv4_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv4_P3_H2
+/-- info: 'TwinLemmaBCerts.one_nv4_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv4_P3_H2
+/-- info: 'TwinLemmaBCerts.sep_nv4_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv4_P3_H2
+/-- info: 'TwinLemmaBCerts.sepB_nv4_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv4_P3_H2
+/-- info: 'TwinLemmaBCerts.ctx_nv5' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv5
+/-- info: 'TwinLemmaBCerts.nv5_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv5_oneY
+/-- info: 'TwinLemmaBCerts.nv5_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv5_rej
+/-- info: 'TwinLemmaBCerts.n_nv5_P3_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv5_P3_H2
+/-- info: 'TwinLemmaBCerts.out_nv5_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv5_P3_H2
+/-- info: 'TwinLemmaBCerts.mem_nv5_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv5_P3_H2
+/-- info: 'TwinLemmaBCerts.closed_nv5_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv5_P3_H2
+/-- info: 'TwinLemmaBCerts.arg_nv5_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv5_P3_H2
+/-- info: 'TwinLemmaBCerts.root_nv5_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv5_P3_H2
+/-- info: 'TwinLemmaBCerts.runs_nv5_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv5_P3_H2
+/-- info: 'TwinLemmaBCerts.one_nv5_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv5_P3_H2
+/-- info: 'TwinLemmaBCerts.sep_nv5_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv5_P3_H2
+/-- info: 'TwinLemmaBCerts.sepB_nv5_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv5_P3_H2
+/-- info: 'TwinLemmaBCerts.ctx_nv6' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv6
+/-- info: 'TwinLemmaBCerts.nv6_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv6_oneY
+/-- info: 'TwinLemmaBCerts.nv6_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv6_rej
+/-- info: 'TwinLemmaBCerts.n_nv6_P3_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv6_P3_H2
+/-- info: 'TwinLemmaBCerts.out_nv6_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv6_P3_H2
+/-- info: 'TwinLemmaBCerts.mem_nv6_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv6_P3_H2
+/-- info: 'TwinLemmaBCerts.closed_nv6_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv6_P3_H2
+/-- info: 'TwinLemmaBCerts.arg_nv6_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv6_P3_H2
+/-- info: 'TwinLemmaBCerts.root_nv6_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv6_P3_H2
+/-- info: 'TwinLemmaBCerts.runs_nv6_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv6_P3_H2
+/-- info: 'TwinLemmaBCerts.one_nv6_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv6_P3_H2
+/-- info: 'TwinLemmaBCerts.sep_nv6_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv6_P3_H2
+/-- info: 'TwinLemmaBCerts.sepB_nv6_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv6_P3_H2
+/-- info: 'TwinLemmaBCerts.ctx_nv7' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv7
+/-- info: 'TwinLemmaBCerts.nv7_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv7_oneY
+/-- info: 'TwinLemmaBCerts.nv7_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv7_rej
+/-- info: 'TwinLemmaBCerts.n_nv7_P3_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv7_P3_H1
+/-- info: 'TwinLemmaBCerts.out_nv7_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv7_P3_H1
+/-- info: 'TwinLemmaBCerts.mem_nv7_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv7_P3_H1
+/-- info: 'TwinLemmaBCerts.closed_nv7_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv7_P3_H1
+/-- info: 'TwinLemmaBCerts.arg_nv7_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv7_P3_H1
+/-- info: 'TwinLemmaBCerts.root_nv7_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv7_P3_H1
+/-- info: 'TwinLemmaBCerts.runs_nv7_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv7_P3_H1
+/-- info: 'TwinLemmaBCerts.one_nv7_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv7_P3_H1
+/-- info: 'TwinLemmaBCerts.sep_nv7_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv7_P3_H1
+/-- info: 'TwinLemmaBCerts.sepB_nv7_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv7_P3_H1
+/-- info: 'TwinLemmaBCerts.ctx_nv8' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv8
+/-- info: 'TwinLemmaBCerts.nv8_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv8_oneY
+/-- info: 'TwinLemmaBCerts.nv8_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv8_rej
+/-- info: 'TwinLemmaBCerts.n_nv8_P3_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv8_P3_H1
+/-- info: 'TwinLemmaBCerts.out_nv8_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv8_P3_H1
+/-- info: 'TwinLemmaBCerts.mem_nv8_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv8_P3_H1
+/-- info: 'TwinLemmaBCerts.closed_nv8_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv8_P3_H1
+/-- info: 'TwinLemmaBCerts.arg_nv8_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv8_P3_H1
+/-- info: 'TwinLemmaBCerts.root_nv8_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv8_P3_H1
+/-- info: 'TwinLemmaBCerts.runs_nv8_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv8_P3_H1
+/-- info: 'TwinLemmaBCerts.one_nv8_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv8_P3_H1
+/-- info: 'TwinLemmaBCerts.sep_nv8_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv8_P3_H1
+/-- info: 'TwinLemmaBCerts.sepB_nv8_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv8_P3_H1
+/-- info: 'TwinLemmaBCerts.ctx_nv9' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv9
+/-- info: 'TwinLemmaBCerts.nv9_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv9_oneY
+/-- info: 'TwinLemmaBCerts.nv9_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv9_rej
+/-- info: 'TwinLemmaBCerts.n_nv9_P3_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv9_P3_H1
+/-- info: 'TwinLemmaBCerts.out_nv9_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv9_P3_H1
+/-- info: 'TwinLemmaBCerts.mem_nv9_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv9_P3_H1
+/-- info: 'TwinLemmaBCerts.closed_nv9_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv9_P3_H1
+/-- info: 'TwinLemmaBCerts.arg_nv9_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv9_P3_H1
+/-- info: 'TwinLemmaBCerts.root_nv9_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv9_P3_H1
+/-- info: 'TwinLemmaBCerts.runs_nv9_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv9_P3_H1
+/-- info: 'TwinLemmaBCerts.one_nv9_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv9_P3_H1
+/-- info: 'TwinLemmaBCerts.sep_nv9_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv9_P3_H1
+/-- info: 'TwinLemmaBCerts.sepB_nv9_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv9_P3_H1
+/-- info: 'TwinLemmaBCerts.ctx_nv10' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv10
+/-- info: 'TwinLemmaBCerts.nv10_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv10_oneY
+/-- info: 'TwinLemmaBCerts.nv10_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv10_rej
+/-- info: 'TwinLemmaBCerts.n_nv10_P3_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv10_P3_H1
+/-- info: 'TwinLemmaBCerts.out_nv10_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv10_P3_H1
+/-- info: 'TwinLemmaBCerts.mem_nv10_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv10_P3_H1
+/-- info: 'TwinLemmaBCerts.closed_nv10_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv10_P3_H1
+/-- info: 'TwinLemmaBCerts.arg_nv10_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv10_P3_H1
+/-- info: 'TwinLemmaBCerts.root_nv10_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv10_P3_H1
+/-- info: 'TwinLemmaBCerts.runs_nv10_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv10_P3_H1
+/-- info: 'TwinLemmaBCerts.one_nv10_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv10_P3_H1
+/-- info: 'TwinLemmaBCerts.sep_nv10_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv10_P3_H1
+/-- info: 'TwinLemmaBCerts.sepB_nv10_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv10_P3_H1
+/-- info: 'TwinLemmaBCerts.ctx_nv11' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv11
+/-- info: 'TwinLemmaBCerts.nv11_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv11_oneY
+/-- info: 'TwinLemmaBCerts.nv11_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv11_rej
+/-- info: 'TwinLemmaBCerts.n_nv11_P3_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv11_P3_H1
+/-- info: 'TwinLemmaBCerts.out_nv11_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv11_P3_H1
+/-- info: 'TwinLemmaBCerts.mem_nv11_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv11_P3_H1
+/-- info: 'TwinLemmaBCerts.closed_nv11_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv11_P3_H1
+/-- info: 'TwinLemmaBCerts.arg_nv11_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv11_P3_H1
+/-- info: 'TwinLemmaBCerts.root_nv11_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv11_P3_H1
+/-- info: 'TwinLemmaBCerts.runs_nv11_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv11_P3_H1
+/-- info: 'TwinLemmaBCerts.one_nv11_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv11_P3_H1
+/-- info: 'TwinLemmaBCerts.sep_nv11_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv11_P3_H1
+/-- info: 'TwinLemmaBCerts.sepB_nv11_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv11_P3_H1
+/-- info: 'TwinLemmaBCerts.ctx_nv12' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv12
+/-- info: 'TwinLemmaBCerts.nv12_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv12_oneY
+/-- info: 'TwinLemmaBCerts.nv12_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv12_rej
+/-- info: 'TwinLemmaBCerts.n_nv12_P3_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv12_P3_H1
+/-- info: 'TwinLemmaBCerts.out_nv12_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv12_P3_H1
+/-- info: 'TwinLemmaBCerts.mem_nv12_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv12_P3_H1
+/-- info: 'TwinLemmaBCerts.closed_nv12_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv12_P3_H1
+/-- info: 'TwinLemmaBCerts.arg_nv12_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv12_P3_H1
+/-- info: 'TwinLemmaBCerts.root_nv12_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv12_P3_H1
+/-- info: 'TwinLemmaBCerts.runs_nv12_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv12_P3_H1
+/-- info: 'TwinLemmaBCerts.one_nv12_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv12_P3_H1
+/-- info: 'TwinLemmaBCerts.sep_nv12_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv12_P3_H1
+/-- info: 'TwinLemmaBCerts.sepB_nv12_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv12_P3_H1
+/-- info: 'TwinLemmaBCerts.ctx_nv13' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv13
+/-- info: 'TwinLemmaBCerts.nv13_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv13_oneY
+/-- info: 'TwinLemmaBCerts.nv13_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv13_rej
+/-- info: 'TwinLemmaBCerts.n_nv13_P1_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv13_P1_H2
+/-- info: 'TwinLemmaBCerts.out_nv13_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv13_P1_H2
+/-- info: 'TwinLemmaBCerts.mem_nv13_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv13_P1_H2
+/-- info: 'TwinLemmaBCerts.closed_nv13_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv13_P1_H2
+/-- info: 'TwinLemmaBCerts.arg_nv13_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv13_P1_H2
+/-- info: 'TwinLemmaBCerts.root_nv13_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv13_P1_H2
+/-- info: 'TwinLemmaBCerts.runs_nv13_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv13_P1_H2
+/-- info: 'TwinLemmaBCerts.one_nv13_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv13_P1_H2
+/-- info: 'TwinLemmaBCerts.sep_nv13_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv13_P1_H2
+/-- info: 'TwinLemmaBCerts.sepB_nv13_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv13_P1_H2
+/-- info: 'TwinLemmaBCerts.ctx_nv14' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv14
+/-- info: 'TwinLemmaBCerts.nv14_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv14_oneY
+/-- info: 'TwinLemmaBCerts.nv14_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv14_rej
+/-- info: 'TwinLemmaBCerts.n_nv14_P1_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv14_P1_H2
+/-- info: 'TwinLemmaBCerts.out_nv14_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv14_P1_H2
+/-- info: 'TwinLemmaBCerts.mem_nv14_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv14_P1_H2
+/-- info: 'TwinLemmaBCerts.closed_nv14_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv14_P1_H2
+/-- info: 'TwinLemmaBCerts.arg_nv14_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv14_P1_H2
+/-- info: 'TwinLemmaBCerts.root_nv14_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv14_P1_H2
+/-- info: 'TwinLemmaBCerts.runs_nv14_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv14_P1_H2
+/-- info: 'TwinLemmaBCerts.one_nv14_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv14_P1_H2
+/-- info: 'TwinLemmaBCerts.sep_nv14_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv14_P1_H2
+/-- info: 'TwinLemmaBCerts.sepB_nv14_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv14_P1_H2
+/-- info: 'TwinLemmaBCerts.ctx_nv15' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv15
+/-- info: 'TwinLemmaBCerts.nv15_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv15_oneY
+/-- info: 'TwinLemmaBCerts.nv15_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv15_rej
+/-- info: 'TwinLemmaBCerts.n_nv15_P1_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv15_P1_H2
+/-- info: 'TwinLemmaBCerts.out_nv15_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv15_P1_H2
+/-- info: 'TwinLemmaBCerts.mem_nv15_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv15_P1_H2
+/-- info: 'TwinLemmaBCerts.closed_nv15_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv15_P1_H2
+/-- info: 'TwinLemmaBCerts.arg_nv15_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv15_P1_H2
+/-- info: 'TwinLemmaBCerts.root_nv15_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv15_P1_H2
+/-- info: 'TwinLemmaBCerts.runs_nv15_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv15_P1_H2
+/-- info: 'TwinLemmaBCerts.one_nv15_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv15_P1_H2
+/-- info: 'TwinLemmaBCerts.sep_nv15_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv15_P1_H2
+/-- info: 'TwinLemmaBCerts.sepB_nv15_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv15_P1_H2
+/-- info: 'TwinLemmaBCerts.ctx_nv16' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv16
+/-- info: 'TwinLemmaBCerts.nv16_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv16_oneY
+/-- info: 'TwinLemmaBCerts.nv16_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv16_rej
+/-- info: 'TwinLemmaBCerts.n_nv16_P1_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv16_P1_H2
+/-- info: 'TwinLemmaBCerts.out_nv16_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv16_P1_H2
+/-- info: 'TwinLemmaBCerts.mem_nv16_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv16_P1_H2
+/-- info: 'TwinLemmaBCerts.closed_nv16_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv16_P1_H2
+/-- info: 'TwinLemmaBCerts.arg_nv16_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv16_P1_H2
+/-- info: 'TwinLemmaBCerts.root_nv16_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv16_P1_H2
+/-- info: 'TwinLemmaBCerts.runs_nv16_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv16_P1_H2
+/-- info: 'TwinLemmaBCerts.one_nv16_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv16_P1_H2
+/-- info: 'TwinLemmaBCerts.sep_nv16_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv16_P1_H2
+/-- info: 'TwinLemmaBCerts.sepB_nv16_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv16_P1_H2
+/-- info: 'TwinLemmaBCerts.ctx_nv17' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv17
+/-- info: 'TwinLemmaBCerts.nv17_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv17_oneY
+/-- info: 'TwinLemmaBCerts.nv17_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv17_rej
+/-- info: 'TwinLemmaBCerts.n_nv17_P1_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv17_P1_H2
+/-- info: 'TwinLemmaBCerts.out_nv17_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv17_P1_H2
+/-- info: 'TwinLemmaBCerts.mem_nv17_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv17_P1_H2
+/-- info: 'TwinLemmaBCerts.closed_nv17_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv17_P1_H2
+/-- info: 'TwinLemmaBCerts.arg_nv17_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv17_P1_H2
+/-- info: 'TwinLemmaBCerts.root_nv17_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv17_P1_H2
+/-- info: 'TwinLemmaBCerts.runs_nv17_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv17_P1_H2
+/-- info: 'TwinLemmaBCerts.one_nv17_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv17_P1_H2
+/-- info: 'TwinLemmaBCerts.sep_nv17_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv17_P1_H2
+/-- info: 'TwinLemmaBCerts.sepB_nv17_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv17_P1_H2
+/-- info: 'TwinLemmaBCerts.ctx_nv18' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv18
+/-- info: 'TwinLemmaBCerts.nv18_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv18_oneY
+/-- info: 'TwinLemmaBCerts.nv18_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv18_rej
+/-- info: 'TwinLemmaBCerts.n_nv18_P1_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv18_P1_H2
+/-- info: 'TwinLemmaBCerts.out_nv18_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv18_P1_H2
+/-- info: 'TwinLemmaBCerts.mem_nv18_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv18_P1_H2
+/-- info: 'TwinLemmaBCerts.closed_nv18_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv18_P1_H2
+/-- info: 'TwinLemmaBCerts.arg_nv18_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv18_P1_H2
+/-- info: 'TwinLemmaBCerts.root_nv18_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv18_P1_H2
+/-- info: 'TwinLemmaBCerts.runs_nv18_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv18_P1_H2
+/-- info: 'TwinLemmaBCerts.one_nv18_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv18_P1_H2
+/-- info: 'TwinLemmaBCerts.sep_nv18_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv18_P1_H2
+/-- info: 'TwinLemmaBCerts.sepB_nv18_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv18_P1_H2
+/-- info: 'TwinLemmaBCerts.ctx_nv19' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv19
+/-- info: 'TwinLemmaBCerts.nv19_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv19_oneY
+/-- info: 'TwinLemmaBCerts.nv19_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv19_rej
+/-- info: 'TwinLemmaBCerts.n_nv19_P1_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv19_P1_H1
+/-- info: 'TwinLemmaBCerts.out_nv19_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv19_P1_H1
+/-- info: 'TwinLemmaBCerts.mem_nv19_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv19_P1_H1
+/-- info: 'TwinLemmaBCerts.closed_nv19_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv19_P1_H1
+/-- info: 'TwinLemmaBCerts.arg_nv19_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv19_P1_H1
+/-- info: 'TwinLemmaBCerts.root_nv19_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv19_P1_H1
+/-- info: 'TwinLemmaBCerts.runs_nv19_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv19_P1_H1
+/-- info: 'TwinLemmaBCerts.one_nv19_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv19_P1_H1
+/-- info: 'TwinLemmaBCerts.sep_nv19_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv19_P1_H1
+/-- info: 'TwinLemmaBCerts.sepB_nv19_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv19_P1_H1
+/-- info: 'TwinLemmaBCerts.ctx_nv20' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv20
+/-- info: 'TwinLemmaBCerts.nv20_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv20_oneY
+/-- info: 'TwinLemmaBCerts.nv20_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv20_rej
+/-- info: 'TwinLemmaBCerts.n_nv20_P1_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv20_P1_H1
+/-- info: 'TwinLemmaBCerts.out_nv20_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv20_P1_H1
+/-- info: 'TwinLemmaBCerts.mem_nv20_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv20_P1_H1
+/-- info: 'TwinLemmaBCerts.closed_nv20_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv20_P1_H1
+/-- info: 'TwinLemmaBCerts.arg_nv20_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv20_P1_H1
+/-- info: 'TwinLemmaBCerts.root_nv20_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv20_P1_H1
+/-- info: 'TwinLemmaBCerts.runs_nv20_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv20_P1_H1
+/-- info: 'TwinLemmaBCerts.one_nv20_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv20_P1_H1
+/-- info: 'TwinLemmaBCerts.sep_nv20_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv20_P1_H1
+/-- info: 'TwinLemmaBCerts.sepB_nv20_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv20_P1_H1
+/-- info: 'TwinLemmaBCerts.ctx_nv21' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv21
+/-- info: 'TwinLemmaBCerts.nv21_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv21_oneY
+/-- info: 'TwinLemmaBCerts.nv21_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv21_rej
+/-- info: 'TwinLemmaBCerts.n_nv21_P1_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv21_P1_H1
+/-- info: 'TwinLemmaBCerts.out_nv21_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv21_P1_H1
+/-- info: 'TwinLemmaBCerts.mem_nv21_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv21_P1_H1
+/-- info: 'TwinLemmaBCerts.closed_nv21_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv21_P1_H1
+/-- info: 'TwinLemmaBCerts.arg_nv21_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv21_P1_H1
+/-- info: 'TwinLemmaBCerts.root_nv21_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv21_P1_H1
+/-- info: 'TwinLemmaBCerts.runs_nv21_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv21_P1_H1
+/-- info: 'TwinLemmaBCerts.one_nv21_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv21_P1_H1
+/-- info: 'TwinLemmaBCerts.sep_nv21_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv21_P1_H1
+/-- info: 'TwinLemmaBCerts.sepB_nv21_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv21_P1_H1
+/-- info: 'TwinLemmaBCerts.ctx_nv22' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv22
+/-- info: 'TwinLemmaBCerts.nv22_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv22_oneY
+/-- info: 'TwinLemmaBCerts.nv22_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv22_rej
+/-- info: 'TwinLemmaBCerts.n_nv22_P1_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv22_P1_H1
+/-- info: 'TwinLemmaBCerts.out_nv22_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv22_P1_H1
+/-- info: 'TwinLemmaBCerts.mem_nv22_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv22_P1_H1
+/-- info: 'TwinLemmaBCerts.closed_nv22_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv22_P1_H1
+/-- info: 'TwinLemmaBCerts.arg_nv22_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv22_P1_H1
+/-- info: 'TwinLemmaBCerts.root_nv22_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv22_P1_H1
+/-- info: 'TwinLemmaBCerts.runs_nv22_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv22_P1_H1
+/-- info: 'TwinLemmaBCerts.one_nv22_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv22_P1_H1
+/-- info: 'TwinLemmaBCerts.sep_nv22_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv22_P1_H1
+/-- info: 'TwinLemmaBCerts.sepB_nv22_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv22_P1_H1
+/-- info: 'TwinLemmaBCerts.ctx_nv23' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv23
+/-- info: 'TwinLemmaBCerts.nv23_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv23_oneY
+/-- info: 'TwinLemmaBCerts.nv23_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv23_rej
+/-- info: 'TwinLemmaBCerts.n_nv23_P1_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv23_P1_H1
+/-- info: 'TwinLemmaBCerts.out_nv23_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv23_P1_H1
+/-- info: 'TwinLemmaBCerts.mem_nv23_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv23_P1_H1
+/-- info: 'TwinLemmaBCerts.closed_nv23_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv23_P1_H1
+/-- info: 'TwinLemmaBCerts.arg_nv23_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv23_P1_H1
+/-- info: 'TwinLemmaBCerts.root_nv23_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv23_P1_H1
+/-- info: 'TwinLemmaBCerts.runs_nv23_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv23_P1_H1
+/-- info: 'TwinLemmaBCerts.one_nv23_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv23_P1_H1
+/-- info: 'TwinLemmaBCerts.sep_nv23_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv23_P1_H1
+/-- info: 'TwinLemmaBCerts.sepB_nv23_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv23_P1_H1
+/-- info: 'TwinLemmaBCerts.ctx_nv24' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv24
+/-- info: 'TwinLemmaBCerts.nv24_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv24_oneY
+/-- info: 'TwinLemmaBCerts.nv24_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv24_rej
+/-- info: 'TwinLemmaBCerts.n_nv24_P1_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv24_P1_H1
+/-- info: 'TwinLemmaBCerts.out_nv24_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv24_P1_H1
+/-- info: 'TwinLemmaBCerts.mem_nv24_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv24_P1_H1
+/-- info: 'TwinLemmaBCerts.closed_nv24_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv24_P1_H1
+/-- info: 'TwinLemmaBCerts.arg_nv24_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv24_P1_H1
+/-- info: 'TwinLemmaBCerts.root_nv24_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv24_P1_H1
+/-- info: 'TwinLemmaBCerts.runs_nv24_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv24_P1_H1
+/-- info: 'TwinLemmaBCerts.one_nv24_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv24_P1_H1
+/-- info: 'TwinLemmaBCerts.sep_nv24_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv24_P1_H1
+/-- info: 'TwinLemmaBCerts.sepB_nv24_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv24_P1_H1
+/-- info: 'TwinLemmaBCerts.ctx_nv25' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv25
+/-- info: 'TwinLemmaBCerts.nv25_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv25_oneY
+/-- info: 'TwinLemmaBCerts.nv25_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv25_rej
+/-- info: 'TwinLemmaBCerts.n_nv25_P4_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv25_P4_H1
+/-- info: 'TwinLemmaBCerts.out_nv25_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv25_P4_H1
+/-- info: 'TwinLemmaBCerts.mem_nv25_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv25_P4_H1
+/-- info: 'TwinLemmaBCerts.closed_nv25_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv25_P4_H1
+/-- info: 'TwinLemmaBCerts.arg_nv25_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv25_P4_H1
+/-- info: 'TwinLemmaBCerts.root_nv25_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv25_P4_H1
+/-- info: 'TwinLemmaBCerts.runs_nv25_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv25_P4_H1
+/-- info: 'TwinLemmaBCerts.one_nv25_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv25_P4_H1
+/-- info: 'TwinLemmaBCerts.sep_nv25_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv25_P4_H1
+/-- info: 'TwinLemmaBCerts.sepB_nv25_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv25_P4_H1
+/-- info: 'TwinLemmaBCerts.ctx_nv26' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv26
+/-- info: 'TwinLemmaBCerts.nv26_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv26_oneY
+/-- info: 'TwinLemmaBCerts.nv26_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv26_rej
+/-- info: 'TwinLemmaBCerts.n_nv26_P4_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv26_P4_H1
+/-- info: 'TwinLemmaBCerts.out_nv26_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv26_P4_H1
+/-- info: 'TwinLemmaBCerts.mem_nv26_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv26_P4_H1
+/-- info: 'TwinLemmaBCerts.closed_nv26_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv26_P4_H1
+/-- info: 'TwinLemmaBCerts.arg_nv26_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv26_P4_H1
+/-- info: 'TwinLemmaBCerts.root_nv26_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv26_P4_H1
+/-- info: 'TwinLemmaBCerts.runs_nv26_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv26_P4_H1
+/-- info: 'TwinLemmaBCerts.one_nv26_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv26_P4_H1
+/-- info: 'TwinLemmaBCerts.sep_nv26_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv26_P4_H1
+/-- info: 'TwinLemmaBCerts.sepB_nv26_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv26_P4_H1
+/-- info: 'TwinLemmaBCerts.ctx_nv27' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv27
+/-- info: 'TwinLemmaBCerts.nv27_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv27_oneY
+/-- info: 'TwinLemmaBCerts.nv27_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv27_rej
+/-- info: 'TwinLemmaBCerts.n_nv27_P4_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv27_P4_H1
+/-- info: 'TwinLemmaBCerts.out_nv27_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv27_P4_H1
+/-- info: 'TwinLemmaBCerts.mem_nv27_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv27_P4_H1
+/-- info: 'TwinLemmaBCerts.closed_nv27_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv27_P4_H1
+/-- info: 'TwinLemmaBCerts.arg_nv27_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv27_P4_H1
+/-- info: 'TwinLemmaBCerts.root_nv27_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv27_P4_H1
+/-- info: 'TwinLemmaBCerts.runs_nv27_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv27_P4_H1
+/-- info: 'TwinLemmaBCerts.one_nv27_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv27_P4_H1
+/-- info: 'TwinLemmaBCerts.sep_nv27_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv27_P4_H1
+/-- info: 'TwinLemmaBCerts.sepB_nv27_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv27_P4_H1
+/-- info: 'TwinLemmaBCerts.ctx_nv28' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv28
+/-- info: 'TwinLemmaBCerts.nv28_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv28_oneY
+/-- info: 'TwinLemmaBCerts.nv28_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv28_rej
+/-- info: 'TwinLemmaBCerts.n_nv28_P1_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv28_P1_H2
+/-- info: 'TwinLemmaBCerts.out_nv28_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv28_P1_H2
+/-- info: 'TwinLemmaBCerts.mem_nv28_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv28_P1_H2
+/-- info: 'TwinLemmaBCerts.closed_nv28_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv28_P1_H2
+/-- info: 'TwinLemmaBCerts.arg_nv28_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv28_P1_H2
+/-- info: 'TwinLemmaBCerts.root_nv28_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv28_P1_H2
+/-- info: 'TwinLemmaBCerts.runs_nv28_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv28_P1_H2
+/-- info: 'TwinLemmaBCerts.one_nv28_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv28_P1_H2
+/-- info: 'TwinLemmaBCerts.sep_nv28_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv28_P1_H2
+/-- info: 'TwinLemmaBCerts.sepB_nv28_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv28_P1_H2
+/-- info: 'TwinLemmaBCerts.ctx_nv29' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv29
+/-- info: 'TwinLemmaBCerts.nv29_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv29_oneY
+/-- info: 'TwinLemmaBCerts.nv29_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv29_rej
+/-- info: 'TwinLemmaBCerts.n_nv29_P4_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv29_P4_H1
+/-- info: 'TwinLemmaBCerts.out_nv29_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv29_P4_H1
+/-- info: 'TwinLemmaBCerts.mem_nv29_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv29_P4_H1
+/-- info: 'TwinLemmaBCerts.closed_nv29_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv29_P4_H1
+/-- info: 'TwinLemmaBCerts.arg_nv29_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv29_P4_H1
+/-- info: 'TwinLemmaBCerts.root_nv29_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv29_P4_H1
+/-- info: 'TwinLemmaBCerts.runs_nv29_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv29_P4_H1
+/-- info: 'TwinLemmaBCerts.one_nv29_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv29_P4_H1
+/-- info: 'TwinLemmaBCerts.sep_nv29_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv29_P4_H1
+/-- info: 'TwinLemmaBCerts.sepB_nv29_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv29_P4_H1
+/-- info: 'TwinLemmaBCerts.ctx_nv30' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv30
+/-- info: 'TwinLemmaBCerts.nv30_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv30_oneY
+/-- info: 'TwinLemmaBCerts.nv30_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv30_rej
+/-- info: 'TwinLemmaBCerts.n_nv30_P1_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv30_P1_H1
+/-- info: 'TwinLemmaBCerts.out_nv30_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv30_P1_H1
+/-- info: 'TwinLemmaBCerts.mem_nv30_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv30_P1_H1
+/-- info: 'TwinLemmaBCerts.closed_nv30_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv30_P1_H1
+/-- info: 'TwinLemmaBCerts.arg_nv30_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv30_P1_H1
+/-- info: 'TwinLemmaBCerts.root_nv30_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv30_P1_H1
+/-- info: 'TwinLemmaBCerts.runs_nv30_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv30_P1_H1
+/-- info: 'TwinLemmaBCerts.one_nv30_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv30_P1_H1
+/-- info: 'TwinLemmaBCerts.sep_nv30_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv30_P1_H1
+/-- info: 'TwinLemmaBCerts.sepB_nv30_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv30_P1_H1
+/-- info: 'TwinLemmaBCerts.ctx_nv31' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv31
+/-- info: 'TwinLemmaBCerts.nv31_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv31_oneY
+/-- info: 'TwinLemmaBCerts.nv31_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv31_rej
+/-- info: 'TwinLemmaBCerts.n_nv31_P4_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv31_P4_H2
+/-- info: 'TwinLemmaBCerts.out_nv31_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv31_P4_H2
+/-- info: 'TwinLemmaBCerts.mem_nv31_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv31_P4_H2
+/-- info: 'TwinLemmaBCerts.closed_nv31_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv31_P4_H2
+/-- info: 'TwinLemmaBCerts.arg_nv31_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv31_P4_H2
+/-- info: 'TwinLemmaBCerts.root_nv31_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv31_P4_H2
+/-- info: 'TwinLemmaBCerts.runs_nv31_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv31_P4_H2
+/-- info: 'TwinLemmaBCerts.one_nv31_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv31_P4_H2
+/-- info: 'TwinLemmaBCerts.sep_nv31_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv31_P4_H2
+/-- info: 'TwinLemmaBCerts.sepB_nv31_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv31_P4_H2
+/-- info: 'TwinLemmaBCerts.ctx_nv32' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv32
+/-- info: 'TwinLemmaBCerts.nv32_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv32_oneY
+/-- info: 'TwinLemmaBCerts.nv32_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv32_rej
+/-- info: 'TwinLemmaBCerts.n_nv32_P4_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv32_P4_H1
+/-- info: 'TwinLemmaBCerts.out_nv32_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv32_P4_H1
+/-- info: 'TwinLemmaBCerts.mem_nv32_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv32_P4_H1
+/-- info: 'TwinLemmaBCerts.closed_nv32_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv32_P4_H1
+/-- info: 'TwinLemmaBCerts.arg_nv32_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv32_P4_H1
+/-- info: 'TwinLemmaBCerts.root_nv32_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv32_P4_H1
+/-- info: 'TwinLemmaBCerts.runs_nv32_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv32_P4_H1
+/-- info: 'TwinLemmaBCerts.one_nv32_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv32_P4_H1
+/-- info: 'TwinLemmaBCerts.sep_nv32_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv32_P4_H1
+/-- info: 'TwinLemmaBCerts.sepB_nv32_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv32_P4_H1
+/-- info: 'TwinLemmaBCerts.ctx_nv33' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv33
+/-- info: 'TwinLemmaBCerts.nv33_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv33_oneY
+/-- info: 'TwinLemmaBCerts.nv33_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv33_rej
+/-- info: 'TwinLemmaBCerts.n_nv33_P4_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv33_P4_H1
+/-- info: 'TwinLemmaBCerts.out_nv33_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv33_P4_H1
+/-- info: 'TwinLemmaBCerts.mem_nv33_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv33_P4_H1
+/-- info: 'TwinLemmaBCerts.closed_nv33_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv33_P4_H1
+/-- info: 'TwinLemmaBCerts.arg_nv33_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv33_P4_H1
+/-- info: 'TwinLemmaBCerts.root_nv33_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv33_P4_H1
+/-- info: 'TwinLemmaBCerts.runs_nv33_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv33_P4_H1
+/-- info: 'TwinLemmaBCerts.one_nv33_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv33_P4_H1
+/-- info: 'TwinLemmaBCerts.sep_nv33_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv33_P4_H1
+/-- info: 'TwinLemmaBCerts.sepB_nv33_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv33_P4_H1
+/-- info: 'TwinLemmaBCerts.ctx_nv34' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv34
+/-- info: 'TwinLemmaBCerts.nv34_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv34_oneY
+/-- info: 'TwinLemmaBCerts.nv34_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv34_rej
+/-- info: 'TwinLemmaBCerts.n_nv34_P4_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv34_P4_H1
+/-- info: 'TwinLemmaBCerts.out_nv34_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv34_P4_H1
+/-- info: 'TwinLemmaBCerts.mem_nv34_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv34_P4_H1
+/-- info: 'TwinLemmaBCerts.closed_nv34_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv34_P4_H1
+/-- info: 'TwinLemmaBCerts.arg_nv34_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv34_P4_H1
+/-- info: 'TwinLemmaBCerts.root_nv34_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv34_P4_H1
+/-- info: 'TwinLemmaBCerts.runs_nv34_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv34_P4_H1
+/-- info: 'TwinLemmaBCerts.one_nv34_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv34_P4_H1
+/-- info: 'TwinLemmaBCerts.sep_nv34_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv34_P4_H1
+/-- info: 'TwinLemmaBCerts.sepB_nv34_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv34_P4_H1
+/-- info: 'TwinLemmaBCerts.ctx_nv35' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv35
+/-- info: 'TwinLemmaBCerts.nv35_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv35_oneY
+/-- info: 'TwinLemmaBCerts.nv35_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv35_rej
+/-- info: 'TwinLemmaBCerts.n_nv35_P4_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv35_P4_H2
+/-- info: 'TwinLemmaBCerts.out_nv35_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv35_P4_H2
+/-- info: 'TwinLemmaBCerts.mem_nv35_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv35_P4_H2
+/-- info: 'TwinLemmaBCerts.closed_nv35_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv35_P4_H2
+/-- info: 'TwinLemmaBCerts.arg_nv35_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv35_P4_H2
+/-- info: 'TwinLemmaBCerts.root_nv35_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv35_P4_H2
+/-- info: 'TwinLemmaBCerts.runs_nv35_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv35_P4_H2
+/-- info: 'TwinLemmaBCerts.one_nv35_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv35_P4_H2
+/-- info: 'TwinLemmaBCerts.sep_nv35_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv35_P4_H2
+/-- info: 'TwinLemmaBCerts.sepB_nv35_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv35_P4_H2
+/-- info: 'TwinLemmaBCerts.ctx_nv36' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv36
+/-- info: 'TwinLemmaBCerts.nv36_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv36_oneY
+/-- info: 'TwinLemmaBCerts.nv36_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv36_rej
+/-- info: 'TwinLemmaBCerts.n_nv36_P4_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv36_P4_H2
+/-- info: 'TwinLemmaBCerts.out_nv36_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv36_P4_H2
+/-- info: 'TwinLemmaBCerts.mem_nv36_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv36_P4_H2
+/-- info: 'TwinLemmaBCerts.closed_nv36_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv36_P4_H2
+/-- info: 'TwinLemmaBCerts.arg_nv36_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv36_P4_H2
+/-- info: 'TwinLemmaBCerts.root_nv36_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv36_P4_H2
+/-- info: 'TwinLemmaBCerts.runs_nv36_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv36_P4_H2
+/-- info: 'TwinLemmaBCerts.one_nv36_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv36_P4_H2
+/-- info: 'TwinLemmaBCerts.sep_nv36_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv36_P4_H2
+/-- info: 'TwinLemmaBCerts.sepB_nv36_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv36_P4_H2
+/-- info: 'TwinLemmaBCerts.ctx_nv37' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv37
+/-- info: 'TwinLemmaBCerts.nv37_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv37_oneY
+/-- info: 'TwinLemmaBCerts.nv37_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv37_rej
+/-- info: 'TwinLemmaBCerts.n_nv37_P4_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv37_P4_H2
+/-- info: 'TwinLemmaBCerts.out_nv37_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv37_P4_H2
+/-- info: 'TwinLemmaBCerts.mem_nv37_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv37_P4_H2
+/-- info: 'TwinLemmaBCerts.closed_nv37_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv37_P4_H2
+/-- info: 'TwinLemmaBCerts.arg_nv37_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv37_P4_H2
+/-- info: 'TwinLemmaBCerts.root_nv37_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv37_P4_H2
+/-- info: 'TwinLemmaBCerts.runs_nv37_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv37_P4_H2
+/-- info: 'TwinLemmaBCerts.one_nv37_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv37_P4_H2
+/-- info: 'TwinLemmaBCerts.sep_nv37_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv37_P4_H2
+/-- info: 'TwinLemmaBCerts.sepB_nv37_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv37_P4_H2
+/-- info: 'TwinLemmaBCerts.ctx_nv38' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv38
+/-- info: 'TwinLemmaBCerts.nv38_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv38_oneY
+/-- info: 'TwinLemmaBCerts.nv38_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv38_rej
+/-- info: 'TwinLemmaBCerts.n_nv38_P4_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv38_P4_H2
+/-- info: 'TwinLemmaBCerts.out_nv38_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv38_P4_H2
+/-- info: 'TwinLemmaBCerts.mem_nv38_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv38_P4_H2
+/-- info: 'TwinLemmaBCerts.closed_nv38_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv38_P4_H2
+/-- info: 'TwinLemmaBCerts.arg_nv38_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv38_P4_H2
+/-- info: 'TwinLemmaBCerts.root_nv38_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv38_P4_H2
+/-- info: 'TwinLemmaBCerts.runs_nv38_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv38_P4_H2
+/-- info: 'TwinLemmaBCerts.one_nv38_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv38_P4_H2
+/-- info: 'TwinLemmaBCerts.sep_nv38_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv38_P4_H2
+/-- info: 'TwinLemmaBCerts.sepB_nv38_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv38_P4_H2
+/-- info: 'TwinLemmaBCerts.ctx_nv39' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv39
+/-- info: 'TwinLemmaBCerts.nv39_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv39_oneY
+/-- info: 'TwinLemmaBCerts.nv39_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv39_rej
+/-- info: 'TwinLemmaBCerts.n_nv39_P2_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv39_P2_H1
+/-- info: 'TwinLemmaBCerts.out_nv39_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv39_P2_H1
+/-- info: 'TwinLemmaBCerts.mem_nv39_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv39_P2_H1
+/-- info: 'TwinLemmaBCerts.closed_nv39_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv39_P2_H1
+/-- info: 'TwinLemmaBCerts.arg_nv39_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv39_P2_H1
+/-- info: 'TwinLemmaBCerts.root_nv39_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv39_P2_H1
+/-- info: 'TwinLemmaBCerts.runs_nv39_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv39_P2_H1
+/-- info: 'TwinLemmaBCerts.one_nv39_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv39_P2_H1
+/-- info: 'TwinLemmaBCerts.sep_nv39_P2_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv39_P2_H1
+/-- info: 'TwinLemmaBCerts.sepB_nv39_P2_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv39_P2_H1
+/-- info: 'TwinLemmaBCerts.ctx_nv40' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv40
+/-- info: 'TwinLemmaBCerts.nv40_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv40_oneY
+/-- info: 'TwinLemmaBCerts.nv40_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv40_rej
+/-- info: 'TwinLemmaBCerts.n_nv40_P2_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv40_P2_H1
+/-- info: 'TwinLemmaBCerts.out_nv40_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv40_P2_H1
+/-- info: 'TwinLemmaBCerts.mem_nv40_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv40_P2_H1
+/-- info: 'TwinLemmaBCerts.closed_nv40_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv40_P2_H1
+/-- info: 'TwinLemmaBCerts.arg_nv40_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv40_P2_H1
+/-- info: 'TwinLemmaBCerts.root_nv40_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv40_P2_H1
+/-- info: 'TwinLemmaBCerts.runs_nv40_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv40_P2_H1
+/-- info: 'TwinLemmaBCerts.one_nv40_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv40_P2_H1
+/-- info: 'TwinLemmaBCerts.sep_nv40_P2_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv40_P2_H1
+/-- info: 'TwinLemmaBCerts.sepB_nv40_P2_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv40_P2_H1
+/-- info: 'TwinLemmaBCerts.ctx_nv41' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv41
+/-- info: 'TwinLemmaBCerts.nv41_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv41_oneY
+/-- info: 'TwinLemmaBCerts.nv41_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv41_rej
+/-- info: 'TwinLemmaBCerts.n_nv41_P2_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv41_P2_H1
+/-- info: 'TwinLemmaBCerts.out_nv41_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv41_P2_H1
+/-- info: 'TwinLemmaBCerts.mem_nv41_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv41_P2_H1
+/-- info: 'TwinLemmaBCerts.closed_nv41_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv41_P2_H1
+/-- info: 'TwinLemmaBCerts.arg_nv41_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv41_P2_H1
+/-- info: 'TwinLemmaBCerts.root_nv41_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv41_P2_H1
+/-- info: 'TwinLemmaBCerts.runs_nv41_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv41_P2_H1
+/-- info: 'TwinLemmaBCerts.one_nv41_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv41_P2_H1
+/-- info: 'TwinLemmaBCerts.sep_nv41_P2_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv41_P2_H1
+/-- info: 'TwinLemmaBCerts.sepB_nv41_P2_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv41_P2_H1
+/-- info: 'TwinLemmaBCerts.ctx_nv42' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv42
+/-- info: 'TwinLemmaBCerts.nv42_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv42_oneY
+/-- info: 'TwinLemmaBCerts.nv42_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv42_rej
+/-- info: 'TwinLemmaBCerts.n_nv42_P2_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv42_P2_H1
+/-- info: 'TwinLemmaBCerts.out_nv42_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv42_P2_H1
+/-- info: 'TwinLemmaBCerts.mem_nv42_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv42_P2_H1
+/-- info: 'TwinLemmaBCerts.closed_nv42_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv42_P2_H1
+/-- info: 'TwinLemmaBCerts.arg_nv42_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv42_P2_H1
+/-- info: 'TwinLemmaBCerts.root_nv42_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv42_P2_H1
+/-- info: 'TwinLemmaBCerts.runs_nv42_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv42_P2_H1
+/-- info: 'TwinLemmaBCerts.one_nv42_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv42_P2_H1
+/-- info: 'TwinLemmaBCerts.sep_nv42_P2_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv42_P2_H1
+/-- info: 'TwinLemmaBCerts.sepB_nv42_P2_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv42_P2_H1
+/-- info: 'TwinLemmaBCerts.ctx_nv43' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv43
+/-- info: 'TwinLemmaBCerts.nv43_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv43_oneY
+/-- info: 'TwinLemmaBCerts.nv43_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv43_rej
+/-- info: 'TwinLemmaBCerts.n_nv43_P2_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv43_P2_H2
+/-- info: 'TwinLemmaBCerts.out_nv43_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv43_P2_H2
+/-- info: 'TwinLemmaBCerts.mem_nv43_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv43_P2_H2
+/-- info: 'TwinLemmaBCerts.closed_nv43_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv43_P2_H2
+/-- info: 'TwinLemmaBCerts.arg_nv43_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv43_P2_H2
+/-- info: 'TwinLemmaBCerts.root_nv43_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv43_P2_H2
+/-- info: 'TwinLemmaBCerts.runs_nv43_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv43_P2_H2
+/-- info: 'TwinLemmaBCerts.one_nv43_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv43_P2_H2
+/-- info: 'TwinLemmaBCerts.sep_nv43_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv43_P2_H2
+/-- info: 'TwinLemmaBCerts.sepB_nv43_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv43_P2_H2
+/-- info: 'TwinLemmaBCerts.ctx_nv44' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv44
+/-- info: 'TwinLemmaBCerts.nv44_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv44_oneY
+/-- info: 'TwinLemmaBCerts.nv44_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv44_rej
+/-- info: 'TwinLemmaBCerts.n_nv44_P2_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv44_P2_H2
+/-- info: 'TwinLemmaBCerts.out_nv44_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv44_P2_H2
+/-- info: 'TwinLemmaBCerts.mem_nv44_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv44_P2_H2
+/-- info: 'TwinLemmaBCerts.closed_nv44_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv44_P2_H2
+/-- info: 'TwinLemmaBCerts.arg_nv44_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv44_P2_H2
+/-- info: 'TwinLemmaBCerts.root_nv44_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv44_P2_H2
+/-- info: 'TwinLemmaBCerts.runs_nv44_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv44_P2_H2
+/-- info: 'TwinLemmaBCerts.one_nv44_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv44_P2_H2
+/-- info: 'TwinLemmaBCerts.sep_nv44_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv44_P2_H2
+/-- info: 'TwinLemmaBCerts.sepB_nv44_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv44_P2_H2
+/-- info: 'TwinLemmaBCerts.ctx_nv45' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv45
+/-- info: 'TwinLemmaBCerts.nv45_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv45_oneY
+/-- info: 'TwinLemmaBCerts.nv45_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv45_rej
+/-- info: 'TwinLemmaBCerts.n_nv45_P2_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv45_P2_H2
+/-- info: 'TwinLemmaBCerts.out_nv45_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv45_P2_H2
+/-- info: 'TwinLemmaBCerts.mem_nv45_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv45_P2_H2
+/-- info: 'TwinLemmaBCerts.closed_nv45_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv45_P2_H2
+/-- info: 'TwinLemmaBCerts.arg_nv45_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv45_P2_H2
+/-- info: 'TwinLemmaBCerts.root_nv45_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv45_P2_H2
+/-- info: 'TwinLemmaBCerts.runs_nv45_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv45_P2_H2
+/-- info: 'TwinLemmaBCerts.one_nv45_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv45_P2_H2
+/-- info: 'TwinLemmaBCerts.sep_nv45_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv45_P2_H2
+/-- info: 'TwinLemmaBCerts.sepB_nv45_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv45_P2_H2
+/-- info: 'TwinLemmaBCerts.ctx_nv46' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv46
+/-- info: 'TwinLemmaBCerts.nv46_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv46_oneY
+/-- info: 'TwinLemmaBCerts.nv46_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv46_rej
+/-- info: 'TwinLemmaBCerts.n_nv46_P2_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv46_P2_H2
+/-- info: 'TwinLemmaBCerts.out_nv46_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv46_P2_H2
+/-- info: 'TwinLemmaBCerts.mem_nv46_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv46_P2_H2
+/-- info: 'TwinLemmaBCerts.closed_nv46_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv46_P2_H2
+/-- info: 'TwinLemmaBCerts.arg_nv46_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv46_P2_H2
+/-- info: 'TwinLemmaBCerts.root_nv46_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv46_P2_H2
+/-- info: 'TwinLemmaBCerts.runs_nv46_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv46_P2_H2
+/-- info: 'TwinLemmaBCerts.one_nv46_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv46_P2_H2
+/-- info: 'TwinLemmaBCerts.sep_nv46_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv46_P2_H2
+/-- info: 'TwinLemmaBCerts.sepB_nv46_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv46_P2_H2
+/-- info: 'TwinLemmaBCerts.ctx_nv47' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv47
+/-- info: 'TwinLemmaBCerts.nv47_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv47_oneY
+/-- info: 'TwinLemmaBCerts.nv47_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv47_rej
+/-- info: 'TwinLemmaBCerts.n_nv47_P4_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv47_P4_H2
+/-- info: 'TwinLemmaBCerts.out_nv47_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv47_P4_H2
+/-- info: 'TwinLemmaBCerts.mem_nv47_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv47_P4_H2
+/-- info: 'TwinLemmaBCerts.closed_nv47_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv47_P4_H2
+/-- info: 'TwinLemmaBCerts.arg_nv47_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv47_P4_H2
+/-- info: 'TwinLemmaBCerts.root_nv47_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv47_P4_H2
+/-- info: 'TwinLemmaBCerts.runs_nv47_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv47_P4_H2
+/-- info: 'TwinLemmaBCerts.one_nv47_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv47_P4_H2
+/-- info: 'TwinLemmaBCerts.sep_nv47_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv47_P4_H2
+/-- info: 'TwinLemmaBCerts.sepB_nv47_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv47_P4_H2
+/-- info: 'TwinLemmaBCerts.ctx_nv48' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv48
+/-- info: 'TwinLemmaBCerts.nv48_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv48_oneY
+/-- info: 'TwinLemmaBCerts.nv48_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv48_rej
+/-- info: 'TwinLemmaBCerts.n_nv48_P4_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv48_P4_H2
+/-- info: 'TwinLemmaBCerts.out_nv48_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv48_P4_H2
+/-- info: 'TwinLemmaBCerts.mem_nv48_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv48_P4_H2
+/-- info: 'TwinLemmaBCerts.closed_nv48_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv48_P4_H2
+/-- info: 'TwinLemmaBCerts.arg_nv48_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv48_P4_H2
+/-- info: 'TwinLemmaBCerts.root_nv48_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv48_P4_H2
+/-- info: 'TwinLemmaBCerts.runs_nv48_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv48_P4_H2
+/-- info: 'TwinLemmaBCerts.one_nv48_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv48_P4_H2
+/-- info: 'TwinLemmaBCerts.sep_nv48_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv48_P4_H2
+/-- info: 'TwinLemmaBCerts.sepB_nv48_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv48_P4_H2
+/-- info: 'TwinLemmaBCerts.ctx_nv49' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv49
+/-- info: 'TwinLemmaBCerts.nv49_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv49_oneY
+/-- info: 'TwinLemmaBCerts.nv49_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv49_rej
+/-- info: 'TwinLemmaBCerts.n_nv49_P2_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv49_P2_H1
+/-- info: 'TwinLemmaBCerts.out_nv49_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv49_P2_H1
+/-- info: 'TwinLemmaBCerts.mem_nv49_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv49_P2_H1
+/-- info: 'TwinLemmaBCerts.closed_nv49_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv49_P2_H1
+/-- info: 'TwinLemmaBCerts.arg_nv49_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv49_P2_H1
+/-- info: 'TwinLemmaBCerts.root_nv49_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv49_P2_H1
+/-- info: 'TwinLemmaBCerts.runs_nv49_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv49_P2_H1
+/-- info: 'TwinLemmaBCerts.one_nv49_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv49_P2_H1
+/-- info: 'TwinLemmaBCerts.sep_nv49_P2_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv49_P2_H1
+/-- info: 'TwinLemmaBCerts.sepB_nv49_P2_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv49_P2_H1
+/-- info: 'TwinLemmaBCerts.ctx_nv50' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv50
+/-- info: 'TwinLemmaBCerts.nv50_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv50_oneY
+/-- info: 'TwinLemmaBCerts.nv50_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv50_rej
+/-- info: 'TwinLemmaBCerts.n_nv50_P2_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv50_P2_H1
+/-- info: 'TwinLemmaBCerts.out_nv50_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv50_P2_H1
+/-- info: 'TwinLemmaBCerts.mem_nv50_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv50_P2_H1
+/-- info: 'TwinLemmaBCerts.closed_nv50_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv50_P2_H1
+/-- info: 'TwinLemmaBCerts.arg_nv50_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv50_P2_H1
+/-- info: 'TwinLemmaBCerts.root_nv50_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv50_P2_H1
+/-- info: 'TwinLemmaBCerts.runs_nv50_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv50_P2_H1
+/-- info: 'TwinLemmaBCerts.one_nv50_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv50_P2_H1
+/-- info: 'TwinLemmaBCerts.sep_nv50_P2_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv50_P2_H1
+/-- info: 'TwinLemmaBCerts.sepB_nv50_P2_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv50_P2_H1
+/-- info: 'TwinLemmaBCerts.ctx_nv51' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv51
+/-- info: 'TwinLemmaBCerts.nv51_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv51_oneY
+/-- info: 'TwinLemmaBCerts.nv51_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv51_rej
+/-- info: 'TwinLemmaBCerts.n_nv51_P2_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv51_P2_H2
+/-- info: 'TwinLemmaBCerts.out_nv51_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv51_P2_H2
+/-- info: 'TwinLemmaBCerts.mem_nv51_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv51_P2_H2
+/-- info: 'TwinLemmaBCerts.closed_nv51_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv51_P2_H2
+/-- info: 'TwinLemmaBCerts.arg_nv51_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv51_P2_H2
+/-- info: 'TwinLemmaBCerts.root_nv51_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv51_P2_H2
+/-- info: 'TwinLemmaBCerts.runs_nv51_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv51_P2_H2
+/-- info: 'TwinLemmaBCerts.one_nv51_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv51_P2_H2
+/-- info: 'TwinLemmaBCerts.sep_nv51_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv51_P2_H2
+/-- info: 'TwinLemmaBCerts.sepB_nv51_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv51_P2_H2
+/-- info: 'TwinLemmaBCerts.ctx_nv52' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctx_nv52
+/-- info: 'TwinLemmaBCerts.nv52_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv52_oneY
+/-- info: 'TwinLemmaBCerts.nv52_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.nv52_rej
+/-- info: 'TwinLemmaBCerts.n_nv52_P2_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinLemmaBCerts.n_nv52_P2_H2
+/-- info: 'TwinLemmaBCerts.out_nv52_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.out_nv52_P2_H2
+/-- info: 'TwinLemmaBCerts.mem_nv52_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.mem_nv52_P2_H2
+/-- info: 'TwinLemmaBCerts.closed_nv52_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.closed_nv52_P2_H2
+/-- info: 'TwinLemmaBCerts.arg_nv52_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.arg_nv52_P2_H2
+/-- info: 'TwinLemmaBCerts.root_nv52_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.root_nv52_P2_H2
+/-- info: 'TwinLemmaBCerts.runs_nv52_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.runs_nv52_P2_H2
+/-- info: 'TwinLemmaBCerts.one_nv52_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.one_nv52_P2_H2
+/-- info: 'TwinLemmaBCerts.sep_nv52_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sep_nv52_P2_H2
+/-- info: 'TwinLemmaBCerts.sepB_nv52_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.sepB_nv52_P2_H2
+/-- info: 'TwinLemmaBCerts.ctl_arg_rejected' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctl_arg_rejected
+/-- info: 'TwinLemmaBCerts.ctl_drop_rejected' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaBCerts.ctl_drop_rejected
