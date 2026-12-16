@@ -22,7 +22,7 @@ open TwinObstr (toY)
 open TwinElim.Lit
 
 -- ### `ft6`
-/-- `ft6` = `S y (S (S S S (S S) S S S))` (11 leaves). Task 1 of R73: a C74-failure census term (R72 §2.2); its fillings never build any P1–P4 side (`vac_*`). -/
+/-- `ft6` = `S y (S (S S S (S S) S S S))` (11 leaves). Task 1 of R73: a frozen C74-failure census term (R72 §2.2). For each pinned item the forbidden side never occurs in a reduct of the pure filling (`vac_*`) [kernel]; that no filling builds any P1–P4 side is R73 §2.2 [checked in Python, R73]. -/
 def ft6 : Tm := .app (.app (.S) (.c true)) (.app (.S) (.app (.app (.app (.app (.app (.app (.S) (.S)) (.S)) (.app (.S) (.S))) (.S)) (.S)) (.S)))
 
 def C0_ft6 : GT Nat := a (a s y0) (a s (a (a (a (a (a (a s s) s) (a s s)) s) s) s))
@@ -455,7 +455,7 @@ theorem ft6_sep4 :
   ⟨sep_ft6_P1_H2, sep_ft6_P2_H2, sep_ft6_P3_H2, sep_ft6_P4_H2⟩
 
 -- ### `ft7`
-/-- `ft7` = `S (S S S (S (S S) S) S S) y` (11 leaves). Task 1 of R73: a C74-failure census term (R72 §2.2); its fillings never build any P1–P4 side (`vac_*`). -/
+/-- `ft7` = `S (S S S (S (S S) S) S S) y` (11 leaves). Task 1 of R73: a frozen C74-failure census term (R72 §2.2). For each pinned item the forbidden side never occurs in a reduct of the pure filling (`vac_*`) [kernel]; that no filling builds any P1–P4 side is R73 §2.2 [checked in Python, R73]. -/
 def ft7 : Tm := .app (.app (.S) (.app (.app (.app (.app (.app (.S) (.S)) (.S)) (.app (.app (.S) (.app (.S) (.S))) (.S))) (.S)) (.S))) (.c true)
 
 def C0_ft7 : GT Nat := a (a s (a (a (a (a (a s s) s) (a (a s (a s s)) s)) s) s)) y0
@@ -880,7 +880,7 @@ theorem ft7_sep4 :
   ⟨sep_ft7_P1_H2, sep_ft7_P2_H2, sep_ft7_P3_H2, sep_ft7_P4_H2⟩
 
 -- ### `ft8`
-/-- `ft8` = `S (S S S (S S) S S S) (S y)` (11 leaves). Task 1 of R73: a C74-failure census term (R72 §2.2); its fillings never build any P1–P4 side (`vac_*`). -/
+/-- `ft8` = `S (S S S (S S) S S S) (S y)` (11 leaves). Task 1 of R73: a frozen C74-failure census term (R72 §2.2). For each pinned item the forbidden side never occurs in a reduct of the pure filling (`vac_*`) [kernel]; that no filling builds any P1–P4 side is R73 §2.2 [checked in Python, R73]. -/
 def ft8 : Tm := .app (.app (.S) (.app (.app (.app (.app (.app (.app (.S) (.S)) (.S)) (.app (.S) (.S))) (.S)) (.S)) (.S))) (.app (.S) (.c true))
 
 def C0_ft8 : GT Nat := a (a s (a (a (a (a (a (a s s) s) (a s s)) s) s) s)) (a s y0)
@@ -1313,7 +1313,7 @@ theorem ft8_sep4 :
   ⟨sep_ft8_P1_H2, sep_ft8_P2_H2, sep_ft8_P3_H2, sep_ft8_P4_H2⟩
 
 -- ### `ft9`
-/-- `ft9` = `S y (S (S S) S S S (S (S S)))` (11 leaves). Task 1 of R73: a C74-failure census term (R72 §2.2); its fillings never build any P1–P4 side (`vac_*`). -/
+/-- `ft9` = `S y (S (S S) S S S (S (S S)))` (11 leaves). Task 1 of R73: a frozen C74-failure census term (R72 §2.2). For each pinned item the forbidden side never occurs in a reduct of the pure filling (`vac_*`) [kernel]; that no filling builds any P1–P4 side is R73 §2.2 [checked in Python, R73]. -/
 def ft9 : Tm := .app (.app (.S) (.c true)) (.app (.app (.app (.app (.app (.S) (.app (.S) (.S))) (.S)) (.S)) (.S)) (.app (.S) (.app (.S) (.S))))
 
 def C0_ft9 : GT Nat := a (a s y0) (a (a (a (a (a s (a s s)) s) s) s) (a s (a s s)))
@@ -1656,7 +1656,7 @@ theorem ft9_sep4 :
   ⟨sep_ft9_P1_H2, sep_ft9_P2_H2, sep_ft9_P3_H2, sep_ft9_P4_H2⟩
 
 -- ### `ft11`
-/-- `ft11` = `S (S (S (S S) S (S S)) S S) y` (11 leaves). Task 1 of R73: a C74-failure census term (R72 §2.2); its fillings never build any P1–P4 side (`vac_*`). -/
+/-- `ft11` = `S (S (S (S S) S (S S)) S S) y` (11 leaves). Task 1 of R73: a frozen C74-failure census term (R72 §2.2). For each pinned item the forbidden side never occurs in a reduct of the pure filling (`vac_*`) [kernel]; that no filling builds any P1–P4 side is R73 §2.2 [checked in Python, R73]. -/
 def ft11 : Tm := .app (.app (.S) (.app (.app (.app (.S) (.app (.app (.app (.S) (.app (.S) (.S))) (.S)) (.app (.S) (.S)))) (.S)) (.S))) (.c true)
 
 def C0_ft11 : GT Nat := a (a s (a (a (a s (a (a (a s (a s s)) s) (a s s))) s) s)) y0
@@ -2057,7 +2057,7 @@ theorem ft11_sep4 :
   ⟨sep_ft11_P1_H2, sep_ft11_P2_H2, sep_ft11_P3_H2, sep_ft11_P4_H2⟩
 
 -- ### `ft12`
-/-- `ft12` = `S (S (S S) S S S (S S S y))` (11 leaves). Task 1 of R73: a C74-failure census term (R72 §2.2); its fillings never build any P1–P4 side (`vac_*`). -/
+/-- `ft12` = `S (S (S S) S S S (S S S y))` (11 leaves). Task 1 of R73: a non-frozen C74-failure census term (R72 §2.2). For each pinned item the forbidden side never occurs in a reduct of the pure filling (`vac_*`) [kernel]; that no filling builds any P1–P4 side is R73 §2.2 [checked in Python, R73]. -/
 def ft12 : Tm := .app (.S) (.app (.app (.app (.app (.app (.S) (.app (.S) (.S))) (.S)) (.S)) (.S)) (.app (.app (.app (.S) (.S)) (.S)) (.c true)))
 
 def C0_ft12 : GT Nat := a s (a (a (a (a (a s (a s s)) s) s) s) (a (a (a s s) s) y0))
@@ -2379,7 +2379,7 @@ theorem ft12_sep4 :
   ⟨sep_ft12_P1_H2, sep_ft12_P2_H2, sep_ft12_P3_H2, sep_ft12_P4_H1⟩
 
 -- ### `ft13`
-/-- `ft13` = `S (S (S (S (S S))) S S S S) y` (11 leaves). Task 1 of R73: a C74-failure census term (R72 §2.2); its fillings never build any P1–P4 side (`vac_*`). -/
+/-- `ft13` = `S (S (S (S (S S))) S S S S) y` (11 leaves). Task 1 of R73: a frozen C74-failure census term (R72 §2.2). For each pinned item the forbidden side never occurs in a reduct of the pure filling (`vac_*`) [kernel]; that no filling builds any P1–P4 side is R73 §2.2 [checked in Python, R73]. -/
 def ft13 : Tm := .app (.app (.S) (.app (.app (.app (.app (.app (.S) (.app (.S) (.app (.S) (.app (.S) (.S))))) (.S)) (.S)) (.S)) (.S))) (.c true)
 
 def C0_ft13 : GT Nat := a (a s (a (a (a (a (a s (a s (a s (a s s)))) s) s) s) s)) y0

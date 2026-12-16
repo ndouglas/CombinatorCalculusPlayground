@@ -18,7 +18,9 @@
 -- * **Corollary B1** (`corB1`, `corB1_nest`): `H₁ ⇔` no `R_y`-reduct `v` of `C[y]` has `Π(τ¹)` in `v[y := τ²]`; with
 --   non-nesting, `⇔` no `R_y`-reduct of `C[y]` has `τ¹` unapplied. **TF** (`TF`, `tf_iff_pi`): `TF_s ⇔` no S-reduct of
 --   `C[y]` matches `Π(τ_s)`; `H₁ ⇒ TF₁` (`tf_of_h1`: TF is the y-rule-free half). **Proposition F\***
---   (`propFStar`): a frozen context (`y` never applied in an S-reduct of `C[y]`) with `TF₁` has `H₁`.
+--   (`propFStar`): a frozen context (`y` never applied in an S-reduct of `C[y]`) with non-nesting sides and `TF₁` has
+--   `H₁`; non-nesting holds at P1–P4 (`nn_P1`–`nn_P4`). R73's y-free form of B1 (Π(τ¹) matched in the `R_y`-reduct
+--   itself, with the `τ² c` case) is not formalised: `corB1` evaluates Π in `v[y := τ²]`.
 import CombinatorCalculusPlayground.Universality.TwinPStar
 
 set_option autoImplicit false
@@ -812,6 +814,23 @@ def sepOK (τ τ' : Tm) : Bool := (preStar τ).all fun u => !gsubB τ' u && !gsu
 
 /-- **the §1.2 subterm checks hold for all eight sides** [kernel]. -/
 theorem sepOK_pairs : pairs.all (fun p => sepOK p.1 p.2 && sepOK p.2 p.1) = true := by decide +kernel
+
+/-- **non-nesting at P1** [kernel]: neither side is a subterm of the other (the hypothesis of `corB1_nest`,
+`propFStar`). -/
+theorem nn_P1 : ¬ GSub (ofT twin₁) (ofT twin₂) ∧ ¬ GSub (ofT twin₂) (ofT twin₁) := by
+  constructor <;> intro h <;> have := gsubB_iff.mpr h <;> revert this <;> decide +kernel
+
+/-- **non-nesting at P2** [kernel]. -/
+theorem nn_P2 : ¬ GSub (ofT twinP2₁) (ofT twinP2₂) ∧ ¬ GSub (ofT twinP2₂) (ofT twinP2₁) := by
+  constructor <;> intro h <;> have := gsubB_iff.mpr h <;> revert this <;> decide +kernel
+
+/-- **non-nesting at P3** [kernel]. -/
+theorem nn_P3 : ¬ GSub (ofT twinP3₁) (ofT twinP3₂) ∧ ¬ GSub (ofT twinP3₂) (ofT twinP3₁) := by
+  constructor <;> intro h <;> have := gsubB_iff.mpr h <;> revert this <;> decide +kernel
+
+/-- **non-nesting at P4** [kernel]. -/
+theorem nn_P4 : ¬ GSub (ofT twinP4₁) (ofT twinP4₂) ∧ ¬ GSub (ofT twinP4₂) (ofT twinP4₁) := by
+  constructor <;> intro h <;> have := gsubB_iff.mpr h <;> revert this <;> decide +kernel
 
 -- ## 8. Control: Lemma B (b) on a term without the side
 

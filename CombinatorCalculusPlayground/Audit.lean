@@ -14299,6 +14299,14 @@ theorem Stage530.t3_link : TwinInvDeferCerts.t3 = TwinInvCerts.t3 := rfl
 #guard_msgs in #print axioms TwinLemmaB.upre_iff_upreB
 /-- info: 'TwinLemmaB.ctl_lemmaB_b' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinLemmaB.ctl_lemmaB_b
+/-- info: 'TwinLemmaB.nn_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaB.nn_P1
+/-- info: 'TwinLemmaB.nn_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaB.nn_P2
+/-- info: 'TwinLemmaB.nn_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaB.nn_P3
+/-- info: 'TwinLemmaB.nn_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinLemmaB.nn_P4
 /-- info: 'TwinLemmaBCerts.ctx_ft1' does not depend on any axioms -/
 #guard_msgs in #print axioms TwinLemmaBCerts.ctx_ft1
 /-- info: 'TwinLemmaBCerts.ft1_oneY' does not depend on any axioms -/

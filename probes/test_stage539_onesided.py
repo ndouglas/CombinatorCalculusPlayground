@@ -1,7 +1,7 @@
 # Stage 539 tests: R73's one-sided certificates pinned in TwinLemmaBCerts<k>.lean; Lemma B / Pre* / L₀ / Corollary B1
 # in TwinLemmaB.lean. Data: the committed fixture probes/stage539_onesided_fixture.json (selected from R73's
 # untracked fixtures). Checked here: the fixture holds 64 of the 68 Task 1 items (the 4 left out are the K = 2
-# 35,700-transition certificates of one term) and the 52 headline instances; every certificate passes the Stage 537
+# certificates of `ft10`, 35,694–35,696 transitions) and the 52 headline instances; every certificate passes the Stage 537
 # one-sided check, the Task 1 ones vacuous and the headline ones with exactly one run state of the forbidden side;
 # the controls are rejected; P(τ) of the eight sides computed in Python matches the Lean statement; Lemma B (b) and
 # L₀ hold on small random instances; the Lean files on disk are what the emitter writes; every theorem is pinned in

@@ -22,7 +22,7 @@ open TwinObstr (toY)
 open TwinElim.Lit
 
 -- ### `ft14`
-/-- `ft14` = `S y (S (S (S S) S S S) S S)` (11 leaves). Task 1 of R73: a C74-failure census term (R72 §2.2); its fillings never build any P1–P4 side (`vac_*`). -/
+/-- `ft14` = `S y (S (S (S S) S S S) S S)` (11 leaves). Task 1 of R73: a frozen C74-failure census term (R72 §2.2). For each pinned item the forbidden side never occurs in a reduct of the pure filling (`vac_*`) [kernel]; that no filling builds any P1–P4 side is R73 §2.2 [checked in Python, R73]. -/
 def ft14 : Tm := .app (.app (.S) (.c true)) (.app (.app (.app (.S) (.app (.app (.app (.app (.S) (.app (.S) (.S))) (.S)) (.S)) (.S))) (.S)) (.S))
 
 def C0_ft14 : GT Nat := a (a s y0) (a (a (a s (a (a (a (a s (a s s)) s) s) s)) s) s)
@@ -548,7 +548,7 @@ theorem ft14_sep4 :
   ⟨sep_ft14_P1_H2, sep_ft14_P2_H2, sep_ft14_P3_H2, sep_ft14_P4_H2⟩
 
 -- ### `ft15`
-/-- `ft15` = `S (S (S S (S (S S)) S S S)) y` (11 leaves). Task 1 of R73: a C74-failure census term (R72 §2.2); its fillings never build any P1–P4 side (`vac_*`). -/
+/-- `ft15` = `S (S (S S (S (S S)) S S S)) y` (11 leaves). Task 1 of R73: a frozen C74-failure census term (R72 §2.2). For each pinned item the forbidden side never occurs in a reduct of the pure filling (`vac_*`) [kernel]; that no filling builds any P1–P4 side is R73 §2.2 [checked in Python, R73]. -/
 def ft15 : Tm := .app (.app (.S) (.app (.S) (.app (.app (.app (.app (.app (.S) (.S)) (.app (.S) (.app (.S) (.S)))) (.S)) (.S)) (.S)))) (.c true)
 
 def C0_ft15 : GT Nat := a (a s (a s (a (a (a (a (a s s) (a s (a s s))) s) s) s))) y0
@@ -812,7 +812,7 @@ theorem ft15_sep4 :
   ⟨sep_ft15_P1_H2, sep_ft15_P2_H2, sep_ft15_P3_H2, sep_ft15_P4_H2⟩
 
 -- ### `ft16`
-/-- `ft16` = `S (S (S S S (S S) S S S)) y` (11 leaves). Task 1 of R73: a C74-failure census term (R72 §2.2); its fillings never build any P1–P4 side (`vac_*`). -/
+/-- `ft16` = `S (S (S S S (S S) S S S)) y` (11 leaves). Task 1 of R73: a frozen C74-failure census term (R72 §2.2). For each pinned item the forbidden side never occurs in a reduct of the pure filling (`vac_*`) [kernel]; that no filling builds any P1–P4 side is R73 §2.2 [checked in Python, R73]. -/
 def ft16 : Tm := .app (.app (.S) (.app (.S) (.app (.app (.app (.app (.app (.app (.S) (.S)) (.S)) (.app (.S) (.S))) (.S)) (.S)) (.S)))) (.c true)
 
 def C0_ft16 : GT Nat := a (a s (a s (a (a (a (a (a (a s s) s) (a s s)) s) s) s))) y0
@@ -1245,7 +1245,7 @@ theorem ft16_sep4 :
   ⟨sep_ft16_P1_H2, sep_ft16_P2_H2, sep_ft16_P3_H2, sep_ft16_P4_H2⟩
 
 -- ### `ft17`
-/-- `ft17` = `S (S (S (S S) S S S S S)) y` (11 leaves). Task 1 of R73: a C74-failure census term (R72 §2.2); its fillings never build any P1–P4 side (`vac_*`). -/
+/-- `ft17` = `S (S (S (S S) S S S S S)) y` (11 leaves). Task 1 of R73: a frozen C74-failure census term (R72 §2.2). For each pinned item the forbidden side never occurs in a reduct of the pure filling (`vac_*`) [kernel]; that no filling builds any P1–P4 side is R73 §2.2 [checked in Python, R73]. -/
 def ft17 : Tm := .app (.app (.S) (.app (.S) (.app (.app (.app (.app (.app (.app (.S) (.app (.S) (.S))) (.S)) (.S)) (.S)) (.S)) (.S)))) (.c true)
 
 def C0_ft17 : GT Nat := a (a s (a s (a (a (a (a (a (a s (a s s)) s) s) s) s) s))) y0
@@ -1674,7 +1674,7 @@ theorem ft17_sep4 :
   ⟨sep_ft17_P1_H2, sep_ft17_P2_H2, sep_ft17_P3_H2, sep_ft17_P4_H2⟩
 
 -- ### `nv1`
-/-- `nv1` = `S (S (S S) (S S (S S))) (S (S S S) (S S)) y` (15 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv1` = `S (S (S S) (S S (S S))) (S (S S S) (S S)) y` (15 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv1 : Tm := .app (.app (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.app (.app (.S) (.S)) (.app (.S) (.S))))) (.app (.app (.S) (.app (.app (.S) (.S)) (.S))) (.app (.S) (.S)))) (.c true)
 
 def C0_nv1 : GT Nat := a (a (a s (a (a s (a s s)) (a (a s s) (a s s)))) (a (a s (a (a s s) s)) (a s s))) y0
@@ -1757,7 +1757,7 @@ theorem sepB_nv1_P3_H2 : ¬ Joinable (fill (C45.back nv1) twinP3₁) (fill (C45.
   exact sep_nv1_P3_H2
 
 -- ### `nv2`
-/-- `nv2` = `S (S (S S) (S S (S S))) (S (S S S) (S S)) y (S S)` (17 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv2` = `S (S (S S) (S S (S S))) (S (S S S) (S S)) y (S S)` (17 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv2 : Tm := .app (.app (.app (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.app (.app (.S) (.S)) (.app (.S) (.S))))) (.app (.app (.S) (.app (.app (.S) (.S)) (.S))) (.app (.S) (.S)))) (.c true)) (.app (.S) (.S))
 
 def C0_nv2 : GT Nat := a (a (a (a s (a (a s (a s s)) (a (a s s) (a s s)))) (a (a s (a (a s s) s)) (a s s))) y0) (a s s)
@@ -1841,7 +1841,7 @@ theorem sepB_nv2_P3_H2 : ¬ Joinable (fill (C45.back nv2) twinP3₁) (fill (C45.
   exact sep_nv2_P3_H2
 
 -- ### `nv3`
-/-- `nv3` = `S (S (S S) (S S (S S))) (S (S S S) (S S)) y S` (16 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv3` = `S (S (S S) (S S (S S))) (S (S S S) (S S)) y S` (16 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv3 : Tm := .app (.app (.app (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.app (.app (.S) (.S)) (.app (.S) (.S))))) (.app (.app (.S) (.app (.app (.S) (.S)) (.S))) (.app (.S) (.S)))) (.c true)) (.S)
 
 def C0_nv3 : GT Nat := a (a (a (a s (a (a s (a s s)) (a (a s s) (a s s)))) (a (a s (a (a s s) s)) (a s s))) y0) s
@@ -1925,7 +1925,7 @@ theorem sepB_nv3_P3_H2 : ¬ Joinable (fill (C45.back nv3) twinP3₁) (fill (C45.
   exact sep_nv3_P3_H2
 
 -- ### `nv4`
-/-- `nv4` = `S S (S (S (S S) (S S (S S))) (S (S S S) (S S)) y)` (17 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv4` = `S S (S (S (S S) (S S (S S))) (S (S S S) (S S)) y)` (17 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv4 : Tm := .app (.app (.S) (.S)) (.app (.app (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.app (.app (.S) (.S)) (.app (.S) (.S))))) (.app (.app (.S) (.app (.app (.S) (.S)) (.S))) (.app (.S) (.S)))) (.c true))
 
 def C0_nv4 : GT Nat := a (a s s) (a (a (a s (a (a s (a s s)) (a (a s s) (a s s)))) (a (a s (a (a s s) s)) (a s s))) y0)
@@ -2008,7 +2008,7 @@ theorem sepB_nv4_P3_H2 : ¬ Joinable (fill (C45.back nv4) twinP3₁) (fill (C45.
   exact sep_nv4_P3_H2
 
 -- ### `nv5`
-/-- `nv5` = `S (S (S (S S) (S S (S S))) (S (S S S) (S S)) y)` (16 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv5` = `S (S (S (S S) (S S (S S))) (S (S S S) (S S)) y)` (16 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv5 : Tm := .app (.S) (.app (.app (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.app (.app (.S) (.S)) (.app (.S) (.S))))) (.app (.app (.S) (.app (.app (.S) (.S)) (.S))) (.app (.S) (.S)))) (.c true))
 
 def C0_nv5 : GT Nat := a s (a (a (a s (a (a s (a s s)) (a (a s s) (a s s)))) (a (a s (a (a s s) s)) (a s s))) y0)
@@ -2091,7 +2091,7 @@ theorem sepB_nv5_P3_H2 : ¬ Joinable (fill (C45.back nv5) twinP3₁) (fill (C45.
   exact sep_nv5_P3_H2
 
 -- ### `nv6`
-/-- `nv6` = `S (S (S (S (S S) (S S (S S))) (S (S S S) (S S)) y))` (17 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv6` = `S (S (S (S (S S) (S S (S S))) (S (S S S) (S S)) y))` (17 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv6 : Tm := .app (.S) (.app (.S) (.app (.app (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.app (.app (.S) (.S)) (.app (.S) (.S))))) (.app (.app (.S) (.app (.app (.S) (.S)) (.S))) (.app (.S) (.S)))) (.c true)))
 
 def C0_nv6 : GT Nat := a s (a s (a (a (a s (a (a s (a s s)) (a (a s s) (a s s)))) (a (a s (a (a s s) s)) (a s s))) y0))
@@ -2175,7 +2175,7 @@ theorem sepB_nv6_P3_H2 : ¬ Joinable (fill (C45.back nv6) twinP3₁) (fill (C45.
   exact sep_nv6_P3_H2
 
 -- ### `nv7`
-/-- `nv7` = `S (S (S S) (S S)) (S S (S S)) y` (11 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv7` = `S (S (S S) (S S)) (S S (S S)) y` (11 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv7 : Tm := .app (.app (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.app (.S) (.S)))) (.app (.app (.S) (.S)) (.app (.S) (.S)))) (.c true)
 
 def C0_nv7 : GT Nat := a (a (a s (a (a s (a s s)) (a s s))) (a (a s s) (a s s))) y0
@@ -2254,7 +2254,7 @@ theorem sepB_nv7_P3_H1 : ¬ Joinable (fill (C45.back nv7) twinP3₁) (fill (C45.
   exact sep_nv7_P3_H1
 
 -- ### `nv8`
-/-- `nv8` = `S (S (S S) (S S)) (S S (S S)) y (S S)` (13 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv8` = `S (S (S S) (S S)) (S S (S S)) y (S S)` (13 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv8 : Tm := .app (.app (.app (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.app (.S) (.S)))) (.app (.app (.S) (.S)) (.app (.S) (.S)))) (.c true)) (.app (.S) (.S))
 
 def C0_nv8 : GT Nat := a (a (a (a s (a (a s (a s s)) (a s s))) (a (a s s) (a s s))) y0) (a s s)
@@ -2334,7 +2334,7 @@ theorem sepB_nv8_P3_H1 : ¬ Joinable (fill (C45.back nv8) twinP3₁) (fill (C45.
   exact sep_nv8_P3_H1
 
 -- ### `nv9`
-/-- `nv9` = `S (S (S S) (S S)) (S S (S S)) y S` (12 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv9` = `S (S (S S) (S S)) (S S (S S)) y S` (12 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv9 : Tm := .app (.app (.app (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.app (.S) (.S)))) (.app (.app (.S) (.S)) (.app (.S) (.S)))) (.c true)) (.S)
 
 def C0_nv9 : GT Nat := a (a (a (a s (a (a s (a s s)) (a s s))) (a (a s s) (a s s))) y0) s
@@ -2414,7 +2414,7 @@ theorem sepB_nv9_P3_H1 : ¬ Joinable (fill (C45.back nv9) twinP3₁) (fill (C45.
   exact sep_nv9_P3_H1
 
 -- ### `nv10`
-/-- `nv10` = `S S (S (S (S S) (S S)) (S S (S S)) y)` (13 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv10` = `S S (S (S (S S) (S S)) (S S (S S)) y)` (13 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv10 : Tm := .app (.app (.S) (.S)) (.app (.app (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.app (.S) (.S)))) (.app (.app (.S) (.S)) (.app (.S) (.S)))) (.c true))
 
 def C0_nv10 : GT Nat := a (a s s) (a (a (a s (a (a s (a s s)) (a s s))) (a (a s s) (a s s))) y0)
@@ -2493,7 +2493,7 @@ theorem sepB_nv10_P3_H1 : ¬ Joinable (fill (C45.back nv10) twinP3₁) (fill (C4
   exact sep_nv10_P3_H1
 
 -- ### `nv11`
-/-- `nv11` = `S (S (S (S S) (S S)) (S S (S S)) y)` (12 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv11` = `S (S (S (S S) (S S)) (S S (S S)) y)` (12 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv11 : Tm := .app (.S) (.app (.app (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.app (.S) (.S)))) (.app (.app (.S) (.S)) (.app (.S) (.S)))) (.c true))
 
 def C0_nv11 : GT Nat := a s (a (a (a s (a (a s (a s s)) (a s s))) (a (a s s) (a s s))) y0)
@@ -2572,7 +2572,7 @@ theorem sepB_nv11_P3_H1 : ¬ Joinable (fill (C45.back nv11) twinP3₁) (fill (C4
   exact sep_nv11_P3_H1
 
 -- ### `nv12`
-/-- `nv12` = `S (S (S (S (S S) (S S)) (S S (S S)) y))` (13 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv12` = `S (S (S (S (S S) (S S)) (S S (S S)) y))` (13 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv12 : Tm := .app (.S) (.app (.S) (.app (.app (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.app (.S) (.S)))) (.app (.app (.S) (.S)) (.app (.S) (.S)))) (.c true)))
 
 def C0_nv12 : GT Nat := a s (a s (a (a (a s (a (a s (a s s)) (a s s))) (a (a s s) (a s s))) y0))
@@ -2652,7 +2652,7 @@ theorem sepB_nv12_P3_H1 : ¬ Joinable (fill (C45.back nv12) twinP3₁) (fill (C4
   exact sep_nv12_P3_H1
 
 -- ### `nv13`
-/-- `nv13` = `S (S S (S S S)) (S (S S S) S) y` (12 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv13` = `S (S S (S S S)) (S (S S S) S) y` (12 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv13 : Tm := .app (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.app (.S) (.S)) (.S)))) (.app (.app (.S) (.app (.app (.S) (.S)) (.S))) (.S))) (.c true)
 
 def C0_nv13 : GT Nat := a (a (a s (a (a s s) (a (a s s) s))) (a (a s (a (a s s) s)) s)) y0
@@ -2748,7 +2748,7 @@ theorem sepB_nv13_P1_H2 : ¬ Joinable (fill (C45.back nv13) twin₁) (fill (C45.
   exact sep_nv13_P1_H2
 
 -- ### `nv14`
-/-- `nv14` = `S (S S (S S S)) (S (S S S) S) y (S S)` (14 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv14` = `S (S S (S S S)) (S (S S S) S) y (S S)` (14 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv14 : Tm := .app (.app (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.app (.S) (.S)) (.S)))) (.app (.app (.S) (.app (.app (.S) (.S)) (.S))) (.S))) (.c true)) (.app (.S) (.S))
 
 def C0_nv14 : GT Nat := a (a (a (a s (a (a s s) (a (a s s) s))) (a (a s (a (a s s) s)) s)) y0) (a s s)
@@ -2845,7 +2845,7 @@ theorem sepB_nv14_P1_H2 : ¬ Joinable (fill (C45.back nv14) twin₁) (fill (C45.
   exact sep_nv14_P1_H2
 
 -- ### `nv15`
-/-- `nv15` = `S (S S (S S S)) (S (S S S) S) y S` (13 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv15` = `S (S S (S S S)) (S (S S S) S) y S` (13 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv15 : Tm := .app (.app (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.app (.S) (.S)) (.S)))) (.app (.app (.S) (.app (.app (.S) (.S)) (.S))) (.S))) (.c true)) (.S)
 
 def C0_nv15 : GT Nat := a (a (a (a s (a (a s s) (a (a s s) s))) (a (a s (a (a s s) s)) s)) y0) s
@@ -2942,7 +2942,7 @@ theorem sepB_nv15_P1_H2 : ¬ Joinable (fill (C45.back nv15) twin₁) (fill (C45.
   exact sep_nv15_P1_H2
 
 -- ### `nv16`
-/-- `nv16` = `S S (S (S S (S S S)) (S (S S S) S) y)` (14 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv16` = `S S (S (S S (S S S)) (S (S S S) S) y)` (14 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv16 : Tm := .app (.app (.S) (.S)) (.app (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.app (.S) (.S)) (.S)))) (.app (.app (.S) (.app (.app (.S) (.S)) (.S))) (.S))) (.c true))
 
 def C0_nv16 : GT Nat := a (a s s) (a (a (a s (a (a s s) (a (a s s) s))) (a (a s (a (a s s) s)) s)) y0)
@@ -3038,7 +3038,7 @@ theorem sepB_nv16_P1_H2 : ¬ Joinable (fill (C45.back nv16) twin₁) (fill (C45.
   exact sep_nv16_P1_H2
 
 -- ### `nv17`
-/-- `nv17` = `S (S (S (S S (S S S)) (S (S S S) S) y))` (14 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv17` = `S (S (S (S S (S S S)) (S (S S S) S) y))` (14 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv17 : Tm := .app (.S) (.app (.S) (.app (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.app (.S) (.S)) (.S)))) (.app (.app (.S) (.app (.app (.S) (.S)) (.S))) (.S))) (.c true)))
 
 def C0_nv17 : GT Nat := a s (a s (a (a (a s (a (a s s) (a (a s s) s))) (a (a s (a (a s s) s)) s)) y0))
@@ -3134,7 +3134,7 @@ theorem sepB_nv17_P1_H2 : ¬ Joinable (fill (C45.back nv17) twin₁) (fill (C45.
   exact sep_nv17_P1_H2
 
 -- ### `nv18`
-/-- `nv18` = `S (S (S S (S S S)) (S (S S S) S) y)` (13 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv18` = `S (S (S S (S S S)) (S (S S S) S) y)` (13 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv18 : Tm := .app (.S) (.app (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.app (.S) (.S)) (.S)))) (.app (.app (.S) (.app (.app (.S) (.S)) (.S))) (.S))) (.c true))
 
 def C0_nv18 : GT Nat := a s (a (a (a s (a (a s s) (a (a s s) s))) (a (a s (a (a s s) s)) s)) y0)
@@ -3230,7 +3230,7 @@ theorem sepB_nv18_P1_H2 : ¬ Joinable (fill (C45.back nv18) twin₁) (fill (C45.
   exact sep_nv18_P1_H2
 
 -- ### `nv19`
-/-- `nv19` = `S (S (S S) S) (S S S) y` (9 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv19` = `S (S (S S) S) (S S S) y` (9 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv19 : Tm := .app (.app (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.S))) (.app (.app (.S) (.S)) (.S))) (.c true)
 
 def C0_nv19 : GT Nat := a (a (a s (a (a s (a s s)) s)) (a (a s s) s)) y0
@@ -3313,7 +3313,7 @@ theorem sepB_nv19_P1_H1 : ¬ Joinable (fill (C45.back nv19) twin₁) (fill (C45.
   exact sep_nv19_P1_H1
 
 -- ### `nv20`
-/-- `nv20` = `S (S (S S) S) (S S S) y (S S)` (11 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv20` = `S (S (S S) S) (S S S) y (S S)` (11 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv20 : Tm := .app (.app (.app (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.S))) (.app (.app (.S) (.S)) (.S))) (.c true)) (.app (.S) (.S))
 
 def C0_nv20 : GT Nat := a (a (a (a s (a (a s (a s s)) s)) (a (a s s) s)) y0) (a s s)
@@ -3397,7 +3397,7 @@ theorem sepB_nv20_P1_H1 : ¬ Joinable (fill (C45.back nv20) twin₁) (fill (C45.
   exact sep_nv20_P1_H1
 
 -- ### `nv21`
-/-- `nv21` = `S (S (S S) S) (S S S) y S` (10 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv21` = `S (S (S S) S) (S S S) y S` (10 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv21 : Tm := .app (.app (.app (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.S))) (.app (.app (.S) (.S)) (.S))) (.c true)) (.S)
 
 def C0_nv21 : GT Nat := a (a (a (a s (a (a s (a s s)) s)) (a (a s s) s)) y0) s
@@ -3481,7 +3481,7 @@ theorem sepB_nv21_P1_H1 : ¬ Joinable (fill (C45.back nv21) twin₁) (fill (C45.
   exact sep_nv21_P1_H1
 
 -- ### `nv22`
-/-- `nv22` = `S S (S (S (S S) S) (S S S) y)` (11 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv22` = `S S (S (S (S S) S) (S S S) y)` (11 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv22 : Tm := .app (.app (.S) (.S)) (.app (.app (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.S))) (.app (.app (.S) (.S)) (.S))) (.c true))
 
 def C0_nv22 : GT Nat := a (a s s) (a (a (a s (a (a s (a s s)) s)) (a (a s s) s)) y0)
@@ -3564,7 +3564,7 @@ theorem sepB_nv22_P1_H1 : ¬ Joinable (fill (C45.back nv22) twin₁) (fill (C45.
   exact sep_nv22_P1_H1
 
 -- ### `nv23`
-/-- `nv23` = `S (S (S (S (S S) S) (S S S) y))` (11 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv23` = `S (S (S (S (S S) S) (S S S) y))` (11 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv23 : Tm := .app (.S) (.app (.S) (.app (.app (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.S))) (.app (.app (.S) (.S)) (.S))) (.c true)))
 
 def C0_nv23 : GT Nat := a s (a s (a (a (a s (a (a s (a s s)) s)) (a (a s s) s)) y0))
@@ -3647,7 +3647,7 @@ theorem sepB_nv23_P1_H1 : ¬ Joinable (fill (C45.back nv23) twin₁) (fill (C45.
   exact sep_nv23_P1_H1
 
 -- ### `nv24`
-/-- `nv24` = `S (S (S (S S) S) (S S S) y)` (10 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv24` = `S (S (S (S S) S) (S S S) y)` (10 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv24 : Tm := .app (.S) (.app (.app (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.S))) (.app (.app (.S) (.S)) (.S))) (.c true))
 
 def C0_nv24 : GT Nat := a s (a (a (a s (a (a s (a s s)) s)) (a (a s s) s)) y0)
@@ -3730,7 +3730,7 @@ theorem sepB_nv24_P1_H1 : ¬ Joinable (fill (C45.back nv24) twin₁) (fill (C45.
   exact sep_nv24_P1_H1
 
 -- ### `nv25`
-/-- `nv25` = `S (S (S (S S)) S) (S (S S) S) y` (11 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv25` = `S (S (S (S S)) S) (S (S S) S) y` (11 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv25 : Tm := .app (.app (.app (.S) (.app (.app (.S) (.app (.S) (.app (.S) (.S)))) (.S))) (.app (.app (.S) (.app (.S) (.S))) (.S))) (.c true)
 
 def C0_nv25 : GT Nat := a (a (a s (a (a s (a s (a s s))) s)) (a (a s (a s s)) s)) y0
@@ -3825,7 +3825,7 @@ theorem sepB_nv25_P4_H1 : ¬ Joinable (fill (C45.back nv25) twinP4₁) (fill (C4
   exact sep_nv25_P4_H1
 
 -- ### `nv26`
-/-- `nv26` = `S (S (S (S S)) S) (S (S S) S) y (S S)` (13 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv26` = `S (S (S (S S)) S) (S (S S) S) y (S S)` (13 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv26 : Tm := .app (.app (.app (.app (.S) (.app (.app (.S) (.app (.S) (.app (.S) (.S)))) (.S))) (.app (.app (.S) (.app (.S) (.S))) (.S))) (.c true)) (.app (.S) (.S))
 
 def C0_nv26 : GT Nat := a (a (a (a s (a (a s (a s (a s s))) s)) (a (a s (a s s)) s)) y0) (a s s)
@@ -3921,7 +3921,7 @@ theorem sepB_nv26_P4_H1 : ¬ Joinable (fill (C45.back nv26) twinP4₁) (fill (C4
   exact sep_nv26_P4_H1
 
 -- ### `nv27`
-/-- `nv27` = `S (S (S (S S)) S) (S (S S) S) y S` (12 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv27` = `S (S (S (S S)) S) (S (S S) S) y S` (12 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv27 : Tm := .app (.app (.app (.app (.S) (.app (.app (.S) (.app (.S) (.app (.S) (.S)))) (.S))) (.app (.app (.S) (.app (.S) (.S))) (.S))) (.c true)) (.S)
 
 def C0_nv27 : GT Nat := a (a (a (a s (a (a s (a s (a s s))) s)) (a (a s (a s s)) s)) y0) s
@@ -4017,7 +4017,7 @@ theorem sepB_nv27_P4_H1 : ¬ Joinable (fill (C45.back nv27) twinP4₁) (fill (C4
   exact sep_nv27_P4_H1
 
 -- ### `nv28`
-/-- `nv28` = `S (S S (S S S)) (S (S S S) S) (S y S)` (14 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv28` = `S (S S (S S S)) (S (S S S) S) (S y S)` (14 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv28 : Tm := .app (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.app (.S) (.S)) (.S)))) (.app (.app (.S) (.app (.app (.S) (.S)) (.S))) (.S))) (.app (.app (.S) (.c true)) (.S))
 
 def C0_nv28 : GT Nat := a (a (a s (a (a s s) (a (a s s) s))) (a (a s (a (a s s) s)) s)) (a (a s y0) s)
@@ -4109,7 +4109,7 @@ theorem sepB_nv28_P1_H2 : ¬ Joinable (fill (C45.back nv28) twin₁) (fill (C45.
   exact sep_nv28_P1_H2
 
 -- ### `nv29`
-/-- `nv29` = `S S (S (S (S (S S)) S) (S (S S) S) y)` (13 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv29` = `S S (S (S (S (S S)) S) (S (S S) S) y)` (13 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv29 : Tm := .app (.app (.S) (.S)) (.app (.app (.app (.S) (.app (.app (.S) (.app (.S) (.app (.S) (.S)))) (.S))) (.app (.app (.S) (.app (.S) (.S))) (.S))) (.c true))
 
 def C0_nv29 : GT Nat := a (a s s) (a (a (a s (a (a s (a s (a s s))) s)) (a (a s (a s s)) s)) y0)
@@ -4204,7 +4204,7 @@ theorem sepB_nv29_P4_H1 : ¬ Joinable (fill (C45.back nv29) twinP4₁) (fill (C4
   exact sep_nv29_P4_H1
 
 -- ### `nv30`
-/-- `nv30` = `S (S (S S) S) (S S S) (S y S)` (11 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv30` = `S (S (S S) S) (S S S) (S y S)` (11 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv30 : Tm := .app (.app (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.S))) (.app (.app (.S) (.S)) (.S))) (.app (.app (.S) (.c true)) (.S))
 
 def C0_nv30 : GT Nat := a (a (a s (a (a s (a s s)) s)) (a (a s s) s)) (a (a s y0) s)
@@ -4288,7 +4288,7 @@ theorem sepB_nv30_P1_H1 : ¬ Joinable (fill (C45.back nv30) twin₁) (fill (C45.
   exact sep_nv30_P1_H1
 
 -- ### `nv31`
-/-- `nv31` = `S (S (S S (S S)) S) (S (S (S S S)) S) (S y S)` (16 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv31` = `S (S (S S (S S)) S) (S (S (S S S)) S) (S y S)` (16 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv31 : Tm := .app (.app (.app (.S) (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.S) (.S)))) (.S))) (.app (.app (.S) (.app (.S) (.app (.app (.S) (.S)) (.S)))) (.S))) (.app (.app (.S) (.c true)) (.S))
 
 def C0_nv31 : GT Nat := a (a (a s (a (a s (a (a s s) (a s s))) s)) (a (a s (a s (a (a s s) s))) s)) (a (a s y0) s)
@@ -4385,7 +4385,7 @@ theorem sepB_nv31_P4_H2 : ¬ Joinable (fill (C45.back nv31) twinP4₁) (fill (C4
   exact sep_nv31_P4_H2
 
 -- ### `nv32`
-/-- `nv32` = `S (S (S (S (S (S S)) S) (S (S S) S) y))` (13 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv32` = `S (S (S (S (S (S S)) S) (S (S S) S) y))` (13 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv32 : Tm := .app (.S) (.app (.S) (.app (.app (.app (.S) (.app (.app (.S) (.app (.S) (.app (.S) (.S)))) (.S))) (.app (.app (.S) (.app (.S) (.S))) (.S))) (.c true)))
 
 def C0_nv32 : GT Nat := a s (a s (a (a (a s (a (a s (a s (a s s))) s)) (a (a s (a s s)) s)) y0))
@@ -4480,7 +4480,7 @@ theorem sepB_nv32_P4_H1 : ¬ Joinable (fill (C45.back nv32) twinP4₁) (fill (C4
   exact sep_nv32_P4_H1
 
 -- ### `nv33`
-/-- `nv33` = `S (S (S (S (S S)) S) (S (S S) S) y)` (12 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv33` = `S (S (S (S (S S)) S) (S (S S) S) y)` (12 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv33 : Tm := .app (.S) (.app (.app (.app (.S) (.app (.app (.S) (.app (.S) (.app (.S) (.S)))) (.S))) (.app (.app (.S) (.app (.S) (.S))) (.S))) (.c true))
 
 def C0_nv33 : GT Nat := a s (a (a (a s (a (a s (a s (a s s))) s)) (a (a s (a s s)) s)) y0)
@@ -4575,7 +4575,7 @@ theorem sepB_nv33_P4_H1 : ¬ Joinable (fill (C45.back nv33) twinP4₁) (fill (C4
   exact sep_nv33_P4_H1
 
 -- ### `nv34`
-/-- `nv34` = `S (S (S (S S)) S) (S (S S) S) (S y S)` (13 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv34` = `S (S (S (S S)) S) (S (S S) S) (S y S)` (13 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv34 : Tm := .app (.app (.app (.S) (.app (.app (.S) (.app (.S) (.app (.S) (.S)))) (.S))) (.app (.app (.S) (.app (.S) (.S))) (.S))) (.app (.app (.S) (.c true)) (.S))
 
 def C0_nv34 : GT Nat := a (a (a s (a (a s (a s (a s s))) s)) (a (a s (a s s)) s)) (a (a s y0) s)
@@ -4671,7 +4671,7 @@ theorem sepB_nv34_P4_H1 : ¬ Joinable (fill (C45.back nv34) twinP4₁) (fill (C4
   exact sep_nv34_P4_H1
 
 -- ### `nv35`
-/-- `nv35` = `S (S (S S (S S)) S) (S (S (S S S)) S) y` (14 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv35` = `S (S (S S (S S)) S) (S (S (S S S)) S) y` (14 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv35 : Tm := .app (.app (.app (.S) (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.S) (.S)))) (.S))) (.app (.app (.S) (.app (.S) (.app (.app (.S) (.S)) (.S)))) (.S))) (.c true)
 
 def C0_nv35 : GT Nat := a (a (a s (a (a s (a (a s s) (a s s))) s)) (a (a s (a s (a (a s s) s))) s)) y0
@@ -4769,7 +4769,7 @@ theorem sepB_nv35_P4_H2 : ¬ Joinable (fill (C45.back nv35) twinP4₁) (fill (C4
   exact sep_nv35_P4_H2
 
 -- ### `nv36`
-/-- `nv36` = `S (S (S S (S S)) S) (S (S (S S S)) S) y (S S)` (16 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv36` = `S (S (S S (S S)) S) (S (S (S S S)) S) y (S S)` (16 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv36 : Tm := .app (.app (.app (.app (.S) (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.S) (.S)))) (.S))) (.app (.app (.S) (.app (.S) (.app (.app (.S) (.S)) (.S)))) (.S))) (.c true)) (.app (.S) (.S))
 
 def C0_nv36 : GT Nat := a (a (a (a s (a (a s (a (a s s) (a s s))) s)) (a (a s (a s (a (a s s) s))) s)) y0) (a s s)
@@ -4868,7 +4868,7 @@ theorem sepB_nv36_P4_H2 : ¬ Joinable (fill (C45.back nv36) twinP4₁) (fill (C4
   exact sep_nv36_P4_H2
 
 -- ### `nv37`
-/-- `nv37` = `S (S (S S (S S)) S) (S (S (S S S)) S) y S` (15 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv37` = `S (S (S S (S S)) S) (S (S (S S S)) S) y S` (15 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv37 : Tm := .app (.app (.app (.app (.S) (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.S) (.S)))) (.S))) (.app (.app (.S) (.app (.S) (.app (.app (.S) (.S)) (.S)))) (.S))) (.c true)) (.S)
 
 def C0_nv37 : GT Nat := a (a (a (a s (a (a s (a (a s s) (a s s))) s)) (a (a s (a s (a (a s s) s))) s)) y0) s
@@ -4967,7 +4967,7 @@ theorem sepB_nv37_P4_H2 : ¬ Joinable (fill (C45.back nv37) twinP4₁) (fill (C4
   exact sep_nv37_P4_H2
 
 -- ### `nv38`
-/-- `nv38` = `S S (S (S (S S (S S)) S) (S (S (S S S)) S) y)` (16 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv38` = `S S (S (S (S S (S S)) S) (S (S (S S S)) S) y)` (16 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv38 : Tm := .app (.app (.S) (.S)) (.app (.app (.app (.S) (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.S) (.S)))) (.S))) (.app (.app (.S) (.app (.S) (.app (.app (.S) (.S)) (.S)))) (.S))) (.c true))
 
 def C0_nv38 : GT Nat := a (a s s) (a (a (a s (a (a s (a (a s s) (a s s))) s)) (a (a s (a s (a (a s s) s))) s)) y0)
@@ -5065,7 +5065,7 @@ theorem sepB_nv38_P4_H2 : ¬ Joinable (fill (C45.back nv38) twinP4₁) (fill (C4
   exact sep_nv38_P4_H2
 
 -- ### `nv39`
-/-- `nv39` = `S (S (S S) S) (S (S S) S) y` (10 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv39` = `S (S (S S) S) (S (S S) S) y` (10 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv39 : Tm := .app (.app (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.S))) (.app (.app (.S) (.app (.S) (.S))) (.S))) (.c true)
 
 def C0_nv39 : GT Nat := a (a (a s (a (a s (a s s)) s)) (a (a s (a s s)) s)) y0
@@ -5150,7 +5150,7 @@ theorem sepB_nv39_P2_H1 : ¬ Joinable (fill (C45.back nv39) twinP2₁) (fill (C4
   exact sep_nv39_P2_H1
 
 -- ### `nv40`
-/-- `nv40` = `S (S (S S) S) (S (S S) S) y (S S)` (12 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv40` = `S (S (S S) S) (S (S S) S) y (S S)` (12 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv40 : Tm := .app (.app (.app (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.S))) (.app (.app (.S) (.app (.S) (.S))) (.S))) (.c true)) (.app (.S) (.S))
 
 def C0_nv40 : GT Nat := a (a (a (a s (a (a s (a s s)) s)) (a (a s (a s s)) s)) y0) (a s s)
@@ -5236,7 +5236,7 @@ theorem sepB_nv40_P2_H1 : ¬ Joinable (fill (C45.back nv40) twinP2₁) (fill (C4
   exact sep_nv40_P2_H1
 
 -- ### `nv41`
-/-- `nv41` = `S (S (S S) S) (S (S S) S) y S` (11 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv41` = `S (S (S S) S) (S (S S) S) y S` (11 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv41 : Tm := .app (.app (.app (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.S))) (.app (.app (.S) (.app (.S) (.S))) (.S))) (.c true)) (.S)
 
 def C0_nv41 : GT Nat := a (a (a (a s (a (a s (a s s)) s)) (a (a s (a s s)) s)) y0) s
@@ -5322,7 +5322,7 @@ theorem sepB_nv41_P2_H1 : ¬ Joinable (fill (C45.back nv41) twinP2₁) (fill (C4
   exact sep_nv41_P2_H1
 
 -- ### `nv42`
-/-- `nv42` = `S S (S (S (S S) S) (S (S S) S) y)` (12 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv42` = `S S (S (S (S S) S) (S (S S) S) y)` (12 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv42 : Tm := .app (.app (.S) (.S)) (.app (.app (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.S))) (.app (.app (.S) (.app (.S) (.S))) (.S))) (.c true))
 
 def C0_nv42 : GT Nat := a (a s s) (a (a (a s (a (a s (a s s)) s)) (a (a s (a s s)) s)) y0)
@@ -5407,7 +5407,7 @@ theorem sepB_nv42_P2_H1 : ¬ Joinable (fill (C45.back nv42) twinP2₁) (fill (C4
   exact sep_nv42_P2_H1
 
 -- ### `nv43`
-/-- `nv43` = `S (S S (S (S S) S)) (S (S S (S S)) S) y` (14 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv43` = `S (S S (S (S S) S)) (S (S S (S S)) S) y` (14 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv43 : Tm := .app (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.app (.S) (.app (.S) (.S))) (.S)))) (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.S) (.S)))) (.S))) (.c true)
 
 def C0_nv43 : GT Nat := a (a (a s (a (a s s) (a (a s (a s s)) s))) (a (a s (a (a s s) (a s s))) s)) y0
@@ -5502,7 +5502,7 @@ theorem sepB_nv43_P2_H2 : ¬ Joinable (fill (C45.back nv43) twinP2₁) (fill (C4
   exact sep_nv43_P2_H2
 
 -- ### `nv44`
-/-- `nv44` = `S (S S (S (S S) S)) (S (S S (S S)) S) y (S S)` (16 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv44` = `S (S S (S (S S) S)) (S (S S (S S)) S) y (S S)` (16 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv44 : Tm := .app (.app (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.app (.S) (.app (.S) (.S))) (.S)))) (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.S) (.S)))) (.S))) (.c true)) (.app (.S) (.S))
 
 def C0_nv44 : GT Nat := a (a (a (a s (a (a s s) (a (a s (a s s)) s))) (a (a s (a (a s s) (a s s))) s)) y0) (a s s)
@@ -5598,7 +5598,7 @@ theorem sepB_nv44_P2_H2 : ¬ Joinable (fill (C45.back nv44) twinP2₁) (fill (C4
   exact sep_nv44_P2_H2
 
 -- ### `nv45`
-/-- `nv45` = `S (S S (S (S S) S)) (S (S S (S S)) S) y S` (15 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv45` = `S (S S (S (S S) S)) (S (S S (S S)) S) y S` (15 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv45 : Tm := .app (.app (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.app (.S) (.app (.S) (.S))) (.S)))) (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.S) (.S)))) (.S))) (.c true)) (.S)
 
 def C0_nv45 : GT Nat := a (a (a (a s (a (a s s) (a (a s (a s s)) s))) (a (a s (a (a s s) (a s s))) s)) y0) s
@@ -5694,7 +5694,7 @@ theorem sepB_nv45_P2_H2 : ¬ Joinable (fill (C45.back nv45) twinP2₁) (fill (C4
   exact sep_nv45_P2_H2
 
 -- ### `nv46`
-/-- `nv46` = `S S (S (S S (S (S S) S)) (S (S S (S S)) S) y)` (16 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv46` = `S S (S (S S (S (S S) S)) (S (S S (S S)) S) y)` (16 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv46 : Tm := .app (.app (.S) (.S)) (.app (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.app (.S) (.app (.S) (.S))) (.S)))) (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.S) (.S)))) (.S))) (.c true))
 
 def C0_nv46 : GT Nat := a (a s s) (a (a (a s (a (a s s) (a (a s (a s s)) s))) (a (a s (a (a s s) (a s s))) s)) y0)
@@ -5789,7 +5789,7 @@ theorem sepB_nv46_P2_H2 : ¬ Joinable (fill (C45.back nv46) twinP2₁) (fill (C4
   exact sep_nv46_P2_H2
 
 -- ### `nv47`
-/-- `nv47` = `S (S (S (S (S S (S S)) S) (S (S (S S S)) S) y))` (16 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv47` = `S (S (S (S (S S (S S)) S) (S (S (S S S)) S) y))` (16 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv47 : Tm := .app (.S) (.app (.S) (.app (.app (.app (.S) (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.S) (.S)))) (.S))) (.app (.app (.S) (.app (.S) (.app (.app (.S) (.S)) (.S)))) (.S))) (.c true)))
 
 def C0_nv47 : GT Nat := a s (a s (a (a (a s (a (a s (a (a s s) (a s s))) s)) (a (a s (a s (a (a s s) s))) s)) y0))
@@ -5887,7 +5887,7 @@ theorem sepB_nv47_P4_H2 : ¬ Joinable (fill (C45.back nv47) twinP4₁) (fill (C4
   exact sep_nv47_P4_H2
 
 -- ### `nv48`
-/-- `nv48` = `S (S (S (S S (S S)) S) (S (S (S S S)) S) y)` (15 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv48` = `S (S (S (S S (S S)) S) (S (S (S S S)) S) y)` (15 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv48 : Tm := .app (.S) (.app (.app (.app (.S) (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.S) (.S)))) (.S))) (.app (.app (.S) (.app (.S) (.app (.app (.S) (.S)) (.S)))) (.S))) (.c true))
 
 def C0_nv48 : GT Nat := a s (a (a (a s (a (a s (a (a s s) (a s s))) s)) (a (a s (a s (a (a s s) s))) s)) y0)
@@ -5985,7 +5985,7 @@ theorem sepB_nv48_P4_H2 : ¬ Joinable (fill (C45.back nv48) twinP4₁) (fill (C4
   exact sep_nv48_P4_H2
 
 -- ### `nv49`
-/-- `nv49` = `S (S (S (S (S S) S) (S (S S) S) y))` (12 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv49` = `S (S (S (S (S S) S) (S (S S) S) y))` (12 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv49 : Tm := .app (.S) (.app (.S) (.app (.app (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.S))) (.app (.app (.S) (.app (.S) (.S))) (.S))) (.c true)))
 
 def C0_nv49 : GT Nat := a s (a s (a (a (a s (a (a s (a s s)) s)) (a (a s (a s s)) s)) y0))
@@ -6070,7 +6070,7 @@ theorem sepB_nv49_P2_H1 : ¬ Joinable (fill (C45.back nv49) twinP2₁) (fill (C4
   exact sep_nv49_P2_H1
 
 -- ### `nv50`
-/-- `nv50` = `S (S (S (S S) S) (S (S S) S) y)` (11 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv50` = `S (S (S (S S) S) (S (S S) S) y)` (11 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv50 : Tm := .app (.S) (.app (.app (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.S))) (.app (.app (.S) (.app (.S) (.S))) (.S))) (.c true))
 
 def C0_nv50 : GT Nat := a s (a (a (a s (a (a s (a s s)) s)) (a (a s (a s s)) s)) y0)
@@ -6155,7 +6155,7 @@ theorem sepB_nv50_P2_H1 : ¬ Joinable (fill (C45.back nv50) twinP2₁) (fill (C4
   exact sep_nv50_P2_H1
 
 -- ### `nv51`
-/-- `nv51` = `S (S (S (S S (S (S S) S)) (S (S S (S S)) S) y))` (16 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv51` = `S (S (S (S S (S (S S) S)) (S (S S (S S)) S) y))` (16 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv51 : Tm := .app (.S) (.app (.S) (.app (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.app (.S) (.app (.S) (.S))) (.S)))) (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.S) (.S)))) (.S))) (.c true)))
 
 def C0_nv51 : GT Nat := a s (a s (a (a (a s (a (a s s) (a (a s (a s s)) s))) (a (a s (a (a s s) (a s s))) s)) y0))
@@ -6250,7 +6250,7 @@ theorem sepB_nv51_P2_H2 : ¬ Joinable (fill (C45.back nv51) twinP2₁) (fill (C4
   exact sep_nv51_P2_H2
 
 -- ### `nv52`
-/-- `nv52` = `S (S (S S (S (S S) S)) (S (S S (S S)) S) y)` (15 leaves). R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally applied (`runs_*`: one run state, never an argument; consumed by the first step). -/
+/-- `nv52` = `S (S (S S (S (S S) S)) (S (S S (S S)) S) y)` (15 leaves). R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, y-active and the side consumed by the first step [checked in Python, R73]. -/
 def nv52 : Tm := .app (.S) (.app (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.app (.S) (.app (.S) (.S))) (.S)))) (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.S) (.S)))) (.S))) (.c true))
 
 def C0_nv52 : GT Nat := a s (a (a (a s (a (a s s) (a (a s (a s s)) s))) (a (a s (a (a s s) (a s s))) s)) y0)

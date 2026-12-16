@@ -7,7 +7,7 @@
 #   * Task 1 (§2.2): the 17 C74-failure census terms (16 frozen + the non-frozen `S (S (S S) S S S (S S S y))`) x P1-P4
 #     = 68 items; per item the cheapest (fewest redex matches) of its H1 / H2 certificates; vacuous (`vac_*`).
 #     Items above MAX_MATCHES are left out (recorded in the fixture's `excluded`).
-#   * §4: the 52 headline instances (H-rejected, twin-free by exhaustion, y-active, tau_s literally applied in the
+#   * §4: the 52 headline instances (H-rejected; twin-free by exhaustion and y-active per R73 [Python]; tau_s literally applied in the
 #     context), smallest first, the first NV_TAKE of them; non-vacuous only at the start term (`runs_*`: tau_s has one
 #     run state, never an argument nor the root; R73 review m1).
 # Controls (kernel): on the first headline instance, adding a transition with tau_s's run state as argument is
@@ -34,6 +34,7 @@ MAX_MATCHES = 100000      # Task 1 items whose cheapest certificate has more red
 NV_TAKE = 52              # headline instances pinned (smallest first)
 FILE_MATCHES = 200000     # redex matches per generated Lean file (a new file starts above this)
 PAIRS = ['P1', 'P2', 'P3', 'P4']
+NONFROZEN = 'S (S (S S) S S S (S S S y))'   # the 17th, non-frozen C74-failure term (R72 §2.2)
 
 
 def label(c):
@@ -146,11 +147,14 @@ def blocks(fx):
         if c['name'] not in seen:
             seen[c['name']] = len(out)
             if c['group'] == 'task1':
-                note = (' Task 1 of R73: a C74-failure census term (R72 §2.2); its fillings never build any P1–P4 side '
-                        '(`vac_*`).')
+                frozen = 'non-frozen' if c['term'] == NONFROZEN else 'frozen'
+                note = (' Task 1 of R73: a %s C74-failure census term (R72 §2.2). For each pinned item the forbidden '
+                        'side never occurs in a reduct of the pure filling (`vac_*`) [kernel]; that no filling builds '
+                        'any P1–P4 side is R73 §2.2 [checked in Python, R73].' % frozen)
             else:
-                note = (' R73 §4 headline instance: H-rejected, twin-free, y-active, the forbidden side literally '
-                        'applied (`runs_*`: one run state, never an argument; consumed by the first step).')
+                note = (' R73 §4 headline instance: H-rejected and one-hole [kernel]; the forbidden side literally '
+                        'applied, with one run state, never an argument nor the root (`runs_*`) [kernel]; twin-free, '
+                        'y-active and the side consumed by the first step [checked in Python, R73].')
             out.append([0, ['-- ### `%s`' % c['name']] + O.emit_term(c['name'], c['term'], note)])
         b = out[seen[c['name']]]
         b[0] += c['matches']
