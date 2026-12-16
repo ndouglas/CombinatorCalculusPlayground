@@ -11647,3 +11647,29 @@ separation stands; `stage425_pairs16w40_4m.out`).
   comparison replaced by `cases` on the `Nat.blt` Boolean.
 - Reviewed once (0 blocking, 1 major, 3 minor, 2 nits; all applied: m1 sizing, n1 10 P1 skipped, n2 fit dropped,
   n3 Proposition A reason, n4–n5 wording). No joinable pair; RTA #97 open. Notes §128.
+
+## 2026-12-16 — Stage 536 (docs, R72): Proposition A without an automaton — Lemma P*, Theorem A*; C74 refuted, C75 registered; C74 at scale
+
+- Recon `docs/rta97-r72-recon-2026-12-16.md`; code and outputs `probes/prototypes/stage536/` (untracked); lefford
+  `~/ccp/s536` (`poolguard.Pool`), laptop under `memguard.sh`. Nothing new in Lean.
+- **Lemma P\*** [paper, R72, reviewed once]: an H-rejected filling never consumes its twin side (every reduct of C[τ]
+  has τ unapplied, for normal τ of M value 4) — `lemmaL` on the M automaton + row 1 = row 4 + `macc_of_pure`.
+  Reviewer: line by line, and a 28,940-instance fuzz with generic τ, 0 failures.
+- **Theorem A\*** [paper, R72, reviewed once]: H₁ (no reduct of the pure C[τ²] has τ¹ unapplied) ⇒ not joinable; no
+  pair table, no non-nesting. (A₁) + Lemma M is a sufficient regular certificate of H₁, given non-nesting (n3).
+- **C74 refuted** [paper + checked in Python, reproduced by reviewer] by `S (S (S τ¹) (S τ²)) y` and 12 junk
+  instances: PP needs its pair table in general. **C75** registered [conjecture]: H₁ ∨ H₂ on H-rejected twin-free
+  contexts; Proposition F* [paper, R72, reviewed once] proves it on the frozen class.
+- Searches: H₁ ∨ H₂ by exhaustion on **8,007** H-rejected instances (not 8,561: `hsearch.py` called searches stopped
+  exactly at the cap complete, review B1), almost all trivial (2,785 normal fillings); no C75 counterexample; one-sided
+  certificates on 497 / 784 capped instances, all vacuous and not saved (n1); shift instances capped (m1).
+- C74 at scale: no PP certificate without (A) on `allfails.json` (3,481 / 3,532 with (A)); N = 11 census 32.5 %, not a
+  uniform sample (n2); 17 census terms with verified PP certificates failing (A), 16 frozen; the non-frozen
+  `S (S (S S) S S S (S S S y))` / P3 is not shown twin-free (B1).
+- The 8 no-completion instances: one-sided completions close but leak; still deferred elimination only.
+- Review (1 blocking, 1 major, 4 minor, 5 nits; all applied, report §6). Reviewer's scripts and outputs in
+  `probes/prototypes/stage536/review_r72/` (untracked).
+- Process: one `rm -rf` on the stage's own copy and a `pgrep -f`-built kill list — rule breaches, no harm, recorded
+  (n4); pool parents uncapped. Lefford and laptop clean.
+- Next: Lemma P* / Theorem A* in Lean (Stage 537); the 17 census terms; C75 in the y-active case (Stage 538). No
+  joinable pair; RTA #97 open. Notes §129.
