@@ -322,4 +322,257 @@ theorem mv_sides : mv (ofT twin₁) = 4 ∧ mv (ofT twin₂) = 4 ∧ mv (ofT twi
     mv (ofT twinP3₁) = 4 ∧ mv (ofT twinP3₂) = 4 ∧ mv (ofT twinP4₁) = 4 ∧ mv (ofT twinP4₂) = 4 := by
   decide +kernel
 
+-- ## 5. Table certificates (the checks over a lookup table and an adjacency list, for the kernel)
+
+-- The checks of `TwinInv` / `TwinObstr` scan transition lists (`closedOKG` scans the out-groups once per redex
+-- match), which is slow in the kernel on the dense R71 completions. Here the automaton is a lookup `T a b` (the
+-- targets of `app(a, b)`) on the states `0 .. n-1`, its transitions are `toTrans n T`, and the redex matches are
+-- enumerated from an adjacency list `O a` (literal data) that `outOK` proves equal to the row of `T`: the kernel
+-- then never rebuilds a row while iterating (measured: ≈ 3.4× faster than iterating `T` itself). `tlit` is the
+-- concrete `T`: rows of target lists in chunks of 16.
+
+/-- the transitions of a table on the states `0 .. n-1`. -/
+def toTrans (n : Nat) (T : Nat → Nat → List Nat) : Trans :=
+  (List.range n).flatMap fun a => (List.range n).flatMap fun b => (T a b).map fun q => (a, b, q)
+
+theorem mem_toTrans {n : Nat} {T : Nat → Nat → List Nat} {a b q : Nat} :
+    (a, b, q) ∈ toTrans n T ↔ a < n ∧ b < n ∧ q ∈ T a b := by
+  simp only [toTrans, List.mem_flatMap, List.mem_range, List.mem_map, Prod.mk.injEq]
+  constructor
+  · rintro ⟨a', ha, b', hb, q', hq, rfl, rfl, rfl⟩
+    exact ⟨ha, hb, hq⟩
+  · rintro ⟨ha, hb, hq⟩
+    exact ⟨a, ha, b, hb, q, hq, rfl, rfl, rfl⟩
+
+/-- the target list of argument `b` in a row given in chunks of 16 (a chunk is skipped by one comparison). -/
+def rget : List (List (List Nat)) → Nat → List Nat
+  | [], _ => []
+  | ch :: chs, b => cond (Nat.blt b 16) (ch.getD b []) (rget chs (b - 16))
+
+/-- the concrete table: row `a` of `T2` lists the target lists of `(a, b)`, `b = 0, 1, …`, in chunks of 16. -/
+def tlit (T2 : List (List (List (List Nat)))) (a b : Nat) : List Nat := rget (T2.getD a []) b
+
+/-- the pairs `(b, q)` of a chunk whose first argument is `b₀`. -/
+def entPairs : Nat → List (List Nat) → List (Nat × Nat)
+  | _, [] => []
+  | b, qs :: rest => qs.map (fun q => (b, q)) ++ entPairs (b + 1) rest
+
+/-- the pairs `(b, q)` of a chunked row (`b` ascending), one pass over the data. -/
+def rowPairs : Nat → List (List (List Nat)) → List (Nat × Nat)
+  | _, [] => []
+  | b, ch :: chs => entPairs b ch ++ rowPairs (b + 16) chs
+
+theorem mem_entPairs : ∀ {ch : List (List Nat)} {b₀ b q : Nat},
+    (b, q) ∈ entPairs b₀ ch ↔ b₀ ≤ b ∧ q ∈ ch.getD (b - b₀) []
+  | [], b₀, b, q => by simp only [entPairs, List.not_mem_nil, List.getD_nil, false_iff, not_and]; intro _ h; exact h
+  | qs :: rest, b₀, b, q => by
+    simp only [entPairs, List.mem_append, List.mem_map, Prod.mk.injEq, mem_entPairs]
+    constructor
+    · rintro (⟨q', hq, rfl, rfl⟩ | ⟨h₁, h₂⟩)
+      · exact ⟨Nat.le_refl _, by rw [Nat.sub_self]; exact hq⟩
+      · refine ⟨by omega, ?_⟩
+        rw [show b - b₀ = (b - (b₀ + 1)) + 1 by omega]
+        exact h₂
+    · rintro ⟨h₁, h₂⟩
+      by_cases e : b = b₀
+      · subst e
+        rw [Nat.sub_self] at h₂
+        exact .inl ⟨q, h₂, rfl, rfl⟩
+      · rw [show b - b₀ = (b - (b₀ + 1)) + 1 by omega] at h₂
+        exact .inr ⟨by omega, h₂⟩
+
+theorem getD_ge {ch : List (List Nat)} {j : Nat} (h : ch.length ≤ j) : ch.getD j [] = [] := by
+  rw [List.getD_eq_getElem?_getD, List.getElem?_eq_none h]; rfl
+
+/-- every chunk has at most 16 entries. -/
+def chunksOK (chs : List (List (List Nat))) : Bool := chs.all fun ch => Nat.ble ch.length 16
+
+theorem mem_rowPairs : ∀ {chs : List (List (List Nat))} {b₀ b q : Nat}, chunksOK chs = true →
+    ((b, q) ∈ rowPairs b₀ chs ↔ b₀ ≤ b ∧ q ∈ rget chs (b - b₀))
+  | [], b₀, b, q, _ => by simp only [rowPairs, List.not_mem_nil, rget, false_iff, not_and]; intro _ h; exact h
+  | ch :: chs, b₀, b, q, hc => by
+    simp only [chunksOK, List.all_cons, Bool.and_eq_true, Nat.ble_eq] at hc
+    have ih := @mem_rowPairs chs (b₀ + 16) b q hc.2
+    simp only [rowPairs, List.mem_append, mem_entPairs, ih, rget]
+    cases e : Nat.blt (b - b₀) 16
+    · have hb : ¬ b - b₀ < 16 := fun h => by rw [Nat.blt_eq.mpr h] at e; cases e
+      rw [cond_false, show b - b₀ - 16 = b - (b₀ + 16) by omega]
+      constructor
+      · rintro (⟨h₁, h₂⟩ | ⟨h₁, h₂⟩)
+        · rw [getD_ge (by omega)] at h₂; cases h₂
+        · exact ⟨by omega, h₂⟩
+      · rintro ⟨h₁, h₂⟩
+        exact .inr ⟨by omega, h₂⟩
+    · rw [cond_true]
+      have hb := Nat.blt_eq.mp e
+      constructor
+      · intro h
+        rcases h with h | h
+        · exact h
+        · exact absurd hb (Nat.not_lt.mpr (Nat.le_sub_of_add_le (Nat.add_comm b₀ 16 ▸ h.1)))
+      · exact .inl
+
+/-- list equality of pair lists, with `Nat.beq`. -/
+def eqPL : List (Nat × Nat) → List (Nat × Nat) → Bool
+  | [], [] => true
+  | e :: es, f :: fs => Nat.beq e.1 f.1 && Nat.beq e.2 f.2 && eqPL es fs
+  | _, _ => false
+
+theorem eq_of_eqPL : ∀ {l l' : List (Nat × Nat)}, eqPL l l' = true → l = l'
+  | [], [], _ => rfl
+  | e :: es, f :: fs, h => by
+    simp only [eqPL, Bool.and_eq_true, Nat.beq_eq] at h
+    obtain ⟨⟨h₁, h₂⟩, h₃⟩ := h
+    rw [eq_of_eqPL h₃, Prod.ext h₁ h₂]
+  | [], _ :: _, h => by cases h
+  | _ :: _, [], h => by cases h
+
+/-- the adjacency lists `O a` agree with the table: `(b, q) ∈ O a ↔ b < n ∧ q ∈ T a b`, targets are states. -/
+def AdjOK (n : Nat) (T : Nat → Nat → List Nat) (O : Nat → List (Nat × Nat)) : Prop :=
+  ∀ {a b q : Nat}, a < n → (((b, q) ∈ O a ↔ b < n ∧ q ∈ T a b) ∧ ((b, q) ∈ O a → q < n))
+
+/-- the adjacency check for `tlit`: every row in chunks of ≤ 16, its pairs (one pass) are `O a`, all states `< n`. -/
+def outOK (n : Nat) (T2 : List (List (List (List Nat)))) (O : Nat → List (Nat × Nat)) : Bool :=
+  (List.range n).all fun a => chunksOK (T2.getD a []) && eqPL (rowPairs 0 (T2.getD a [])) (O a) &&
+    (O a).all fun e => Nat.blt e.1 n && Nat.blt e.2 n
+
+theorem adj_of_outOK {n : Nat} {T2 : List (List (List (List Nat)))} {O : Nat → List (Nat × Nat)}
+    (h : outOK n T2 O = true) : AdjOK n (tlit T2) O := by
+  intro a b q ha
+  simp only [outOK, List.all_eq_true, List.mem_range, Bool.and_eq_true, Nat.blt_eq] at h
+  obtain ⟨⟨hc, he⟩, hl⟩ := h a ha
+  have e := eq_of_eqPL he
+  have hm : (b, q) ∈ O a ↔ q ∈ tlit T2 a b := by
+    rw [← e, mem_rowPairs hc, Nat.sub_zero]
+    exact ⟨fun h => h.2, fun h => ⟨Nat.zero_le _, h⟩⟩
+  refine ⟨⟨fun h => ⟨(hl _ h).1, hm.mp h⟩, fun h => hm.mpr h.2⟩, fun h => (hl _ h).2⟩
+
+section tab
+
+variable {n : Nat} {T : Nat → Nat → List Nat} {O : Nat → List (Nat × Nat)}
+
+theorem mem_O (ho : AdjOK n T O) {a b q : Nat} (ha : a < n) : (b, q) ∈ O a ↔ b < n ∧ q ∈ T a b := (ho ha).1
+
+theorem lt_of_T (ho : AdjOK n T O) {a b q : Nat} (ha : a < n) (hb : b < n) (hq : q ∈ T a b) : q < n :=
+  (ho ha).2 ((ho ha).1.mpr ⟨hb, hq⟩)
+
+/-- the run states of a tree (subset run, with repetitions). -/
+def runsT (T : Nat → Nat → List Nat) : Tm → List Nat
+  | .S => [0]
+  | .c true => [1]
+  | .c false => []
+  | .app f x => (runsT T f).flatMap fun a => (runsT T x).flatMap fun b => T a b
+
+theorem runsT_lt (hn : 2 ≤ n) (ho : AdjOK n T O) : ∀ {t : Tm} {q : Nat}, q ∈ runsT T t → q < n
+  | .S, q, h => by
+    simp only [runsT, List.mem_singleton] at h; subst h; omega
+  | .c true, q, h => by
+    simp only [runsT, List.mem_singleton] at h; subst h; omega
+  | .c false, _, h => by simp only [runsT, List.not_mem_nil] at h
+  | .app f x, q, h => by
+    simp only [runsT, List.mem_flatMap] at h
+    obtain ⟨a, ha, b, hb', hq⟩ := h
+    exact lt_of_T ho (runsT_lt hn ho ha) (runsT_lt hn ho hb') hq
+
+theorem runs_of_runsT (hn : 2 ≤ n) (ho : AdjOK n T O) :
+    ∀ {t : Tm} {q : Nat}, q ∈ runsT T t → Runs (toTrans n T) t q
+  | .S, q, h => by
+    simp only [runsT, List.mem_singleton] at h; subst h; exact .S
+  | .c true, q, h => by
+    simp only [runsT, List.mem_singleton] at h; subst h; exact .y
+  | .c false, _, h => by simp only [runsT, List.not_mem_nil] at h
+  | .app f x, q, h => by
+    simp only [runsT, List.mem_flatMap] at h
+    obtain ⟨a, ha, b, hb', hq⟩ := h
+    exact .app (runs_of_runsT hn ho ha) (runs_of_runsT hn ho hb')
+      (mem_toTrans.mpr ⟨runsT_lt hn ho ha, runsT_lt hn ho hb', hq⟩)
+
+theorem runsT_of_runs {t : Tm} {q : Nat} (h : Runs (toTrans n T) t q) : q ∈ runsT T t := by
+  induction h with
+  | S => exact List.mem_singleton.mpr rfl
+  | y => exact List.mem_singleton.mpr rfl
+  | app _ _ e ihf ihx =>
+    simp only [runsT, List.mem_flatMap]
+    exact ⟨_, ihf, _, ihx, (mem_toTrans.mp e).2.2⟩
+
+/-- the closure check for the redex matches with first argument state `qa` (matches enumerated from `O`). -/
+def closeQa (T : Nat → Nat → List Nat) (O : Nat → List (Nat × Nat)) (qa : Nat) : Bool :=
+  (T 0 qa).all fun r₁ => (O r₁).all fun e₂ => (O e₂.2).all fun e₃ =>
+    (T qa e₃.1).any fun p₁ => (T e₂.1 e₃.1).any fun p₂ => (T p₁ p₂).any fun q => Nat.beq q e₃.2
+
+/-- **the table closure check** over the first argument states `as` (all of `range n` for `Closed`). -/
+def closedT (T : Nat → Nat → List Nat) (O : Nat → List (Nat × Nat)) (as : List Nat) : Bool := as.all (closeQa T O)
+
+theorem closedT_append (as bs : List Nat) : closedT T O (as ++ bs) = (closedT T O as && closedT T O bs) :=
+  List.all_append
+
+theorem closed_of_closedT (ho : AdjOK n T O) (hc : closedT T O (List.range n) = true) :
+    Closed (toTrans n T) := by
+  intro qa qb qc r₁ r₂ q t₁ t₂ t₃
+  obtain ⟨h0, hqa, hr₁⟩ := mem_toTrans.mp t₁
+  obtain ⟨hr₁n, hqb, hr₂⟩ := mem_toTrans.mp t₂
+  obtain ⟨hr₂n, hqc, hq⟩ := mem_toTrans.mp t₃
+  simp only [closedT, closeQa, List.all_eq_true, List.any_eq_true, List.mem_range, Nat.beq_eq] at hc
+  obtain ⟨p₁, hp₁, p₂, hp₂, q', hq', rfl⟩ :=
+    hc qa hqa r₁ hr₁ (qb, r₂) ((mem_O ho hr₁n).mpr ⟨hqb, hr₂⟩) (qc, q) ((mem_O ho hr₂n).mpr ⟨hqc, hq⟩)
+  have l₁ := lt_of_T ho hqa hqc hp₁
+  have l₂ := lt_of_T ho hqb hqc hp₂
+  exact ⟨p₁, p₂, mem_toTrans.mpr ⟨hqa, hqc, hp₁⟩, mem_toTrans.mpr ⟨hqb, hqc, hp₂⟩, mem_toTrans.mpr ⟨l₁, l₂, hq'⟩⟩
+
+/-- the y-rule over the table (the applied-`y` transitions enumerated from `O 1`). -/
+def yRuleT (T : Nat → Nat → List Nat) (O : Nat → List (Nat × Nat)) (X : Tm) : Bool :=
+  (O 1).all fun e => (runsT T X).any fun p => (T p e.1).any fun q => Nat.beq q e.2
+
+theorem yRule_of_yRuleT (hn : 2 ≤ n) (ho : AdjOK n T O) {X : Tm} (h : yRuleT T O X = true) :
+    YRule (toTrans n T) X := by
+  intro qa q e
+  obtain ⟨h1, hqa, hq⟩ := mem_toTrans.mp e
+  simp only [yRuleT, List.all_eq_true, List.any_eq_true, Nat.beq_eq] at h
+  obtain ⟨p, hp, q', hq', rfl⟩ := h (qa, q) ((mem_O ho h1).mpr ⟨hqa, hq⟩)
+  exact ⟨p, runs_of_runsT hn ho hp, mem_toTrans.mpr ⟨runsT_lt hn ho hp, hqa, hq'⟩⟩
+
+/-- the M-labelling over the adjacency list. -/
+def mlabT (n : Nat) (O : Nat → List (Nat × Nat)) (μ : Nat → Nat) : Bool :=
+  Nat.beq (μ 0) 0 && Nat.beq (μ 1) 1 && (List.range n).all fun a => (O a).all fun e =>
+    Nat.beq (μ e.2) (CertAut.M.d (μ a) (μ e.1))
+
+theorem mlabel_of_mlabT (ho : AdjOK n T O) {μ : Nat → Nat} (h : mlabT n O μ = true) :
+    MLabel (toTrans n T) μ := by
+  simp only [mlabT, Bool.and_eq_true, Nat.beq_eq, List.all_eq_true, List.mem_range] at h
+  obtain ⟨⟨h0, h1⟩, h2⟩ := h
+  refine ⟨h0, h1, fun e => ?_⟩
+  obtain ⟨ha, hb, hq⟩ := mem_toTrans.mp e
+  exact h2 _ ha _ ((mem_O ho ha).mpr ⟨hb, hq⟩)
+
+/-- (A) over the table: no run state of `X` is an argument. -/
+def argFreeT (n : Nat) (T : Nat → Nat → List Nat) (X : Tm) : Bool :=
+  (runsT T X).all fun p => (List.range n).all fun a => (T a p).isEmpty
+
+theorem argFree_of_argFreeT {X : Tm} (h : argFreeT n T X = true) : ArgFree (toTrans n T) X := by
+  intro a p q hp e
+  obtain ⟨ha, -, hq⟩ := mem_toTrans.mp e
+  simp only [argFreeT, List.all_eq_true, List.mem_range, List.isEmpty_iff] at h
+  rw [h p (runsT_of_runs hp) a ha] at hq
+  cases hq
+
+/-- **the table certificate** [kernel] (Lemma M + Proposition A over a lookup table; one `decide` per check in the
+instances): `sidesOK`, at least the two leaf states, the adjacency list equal to the table (targets in range), (M),
+(C), (Y) for both fillers, the M-labelling `μ`, the context H-rejected, (A₁) or (A₂). No pair table. -/
+theorem not_joinable_of_tab {T2 : List (List (List (List Nat)))} {root : Nat} {μ : Nat → Nat} {C₀ : GT Nat}
+    {τ₁ τ₂ : Term} (hs : sidesOK τ₁ τ₂ = true) (hn : 2 ≤ n) (ho' : outOK n T2 O = true)
+    (hm : (runsT (tlit T2) (toY C₀)).contains root = true) (hc : closedT (tlit T2) O (List.range n) = true)
+    (hy₁ : yRuleT (tlit T2) O (ofT τ₁) = true) (hy₂ : yRuleT (tlit T2) O (ofT τ₂) = true) (hμ : mlabT n O μ = true)
+    (hH : CertAut.Hacc (TwinEQ.toCtx C₀) = false)
+    (hA : (argFreeT n (tlit T2) (ofT τ₁) || argFreeT n (tlit T2) (ofT τ₂)) = true) :
+    ¬ Joinable (fill (TwinEQ.toCtx C₀) τ₁) (fill (TwinEQ.toCtx C₀) τ₂) := by
+  have ho : AdjOK n (tlit T2) O := fun ha => adj_of_outOK ho' ha
+  have hm' := runs_of_runsT hn ho (List.contains_iff_mem.mp hm)
+  refine not_joinable_of_argFree hs (closed_of_closedT ho hc) hm' (yRule_of_yRuleT hn ho hy₁)
+    (yRule_of_yRuleT hn ho hy₂) ?_ (pure_free_of_Mlabel (mlabel_of_mlabT ho hμ) hm' hH)
+  rcases Bool.or_eq_true_iff.mp hA with h | h
+  · exact .inl (argFree_of_argFreeT h)
+  · exact .inr (argFree_of_argFreeT h)
+
+end tab
+
 end TwinPPA
