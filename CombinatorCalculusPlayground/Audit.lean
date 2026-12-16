@@ -120,6 +120,42 @@ import CombinatorCalculusPlayground.Universality.TwinPPCertsB7
 import CombinatorCalculusPlayground.Universality.TwinPPCertsB8
 import CombinatorCalculusPlayground.Universality.TwinPPCertsB9
 import CombinatorCalculusPlayground.Universality.TwinPPCertsB10
+import CombinatorCalculusPlayground.Universality.TwinPPA
+import CombinatorCalculusPlayground.Universality.TwinPPACerts
+import CombinatorCalculusPlayground.Universality.TwinPPACerts1
+import CombinatorCalculusPlayground.Universality.TwinPPACerts2
+import CombinatorCalculusPlayground.Universality.TwinPPACerts3
+import CombinatorCalculusPlayground.Universality.TwinPPACerts4
+import CombinatorCalculusPlayground.Universality.TwinPPACerts5
+import CombinatorCalculusPlayground.Universality.TwinPPACerts6
+import CombinatorCalculusPlayground.Universality.TwinPPACerts7
+import CombinatorCalculusPlayground.Universality.TwinPPACerts8
+import CombinatorCalculusPlayground.Universality.TwinPPACerts9
+import CombinatorCalculusPlayground.Universality.TwinPPACerts10
+import CombinatorCalculusPlayground.Universality.TwinPPACerts11
+import CombinatorCalculusPlayground.Universality.TwinPPACerts12
+import CombinatorCalculusPlayground.Universality.TwinPPACerts13
+import CombinatorCalculusPlayground.Universality.TwinPPACerts14
+import CombinatorCalculusPlayground.Universality.TwinPPACerts15
+import CombinatorCalculusPlayground.Universality.TwinPPACerts16
+import CombinatorCalculusPlayground.Universality.TwinPPACerts17
+import CombinatorCalculusPlayground.Universality.TwinPPACerts18
+import CombinatorCalculusPlayground.Universality.TwinPPACerts19
+import CombinatorCalculusPlayground.Universality.TwinPPACerts20
+import CombinatorCalculusPlayground.Universality.TwinPPACerts21
+import CombinatorCalculusPlayground.Universality.TwinPPACerts22
+import CombinatorCalculusPlayground.Universality.TwinPPACerts23
+import CombinatorCalculusPlayground.Universality.TwinPPACerts24
+import CombinatorCalculusPlayground.Universality.TwinPPACerts25
+import CombinatorCalculusPlayground.Universality.TwinPPACerts26
+import CombinatorCalculusPlayground.Universality.TwinPPACerts27
+import CombinatorCalculusPlayground.Universality.TwinPPACerts28
+import CombinatorCalculusPlayground.Universality.TwinPPACerts29
+import CombinatorCalculusPlayground.Universality.TwinPPACerts30
+import CombinatorCalculusPlayground.Universality.TwinPPACerts31
+import CombinatorCalculusPlayground.Universality.TwinPPACerts32
+import CombinatorCalculusPlayground.Universality.TwinPPACerts33
+import CombinatorCalculusPlayground.Universality.TwinPPACerts34
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -6630,3 +6666,7139 @@ theorem Stage530.t3_link : TwinInvDeferCerts.t3 = TwinInvCerts.t3 := rfl
 #guard_msgs in #print axioms TwinPPCerts.pp_b10_P4
 /-- info: 'TwinPPCerts.sep_b10_P4' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinPPCerts.sep_b10_P4
+
+-- ## Stage 535: Lemma M and Proposition A in the kernel (`Universality/TwinPPA.lean`): product-free PP certificates
+/-- info: 'TwinPPA.of_allFrom' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPA.of_allFrom
+/-- info: 'TwinPPA.mv_toY' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPA.mv_toY
+/-- info: 'TwinPPA.mv_of_runs' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPA.mv_of_runs
+/-- info: 'TwinPPA.mlabel_of_mlabOK' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPA.mlabel_of_mlabOK
+/-- info: 'TwinPPA.pureClosed' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPA.pureClosed
+/-- info: 'TwinPPA.mv_lt_of_runs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPA.mv_lt_of_runs
+/-- info: 'TwinPPA.macc_of_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPA.macc_of_pure
+/-- info: 'TwinPPA.pure_free_of_Mlabel' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPA.pure_free_of_Mlabel
+/-- info: 'TwinPPA.not_mlabel_of_runs' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPA.not_mlabel_of_runs
+/-- info: 'TwinPPA.pure_mem_fix' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPA.pure_mem_fix
+/-- info: 'TwinPPA.pure_free_of_fix' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPA.pure_free_of_fix
+/-- info: 'TwinPPA.pswap' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPA.pswap
+/-- info: 'TwinPPA.claimA' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPA.claimA
+/-- info: 'TwinPPA.pairOK_of_argFree' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPA.pairOK_of_argFree
+/-- info: 'TwinPPA.pairOK_of_argFree₂' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPA.pairOK_of_argFree₂
+/-- info: 'TwinPPA.argFree_of_argFreeOK' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPA.argFree_of_argFreeOK
+/-- info: 'TwinPPA.not_joinable_of_argFree' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPA.not_joinable_of_argFree
+/-- info: 'TwinPPA.not_joinable_of_mlab' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPA.not_joinable_of_mlab
+/-- info: 'TwinPPA.not_joinable_of_fix' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPA.not_joinable_of_fix
+/-- info: 'TwinPPA.pureVals_eq' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPA.pureVals_eq
+/-- info: 'TwinPPA.M_row1_row4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPA.M_row1_row4
+/-- info: 'TwinPPA.M_rows_eq_row1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPA.M_rows_eq_row1
+/-- info: 'TwinPPA.mv_sides' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPA.mv_sides
+/-- info: 'TwinPPA.mem_toTrans' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPA.mem_toTrans
+/-- info: 'TwinPPA.mem_entPairs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPA.mem_entPairs
+/-- info: 'TwinPPA.getD_ge' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPA.getD_ge
+/-- info: 'TwinPPA.mem_rowPairs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPA.mem_rowPairs
+/-- info: 'TwinPPA.eq_of_eqPL' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPA.eq_of_eqPL
+/-- info: 'TwinPPA.adj_of_outOK' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPA.adj_of_outOK
+/-- info: 'TwinPPA.mem_O' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPA.mem_O
+/-- info: 'TwinPPA.lt_of_T' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPA.lt_of_T
+/-- info: 'TwinPPA.runsT_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPA.runsT_lt
+/-- info: 'TwinPPA.runs_of_runsT' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPA.runs_of_runsT
+/-- info: 'TwinPPA.runsT_of_runs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPA.runsT_of_runs
+/-- info: 'TwinPPA.closedT_append' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPA.closedT_append
+/-- info: 'TwinPPA.closed_of_closedT' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPA.closed_of_closedT
+/-- info: 'TwinPPA.yRule_of_yRuleT' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPA.yRule_of_yRuleT
+/-- info: 'TwinPPA.mlabel_of_mlabT' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPA.mlabel_of_mlabT
+/-- info: 'TwinPPA.argFree_of_argFreeT' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPA.argFree_of_argFreeT
+/-- info: 'TwinPPA.not_joinable_of_tab' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPA.not_joinable_of_tab
+
+-- ## Stage 535: the product-free PP instances (`Universality/TwinPPACerts*.lean`, generated by `probes/stage535_acert.py`)
+/-- info: 'TwinPPACerts.ctx_nv7' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_nv7
+/-- info: 'TwinPPACerts.nv7_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.nv7_rej
+/-- info: 'TwinPPACerts.nv7_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.nv7_rejC
+/-- info: 'TwinPPACerts.ctx_nv5' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_nv5
+/-- info: 'TwinPPACerts.nv5_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.nv5_rej
+/-- info: 'TwinPPACerts.nv5_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.nv5_rejC
+/-- info: 'TwinPPACerts.ctx_nv3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_nv3
+/-- info: 'TwinPPACerts.nv3_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.nv3_rej
+/-- info: 'TwinPPACerts.nv3_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.nv3_rejC
+/-- info: 'TwinPPACerts.ctx_nv1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_nv1
+/-- info: 'TwinPPACerts.nv1_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.nv1_rej
+/-- info: 'TwinPPACerts.nv1_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.nv1_rejC
+/-- info: 'TwinPPACerts.ctx_nv6' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_nv6
+/-- info: 'TwinPPACerts.nv6_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.nv6_rej
+/-- info: 'TwinPPACerts.nv6_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.nv6_rejC
+/-- info: 'TwinPPACerts.ctx_nv4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_nv4
+/-- info: 'TwinPPACerts.nv4_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.nv4_rej
+/-- info: 'TwinPPACerts.nv4_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.nv4_rejC
+/-- info: 'TwinPPACerts.ctx_nv2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_nv2
+/-- info: 'TwinPPACerts.nv2_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.nv2_rej
+/-- info: 'TwinPPACerts.nv2_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.nv2_rejC
+/-- info: 'TwinPPACerts.ctx_om8' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om8
+/-- info: 'TwinPPACerts.om8_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om8_rej
+/-- info: 'TwinPPACerts.om8_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om8_rejC
+/-- info: 'TwinPPACerts.ctx_om9' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om9
+/-- info: 'TwinPPACerts.om9_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om9_rej
+/-- info: 'TwinPPACerts.om9_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om9_rejC
+/-- info: 'TwinPPACerts.ctx_om1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om1
+/-- info: 'TwinPPACerts.om1_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om1_rej
+/-- info: 'TwinPPACerts.om1_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om1_rejC
+/-- info: 'TwinPPACerts.ctx_om10' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om10
+/-- info: 'TwinPPACerts.om10_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om10_rej
+/-- info: 'TwinPPACerts.om10_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om10_rejC
+/-- info: 'TwinPPACerts.ctx_om4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om4
+/-- info: 'TwinPPACerts.om4_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om4_rej
+/-- info: 'TwinPPACerts.om4_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om4_rejC
+/-- info: 'TwinPPACerts.ctx_om5' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om5
+/-- info: 'TwinPPACerts.om5_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om5_rej
+/-- info: 'TwinPPACerts.om5_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om5_rejC
+/-- info: 'TwinPPACerts.ctx_om12' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om12
+/-- info: 'TwinPPACerts.om12_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om12_rej
+/-- info: 'TwinPPACerts.om12_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om12_rejC
+/-- info: 'TwinPPACerts.ctx_om3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om3
+/-- info: 'TwinPPACerts.om3_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om3_rej
+/-- info: 'TwinPPACerts.om3_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om3_rejC
+/-- info: 'TwinPPACerts.ctx_om7' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om7
+/-- info: 'TwinPPACerts.om7_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om7_rej
+/-- info: 'TwinPPACerts.om7_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om7_rejC
+/-- info: 'TwinPPACerts.ctx_om11' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om11
+/-- info: 'TwinPPACerts.om11_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om11_rej
+/-- info: 'TwinPPACerts.om11_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om11_rejC
+/-- info: 'TwinPPACerts.ctx_om6' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om6
+/-- info: 'TwinPPACerts.om6_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om6_rej
+/-- info: 'TwinPPACerts.om6_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om6_rejC
+/-- info: 'TwinPPACerts.ctx_om131' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om131
+/-- info: 'TwinPPACerts.om131_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om131_rej
+/-- info: 'TwinPPACerts.om131_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om131_rejC
+/-- info: 'TwinPPACerts.ctx_om146' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om146
+/-- info: 'TwinPPACerts.om146_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om146_rej
+/-- info: 'TwinPPACerts.om146_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om146_rejC
+/-- info: 'TwinPPACerts.ctx_om48' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om48
+/-- info: 'TwinPPACerts.om48_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om48_rej
+/-- info: 'TwinPPACerts.om48_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om48_rejC
+/-- info: 'TwinPPACerts.ctx_om18' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om18
+/-- info: 'TwinPPACerts.om18_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om18_rej
+/-- info: 'TwinPPACerts.om18_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om18_rejC
+/-- info: 'TwinPPACerts.ctx_om32' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om32
+/-- info: 'TwinPPACerts.om32_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om32_rej
+/-- info: 'TwinPPACerts.om32_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om32_rejC
+/-- info: 'TwinPPACerts.ctx_om185' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om185
+/-- info: 'TwinPPACerts.om185_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om185_rej
+/-- info: 'TwinPPACerts.om185_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om185_rejC
+/-- info: 'TwinPPACerts.ctx_om194' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om194
+/-- info: 'TwinPPACerts.om194_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om194_rej
+/-- info: 'TwinPPACerts.om194_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om194_rejC
+/-- info: 'TwinPPACerts.ctx_om33' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om33
+/-- info: 'TwinPPACerts.om33_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om33_rej
+/-- info: 'TwinPPACerts.om33_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om33_rejC
+/-- info: 'TwinPPACerts.ctx_om69' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om69
+/-- info: 'TwinPPACerts.om69_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om69_rej
+/-- info: 'TwinPPACerts.om69_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om69_rejC
+/-- info: 'TwinPPACerts.ctx_om70' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om70
+/-- info: 'TwinPPACerts.om70_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om70_rej
+/-- info: 'TwinPPACerts.om70_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om70_rejC
+/-- info: 'TwinPPACerts.ctx_om133' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om133
+/-- info: 'TwinPPACerts.om133_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om133_rej
+/-- info: 'TwinPPACerts.om133_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om133_rejC
+/-- info: 'TwinPPACerts.ctx_om210' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om210
+/-- info: 'TwinPPACerts.om210_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om210_rej
+/-- info: 'TwinPPACerts.om210_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om210_rejC
+/-- info: 'TwinPPACerts.ctx_om31' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om31
+/-- info: 'TwinPPACerts.om31_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om31_rej
+/-- info: 'TwinPPACerts.om31_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om31_rejC
+/-- info: 'TwinPPACerts.ctx_om141' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om141
+/-- info: 'TwinPPACerts.om141_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om141_rej
+/-- info: 'TwinPPACerts.om141_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om141_rejC
+/-- info: 'TwinPPACerts.ctx_om64' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om64
+/-- info: 'TwinPPACerts.om64_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om64_rej
+/-- info: 'TwinPPACerts.om64_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om64_rejC
+/-- info: 'TwinPPACerts.ctx_om121' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om121
+/-- info: 'TwinPPACerts.om121_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om121_rej
+/-- info: 'TwinPPACerts.om121_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om121_rejC
+/-- info: 'TwinPPACerts.ctx_om142' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om142
+/-- info: 'TwinPPACerts.om142_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om142_rej
+/-- info: 'TwinPPACerts.om142_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om142_rejC
+/-- info: 'TwinPPACerts.ctx_om147' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om147
+/-- info: 'TwinPPACerts.om147_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om147_rej
+/-- info: 'TwinPPACerts.om147_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om147_rejC
+/-- info: 'TwinPPACerts.ctx_om81' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om81
+/-- info: 'TwinPPACerts.om81_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om81_rej
+/-- info: 'TwinPPACerts.om81_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om81_rejC
+/-- info: 'TwinPPACerts.ctx_om83' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om83
+/-- info: 'TwinPPACerts.om83_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om83_rej
+/-- info: 'TwinPPACerts.om83_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om83_rejC
+/-- info: 'TwinPPACerts.ctx_om84' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om84
+/-- info: 'TwinPPACerts.om84_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om84_rej
+/-- info: 'TwinPPACerts.om84_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om84_rejC
+/-- info: 'TwinPPACerts.ctx_om86' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om86
+/-- info: 'TwinPPACerts.om86_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om86_rej
+/-- info: 'TwinPPACerts.om86_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om86_rejC
+/-- info: 'TwinPPACerts.ctx_om46' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om46
+/-- info: 'TwinPPACerts.om46_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om46_rej
+/-- info: 'TwinPPACerts.om46_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om46_rejC
+/-- info: 'TwinPPACerts.ctx_om87' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om87
+/-- info: 'TwinPPACerts.om87_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om87_rej
+/-- info: 'TwinPPACerts.om87_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om87_rejC
+/-- info: 'TwinPPACerts.ctx_om47' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om47
+/-- info: 'TwinPPACerts.om47_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om47_rej
+/-- info: 'TwinPPACerts.om47_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om47_rejC
+/-- info: 'TwinPPACerts.ctx_om20' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om20
+/-- info: 'TwinPPACerts.om20_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om20_rej
+/-- info: 'TwinPPACerts.om20_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om20_rejC
+/-- info: 'TwinPPACerts.ctx_om36' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om36
+/-- info: 'TwinPPACerts.om36_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om36_rej
+/-- info: 'TwinPPACerts.om36_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om36_rejC
+/-- info: 'TwinPPACerts.ctx_om42' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om42
+/-- info: 'TwinPPACerts.om42_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om42_rej
+/-- info: 'TwinPPACerts.om42_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om42_rejC
+/-- info: 'TwinPPACerts.ctx_om186' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om186
+/-- info: 'TwinPPACerts.om186_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om186_rej
+/-- info: 'TwinPPACerts.om186_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om186_rejC
+/-- info: 'TwinPPACerts.ctx_om37' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om37
+/-- info: 'TwinPPACerts.om37_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om37_rej
+/-- info: 'TwinPPACerts.om37_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om37_rejC
+/-- info: 'TwinPPACerts.ctx_om43' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om43
+/-- info: 'TwinPPACerts.om43_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om43_rej
+/-- info: 'TwinPPACerts.om43_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om43_rejC
+/-- info: 'TwinPPACerts.ctx_om44' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om44
+/-- info: 'TwinPPACerts.om44_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om44_rej
+/-- info: 'TwinPPACerts.om44_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om44_rejC
+/-- info: 'TwinPPACerts.ctx_om24' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om24
+/-- info: 'TwinPPACerts.om24_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om24_rej
+/-- info: 'TwinPPACerts.om24_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om24_rejC
+/-- info: 'TwinPPACerts.ctx_om29' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om29
+/-- info: 'TwinPPACerts.om29_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om29_rej
+/-- info: 'TwinPPACerts.om29_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om29_rejC
+/-- info: 'TwinPPACerts.ctx_om130' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om130
+/-- info: 'TwinPPACerts.om130_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om130_rej
+/-- info: 'TwinPPACerts.om130_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om130_rejC
+/-- info: 'TwinPPACerts.ctx_om22' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om22
+/-- info: 'TwinPPACerts.om22_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om22_rej
+/-- info: 'TwinPPACerts.om22_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om22_rejC
+/-- info: 'TwinPPACerts.ctx_om39' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om39
+/-- info: 'TwinPPACerts.om39_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om39_rej
+/-- info: 'TwinPPACerts.om39_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om39_rejC
+/-- info: 'TwinPPACerts.ctx_om118' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om118
+/-- info: 'TwinPPACerts.om118_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om118_rej
+/-- info: 'TwinPPACerts.om118_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om118_rejC
+/-- info: 'TwinPPACerts.ctx_om45' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om45
+/-- info: 'TwinPPACerts.om45_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om45_rej
+/-- info: 'TwinPPACerts.om45_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om45_rejC
+/-- info: 'TwinPPACerts.ctx_om76' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om76
+/-- info: 'TwinPPACerts.om76_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om76_rej
+/-- info: 'TwinPPACerts.om76_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om76_rejC
+/-- info: 'TwinPPACerts.ctx_om25' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om25
+/-- info: 'TwinPPACerts.om25_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om25_rej
+/-- info: 'TwinPPACerts.om25_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om25_rejC
+/-- info: 'TwinPPACerts.ctx_om136' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om136
+/-- info: 'TwinPPACerts.om136_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om136_rej
+/-- info: 'TwinPPACerts.om136_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om136_rejC
+/-- info: 'TwinPPACerts.ctx_om21' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om21
+/-- info: 'TwinPPACerts.om21_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om21_rej
+/-- info: 'TwinPPACerts.om21_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om21_rejC
+/-- info: 'TwinPPACerts.ctx_om63' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om63
+/-- info: 'TwinPPACerts.om63_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om63_rej
+/-- info: 'TwinPPACerts.om63_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om63_rejC
+/-- info: 'TwinPPACerts.ctx_om82' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om82
+/-- info: 'TwinPPACerts.om82_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om82_rej
+/-- info: 'TwinPPACerts.om82_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om82_rejC
+/-- info: 'TwinPPACerts.ctx_om75' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om75
+/-- info: 'TwinPPACerts.om75_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om75_rej
+/-- info: 'TwinPPACerts.om75_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om75_rejC
+/-- info: 'TwinPPACerts.ctx_om120' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om120
+/-- info: 'TwinPPACerts.om120_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om120_rej
+/-- info: 'TwinPPACerts.om120_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om120_rejC
+/-- info: 'TwinPPACerts.ctx_om143' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om143
+/-- info: 'TwinPPACerts.om143_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om143_rej
+/-- info: 'TwinPPACerts.om143_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om143_rejC
+/-- info: 'TwinPPACerts.ctx_om213' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om213
+/-- info: 'TwinPPACerts.om213_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om213_rej
+/-- info: 'TwinPPACerts.om213_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om213_rejC
+/-- info: 'TwinPPACerts.ctx_om117' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om117
+/-- info: 'TwinPPACerts.om117_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om117_rej
+/-- info: 'TwinPPACerts.om117_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om117_rejC
+/-- info: 'TwinPPACerts.ctx_om211' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om211
+/-- info: 'TwinPPACerts.om211_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om211_rej
+/-- info: 'TwinPPACerts.om211_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om211_rejC
+/-- info: 'TwinPPACerts.ctx_om135' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om135
+/-- info: 'TwinPPACerts.om135_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om135_rej
+/-- info: 'TwinPPACerts.om135_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om135_rejC
+/-- info: 'TwinPPACerts.ctx_om198' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om198
+/-- info: 'TwinPPACerts.om198_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om198_rej
+/-- info: 'TwinPPACerts.om198_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om198_rejC
+/-- info: 'TwinPPACerts.ctx_om188' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om188
+/-- info: 'TwinPPACerts.om188_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om188_rej
+/-- info: 'TwinPPACerts.om188_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om188_rejC
+/-- info: 'TwinPPACerts.ctx_om219' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om219
+/-- info: 'TwinPPACerts.om219_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om219_rej
+/-- info: 'TwinPPACerts.om219_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om219_rejC
+/-- info: 'TwinPPACerts.ctx_om85' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om85
+/-- info: 'TwinPPACerts.om85_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om85_rej
+/-- info: 'TwinPPACerts.om85_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om85_rejC
+/-- info: 'TwinPPACerts.ctx_om62' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om62
+/-- info: 'TwinPPACerts.om62_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om62_rej
+/-- info: 'TwinPPACerts.om62_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om62_rejC
+/-- info: 'TwinPPACerts.ctx_om220' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om220
+/-- info: 'TwinPPACerts.om220_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om220_rej
+/-- info: 'TwinPPACerts.om220_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om220_rejC
+/-- info: 'TwinPPACerts.ctx_om221' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om221
+/-- info: 'TwinPPACerts.om221_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om221_rej
+/-- info: 'TwinPPACerts.om221_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om221_rejC
+/-- info: 'TwinPPACerts.ctx_om222' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om222
+/-- info: 'TwinPPACerts.om222_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om222_rej
+/-- info: 'TwinPPACerts.om222_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om222_rejC
+/-- info: 'TwinPPACerts.ctx_om218' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om218
+/-- info: 'TwinPPACerts.om218_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om218_rej
+/-- info: 'TwinPPACerts.om218_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om218_rejC
+/-- info: 'TwinPPACerts.ctx_om223' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om223
+/-- info: 'TwinPPACerts.om223_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om223_rej
+/-- info: 'TwinPPACerts.om223_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om223_rejC
+/-- info: 'TwinPPACerts.ctx_om28' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om28
+/-- info: 'TwinPPACerts.om28_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om28_rej
+/-- info: 'TwinPPACerts.om28_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om28_rejC
+/-- info: 'TwinPPACerts.ctx_om23' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om23
+/-- info: 'TwinPPACerts.om23_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om23_rej
+/-- info: 'TwinPPACerts.om23_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om23_rejC
+/-- info: 'TwinPPACerts.ctx_om17' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om17
+/-- info: 'TwinPPACerts.om17_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om17_rej
+/-- info: 'TwinPPACerts.om17_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om17_rejC
+/-- info: 'TwinPPACerts.ctx_om80' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om80
+/-- info: 'TwinPPACerts.om80_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om80_rej
+/-- info: 'TwinPPACerts.om80_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om80_rejC
+/-- info: 'TwinPPACerts.ctx_om41' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om41
+/-- info: 'TwinPPACerts.om41_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om41_rej
+/-- info: 'TwinPPACerts.om41_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om41_rejC
+/-- info: 'TwinPPACerts.ctx_om132' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om132
+/-- info: 'TwinPPACerts.om132_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om132_rej
+/-- info: 'TwinPPACerts.om132_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om132_rejC
+/-- info: 'TwinPPACerts.ctx_om111' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om111
+/-- info: 'TwinPPACerts.om111_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om111_rej
+/-- info: 'TwinPPACerts.om111_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om111_rejC
+/-- info: 'TwinPPACerts.ctx_om112' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om112
+/-- info: 'TwinPPACerts.om112_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om112_rej
+/-- info: 'TwinPPACerts.om112_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om112_rejC
+/-- info: 'TwinPPACerts.ctx_om61' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om61
+/-- info: 'TwinPPACerts.om61_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om61_rej
+/-- info: 'TwinPPACerts.om61_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om61_rejC
+/-- info: 'TwinPPACerts.ctx_om56' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om56
+/-- info: 'TwinPPACerts.om56_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om56_rej
+/-- info: 'TwinPPACerts.om56_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om56_rejC
+/-- info: 'TwinPPACerts.ctx_om110' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om110
+/-- info: 'TwinPPACerts.om110_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om110_rej
+/-- info: 'TwinPPACerts.om110_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om110_rejC
+/-- info: 'TwinPPACerts.ctx_om113' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om113
+/-- info: 'TwinPPACerts.om113_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om113_rej
+/-- info: 'TwinPPACerts.om113_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om113_rejC
+/-- info: 'TwinPPACerts.ctx_om114' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om114
+/-- info: 'TwinPPACerts.om114_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om114_rej
+/-- info: 'TwinPPACerts.om114_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om114_rejC
+/-- info: 'TwinPPACerts.ctx_om115' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om115
+/-- info: 'TwinPPACerts.om115_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om115_rej
+/-- info: 'TwinPPACerts.om115_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om115_rejC
+/-- info: 'TwinPPACerts.ctx_om60' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om60
+/-- info: 'TwinPPACerts.om60_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om60_rej
+/-- info: 'TwinPPACerts.om60_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om60_rejC
+/-- info: 'TwinPPACerts.ctx_om191' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om191
+/-- info: 'TwinPPACerts.om191_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om191_rej
+/-- info: 'TwinPPACerts.om191_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om191_rejC
+/-- info: 'TwinPPACerts.ctx_om192' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om192
+/-- info: 'TwinPPACerts.om192_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om192_rej
+/-- info: 'TwinPPACerts.om192_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om192_rejC
+/-- info: 'TwinPPACerts.ctx_om140' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om140
+/-- info: 'TwinPPACerts.om140_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om140_rej
+/-- info: 'TwinPPACerts.om140_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om140_rejC
+/-- info: 'TwinPPACerts.ctx_om27' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om27
+/-- info: 'TwinPPACerts.om27_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om27_rej
+/-- info: 'TwinPPACerts.om27_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om27_rejC
+/-- info: 'TwinPPACerts.ctx_om58' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om58
+/-- info: 'TwinPPACerts.om58_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om58_rej
+/-- info: 'TwinPPACerts.om58_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om58_rejC
+/-- info: 'TwinPPACerts.ctx_om57' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om57
+/-- info: 'TwinPPACerts.om57_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om57_rej
+/-- info: 'TwinPPACerts.om57_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om57_rejC
+/-- info: 'TwinPPACerts.ctx_om59' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om59
+/-- info: 'TwinPPACerts.om59_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om59_rej
+/-- info: 'TwinPPACerts.om59_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om59_rejC
+/-- info: 'TwinPPACerts.ctx_om190' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om190
+/-- info: 'TwinPPACerts.om190_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om190_rej
+/-- info: 'TwinPPACerts.om190_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om190_rejC
+/-- info: 'TwinPPACerts.ctx_om91' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om91
+/-- info: 'TwinPPACerts.om91_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om91_rej
+/-- info: 'TwinPPACerts.om91_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om91_rejC
+/-- info: 'TwinPPACerts.ctx_om166' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om166
+/-- info: 'TwinPPACerts.om166_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om166_rej
+/-- info: 'TwinPPACerts.om166_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om166_rejC
+/-- info: 'TwinPPACerts.ctx_om167' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om167
+/-- info: 'TwinPPACerts.om167_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om167_rej
+/-- info: 'TwinPPACerts.om167_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om167_rejC
+/-- info: 'TwinPPACerts.ctx_om89' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om89
+/-- info: 'TwinPPACerts.om89_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om89_rej
+/-- info: 'TwinPPACerts.om89_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om89_rejC
+/-- info: 'TwinPPACerts.ctx_om19' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om19
+/-- info: 'TwinPPACerts.om19_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om19_rej
+/-- info: 'TwinPPACerts.om19_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om19_rejC
+/-- info: 'TwinPPACerts.ctx_om163' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om163
+/-- info: 'TwinPPACerts.om163_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om163_rej
+/-- info: 'TwinPPACerts.om163_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om163_rejC
+/-- info: 'TwinPPACerts.ctx_om134' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om134
+/-- info: 'TwinPPACerts.om134_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om134_rej
+/-- info: 'TwinPPACerts.om134_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om134_rejC
+/-- info: 'TwinPPACerts.ctx_om196' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om196
+/-- info: 'TwinPPACerts.om196_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om196_rej
+/-- info: 'TwinPPACerts.om196_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om196_rejC
+/-- info: 'TwinPPACerts.ctx_om148' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om148
+/-- info: 'TwinPPACerts.om148_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om148_rej
+/-- info: 'TwinPPACerts.om148_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om148_rejC
+/-- info: 'TwinPPACerts.ctx_om72' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om72
+/-- info: 'TwinPPACerts.om72_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om72_rej
+/-- info: 'TwinPPACerts.om72_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om72_rejC
+/-- info: 'TwinPPACerts.ctx_om13' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.ctx_om13
+/-- info: 'TwinPPACerts.om13_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om13_rej
+/-- info: 'TwinPPACerts.om13_rejC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.om13_rejC
+/-- info: 'TwinPPACerts.ctl_argFails' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.ctl_argFails
+/-- info: 'TwinPPACerts.ctl_mlabFails' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.ctl_mlabFails
+/-- info: 'TwinPPACerts.ctl_runs' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.ctl_runs
+/-- info: 'TwinPPACerts.ctl_noMlabel' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.ctl_noMlabel
+/-- info: 'TwinPPACerts.acc_SSyS_acc' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.acc_SSyS_acc
+/-- info: 'TwinPPACerts.acc_SSyS_checks' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.acc_SSyS_checks
+/-- info: 'TwinPPACerts.acc_SSyS_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.acc_SSyS_pure
+/-- info: 'TwinPPACerts.n_nv7_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_nv7_P1
+/-- info: 'TwinPPACerts.out_nv7_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_nv7_P1
+/-- info: 'TwinPPACerts.mem_nv7_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_nv7_P1
+/-- info: 'TwinPPACerts.range_nv7_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_nv7_P1
+/-- info: 'TwinPPACerts.cl0_nv7_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_nv7_P1
+/-- info: 'TwinPPACerts.closed_nv7_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_nv7_P1
+/-- info: 'TwinPPACerts.y1_nv7_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_nv7_P1
+/-- info: 'TwinPPACerts.y2_nv7_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_nv7_P1
+/-- info: 'TwinPPACerts.mlab_nv7_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_nv7_P1
+/-- info: 'TwinPPACerts.arg_nv7_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_nv7_P1
+/-- info: 'TwinPPACerts.sep_nv7_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_nv7_P1
+/-- info: 'TwinPPACerts.n_nv7_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_nv7_P3
+/-- info: 'TwinPPACerts.out_nv7_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_nv7_P3
+/-- info: 'TwinPPACerts.mem_nv7_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_nv7_P3
+/-- info: 'TwinPPACerts.range_nv7_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_nv7_P3
+/-- info: 'TwinPPACerts.cl0_nv7_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_nv7_P3
+/-- info: 'TwinPPACerts.closed_nv7_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_nv7_P3
+/-- info: 'TwinPPACerts.y1_nv7_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_nv7_P3
+/-- info: 'TwinPPACerts.y2_nv7_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_nv7_P3
+/-- info: 'TwinPPACerts.mlab_nv7_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_nv7_P3
+/-- info: 'TwinPPACerts.arg_nv7_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_nv7_P3
+/-- info: 'TwinPPACerts.sep_nv7_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_nv7_P3
+/-- info: 'TwinPPACerts.n_nv7_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_nv7_P2
+/-- info: 'TwinPPACerts.out_nv7_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_nv7_P2
+/-- info: 'TwinPPACerts.mem_nv7_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_nv7_P2
+/-- info: 'TwinPPACerts.range_nv7_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_nv7_P2
+/-- info: 'TwinPPACerts.cl0_nv7_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_nv7_P2
+/-- info: 'TwinPPACerts.closed_nv7_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_nv7_P2
+/-- info: 'TwinPPACerts.y1_nv7_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_nv7_P2
+/-- info: 'TwinPPACerts.y2_nv7_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_nv7_P2
+/-- info: 'TwinPPACerts.mlab_nv7_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_nv7_P2
+/-- info: 'TwinPPACerts.arg_nv7_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_nv7_P2
+/-- info: 'TwinPPACerts.sep_nv7_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_nv7_P2
+/-- info: 'TwinPPACerts.n_nv7_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_nv7_P4
+/-- info: 'TwinPPACerts.out_nv7_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_nv7_P4
+/-- info: 'TwinPPACerts.mem_nv7_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_nv7_P4
+/-- info: 'TwinPPACerts.range_nv7_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_nv7_P4
+/-- info: 'TwinPPACerts.cl0_nv7_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_nv7_P4
+/-- info: 'TwinPPACerts.closed_nv7_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_nv7_P4
+/-- info: 'TwinPPACerts.y1_nv7_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_nv7_P4
+/-- info: 'TwinPPACerts.y2_nv7_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_nv7_P4
+/-- info: 'TwinPPACerts.mlab_nv7_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_nv7_P4
+/-- info: 'TwinPPACerts.arg_nv7_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_nv7_P4
+/-- info: 'TwinPPACerts.sep_nv7_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_nv7_P4
+/-- info: 'TwinPPACerts.n_nv5_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_nv5_P2
+/-- info: 'TwinPPACerts.out_nv5_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_nv5_P2
+/-- info: 'TwinPPACerts.mem_nv5_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_nv5_P2
+/-- info: 'TwinPPACerts.range_nv5_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_nv5_P2
+/-- info: 'TwinPPACerts.cl0_nv5_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_nv5_P2
+/-- info: 'TwinPPACerts.cl1_nv5_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_nv5_P2
+/-- info: 'TwinPPACerts.closed_nv5_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_nv5_P2
+/-- info: 'TwinPPACerts.y1_nv5_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_nv5_P2
+/-- info: 'TwinPPACerts.y2_nv5_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_nv5_P2
+/-- info: 'TwinPPACerts.mlab_nv5_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_nv5_P2
+/-- info: 'TwinPPACerts.arg_nv5_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_nv5_P2
+/-- info: 'TwinPPACerts.sep_nv5_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_nv5_P2
+/-- info: 'TwinPPACerts.n_nv3_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_nv3_P2
+/-- info: 'TwinPPACerts.out_nv3_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_nv3_P2
+/-- info: 'TwinPPACerts.mem_nv3_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_nv3_P2
+/-- info: 'TwinPPACerts.range_nv3_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_nv3_P2
+/-- info: 'TwinPPACerts.cl0_nv3_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_nv3_P2
+/-- info: 'TwinPPACerts.cl1_nv3_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_nv3_P2
+/-- info: 'TwinPPACerts.closed_nv3_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_nv3_P2
+/-- info: 'TwinPPACerts.y1_nv3_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_nv3_P2
+/-- info: 'TwinPPACerts.y2_nv3_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_nv3_P2
+/-- info: 'TwinPPACerts.mlab_nv3_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_nv3_P2
+/-- info: 'TwinPPACerts.arg_nv3_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_nv3_P2
+/-- info: 'TwinPPACerts.sep_nv3_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_nv3_P2
+/-- info: 'TwinPPACerts.n_nv1_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_nv1_P2
+/-- info: 'TwinPPACerts.out_nv1_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_nv1_P2
+/-- info: 'TwinPPACerts.mem_nv1_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_nv1_P2
+/-- info: 'TwinPPACerts.range_nv1_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_nv1_P2
+/-- info: 'TwinPPACerts.cl0_nv1_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_nv1_P2
+/-- info: 'TwinPPACerts.cl1_nv1_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_nv1_P2
+/-- info: 'TwinPPACerts.closed_nv1_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_nv1_P2
+/-- info: 'TwinPPACerts.y1_nv1_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_nv1_P2
+/-- info: 'TwinPPACerts.y2_nv1_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_nv1_P2
+/-- info: 'TwinPPACerts.mlab_nv1_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_nv1_P2
+/-- info: 'TwinPPACerts.arg_nv1_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_nv1_P2
+/-- info: 'TwinPPACerts.sep_nv1_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_nv1_P2
+/-- info: 'TwinPPACerts.n_nv5_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_nv5_P4
+/-- info: 'TwinPPACerts.out_nv5_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_nv5_P4
+/-- info: 'TwinPPACerts.mem_nv5_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_nv5_P4
+/-- info: 'TwinPPACerts.range_nv5_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_nv5_P4
+/-- info: 'TwinPPACerts.cl0_nv5_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_nv5_P4
+/-- info: 'TwinPPACerts.cl1_nv5_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_nv5_P4
+/-- info: 'TwinPPACerts.cl2_nv5_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_nv5_P4
+/-- info: 'TwinPPACerts.cl3_nv5_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl3_nv5_P4
+/-- info: 'TwinPPACerts.cl4_nv5_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl4_nv5_P4
+/-- info: 'TwinPPACerts.closed_nv5_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_nv5_P4
+/-- info: 'TwinPPACerts.y1_nv5_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_nv5_P4
+/-- info: 'TwinPPACerts.y2_nv5_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_nv5_P4
+/-- info: 'TwinPPACerts.mlab_nv5_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_nv5_P4
+/-- info: 'TwinPPACerts.arg_nv5_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_nv5_P4
+/-- info: 'TwinPPACerts.sep_nv5_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_nv5_P4
+/-- info: 'TwinPPACerts.n_nv3_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_nv3_P4
+/-- info: 'TwinPPACerts.out_nv3_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_nv3_P4
+/-- info: 'TwinPPACerts.mem_nv3_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_nv3_P4
+/-- info: 'TwinPPACerts.range_nv3_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_nv3_P4
+/-- info: 'TwinPPACerts.cl0_nv3_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_nv3_P4
+/-- info: 'TwinPPACerts.cl1_nv3_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_nv3_P4
+/-- info: 'TwinPPACerts.cl2_nv3_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_nv3_P4
+/-- info: 'TwinPPACerts.cl3_nv3_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl3_nv3_P4
+/-- info: 'TwinPPACerts.cl4_nv3_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl4_nv3_P4
+/-- info: 'TwinPPACerts.closed_nv3_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_nv3_P4
+/-- info: 'TwinPPACerts.y1_nv3_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_nv3_P4
+/-- info: 'TwinPPACerts.y2_nv3_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_nv3_P4
+/-- info: 'TwinPPACerts.mlab_nv3_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_nv3_P4
+/-- info: 'TwinPPACerts.arg_nv3_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_nv3_P4
+/-- info: 'TwinPPACerts.sep_nv3_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_nv3_P4
+/-- info: 'TwinPPACerts.n_nv1_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_nv1_P4
+/-- info: 'TwinPPACerts.out_nv1_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_nv1_P4
+/-- info: 'TwinPPACerts.mem_nv1_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_nv1_P4
+/-- info: 'TwinPPACerts.range_nv1_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_nv1_P4
+/-- info: 'TwinPPACerts.cl0_nv1_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_nv1_P4
+/-- info: 'TwinPPACerts.cl1_nv1_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_nv1_P4
+/-- info: 'TwinPPACerts.cl2_nv1_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_nv1_P4
+/-- info: 'TwinPPACerts.cl3_nv1_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl3_nv1_P4
+/-- info: 'TwinPPACerts.cl4_nv1_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl4_nv1_P4
+/-- info: 'TwinPPACerts.closed_nv1_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_nv1_P4
+/-- info: 'TwinPPACerts.y1_nv1_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_nv1_P4
+/-- info: 'TwinPPACerts.y2_nv1_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_nv1_P4
+/-- info: 'TwinPPACerts.mlab_nv1_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_nv1_P4
+/-- info: 'TwinPPACerts.arg_nv1_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_nv1_P4
+/-- info: 'TwinPPACerts.sep_nv1_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_nv1_P4
+/-- info: 'TwinPPACerts.n_nv6_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_nv6_P3
+/-- info: 'TwinPPACerts.out_nv6_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_nv6_P3
+/-- info: 'TwinPPACerts.mem_nv6_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_nv6_P3
+/-- info: 'TwinPPACerts.range_nv6_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_nv6_P3
+/-- info: 'TwinPPACerts.cl0_nv6_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_nv6_P3
+/-- info: 'TwinPPACerts.closed_nv6_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_nv6_P3
+/-- info: 'TwinPPACerts.y1_nv6_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_nv6_P3
+/-- info: 'TwinPPACerts.y2_nv6_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_nv6_P3
+/-- info: 'TwinPPACerts.mlab_nv6_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_nv6_P3
+/-- info: 'TwinPPACerts.arg_nv6_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_nv6_P3
+/-- info: 'TwinPPACerts.sep_nv6_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_nv6_P3
+/-- info: 'TwinPPACerts.n_nv4_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_nv4_P3
+/-- info: 'TwinPPACerts.out_nv4_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_nv4_P3
+/-- info: 'TwinPPACerts.mem_nv4_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_nv4_P3
+/-- info: 'TwinPPACerts.range_nv4_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_nv4_P3
+/-- info: 'TwinPPACerts.cl0_nv4_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_nv4_P3
+/-- info: 'TwinPPACerts.closed_nv4_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_nv4_P3
+/-- info: 'TwinPPACerts.y1_nv4_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_nv4_P3
+/-- info: 'TwinPPACerts.y2_nv4_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_nv4_P3
+/-- info: 'TwinPPACerts.mlab_nv4_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_nv4_P3
+/-- info: 'TwinPPACerts.arg_nv4_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_nv4_P3
+/-- info: 'TwinPPACerts.sep_nv4_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_nv4_P3
+/-- info: 'TwinPPACerts.n_nv2_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_nv2_P3
+/-- info: 'TwinPPACerts.out_nv2_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_nv2_P3
+/-- info: 'TwinPPACerts.mem_nv2_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_nv2_P3
+/-- info: 'TwinPPACerts.range_nv2_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_nv2_P3
+/-- info: 'TwinPPACerts.cl0_nv2_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_nv2_P3
+/-- info: 'TwinPPACerts.closed_nv2_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_nv2_P3
+/-- info: 'TwinPPACerts.y1_nv2_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_nv2_P3
+/-- info: 'TwinPPACerts.y2_nv2_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_nv2_P3
+/-- info: 'TwinPPACerts.mlab_nv2_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_nv2_P3
+/-- info: 'TwinPPACerts.arg_nv2_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_nv2_P3
+/-- info: 'TwinPPACerts.sep_nv2_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_nv2_P3
+/-- info: 'TwinPPACerts.n_nv6_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_nv6_P1
+/-- info: 'TwinPPACerts.out_nv6_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_nv6_P1
+/-- info: 'TwinPPACerts.mem_nv6_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_nv6_P1
+/-- info: 'TwinPPACerts.range_nv6_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_nv6_P1
+/-- info: 'TwinPPACerts.cl0_nv6_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_nv6_P1
+/-- info: 'TwinPPACerts.closed_nv6_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_nv6_P1
+/-- info: 'TwinPPACerts.y1_nv6_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_nv6_P1
+/-- info: 'TwinPPACerts.y2_nv6_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_nv6_P1
+/-- info: 'TwinPPACerts.mlab_nv6_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_nv6_P1
+/-- info: 'TwinPPACerts.arg_nv6_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_nv6_P1
+/-- info: 'TwinPPACerts.sep_nv6_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_nv6_P1
+/-- info: 'TwinPPACerts.n_nv6_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_nv6_P2
+/-- info: 'TwinPPACerts.out_nv6_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_nv6_P2
+/-- info: 'TwinPPACerts.mem_nv6_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_nv6_P2
+/-- info: 'TwinPPACerts.range_nv6_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_nv6_P2
+/-- info: 'TwinPPACerts.cl0_nv6_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_nv6_P2
+/-- info: 'TwinPPACerts.closed_nv6_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_nv6_P2
+/-- info: 'TwinPPACerts.y1_nv6_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_nv6_P2
+/-- info: 'TwinPPACerts.y2_nv6_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_nv6_P2
+/-- info: 'TwinPPACerts.mlab_nv6_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_nv6_P2
+/-- info: 'TwinPPACerts.arg_nv6_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_nv6_P2
+/-- info: 'TwinPPACerts.sep_nv6_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_nv6_P2
+/-- info: 'TwinPPACerts.n_nv4_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_nv4_P1
+/-- info: 'TwinPPACerts.out_nv4_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_nv4_P1
+/-- info: 'TwinPPACerts.mem_nv4_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_nv4_P1
+/-- info: 'TwinPPACerts.range_nv4_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_nv4_P1
+/-- info: 'TwinPPACerts.cl0_nv4_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_nv4_P1
+/-- info: 'TwinPPACerts.closed_nv4_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_nv4_P1
+/-- info: 'TwinPPACerts.y1_nv4_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_nv4_P1
+/-- info: 'TwinPPACerts.y2_nv4_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_nv4_P1
+/-- info: 'TwinPPACerts.mlab_nv4_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_nv4_P1
+/-- info: 'TwinPPACerts.arg_nv4_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_nv4_P1
+/-- info: 'TwinPPACerts.sep_nv4_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_nv4_P1
+/-- info: 'TwinPPACerts.n_nv2_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_nv2_P1
+/-- info: 'TwinPPACerts.out_nv2_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_nv2_P1
+/-- info: 'TwinPPACerts.mem_nv2_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_nv2_P1
+/-- info: 'TwinPPACerts.range_nv2_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_nv2_P1
+/-- info: 'TwinPPACerts.cl0_nv2_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_nv2_P1
+/-- info: 'TwinPPACerts.closed_nv2_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_nv2_P1
+/-- info: 'TwinPPACerts.y1_nv2_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_nv2_P1
+/-- info: 'TwinPPACerts.y2_nv2_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_nv2_P1
+/-- info: 'TwinPPACerts.mlab_nv2_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_nv2_P1
+/-- info: 'TwinPPACerts.arg_nv2_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_nv2_P1
+/-- info: 'TwinPPACerts.sep_nv2_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_nv2_P1
+/-- info: 'TwinPPACerts.n_nv4_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_nv4_P2
+/-- info: 'TwinPPACerts.out_nv4_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_nv4_P2
+/-- info: 'TwinPPACerts.mem_nv4_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_nv4_P2
+/-- info: 'TwinPPACerts.range_nv4_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_nv4_P2
+/-- info: 'TwinPPACerts.cl0_nv4_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_nv4_P2
+/-- info: 'TwinPPACerts.closed_nv4_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_nv4_P2
+/-- info: 'TwinPPACerts.y1_nv4_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_nv4_P2
+/-- info: 'TwinPPACerts.y2_nv4_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_nv4_P2
+/-- info: 'TwinPPACerts.mlab_nv4_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_nv4_P2
+/-- info: 'TwinPPACerts.arg_nv4_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_nv4_P2
+/-- info: 'TwinPPACerts.sep_nv4_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_nv4_P2
+/-- info: 'TwinPPACerts.n_nv2_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_nv2_P2
+/-- info: 'TwinPPACerts.out_nv2_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_nv2_P2
+/-- info: 'TwinPPACerts.mem_nv2_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_nv2_P2
+/-- info: 'TwinPPACerts.range_nv2_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_nv2_P2
+/-- info: 'TwinPPACerts.cl0_nv2_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_nv2_P2
+/-- info: 'TwinPPACerts.closed_nv2_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_nv2_P2
+/-- info: 'TwinPPACerts.y1_nv2_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_nv2_P2
+/-- info: 'TwinPPACerts.y2_nv2_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_nv2_P2
+/-- info: 'TwinPPACerts.mlab_nv2_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_nv2_P2
+/-- info: 'TwinPPACerts.arg_nv2_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_nv2_P2
+/-- info: 'TwinPPACerts.sep_nv2_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_nv2_P2
+/-- info: 'TwinPPACerts.n_nv6_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_nv6_P4
+/-- info: 'TwinPPACerts.out_nv6_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_nv6_P4
+/-- info: 'TwinPPACerts.mem_nv6_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_nv6_P4
+/-- info: 'TwinPPACerts.range_nv6_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_nv6_P4
+/-- info: 'TwinPPACerts.cl0_nv6_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_nv6_P4
+/-- info: 'TwinPPACerts.cl1_nv6_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_nv6_P4
+/-- info: 'TwinPPACerts.closed_nv6_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_nv6_P4
+/-- info: 'TwinPPACerts.y1_nv6_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_nv6_P4
+/-- info: 'TwinPPACerts.y2_nv6_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_nv6_P4
+/-- info: 'TwinPPACerts.mlab_nv6_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_nv6_P4
+/-- info: 'TwinPPACerts.arg_nv6_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_nv6_P4
+/-- info: 'TwinPPACerts.sep_nv6_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_nv6_P4
+/-- info: 'TwinPPACerts.n_nv4_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_nv4_P4
+/-- info: 'TwinPPACerts.out_nv4_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_nv4_P4
+/-- info: 'TwinPPACerts.mem_nv4_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_nv4_P4
+/-- info: 'TwinPPACerts.range_nv4_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_nv4_P4
+/-- info: 'TwinPPACerts.cl0_nv4_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_nv4_P4
+/-- info: 'TwinPPACerts.cl1_nv4_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_nv4_P4
+/-- info: 'TwinPPACerts.closed_nv4_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_nv4_P4
+/-- info: 'TwinPPACerts.y1_nv4_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_nv4_P4
+/-- info: 'TwinPPACerts.y2_nv4_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_nv4_P4
+/-- info: 'TwinPPACerts.mlab_nv4_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_nv4_P4
+/-- info: 'TwinPPACerts.arg_nv4_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_nv4_P4
+/-- info: 'TwinPPACerts.sep_nv4_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_nv4_P4
+/-- info: 'TwinPPACerts.n_nv2_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_nv2_P4
+/-- info: 'TwinPPACerts.out_nv2_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_nv2_P4
+/-- info: 'TwinPPACerts.mem_nv2_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_nv2_P4
+/-- info: 'TwinPPACerts.range_nv2_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_nv2_P4
+/-- info: 'TwinPPACerts.cl0_nv2_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_nv2_P4
+/-- info: 'TwinPPACerts.cl1_nv2_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_nv2_P4
+/-- info: 'TwinPPACerts.closed_nv2_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_nv2_P4
+/-- info: 'TwinPPACerts.y1_nv2_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_nv2_P4
+/-- info: 'TwinPPACerts.y2_nv2_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_nv2_P4
+/-- info: 'TwinPPACerts.mlab_nv2_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_nv2_P4
+/-- info: 'TwinPPACerts.arg_nv2_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_nv2_P4
+/-- info: 'TwinPPACerts.sep_nv2_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_nv2_P4
+/-- info: 'TwinPPACerts.n_nv5_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_nv5_P3
+/-- info: 'TwinPPACerts.out_nv5_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_nv5_P3
+/-- info: 'TwinPPACerts.mem_nv5_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_nv5_P3
+/-- info: 'TwinPPACerts.range_nv5_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_nv5_P3
+/-- info: 'TwinPPACerts.cl0_nv5_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_nv5_P3
+/-- info: 'TwinPPACerts.cl1_nv5_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_nv5_P3
+/-- info: 'TwinPPACerts.cl2_nv5_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_nv5_P3
+/-- info: 'TwinPPACerts.closed_nv5_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_nv5_P3
+/-- info: 'TwinPPACerts.y1_nv5_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_nv5_P3
+/-- info: 'TwinPPACerts.y2_nv5_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_nv5_P3
+/-- info: 'TwinPPACerts.mlab_nv5_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_nv5_P3
+/-- info: 'TwinPPACerts.arg_nv5_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_nv5_P3
+/-- info: 'TwinPPACerts.sep_nv5_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_nv5_P3
+/-- info: 'TwinPPACerts.n_nv3_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_nv3_P3
+/-- info: 'TwinPPACerts.out_nv3_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_nv3_P3
+/-- info: 'TwinPPACerts.mem_nv3_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_nv3_P3
+/-- info: 'TwinPPACerts.range_nv3_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_nv3_P3
+/-- info: 'TwinPPACerts.cl0_nv3_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_nv3_P3
+/-- info: 'TwinPPACerts.cl1_nv3_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_nv3_P3
+/-- info: 'TwinPPACerts.cl2_nv3_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_nv3_P3
+/-- info: 'TwinPPACerts.closed_nv3_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_nv3_P3
+/-- info: 'TwinPPACerts.y1_nv3_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_nv3_P3
+/-- info: 'TwinPPACerts.y2_nv3_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_nv3_P3
+/-- info: 'TwinPPACerts.mlab_nv3_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_nv3_P3
+/-- info: 'TwinPPACerts.arg_nv3_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_nv3_P3
+/-- info: 'TwinPPACerts.sep_nv3_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_nv3_P3
+/-- info: 'TwinPPACerts.n_nv1_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_nv1_P3
+/-- info: 'TwinPPACerts.out_nv1_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_nv1_P3
+/-- info: 'TwinPPACerts.mem_nv1_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_nv1_P3
+/-- info: 'TwinPPACerts.range_nv1_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_nv1_P3
+/-- info: 'TwinPPACerts.cl0_nv1_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_nv1_P3
+/-- info: 'TwinPPACerts.cl1_nv1_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_nv1_P3
+/-- info: 'TwinPPACerts.cl2_nv1_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_nv1_P3
+/-- info: 'TwinPPACerts.closed_nv1_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_nv1_P3
+/-- info: 'TwinPPACerts.y1_nv1_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_nv1_P3
+/-- info: 'TwinPPACerts.y2_nv1_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_nv1_P3
+/-- info: 'TwinPPACerts.mlab_nv1_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_nv1_P3
+/-- info: 'TwinPPACerts.arg_nv1_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_nv1_P3
+/-- info: 'TwinPPACerts.sep_nv1_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_nv1_P3
+/-- info: 'TwinPPACerts.n_nv5_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_nv5_P1
+/-- info: 'TwinPPACerts.out_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_nv5_P1
+/-- info: 'TwinPPACerts.mem_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_nv5_P1
+/-- info: 'TwinPPACerts.range_nv5_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_nv5_P1
+/-- info: 'TwinPPACerts.cl0_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_nv5_P1
+/-- info: 'TwinPPACerts.cl1_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_nv5_P1
+/-- info: 'TwinPPACerts.cl2_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_nv5_P1
+/-- info: 'TwinPPACerts.cl3_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl3_nv5_P1
+/-- info: 'TwinPPACerts.cl4_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl4_nv5_P1
+/-- info: 'TwinPPACerts.cl5_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl5_nv5_P1
+/-- info: 'TwinPPACerts.cl6_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl6_nv5_P1
+/-- info: 'TwinPPACerts.cl7_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl7_nv5_P1
+/-- info: 'TwinPPACerts.cl8_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl8_nv5_P1
+/-- info: 'TwinPPACerts.cl9_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl9_nv5_P1
+/-- info: 'TwinPPACerts.cl10_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl10_nv5_P1
+/-- info: 'TwinPPACerts.cl11_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl11_nv5_P1
+/-- info: 'TwinPPACerts.cl12_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl12_nv5_P1
+/-- info: 'TwinPPACerts.cl13_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl13_nv5_P1
+/-- info: 'TwinPPACerts.cl14_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl14_nv5_P1
+/-- info: 'TwinPPACerts.cl15_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl15_nv5_P1
+/-- info: 'TwinPPACerts.cl16_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl16_nv5_P1
+/-- info: 'TwinPPACerts.cl17_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl17_nv5_P1
+/-- info: 'TwinPPACerts.cl18_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl18_nv5_P1
+/-- info: 'TwinPPACerts.cl19_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl19_nv5_P1
+/-- info: 'TwinPPACerts.cl20_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl20_nv5_P1
+/-- info: 'TwinPPACerts.cl21_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl21_nv5_P1
+/-- info: 'TwinPPACerts.cl22_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl22_nv5_P1
+/-- info: 'TwinPPACerts.cl23_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl23_nv5_P1
+/-- info: 'TwinPPACerts.cl24_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl24_nv5_P1
+/-- info: 'TwinPPACerts.cl25_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl25_nv5_P1
+/-- info: 'TwinPPACerts.cl26_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl26_nv5_P1
+/-- info: 'TwinPPACerts.cl27_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl27_nv5_P1
+/-- info: 'TwinPPACerts.cl28_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl28_nv5_P1
+/-- info: 'TwinPPACerts.cl29_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl29_nv5_P1
+/-- info: 'TwinPPACerts.cl30_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl30_nv5_P1
+/-- info: 'TwinPPACerts.cl31_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl31_nv5_P1
+/-- info: 'TwinPPACerts.cl32_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl32_nv5_P1
+/-- info: 'TwinPPACerts.cl33_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl33_nv5_P1
+/-- info: 'TwinPPACerts.cl34_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl34_nv5_P1
+/-- info: 'TwinPPACerts.cl35_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl35_nv5_P1
+/-- info: 'TwinPPACerts.cl36_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl36_nv5_P1
+/-- info: 'TwinPPACerts.cl37_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl37_nv5_P1
+/-- info: 'TwinPPACerts.cl38_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl38_nv5_P1
+/-- info: 'TwinPPACerts.cl39_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl39_nv5_P1
+/-- info: 'TwinPPACerts.cl40_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl40_nv5_P1
+/-- info: 'TwinPPACerts.cl41_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl41_nv5_P1
+/-- info: 'TwinPPACerts.cl42_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl42_nv5_P1
+/-- info: 'TwinPPACerts.cl43_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl43_nv5_P1
+/-- info: 'TwinPPACerts.cl44_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl44_nv5_P1
+/-- info: 'TwinPPACerts.cl45_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl45_nv5_P1
+/-- info: 'TwinPPACerts.cl46_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl46_nv5_P1
+/-- info: 'TwinPPACerts.cl47_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl47_nv5_P1
+/-- info: 'TwinPPACerts.cl48_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl48_nv5_P1
+/-- info: 'TwinPPACerts.cl49_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl49_nv5_P1
+/-- info: 'TwinPPACerts.cl50_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl50_nv5_P1
+/-- info: 'TwinPPACerts.cl51_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl51_nv5_P1
+/-- info: 'TwinPPACerts.cl52_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl52_nv5_P1
+/-- info: 'TwinPPACerts.cl53_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl53_nv5_P1
+/-- info: 'TwinPPACerts.cl54_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl54_nv5_P1
+/-- info: 'TwinPPACerts.cl55_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl55_nv5_P1
+/-- info: 'TwinPPACerts.cl56_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl56_nv5_P1
+/-- info: 'TwinPPACerts.closed_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_nv5_P1
+/-- info: 'TwinPPACerts.y1_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_nv5_P1
+/-- info: 'TwinPPACerts.y2_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_nv5_P1
+/-- info: 'TwinPPACerts.mlab_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_nv5_P1
+/-- info: 'TwinPPACerts.arg_nv5_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_nv5_P1
+/-- info: 'TwinPPACerts.sep_nv5_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_nv5_P1
+/-- info: 'TwinPPACerts.n_nv3_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_nv3_P1
+/-- info: 'TwinPPACerts.out_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_nv3_P1
+/-- info: 'TwinPPACerts.mem_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_nv3_P1
+/-- info: 'TwinPPACerts.range_nv3_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_nv3_P1
+/-- info: 'TwinPPACerts.cl0_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_nv3_P1
+/-- info: 'TwinPPACerts.cl1_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_nv3_P1
+/-- info: 'TwinPPACerts.cl2_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_nv3_P1
+/-- info: 'TwinPPACerts.cl3_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl3_nv3_P1
+/-- info: 'TwinPPACerts.cl4_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl4_nv3_P1
+/-- info: 'TwinPPACerts.cl5_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl5_nv3_P1
+/-- info: 'TwinPPACerts.cl6_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl6_nv3_P1
+/-- info: 'TwinPPACerts.cl7_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl7_nv3_P1
+/-- info: 'TwinPPACerts.cl8_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl8_nv3_P1
+/-- info: 'TwinPPACerts.cl9_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl9_nv3_P1
+/-- info: 'TwinPPACerts.cl10_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl10_nv3_P1
+/-- info: 'TwinPPACerts.cl11_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl11_nv3_P1
+/-- info: 'TwinPPACerts.cl12_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl12_nv3_P1
+/-- info: 'TwinPPACerts.cl13_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl13_nv3_P1
+/-- info: 'TwinPPACerts.cl14_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl14_nv3_P1
+/-- info: 'TwinPPACerts.cl15_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl15_nv3_P1
+/-- info: 'TwinPPACerts.cl16_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl16_nv3_P1
+/-- info: 'TwinPPACerts.cl17_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl17_nv3_P1
+/-- info: 'TwinPPACerts.cl18_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl18_nv3_P1
+/-- info: 'TwinPPACerts.cl19_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl19_nv3_P1
+/-- info: 'TwinPPACerts.cl20_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl20_nv3_P1
+/-- info: 'TwinPPACerts.cl21_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl21_nv3_P1
+/-- info: 'TwinPPACerts.cl22_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl22_nv3_P1
+/-- info: 'TwinPPACerts.cl23_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl23_nv3_P1
+/-- info: 'TwinPPACerts.cl24_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl24_nv3_P1
+/-- info: 'TwinPPACerts.cl25_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl25_nv3_P1
+/-- info: 'TwinPPACerts.cl26_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl26_nv3_P1
+/-- info: 'TwinPPACerts.cl27_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl27_nv3_P1
+/-- info: 'TwinPPACerts.cl28_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl28_nv3_P1
+/-- info: 'TwinPPACerts.cl29_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl29_nv3_P1
+/-- info: 'TwinPPACerts.cl30_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl30_nv3_P1
+/-- info: 'TwinPPACerts.cl31_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl31_nv3_P1
+/-- info: 'TwinPPACerts.cl32_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl32_nv3_P1
+/-- info: 'TwinPPACerts.cl33_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl33_nv3_P1
+/-- info: 'TwinPPACerts.cl34_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl34_nv3_P1
+/-- info: 'TwinPPACerts.cl35_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl35_nv3_P1
+/-- info: 'TwinPPACerts.cl36_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl36_nv3_P1
+/-- info: 'TwinPPACerts.cl37_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl37_nv3_P1
+/-- info: 'TwinPPACerts.cl38_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl38_nv3_P1
+/-- info: 'TwinPPACerts.cl39_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl39_nv3_P1
+/-- info: 'TwinPPACerts.cl40_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl40_nv3_P1
+/-- info: 'TwinPPACerts.cl41_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl41_nv3_P1
+/-- info: 'TwinPPACerts.cl42_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl42_nv3_P1
+/-- info: 'TwinPPACerts.cl43_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl43_nv3_P1
+/-- info: 'TwinPPACerts.cl44_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl44_nv3_P1
+/-- info: 'TwinPPACerts.cl45_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl45_nv3_P1
+/-- info: 'TwinPPACerts.cl46_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl46_nv3_P1
+/-- info: 'TwinPPACerts.cl47_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl47_nv3_P1
+/-- info: 'TwinPPACerts.cl48_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl48_nv3_P1
+/-- info: 'TwinPPACerts.cl49_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl49_nv3_P1
+/-- info: 'TwinPPACerts.cl50_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl50_nv3_P1
+/-- info: 'TwinPPACerts.cl51_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl51_nv3_P1
+/-- info: 'TwinPPACerts.cl52_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl52_nv3_P1
+/-- info: 'TwinPPACerts.cl53_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl53_nv3_P1
+/-- info: 'TwinPPACerts.cl54_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl54_nv3_P1
+/-- info: 'TwinPPACerts.cl55_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl55_nv3_P1
+/-- info: 'TwinPPACerts.cl56_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl56_nv3_P1
+/-- info: 'TwinPPACerts.closed_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_nv3_P1
+/-- info: 'TwinPPACerts.y1_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_nv3_P1
+/-- info: 'TwinPPACerts.y2_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_nv3_P1
+/-- info: 'TwinPPACerts.mlab_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_nv3_P1
+/-- info: 'TwinPPACerts.arg_nv3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_nv3_P1
+/-- info: 'TwinPPACerts.sep_nv3_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_nv3_P1
+/-- info: 'TwinPPACerts.n_nv1_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_nv1_P1
+/-- info: 'TwinPPACerts.out_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_nv1_P1
+/-- info: 'TwinPPACerts.mem_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_nv1_P1
+/-- info: 'TwinPPACerts.range_nv1_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_nv1_P1
+/-- info: 'TwinPPACerts.cl0_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_nv1_P1
+/-- info: 'TwinPPACerts.cl1_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_nv1_P1
+/-- info: 'TwinPPACerts.cl2_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_nv1_P1
+/-- info: 'TwinPPACerts.cl3_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl3_nv1_P1
+/-- info: 'TwinPPACerts.cl4_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl4_nv1_P1
+/-- info: 'TwinPPACerts.cl5_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl5_nv1_P1
+/-- info: 'TwinPPACerts.cl6_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl6_nv1_P1
+/-- info: 'TwinPPACerts.cl7_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl7_nv1_P1
+/-- info: 'TwinPPACerts.cl8_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl8_nv1_P1
+/-- info: 'TwinPPACerts.cl9_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl9_nv1_P1
+/-- info: 'TwinPPACerts.cl10_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl10_nv1_P1
+/-- info: 'TwinPPACerts.cl11_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl11_nv1_P1
+/-- info: 'TwinPPACerts.cl12_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl12_nv1_P1
+/-- info: 'TwinPPACerts.cl13_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl13_nv1_P1
+/-- info: 'TwinPPACerts.cl14_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl14_nv1_P1
+/-- info: 'TwinPPACerts.cl15_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl15_nv1_P1
+/-- info: 'TwinPPACerts.cl16_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl16_nv1_P1
+/-- info: 'TwinPPACerts.cl17_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl17_nv1_P1
+/-- info: 'TwinPPACerts.cl18_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl18_nv1_P1
+/-- info: 'TwinPPACerts.cl19_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl19_nv1_P1
+/-- info: 'TwinPPACerts.cl20_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl20_nv1_P1
+/-- info: 'TwinPPACerts.cl21_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl21_nv1_P1
+/-- info: 'TwinPPACerts.cl22_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl22_nv1_P1
+/-- info: 'TwinPPACerts.cl23_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl23_nv1_P1
+/-- info: 'TwinPPACerts.cl24_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl24_nv1_P1
+/-- info: 'TwinPPACerts.cl25_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl25_nv1_P1
+/-- info: 'TwinPPACerts.cl26_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl26_nv1_P1
+/-- info: 'TwinPPACerts.cl27_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl27_nv1_P1
+/-- info: 'TwinPPACerts.cl28_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl28_nv1_P1
+/-- info: 'TwinPPACerts.cl29_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl29_nv1_P1
+/-- info: 'TwinPPACerts.cl30_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl30_nv1_P1
+/-- info: 'TwinPPACerts.cl31_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl31_nv1_P1
+/-- info: 'TwinPPACerts.cl32_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl32_nv1_P1
+/-- info: 'TwinPPACerts.cl33_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl33_nv1_P1
+/-- info: 'TwinPPACerts.cl34_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl34_nv1_P1
+/-- info: 'TwinPPACerts.cl35_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl35_nv1_P1
+/-- info: 'TwinPPACerts.cl36_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl36_nv1_P1
+/-- info: 'TwinPPACerts.cl37_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl37_nv1_P1
+/-- info: 'TwinPPACerts.cl38_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl38_nv1_P1
+/-- info: 'TwinPPACerts.cl39_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl39_nv1_P1
+/-- info: 'TwinPPACerts.cl40_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl40_nv1_P1
+/-- info: 'TwinPPACerts.cl41_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl41_nv1_P1
+/-- info: 'TwinPPACerts.cl42_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl42_nv1_P1
+/-- info: 'TwinPPACerts.cl43_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl43_nv1_P1
+/-- info: 'TwinPPACerts.cl44_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl44_nv1_P1
+/-- info: 'TwinPPACerts.cl45_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl45_nv1_P1
+/-- info: 'TwinPPACerts.cl46_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl46_nv1_P1
+/-- info: 'TwinPPACerts.cl47_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl47_nv1_P1
+/-- info: 'TwinPPACerts.cl48_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl48_nv1_P1
+/-- info: 'TwinPPACerts.cl49_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl49_nv1_P1
+/-- info: 'TwinPPACerts.cl50_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl50_nv1_P1
+/-- info: 'TwinPPACerts.cl51_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl51_nv1_P1
+/-- info: 'TwinPPACerts.cl52_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl52_nv1_P1
+/-- info: 'TwinPPACerts.cl53_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl53_nv1_P1
+/-- info: 'TwinPPACerts.cl54_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl54_nv1_P1
+/-- info: 'TwinPPACerts.cl55_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl55_nv1_P1
+/-- info: 'TwinPPACerts.cl56_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl56_nv1_P1
+/-- info: 'TwinPPACerts.closed_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_nv1_P1
+/-- info: 'TwinPPACerts.y1_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_nv1_P1
+/-- info: 'TwinPPACerts.y2_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_nv1_P1
+/-- info: 'TwinPPACerts.mlab_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_nv1_P1
+/-- info: 'TwinPPACerts.arg_nv1_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_nv1_P1
+/-- info: 'TwinPPACerts.sep_nv1_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_nv1_P1
+/-- info: 'TwinPPACerts.n_om8_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om8_P2
+/-- info: 'TwinPPACerts.out_om8_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om8_P2
+/-- info: 'TwinPPACerts.mem_om8_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om8_P2
+/-- info: 'TwinPPACerts.range_om8_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om8_P2
+/-- info: 'TwinPPACerts.cl0_om8_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om8_P2
+/-- info: 'TwinPPACerts.cl1_om8_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om8_P2
+/-- info: 'TwinPPACerts.closed_om8_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om8_P2
+/-- info: 'TwinPPACerts.y1_om8_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om8_P2
+/-- info: 'TwinPPACerts.y2_om8_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om8_P2
+/-- info: 'TwinPPACerts.mlab_om8_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om8_P2
+/-- info: 'TwinPPACerts.arg_om8_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om8_P2
+/-- info: 'TwinPPACerts.sep_om8_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om8_P2
+/-- info: 'TwinPPACerts.n_om9_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om9_P2
+/-- info: 'TwinPPACerts.out_om9_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om9_P2
+/-- info: 'TwinPPACerts.mem_om9_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om9_P2
+/-- info: 'TwinPPACerts.range_om9_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om9_P2
+/-- info: 'TwinPPACerts.cl0_om9_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om9_P2
+/-- info: 'TwinPPACerts.cl1_om9_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om9_P2
+/-- info: 'TwinPPACerts.closed_om9_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om9_P2
+/-- info: 'TwinPPACerts.y1_om9_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om9_P2
+/-- info: 'TwinPPACerts.y2_om9_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om9_P2
+/-- info: 'TwinPPACerts.mlab_om9_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om9_P2
+/-- info: 'TwinPPACerts.arg_om9_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om9_P2
+/-- info: 'TwinPPACerts.sep_om9_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om9_P2
+/-- info: 'TwinPPACerts.n_om1_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om1_P2
+/-- info: 'TwinPPACerts.out_om1_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om1_P2
+/-- info: 'TwinPPACerts.mem_om1_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om1_P2
+/-- info: 'TwinPPACerts.range_om1_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om1_P2
+/-- info: 'TwinPPACerts.cl0_om1_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om1_P2
+/-- info: 'TwinPPACerts.cl1_om1_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om1_P2
+/-- info: 'TwinPPACerts.closed_om1_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om1_P2
+/-- info: 'TwinPPACerts.y1_om1_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om1_P2
+/-- info: 'TwinPPACerts.y2_om1_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om1_P2
+/-- info: 'TwinPPACerts.mlab_om1_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om1_P2
+/-- info: 'TwinPPACerts.arg_om1_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om1_P2
+/-- info: 'TwinPPACerts.sep_om1_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om1_P2
+/-- info: 'TwinPPACerts.n_om10_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om10_P2
+/-- info: 'TwinPPACerts.out_om10_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om10_P2
+/-- info: 'TwinPPACerts.mem_om10_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om10_P2
+/-- info: 'TwinPPACerts.range_om10_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om10_P2
+/-- info: 'TwinPPACerts.cl0_om10_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om10_P2
+/-- info: 'TwinPPACerts.cl1_om10_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om10_P2
+/-- info: 'TwinPPACerts.closed_om10_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om10_P2
+/-- info: 'TwinPPACerts.y1_om10_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om10_P2
+/-- info: 'TwinPPACerts.y2_om10_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om10_P2
+/-- info: 'TwinPPACerts.mlab_om10_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om10_P2
+/-- info: 'TwinPPACerts.arg_om10_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om10_P2
+/-- info: 'TwinPPACerts.sep_om10_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om10_P2
+/-- info: 'TwinPPACerts.n_om4_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om4_P2
+/-- info: 'TwinPPACerts.out_om4_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om4_P2
+/-- info: 'TwinPPACerts.mem_om4_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om4_P2
+/-- info: 'TwinPPACerts.range_om4_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om4_P2
+/-- info: 'TwinPPACerts.cl0_om4_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om4_P2
+/-- info: 'TwinPPACerts.cl1_om4_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om4_P2
+/-- info: 'TwinPPACerts.closed_om4_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om4_P2
+/-- info: 'TwinPPACerts.y1_om4_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om4_P2
+/-- info: 'TwinPPACerts.y2_om4_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om4_P2
+/-- info: 'TwinPPACerts.mlab_om4_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om4_P2
+/-- info: 'TwinPPACerts.arg_om4_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om4_P2
+/-- info: 'TwinPPACerts.sep_om4_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om4_P2
+/-- info: 'TwinPPACerts.n_om5_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om5_P2
+/-- info: 'TwinPPACerts.out_om5_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om5_P2
+/-- info: 'TwinPPACerts.mem_om5_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om5_P2
+/-- info: 'TwinPPACerts.range_om5_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om5_P2
+/-- info: 'TwinPPACerts.cl0_om5_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om5_P2
+/-- info: 'TwinPPACerts.cl1_om5_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om5_P2
+/-- info: 'TwinPPACerts.closed_om5_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om5_P2
+/-- info: 'TwinPPACerts.y1_om5_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om5_P2
+/-- info: 'TwinPPACerts.y2_om5_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om5_P2
+/-- info: 'TwinPPACerts.mlab_om5_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om5_P2
+/-- info: 'TwinPPACerts.arg_om5_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om5_P2
+/-- info: 'TwinPPACerts.sep_om5_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om5_P2
+/-- info: 'TwinPPACerts.n_om12_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om12_P2
+/-- info: 'TwinPPACerts.out_om12_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om12_P2
+/-- info: 'TwinPPACerts.mem_om12_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om12_P2
+/-- info: 'TwinPPACerts.range_om12_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om12_P2
+/-- info: 'TwinPPACerts.cl0_om12_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om12_P2
+/-- info: 'TwinPPACerts.cl1_om12_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om12_P2
+/-- info: 'TwinPPACerts.closed_om12_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om12_P2
+/-- info: 'TwinPPACerts.y1_om12_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om12_P2
+/-- info: 'TwinPPACerts.y2_om12_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om12_P2
+/-- info: 'TwinPPACerts.mlab_om12_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om12_P2
+/-- info: 'TwinPPACerts.arg_om12_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om12_P2
+/-- info: 'TwinPPACerts.sep_om12_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om12_P2
+/-- info: 'TwinPPACerts.n_om3_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om3_P2
+/-- info: 'TwinPPACerts.out_om3_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om3_P2
+/-- info: 'TwinPPACerts.mem_om3_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om3_P2
+/-- info: 'TwinPPACerts.range_om3_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om3_P2
+/-- info: 'TwinPPACerts.cl0_om3_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om3_P2
+/-- info: 'TwinPPACerts.cl1_om3_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om3_P2
+/-- info: 'TwinPPACerts.cl2_om3_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om3_P2
+/-- info: 'TwinPPACerts.closed_om3_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om3_P2
+/-- info: 'TwinPPACerts.y1_om3_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om3_P2
+/-- info: 'TwinPPACerts.y2_om3_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om3_P2
+/-- info: 'TwinPPACerts.mlab_om3_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om3_P2
+/-- info: 'TwinPPACerts.arg_om3_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om3_P2
+/-- info: 'TwinPPACerts.sep_om3_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om3_P2
+/-- info: 'TwinPPACerts.n_om7_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om7_P2
+/-- info: 'TwinPPACerts.out_om7_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om7_P2
+/-- info: 'TwinPPACerts.mem_om7_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om7_P2
+/-- info: 'TwinPPACerts.range_om7_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om7_P2
+/-- info: 'TwinPPACerts.cl0_om7_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om7_P2
+/-- info: 'TwinPPACerts.cl1_om7_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om7_P2
+/-- info: 'TwinPPACerts.closed_om7_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om7_P2
+/-- info: 'TwinPPACerts.y1_om7_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om7_P2
+/-- info: 'TwinPPACerts.y2_om7_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om7_P2
+/-- info: 'TwinPPACerts.mlab_om7_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om7_P2
+/-- info: 'TwinPPACerts.arg_om7_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om7_P2
+/-- info: 'TwinPPACerts.sep_om7_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om7_P2
+/-- info: 'TwinPPACerts.n_om3_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om3_P1
+/-- info: 'TwinPPACerts.out_om3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om3_P1
+/-- info: 'TwinPPACerts.mem_om3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om3_P1
+/-- info: 'TwinPPACerts.range_om3_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om3_P1
+/-- info: 'TwinPPACerts.cl0_om3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om3_P1
+/-- info: 'TwinPPACerts.cl1_om3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om3_P1
+/-- info: 'TwinPPACerts.cl2_om3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om3_P1
+/-- info: 'TwinPPACerts.cl3_om3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl3_om3_P1
+/-- info: 'TwinPPACerts.closed_om3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om3_P1
+/-- info: 'TwinPPACerts.y1_om3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om3_P1
+/-- info: 'TwinPPACerts.y2_om3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om3_P1
+/-- info: 'TwinPPACerts.mlab_om3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om3_P1
+/-- info: 'TwinPPACerts.arg_om3_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om3_P1
+/-- info: 'TwinPPACerts.sep_om3_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om3_P1
+/-- info: 'TwinPPACerts.n_om8_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om8_P4
+/-- info: 'TwinPPACerts.out_om8_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om8_P4
+/-- info: 'TwinPPACerts.mem_om8_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om8_P4
+/-- info: 'TwinPPACerts.range_om8_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om8_P4
+/-- info: 'TwinPPACerts.cl0_om8_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om8_P4
+/-- info: 'TwinPPACerts.cl1_om8_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om8_P4
+/-- info: 'TwinPPACerts.cl2_om8_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om8_P4
+/-- info: 'TwinPPACerts.cl3_om8_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl3_om8_P4
+/-- info: 'TwinPPACerts.cl4_om8_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl4_om8_P4
+/-- info: 'TwinPPACerts.closed_om8_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om8_P4
+/-- info: 'TwinPPACerts.y1_om8_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om8_P4
+/-- info: 'TwinPPACerts.y2_om8_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om8_P4
+/-- info: 'TwinPPACerts.mlab_om8_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om8_P4
+/-- info: 'TwinPPACerts.arg_om8_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om8_P4
+/-- info: 'TwinPPACerts.sep_om8_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om8_P4
+/-- info: 'TwinPPACerts.n_om9_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om9_P4
+/-- info: 'TwinPPACerts.out_om9_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om9_P4
+/-- info: 'TwinPPACerts.mem_om9_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om9_P4
+/-- info: 'TwinPPACerts.range_om9_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om9_P4
+/-- info: 'TwinPPACerts.cl0_om9_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om9_P4
+/-- info: 'TwinPPACerts.cl1_om9_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om9_P4
+/-- info: 'TwinPPACerts.cl2_om9_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om9_P4
+/-- info: 'TwinPPACerts.cl3_om9_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl3_om9_P4
+/-- info: 'TwinPPACerts.cl4_om9_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl4_om9_P4
+/-- info: 'TwinPPACerts.closed_om9_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om9_P4
+/-- info: 'TwinPPACerts.y1_om9_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om9_P4
+/-- info: 'TwinPPACerts.y2_om9_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om9_P4
+/-- info: 'TwinPPACerts.mlab_om9_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om9_P4
+/-- info: 'TwinPPACerts.arg_om9_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om9_P4
+/-- info: 'TwinPPACerts.sep_om9_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om9_P4
+/-- info: 'TwinPPACerts.n_om1_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om1_P4
+/-- info: 'TwinPPACerts.out_om1_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om1_P4
+/-- info: 'TwinPPACerts.mem_om1_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om1_P4
+/-- info: 'TwinPPACerts.range_om1_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om1_P4
+/-- info: 'TwinPPACerts.cl0_om1_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om1_P4
+/-- info: 'TwinPPACerts.cl1_om1_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om1_P4
+/-- info: 'TwinPPACerts.cl2_om1_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om1_P4
+/-- info: 'TwinPPACerts.cl3_om1_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl3_om1_P4
+/-- info: 'TwinPPACerts.cl4_om1_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl4_om1_P4
+/-- info: 'TwinPPACerts.closed_om1_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om1_P4
+/-- info: 'TwinPPACerts.y1_om1_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om1_P4
+/-- info: 'TwinPPACerts.y2_om1_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om1_P4
+/-- info: 'TwinPPACerts.mlab_om1_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om1_P4
+/-- info: 'TwinPPACerts.arg_om1_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om1_P4
+/-- info: 'TwinPPACerts.sep_om1_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om1_P4
+/-- info: 'TwinPPACerts.n_om10_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om10_P4
+/-- info: 'TwinPPACerts.out_om10_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om10_P4
+/-- info: 'TwinPPACerts.mem_om10_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om10_P4
+/-- info: 'TwinPPACerts.range_om10_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om10_P4
+/-- info: 'TwinPPACerts.cl0_om10_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om10_P4
+/-- info: 'TwinPPACerts.cl1_om10_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om10_P4
+/-- info: 'TwinPPACerts.cl2_om10_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om10_P4
+/-- info: 'TwinPPACerts.cl3_om10_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl3_om10_P4
+/-- info: 'TwinPPACerts.cl4_om10_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl4_om10_P4
+/-- info: 'TwinPPACerts.closed_om10_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om10_P4
+/-- info: 'TwinPPACerts.y1_om10_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om10_P4
+/-- info: 'TwinPPACerts.y2_om10_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om10_P4
+/-- info: 'TwinPPACerts.mlab_om10_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om10_P4
+/-- info: 'TwinPPACerts.arg_om10_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om10_P4
+/-- info: 'TwinPPACerts.sep_om10_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om10_P4
+/-- info: 'TwinPPACerts.n_om4_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om4_P4
+/-- info: 'TwinPPACerts.out_om4_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om4_P4
+/-- info: 'TwinPPACerts.mem_om4_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om4_P4
+/-- info: 'TwinPPACerts.range_om4_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om4_P4
+/-- info: 'TwinPPACerts.cl0_om4_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om4_P4
+/-- info: 'TwinPPACerts.cl1_om4_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om4_P4
+/-- info: 'TwinPPACerts.cl2_om4_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om4_P4
+/-- info: 'TwinPPACerts.cl3_om4_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl3_om4_P4
+/-- info: 'TwinPPACerts.cl4_om4_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl4_om4_P4
+/-- info: 'TwinPPACerts.closed_om4_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om4_P4
+/-- info: 'TwinPPACerts.y1_om4_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om4_P4
+/-- info: 'TwinPPACerts.y2_om4_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om4_P4
+/-- info: 'TwinPPACerts.mlab_om4_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om4_P4
+/-- info: 'TwinPPACerts.arg_om4_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om4_P4
+/-- info: 'TwinPPACerts.sep_om4_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om4_P4
+/-- info: 'TwinPPACerts.n_om5_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om5_P4
+/-- info: 'TwinPPACerts.out_om5_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om5_P4
+/-- info: 'TwinPPACerts.mem_om5_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om5_P4
+/-- info: 'TwinPPACerts.range_om5_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om5_P4
+/-- info: 'TwinPPACerts.cl0_om5_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om5_P4
+/-- info: 'TwinPPACerts.cl1_om5_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om5_P4
+/-- info: 'TwinPPACerts.cl2_om5_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om5_P4
+/-- info: 'TwinPPACerts.cl3_om5_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl3_om5_P4
+/-- info: 'TwinPPACerts.cl4_om5_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl4_om5_P4
+/-- info: 'TwinPPACerts.closed_om5_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om5_P4
+/-- info: 'TwinPPACerts.y1_om5_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om5_P4
+/-- info: 'TwinPPACerts.y2_om5_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om5_P4
+/-- info: 'TwinPPACerts.mlab_om5_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om5_P4
+/-- info: 'TwinPPACerts.arg_om5_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om5_P4
+/-- info: 'TwinPPACerts.sep_om5_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om5_P4
+/-- info: 'TwinPPACerts.n_om12_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om12_P4
+/-- info: 'TwinPPACerts.out_om12_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om12_P4
+/-- info: 'TwinPPACerts.mem_om12_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om12_P4
+/-- info: 'TwinPPACerts.range_om12_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om12_P4
+/-- info: 'TwinPPACerts.cl0_om12_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om12_P4
+/-- info: 'TwinPPACerts.cl1_om12_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om12_P4
+/-- info: 'TwinPPACerts.cl2_om12_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om12_P4
+/-- info: 'TwinPPACerts.cl3_om12_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl3_om12_P4
+/-- info: 'TwinPPACerts.cl4_om12_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl4_om12_P4
+/-- info: 'TwinPPACerts.closed_om12_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om12_P4
+/-- info: 'TwinPPACerts.y1_om12_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om12_P4
+/-- info: 'TwinPPACerts.y2_om12_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om12_P4
+/-- info: 'TwinPPACerts.mlab_om12_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om12_P4
+/-- info: 'TwinPPACerts.arg_om12_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om12_P4
+/-- info: 'TwinPPACerts.sep_om12_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om12_P4
+/-- info: 'TwinPPACerts.n_om7_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om7_P4
+/-- info: 'TwinPPACerts.out_om7_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om7_P4
+/-- info: 'TwinPPACerts.mem_om7_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om7_P4
+/-- info: 'TwinPPACerts.range_om7_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om7_P4
+/-- info: 'TwinPPACerts.cl0_om7_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om7_P4
+/-- info: 'TwinPPACerts.cl1_om7_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om7_P4
+/-- info: 'TwinPPACerts.cl2_om7_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om7_P4
+/-- info: 'TwinPPACerts.cl3_om7_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl3_om7_P4
+/-- info: 'TwinPPACerts.cl4_om7_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl4_om7_P4
+/-- info: 'TwinPPACerts.closed_om7_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om7_P4
+/-- info: 'TwinPPACerts.y1_om7_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om7_P4
+/-- info: 'TwinPPACerts.y2_om7_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om7_P4
+/-- info: 'TwinPPACerts.mlab_om7_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om7_P4
+/-- info: 'TwinPPACerts.arg_om7_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om7_P4
+/-- info: 'TwinPPACerts.sep_om7_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om7_P4
+/-- info: 'TwinPPACerts.n_om3_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om3_P4
+/-- info: 'TwinPPACerts.out_om3_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om3_P4
+/-- info: 'TwinPPACerts.mem_om3_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om3_P4
+/-- info: 'TwinPPACerts.range_om3_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om3_P4
+/-- info: 'TwinPPACerts.cl0_om3_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om3_P4
+/-- info: 'TwinPPACerts.cl1_om3_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om3_P4
+/-- info: 'TwinPPACerts.cl2_om3_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om3_P4
+/-- info: 'TwinPPACerts.cl3_om3_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl3_om3_P4
+/-- info: 'TwinPPACerts.cl4_om3_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl4_om3_P4
+/-- info: 'TwinPPACerts.cl5_om3_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl5_om3_P4
+/-- info: 'TwinPPACerts.cl6_om3_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl6_om3_P4
+/-- info: 'TwinPPACerts.cl7_om3_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl7_om3_P4
+/-- info: 'TwinPPACerts.cl8_om3_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl8_om3_P4
+/-- info: 'TwinPPACerts.closed_om3_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om3_P4
+/-- info: 'TwinPPACerts.y1_om3_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om3_P4
+/-- info: 'TwinPPACerts.y2_om3_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om3_P4
+/-- info: 'TwinPPACerts.mlab_om3_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om3_P4
+/-- info: 'TwinPPACerts.arg_om3_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om3_P4
+/-- info: 'TwinPPACerts.sep_om3_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om3_P4
+/-- info: 'TwinPPACerts.n_om8_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om8_P3
+/-- info: 'TwinPPACerts.out_om8_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om8_P3
+/-- info: 'TwinPPACerts.mem_om8_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om8_P3
+/-- info: 'TwinPPACerts.range_om8_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om8_P3
+/-- info: 'TwinPPACerts.cl0_om8_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om8_P3
+/-- info: 'TwinPPACerts.cl1_om8_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om8_P3
+/-- info: 'TwinPPACerts.cl2_om8_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om8_P3
+/-- info: 'TwinPPACerts.closed_om8_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om8_P3
+/-- info: 'TwinPPACerts.y1_om8_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om8_P3
+/-- info: 'TwinPPACerts.y2_om8_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om8_P3
+/-- info: 'TwinPPACerts.mlab_om8_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om8_P3
+/-- info: 'TwinPPACerts.arg_om8_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om8_P3
+/-- info: 'TwinPPACerts.sep_om8_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om8_P3
+/-- info: 'TwinPPACerts.n_om4_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om4_P3
+/-- info: 'TwinPPACerts.out_om4_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om4_P3
+/-- info: 'TwinPPACerts.mem_om4_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om4_P3
+/-- info: 'TwinPPACerts.range_om4_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om4_P3
+/-- info: 'TwinPPACerts.cl0_om4_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om4_P3
+/-- info: 'TwinPPACerts.cl1_om4_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om4_P3
+/-- info: 'TwinPPACerts.cl2_om4_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om4_P3
+/-- info: 'TwinPPACerts.closed_om4_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om4_P3
+/-- info: 'TwinPPACerts.y1_om4_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om4_P3
+/-- info: 'TwinPPACerts.y2_om4_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om4_P3
+/-- info: 'TwinPPACerts.mlab_om4_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om4_P3
+/-- info: 'TwinPPACerts.arg_om4_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om4_P3
+/-- info: 'TwinPPACerts.sep_om4_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om4_P3
+/-- info: 'TwinPPACerts.n_om9_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om9_P3
+/-- info: 'TwinPPACerts.out_om9_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om9_P3
+/-- info: 'TwinPPACerts.mem_om9_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om9_P3
+/-- info: 'TwinPPACerts.range_om9_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om9_P3
+/-- info: 'TwinPPACerts.cl0_om9_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om9_P3
+/-- info: 'TwinPPACerts.cl1_om9_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om9_P3
+/-- info: 'TwinPPACerts.cl2_om9_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om9_P3
+/-- info: 'TwinPPACerts.closed_om9_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om9_P3
+/-- info: 'TwinPPACerts.y1_om9_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om9_P3
+/-- info: 'TwinPPACerts.y2_om9_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om9_P3
+/-- info: 'TwinPPACerts.mlab_om9_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om9_P3
+/-- info: 'TwinPPACerts.arg_om9_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om9_P3
+/-- info: 'TwinPPACerts.sep_om9_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om9_P3
+/-- info: 'TwinPPACerts.n_om11_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om11_P3
+/-- info: 'TwinPPACerts.out_om11_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om11_P3
+/-- info: 'TwinPPACerts.mem_om11_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om11_P3
+/-- info: 'TwinPPACerts.range_om11_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om11_P3
+/-- info: 'TwinPPACerts.cl0_om11_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om11_P3
+/-- info: 'TwinPPACerts.cl1_om11_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om11_P3
+/-- info: 'TwinPPACerts.cl2_om11_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om11_P3
+/-- info: 'TwinPPACerts.closed_om11_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om11_P3
+/-- info: 'TwinPPACerts.y1_om11_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om11_P3
+/-- info: 'TwinPPACerts.y2_om11_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om11_P3
+/-- info: 'TwinPPACerts.mlab_om11_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om11_P3
+/-- info: 'TwinPPACerts.arg_om11_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om11_P3
+/-- info: 'TwinPPACerts.sep_om11_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om11_P3
+/-- info: 'TwinPPACerts.n_om6_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om6_P3
+/-- info: 'TwinPPACerts.out_om6_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om6_P3
+/-- info: 'TwinPPACerts.mem_om6_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om6_P3
+/-- info: 'TwinPPACerts.range_om6_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om6_P3
+/-- info: 'TwinPPACerts.cl0_om6_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om6_P3
+/-- info: 'TwinPPACerts.cl1_om6_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om6_P3
+/-- info: 'TwinPPACerts.cl2_om6_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om6_P3
+/-- info: 'TwinPPACerts.closed_om6_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om6_P3
+/-- info: 'TwinPPACerts.y1_om6_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om6_P3
+/-- info: 'TwinPPACerts.y2_om6_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om6_P3
+/-- info: 'TwinPPACerts.mlab_om6_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om6_P3
+/-- info: 'TwinPPACerts.arg_om6_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om6_P3
+/-- info: 'TwinPPACerts.sep_om6_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om6_P3
+/-- info: 'TwinPPACerts.n_om10_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om10_P3
+/-- info: 'TwinPPACerts.out_om10_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om10_P3
+/-- info: 'TwinPPACerts.mem_om10_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om10_P3
+/-- info: 'TwinPPACerts.range_om10_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om10_P3
+/-- info: 'TwinPPACerts.cl0_om10_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om10_P3
+/-- info: 'TwinPPACerts.cl1_om10_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om10_P3
+/-- info: 'TwinPPACerts.cl2_om10_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om10_P3
+/-- info: 'TwinPPACerts.closed_om10_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om10_P3
+/-- info: 'TwinPPACerts.y1_om10_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om10_P3
+/-- info: 'TwinPPACerts.y2_om10_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om10_P3
+/-- info: 'TwinPPACerts.mlab_om10_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om10_P3
+/-- info: 'TwinPPACerts.arg_om10_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om10_P3
+/-- info: 'TwinPPACerts.sep_om10_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om10_P3
+/-- info: 'TwinPPACerts.n_om1_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om1_P3
+/-- info: 'TwinPPACerts.out_om1_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om1_P3
+/-- info: 'TwinPPACerts.mem_om1_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om1_P3
+/-- info: 'TwinPPACerts.range_om1_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om1_P3
+/-- info: 'TwinPPACerts.cl0_om1_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om1_P3
+/-- info: 'TwinPPACerts.cl1_om1_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om1_P3
+/-- info: 'TwinPPACerts.cl2_om1_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om1_P3
+/-- info: 'TwinPPACerts.closed_om1_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om1_P3
+/-- info: 'TwinPPACerts.y1_om1_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om1_P3
+/-- info: 'TwinPPACerts.y2_om1_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om1_P3
+/-- info: 'TwinPPACerts.mlab_om1_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om1_P3
+/-- info: 'TwinPPACerts.arg_om1_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om1_P3
+/-- info: 'TwinPPACerts.sep_om1_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om1_P3
+/-- info: 'TwinPPACerts.n_om5_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om5_P3
+/-- info: 'TwinPPACerts.out_om5_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om5_P3
+/-- info: 'TwinPPACerts.mem_om5_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om5_P3
+/-- info: 'TwinPPACerts.range_om5_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om5_P3
+/-- info: 'TwinPPACerts.cl0_om5_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om5_P3
+/-- info: 'TwinPPACerts.cl1_om5_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om5_P3
+/-- info: 'TwinPPACerts.cl2_om5_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om5_P3
+/-- info: 'TwinPPACerts.closed_om5_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om5_P3
+/-- info: 'TwinPPACerts.y1_om5_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om5_P3
+/-- info: 'TwinPPACerts.y2_om5_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om5_P3
+/-- info: 'TwinPPACerts.mlab_om5_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om5_P3
+/-- info: 'TwinPPACerts.arg_om5_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om5_P3
+/-- info: 'TwinPPACerts.sep_om5_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om5_P3
+/-- info: 'TwinPPACerts.n_om12_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om12_P3
+/-- info: 'TwinPPACerts.out_om12_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om12_P3
+/-- info: 'TwinPPACerts.mem_om12_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om12_P3
+/-- info: 'TwinPPACerts.range_om12_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om12_P3
+/-- info: 'TwinPPACerts.cl0_om12_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om12_P3
+/-- info: 'TwinPPACerts.cl1_om12_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om12_P3
+/-- info: 'TwinPPACerts.cl2_om12_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om12_P3
+/-- info: 'TwinPPACerts.closed_om12_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om12_P3
+/-- info: 'TwinPPACerts.y1_om12_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om12_P3
+/-- info: 'TwinPPACerts.y2_om12_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om12_P3
+/-- info: 'TwinPPACerts.mlab_om12_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om12_P3
+/-- info: 'TwinPPACerts.arg_om12_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om12_P3
+/-- info: 'TwinPPACerts.sep_om12_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om12_P3
+/-- info: 'TwinPPACerts.n_om7_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om7_P3
+/-- info: 'TwinPPACerts.out_om7_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om7_P3
+/-- info: 'TwinPPACerts.mem_om7_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om7_P3
+/-- info: 'TwinPPACerts.range_om7_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om7_P3
+/-- info: 'TwinPPACerts.cl0_om7_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om7_P3
+/-- info: 'TwinPPACerts.cl1_om7_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om7_P3
+/-- info: 'TwinPPACerts.cl2_om7_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om7_P3
+/-- info: 'TwinPPACerts.closed_om7_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om7_P3
+/-- info: 'TwinPPACerts.y1_om7_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om7_P3
+/-- info: 'TwinPPACerts.y2_om7_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om7_P3
+/-- info: 'TwinPPACerts.mlab_om7_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om7_P3
+/-- info: 'TwinPPACerts.arg_om7_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om7_P3
+/-- info: 'TwinPPACerts.sep_om7_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om7_P3
+/-- info: 'TwinPPACerts.n_om3_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om3_P3
+/-- info: 'TwinPPACerts.out_om3_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om3_P3
+/-- info: 'TwinPPACerts.mem_om3_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om3_P3
+/-- info: 'TwinPPACerts.range_om3_P3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om3_P3
+/-- info: 'TwinPPACerts.cl0_om3_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om3_P3
+/-- info: 'TwinPPACerts.cl1_om3_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om3_P3
+/-- info: 'TwinPPACerts.cl2_om3_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om3_P3
+/-- info: 'TwinPPACerts.cl3_om3_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl3_om3_P3
+/-- info: 'TwinPPACerts.cl4_om3_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl4_om3_P3
+/-- info: 'TwinPPACerts.cl5_om3_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl5_om3_P3
+/-- info: 'TwinPPACerts.cl6_om3_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl6_om3_P3
+/-- info: 'TwinPPACerts.cl7_om3_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl7_om3_P3
+/-- info: 'TwinPPACerts.closed_om3_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om3_P3
+/-- info: 'TwinPPACerts.y1_om3_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om3_P3
+/-- info: 'TwinPPACerts.y2_om3_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om3_P3
+/-- info: 'TwinPPACerts.mlab_om3_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om3_P3
+/-- info: 'TwinPPACerts.arg_om3_P3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om3_P3
+/-- info: 'TwinPPACerts.sep_om3_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om3_P3
+/-- info: 'TwinPPACerts.n_om131_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om131_P2
+/-- info: 'TwinPPACerts.out_om131_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om131_P2
+/-- info: 'TwinPPACerts.mem_om131_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om131_P2
+/-- info: 'TwinPPACerts.range_om131_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om131_P2
+/-- info: 'TwinPPACerts.cl0_om131_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om131_P2
+/-- info: 'TwinPPACerts.closed_om131_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om131_P2
+/-- info: 'TwinPPACerts.y1_om131_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om131_P2
+/-- info: 'TwinPPACerts.y2_om131_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om131_P2
+/-- info: 'TwinPPACerts.mlab_om131_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om131_P2
+/-- info: 'TwinPPACerts.arg_om131_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om131_P2
+/-- info: 'TwinPPACerts.sep_om131_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om131_P2
+/-- info: 'TwinPPACerts.n_om146_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om146_P2
+/-- info: 'TwinPPACerts.out_om146_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om146_P2
+/-- info: 'TwinPPACerts.mem_om146_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om146_P2
+/-- info: 'TwinPPACerts.range_om146_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om146_P2
+/-- info: 'TwinPPACerts.cl0_om146_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om146_P2
+/-- info: 'TwinPPACerts.closed_om146_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om146_P2
+/-- info: 'TwinPPACerts.y1_om146_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om146_P2
+/-- info: 'TwinPPACerts.y2_om146_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om146_P2
+/-- info: 'TwinPPACerts.mlab_om146_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om146_P2
+/-- info: 'TwinPPACerts.arg_om146_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om146_P2
+/-- info: 'TwinPPACerts.sep_om146_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om146_P2
+/-- info: 'TwinPPACerts.n_om48_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om48_P2
+/-- info: 'TwinPPACerts.out_om48_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om48_P2
+/-- info: 'TwinPPACerts.mem_om48_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om48_P2
+/-- info: 'TwinPPACerts.range_om48_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om48_P2
+/-- info: 'TwinPPACerts.cl0_om48_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om48_P2
+/-- info: 'TwinPPACerts.closed_om48_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om48_P2
+/-- info: 'TwinPPACerts.y1_om48_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om48_P2
+/-- info: 'TwinPPACerts.y2_om48_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om48_P2
+/-- info: 'TwinPPACerts.mlab_om48_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om48_P2
+/-- info: 'TwinPPACerts.arg_om48_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om48_P2
+/-- info: 'TwinPPACerts.sep_om48_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om48_P2
+/-- info: 'TwinPPACerts.n_om18_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om18_P2
+/-- info: 'TwinPPACerts.out_om18_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om18_P2
+/-- info: 'TwinPPACerts.mem_om18_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om18_P2
+/-- info: 'TwinPPACerts.range_om18_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om18_P2
+/-- info: 'TwinPPACerts.cl0_om18_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om18_P2
+/-- info: 'TwinPPACerts.closed_om18_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om18_P2
+/-- info: 'TwinPPACerts.y1_om18_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om18_P2
+/-- info: 'TwinPPACerts.y2_om18_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om18_P2
+/-- info: 'TwinPPACerts.mlab_om18_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om18_P2
+/-- info: 'TwinPPACerts.arg_om18_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om18_P2
+/-- info: 'TwinPPACerts.sep_om18_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om18_P2
+/-- info: 'TwinPPACerts.n_om32_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om32_P2
+/-- info: 'TwinPPACerts.out_om32_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om32_P2
+/-- info: 'TwinPPACerts.mem_om32_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om32_P2
+/-- info: 'TwinPPACerts.range_om32_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om32_P2
+/-- info: 'TwinPPACerts.cl0_om32_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om32_P2
+/-- info: 'TwinPPACerts.closed_om32_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om32_P2
+/-- info: 'TwinPPACerts.y1_om32_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om32_P2
+/-- info: 'TwinPPACerts.y2_om32_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om32_P2
+/-- info: 'TwinPPACerts.mlab_om32_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om32_P2
+/-- info: 'TwinPPACerts.arg_om32_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om32_P2
+/-- info: 'TwinPPACerts.sep_om32_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om32_P2
+/-- info: 'TwinPPACerts.n_om185_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om185_P2
+/-- info: 'TwinPPACerts.out_om185_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om185_P2
+/-- info: 'TwinPPACerts.mem_om185_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om185_P2
+/-- info: 'TwinPPACerts.range_om185_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om185_P2
+/-- info: 'TwinPPACerts.cl0_om185_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om185_P2
+/-- info: 'TwinPPACerts.closed_om185_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om185_P2
+/-- info: 'TwinPPACerts.y1_om185_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om185_P2
+/-- info: 'TwinPPACerts.y2_om185_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om185_P2
+/-- info: 'TwinPPACerts.mlab_om185_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om185_P2
+/-- info: 'TwinPPACerts.arg_om185_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om185_P2
+/-- info: 'TwinPPACerts.sep_om185_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om185_P2
+/-- info: 'TwinPPACerts.n_om194_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om194_P2
+/-- info: 'TwinPPACerts.out_om194_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om194_P2
+/-- info: 'TwinPPACerts.mem_om194_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om194_P2
+/-- info: 'TwinPPACerts.range_om194_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om194_P2
+/-- info: 'TwinPPACerts.cl0_om194_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om194_P2
+/-- info: 'TwinPPACerts.closed_om194_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om194_P2
+/-- info: 'TwinPPACerts.y1_om194_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om194_P2
+/-- info: 'TwinPPACerts.y2_om194_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om194_P2
+/-- info: 'TwinPPACerts.mlab_om194_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om194_P2
+/-- info: 'TwinPPACerts.arg_om194_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om194_P2
+/-- info: 'TwinPPACerts.sep_om194_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om194_P2
+/-- info: 'TwinPPACerts.n_om33_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om33_P2
+/-- info: 'TwinPPACerts.out_om33_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om33_P2
+/-- info: 'TwinPPACerts.mem_om33_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om33_P2
+/-- info: 'TwinPPACerts.range_om33_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om33_P2
+/-- info: 'TwinPPACerts.cl0_om33_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om33_P2
+/-- info: 'TwinPPACerts.closed_om33_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om33_P2
+/-- info: 'TwinPPACerts.y1_om33_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om33_P2
+/-- info: 'TwinPPACerts.y2_om33_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om33_P2
+/-- info: 'TwinPPACerts.mlab_om33_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om33_P2
+/-- info: 'TwinPPACerts.arg_om33_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om33_P2
+/-- info: 'TwinPPACerts.sep_om33_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om33_P2
+/-- info: 'TwinPPACerts.n_om69_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om69_P2
+/-- info: 'TwinPPACerts.out_om69_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om69_P2
+/-- info: 'TwinPPACerts.mem_om69_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om69_P2
+/-- info: 'TwinPPACerts.range_om69_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om69_P2
+/-- info: 'TwinPPACerts.cl0_om69_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om69_P2
+/-- info: 'TwinPPACerts.closed_om69_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om69_P2
+/-- info: 'TwinPPACerts.y1_om69_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om69_P2
+/-- info: 'TwinPPACerts.y2_om69_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om69_P2
+/-- info: 'TwinPPACerts.mlab_om69_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om69_P2
+/-- info: 'TwinPPACerts.arg_om69_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om69_P2
+/-- info: 'TwinPPACerts.sep_om69_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om69_P2
+/-- info: 'TwinPPACerts.n_om70_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om70_P2
+/-- info: 'TwinPPACerts.out_om70_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om70_P2
+/-- info: 'TwinPPACerts.mem_om70_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om70_P2
+/-- info: 'TwinPPACerts.range_om70_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om70_P2
+/-- info: 'TwinPPACerts.cl0_om70_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om70_P2
+/-- info: 'TwinPPACerts.closed_om70_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om70_P2
+/-- info: 'TwinPPACerts.y1_om70_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om70_P2
+/-- info: 'TwinPPACerts.y2_om70_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om70_P2
+/-- info: 'TwinPPACerts.mlab_om70_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om70_P2
+/-- info: 'TwinPPACerts.arg_om70_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om70_P2
+/-- info: 'TwinPPACerts.sep_om70_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om70_P2
+/-- info: 'TwinPPACerts.n_om133_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om133_P2
+/-- info: 'TwinPPACerts.out_om133_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om133_P2
+/-- info: 'TwinPPACerts.mem_om133_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om133_P2
+/-- info: 'TwinPPACerts.range_om133_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om133_P2
+/-- info: 'TwinPPACerts.cl0_om133_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om133_P2
+/-- info: 'TwinPPACerts.closed_om133_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om133_P2
+/-- info: 'TwinPPACerts.y1_om133_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om133_P2
+/-- info: 'TwinPPACerts.y2_om133_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om133_P2
+/-- info: 'TwinPPACerts.mlab_om133_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om133_P2
+/-- info: 'TwinPPACerts.arg_om133_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om133_P2
+/-- info: 'TwinPPACerts.sep_om133_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om133_P2
+/-- info: 'TwinPPACerts.n_om210_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om210_P2
+/-- info: 'TwinPPACerts.out_om210_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om210_P2
+/-- info: 'TwinPPACerts.mem_om210_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om210_P2
+/-- info: 'TwinPPACerts.range_om210_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om210_P2
+/-- info: 'TwinPPACerts.cl0_om210_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om210_P2
+/-- info: 'TwinPPACerts.closed_om210_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om210_P2
+/-- info: 'TwinPPACerts.y1_om210_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om210_P2
+/-- info: 'TwinPPACerts.y2_om210_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om210_P2
+/-- info: 'TwinPPACerts.mlab_om210_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om210_P2
+/-- info: 'TwinPPACerts.arg_om210_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om210_P2
+/-- info: 'TwinPPACerts.sep_om210_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om210_P2
+/-- info: 'TwinPPACerts.n_om31_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om31_P2
+/-- info: 'TwinPPACerts.out_om31_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om31_P2
+/-- info: 'TwinPPACerts.mem_om31_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om31_P2
+/-- info: 'TwinPPACerts.range_om31_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om31_P2
+/-- info: 'TwinPPACerts.cl0_om31_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om31_P2
+/-- info: 'TwinPPACerts.closed_om31_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om31_P2
+/-- info: 'TwinPPACerts.y1_om31_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om31_P2
+/-- info: 'TwinPPACerts.y2_om31_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om31_P2
+/-- info: 'TwinPPACerts.mlab_om31_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om31_P2
+/-- info: 'TwinPPACerts.arg_om31_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om31_P2
+/-- info: 'TwinPPACerts.sep_om31_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om31_P2
+/-- info: 'TwinPPACerts.n_om141_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om141_P2
+/-- info: 'TwinPPACerts.out_om141_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om141_P2
+/-- info: 'TwinPPACerts.mem_om141_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om141_P2
+/-- info: 'TwinPPACerts.range_om141_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om141_P2
+/-- info: 'TwinPPACerts.cl0_om141_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om141_P2
+/-- info: 'TwinPPACerts.closed_om141_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om141_P2
+/-- info: 'TwinPPACerts.y1_om141_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om141_P2
+/-- info: 'TwinPPACerts.y2_om141_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om141_P2
+/-- info: 'TwinPPACerts.mlab_om141_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om141_P2
+/-- info: 'TwinPPACerts.arg_om141_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om141_P2
+/-- info: 'TwinPPACerts.sep_om141_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om141_P2
+/-- info: 'TwinPPACerts.n_om64_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om64_P2
+/-- info: 'TwinPPACerts.out_om64_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om64_P2
+/-- info: 'TwinPPACerts.mem_om64_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om64_P2
+/-- info: 'TwinPPACerts.range_om64_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om64_P2
+/-- info: 'TwinPPACerts.cl0_om64_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om64_P2
+/-- info: 'TwinPPACerts.closed_om64_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om64_P2
+/-- info: 'TwinPPACerts.y1_om64_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om64_P2
+/-- info: 'TwinPPACerts.y2_om64_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om64_P2
+/-- info: 'TwinPPACerts.mlab_om64_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om64_P2
+/-- info: 'TwinPPACerts.arg_om64_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om64_P2
+/-- info: 'TwinPPACerts.sep_om64_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om64_P2
+/-- info: 'TwinPPACerts.n_om121_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om121_P2
+/-- info: 'TwinPPACerts.out_om121_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om121_P2
+/-- info: 'TwinPPACerts.mem_om121_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om121_P2
+/-- info: 'TwinPPACerts.range_om121_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om121_P2
+/-- info: 'TwinPPACerts.cl0_om121_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om121_P2
+/-- info: 'TwinPPACerts.closed_om121_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om121_P2
+/-- info: 'TwinPPACerts.y1_om121_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om121_P2
+/-- info: 'TwinPPACerts.y2_om121_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om121_P2
+/-- info: 'TwinPPACerts.mlab_om121_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om121_P2
+/-- info: 'TwinPPACerts.arg_om121_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om121_P2
+/-- info: 'TwinPPACerts.sep_om121_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om121_P2
+/-- info: 'TwinPPACerts.n_om142_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om142_P2
+/-- info: 'TwinPPACerts.out_om142_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om142_P2
+/-- info: 'TwinPPACerts.mem_om142_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om142_P2
+/-- info: 'TwinPPACerts.range_om142_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om142_P2
+/-- info: 'TwinPPACerts.cl0_om142_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om142_P2
+/-- info: 'TwinPPACerts.closed_om142_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om142_P2
+/-- info: 'TwinPPACerts.y1_om142_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om142_P2
+/-- info: 'TwinPPACerts.y2_om142_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om142_P2
+/-- info: 'TwinPPACerts.mlab_om142_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om142_P2
+/-- info: 'TwinPPACerts.arg_om142_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om142_P2
+/-- info: 'TwinPPACerts.sep_om142_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om142_P2
+/-- info: 'TwinPPACerts.n_om147_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om147_P2
+/-- info: 'TwinPPACerts.out_om147_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om147_P2
+/-- info: 'TwinPPACerts.mem_om147_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om147_P2
+/-- info: 'TwinPPACerts.range_om147_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om147_P2
+/-- info: 'TwinPPACerts.cl0_om147_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om147_P2
+/-- info: 'TwinPPACerts.closed_om147_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om147_P2
+/-- info: 'TwinPPACerts.y1_om147_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om147_P2
+/-- info: 'TwinPPACerts.y2_om147_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om147_P2
+/-- info: 'TwinPPACerts.mlab_om147_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om147_P2
+/-- info: 'TwinPPACerts.arg_om147_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om147_P2
+/-- info: 'TwinPPACerts.sep_om147_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om147_P2
+/-- info: 'TwinPPACerts.n_om81_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om81_P2
+/-- info: 'TwinPPACerts.out_om81_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om81_P2
+/-- info: 'TwinPPACerts.mem_om81_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om81_P2
+/-- info: 'TwinPPACerts.range_om81_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om81_P2
+/-- info: 'TwinPPACerts.cl0_om81_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om81_P2
+/-- info: 'TwinPPACerts.closed_om81_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om81_P2
+/-- info: 'TwinPPACerts.y1_om81_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om81_P2
+/-- info: 'TwinPPACerts.y2_om81_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om81_P2
+/-- info: 'TwinPPACerts.mlab_om81_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om81_P2
+/-- info: 'TwinPPACerts.arg_om81_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om81_P2
+/-- info: 'TwinPPACerts.sep_om81_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om81_P2
+/-- info: 'TwinPPACerts.n_om83_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om83_P2
+/-- info: 'TwinPPACerts.out_om83_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om83_P2
+/-- info: 'TwinPPACerts.mem_om83_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om83_P2
+/-- info: 'TwinPPACerts.range_om83_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om83_P2
+/-- info: 'TwinPPACerts.cl0_om83_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om83_P2
+/-- info: 'TwinPPACerts.closed_om83_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om83_P2
+/-- info: 'TwinPPACerts.y1_om83_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om83_P2
+/-- info: 'TwinPPACerts.y2_om83_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om83_P2
+/-- info: 'TwinPPACerts.mlab_om83_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om83_P2
+/-- info: 'TwinPPACerts.arg_om83_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om83_P2
+/-- info: 'TwinPPACerts.sep_om83_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om83_P2
+/-- info: 'TwinPPACerts.n_om84_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om84_P2
+/-- info: 'TwinPPACerts.out_om84_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om84_P2
+/-- info: 'TwinPPACerts.mem_om84_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om84_P2
+/-- info: 'TwinPPACerts.range_om84_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om84_P2
+/-- info: 'TwinPPACerts.cl0_om84_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om84_P2
+/-- info: 'TwinPPACerts.closed_om84_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om84_P2
+/-- info: 'TwinPPACerts.y1_om84_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om84_P2
+/-- info: 'TwinPPACerts.y2_om84_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om84_P2
+/-- info: 'TwinPPACerts.mlab_om84_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om84_P2
+/-- info: 'TwinPPACerts.arg_om84_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om84_P2
+/-- info: 'TwinPPACerts.sep_om84_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om84_P2
+/-- info: 'TwinPPACerts.n_om86_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om86_P2
+/-- info: 'TwinPPACerts.out_om86_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om86_P2
+/-- info: 'TwinPPACerts.mem_om86_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om86_P2
+/-- info: 'TwinPPACerts.range_om86_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om86_P2
+/-- info: 'TwinPPACerts.cl0_om86_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om86_P2
+/-- info: 'TwinPPACerts.closed_om86_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om86_P2
+/-- info: 'TwinPPACerts.y1_om86_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om86_P2
+/-- info: 'TwinPPACerts.y2_om86_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om86_P2
+/-- info: 'TwinPPACerts.mlab_om86_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om86_P2
+/-- info: 'TwinPPACerts.arg_om86_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om86_P2
+/-- info: 'TwinPPACerts.sep_om86_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om86_P2
+/-- info: 'TwinPPACerts.n_om46_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om46_P2
+/-- info: 'TwinPPACerts.out_om46_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om46_P2
+/-- info: 'TwinPPACerts.mem_om46_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om46_P2
+/-- info: 'TwinPPACerts.range_om46_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om46_P2
+/-- info: 'TwinPPACerts.cl0_om46_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om46_P2
+/-- info: 'TwinPPACerts.closed_om46_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om46_P2
+/-- info: 'TwinPPACerts.y1_om46_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om46_P2
+/-- info: 'TwinPPACerts.y2_om46_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om46_P2
+/-- info: 'TwinPPACerts.mlab_om46_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om46_P2
+/-- info: 'TwinPPACerts.arg_om46_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om46_P2
+/-- info: 'TwinPPACerts.sep_om46_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om46_P2
+/-- info: 'TwinPPACerts.n_om87_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om87_P2
+/-- info: 'TwinPPACerts.out_om87_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om87_P2
+/-- info: 'TwinPPACerts.mem_om87_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om87_P2
+/-- info: 'TwinPPACerts.range_om87_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om87_P2
+/-- info: 'TwinPPACerts.cl0_om87_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om87_P2
+/-- info: 'TwinPPACerts.closed_om87_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om87_P2
+/-- info: 'TwinPPACerts.y1_om87_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om87_P2
+/-- info: 'TwinPPACerts.y2_om87_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om87_P2
+/-- info: 'TwinPPACerts.mlab_om87_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om87_P2
+/-- info: 'TwinPPACerts.arg_om87_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om87_P2
+/-- info: 'TwinPPACerts.sep_om87_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om87_P2
+/-- info: 'TwinPPACerts.n_om47_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om47_P2
+/-- info: 'TwinPPACerts.out_om47_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om47_P2
+/-- info: 'TwinPPACerts.mem_om47_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om47_P2
+/-- info: 'TwinPPACerts.range_om47_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om47_P2
+/-- info: 'TwinPPACerts.cl0_om47_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om47_P2
+/-- info: 'TwinPPACerts.closed_om47_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om47_P2
+/-- info: 'TwinPPACerts.y1_om47_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om47_P2
+/-- info: 'TwinPPACerts.y2_om47_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om47_P2
+/-- info: 'TwinPPACerts.mlab_om47_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om47_P2
+/-- info: 'TwinPPACerts.arg_om47_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om47_P2
+/-- info: 'TwinPPACerts.sep_om47_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om47_P2
+/-- info: 'TwinPPACerts.n_om20_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om20_P2
+/-- info: 'TwinPPACerts.out_om20_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om20_P2
+/-- info: 'TwinPPACerts.mem_om20_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om20_P2
+/-- info: 'TwinPPACerts.range_om20_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om20_P2
+/-- info: 'TwinPPACerts.cl0_om20_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om20_P2
+/-- info: 'TwinPPACerts.closed_om20_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om20_P2
+/-- info: 'TwinPPACerts.y1_om20_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om20_P2
+/-- info: 'TwinPPACerts.y2_om20_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om20_P2
+/-- info: 'TwinPPACerts.mlab_om20_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om20_P2
+/-- info: 'TwinPPACerts.arg_om20_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om20_P2
+/-- info: 'TwinPPACerts.sep_om20_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om20_P2
+/-- info: 'TwinPPACerts.n_om36_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om36_P2
+/-- info: 'TwinPPACerts.out_om36_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om36_P2
+/-- info: 'TwinPPACerts.mem_om36_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om36_P2
+/-- info: 'TwinPPACerts.range_om36_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om36_P2
+/-- info: 'TwinPPACerts.cl0_om36_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om36_P2
+/-- info: 'TwinPPACerts.closed_om36_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om36_P2
+/-- info: 'TwinPPACerts.y1_om36_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om36_P2
+/-- info: 'TwinPPACerts.y2_om36_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om36_P2
+/-- info: 'TwinPPACerts.mlab_om36_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om36_P2
+/-- info: 'TwinPPACerts.arg_om36_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om36_P2
+/-- info: 'TwinPPACerts.sep_om36_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om36_P2
+/-- info: 'TwinPPACerts.n_om42_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om42_P2
+/-- info: 'TwinPPACerts.out_om42_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om42_P2
+/-- info: 'TwinPPACerts.mem_om42_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om42_P2
+/-- info: 'TwinPPACerts.range_om42_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om42_P2
+/-- info: 'TwinPPACerts.cl0_om42_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om42_P2
+/-- info: 'TwinPPACerts.closed_om42_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om42_P2
+/-- info: 'TwinPPACerts.y1_om42_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om42_P2
+/-- info: 'TwinPPACerts.y2_om42_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om42_P2
+/-- info: 'TwinPPACerts.mlab_om42_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om42_P2
+/-- info: 'TwinPPACerts.arg_om42_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om42_P2
+/-- info: 'TwinPPACerts.sep_om42_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om42_P2
+/-- info: 'TwinPPACerts.n_om186_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om186_P2
+/-- info: 'TwinPPACerts.out_om186_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om186_P2
+/-- info: 'TwinPPACerts.mem_om186_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om186_P2
+/-- info: 'TwinPPACerts.range_om186_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om186_P2
+/-- info: 'TwinPPACerts.cl0_om186_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om186_P2
+/-- info: 'TwinPPACerts.closed_om186_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om186_P2
+/-- info: 'TwinPPACerts.y1_om186_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om186_P2
+/-- info: 'TwinPPACerts.y2_om186_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om186_P2
+/-- info: 'TwinPPACerts.mlab_om186_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om186_P2
+/-- info: 'TwinPPACerts.arg_om186_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om186_P2
+/-- info: 'TwinPPACerts.sep_om186_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om186_P2
+/-- info: 'TwinPPACerts.n_om37_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om37_P2
+/-- info: 'TwinPPACerts.out_om37_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om37_P2
+/-- info: 'TwinPPACerts.mem_om37_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om37_P2
+/-- info: 'TwinPPACerts.range_om37_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om37_P2
+/-- info: 'TwinPPACerts.cl0_om37_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om37_P2
+/-- info: 'TwinPPACerts.closed_om37_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om37_P2
+/-- info: 'TwinPPACerts.y1_om37_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om37_P2
+/-- info: 'TwinPPACerts.y2_om37_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om37_P2
+/-- info: 'TwinPPACerts.mlab_om37_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om37_P2
+/-- info: 'TwinPPACerts.arg_om37_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om37_P2
+/-- info: 'TwinPPACerts.sep_om37_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om37_P2
+/-- info: 'TwinPPACerts.n_om43_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om43_P2
+/-- info: 'TwinPPACerts.out_om43_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om43_P2
+/-- info: 'TwinPPACerts.mem_om43_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om43_P2
+/-- info: 'TwinPPACerts.range_om43_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om43_P2
+/-- info: 'TwinPPACerts.cl0_om43_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om43_P2
+/-- info: 'TwinPPACerts.closed_om43_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om43_P2
+/-- info: 'TwinPPACerts.y1_om43_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om43_P2
+/-- info: 'TwinPPACerts.y2_om43_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om43_P2
+/-- info: 'TwinPPACerts.mlab_om43_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om43_P2
+/-- info: 'TwinPPACerts.arg_om43_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om43_P2
+/-- info: 'TwinPPACerts.sep_om43_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om43_P2
+/-- info: 'TwinPPACerts.n_om44_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om44_P2
+/-- info: 'TwinPPACerts.out_om44_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om44_P2
+/-- info: 'TwinPPACerts.mem_om44_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om44_P2
+/-- info: 'TwinPPACerts.range_om44_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om44_P2
+/-- info: 'TwinPPACerts.cl0_om44_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om44_P2
+/-- info: 'TwinPPACerts.closed_om44_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om44_P2
+/-- info: 'TwinPPACerts.y1_om44_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om44_P2
+/-- info: 'TwinPPACerts.y2_om44_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om44_P2
+/-- info: 'TwinPPACerts.mlab_om44_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om44_P2
+/-- info: 'TwinPPACerts.arg_om44_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om44_P2
+/-- info: 'TwinPPACerts.sep_om44_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om44_P2
+/-- info: 'TwinPPACerts.n_om24_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om24_P2
+/-- info: 'TwinPPACerts.out_om24_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om24_P2
+/-- info: 'TwinPPACerts.mem_om24_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om24_P2
+/-- info: 'TwinPPACerts.range_om24_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om24_P2
+/-- info: 'TwinPPACerts.cl0_om24_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om24_P2
+/-- info: 'TwinPPACerts.closed_om24_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om24_P2
+/-- info: 'TwinPPACerts.y1_om24_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om24_P2
+/-- info: 'TwinPPACerts.y2_om24_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om24_P2
+/-- info: 'TwinPPACerts.mlab_om24_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om24_P2
+/-- info: 'TwinPPACerts.arg_om24_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om24_P2
+/-- info: 'TwinPPACerts.sep_om24_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om24_P2
+/-- info: 'TwinPPACerts.n_om29_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om29_P2
+/-- info: 'TwinPPACerts.out_om29_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om29_P2
+/-- info: 'TwinPPACerts.mem_om29_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om29_P2
+/-- info: 'TwinPPACerts.range_om29_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om29_P2
+/-- info: 'TwinPPACerts.cl0_om29_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om29_P2
+/-- info: 'TwinPPACerts.closed_om29_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om29_P2
+/-- info: 'TwinPPACerts.y1_om29_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om29_P2
+/-- info: 'TwinPPACerts.y2_om29_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om29_P2
+/-- info: 'TwinPPACerts.mlab_om29_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om29_P2
+/-- info: 'TwinPPACerts.arg_om29_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om29_P2
+/-- info: 'TwinPPACerts.sep_om29_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om29_P2
+/-- info: 'TwinPPACerts.n_om130_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om130_P2
+/-- info: 'TwinPPACerts.out_om130_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om130_P2
+/-- info: 'TwinPPACerts.mem_om130_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om130_P2
+/-- info: 'TwinPPACerts.range_om130_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om130_P2
+/-- info: 'TwinPPACerts.cl0_om130_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om130_P2
+/-- info: 'TwinPPACerts.closed_om130_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om130_P2
+/-- info: 'TwinPPACerts.y1_om130_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om130_P2
+/-- info: 'TwinPPACerts.y2_om130_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om130_P2
+/-- info: 'TwinPPACerts.mlab_om130_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om130_P2
+/-- info: 'TwinPPACerts.arg_om130_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om130_P2
+/-- info: 'TwinPPACerts.sep_om130_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om130_P2
+/-- info: 'TwinPPACerts.n_om22_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om22_P2
+/-- info: 'TwinPPACerts.out_om22_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om22_P2
+/-- info: 'TwinPPACerts.mem_om22_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om22_P2
+/-- info: 'TwinPPACerts.range_om22_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om22_P2
+/-- info: 'TwinPPACerts.cl0_om22_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om22_P2
+/-- info: 'TwinPPACerts.closed_om22_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om22_P2
+/-- info: 'TwinPPACerts.y1_om22_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om22_P2
+/-- info: 'TwinPPACerts.y2_om22_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om22_P2
+/-- info: 'TwinPPACerts.mlab_om22_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om22_P2
+/-- info: 'TwinPPACerts.arg_om22_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om22_P2
+/-- info: 'TwinPPACerts.sep_om22_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om22_P2
+/-- info: 'TwinPPACerts.n_om39_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om39_P2
+/-- info: 'TwinPPACerts.out_om39_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om39_P2
+/-- info: 'TwinPPACerts.mem_om39_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om39_P2
+/-- info: 'TwinPPACerts.range_om39_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om39_P2
+/-- info: 'TwinPPACerts.cl0_om39_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om39_P2
+/-- info: 'TwinPPACerts.closed_om39_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om39_P2
+/-- info: 'TwinPPACerts.y1_om39_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om39_P2
+/-- info: 'TwinPPACerts.y2_om39_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om39_P2
+/-- info: 'TwinPPACerts.mlab_om39_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om39_P2
+/-- info: 'TwinPPACerts.arg_om39_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om39_P2
+/-- info: 'TwinPPACerts.sep_om39_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om39_P2
+/-- info: 'TwinPPACerts.n_om118_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om118_P2
+/-- info: 'TwinPPACerts.out_om118_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om118_P2
+/-- info: 'TwinPPACerts.mem_om118_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om118_P2
+/-- info: 'TwinPPACerts.range_om118_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om118_P2
+/-- info: 'TwinPPACerts.cl0_om118_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om118_P2
+/-- info: 'TwinPPACerts.closed_om118_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om118_P2
+/-- info: 'TwinPPACerts.y1_om118_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om118_P2
+/-- info: 'TwinPPACerts.y2_om118_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om118_P2
+/-- info: 'TwinPPACerts.mlab_om118_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om118_P2
+/-- info: 'TwinPPACerts.arg_om118_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om118_P2
+/-- info: 'TwinPPACerts.sep_om118_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om118_P2
+/-- info: 'TwinPPACerts.n_om45_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om45_P2
+/-- info: 'TwinPPACerts.out_om45_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om45_P2
+/-- info: 'TwinPPACerts.mem_om45_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om45_P2
+/-- info: 'TwinPPACerts.range_om45_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om45_P2
+/-- info: 'TwinPPACerts.cl0_om45_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om45_P2
+/-- info: 'TwinPPACerts.closed_om45_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om45_P2
+/-- info: 'TwinPPACerts.y1_om45_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om45_P2
+/-- info: 'TwinPPACerts.y2_om45_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om45_P2
+/-- info: 'TwinPPACerts.mlab_om45_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om45_P2
+/-- info: 'TwinPPACerts.arg_om45_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om45_P2
+/-- info: 'TwinPPACerts.sep_om45_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om45_P2
+/-- info: 'TwinPPACerts.n_om76_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om76_P2
+/-- info: 'TwinPPACerts.out_om76_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om76_P2
+/-- info: 'TwinPPACerts.mem_om76_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om76_P2
+/-- info: 'TwinPPACerts.range_om76_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om76_P2
+/-- info: 'TwinPPACerts.cl0_om76_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om76_P2
+/-- info: 'TwinPPACerts.closed_om76_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om76_P2
+/-- info: 'TwinPPACerts.y1_om76_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om76_P2
+/-- info: 'TwinPPACerts.y2_om76_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om76_P2
+/-- info: 'TwinPPACerts.mlab_om76_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om76_P2
+/-- info: 'TwinPPACerts.arg_om76_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om76_P2
+/-- info: 'TwinPPACerts.sep_om76_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om76_P2
+/-- info: 'TwinPPACerts.n_om25_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om25_P2
+/-- info: 'TwinPPACerts.out_om25_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om25_P2
+/-- info: 'TwinPPACerts.mem_om25_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om25_P2
+/-- info: 'TwinPPACerts.range_om25_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om25_P2
+/-- info: 'TwinPPACerts.cl0_om25_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om25_P2
+/-- info: 'TwinPPACerts.closed_om25_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om25_P2
+/-- info: 'TwinPPACerts.y1_om25_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om25_P2
+/-- info: 'TwinPPACerts.y2_om25_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om25_P2
+/-- info: 'TwinPPACerts.mlab_om25_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om25_P2
+/-- info: 'TwinPPACerts.arg_om25_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om25_P2
+/-- info: 'TwinPPACerts.sep_om25_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om25_P2
+/-- info: 'TwinPPACerts.n_om136_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om136_P2
+/-- info: 'TwinPPACerts.out_om136_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om136_P2
+/-- info: 'TwinPPACerts.mem_om136_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om136_P2
+/-- info: 'TwinPPACerts.range_om136_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om136_P2
+/-- info: 'TwinPPACerts.cl0_om136_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om136_P2
+/-- info: 'TwinPPACerts.closed_om136_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om136_P2
+/-- info: 'TwinPPACerts.y1_om136_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om136_P2
+/-- info: 'TwinPPACerts.y2_om136_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om136_P2
+/-- info: 'TwinPPACerts.mlab_om136_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om136_P2
+/-- info: 'TwinPPACerts.arg_om136_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om136_P2
+/-- info: 'TwinPPACerts.sep_om136_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om136_P2
+/-- info: 'TwinPPACerts.n_om21_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om21_P2
+/-- info: 'TwinPPACerts.out_om21_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om21_P2
+/-- info: 'TwinPPACerts.mem_om21_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om21_P2
+/-- info: 'TwinPPACerts.range_om21_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om21_P2
+/-- info: 'TwinPPACerts.cl0_om21_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om21_P2
+/-- info: 'TwinPPACerts.closed_om21_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om21_P2
+/-- info: 'TwinPPACerts.y1_om21_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om21_P2
+/-- info: 'TwinPPACerts.y2_om21_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om21_P2
+/-- info: 'TwinPPACerts.mlab_om21_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om21_P2
+/-- info: 'TwinPPACerts.arg_om21_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om21_P2
+/-- info: 'TwinPPACerts.sep_om21_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om21_P2
+/-- info: 'TwinPPACerts.n_om63_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om63_P2
+/-- info: 'TwinPPACerts.out_om63_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om63_P2
+/-- info: 'TwinPPACerts.mem_om63_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om63_P2
+/-- info: 'TwinPPACerts.range_om63_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om63_P2
+/-- info: 'TwinPPACerts.cl0_om63_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om63_P2
+/-- info: 'TwinPPACerts.closed_om63_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om63_P2
+/-- info: 'TwinPPACerts.y1_om63_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om63_P2
+/-- info: 'TwinPPACerts.y2_om63_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om63_P2
+/-- info: 'TwinPPACerts.mlab_om63_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om63_P2
+/-- info: 'TwinPPACerts.arg_om63_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om63_P2
+/-- info: 'TwinPPACerts.sep_om63_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om63_P2
+/-- info: 'TwinPPACerts.n_om131_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om131_P4
+/-- info: 'TwinPPACerts.out_om131_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om131_P4
+/-- info: 'TwinPPACerts.mem_om131_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om131_P4
+/-- info: 'TwinPPACerts.range_om131_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om131_P4
+/-- info: 'TwinPPACerts.cl0_om131_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om131_P4
+/-- info: 'TwinPPACerts.closed_om131_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om131_P4
+/-- info: 'TwinPPACerts.y1_om131_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om131_P4
+/-- info: 'TwinPPACerts.y2_om131_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om131_P4
+/-- info: 'TwinPPACerts.mlab_om131_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om131_P4
+/-- info: 'TwinPPACerts.arg_om131_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om131_P4
+/-- info: 'TwinPPACerts.sep_om131_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om131_P4
+/-- info: 'TwinPPACerts.n_om82_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om82_P2
+/-- info: 'TwinPPACerts.out_om82_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om82_P2
+/-- info: 'TwinPPACerts.mem_om82_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om82_P2
+/-- info: 'TwinPPACerts.range_om82_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om82_P2
+/-- info: 'TwinPPACerts.cl0_om82_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om82_P2
+/-- info: 'TwinPPACerts.closed_om82_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om82_P2
+/-- info: 'TwinPPACerts.y1_om82_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om82_P2
+/-- info: 'TwinPPACerts.y2_om82_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om82_P2
+/-- info: 'TwinPPACerts.mlab_om82_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om82_P2
+/-- info: 'TwinPPACerts.arg_om82_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om82_P2
+/-- info: 'TwinPPACerts.sep_om82_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om82_P2
+/-- info: 'TwinPPACerts.n_om146_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om146_P4
+/-- info: 'TwinPPACerts.out_om146_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om146_P4
+/-- info: 'TwinPPACerts.mem_om146_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om146_P4
+/-- info: 'TwinPPACerts.range_om146_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om146_P4
+/-- info: 'TwinPPACerts.cl0_om146_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om146_P4
+/-- info: 'TwinPPACerts.closed_om146_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om146_P4
+/-- info: 'TwinPPACerts.y1_om146_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om146_P4
+/-- info: 'TwinPPACerts.y2_om146_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om146_P4
+/-- info: 'TwinPPACerts.mlab_om146_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om146_P4
+/-- info: 'TwinPPACerts.arg_om146_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om146_P4
+/-- info: 'TwinPPACerts.sep_om146_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om146_P4
+/-- info: 'TwinPPACerts.n_om48_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om48_P4
+/-- info: 'TwinPPACerts.out_om48_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om48_P4
+/-- info: 'TwinPPACerts.mem_om48_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om48_P4
+/-- info: 'TwinPPACerts.range_om48_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om48_P4
+/-- info: 'TwinPPACerts.cl0_om48_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om48_P4
+/-- info: 'TwinPPACerts.closed_om48_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om48_P4
+/-- info: 'TwinPPACerts.y1_om48_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om48_P4
+/-- info: 'TwinPPACerts.y2_om48_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om48_P4
+/-- info: 'TwinPPACerts.mlab_om48_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om48_P4
+/-- info: 'TwinPPACerts.arg_om48_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om48_P4
+/-- info: 'TwinPPACerts.sep_om48_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om48_P4
+/-- info: 'TwinPPACerts.n_om75_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om75_P2
+/-- info: 'TwinPPACerts.out_om75_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om75_P2
+/-- info: 'TwinPPACerts.mem_om75_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om75_P2
+/-- info: 'TwinPPACerts.range_om75_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om75_P2
+/-- info: 'TwinPPACerts.cl0_om75_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om75_P2
+/-- info: 'TwinPPACerts.closed_om75_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om75_P2
+/-- info: 'TwinPPACerts.y1_om75_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om75_P2
+/-- info: 'TwinPPACerts.y2_om75_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om75_P2
+/-- info: 'TwinPPACerts.mlab_om75_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om75_P2
+/-- info: 'TwinPPACerts.arg_om75_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om75_P2
+/-- info: 'TwinPPACerts.sep_om75_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om75_P2
+/-- info: 'TwinPPACerts.n_om141_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om141_P4
+/-- info: 'TwinPPACerts.out_om141_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om141_P4
+/-- info: 'TwinPPACerts.mem_om141_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om141_P4
+/-- info: 'TwinPPACerts.range_om141_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om141_P4
+/-- info: 'TwinPPACerts.cl0_om141_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om141_P4
+/-- info: 'TwinPPACerts.closed_om141_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om141_P4
+/-- info: 'TwinPPACerts.y1_om141_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om141_P4
+/-- info: 'TwinPPACerts.y2_om141_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om141_P4
+/-- info: 'TwinPPACerts.mlab_om141_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om141_P4
+/-- info: 'TwinPPACerts.arg_om141_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om141_P4
+/-- info: 'TwinPPACerts.sep_om141_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om141_P4
+/-- info: 'TwinPPACerts.n_om142_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om142_P4
+/-- info: 'TwinPPACerts.out_om142_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om142_P4
+/-- info: 'TwinPPACerts.mem_om142_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om142_P4
+/-- info: 'TwinPPACerts.range_om142_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om142_P4
+/-- info: 'TwinPPACerts.cl0_om142_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om142_P4
+/-- info: 'TwinPPACerts.closed_om142_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om142_P4
+/-- info: 'TwinPPACerts.y1_om142_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om142_P4
+/-- info: 'TwinPPACerts.y2_om142_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om142_P4
+/-- info: 'TwinPPACerts.mlab_om142_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om142_P4
+/-- info: 'TwinPPACerts.arg_om142_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om142_P4
+/-- info: 'TwinPPACerts.sep_om142_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om142_P4
+/-- info: 'TwinPPACerts.n_om18_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om18_P4
+/-- info: 'TwinPPACerts.out_om18_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om18_P4
+/-- info: 'TwinPPACerts.mem_om18_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om18_P4
+/-- info: 'TwinPPACerts.range_om18_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om18_P4
+/-- info: 'TwinPPACerts.cl0_om18_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om18_P4
+/-- info: 'TwinPPACerts.closed_om18_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om18_P4
+/-- info: 'TwinPPACerts.y1_om18_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om18_P4
+/-- info: 'TwinPPACerts.y2_om18_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om18_P4
+/-- info: 'TwinPPACerts.mlab_om18_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om18_P4
+/-- info: 'TwinPPACerts.arg_om18_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om18_P4
+/-- info: 'TwinPPACerts.sep_om18_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om18_P4
+/-- info: 'TwinPPACerts.n_om32_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om32_P4
+/-- info: 'TwinPPACerts.out_om32_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om32_P4
+/-- info: 'TwinPPACerts.mem_om32_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om32_P4
+/-- info: 'TwinPPACerts.range_om32_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om32_P4
+/-- info: 'TwinPPACerts.cl0_om32_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om32_P4
+/-- info: 'TwinPPACerts.closed_om32_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om32_P4
+/-- info: 'TwinPPACerts.y1_om32_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om32_P4
+/-- info: 'TwinPPACerts.y2_om32_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om32_P4
+/-- info: 'TwinPPACerts.mlab_om32_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om32_P4
+/-- info: 'TwinPPACerts.arg_om32_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om32_P4
+/-- info: 'TwinPPACerts.sep_om32_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om32_P4
+/-- info: 'TwinPPACerts.n_om185_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om185_P4
+/-- info: 'TwinPPACerts.out_om185_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om185_P4
+/-- info: 'TwinPPACerts.mem_om185_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om185_P4
+/-- info: 'TwinPPACerts.range_om185_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om185_P4
+/-- info: 'TwinPPACerts.cl0_om185_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om185_P4
+/-- info: 'TwinPPACerts.closed_om185_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om185_P4
+/-- info: 'TwinPPACerts.y1_om185_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om185_P4
+/-- info: 'TwinPPACerts.y2_om185_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om185_P4
+/-- info: 'TwinPPACerts.mlab_om185_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om185_P4
+/-- info: 'TwinPPACerts.arg_om185_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om185_P4
+/-- info: 'TwinPPACerts.sep_om185_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om185_P4
+/-- info: 'TwinPPACerts.n_om194_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om194_P4
+/-- info: 'TwinPPACerts.out_om194_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om194_P4
+/-- info: 'TwinPPACerts.mem_om194_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om194_P4
+/-- info: 'TwinPPACerts.range_om194_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om194_P4
+/-- info: 'TwinPPACerts.cl0_om194_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om194_P4
+/-- info: 'TwinPPACerts.closed_om194_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om194_P4
+/-- info: 'TwinPPACerts.y1_om194_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om194_P4
+/-- info: 'TwinPPACerts.y2_om194_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om194_P4
+/-- info: 'TwinPPACerts.mlab_om194_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om194_P4
+/-- info: 'TwinPPACerts.arg_om194_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om194_P4
+/-- info: 'TwinPPACerts.sep_om194_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om194_P4
+/-- info: 'TwinPPACerts.n_om33_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om33_P4
+/-- info: 'TwinPPACerts.out_om33_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om33_P4
+/-- info: 'TwinPPACerts.mem_om33_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om33_P4
+/-- info: 'TwinPPACerts.range_om33_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om33_P4
+/-- info: 'TwinPPACerts.cl0_om33_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om33_P4
+/-- info: 'TwinPPACerts.closed_om33_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om33_P4
+/-- info: 'TwinPPACerts.y1_om33_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om33_P4
+/-- info: 'TwinPPACerts.y2_om33_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om33_P4
+/-- info: 'TwinPPACerts.mlab_om33_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om33_P4
+/-- info: 'TwinPPACerts.arg_om33_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om33_P4
+/-- info: 'TwinPPACerts.sep_om33_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om33_P4
+/-- info: 'TwinPPACerts.n_om69_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om69_P4
+/-- info: 'TwinPPACerts.out_om69_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om69_P4
+/-- info: 'TwinPPACerts.mem_om69_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om69_P4
+/-- info: 'TwinPPACerts.range_om69_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om69_P4
+/-- info: 'TwinPPACerts.cl0_om69_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om69_P4
+/-- info: 'TwinPPACerts.closed_om69_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om69_P4
+/-- info: 'TwinPPACerts.y1_om69_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om69_P4
+/-- info: 'TwinPPACerts.y2_om69_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om69_P4
+/-- info: 'TwinPPACerts.mlab_om69_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om69_P4
+/-- info: 'TwinPPACerts.arg_om69_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om69_P4
+/-- info: 'TwinPPACerts.sep_om69_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om69_P4
+/-- info: 'TwinPPACerts.n_om70_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om70_P4
+/-- info: 'TwinPPACerts.out_om70_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om70_P4
+/-- info: 'TwinPPACerts.mem_om70_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om70_P4
+/-- info: 'TwinPPACerts.range_om70_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om70_P4
+/-- info: 'TwinPPACerts.cl0_om70_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om70_P4
+/-- info: 'TwinPPACerts.closed_om70_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om70_P4
+/-- info: 'TwinPPACerts.y1_om70_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om70_P4
+/-- info: 'TwinPPACerts.y2_om70_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om70_P4
+/-- info: 'TwinPPACerts.mlab_om70_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om70_P4
+/-- info: 'TwinPPACerts.arg_om70_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om70_P4
+/-- info: 'TwinPPACerts.sep_om70_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om70_P4
+/-- info: 'TwinPPACerts.n_om133_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om133_P4
+/-- info: 'TwinPPACerts.out_om133_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om133_P4
+/-- info: 'TwinPPACerts.mem_om133_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om133_P4
+/-- info: 'TwinPPACerts.range_om133_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om133_P4
+/-- info: 'TwinPPACerts.cl0_om133_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om133_P4
+/-- info: 'TwinPPACerts.closed_om133_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om133_P4
+/-- info: 'TwinPPACerts.y1_om133_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om133_P4
+/-- info: 'TwinPPACerts.y2_om133_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om133_P4
+/-- info: 'TwinPPACerts.mlab_om133_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om133_P4
+/-- info: 'TwinPPACerts.arg_om133_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om133_P4
+/-- info: 'TwinPPACerts.sep_om133_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om133_P4
+/-- info: 'TwinPPACerts.n_om210_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om210_P4
+/-- info: 'TwinPPACerts.out_om210_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om210_P4
+/-- info: 'TwinPPACerts.mem_om210_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om210_P4
+/-- info: 'TwinPPACerts.range_om210_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om210_P4
+/-- info: 'TwinPPACerts.cl0_om210_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om210_P4
+/-- info: 'TwinPPACerts.closed_om210_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om210_P4
+/-- info: 'TwinPPACerts.y1_om210_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om210_P4
+/-- info: 'TwinPPACerts.y2_om210_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om210_P4
+/-- info: 'TwinPPACerts.mlab_om210_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om210_P4
+/-- info: 'TwinPPACerts.arg_om210_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om210_P4
+/-- info: 'TwinPPACerts.sep_om210_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om210_P4
+/-- info: 'TwinPPACerts.n_om64_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om64_P4
+/-- info: 'TwinPPACerts.out_om64_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om64_P4
+/-- info: 'TwinPPACerts.mem_om64_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om64_P4
+/-- info: 'TwinPPACerts.range_om64_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om64_P4
+/-- info: 'TwinPPACerts.cl0_om64_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om64_P4
+/-- info: 'TwinPPACerts.closed_om64_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om64_P4
+/-- info: 'TwinPPACerts.y1_om64_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om64_P4
+/-- info: 'TwinPPACerts.y2_om64_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om64_P4
+/-- info: 'TwinPPACerts.mlab_om64_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om64_P4
+/-- info: 'TwinPPACerts.arg_om64_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om64_P4
+/-- info: 'TwinPPACerts.sep_om64_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om64_P4
+/-- info: 'TwinPPACerts.n_om121_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om121_P4
+/-- info: 'TwinPPACerts.out_om121_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om121_P4
+/-- info: 'TwinPPACerts.mem_om121_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om121_P4
+/-- info: 'TwinPPACerts.range_om121_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om121_P4
+/-- info: 'TwinPPACerts.cl0_om121_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om121_P4
+/-- info: 'TwinPPACerts.closed_om121_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om121_P4
+/-- info: 'TwinPPACerts.y1_om121_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om121_P4
+/-- info: 'TwinPPACerts.y2_om121_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om121_P4
+/-- info: 'TwinPPACerts.mlab_om121_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om121_P4
+/-- info: 'TwinPPACerts.arg_om121_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om121_P4
+/-- info: 'TwinPPACerts.sep_om121_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om121_P4
+/-- info: 'TwinPPACerts.n_om81_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om81_P4
+/-- info: 'TwinPPACerts.out_om81_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om81_P4
+/-- info: 'TwinPPACerts.mem_om81_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om81_P4
+/-- info: 'TwinPPACerts.range_om81_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om81_P4
+/-- info: 'TwinPPACerts.cl0_om81_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om81_P4
+/-- info: 'TwinPPACerts.closed_om81_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om81_P4
+/-- info: 'TwinPPACerts.y1_om81_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om81_P4
+/-- info: 'TwinPPACerts.y2_om81_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om81_P4
+/-- info: 'TwinPPACerts.mlab_om81_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om81_P4
+/-- info: 'TwinPPACerts.arg_om81_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om81_P4
+/-- info: 'TwinPPACerts.sep_om81_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om81_P4
+/-- info: 'TwinPPACerts.n_om130_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om130_P4
+/-- info: 'TwinPPACerts.out_om130_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om130_P4
+/-- info: 'TwinPPACerts.mem_om130_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om130_P4
+/-- info: 'TwinPPACerts.range_om130_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om130_P4
+/-- info: 'TwinPPACerts.cl0_om130_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om130_P4
+/-- info: 'TwinPPACerts.closed_om130_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om130_P4
+/-- info: 'TwinPPACerts.y1_om130_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om130_P4
+/-- info: 'TwinPPACerts.y2_om130_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om130_P4
+/-- info: 'TwinPPACerts.mlab_om130_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om130_P4
+/-- info: 'TwinPPACerts.arg_om130_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om130_P4
+/-- info: 'TwinPPACerts.sep_om130_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om130_P4
+/-- info: 'TwinPPACerts.n_om31_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om31_P4
+/-- info: 'TwinPPACerts.out_om31_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om31_P4
+/-- info: 'TwinPPACerts.mem_om31_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om31_P4
+/-- info: 'TwinPPACerts.range_om31_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om31_P4
+/-- info: 'TwinPPACerts.cl0_om31_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om31_P4
+/-- info: 'TwinPPACerts.closed_om31_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om31_P4
+/-- info: 'TwinPPACerts.y1_om31_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om31_P4
+/-- info: 'TwinPPACerts.y2_om31_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om31_P4
+/-- info: 'TwinPPACerts.mlab_om31_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om31_P4
+/-- info: 'TwinPPACerts.arg_om31_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om31_P4
+/-- info: 'TwinPPACerts.sep_om31_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om31_P4
+/-- info: 'TwinPPACerts.n_om83_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om83_P4
+/-- info: 'TwinPPACerts.out_om83_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om83_P4
+/-- info: 'TwinPPACerts.mem_om83_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om83_P4
+/-- info: 'TwinPPACerts.range_om83_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om83_P4
+/-- info: 'TwinPPACerts.cl0_om83_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om83_P4
+/-- info: 'TwinPPACerts.closed_om83_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om83_P4
+/-- info: 'TwinPPACerts.y1_om83_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om83_P4
+/-- info: 'TwinPPACerts.y2_om83_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om83_P4
+/-- info: 'TwinPPACerts.mlab_om83_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om83_P4
+/-- info: 'TwinPPACerts.arg_om83_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om83_P4
+/-- info: 'TwinPPACerts.sep_om83_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om83_P4
+/-- info: 'TwinPPACerts.n_om84_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om84_P4
+/-- info: 'TwinPPACerts.out_om84_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om84_P4
+/-- info: 'TwinPPACerts.mem_om84_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om84_P4
+/-- info: 'TwinPPACerts.range_om84_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om84_P4
+/-- info: 'TwinPPACerts.cl0_om84_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om84_P4
+/-- info: 'TwinPPACerts.closed_om84_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om84_P4
+/-- info: 'TwinPPACerts.y1_om84_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om84_P4
+/-- info: 'TwinPPACerts.y2_om84_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om84_P4
+/-- info: 'TwinPPACerts.mlab_om84_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om84_P4
+/-- info: 'TwinPPACerts.arg_om84_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om84_P4
+/-- info: 'TwinPPACerts.sep_om84_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om84_P4
+/-- info: 'TwinPPACerts.n_om120_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om120_P2
+/-- info: 'TwinPPACerts.out_om120_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om120_P2
+/-- info: 'TwinPPACerts.mem_om120_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om120_P2
+/-- info: 'TwinPPACerts.range_om120_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om120_P2
+/-- info: 'TwinPPACerts.cl0_om120_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om120_P2
+/-- info: 'TwinPPACerts.closed_om120_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om120_P2
+/-- info: 'TwinPPACerts.y1_om120_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om120_P2
+/-- info: 'TwinPPACerts.y2_om120_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om120_P2
+/-- info: 'TwinPPACerts.mlab_om120_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om120_P2
+/-- info: 'TwinPPACerts.arg_om120_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om120_P2
+/-- info: 'TwinPPACerts.sep_om120_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om120_P2
+/-- info: 'TwinPPACerts.n_om46_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om46_P4
+/-- info: 'TwinPPACerts.out_om46_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om46_P4
+/-- info: 'TwinPPACerts.mem_om46_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om46_P4
+/-- info: 'TwinPPACerts.range_om46_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om46_P4
+/-- info: 'TwinPPACerts.cl0_om46_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om46_P4
+/-- info: 'TwinPPACerts.closed_om46_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om46_P4
+/-- info: 'TwinPPACerts.y1_om46_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om46_P4
+/-- info: 'TwinPPACerts.y2_om46_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om46_P4
+/-- info: 'TwinPPACerts.mlab_om46_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om46_P4
+/-- info: 'TwinPPACerts.arg_om46_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om46_P4
+/-- info: 'TwinPPACerts.sep_om46_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om46_P4
+/-- info: 'TwinPPACerts.n_om47_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om47_P4
+/-- info: 'TwinPPACerts.out_om47_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om47_P4
+/-- info: 'TwinPPACerts.mem_om47_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om47_P4
+/-- info: 'TwinPPACerts.range_om47_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om47_P4
+/-- info: 'TwinPPACerts.cl0_om47_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om47_P4
+/-- info: 'TwinPPACerts.closed_om47_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om47_P4
+/-- info: 'TwinPPACerts.y1_om47_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om47_P4
+/-- info: 'TwinPPACerts.y2_om47_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om47_P4
+/-- info: 'TwinPPACerts.mlab_om47_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om47_P4
+/-- info: 'TwinPPACerts.arg_om47_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om47_P4
+/-- info: 'TwinPPACerts.sep_om47_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om47_P4
+/-- info: 'TwinPPACerts.n_om86_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om86_P4
+/-- info: 'TwinPPACerts.out_om86_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om86_P4
+/-- info: 'TwinPPACerts.mem_om86_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om86_P4
+/-- info: 'TwinPPACerts.range_om86_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om86_P4
+/-- info: 'TwinPPACerts.cl0_om86_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om86_P4
+/-- info: 'TwinPPACerts.closed_om86_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om86_P4
+/-- info: 'TwinPPACerts.y1_om86_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om86_P4
+/-- info: 'TwinPPACerts.y2_om86_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om86_P4
+/-- info: 'TwinPPACerts.mlab_om86_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om86_P4
+/-- info: 'TwinPPACerts.arg_om86_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om86_P4
+/-- info: 'TwinPPACerts.sep_om86_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om86_P4
+/-- info: 'TwinPPACerts.n_om87_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om87_P4
+/-- info: 'TwinPPACerts.out_om87_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om87_P4
+/-- info: 'TwinPPACerts.mem_om87_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om87_P4
+/-- info: 'TwinPPACerts.range_om87_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om87_P4
+/-- info: 'TwinPPACerts.cl0_om87_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om87_P4
+/-- info: 'TwinPPACerts.closed_om87_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om87_P4
+/-- info: 'TwinPPACerts.y1_om87_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om87_P4
+/-- info: 'TwinPPACerts.y2_om87_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om87_P4
+/-- info: 'TwinPPACerts.mlab_om87_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om87_P4
+/-- info: 'TwinPPACerts.arg_om87_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om87_P4
+/-- info: 'TwinPPACerts.sep_om87_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om87_P4
+/-- info: 'TwinPPACerts.n_om136_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om136_P4
+/-- info: 'TwinPPACerts.out_om136_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om136_P4
+/-- info: 'TwinPPACerts.mem_om136_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om136_P4
+/-- info: 'TwinPPACerts.range_om136_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om136_P4
+/-- info: 'TwinPPACerts.cl0_om136_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om136_P4
+/-- info: 'TwinPPACerts.closed_om136_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om136_P4
+/-- info: 'TwinPPACerts.y1_om136_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om136_P4
+/-- info: 'TwinPPACerts.y2_om136_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om136_P4
+/-- info: 'TwinPPACerts.mlab_om136_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om136_P4
+/-- info: 'TwinPPACerts.arg_om136_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om136_P4
+/-- info: 'TwinPPACerts.sep_om136_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om136_P4
+/-- info: 'TwinPPACerts.n_om20_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om20_P4
+/-- info: 'TwinPPACerts.out_om20_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om20_P4
+/-- info: 'TwinPPACerts.mem_om20_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om20_P4
+/-- info: 'TwinPPACerts.range_om20_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om20_P4
+/-- info: 'TwinPPACerts.cl0_om20_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om20_P4
+/-- info: 'TwinPPACerts.closed_om20_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om20_P4
+/-- info: 'TwinPPACerts.y1_om20_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om20_P4
+/-- info: 'TwinPPACerts.y2_om20_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om20_P4
+/-- info: 'TwinPPACerts.mlab_om20_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om20_P4
+/-- info: 'TwinPPACerts.arg_om20_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om20_P4
+/-- info: 'TwinPPACerts.sep_om20_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om20_P4
+/-- info: 'TwinPPACerts.n_om36_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om36_P4
+/-- info: 'TwinPPACerts.out_om36_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om36_P4
+/-- info: 'TwinPPACerts.mem_om36_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om36_P4
+/-- info: 'TwinPPACerts.range_om36_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om36_P4
+/-- info: 'TwinPPACerts.cl0_om36_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om36_P4
+/-- info: 'TwinPPACerts.closed_om36_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om36_P4
+/-- info: 'TwinPPACerts.y1_om36_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om36_P4
+/-- info: 'TwinPPACerts.y2_om36_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om36_P4
+/-- info: 'TwinPPACerts.mlab_om36_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om36_P4
+/-- info: 'TwinPPACerts.arg_om36_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om36_P4
+/-- info: 'TwinPPACerts.sep_om36_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om36_P4
+/-- info: 'TwinPPACerts.n_om42_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om42_P4
+/-- info: 'TwinPPACerts.out_om42_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om42_P4
+/-- info: 'TwinPPACerts.mem_om42_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om42_P4
+/-- info: 'TwinPPACerts.range_om42_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om42_P4
+/-- info: 'TwinPPACerts.cl0_om42_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om42_P4
+/-- info: 'TwinPPACerts.closed_om42_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om42_P4
+/-- info: 'TwinPPACerts.y1_om42_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om42_P4
+/-- info: 'TwinPPACerts.y2_om42_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om42_P4
+/-- info: 'TwinPPACerts.mlab_om42_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om42_P4
+/-- info: 'TwinPPACerts.arg_om42_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om42_P4
+/-- info: 'TwinPPACerts.sep_om42_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om42_P4
+/-- info: 'TwinPPACerts.n_om76_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om76_P4
+/-- info: 'TwinPPACerts.out_om76_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om76_P4
+/-- info: 'TwinPPACerts.mem_om76_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om76_P4
+/-- info: 'TwinPPACerts.range_om76_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om76_P4
+/-- info: 'TwinPPACerts.cl0_om76_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om76_P4
+/-- info: 'TwinPPACerts.closed_om76_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om76_P4
+/-- info: 'TwinPPACerts.y1_om76_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om76_P4
+/-- info: 'TwinPPACerts.y2_om76_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om76_P4
+/-- info: 'TwinPPACerts.mlab_om76_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om76_P4
+/-- info: 'TwinPPACerts.arg_om76_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om76_P4
+/-- info: 'TwinPPACerts.sep_om76_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om76_P4
+/-- info: 'TwinPPACerts.n_om118_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om118_P4
+/-- info: 'TwinPPACerts.out_om118_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om118_P4
+/-- info: 'TwinPPACerts.mem_om118_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om118_P4
+/-- info: 'TwinPPACerts.range_om118_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om118_P4
+/-- info: 'TwinPPACerts.cl0_om118_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om118_P4
+/-- info: 'TwinPPACerts.closed_om118_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om118_P4
+/-- info: 'TwinPPACerts.y1_om118_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om118_P4
+/-- info: 'TwinPPACerts.y2_om118_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om118_P4
+/-- info: 'TwinPPACerts.mlab_om118_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om118_P4
+/-- info: 'TwinPPACerts.arg_om118_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om118_P4
+/-- info: 'TwinPPACerts.sep_om118_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om118_P4
+/-- info: 'TwinPPACerts.n_om186_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om186_P4
+/-- info: 'TwinPPACerts.out_om186_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om186_P4
+/-- info: 'TwinPPACerts.mem_om186_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om186_P4
+/-- info: 'TwinPPACerts.range_om186_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om186_P4
+/-- info: 'TwinPPACerts.cl0_om186_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om186_P4
+/-- info: 'TwinPPACerts.closed_om186_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om186_P4
+/-- info: 'TwinPPACerts.y1_om186_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om186_P4
+/-- info: 'TwinPPACerts.y2_om186_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om186_P4
+/-- info: 'TwinPPACerts.mlab_om186_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om186_P4
+/-- info: 'TwinPPACerts.arg_om186_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om186_P4
+/-- info: 'TwinPPACerts.sep_om186_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om186_P4
+/-- info: 'TwinPPACerts.n_om37_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om37_P4
+/-- info: 'TwinPPACerts.out_om37_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om37_P4
+/-- info: 'TwinPPACerts.mem_om37_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om37_P4
+/-- info: 'TwinPPACerts.range_om37_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om37_P4
+/-- info: 'TwinPPACerts.cl0_om37_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om37_P4
+/-- info: 'TwinPPACerts.closed_om37_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om37_P4
+/-- info: 'TwinPPACerts.y1_om37_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om37_P4
+/-- info: 'TwinPPACerts.y2_om37_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om37_P4
+/-- info: 'TwinPPACerts.mlab_om37_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om37_P4
+/-- info: 'TwinPPACerts.arg_om37_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om37_P4
+/-- info: 'TwinPPACerts.sep_om37_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om37_P4
+/-- info: 'TwinPPACerts.n_om24_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om24_P4
+/-- info: 'TwinPPACerts.out_om24_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om24_P4
+/-- info: 'TwinPPACerts.mem_om24_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om24_P4
+/-- info: 'TwinPPACerts.range_om24_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om24_P4
+/-- info: 'TwinPPACerts.cl0_om24_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om24_P4
+/-- info: 'TwinPPACerts.closed_om24_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om24_P4
+/-- info: 'TwinPPACerts.y1_om24_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om24_P4
+/-- info: 'TwinPPACerts.y2_om24_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om24_P4
+/-- info: 'TwinPPACerts.mlab_om24_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om24_P4
+/-- info: 'TwinPPACerts.arg_om24_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om24_P4
+/-- info: 'TwinPPACerts.sep_om24_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om24_P4
+/-- info: 'TwinPPACerts.n_om43_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om43_P4
+/-- info: 'TwinPPACerts.out_om43_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om43_P4
+/-- info: 'TwinPPACerts.mem_om43_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om43_P4
+/-- info: 'TwinPPACerts.range_om43_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om43_P4
+/-- info: 'TwinPPACerts.cl0_om43_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om43_P4
+/-- info: 'TwinPPACerts.closed_om43_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om43_P4
+/-- info: 'TwinPPACerts.y1_om43_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om43_P4
+/-- info: 'TwinPPACerts.y2_om43_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om43_P4
+/-- info: 'TwinPPACerts.mlab_om43_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om43_P4
+/-- info: 'TwinPPACerts.arg_om43_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om43_P4
+/-- info: 'TwinPPACerts.sep_om43_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om43_P4
+/-- info: 'TwinPPACerts.n_om22_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om22_P4
+/-- info: 'TwinPPACerts.out_om22_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om22_P4
+/-- info: 'TwinPPACerts.mem_om22_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om22_P4
+/-- info: 'TwinPPACerts.range_om22_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om22_P4
+/-- info: 'TwinPPACerts.cl0_om22_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om22_P4
+/-- info: 'TwinPPACerts.closed_om22_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om22_P4
+/-- info: 'TwinPPACerts.y1_om22_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om22_P4
+/-- info: 'TwinPPACerts.y2_om22_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om22_P4
+/-- info: 'TwinPPACerts.mlab_om22_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om22_P4
+/-- info: 'TwinPPACerts.arg_om22_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om22_P4
+/-- info: 'TwinPPACerts.sep_om22_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om22_P4
+/-- info: 'TwinPPACerts.n_om39_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om39_P4
+/-- info: 'TwinPPACerts.out_om39_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om39_P4
+/-- info: 'TwinPPACerts.mem_om39_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om39_P4
+/-- info: 'TwinPPACerts.range_om39_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om39_P4
+/-- info: 'TwinPPACerts.cl0_om39_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om39_P4
+/-- info: 'TwinPPACerts.closed_om39_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om39_P4
+/-- info: 'TwinPPACerts.y1_om39_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om39_P4
+/-- info: 'TwinPPACerts.y2_om39_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om39_P4
+/-- info: 'TwinPPACerts.mlab_om39_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om39_P4
+/-- info: 'TwinPPACerts.arg_om39_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om39_P4
+/-- info: 'TwinPPACerts.sep_om39_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om39_P4
+/-- info: 'TwinPPACerts.n_om44_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om44_P4
+/-- info: 'TwinPPACerts.out_om44_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om44_P4
+/-- info: 'TwinPPACerts.mem_om44_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om44_P4
+/-- info: 'TwinPPACerts.range_om44_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om44_P4
+/-- info: 'TwinPPACerts.cl0_om44_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om44_P4
+/-- info: 'TwinPPACerts.closed_om44_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om44_P4
+/-- info: 'TwinPPACerts.y1_om44_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om44_P4
+/-- info: 'TwinPPACerts.y2_om44_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om44_P4
+/-- info: 'TwinPPACerts.mlab_om44_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om44_P4
+/-- info: 'TwinPPACerts.arg_om44_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om44_P4
+/-- info: 'TwinPPACerts.sep_om44_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om44_P4
+/-- info: 'TwinPPACerts.n_om29_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om29_P4
+/-- info: 'TwinPPACerts.out_om29_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om29_P4
+/-- info: 'TwinPPACerts.mem_om29_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om29_P4
+/-- info: 'TwinPPACerts.range_om29_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om29_P4
+/-- info: 'TwinPPACerts.cl0_om29_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om29_P4
+/-- info: 'TwinPPACerts.closed_om29_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om29_P4
+/-- info: 'TwinPPACerts.y1_om29_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om29_P4
+/-- info: 'TwinPPACerts.y2_om29_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om29_P4
+/-- info: 'TwinPPACerts.mlab_om29_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om29_P4
+/-- info: 'TwinPPACerts.arg_om29_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om29_P4
+/-- info: 'TwinPPACerts.sep_om29_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om29_P4
+/-- info: 'TwinPPACerts.n_om25_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om25_P4
+/-- info: 'TwinPPACerts.out_om25_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om25_P4
+/-- info: 'TwinPPACerts.mem_om25_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om25_P4
+/-- info: 'TwinPPACerts.range_om25_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om25_P4
+/-- info: 'TwinPPACerts.cl0_om25_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om25_P4
+/-- info: 'TwinPPACerts.closed_om25_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om25_P4
+/-- info: 'TwinPPACerts.y1_om25_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om25_P4
+/-- info: 'TwinPPACerts.y2_om25_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om25_P4
+/-- info: 'TwinPPACerts.mlab_om25_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om25_P4
+/-- info: 'TwinPPACerts.arg_om25_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om25_P4
+/-- info: 'TwinPPACerts.sep_om25_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om25_P4
+/-- info: 'TwinPPACerts.n_om45_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om45_P4
+/-- info: 'TwinPPACerts.out_om45_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om45_P4
+/-- info: 'TwinPPACerts.mem_om45_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om45_P4
+/-- info: 'TwinPPACerts.range_om45_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om45_P4
+/-- info: 'TwinPPACerts.cl0_om45_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om45_P4
+/-- info: 'TwinPPACerts.closed_om45_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om45_P4
+/-- info: 'TwinPPACerts.y1_om45_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om45_P4
+/-- info: 'TwinPPACerts.y2_om45_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om45_P4
+/-- info: 'TwinPPACerts.mlab_om45_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om45_P4
+/-- info: 'TwinPPACerts.arg_om45_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om45_P4
+/-- info: 'TwinPPACerts.sep_om45_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om45_P4
+/-- info: 'TwinPPACerts.n_om131_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om131_P1
+/-- info: 'TwinPPACerts.out_om131_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om131_P1
+/-- info: 'TwinPPACerts.mem_om131_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om131_P1
+/-- info: 'TwinPPACerts.range_om131_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om131_P1
+/-- info: 'TwinPPACerts.cl0_om131_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om131_P1
+/-- info: 'TwinPPACerts.closed_om131_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om131_P1
+/-- info: 'TwinPPACerts.y1_om131_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om131_P1
+/-- info: 'TwinPPACerts.y2_om131_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om131_P1
+/-- info: 'TwinPPACerts.mlab_om131_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om131_P1
+/-- info: 'TwinPPACerts.arg_om131_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om131_P1
+/-- info: 'TwinPPACerts.sep_om131_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om131_P1
+/-- info: 'TwinPPACerts.n_om143_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om143_P2
+/-- info: 'TwinPPACerts.out_om143_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om143_P2
+/-- info: 'TwinPPACerts.mem_om143_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om143_P2
+/-- info: 'TwinPPACerts.range_om143_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om143_P2
+/-- info: 'TwinPPACerts.cl0_om143_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om143_P2
+/-- info: 'TwinPPACerts.closed_om143_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om143_P2
+/-- info: 'TwinPPACerts.y1_om143_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om143_P2
+/-- info: 'TwinPPACerts.y2_om143_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om143_P2
+/-- info: 'TwinPPACerts.mlab_om143_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om143_P2
+/-- info: 'TwinPPACerts.arg_om143_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om143_P2
+/-- info: 'TwinPPACerts.sep_om143_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om143_P2
+/-- info: 'TwinPPACerts.n_om213_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om213_P2
+/-- info: 'TwinPPACerts.out_om213_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om213_P2
+/-- info: 'TwinPPACerts.mem_om213_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om213_P2
+/-- info: 'TwinPPACerts.range_om213_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om213_P2
+/-- info: 'TwinPPACerts.cl0_om213_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om213_P2
+/-- info: 'TwinPPACerts.closed_om213_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om213_P2
+/-- info: 'TwinPPACerts.y1_om213_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om213_P2
+/-- info: 'TwinPPACerts.y2_om213_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om213_P2
+/-- info: 'TwinPPACerts.mlab_om213_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om213_P2
+/-- info: 'TwinPPACerts.arg_om213_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om213_P2
+/-- info: 'TwinPPACerts.sep_om213_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om213_P2
+/-- info: 'TwinPPACerts.n_om21_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om21_P4
+/-- info: 'TwinPPACerts.out_om21_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om21_P4
+/-- info: 'TwinPPACerts.mem_om21_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om21_P4
+/-- info: 'TwinPPACerts.range_om21_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om21_P4
+/-- info: 'TwinPPACerts.cl0_om21_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om21_P4
+/-- info: 'TwinPPACerts.closed_om21_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om21_P4
+/-- info: 'TwinPPACerts.y1_om21_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om21_P4
+/-- info: 'TwinPPACerts.y2_om21_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om21_P4
+/-- info: 'TwinPPACerts.mlab_om21_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om21_P4
+/-- info: 'TwinPPACerts.arg_om21_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om21_P4
+/-- info: 'TwinPPACerts.sep_om21_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om21_P4
+/-- info: 'TwinPPACerts.n_om82_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om82_P4
+/-- info: 'TwinPPACerts.out_om82_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om82_P4
+/-- info: 'TwinPPACerts.mem_om82_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om82_P4
+/-- info: 'TwinPPACerts.range_om82_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om82_P4
+/-- info: 'TwinPPACerts.cl0_om82_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om82_P4
+/-- info: 'TwinPPACerts.closed_om82_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om82_P4
+/-- info: 'TwinPPACerts.y1_om82_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om82_P4
+/-- info: 'TwinPPACerts.y2_om82_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om82_P4
+/-- info: 'TwinPPACerts.mlab_om82_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om82_P4
+/-- info: 'TwinPPACerts.arg_om82_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om82_P4
+/-- info: 'TwinPPACerts.sep_om82_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om82_P4
+/-- info: 'TwinPPACerts.n_om63_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om63_P4
+/-- info: 'TwinPPACerts.out_om63_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om63_P4
+/-- info: 'TwinPPACerts.mem_om63_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om63_P4
+/-- info: 'TwinPPACerts.range_om63_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om63_P4
+/-- info: 'TwinPPACerts.cl0_om63_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om63_P4
+/-- info: 'TwinPPACerts.closed_om63_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om63_P4
+/-- info: 'TwinPPACerts.y1_om63_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om63_P4
+/-- info: 'TwinPPACerts.y2_om63_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om63_P4
+/-- info: 'TwinPPACerts.mlab_om63_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om63_P4
+/-- info: 'TwinPPACerts.arg_om63_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om63_P4
+/-- info: 'TwinPPACerts.sep_om63_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om63_P4
+/-- info: 'TwinPPACerts.n_om146_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om146_P1
+/-- info: 'TwinPPACerts.out_om146_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om146_P1
+/-- info: 'TwinPPACerts.mem_om146_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om146_P1
+/-- info: 'TwinPPACerts.range_om146_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om146_P1
+/-- info: 'TwinPPACerts.cl0_om146_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om146_P1
+/-- info: 'TwinPPACerts.closed_om146_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om146_P1
+/-- info: 'TwinPPACerts.y1_om146_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om146_P1
+/-- info: 'TwinPPACerts.y2_om146_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om146_P1
+/-- info: 'TwinPPACerts.mlab_om146_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om146_P1
+/-- info: 'TwinPPACerts.arg_om146_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om146_P1
+/-- info: 'TwinPPACerts.sep_om146_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om146_P1
+/-- info: 'TwinPPACerts.n_om117_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om117_P2
+/-- info: 'TwinPPACerts.out_om117_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om117_P2
+/-- info: 'TwinPPACerts.mem_om117_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om117_P2
+/-- info: 'TwinPPACerts.range_om117_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om117_P2
+/-- info: 'TwinPPACerts.cl0_om117_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om117_P2
+/-- info: 'TwinPPACerts.closed_om117_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om117_P2
+/-- info: 'TwinPPACerts.y1_om117_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om117_P2
+/-- info: 'TwinPPACerts.y2_om117_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om117_P2
+/-- info: 'TwinPPACerts.mlab_om117_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om117_P2
+/-- info: 'TwinPPACerts.arg_om117_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om117_P2
+/-- info: 'TwinPPACerts.sep_om117_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om117_P2
+/-- info: 'TwinPPACerts.n_om211_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om211_P2
+/-- info: 'TwinPPACerts.out_om211_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om211_P2
+/-- info: 'TwinPPACerts.mem_om211_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om211_P2
+/-- info: 'TwinPPACerts.range_om211_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om211_P2
+/-- info: 'TwinPPACerts.cl0_om211_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om211_P2
+/-- info: 'TwinPPACerts.closed_om211_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om211_P2
+/-- info: 'TwinPPACerts.y1_om211_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om211_P2
+/-- info: 'TwinPPACerts.y2_om211_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om211_P2
+/-- info: 'TwinPPACerts.mlab_om211_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om211_P2
+/-- info: 'TwinPPACerts.arg_om211_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om211_P2
+/-- info: 'TwinPPACerts.sep_om211_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om211_P2
+/-- info: 'TwinPPACerts.n_om75_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om75_P4
+/-- info: 'TwinPPACerts.out_om75_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om75_P4
+/-- info: 'TwinPPACerts.mem_om75_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om75_P4
+/-- info: 'TwinPPACerts.range_om75_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om75_P4
+/-- info: 'TwinPPACerts.cl0_om75_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om75_P4
+/-- info: 'TwinPPACerts.closed_om75_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om75_P4
+/-- info: 'TwinPPACerts.y1_om75_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om75_P4
+/-- info: 'TwinPPACerts.y2_om75_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om75_P4
+/-- info: 'TwinPPACerts.mlab_om75_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om75_P4
+/-- info: 'TwinPPACerts.arg_om75_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om75_P4
+/-- info: 'TwinPPACerts.sep_om75_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om75_P4
+/-- info: 'TwinPPACerts.n_om185_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om185_P1
+/-- info: 'TwinPPACerts.out_om185_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om185_P1
+/-- info: 'TwinPPACerts.mem_om185_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om185_P1
+/-- info: 'TwinPPACerts.range_om185_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om185_P1
+/-- info: 'TwinPPACerts.cl0_om185_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om185_P1
+/-- info: 'TwinPPACerts.closed_om185_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om185_P1
+/-- info: 'TwinPPACerts.y1_om185_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om185_P1
+/-- info: 'TwinPPACerts.y2_om185_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om185_P1
+/-- info: 'TwinPPACerts.mlab_om185_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om185_P1
+/-- info: 'TwinPPACerts.arg_om185_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om185_P1
+/-- info: 'TwinPPACerts.sep_om185_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om185_P1
+/-- info: 'TwinPPACerts.n_om194_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om194_P1
+/-- info: 'TwinPPACerts.out_om194_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om194_P1
+/-- info: 'TwinPPACerts.mem_om194_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om194_P1
+/-- info: 'TwinPPACerts.range_om194_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om194_P1
+/-- info: 'TwinPPACerts.cl0_om194_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om194_P1
+/-- info: 'TwinPPACerts.closed_om194_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om194_P1
+/-- info: 'TwinPPACerts.y1_om194_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om194_P1
+/-- info: 'TwinPPACerts.y2_om194_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om194_P1
+/-- info: 'TwinPPACerts.mlab_om194_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om194_P1
+/-- info: 'TwinPPACerts.arg_om194_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om194_P1
+/-- info: 'TwinPPACerts.sep_om194_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om194_P1
+/-- info: 'TwinPPACerts.n_om69_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om69_P1
+/-- info: 'TwinPPACerts.out_om69_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om69_P1
+/-- info: 'TwinPPACerts.mem_om69_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om69_P1
+/-- info: 'TwinPPACerts.range_om69_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om69_P1
+/-- info: 'TwinPPACerts.cl0_om69_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om69_P1
+/-- info: 'TwinPPACerts.closed_om69_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om69_P1
+/-- info: 'TwinPPACerts.y1_om69_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om69_P1
+/-- info: 'TwinPPACerts.y2_om69_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om69_P1
+/-- info: 'TwinPPACerts.mlab_om69_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om69_P1
+/-- info: 'TwinPPACerts.arg_om69_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om69_P1
+/-- info: 'TwinPPACerts.sep_om69_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om69_P1
+/-- info: 'TwinPPACerts.n_om70_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om70_P1
+/-- info: 'TwinPPACerts.out_om70_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om70_P1
+/-- info: 'TwinPPACerts.mem_om70_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om70_P1
+/-- info: 'TwinPPACerts.range_om70_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om70_P1
+/-- info: 'TwinPPACerts.cl0_om70_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om70_P1
+/-- info: 'TwinPPACerts.closed_om70_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om70_P1
+/-- info: 'TwinPPACerts.y1_om70_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om70_P1
+/-- info: 'TwinPPACerts.y2_om70_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om70_P1
+/-- info: 'TwinPPACerts.mlab_om70_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om70_P1
+/-- info: 'TwinPPACerts.arg_om70_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om70_P1
+/-- info: 'TwinPPACerts.sep_om70_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om70_P1
+/-- info: 'TwinPPACerts.n_om133_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om133_P1
+/-- info: 'TwinPPACerts.out_om133_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om133_P1
+/-- info: 'TwinPPACerts.mem_om133_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om133_P1
+/-- info: 'TwinPPACerts.range_om133_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om133_P1
+/-- info: 'TwinPPACerts.cl0_om133_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om133_P1
+/-- info: 'TwinPPACerts.closed_om133_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om133_P1
+/-- info: 'TwinPPACerts.y1_om133_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om133_P1
+/-- info: 'TwinPPACerts.y2_om133_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om133_P1
+/-- info: 'TwinPPACerts.mlab_om133_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om133_P1
+/-- info: 'TwinPPACerts.arg_om133_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om133_P1
+/-- info: 'TwinPPACerts.sep_om133_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om133_P1
+/-- info: 'TwinPPACerts.n_om210_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om210_P1
+/-- info: 'TwinPPACerts.out_om210_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om210_P1
+/-- info: 'TwinPPACerts.mem_om210_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om210_P1
+/-- info: 'TwinPPACerts.range_om210_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om210_P1
+/-- info: 'TwinPPACerts.cl0_om210_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om210_P1
+/-- info: 'TwinPPACerts.closed_om210_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om210_P1
+/-- info: 'TwinPPACerts.y1_om210_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om210_P1
+/-- info: 'TwinPPACerts.y2_om210_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om210_P1
+/-- info: 'TwinPPACerts.mlab_om210_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om210_P1
+/-- info: 'TwinPPACerts.arg_om210_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om210_P1
+/-- info: 'TwinPPACerts.sep_om210_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om210_P1
+/-- info: 'TwinPPACerts.n_om147_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om147_P1
+/-- info: 'TwinPPACerts.out_om147_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om147_P1
+/-- info: 'TwinPPACerts.mem_om147_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om147_P1
+/-- info: 'TwinPPACerts.range_om147_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om147_P1
+/-- info: 'TwinPPACerts.cl0_om147_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om147_P1
+/-- info: 'TwinPPACerts.closed_om147_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om147_P1
+/-- info: 'TwinPPACerts.y1_om147_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om147_P1
+/-- info: 'TwinPPACerts.y2_om147_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om147_P1
+/-- info: 'TwinPPACerts.mlab_om147_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om147_P1
+/-- info: 'TwinPPACerts.arg_om147_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om147_P1
+/-- info: 'TwinPPACerts.sep_om147_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om147_P1
+/-- info: 'TwinPPACerts.n_om135_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om135_P2
+/-- info: 'TwinPPACerts.out_om135_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om135_P2
+/-- info: 'TwinPPACerts.mem_om135_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om135_P2
+/-- info: 'TwinPPACerts.range_om135_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om135_P2
+/-- info: 'TwinPPACerts.cl0_om135_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om135_P2
+/-- info: 'TwinPPACerts.closed_om135_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om135_P2
+/-- info: 'TwinPPACerts.y1_om135_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om135_P2
+/-- info: 'TwinPPACerts.y2_om135_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om135_P2
+/-- info: 'TwinPPACerts.mlab_om135_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om135_P2
+/-- info: 'TwinPPACerts.arg_om135_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om135_P2
+/-- info: 'TwinPPACerts.sep_om135_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om135_P2
+/-- info: 'TwinPPACerts.n_om198_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om198_P2
+/-- info: 'TwinPPACerts.out_om198_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om198_P2
+/-- info: 'TwinPPACerts.mem_om198_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om198_P2
+/-- info: 'TwinPPACerts.range_om198_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om198_P2
+/-- info: 'TwinPPACerts.cl0_om198_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om198_P2
+/-- info: 'TwinPPACerts.closed_om198_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om198_P2
+/-- info: 'TwinPPACerts.y1_om198_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om198_P2
+/-- info: 'TwinPPACerts.y2_om198_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om198_P2
+/-- info: 'TwinPPACerts.mlab_om198_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om198_P2
+/-- info: 'TwinPPACerts.arg_om198_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om198_P2
+/-- info: 'TwinPPACerts.sep_om198_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om198_P2
+/-- info: 'TwinPPACerts.n_om188_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om188_P2
+/-- info: 'TwinPPACerts.out_om188_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om188_P2
+/-- info: 'TwinPPACerts.mem_om188_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om188_P2
+/-- info: 'TwinPPACerts.range_om188_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om188_P2
+/-- info: 'TwinPPACerts.cl0_om188_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om188_P2
+/-- info: 'TwinPPACerts.closed_om188_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om188_P2
+/-- info: 'TwinPPACerts.y1_om188_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om188_P2
+/-- info: 'TwinPPACerts.y2_om188_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om188_P2
+/-- info: 'TwinPPACerts.mlab_om188_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om188_P2
+/-- info: 'TwinPPACerts.arg_om188_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om188_P2
+/-- info: 'TwinPPACerts.sep_om188_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om188_P2
+/-- info: 'TwinPPACerts.n_om83_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om83_P1
+/-- info: 'TwinPPACerts.out_om83_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om83_P1
+/-- info: 'TwinPPACerts.mem_om83_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om83_P1
+/-- info: 'TwinPPACerts.range_om83_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om83_P1
+/-- info: 'TwinPPACerts.cl0_om83_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om83_P1
+/-- info: 'TwinPPACerts.closed_om83_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om83_P1
+/-- info: 'TwinPPACerts.y1_om83_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om83_P1
+/-- info: 'TwinPPACerts.y2_om83_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om83_P1
+/-- info: 'TwinPPACerts.mlab_om83_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om83_P1
+/-- info: 'TwinPPACerts.arg_om83_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om83_P1
+/-- info: 'TwinPPACerts.sep_om83_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om83_P1
+/-- info: 'TwinPPACerts.n_om84_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om84_P1
+/-- info: 'TwinPPACerts.out_om84_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om84_P1
+/-- info: 'TwinPPACerts.mem_om84_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om84_P1
+/-- info: 'TwinPPACerts.range_om84_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om84_P1
+/-- info: 'TwinPPACerts.cl0_om84_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om84_P1
+/-- info: 'TwinPPACerts.closed_om84_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om84_P1
+/-- info: 'TwinPPACerts.y1_om84_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om84_P1
+/-- info: 'TwinPPACerts.y2_om84_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om84_P1
+/-- info: 'TwinPPACerts.mlab_om84_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om84_P1
+/-- info: 'TwinPPACerts.arg_om84_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om84_P1
+/-- info: 'TwinPPACerts.sep_om84_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om84_P1
+/-- info: 'TwinPPACerts.n_om86_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om86_P1
+/-- info: 'TwinPPACerts.out_om86_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om86_P1
+/-- info: 'TwinPPACerts.mem_om86_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om86_P1
+/-- info: 'TwinPPACerts.range_om86_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om86_P1
+/-- info: 'TwinPPACerts.cl0_om86_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om86_P1
+/-- info: 'TwinPPACerts.closed_om86_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om86_P1
+/-- info: 'TwinPPACerts.y1_om86_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om86_P1
+/-- info: 'TwinPPACerts.y2_om86_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om86_P1
+/-- info: 'TwinPPACerts.mlab_om86_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om86_P1
+/-- info: 'TwinPPACerts.arg_om86_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om86_P1
+/-- info: 'TwinPPACerts.sep_om86_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om86_P1
+/-- info: 'TwinPPACerts.n_om141_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om141_P1
+/-- info: 'TwinPPACerts.out_om141_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om141_P1
+/-- info: 'TwinPPACerts.mem_om141_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om141_P1
+/-- info: 'TwinPPACerts.range_om141_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om141_P1
+/-- info: 'TwinPPACerts.cl0_om141_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om141_P1
+/-- info: 'TwinPPACerts.closed_om141_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om141_P1
+/-- info: 'TwinPPACerts.y1_om141_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om141_P1
+/-- info: 'TwinPPACerts.y2_om141_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om141_P1
+/-- info: 'TwinPPACerts.mlab_om141_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om141_P1
+/-- info: 'TwinPPACerts.arg_om141_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om141_P1
+/-- info: 'TwinPPACerts.sep_om141_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om141_P1
+/-- info: 'TwinPPACerts.n_om64_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om64_P1
+/-- info: 'TwinPPACerts.out_om64_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om64_P1
+/-- info: 'TwinPPACerts.mem_om64_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om64_P1
+/-- info: 'TwinPPACerts.range_om64_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om64_P1
+/-- info: 'TwinPPACerts.cl0_om64_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om64_P1
+/-- info: 'TwinPPACerts.closed_om64_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om64_P1
+/-- info: 'TwinPPACerts.y1_om64_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om64_P1
+/-- info: 'TwinPPACerts.y2_om64_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om64_P1
+/-- info: 'TwinPPACerts.mlab_om64_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om64_P1
+/-- info: 'TwinPPACerts.arg_om64_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om64_P1
+/-- info: 'TwinPPACerts.sep_om64_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om64_P1
+/-- info: 'TwinPPACerts.n_om87_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om87_P1
+/-- info: 'TwinPPACerts.out_om87_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om87_P1
+/-- info: 'TwinPPACerts.mem_om87_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om87_P1
+/-- info: 'TwinPPACerts.range_om87_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om87_P1
+/-- info: 'TwinPPACerts.cl0_om87_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om87_P1
+/-- info: 'TwinPPACerts.closed_om87_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om87_P1
+/-- info: 'TwinPPACerts.y1_om87_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om87_P1
+/-- info: 'TwinPPACerts.y2_om87_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om87_P1
+/-- info: 'TwinPPACerts.mlab_om87_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om87_P1
+/-- info: 'TwinPPACerts.arg_om87_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om87_P1
+/-- info: 'TwinPPACerts.sep_om87_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om87_P1
+/-- info: 'TwinPPACerts.n_om121_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om121_P1
+/-- info: 'TwinPPACerts.out_om121_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om121_P1
+/-- info: 'TwinPPACerts.mem_om121_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om121_P1
+/-- info: 'TwinPPACerts.range_om121_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om121_P1
+/-- info: 'TwinPPACerts.cl0_om121_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om121_P1
+/-- info: 'TwinPPACerts.closed_om121_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om121_P1
+/-- info: 'TwinPPACerts.y1_om121_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om121_P1
+/-- info: 'TwinPPACerts.y2_om121_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om121_P1
+/-- info: 'TwinPPACerts.mlab_om121_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om121_P1
+/-- info: 'TwinPPACerts.arg_om121_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om121_P1
+/-- info: 'TwinPPACerts.sep_om121_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om121_P1
+/-- info: 'TwinPPACerts.n_om142_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om142_P1
+/-- info: 'TwinPPACerts.out_om142_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om142_P1
+/-- info: 'TwinPPACerts.mem_om142_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om142_P1
+/-- info: 'TwinPPACerts.range_om142_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om142_P1
+/-- info: 'TwinPPACerts.cl0_om142_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om142_P1
+/-- info: 'TwinPPACerts.closed_om142_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om142_P1
+/-- info: 'TwinPPACerts.y1_om142_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om142_P1
+/-- info: 'TwinPPACerts.y2_om142_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om142_P1
+/-- info: 'TwinPPACerts.mlab_om142_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om142_P1
+/-- info: 'TwinPPACerts.arg_om142_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om142_P1
+/-- info: 'TwinPPACerts.sep_om142_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om142_P1
+/-- info: 'TwinPPACerts.n_om120_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om120_P4
+/-- info: 'TwinPPACerts.out_om120_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om120_P4
+/-- info: 'TwinPPACerts.mem_om120_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om120_P4
+/-- info: 'TwinPPACerts.range_om120_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om120_P4
+/-- info: 'TwinPPACerts.cl0_om120_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om120_P4
+/-- info: 'TwinPPACerts.closed_om120_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om120_P4
+/-- info: 'TwinPPACerts.y1_om120_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om120_P4
+/-- info: 'TwinPPACerts.y2_om120_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om120_P4
+/-- info: 'TwinPPACerts.mlab_om120_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om120_P4
+/-- info: 'TwinPPACerts.arg_om120_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om120_P4
+/-- info: 'TwinPPACerts.sep_om120_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om120_P4
+/-- info: 'TwinPPACerts.n_om186_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om186_P1
+/-- info: 'TwinPPACerts.out_om186_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om186_P1
+/-- info: 'TwinPPACerts.mem_om186_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om186_P1
+/-- info: 'TwinPPACerts.range_om186_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om186_P1
+/-- info: 'TwinPPACerts.cl0_om186_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om186_P1
+/-- info: 'TwinPPACerts.closed_om186_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om186_P1
+/-- info: 'TwinPPACerts.y1_om186_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om186_P1
+/-- info: 'TwinPPACerts.y2_om186_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om186_P1
+/-- info: 'TwinPPACerts.mlab_om186_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om186_P1
+/-- info: 'TwinPPACerts.arg_om186_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om186_P1
+/-- info: 'TwinPPACerts.sep_om186_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om186_P1
+/-- info: 'TwinPPACerts.n_om143_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om143_P4
+/-- info: 'TwinPPACerts.out_om143_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om143_P4
+/-- info: 'TwinPPACerts.mem_om143_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om143_P4
+/-- info: 'TwinPPACerts.range_om143_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om143_P4
+/-- info: 'TwinPPACerts.cl0_om143_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om143_P4
+/-- info: 'TwinPPACerts.closed_om143_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om143_P4
+/-- info: 'TwinPPACerts.y1_om143_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om143_P4
+/-- info: 'TwinPPACerts.y2_om143_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om143_P4
+/-- info: 'TwinPPACerts.mlab_om143_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om143_P4
+/-- info: 'TwinPPACerts.arg_om143_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om143_P4
+/-- info: 'TwinPPACerts.sep_om143_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om143_P4
+/-- info: 'TwinPPACerts.n_om213_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om213_P4
+/-- info: 'TwinPPACerts.out_om213_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om213_P4
+/-- info: 'TwinPPACerts.mem_om213_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om213_P4
+/-- info: 'TwinPPACerts.range_om213_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om213_P4
+/-- info: 'TwinPPACerts.cl0_om213_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om213_P4
+/-- info: 'TwinPPACerts.closed_om213_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om213_P4
+/-- info: 'TwinPPACerts.y1_om213_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om213_P4
+/-- info: 'TwinPPACerts.y2_om213_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om213_P4
+/-- info: 'TwinPPACerts.mlab_om213_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om213_P4
+/-- info: 'TwinPPACerts.arg_om213_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om213_P4
+/-- info: 'TwinPPACerts.sep_om213_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om213_P4
+/-- info: 'TwinPPACerts.n_om81_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om81_P1
+/-- info: 'TwinPPACerts.out_om81_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om81_P1
+/-- info: 'TwinPPACerts.mem_om81_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om81_P1
+/-- info: 'TwinPPACerts.range_om81_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om81_P1
+/-- info: 'TwinPPACerts.cl0_om81_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om81_P1
+/-- info: 'TwinPPACerts.closed_om81_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om81_P1
+/-- info: 'TwinPPACerts.y1_om81_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om81_P1
+/-- info: 'TwinPPACerts.y2_om81_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om81_P1
+/-- info: 'TwinPPACerts.mlab_om81_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om81_P1
+/-- info: 'TwinPPACerts.arg_om81_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om81_P1
+/-- info: 'TwinPPACerts.sep_om81_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om81_P1
+/-- info: 'TwinPPACerts.n_om118_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om118_P1
+/-- info: 'TwinPPACerts.out_om118_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om118_P1
+/-- info: 'TwinPPACerts.mem_om118_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om118_P1
+/-- info: 'TwinPPACerts.range_om118_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om118_P1
+/-- info: 'TwinPPACerts.cl0_om118_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om118_P1
+/-- info: 'TwinPPACerts.closed_om118_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om118_P1
+/-- info: 'TwinPPACerts.y1_om118_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om118_P1
+/-- info: 'TwinPPACerts.y2_om118_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om118_P1
+/-- info: 'TwinPPACerts.mlab_om118_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om118_P1
+/-- info: 'TwinPPACerts.arg_om118_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om118_P1
+/-- info: 'TwinPPACerts.sep_om118_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om118_P1
+/-- info: 'TwinPPACerts.n_om76_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om76_P1
+/-- info: 'TwinPPACerts.out_om76_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om76_P1
+/-- info: 'TwinPPACerts.mem_om76_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om76_P1
+/-- info: 'TwinPPACerts.range_om76_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om76_P1
+/-- info: 'TwinPPACerts.cl0_om76_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om76_P1
+/-- info: 'TwinPPACerts.closed_om76_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om76_P1
+/-- info: 'TwinPPACerts.y1_om76_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om76_P1
+/-- info: 'TwinPPACerts.y2_om76_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om76_P1
+/-- info: 'TwinPPACerts.mlab_om76_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om76_P1
+/-- info: 'TwinPPACerts.arg_om76_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om76_P1
+/-- info: 'TwinPPACerts.sep_om76_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om76_P1
+/-- info: 'TwinPPACerts.n_om136_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om136_P1
+/-- info: 'TwinPPACerts.out_om136_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om136_P1
+/-- info: 'TwinPPACerts.mem_om136_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om136_P1
+/-- info: 'TwinPPACerts.range_om136_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om136_P1
+/-- info: 'TwinPPACerts.cl0_om136_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om136_P1
+/-- info: 'TwinPPACerts.closed_om136_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om136_P1
+/-- info: 'TwinPPACerts.y1_om136_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om136_P1
+/-- info: 'TwinPPACerts.y2_om136_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om136_P1
+/-- info: 'TwinPPACerts.mlab_om136_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om136_P1
+/-- info: 'TwinPPACerts.arg_om136_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om136_P1
+/-- info: 'TwinPPACerts.sep_om136_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om136_P1
+/-- info: 'TwinPPACerts.n_om117_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om117_P4
+/-- info: 'TwinPPACerts.out_om117_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om117_P4
+/-- info: 'TwinPPACerts.mem_om117_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om117_P4
+/-- info: 'TwinPPACerts.range_om117_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om117_P4
+/-- info: 'TwinPPACerts.cl0_om117_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om117_P4
+/-- info: 'TwinPPACerts.cl1_om117_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om117_P4
+/-- info: 'TwinPPACerts.closed_om117_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om117_P4
+/-- info: 'TwinPPACerts.y1_om117_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om117_P4
+/-- info: 'TwinPPACerts.y2_om117_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om117_P4
+/-- info: 'TwinPPACerts.mlab_om117_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om117_P4
+/-- info: 'TwinPPACerts.arg_om117_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om117_P4
+/-- info: 'TwinPPACerts.sep_om117_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om117_P4
+/-- info: 'TwinPPACerts.n_om211_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om211_P4
+/-- info: 'TwinPPACerts.out_om211_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om211_P4
+/-- info: 'TwinPPACerts.mem_om211_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om211_P4
+/-- info: 'TwinPPACerts.range_om211_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om211_P4
+/-- info: 'TwinPPACerts.cl0_om211_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om211_P4
+/-- info: 'TwinPPACerts.closed_om211_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om211_P4
+/-- info: 'TwinPPACerts.y1_om211_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om211_P4
+/-- info: 'TwinPPACerts.y2_om211_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om211_P4
+/-- info: 'TwinPPACerts.mlab_om211_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om211_P4
+/-- info: 'TwinPPACerts.arg_om211_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om211_P4
+/-- info: 'TwinPPACerts.sep_om211_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om211_P4
+/-- info: 'TwinPPACerts.n_om130_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om130_P1
+/-- info: 'TwinPPACerts.out_om130_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om130_P1
+/-- info: 'TwinPPACerts.mem_om130_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om130_P1
+/-- info: 'TwinPPACerts.range_om130_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om130_P1
+/-- info: 'TwinPPACerts.cl0_om130_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om130_P1
+/-- info: 'TwinPPACerts.cl1_om130_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om130_P1
+/-- info: 'TwinPPACerts.closed_om130_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om130_P1
+/-- info: 'TwinPPACerts.y1_om130_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om130_P1
+/-- info: 'TwinPPACerts.y2_om130_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om130_P1
+/-- info: 'TwinPPACerts.mlab_om130_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om130_P1
+/-- info: 'TwinPPACerts.arg_om130_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om130_P1
+/-- info: 'TwinPPACerts.sep_om130_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om130_P1
+/-- info: 'TwinPPACerts.n_om82_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om82_P1
+/-- info: 'TwinPPACerts.out_om82_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om82_P1
+/-- info: 'TwinPPACerts.mem_om82_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om82_P1
+/-- info: 'TwinPPACerts.range_om82_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om82_P1
+/-- info: 'TwinPPACerts.cl0_om82_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om82_P1
+/-- info: 'TwinPPACerts.closed_om82_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om82_P1
+/-- info: 'TwinPPACerts.y1_om82_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om82_P1
+/-- info: 'TwinPPACerts.y2_om82_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om82_P1
+/-- info: 'TwinPPACerts.mlab_om82_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om82_P1
+/-- info: 'TwinPPACerts.arg_om82_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om82_P1
+/-- info: 'TwinPPACerts.sep_om82_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om82_P1
+/-- info: 'TwinPPACerts.n_om75_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om75_P1
+/-- info: 'TwinPPACerts.out_om75_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om75_P1
+/-- info: 'TwinPPACerts.mem_om75_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om75_P1
+/-- info: 'TwinPPACerts.range_om75_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om75_P1
+/-- info: 'TwinPPACerts.cl0_om75_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om75_P1
+/-- info: 'TwinPPACerts.closed_om75_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om75_P1
+/-- info: 'TwinPPACerts.y1_om75_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om75_P1
+/-- info: 'TwinPPACerts.y2_om75_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om75_P1
+/-- info: 'TwinPPACerts.mlab_om75_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om75_P1
+/-- info: 'TwinPPACerts.arg_om75_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om75_P1
+/-- info: 'TwinPPACerts.sep_om75_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om75_P1
+/-- info: 'TwinPPACerts.n_om219_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om219_P2
+/-- info: 'TwinPPACerts.out_om219_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om219_P2
+/-- info: 'TwinPPACerts.mem_om219_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om219_P2
+/-- info: 'TwinPPACerts.range_om219_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om219_P2
+/-- info: 'TwinPPACerts.cl0_om219_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om219_P2
+/-- info: 'TwinPPACerts.closed_om219_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om219_P2
+/-- info: 'TwinPPACerts.y1_om219_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om219_P2
+/-- info: 'TwinPPACerts.y2_om219_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om219_P2
+/-- info: 'TwinPPACerts.mlab_om219_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om219_P2
+/-- info: 'TwinPPACerts.arg_om219_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om219_P2
+/-- info: 'TwinPPACerts.sep_om219_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om219_P2
+/-- info: 'TwinPPACerts.n_om135_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om135_P4
+/-- info: 'TwinPPACerts.out_om135_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om135_P4
+/-- info: 'TwinPPACerts.mem_om135_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om135_P4
+/-- info: 'TwinPPACerts.range_om135_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om135_P4
+/-- info: 'TwinPPACerts.cl0_om135_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om135_P4
+/-- info: 'TwinPPACerts.cl1_om135_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om135_P4
+/-- info: 'TwinPPACerts.closed_om135_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om135_P4
+/-- info: 'TwinPPACerts.y1_om135_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om135_P4
+/-- info: 'TwinPPACerts.y2_om135_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om135_P4
+/-- info: 'TwinPPACerts.mlab_om135_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om135_P4
+/-- info: 'TwinPPACerts.arg_om135_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om135_P4
+/-- info: 'TwinPPACerts.sep_om135_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om135_P4
+/-- info: 'TwinPPACerts.n_om198_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om198_P4
+/-- info: 'TwinPPACerts.out_om198_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om198_P4
+/-- info: 'TwinPPACerts.mem_om198_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om198_P4
+/-- info: 'TwinPPACerts.range_om198_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om198_P4
+/-- info: 'TwinPPACerts.cl0_om198_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om198_P4
+/-- info: 'TwinPPACerts.cl1_om198_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om198_P4
+/-- info: 'TwinPPACerts.closed_om198_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om198_P4
+/-- info: 'TwinPPACerts.y1_om198_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om198_P4
+/-- info: 'TwinPPACerts.y2_om198_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om198_P4
+/-- info: 'TwinPPACerts.mlab_om198_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om198_P4
+/-- info: 'TwinPPACerts.arg_om198_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om198_P4
+/-- info: 'TwinPPACerts.sep_om198_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om198_P4
+/-- info: 'TwinPPACerts.n_om188_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om188_P4
+/-- info: 'TwinPPACerts.out_om188_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om188_P4
+/-- info: 'TwinPPACerts.mem_om188_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om188_P4
+/-- info: 'TwinPPACerts.range_om188_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om188_P4
+/-- info: 'TwinPPACerts.cl0_om188_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om188_P4
+/-- info: 'TwinPPACerts.cl1_om188_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om188_P4
+/-- info: 'TwinPPACerts.closed_om188_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om188_P4
+/-- info: 'TwinPPACerts.y1_om188_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om188_P4
+/-- info: 'TwinPPACerts.y2_om188_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om188_P4
+/-- info: 'TwinPPACerts.mlab_om188_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om188_P4
+/-- info: 'TwinPPACerts.arg_om188_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om188_P4
+/-- info: 'TwinPPACerts.sep_om188_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om188_P4
+/-- info: 'TwinPPACerts.n_om120_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om120_P1
+/-- info: 'TwinPPACerts.out_om120_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om120_P1
+/-- info: 'TwinPPACerts.mem_om120_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om120_P1
+/-- info: 'TwinPPACerts.range_om120_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om120_P1
+/-- info: 'TwinPPACerts.cl0_om120_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om120_P1
+/-- info: 'TwinPPACerts.cl1_om120_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om120_P1
+/-- info: 'TwinPPACerts.closed_om120_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om120_P1
+/-- info: 'TwinPPACerts.y1_om120_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om120_P1
+/-- info: 'TwinPPACerts.y2_om120_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om120_P1
+/-- info: 'TwinPPACerts.mlab_om120_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om120_P1
+/-- info: 'TwinPPACerts.arg_om120_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om120_P1
+/-- info: 'TwinPPACerts.sep_om120_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om120_P1
+/-- info: 'TwinPPACerts.n_om85_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om85_P2
+/-- info: 'TwinPPACerts.out_om85_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om85_P2
+/-- info: 'TwinPPACerts.mem_om85_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om85_P2
+/-- info: 'TwinPPACerts.range_om85_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om85_P2
+/-- info: 'TwinPPACerts.cl0_om85_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om85_P2
+/-- info: 'TwinPPACerts.cl1_om85_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om85_P2
+/-- info: 'TwinPPACerts.closed_om85_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om85_P2
+/-- info: 'TwinPPACerts.y1_om85_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om85_P2
+/-- info: 'TwinPPACerts.y2_om85_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om85_P2
+/-- info: 'TwinPPACerts.mlab_om85_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om85_P2
+/-- info: 'TwinPPACerts.arg_om85_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om85_P2
+/-- info: 'TwinPPACerts.sep_om85_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om85_P2
+/-- info: 'TwinPPACerts.n_om62_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om62_P2
+/-- info: 'TwinPPACerts.out_om62_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om62_P2
+/-- info: 'TwinPPACerts.mem_om62_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om62_P2
+/-- info: 'TwinPPACerts.range_om62_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om62_P2
+/-- info: 'TwinPPACerts.cl0_om62_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om62_P2
+/-- info: 'TwinPPACerts.cl1_om62_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om62_P2
+/-- info: 'TwinPPACerts.closed_om62_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om62_P2
+/-- info: 'TwinPPACerts.y1_om62_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om62_P2
+/-- info: 'TwinPPACerts.y2_om62_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om62_P2
+/-- info: 'TwinPPACerts.mlab_om62_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om62_P2
+/-- info: 'TwinPPACerts.arg_om62_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om62_P2
+/-- info: 'TwinPPACerts.sep_om62_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om62_P2
+/-- info: 'TwinPPACerts.n_om143_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om143_P1
+/-- info: 'TwinPPACerts.out_om143_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om143_P1
+/-- info: 'TwinPPACerts.mem_om143_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om143_P1
+/-- info: 'TwinPPACerts.range_om143_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om143_P1
+/-- info: 'TwinPPACerts.cl0_om143_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om143_P1
+/-- info: 'TwinPPACerts.cl1_om143_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om143_P1
+/-- info: 'TwinPPACerts.closed_om143_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om143_P1
+/-- info: 'TwinPPACerts.y1_om143_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om143_P1
+/-- info: 'TwinPPACerts.y2_om143_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om143_P1
+/-- info: 'TwinPPACerts.mlab_om143_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om143_P1
+/-- info: 'TwinPPACerts.arg_om143_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om143_P1
+/-- info: 'TwinPPACerts.sep_om143_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om143_P1
+/-- info: 'TwinPPACerts.n_om213_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om213_P1
+/-- info: 'TwinPPACerts.out_om213_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om213_P1
+/-- info: 'TwinPPACerts.mem_om213_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om213_P1
+/-- info: 'TwinPPACerts.range_om213_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om213_P1
+/-- info: 'TwinPPACerts.cl0_om213_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om213_P1
+/-- info: 'TwinPPACerts.cl1_om213_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om213_P1
+/-- info: 'TwinPPACerts.closed_om213_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om213_P1
+/-- info: 'TwinPPACerts.y1_om213_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om213_P1
+/-- info: 'TwinPPACerts.y2_om213_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om213_P1
+/-- info: 'TwinPPACerts.mlab_om213_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om213_P1
+/-- info: 'TwinPPACerts.arg_om213_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om213_P1
+/-- info: 'TwinPPACerts.sep_om213_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om213_P1
+/-- info: 'TwinPPACerts.n_om135_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om135_P1
+/-- info: 'TwinPPACerts.out_om135_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om135_P1
+/-- info: 'TwinPPACerts.mem_om135_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om135_P1
+/-- info: 'TwinPPACerts.range_om135_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om135_P1
+/-- info: 'TwinPPACerts.cl0_om135_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om135_P1
+/-- info: 'TwinPPACerts.cl1_om135_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om135_P1
+/-- info: 'TwinPPACerts.closed_om135_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om135_P1
+/-- info: 'TwinPPACerts.y1_om135_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om135_P1
+/-- info: 'TwinPPACerts.y2_om135_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om135_P1
+/-- info: 'TwinPPACerts.mlab_om135_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om135_P1
+/-- info: 'TwinPPACerts.arg_om135_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om135_P1
+/-- info: 'TwinPPACerts.sep_om135_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om135_P1
+/-- info: 'TwinPPACerts.n_om198_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om198_P1
+/-- info: 'TwinPPACerts.out_om198_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om198_P1
+/-- info: 'TwinPPACerts.mem_om198_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om198_P1
+/-- info: 'TwinPPACerts.range_om198_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om198_P1
+/-- info: 'TwinPPACerts.cl0_om198_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om198_P1
+/-- info: 'TwinPPACerts.cl1_om198_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om198_P1
+/-- info: 'TwinPPACerts.closed_om198_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om198_P1
+/-- info: 'TwinPPACerts.y1_om198_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om198_P1
+/-- info: 'TwinPPACerts.y2_om198_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om198_P1
+/-- info: 'TwinPPACerts.mlab_om198_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om198_P1
+/-- info: 'TwinPPACerts.arg_om198_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om198_P1
+/-- info: 'TwinPPACerts.sep_om198_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om198_P1
+/-- info: 'TwinPPACerts.n_om188_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om188_P1
+/-- info: 'TwinPPACerts.out_om188_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om188_P1
+/-- info: 'TwinPPACerts.mem_om188_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om188_P1
+/-- info: 'TwinPPACerts.range_om188_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om188_P1
+/-- info: 'TwinPPACerts.cl0_om188_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om188_P1
+/-- info: 'TwinPPACerts.cl1_om188_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om188_P1
+/-- info: 'TwinPPACerts.closed_om188_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om188_P1
+/-- info: 'TwinPPACerts.y1_om188_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om188_P1
+/-- info: 'TwinPPACerts.y2_om188_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om188_P1
+/-- info: 'TwinPPACerts.mlab_om188_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om188_P1
+/-- info: 'TwinPPACerts.arg_om188_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om188_P1
+/-- info: 'TwinPPACerts.sep_om188_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om188_P1
+/-- info: 'TwinPPACerts.n_om220_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om220_P2
+/-- info: 'TwinPPACerts.out_om220_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om220_P2
+/-- info: 'TwinPPACerts.mem_om220_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om220_P2
+/-- info: 'TwinPPACerts.range_om220_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om220_P2
+/-- info: 'TwinPPACerts.cl0_om220_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om220_P2
+/-- info: 'TwinPPACerts.cl1_om220_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om220_P2
+/-- info: 'TwinPPACerts.closed_om220_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om220_P2
+/-- info: 'TwinPPACerts.y1_om220_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om220_P2
+/-- info: 'TwinPPACerts.y2_om220_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om220_P2
+/-- info: 'TwinPPACerts.mlab_om220_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om220_P2
+/-- info: 'TwinPPACerts.arg_om220_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om220_P2
+/-- info: 'TwinPPACerts.sep_om220_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om220_P2
+/-- info: 'TwinPPACerts.n_om221_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om221_P2
+/-- info: 'TwinPPACerts.out_om221_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om221_P2
+/-- info: 'TwinPPACerts.mem_om221_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om221_P2
+/-- info: 'TwinPPACerts.range_om221_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om221_P2
+/-- info: 'TwinPPACerts.cl0_om221_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om221_P2
+/-- info: 'TwinPPACerts.cl1_om221_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om221_P2
+/-- info: 'TwinPPACerts.closed_om221_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om221_P2
+/-- info: 'TwinPPACerts.y1_om221_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om221_P2
+/-- info: 'TwinPPACerts.y2_om221_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om221_P2
+/-- info: 'TwinPPACerts.mlab_om221_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om221_P2
+/-- info: 'TwinPPACerts.arg_om221_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om221_P2
+/-- info: 'TwinPPACerts.sep_om221_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om221_P2
+/-- info: 'TwinPPACerts.n_om222_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om222_P2
+/-- info: 'TwinPPACerts.out_om222_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om222_P2
+/-- info: 'TwinPPACerts.mem_om222_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om222_P2
+/-- info: 'TwinPPACerts.range_om222_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om222_P2
+/-- info: 'TwinPPACerts.cl0_om222_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om222_P2
+/-- info: 'TwinPPACerts.cl1_om222_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om222_P2
+/-- info: 'TwinPPACerts.closed_om222_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om222_P2
+/-- info: 'TwinPPACerts.y1_om222_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om222_P2
+/-- info: 'TwinPPACerts.y2_om222_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om222_P2
+/-- info: 'TwinPPACerts.mlab_om222_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om222_P2
+/-- info: 'TwinPPACerts.arg_om222_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om222_P2
+/-- info: 'TwinPPACerts.sep_om222_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om222_P2
+/-- info: 'TwinPPACerts.n_om211_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om211_P1
+/-- info: 'TwinPPACerts.out_om211_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om211_P1
+/-- info: 'TwinPPACerts.mem_om211_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om211_P1
+/-- info: 'TwinPPACerts.range_om211_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om211_P1
+/-- info: 'TwinPPACerts.cl0_om211_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om211_P1
+/-- info: 'TwinPPACerts.cl1_om211_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om211_P1
+/-- info: 'TwinPPACerts.closed_om211_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om211_P1
+/-- info: 'TwinPPACerts.y1_om211_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om211_P1
+/-- info: 'TwinPPACerts.y2_om211_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om211_P1
+/-- info: 'TwinPPACerts.mlab_om211_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om211_P1
+/-- info: 'TwinPPACerts.arg_om211_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om211_P1
+/-- info: 'TwinPPACerts.sep_om211_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om211_P1
+/-- info: 'TwinPPACerts.n_om117_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om117_P1
+/-- info: 'TwinPPACerts.out_om117_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om117_P1
+/-- info: 'TwinPPACerts.mem_om117_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om117_P1
+/-- info: 'TwinPPACerts.range_om117_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om117_P1
+/-- info: 'TwinPPACerts.cl0_om117_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om117_P1
+/-- info: 'TwinPPACerts.cl1_om117_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om117_P1
+/-- info: 'TwinPPACerts.closed_om117_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om117_P1
+/-- info: 'TwinPPACerts.y1_om117_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om117_P1
+/-- info: 'TwinPPACerts.y2_om117_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om117_P1
+/-- info: 'TwinPPACerts.mlab_om117_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om117_P1
+/-- info: 'TwinPPACerts.arg_om117_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om117_P1
+/-- info: 'TwinPPACerts.sep_om117_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om117_P1
+/-- info: 'TwinPPACerts.n_om218_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om218_P2
+/-- info: 'TwinPPACerts.out_om218_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om218_P2
+/-- info: 'TwinPPACerts.mem_om218_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om218_P2
+/-- info: 'TwinPPACerts.range_om218_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om218_P2
+/-- info: 'TwinPPACerts.cl0_om218_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om218_P2
+/-- info: 'TwinPPACerts.cl1_om218_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om218_P2
+/-- info: 'TwinPPACerts.closed_om218_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om218_P2
+/-- info: 'TwinPPACerts.y1_om218_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om218_P2
+/-- info: 'TwinPPACerts.y2_om218_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om218_P2
+/-- info: 'TwinPPACerts.mlab_om218_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om218_P2
+/-- info: 'TwinPPACerts.arg_om218_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om218_P2
+/-- info: 'TwinPPACerts.sep_om218_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om218_P2
+/-- info: 'TwinPPACerts.n_om85_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om85_P4
+/-- info: 'TwinPPACerts.out_om85_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om85_P4
+/-- info: 'TwinPPACerts.mem_om85_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om85_P4
+/-- info: 'TwinPPACerts.range_om85_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om85_P4
+/-- info: 'TwinPPACerts.cl0_om85_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om85_P4
+/-- info: 'TwinPPACerts.cl1_om85_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om85_P4
+/-- info: 'TwinPPACerts.closed_om85_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om85_P4
+/-- info: 'TwinPPACerts.y1_om85_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om85_P4
+/-- info: 'TwinPPACerts.y2_om85_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om85_P4
+/-- info: 'TwinPPACerts.mlab_om85_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om85_P4
+/-- info: 'TwinPPACerts.arg_om85_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om85_P4
+/-- info: 'TwinPPACerts.sep_om85_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om85_P4
+/-- info: 'TwinPPACerts.n_om62_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om62_P4
+/-- info: 'TwinPPACerts.out_om62_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om62_P4
+/-- info: 'TwinPPACerts.mem_om62_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om62_P4
+/-- info: 'TwinPPACerts.range_om62_P4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om62_P4
+/-- info: 'TwinPPACerts.cl0_om62_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om62_P4
+/-- info: 'TwinPPACerts.cl1_om62_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om62_P4
+/-- info: 'TwinPPACerts.closed_om62_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om62_P4
+/-- info: 'TwinPPACerts.y1_om62_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om62_P4
+/-- info: 'TwinPPACerts.y2_om62_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om62_P4
+/-- info: 'TwinPPACerts.mlab_om62_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om62_P4
+/-- info: 'TwinPPACerts.arg_om62_P4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om62_P4
+/-- info: 'TwinPPACerts.sep_om62_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om62_P4
+/-- info: 'TwinPPACerts.n_om223_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om223_P2
+/-- info: 'TwinPPACerts.out_om223_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om223_P2
+/-- info: 'TwinPPACerts.mem_om223_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om223_P2
+/-- info: 'TwinPPACerts.range_om223_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om223_P2
+/-- info: 'TwinPPACerts.cl0_om223_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om223_P2
+/-- info: 'TwinPPACerts.cl1_om223_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om223_P2
+/-- info: 'TwinPPACerts.closed_om223_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om223_P2
+/-- info: 'TwinPPACerts.y1_om223_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om223_P2
+/-- info: 'TwinPPACerts.y2_om223_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om223_P2
+/-- info: 'TwinPPACerts.mlab_om223_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om223_P2
+/-- info: 'TwinPPACerts.arg_om223_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om223_P2
+/-- info: 'TwinPPACerts.sep_om223_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om223_P2
+/-- info: 'TwinPPACerts.n_om28_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om28_P2
+/-- info: 'TwinPPACerts.out_om28_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om28_P2
+/-- info: 'TwinPPACerts.mem_om28_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om28_P2
+/-- info: 'TwinPPACerts.range_om28_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om28_P2
+/-- info: 'TwinPPACerts.cl0_om28_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om28_P2
+/-- info: 'TwinPPACerts.cl1_om28_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om28_P2
+/-- info: 'TwinPPACerts.closed_om28_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om28_P2
+/-- info: 'TwinPPACerts.y1_om28_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om28_P2
+/-- info: 'TwinPPACerts.y2_om28_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om28_P2
+/-- info: 'TwinPPACerts.mlab_om28_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om28_P2
+/-- info: 'TwinPPACerts.arg_om28_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om28_P2
+/-- info: 'TwinPPACerts.sep_om28_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om28_P2
+/-- info: 'TwinPPACerts.n_om23_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om23_P2
+/-- info: 'TwinPPACerts.out_om23_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om23_P2
+/-- info: 'TwinPPACerts.mem_om23_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om23_P2
+/-- info: 'TwinPPACerts.range_om23_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om23_P2
+/-- info: 'TwinPPACerts.cl0_om23_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om23_P2
+/-- info: 'TwinPPACerts.cl1_om23_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om23_P2
+/-- info: 'TwinPPACerts.closed_om23_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om23_P2
+/-- info: 'TwinPPACerts.y1_om23_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om23_P2
+/-- info: 'TwinPPACerts.y2_om23_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om23_P2
+/-- info: 'TwinPPACerts.mlab_om23_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om23_P2
+/-- info: 'TwinPPACerts.arg_om23_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om23_P2
+/-- info: 'TwinPPACerts.sep_om23_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om23_P2
+/-- info: 'TwinPPACerts.n_om17_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om17_P2
+/-- info: 'TwinPPACerts.out_om17_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om17_P2
+/-- info: 'TwinPPACerts.mem_om17_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om17_P2
+/-- info: 'TwinPPACerts.range_om17_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om17_P2
+/-- info: 'TwinPPACerts.cl0_om17_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om17_P2
+/-- info: 'TwinPPACerts.cl1_om17_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om17_P2
+/-- info: 'TwinPPACerts.closed_om17_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om17_P2
+/-- info: 'TwinPPACerts.y1_om17_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om17_P2
+/-- info: 'TwinPPACerts.y2_om17_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om17_P2
+/-- info: 'TwinPPACerts.mlab_om17_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om17_P2
+/-- info: 'TwinPPACerts.arg_om17_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om17_P2
+/-- info: 'TwinPPACerts.sep_om17_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om17_P2
+/-- info: 'TwinPPACerts.n_om80_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om80_P2
+/-- info: 'TwinPPACerts.out_om80_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om80_P2
+/-- info: 'TwinPPACerts.mem_om80_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om80_P2
+/-- info: 'TwinPPACerts.range_om80_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om80_P2
+/-- info: 'TwinPPACerts.cl0_om80_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om80_P2
+/-- info: 'TwinPPACerts.cl1_om80_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om80_P2
+/-- info: 'TwinPPACerts.closed_om80_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om80_P2
+/-- info: 'TwinPPACerts.y1_om80_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om80_P2
+/-- info: 'TwinPPACerts.y2_om80_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om80_P2
+/-- info: 'TwinPPACerts.mlab_om80_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om80_P2
+/-- info: 'TwinPPACerts.arg_om80_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om80_P2
+/-- info: 'TwinPPACerts.sep_om80_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om80_P2
+/-- info: 'TwinPPACerts.n_om41_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om41_P2
+/-- info: 'TwinPPACerts.out_om41_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om41_P2
+/-- info: 'TwinPPACerts.mem_om41_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om41_P2
+/-- info: 'TwinPPACerts.range_om41_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om41_P2
+/-- info: 'TwinPPACerts.cl0_om41_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om41_P2
+/-- info: 'TwinPPACerts.cl1_om41_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om41_P2
+/-- info: 'TwinPPACerts.closed_om41_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om41_P2
+/-- info: 'TwinPPACerts.y1_om41_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om41_P2
+/-- info: 'TwinPPACerts.y2_om41_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om41_P2
+/-- info: 'TwinPPACerts.mlab_om41_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om41_P2
+/-- info: 'TwinPPACerts.arg_om41_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om41_P2
+/-- info: 'TwinPPACerts.sep_om41_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om41_P2
+/-- info: 'TwinPPACerts.n_om132_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om132_P2
+/-- info: 'TwinPPACerts.out_om132_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om132_P2
+/-- info: 'TwinPPACerts.mem_om132_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om132_P2
+/-- info: 'TwinPPACerts.range_om132_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om132_P2
+/-- info: 'TwinPPACerts.cl0_om132_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om132_P2
+/-- info: 'TwinPPACerts.cl1_om132_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om132_P2
+/-- info: 'TwinPPACerts.closed_om132_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om132_P2
+/-- info: 'TwinPPACerts.y1_om132_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om132_P2
+/-- info: 'TwinPPACerts.y2_om132_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om132_P2
+/-- info: 'TwinPPACerts.mlab_om132_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om132_P2
+/-- info: 'TwinPPACerts.arg_om132_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om132_P2
+/-- info: 'TwinPPACerts.sep_om132_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om132_P2
+/-- info: 'TwinPPACerts.n_om85_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om85_P1
+/-- info: 'TwinPPACerts.out_om85_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om85_P1
+/-- info: 'TwinPPACerts.mem_om85_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om85_P1
+/-- info: 'TwinPPACerts.range_om85_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om85_P1
+/-- info: 'TwinPPACerts.cl0_om85_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om85_P1
+/-- info: 'TwinPPACerts.cl1_om85_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om85_P1
+/-- info: 'TwinPPACerts.cl2_om85_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om85_P1
+/-- info: 'TwinPPACerts.closed_om85_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om85_P1
+/-- info: 'TwinPPACerts.y1_om85_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om85_P1
+/-- info: 'TwinPPACerts.y2_om85_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om85_P1
+/-- info: 'TwinPPACerts.mlab_om85_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om85_P1
+/-- info: 'TwinPPACerts.arg_om85_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om85_P1
+/-- info: 'TwinPPACerts.sep_om85_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om85_P1
+/-- info: 'TwinPPACerts.n_om62_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om62_P1
+/-- info: 'TwinPPACerts.out_om62_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om62_P1
+/-- info: 'TwinPPACerts.mem_om62_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om62_P1
+/-- info: 'TwinPPACerts.range_om62_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om62_P1
+/-- info: 'TwinPPACerts.cl0_om62_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om62_P1
+/-- info: 'TwinPPACerts.cl1_om62_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om62_P1
+/-- info: 'TwinPPACerts.cl2_om62_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om62_P1
+/-- info: 'TwinPPACerts.closed_om62_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om62_P1
+/-- info: 'TwinPPACerts.y1_om62_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om62_P1
+/-- info: 'TwinPPACerts.y2_om62_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om62_P1
+/-- info: 'TwinPPACerts.mlab_om62_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om62_P1
+/-- info: 'TwinPPACerts.arg_om62_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om62_P1
+/-- info: 'TwinPPACerts.sep_om62_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om62_P1
+/-- info: 'TwinPPACerts.n_om111_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om111_P2
+/-- info: 'TwinPPACerts.out_om111_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om111_P2
+/-- info: 'TwinPPACerts.mem_om111_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om111_P2
+/-- info: 'TwinPPACerts.range_om111_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om111_P2
+/-- info: 'TwinPPACerts.cl0_om111_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om111_P2
+/-- info: 'TwinPPACerts.cl1_om111_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om111_P2
+/-- info: 'TwinPPACerts.closed_om111_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om111_P2
+/-- info: 'TwinPPACerts.y1_om111_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om111_P2
+/-- info: 'TwinPPACerts.y2_om111_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om111_P2
+/-- info: 'TwinPPACerts.mlab_om111_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om111_P2
+/-- info: 'TwinPPACerts.arg_om111_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om111_P2
+/-- info: 'TwinPPACerts.sep_om111_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om111_P2
+/-- info: 'TwinPPACerts.n_om112_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om112_P2
+/-- info: 'TwinPPACerts.out_om112_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om112_P2
+/-- info: 'TwinPPACerts.mem_om112_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om112_P2
+/-- info: 'TwinPPACerts.range_om112_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om112_P2
+/-- info: 'TwinPPACerts.cl0_om112_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om112_P2
+/-- info: 'TwinPPACerts.cl1_om112_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om112_P2
+/-- info: 'TwinPPACerts.closed_om112_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om112_P2
+/-- info: 'TwinPPACerts.y1_om112_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om112_P2
+/-- info: 'TwinPPACerts.y2_om112_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om112_P2
+/-- info: 'TwinPPACerts.mlab_om112_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om112_P2
+/-- info: 'TwinPPACerts.arg_om112_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om112_P2
+/-- info: 'TwinPPACerts.sep_om112_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om112_P2
+/-- info: 'TwinPPACerts.n_om61_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om61_P2
+/-- info: 'TwinPPACerts.out_om61_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om61_P2
+/-- info: 'TwinPPACerts.mem_om61_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om61_P2
+/-- info: 'TwinPPACerts.range_om61_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om61_P2
+/-- info: 'TwinPPACerts.cl0_om61_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om61_P2
+/-- info: 'TwinPPACerts.cl1_om61_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om61_P2
+/-- info: 'TwinPPACerts.closed_om61_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om61_P2
+/-- info: 'TwinPPACerts.y1_om61_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om61_P2
+/-- info: 'TwinPPACerts.y2_om61_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om61_P2
+/-- info: 'TwinPPACerts.mlab_om61_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om61_P2
+/-- info: 'TwinPPACerts.arg_om61_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om61_P2
+/-- info: 'TwinPPACerts.sep_om61_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om61_P2
+/-- info: 'TwinPPACerts.n_om56_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om56_P2
+/-- info: 'TwinPPACerts.out_om56_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om56_P2
+/-- info: 'TwinPPACerts.mem_om56_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om56_P2
+/-- info: 'TwinPPACerts.range_om56_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om56_P2
+/-- info: 'TwinPPACerts.cl0_om56_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om56_P2
+/-- info: 'TwinPPACerts.cl1_om56_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om56_P2
+/-- info: 'TwinPPACerts.closed_om56_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om56_P2
+/-- info: 'TwinPPACerts.y1_om56_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om56_P2
+/-- info: 'TwinPPACerts.y2_om56_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om56_P2
+/-- info: 'TwinPPACerts.mlab_om56_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om56_P2
+/-- info: 'TwinPPACerts.arg_om56_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om56_P2
+/-- info: 'TwinPPACerts.sep_om56_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om56_P2
+/-- info: 'TwinPPACerts.n_om110_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om110_P2
+/-- info: 'TwinPPACerts.out_om110_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om110_P2
+/-- info: 'TwinPPACerts.mem_om110_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om110_P2
+/-- info: 'TwinPPACerts.range_om110_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om110_P2
+/-- info: 'TwinPPACerts.cl0_om110_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om110_P2
+/-- info: 'TwinPPACerts.cl1_om110_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om110_P2
+/-- info: 'TwinPPACerts.closed_om110_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om110_P2
+/-- info: 'TwinPPACerts.y1_om110_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om110_P2
+/-- info: 'TwinPPACerts.y2_om110_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om110_P2
+/-- info: 'TwinPPACerts.mlab_om110_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om110_P2
+/-- info: 'TwinPPACerts.arg_om110_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om110_P2
+/-- info: 'TwinPPACerts.sep_om110_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om110_P2
+/-- info: 'TwinPPACerts.n_om113_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om113_P2
+/-- info: 'TwinPPACerts.out_om113_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om113_P2
+/-- info: 'TwinPPACerts.mem_om113_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om113_P2
+/-- info: 'TwinPPACerts.range_om113_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om113_P2
+/-- info: 'TwinPPACerts.cl0_om113_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om113_P2
+/-- info: 'TwinPPACerts.cl1_om113_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om113_P2
+/-- info: 'TwinPPACerts.cl2_om113_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om113_P2
+/-- info: 'TwinPPACerts.closed_om113_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om113_P2
+/-- info: 'TwinPPACerts.y1_om113_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om113_P2
+/-- info: 'TwinPPACerts.y2_om113_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om113_P2
+/-- info: 'TwinPPACerts.mlab_om113_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om113_P2
+/-- info: 'TwinPPACerts.arg_om113_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om113_P2
+/-- info: 'TwinPPACerts.sep_om113_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om113_P2
+/-- info: 'TwinPPACerts.n_om114_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om114_P2
+/-- info: 'TwinPPACerts.out_om114_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om114_P2
+/-- info: 'TwinPPACerts.mem_om114_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om114_P2
+/-- info: 'TwinPPACerts.range_om114_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om114_P2
+/-- info: 'TwinPPACerts.cl0_om114_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om114_P2
+/-- info: 'TwinPPACerts.cl1_om114_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om114_P2
+/-- info: 'TwinPPACerts.cl2_om114_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om114_P2
+/-- info: 'TwinPPACerts.closed_om114_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om114_P2
+/-- info: 'TwinPPACerts.y1_om114_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om114_P2
+/-- info: 'TwinPPACerts.y2_om114_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om114_P2
+/-- info: 'TwinPPACerts.mlab_om114_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om114_P2
+/-- info: 'TwinPPACerts.arg_om114_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om114_P2
+/-- info: 'TwinPPACerts.sep_om114_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om114_P2
+/-- info: 'TwinPPACerts.n_om115_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om115_P2
+/-- info: 'TwinPPACerts.out_om115_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om115_P2
+/-- info: 'TwinPPACerts.mem_om115_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om115_P2
+/-- info: 'TwinPPACerts.range_om115_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om115_P2
+/-- info: 'TwinPPACerts.cl0_om115_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om115_P2
+/-- info: 'TwinPPACerts.cl1_om115_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om115_P2
+/-- info: 'TwinPPACerts.cl2_om115_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om115_P2
+/-- info: 'TwinPPACerts.closed_om115_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om115_P2
+/-- info: 'TwinPPACerts.y1_om115_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om115_P2
+/-- info: 'TwinPPACerts.y2_om115_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om115_P2
+/-- info: 'TwinPPACerts.mlab_om115_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om115_P2
+/-- info: 'TwinPPACerts.arg_om115_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om115_P2
+/-- info: 'TwinPPACerts.sep_om115_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om115_P2
+/-- info: 'TwinPPACerts.n_om60_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om60_P2
+/-- info: 'TwinPPACerts.out_om60_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om60_P2
+/-- info: 'TwinPPACerts.mem_om60_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om60_P2
+/-- info: 'TwinPPACerts.range_om60_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om60_P2
+/-- info: 'TwinPPACerts.cl0_om60_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om60_P2
+/-- info: 'TwinPPACerts.cl1_om60_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om60_P2
+/-- info: 'TwinPPACerts.cl2_om60_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om60_P2
+/-- info: 'TwinPPACerts.closed_om60_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om60_P2
+/-- info: 'TwinPPACerts.y1_om60_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om60_P2
+/-- info: 'TwinPPACerts.y2_om60_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om60_P2
+/-- info: 'TwinPPACerts.mlab_om60_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om60_P2
+/-- info: 'TwinPPACerts.arg_om60_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om60_P2
+/-- info: 'TwinPPACerts.sep_om60_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om60_P2
+/-- info: 'TwinPPACerts.n_om191_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om191_P2
+/-- info: 'TwinPPACerts.out_om191_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om191_P2
+/-- info: 'TwinPPACerts.mem_om191_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om191_P2
+/-- info: 'TwinPPACerts.range_om191_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om191_P2
+/-- info: 'TwinPPACerts.cl0_om191_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om191_P2
+/-- info: 'TwinPPACerts.cl1_om191_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om191_P2
+/-- info: 'TwinPPACerts.cl2_om191_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om191_P2
+/-- info: 'TwinPPACerts.closed_om191_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om191_P2
+/-- info: 'TwinPPACerts.y1_om191_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om191_P2
+/-- info: 'TwinPPACerts.y2_om191_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om191_P2
+/-- info: 'TwinPPACerts.mlab_om191_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om191_P2
+/-- info: 'TwinPPACerts.arg_om191_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om191_P2
+/-- info: 'TwinPPACerts.sep_om191_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om191_P2
+/-- info: 'TwinPPACerts.n_om192_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om192_P2
+/-- info: 'TwinPPACerts.out_om192_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om192_P2
+/-- info: 'TwinPPACerts.mem_om192_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om192_P2
+/-- info: 'TwinPPACerts.range_om192_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om192_P2
+/-- info: 'TwinPPACerts.cl0_om192_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om192_P2
+/-- info: 'TwinPPACerts.cl1_om192_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om192_P2
+/-- info: 'TwinPPACerts.cl2_om192_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om192_P2
+/-- info: 'TwinPPACerts.closed_om192_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om192_P2
+/-- info: 'TwinPPACerts.y1_om192_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om192_P2
+/-- info: 'TwinPPACerts.y2_om192_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om192_P2
+/-- info: 'TwinPPACerts.mlab_om192_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om192_P2
+/-- info: 'TwinPPACerts.arg_om192_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om192_P2
+/-- info: 'TwinPPACerts.sep_om192_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om192_P2
+/-- info: 'TwinPPACerts.n_om140_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om140_P2
+/-- info: 'TwinPPACerts.out_om140_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om140_P2
+/-- info: 'TwinPPACerts.mem_om140_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om140_P2
+/-- info: 'TwinPPACerts.range_om140_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om140_P2
+/-- info: 'TwinPPACerts.cl0_om140_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om140_P2
+/-- info: 'TwinPPACerts.cl1_om140_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om140_P2
+/-- info: 'TwinPPACerts.cl2_om140_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om140_P2
+/-- info: 'TwinPPACerts.closed_om140_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om140_P2
+/-- info: 'TwinPPACerts.y1_om140_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om140_P2
+/-- info: 'TwinPPACerts.y2_om140_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om140_P2
+/-- info: 'TwinPPACerts.mlab_om140_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om140_P2
+/-- info: 'TwinPPACerts.arg_om140_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om140_P2
+/-- info: 'TwinPPACerts.sep_om140_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om140_P2
+/-- info: 'TwinPPACerts.n_om27_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om27_P2
+/-- info: 'TwinPPACerts.out_om27_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om27_P2
+/-- info: 'TwinPPACerts.mem_om27_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om27_P2
+/-- info: 'TwinPPACerts.range_om27_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om27_P2
+/-- info: 'TwinPPACerts.cl0_om27_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om27_P2
+/-- info: 'TwinPPACerts.cl1_om27_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om27_P2
+/-- info: 'TwinPPACerts.cl2_om27_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om27_P2
+/-- info: 'TwinPPACerts.closed_om27_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om27_P2
+/-- info: 'TwinPPACerts.y1_om27_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om27_P2
+/-- info: 'TwinPPACerts.y2_om27_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om27_P2
+/-- info: 'TwinPPACerts.mlab_om27_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om27_P2
+/-- info: 'TwinPPACerts.arg_om27_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om27_P2
+/-- info: 'TwinPPACerts.sep_om27_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om27_P2
+/-- info: 'TwinPPACerts.n_om58_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om58_P2
+/-- info: 'TwinPPACerts.out_om58_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om58_P2
+/-- info: 'TwinPPACerts.mem_om58_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om58_P2
+/-- info: 'TwinPPACerts.range_om58_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om58_P2
+/-- info: 'TwinPPACerts.cl0_om58_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om58_P2
+/-- info: 'TwinPPACerts.cl1_om58_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om58_P2
+/-- info: 'TwinPPACerts.cl2_om58_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om58_P2
+/-- info: 'TwinPPACerts.closed_om58_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om58_P2
+/-- info: 'TwinPPACerts.y1_om58_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om58_P2
+/-- info: 'TwinPPACerts.y2_om58_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om58_P2
+/-- info: 'TwinPPACerts.mlab_om58_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om58_P2
+/-- info: 'TwinPPACerts.arg_om58_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om58_P2
+/-- info: 'TwinPPACerts.sep_om58_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om58_P2
+/-- info: 'TwinPPACerts.n_om57_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om57_P2
+/-- info: 'TwinPPACerts.out_om57_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om57_P2
+/-- info: 'TwinPPACerts.mem_om57_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om57_P2
+/-- info: 'TwinPPACerts.range_om57_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om57_P2
+/-- info: 'TwinPPACerts.cl0_om57_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om57_P2
+/-- info: 'TwinPPACerts.cl1_om57_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om57_P2
+/-- info: 'TwinPPACerts.cl2_om57_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om57_P2
+/-- info: 'TwinPPACerts.closed_om57_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om57_P2
+/-- info: 'TwinPPACerts.y1_om57_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om57_P2
+/-- info: 'TwinPPACerts.y2_om57_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om57_P2
+/-- info: 'TwinPPACerts.mlab_om57_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om57_P2
+/-- info: 'TwinPPACerts.arg_om57_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om57_P2
+/-- info: 'TwinPPACerts.sep_om57_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om57_P2
+/-- info: 'TwinPPACerts.n_om59_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om59_P2
+/-- info: 'TwinPPACerts.out_om59_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om59_P2
+/-- info: 'TwinPPACerts.mem_om59_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om59_P2
+/-- info: 'TwinPPACerts.range_om59_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om59_P2
+/-- info: 'TwinPPACerts.cl0_om59_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om59_P2
+/-- info: 'TwinPPACerts.cl1_om59_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om59_P2
+/-- info: 'TwinPPACerts.cl2_om59_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om59_P2
+/-- info: 'TwinPPACerts.closed_om59_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om59_P2
+/-- info: 'TwinPPACerts.y1_om59_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om59_P2
+/-- info: 'TwinPPACerts.y2_om59_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om59_P2
+/-- info: 'TwinPPACerts.mlab_om59_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om59_P2
+/-- info: 'TwinPPACerts.arg_om59_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om59_P2
+/-- info: 'TwinPPACerts.sep_om59_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om59_P2
+/-- info: 'TwinPPACerts.n_om190_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om190_P2
+/-- info: 'TwinPPACerts.out_om190_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om190_P2
+/-- info: 'TwinPPACerts.mem_om190_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om190_P2
+/-- info: 'TwinPPACerts.range_om190_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om190_P2
+/-- info: 'TwinPPACerts.cl0_om190_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om190_P2
+/-- info: 'TwinPPACerts.cl1_om190_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om190_P2
+/-- info: 'TwinPPACerts.cl2_om190_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om190_P2
+/-- info: 'TwinPPACerts.closed_om190_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om190_P2
+/-- info: 'TwinPPACerts.y1_om190_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om190_P2
+/-- info: 'TwinPPACerts.y2_om190_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om190_P2
+/-- info: 'TwinPPACerts.mlab_om190_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om190_P2
+/-- info: 'TwinPPACerts.arg_om190_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om190_P2
+/-- info: 'TwinPPACerts.sep_om190_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om190_P2
+/-- info: 'TwinPPACerts.n_om91_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om91_P2
+/-- info: 'TwinPPACerts.out_om91_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om91_P2
+/-- info: 'TwinPPACerts.mem_om91_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om91_P2
+/-- info: 'TwinPPACerts.range_om91_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om91_P2
+/-- info: 'TwinPPACerts.cl0_om91_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om91_P2
+/-- info: 'TwinPPACerts.cl1_om91_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om91_P2
+/-- info: 'TwinPPACerts.cl2_om91_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om91_P2
+/-- info: 'TwinPPACerts.closed_om91_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om91_P2
+/-- info: 'TwinPPACerts.y1_om91_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om91_P2
+/-- info: 'TwinPPACerts.y2_om91_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om91_P2
+/-- info: 'TwinPPACerts.mlab_om91_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om91_P2
+/-- info: 'TwinPPACerts.arg_om91_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om91_P2
+/-- info: 'TwinPPACerts.sep_om91_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om91_P2
+/-- info: 'TwinPPACerts.n_om166_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om166_P2
+/-- info: 'TwinPPACerts.out_om166_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om166_P2
+/-- info: 'TwinPPACerts.mem_om166_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om166_P2
+/-- info: 'TwinPPACerts.range_om166_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om166_P2
+/-- info: 'TwinPPACerts.cl0_om166_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om166_P2
+/-- info: 'TwinPPACerts.cl1_om166_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om166_P2
+/-- info: 'TwinPPACerts.closed_om166_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om166_P2
+/-- info: 'TwinPPACerts.y1_om166_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om166_P2
+/-- info: 'TwinPPACerts.y2_om166_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om166_P2
+/-- info: 'TwinPPACerts.mlab_om166_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om166_P2
+/-- info: 'TwinPPACerts.arg_om166_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om166_P2
+/-- info: 'TwinPPACerts.sep_om166_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om166_P2
+/-- info: 'TwinPPACerts.n_om167_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om167_P2
+/-- info: 'TwinPPACerts.out_om167_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om167_P2
+/-- info: 'TwinPPACerts.mem_om167_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om167_P2
+/-- info: 'TwinPPACerts.range_om167_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om167_P2
+/-- info: 'TwinPPACerts.cl0_om167_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om167_P2
+/-- info: 'TwinPPACerts.cl1_om167_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om167_P2
+/-- info: 'TwinPPACerts.closed_om167_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om167_P2
+/-- info: 'TwinPPACerts.y1_om167_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om167_P2
+/-- info: 'TwinPPACerts.y2_om167_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om167_P2
+/-- info: 'TwinPPACerts.mlab_om167_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om167_P2
+/-- info: 'TwinPPACerts.arg_om167_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om167_P2
+/-- info: 'TwinPPACerts.sep_om167_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om167_P2
+/-- info: 'TwinPPACerts.n_om89_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om89_P2
+/-- info: 'TwinPPACerts.out_om89_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om89_P2
+/-- info: 'TwinPPACerts.mem_om89_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om89_P2
+/-- info: 'TwinPPACerts.range_om89_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om89_P2
+/-- info: 'TwinPPACerts.cl0_om89_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om89_P2
+/-- info: 'TwinPPACerts.cl1_om89_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om89_P2
+/-- info: 'TwinPPACerts.cl2_om89_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om89_P2
+/-- info: 'TwinPPACerts.closed_om89_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om89_P2
+/-- info: 'TwinPPACerts.y1_om89_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om89_P2
+/-- info: 'TwinPPACerts.y2_om89_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om89_P2
+/-- info: 'TwinPPACerts.mlab_om89_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om89_P2
+/-- info: 'TwinPPACerts.arg_om89_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om89_P2
+/-- info: 'TwinPPACerts.sep_om89_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om89_P2
+/-- info: 'TwinPPACerts.n_om19_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om19_P2
+/-- info: 'TwinPPACerts.out_om19_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om19_P2
+/-- info: 'TwinPPACerts.mem_om19_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om19_P2
+/-- info: 'TwinPPACerts.range_om19_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om19_P2
+/-- info: 'TwinPPACerts.cl0_om19_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om19_P2
+/-- info: 'TwinPPACerts.cl1_om19_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om19_P2
+/-- info: 'TwinPPACerts.cl2_om19_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om19_P2
+/-- info: 'TwinPPACerts.cl3_om19_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl3_om19_P2
+/-- info: 'TwinPPACerts.closed_om19_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om19_P2
+/-- info: 'TwinPPACerts.y1_om19_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om19_P2
+/-- info: 'TwinPPACerts.y2_om19_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om19_P2
+/-- info: 'TwinPPACerts.mlab_om19_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om19_P2
+/-- info: 'TwinPPACerts.arg_om19_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om19_P2
+/-- info: 'TwinPPACerts.sep_om19_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om19_P2
+/-- info: 'TwinPPACerts.n_om163_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om163_P2
+/-- info: 'TwinPPACerts.out_om163_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om163_P2
+/-- info: 'TwinPPACerts.mem_om163_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om163_P2
+/-- info: 'TwinPPACerts.range_om163_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om163_P2
+/-- info: 'TwinPPACerts.cl0_om163_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om163_P2
+/-- info: 'TwinPPACerts.cl1_om163_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om163_P2
+/-- info: 'TwinPPACerts.cl2_om163_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om163_P2
+/-- info: 'TwinPPACerts.closed_om163_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om163_P2
+/-- info: 'TwinPPACerts.y1_om163_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om163_P2
+/-- info: 'TwinPPACerts.y2_om163_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om163_P2
+/-- info: 'TwinPPACerts.mlab_om163_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om163_P2
+/-- info: 'TwinPPACerts.arg_om163_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om163_P2
+/-- info: 'TwinPPACerts.sep_om163_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om163_P2
+/-- info: 'TwinPPACerts.n_om80_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om80_P1
+/-- info: 'TwinPPACerts.out_om80_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om80_P1
+/-- info: 'TwinPPACerts.mem_om80_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om80_P1
+/-- info: 'TwinPPACerts.range_om80_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om80_P1
+/-- info: 'TwinPPACerts.cl0_om80_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om80_P1
+/-- info: 'TwinPPACerts.cl1_om80_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om80_P1
+/-- info: 'TwinPPACerts.cl2_om80_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om80_P1
+/-- info: 'TwinPPACerts.closed_om80_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om80_P1
+/-- info: 'TwinPPACerts.y1_om80_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om80_P1
+/-- info: 'TwinPPACerts.y2_om80_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om80_P1
+/-- info: 'TwinPPACerts.mlab_om80_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om80_P1
+/-- info: 'TwinPPACerts.arg_om80_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om80_P1
+/-- info: 'TwinPPACerts.sep_om80_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om80_P1
+/-- info: 'TwinPPACerts.n_om134_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om134_P2
+/-- info: 'TwinPPACerts.out_om134_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om134_P2
+/-- info: 'TwinPPACerts.mem_om134_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om134_P2
+/-- info: 'TwinPPACerts.range_om134_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om134_P2
+/-- info: 'TwinPPACerts.cl0_om134_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om134_P2
+/-- info: 'TwinPPACerts.cl1_om134_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om134_P2
+/-- info: 'TwinPPACerts.cl2_om134_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om134_P2
+/-- info: 'TwinPPACerts.cl3_om134_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl3_om134_P2
+/-- info: 'TwinPPACerts.closed_om134_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om134_P2
+/-- info: 'TwinPPACerts.y1_om134_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om134_P2
+/-- info: 'TwinPPACerts.y2_om134_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om134_P2
+/-- info: 'TwinPPACerts.mlab_om134_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om134_P2
+/-- info: 'TwinPPACerts.arg_om134_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om134_P2
+/-- info: 'TwinPPACerts.sep_om134_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om134_P2
+/-- info: 'TwinPPACerts.n_om196_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om196_P2
+/-- info: 'TwinPPACerts.out_om196_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om196_P2
+/-- info: 'TwinPPACerts.mem_om196_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om196_P2
+/-- info: 'TwinPPACerts.range_om196_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om196_P2
+/-- info: 'TwinPPACerts.cl0_om196_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om196_P2
+/-- info: 'TwinPPACerts.cl1_om196_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om196_P2
+/-- info: 'TwinPPACerts.cl2_om196_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om196_P2
+/-- info: 'TwinPPACerts.cl3_om196_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl3_om196_P2
+/-- info: 'TwinPPACerts.closed_om196_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om196_P2
+/-- info: 'TwinPPACerts.y1_om196_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om196_P2
+/-- info: 'TwinPPACerts.y2_om196_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om196_P2
+/-- info: 'TwinPPACerts.mlab_om196_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om196_P2
+/-- info: 'TwinPPACerts.arg_om196_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om196_P2
+/-- info: 'TwinPPACerts.sep_om196_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om196_P2
+/-- info: 'TwinPPACerts.n_om148_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om148_P2
+/-- info: 'TwinPPACerts.out_om148_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om148_P2
+/-- info: 'TwinPPACerts.mem_om148_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om148_P2
+/-- info: 'TwinPPACerts.range_om148_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om148_P2
+/-- info: 'TwinPPACerts.cl0_om148_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om148_P2
+/-- info: 'TwinPPACerts.cl1_om148_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om148_P2
+/-- info: 'TwinPPACerts.cl2_om148_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om148_P2
+/-- info: 'TwinPPACerts.closed_om148_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om148_P2
+/-- info: 'TwinPPACerts.y1_om148_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om148_P2
+/-- info: 'TwinPPACerts.y2_om148_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om148_P2
+/-- info: 'TwinPPACerts.mlab_om148_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om148_P2
+/-- info: 'TwinPPACerts.arg_om148_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om148_P2
+/-- info: 'TwinPPACerts.sep_om148_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om148_P2
+/-- info: 'TwinPPACerts.n_om132_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om132_P1
+/-- info: 'TwinPPACerts.out_om132_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om132_P1
+/-- info: 'TwinPPACerts.mem_om132_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om132_P1
+/-- info: 'TwinPPACerts.range_om132_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om132_P1
+/-- info: 'TwinPPACerts.cl0_om132_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om132_P1
+/-- info: 'TwinPPACerts.cl1_om132_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om132_P1
+/-- info: 'TwinPPACerts.cl2_om132_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om132_P1
+/-- info: 'TwinPPACerts.closed_om132_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om132_P1
+/-- info: 'TwinPPACerts.y1_om132_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om132_P1
+/-- info: 'TwinPPACerts.y2_om132_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om132_P1
+/-- info: 'TwinPPACerts.mlab_om132_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om132_P1
+/-- info: 'TwinPPACerts.arg_om132_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om132_P1
+/-- info: 'TwinPPACerts.sep_om132_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om132_P1
+/-- info: 'TwinPPACerts.n_om111_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om111_P1
+/-- info: 'TwinPPACerts.out_om111_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om111_P1
+/-- info: 'TwinPPACerts.mem_om111_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om111_P1
+/-- info: 'TwinPPACerts.range_om111_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om111_P1
+/-- info: 'TwinPPACerts.cl0_om111_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om111_P1
+/-- info: 'TwinPPACerts.cl1_om111_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om111_P1
+/-- info: 'TwinPPACerts.cl2_om111_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om111_P1
+/-- info: 'TwinPPACerts.closed_om111_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om111_P1
+/-- info: 'TwinPPACerts.y1_om111_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om111_P1
+/-- info: 'TwinPPACerts.y2_om111_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om111_P1
+/-- info: 'TwinPPACerts.mlab_om111_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om111_P1
+/-- info: 'TwinPPACerts.arg_om111_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om111_P1
+/-- info: 'TwinPPACerts.sep_om111_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om111_P1
+/-- info: 'TwinPPACerts.n_om110_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om110_P1
+/-- info: 'TwinPPACerts.out_om110_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om110_P1
+/-- info: 'TwinPPACerts.mem_om110_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om110_P1
+/-- info: 'TwinPPACerts.range_om110_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om110_P1
+/-- info: 'TwinPPACerts.cl0_om110_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om110_P1
+/-- info: 'TwinPPACerts.cl1_om110_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om110_P1
+/-- info: 'TwinPPACerts.cl2_om110_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om110_P1
+/-- info: 'TwinPPACerts.closed_om110_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om110_P1
+/-- info: 'TwinPPACerts.y1_om110_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om110_P1
+/-- info: 'TwinPPACerts.y2_om110_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om110_P1
+/-- info: 'TwinPPACerts.mlab_om110_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om110_P1
+/-- info: 'TwinPPACerts.arg_om110_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om110_P1
+/-- info: 'TwinPPACerts.sep_om110_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om110_P1
+/-- info: 'TwinPPACerts.n_om112_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om112_P1
+/-- info: 'TwinPPACerts.out_om112_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om112_P1
+/-- info: 'TwinPPACerts.mem_om112_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om112_P1
+/-- info: 'TwinPPACerts.range_om112_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om112_P1
+/-- info: 'TwinPPACerts.cl0_om112_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om112_P1
+/-- info: 'TwinPPACerts.cl1_om112_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om112_P1
+/-- info: 'TwinPPACerts.cl2_om112_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om112_P1
+/-- info: 'TwinPPACerts.closed_om112_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om112_P1
+/-- info: 'TwinPPACerts.y1_om112_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om112_P1
+/-- info: 'TwinPPACerts.y2_om112_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om112_P1
+/-- info: 'TwinPPACerts.mlab_om112_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om112_P1
+/-- info: 'TwinPPACerts.arg_om112_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om112_P1
+/-- info: 'TwinPPACerts.sep_om112_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om112_P1
+/-- info: 'TwinPPACerts.n_om72_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om72_P2
+/-- info: 'TwinPPACerts.out_om72_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om72_P2
+/-- info: 'TwinPPACerts.mem_om72_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om72_P2
+/-- info: 'TwinPPACerts.range_om72_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om72_P2
+/-- info: 'TwinPPACerts.cl0_om72_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om72_P2
+/-- info: 'TwinPPACerts.cl1_om72_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om72_P2
+/-- info: 'TwinPPACerts.cl2_om72_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om72_P2
+/-- info: 'TwinPPACerts.cl3_om72_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl3_om72_P2
+/-- info: 'TwinPPACerts.closed_om72_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om72_P2
+/-- info: 'TwinPPACerts.y1_om72_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om72_P2
+/-- info: 'TwinPPACerts.y2_om72_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om72_P2
+/-- info: 'TwinPPACerts.mlab_om72_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om72_P2
+/-- info: 'TwinPPACerts.arg_om72_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om72_P2
+/-- info: 'TwinPPACerts.sep_om72_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om72_P2
+/-- info: 'TwinPPACerts.n_om13_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om13_P2
+/-- info: 'TwinPPACerts.out_om13_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om13_P2
+/-- info: 'TwinPPACerts.mem_om13_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om13_P2
+/-- info: 'TwinPPACerts.range_om13_P2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om13_P2
+/-- info: 'TwinPPACerts.cl0_om13_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om13_P2
+/-- info: 'TwinPPACerts.cl1_om13_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om13_P2
+/-- info: 'TwinPPACerts.cl2_om13_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om13_P2
+/-- info: 'TwinPPACerts.cl3_om13_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl3_om13_P2
+/-- info: 'TwinPPACerts.closed_om13_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om13_P2
+/-- info: 'TwinPPACerts.y1_om13_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om13_P2
+/-- info: 'TwinPPACerts.y2_om13_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om13_P2
+/-- info: 'TwinPPACerts.mlab_om13_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om13_P2
+/-- info: 'TwinPPACerts.arg_om13_P2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om13_P2
+/-- info: 'TwinPPACerts.sep_om13_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om13_P2
+/-- info: 'TwinPPACerts.n_om113_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om113_P1
+/-- info: 'TwinPPACerts.out_om113_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om113_P1
+/-- info: 'TwinPPACerts.mem_om113_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om113_P1
+/-- info: 'TwinPPACerts.range_om113_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om113_P1
+/-- info: 'TwinPPACerts.cl0_om113_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om113_P1
+/-- info: 'TwinPPACerts.cl1_om113_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om113_P1
+/-- info: 'TwinPPACerts.cl2_om113_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om113_P1
+/-- info: 'TwinPPACerts.cl3_om113_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl3_om113_P1
+/-- info: 'TwinPPACerts.closed_om113_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om113_P1
+/-- info: 'TwinPPACerts.y1_om113_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om113_P1
+/-- info: 'TwinPPACerts.y2_om113_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om113_P1
+/-- info: 'TwinPPACerts.mlab_om113_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om113_P1
+/-- info: 'TwinPPACerts.arg_om113_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om113_P1
+/-- info: 'TwinPPACerts.sep_om113_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om113_P1
+/-- info: 'TwinPPACerts.n_om114_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om114_P1
+/-- info: 'TwinPPACerts.out_om114_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om114_P1
+/-- info: 'TwinPPACerts.mem_om114_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om114_P1
+/-- info: 'TwinPPACerts.range_om114_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om114_P1
+/-- info: 'TwinPPACerts.cl0_om114_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om114_P1
+/-- info: 'TwinPPACerts.cl1_om114_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om114_P1
+/-- info: 'TwinPPACerts.cl2_om114_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om114_P1
+/-- info: 'TwinPPACerts.cl3_om114_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl3_om114_P1
+/-- info: 'TwinPPACerts.closed_om114_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om114_P1
+/-- info: 'TwinPPACerts.y1_om114_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om114_P1
+/-- info: 'TwinPPACerts.y2_om114_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om114_P1
+/-- info: 'TwinPPACerts.mlab_om114_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om114_P1
+/-- info: 'TwinPPACerts.arg_om114_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om114_P1
+/-- info: 'TwinPPACerts.sep_om114_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om114_P1
+/-- info: 'TwinPPACerts.n_om115_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om115_P1
+/-- info: 'TwinPPACerts.out_om115_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om115_P1
+/-- info: 'TwinPPACerts.mem_om115_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om115_P1
+/-- info: 'TwinPPACerts.range_om115_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om115_P1
+/-- info: 'TwinPPACerts.cl0_om115_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om115_P1
+/-- info: 'TwinPPACerts.cl1_om115_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om115_P1
+/-- info: 'TwinPPACerts.cl2_om115_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om115_P1
+/-- info: 'TwinPPACerts.cl3_om115_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl3_om115_P1
+/-- info: 'TwinPPACerts.closed_om115_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om115_P1
+/-- info: 'TwinPPACerts.y1_om115_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om115_P1
+/-- info: 'TwinPPACerts.y2_om115_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om115_P1
+/-- info: 'TwinPPACerts.mlab_om115_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om115_P1
+/-- info: 'TwinPPACerts.arg_om115_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om115_P1
+/-- info: 'TwinPPACerts.sep_om115_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om115_P1
+/-- info: 'TwinPPACerts.n_om60_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om60_P1
+/-- info: 'TwinPPACerts.out_om60_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om60_P1
+/-- info: 'TwinPPACerts.mem_om60_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om60_P1
+/-- info: 'TwinPPACerts.range_om60_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om60_P1
+/-- info: 'TwinPPACerts.cl0_om60_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om60_P1
+/-- info: 'TwinPPACerts.cl1_om60_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om60_P1
+/-- info: 'TwinPPACerts.cl2_om60_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om60_P1
+/-- info: 'TwinPPACerts.cl3_om60_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl3_om60_P1
+/-- info: 'TwinPPACerts.closed_om60_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om60_P1
+/-- info: 'TwinPPACerts.y1_om60_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om60_P1
+/-- info: 'TwinPPACerts.y2_om60_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om60_P1
+/-- info: 'TwinPPACerts.mlab_om60_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om60_P1
+/-- info: 'TwinPPACerts.arg_om60_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om60_P1
+/-- info: 'TwinPPACerts.sep_om60_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om60_P1
+/-- info: 'TwinPPACerts.n_om191_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.n_om191_P1
+/-- info: 'TwinPPACerts.out_om191_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.out_om191_P1
+/-- info: 'TwinPPACerts.mem_om191_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mem_om191_P1
+/-- info: 'TwinPPACerts.range_om191_P1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPACerts.range_om191_P1
+/-- info: 'TwinPPACerts.cl0_om191_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl0_om191_P1
+/-- info: 'TwinPPACerts.cl1_om191_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl1_om191_P1
+/-- info: 'TwinPPACerts.cl2_om191_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl2_om191_P1
+/-- info: 'TwinPPACerts.cl3_om191_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.cl3_om191_P1
+/-- info: 'TwinPPACerts.closed_om191_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.closed_om191_P1
+/-- info: 'TwinPPACerts.y1_om191_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y1_om191_P1
+/-- info: 'TwinPPACerts.y2_om191_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.y2_om191_P1
+/-- info: 'TwinPPACerts.mlab_om191_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.mlab_om191_P1
+/-- info: 'TwinPPACerts.arg_om191_P1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPACerts.arg_om191_P1
+/-- info: 'TwinPPACerts.sep_om191_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPACerts.sep_om191_P1
