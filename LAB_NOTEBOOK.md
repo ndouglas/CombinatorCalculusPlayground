@@ -11571,3 +11571,25 @@ separation stands; `stage425_pairs16w40_4m.out`).
   (consistent with its route separation).
 - Build: TwinPP.lean < 1 s; TwinPPCerts.lean 17 s; B1–B8 18–32 s each; B9 (K = 3) 228 s; B10 (K = 3) 430 s; the certificate chain 890 s in all, 8.0 GB peak (memguard 12 GB). Full `lake build` green; full suite 1,111 passed, 48 skipped (18 min 24 s, 3.5 GB peak). 519 new pins in `Audit.lean`.
 - Not done: C73 at scale; the 28 undecided N = 16 instances in the kernel; Proposition T; C73^H; NN. Notes §125.
+
+## 2026-12-16 — Stage 533 (docs, R70): C73 at scale — PP on 97.7 % of the N ≤ 10 census, 2,607 Ω instances separated for the first time; purity plus sterility, PS′, Proposition F; 669 open Ω instances
+
+- Recon `docs/rta97-r70-recon-2026-12-15.md`; code `probes/prototypes/stage533/`, outputs `lefford_out/` (untracked);
+  lefford `~/ccp/s533` (30 × 2.4 GB `poolguard.Pool`), laptop under `memguard.sh`. Nothing new in Lean.
+- Worklist completion (Stage 527 depth-K truncation + y-rule), K ≤ 3; a pass needs `pp.py` and the `TwinPP` mirror
+  (`stage532_ppcert.check`) to agree [checked in Python, kernel-faithful; counts reproduced by reviewer].
+- **N ≤ 10 full census: 74,354 / 76,096 (97.7 %)**; samples N = 11–13: 17,196 / 18,000; **und16 28 / 28**; H-accepted
+  controls 0 / 1,911 (pure root on every closed one). Unresolved items are all C61-route separated (R66). The unresolved
+  counts are time-capped, load-dependent upper bounds: 4 / 6 re-run by the reviewer close at K = 1 (review m2).
+- **Ω (3,476): 2,773 PP, 2,607 first time**; with R67 / R68 and Stage 530 (t₃ × P1–P4, missed by the first
+  cross-reference, review m1) **2,807 separated, 669 open**. Rescue 0 / 60 at K = 2, 3 M transitions — all stopped at
+  the 900 s wall clock (time-capped). 28 instances (7 certified N = 15 C61 failures outside Ω) never examined (n3).
+- Task 2 [paper, R70, reviewed once]: (F1)–(F3); PP pass = no pure term in L(root) + sterility (94,349 / 94,351);
+  **PS′** (Pure × Pure in place of R₀; PS is not cheaper, R₀ ≈ R — m3) held on 845 / 845 [checked in Python,
+  reviewer]; **Proposition F** covers the frozen 51–59 % with no product and also `S y (S τ¹)` (n1).
+- NN for R54's T / U / V (so P1–P4) [paper + checked in Python, bounded, |X| ≤ 11]; reviewer's Θ / Ω_k check 194,045
+  instances none nested (pair A / pair B); NN beyond T / U / V open (n2).
+- Review (0 blocking, 3 major, 7 minor, 2 nits; all applied, report §5): m1 t₃; m2 wall-clock caps; m3 PS′; n1–n7, nits.
+  Reviewer's `mychk.py`, scripts and outputs in `probes/prototypes/stage533/review_r70/` (untracked).
+- Not done: kernel batch emitter (Stage 535); conveyor-envelope abstraction (Stage 534); the 28 N = 15 instances;
+  full N = 11. No new conjecture registered. No joinable pair; RTA #97 open. Notes §126.
