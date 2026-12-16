@@ -11694,3 +11694,33 @@ separation stands; `stage425_pairs16w40_4m.out`).
   `hcN_oneY`, `sepB_*` (C61 form); a non-vacuous toy certificate (`toy_one`, `toy_H1`) and its two rejected mutants;
   "C74's counterexample [kernel]"; the C74 control is the trivial case; contexts may have several holes. Missing: a
   real H-rejected twin instance with a non-vacuous one-sided certificate.
+
+## 2026-12-16 — Stage 538 (docs, R73): Lemma B and Lemma L₀; the 17 C74-failure census terms certified twin-free; start-term non-vacuous certificates; C76
+
+- Recon `docs/rta97-r73-recon-2026-12-16.md`; code and outputs `probes/prototypes/stage538/` (untracked); lefford
+  `~/ccp/s538` (`poolguard.Pool`, `ulimit -v`), laptop under `memguard.sh`. Nothing new in Lean.
+- **Lemma B** [paper, R73, reviewed once; checked in Python]: τ unapplied in some reduct ⇔ some reduct matches the
+  finite pattern Π(τ) (an unapplied element of Pre*(τ), or a redex S a b c with b c ∈ Pre*(τ)); Pre* finite since S
+  never erases; 1–5 redex shapes S _ (S A′) B′ for P1–P4. The non-trivial half of (b) tested by the reviewer:
+  63,587 checks, 0 mismatches (the submitted mechanical evidence was half tautological, n2).
+- **Lemma L₀ / Corollary B1** [paper, R73, reviewed once; checked in Python]: reductions of C[τ²] = images of the
+  two-rule system S-rule + y a → A₂ a (B₂ a) on C[y]; TF_s is the y-rule-free half of H_s; Proposition F* in two lines.
+- **Task 1** [checked in Python, 2 checkers, reproduced by reviewer]: new engine `tac` (small-exact truncation);
+  136 one-sided certificates for the 17 C74-failure terms × P1–P4 × H₁ / H₂, all vacuous — the 16 frozen contexts
+  are twin-free, all 68 items non-joinable by Theorem A* (kernel after the Stage 539 pin). C74^TF on them untested
+  (the "artefacts" claim restricted, n1).
+- **Task 2 (a)**: 118 + 5 certificates in which τ_s has a run state, 52 on H-rejected, twin-free, y-active contexts —
+  but non-vacuous **only at the start term**: the pure filling has one redex, headed by τ_s, consumed at step 1 (m1).
+  Not the real non-vacuous instance of Stage 537's Next; that stays open.
+- **C76** [conjecture]: TF_s ⇒ H_s for H-rejected C (⇒ C75). No counterexample: 17,732 H-rejected TF-proved test
+  instances; hunt over all 23,088 contexts `X y` (X of 9–11 leaves): 116 H_s violations, all X-made (weak evidence).
+- The 8 no-completion instances: small-exact and Pre*-protected completions do not close or leak (K = 1 forgets the
+  head of S a (S A′)); still deferred elimination only.
+- **Task 3**: N = 12 / 13 uniform samples, H₁ ∨ H₂ by exhaustion on 618 / 495, almost all trivial (n3); one-sided
+  certificates on 148 / 150 sampled items, 81 of them doubly capped.
+- Review (0 blocking, 1 major, 4 minor, 8 nits; all applied, report §9). Reviewer's scripts and outputs in
+  `probes/prototypes/stage538/review_r73/` (untracked).
+- Process: two uncapped g++ compiles and early ssh reads, attached ssh launch again, soft `tac` caps, `retry2` run
+  added to the log (n4). Lefford and laptop clean.
+- Next: Stage 539 pins; a real non-vacuous instance; Lemma B in Lean; C76 via R_y (head-aware abstraction). No
+  joinable pair; RTA #97 open. Notes §131.
