@@ -11616,3 +11616,29 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Process: stated lefford maximum 80.1 GB, foreground jobs not placed in time — possible budget overrun recorded (n1).
 - Not done: kernel emitter (Stage 535, M-labelling or Pure fixpoint); C74 at scale (Stage 536); the 8 PP-resistant and
   42 dense instances. No joinable pair; RTA #97 open. Notes §127.
+
+## 2026-12-16 — Stage 535 (Lean): product-free PP certificates — Lemma M, the pure fixpoint, Proposition A in the kernel; 254 of the 647 Stage 534 certificates pinned
+
+- `Universality/TwinPPA.lean` (hand-written): `pure_free_of_Mlabel` (Lemma M), `pure_free_of_fix` (pure state-set
+  fixpoint), `pairOK_of_argFree` / `pairOK_of_argFree₂` (Proposition A, A₁ / A₂), `not_joinable_of_argFree`, Boolean
+  forms `not_joinable_of_mlab`, `not_joinable_of_fix`, `not_joinable_of_tab`; finite facts `pureVals_eq`,
+  `M_row1_row4`, `M_rows_eq_row1`, `mv_sides`. All [kernel], axioms ⊆ [propext, Quot.sound]. Proposition A needs no
+  "no transition into state 1" hypothesis (the root = 1 corner is excluded by pure-freeness, since X₁ is pure).
+- Emitter `probes/stage535_acert.py` + fixture + test; `TwinPPACerts.lean` (114 C61 terms, controls) and
+  `TwinPPACerts1–34.lean`: **254 instances** — all 28 never-examined, 30 of the 44 all-four instances, 196 Ω
+  instances smallest first; 443,954 transitions, 7.40 M redex matches.
+- Kernel cost was the whole problem. The Stage 528 / 532 checks (`closedOKG` scans out-groups per redex match) cost
+  38 s / 6.4 GB on a 1,783-transition certificate; 3,000+ transitions approached the 10 GB guard. Micro-benchmarks:
+  ≈ 35 µs per kernel loop iteration, ≈ 8 µs per list-walk step, `==` on `Nat` ≈ 2× `Nat.beq`, and the kernel caches
+  whnf of closed subterms (a repeated constant lookup is free). A first lookup table that decoded targets
+  arithmetically (`tget1`) was *slower*: its results are unevaluated `v - 1` terms, so later lookups miss the cache.
+  What worked: targets as literal lists (`tlit`, chunks of 16), redex matches enumerated from literal adjacency lists
+  proved equal to the table rows in one pass (`outOK`), the closure split by first argument state — 8.5 s / 1.5 GB on
+  the same certificate. Data defs `noncomputable` (no IR compilation of multi-MB literals).
+- Build: 34 files in 2 import chains, **1,518 s / 1,636 s wall (two builds), peak 7.25 / 7.33 GB**; ≈ 6.4 ms per transition,
+  ≈ 0.34 ms per redex match + 3.1 ms per transition. Skipped for cost: 14 all-four instances (≈ 0.56–14.7 M matches).
+- Friction: the axiom pins caught a `Classical.choice` leak from an `omega` call (inside an `rintro` branch of
+  `mem_rowPairs`); isolated omega goals were clean — replaced by `Nat.le_sub_of_add_le`. `have ho := adj_of_outOK h`
+  auto-instantiated the implicit binders of the `AdjOK` Prop; needed an explicit `fun ha => …`. `by_cases` on a `Nat`
+  comparison replaced by `cases` on the `Nat.blt` Boolean.
+- Not reviewed. No joinable pair; RTA #97 open. Notes §128.
