@@ -120,6 +120,7 @@ import CombinatorCalculusPlayground.Universality.TwinPPCertsB7
 import CombinatorCalculusPlayground.Universality.TwinPPCertsB8
 import CombinatorCalculusPlayground.Universality.TwinPPCertsB9
 import CombinatorCalculusPlayground.Universality.TwinPPCertsB10
+import CombinatorCalculusPlayground.Universality.TwinPPA
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -6630,3 +6631,51 @@ theorem Stage530.t3_link : TwinInvDeferCerts.t3 = TwinInvCerts.t3 := rfl
 #guard_msgs in #print axioms TwinPPCerts.pp_b10_P4
 /-- info: 'TwinPPCerts.sep_b10_P4' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinPPCerts.sep_b10_P4
+
+-- ## Stage 535: Lemma M and Proposition A in the kernel (`Universality/TwinPPA.lean`): product-free PP certificates
+/-- info: 'TwinPPA.of_allFrom' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPA.of_allFrom
+/-- info: 'TwinPPA.mv_toY' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPA.mv_toY
+/-- info: 'TwinPPA.mv_of_runs' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPA.mv_of_runs
+/-- info: 'TwinPPA.mlabel_of_mlabOK' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPA.mlabel_of_mlabOK
+/-- info: 'TwinPPA.pureClosed' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPA.pureClosed
+/-- info: 'TwinPPA.mv_lt_of_runs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPA.mv_lt_of_runs
+/-- info: 'TwinPPA.macc_of_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPA.macc_of_pure
+/-- info: 'TwinPPA.pure_free_of_Mlabel' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPA.pure_free_of_Mlabel
+/-- info: 'TwinPPA.not_mlabel_of_runs' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPA.not_mlabel_of_runs
+/-- info: 'TwinPPA.pure_mem_fix' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPA.pure_mem_fix
+/-- info: 'TwinPPA.pure_free_of_fix' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPA.pure_free_of_fix
+/-- info: 'TwinPPA.pswap' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPA.pswap
+/-- info: 'TwinPPA.claimA' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPA.claimA
+/-- info: 'TwinPPA.pairOK_of_argFree' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPA.pairOK_of_argFree
+/-- info: 'TwinPPA.pairOK_of_argFree₂' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPPA.pairOK_of_argFree₂
+/-- info: 'TwinPPA.argFree_of_argFreeOK' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPA.argFree_of_argFreeOK
+/-- info: 'TwinPPA.not_joinable_of_argFree' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPA.not_joinable_of_argFree
+/-- info: 'TwinPPA.not_joinable_of_mlab' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPA.not_joinable_of_mlab
+/-- info: 'TwinPPA.not_joinable_of_fix' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPPA.not_joinable_of_fix
+/-- info: 'TwinPPA.pureVals_eq' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPA.pureVals_eq
+/-- info: 'TwinPPA.M_row1_row4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPA.M_row1_row4
+/-- info: 'TwinPPA.M_rows_eq_row1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPA.M_rows_eq_row1
+/-- info: 'TwinPPA.mv_sides' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPPA.mv_sides
