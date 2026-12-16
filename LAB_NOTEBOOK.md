@@ -11724,3 +11724,19 @@ separation stands; `stage425_pairs16w40_4m.out`).
   added to the log (n4). Lefford and laptop clean.
 - Next: Stage 539 pins; a real non-vacuous instance; Lemma B in Lean; C76 via R_y (head-aware abstraction). No
   joinable pair; RTA #97 open. Notes §131.
+
+
+## 2026-12-16 — Stage 539 (Lean): Lemma B, Pre*, L₀, Corollary B1, Proposition F* in the kernel; R73's one-sided certificates pinned
+
+- `Universality/TwinLemmaB.lean` (hand-written) [kernel]: Pre* finite (S never erases; `pre_finite`); `pre1` / `preStar`
+  with a checked closure, |P(τ)| = 1, 3, 1, 4, 2, 5, 1, 2 at the P1–P4 sides, all `S A′ B′`. **Lemma B** (a), (b) and
+  the combined form, without needing τ normal; Term form, `h1_iff_pi` (H₁ ⇔ the pure filling never reaches Π(τ¹)),
+  `h1_iff_piB` (a decidable pattern at the sides). **Lemma L₀** (exact, Tm and Term forms); **Corollary B1** (exact;
+  non-nesting form); TF ⇔ Π-avoidance; H₁ ⇒ TF₁; **Proposition F\*** (frozen + TF₁ ⇒ H₁). Control `ctl_lemmaB_b`.
+  Not formalised: variant (b′); the y-free Π form of B1 (nit a's τ² c case).
+- `TwinLemmaBCerts1–5.lean` (generated, `probes/stage539_onesided.py`, fixture, test): **116 one-sided separations**
+  [kernel] — 64 of the 68 Task 1 items (vacuous; 15 of the 16 frozen contexts plus the 17th separated at all four
+  pairs, `ftK_sep4`) and all 52 R73 §4 headline instances (non-vacuous only at the start term). Left out: the four items of
+  `S y (S (S S) S (S (S S)) S S)` (35,700 transitions, 6.4 M matches each). Controls `ctl_arg` / `ctl_drop` rejected.
+- Cost: certificate files 3.2 min (chained imports, one at a time), full build 49 s incremental; 1,501 Audit pins.
+- Not reviewed. No joinable pair; RTA #97 open. Notes §132.
