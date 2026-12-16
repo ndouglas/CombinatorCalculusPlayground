@@ -11684,9 +11684,13 @@ separation stands; `stage425_pairs16w40_4m.out`).
   `mv_sub_applied`, `macc_of_pure`. P1–P4 sides: `lemmaPStar_sides`. Control `ctl_Haccepted` (`y S S`).
 - **Theorem A\*** [kernel] (`theoremAStar`, `theoremAStar₂`): H₁ ⇒ not joinable; no hypothesis on the other side, no
   non-nesting, no distinctness — none was needed.
-- **C74 counterexample** [kernel] (`c74_not_argFree`, `c74_argFreeOK`, `c74_argFreeT`, `c74_rejected`, `c74_P1234`):
+- **C74's counterexample** [kernel] (`c74_not_argFree`, `c74_argFreeOK`, `c74_argFreeT`, `c74_rejected`, `c74_P1234`):
   every automaton with (M) on `S (S (S τ¹) (S τ²)) y` violates A₁ and A₂; H-rejected for any sides of M value 4.
 - **One-sided certificates** [kernel] (`oneOK`, `h1_of_oneOK`, `not_joinable_of_oneOK` / `₂`; control
   `c74_oneOK_false`): 10 instances pinned (fc-regenerated, as R72's `hcert.py`; 3 also pinned in Stage 535, 7 new),
   all vacuous (the forbidden side has no run). Kernel control: the C74 subterm automaton is rejected (`ctl74_*`).
-- Cost: ≈ 4 s added Lean; full build green. Not reviewed. No joinable pair; RTA #97 open. Notes §130.
+- Cost: ≈ 4 s added Lean; full build green. No joinable pair; RTA #97 open. Notes §130.
+- Review (0 B, 0 m, 3 n, 3 nits; all applied): kernel vacuity lemmas `vac_*`; per-instance `hcN`, `ctx_hcN`,
+  `hcN_oneY`, `sepB_*` (C61 form); a non-vacuous toy certificate (`toy_one`, `toy_H1`) and its two rejected mutants;
+  "C74's counterexample [kernel]"; the C74 control is the trivial case; contexts may have several holes. Missing: a
+  real H-rejected twin instance with a non-vacuous one-sided certificate.

@@ -5,11 +5,14 @@
 -- the table (`out_*`), (M) for the pure filling (`mem_*`), (C) (`closed_*`), no run state of `τ^s` in argument position
 -- (`arg_*`) or at the root (`root_*`) —, `TwinPStar.oneOK` (`one_*`), and the separation `sep_*` by
 -- `TwinPStar.not_joinable_of_oneOK` (H₁) / `…₂` (H₂): Theorem A* with the certificate for H_s. No y-rule, no
--- M-labelling, no pair table. The certificates are **vacuous** (`τ^s` has no run state at all): they certify that
--- `τ^s` never occurs in a reduct of `C[τ^{3-s}]` (R72 review n1).
+-- M-labelling, no pair table. Each instance also has its `Tm` (`hcN`), the tie `ctx_*` to `C45.back`, the one-`Y` check
+-- (`*_oneY`) and the separation in the C61 form (`sepB_*`). The certificates are **vacuous** (`vac_*`: `τ^s` has no run
+-- state at all, [kernel]): they certify that `τ^s` never occurs in a reduct of `C[τ^{3-s}]` (R72 review n1).
 -- Control (`ctl74_*`): the C74 context `S (S (S τ¹) (S τ²)) y` at P1 — the subterm automaton of its normal pure filling
 -- `C[τ²]` passes the table, (M) and (C), but `τ¹` is an argument, so the one-sided check is false (as
--- `TwinPStar.c74_oneOK_false` proves for every table).
+-- `TwinPStar.c74_oneOK_false` proves for every table) — the trivial case, H₁ false at the empty reduction.
+-- Control (`toy_*`): a non-vacuous toy certificate (`y S S`, τ¹ = `S S` has a run, only applied) passes and proves H₁;
+-- its two mutants (τ¹'s state in argument position; the root a run state of τ¹) are rejected by the check.
 -- Data: fixture `probes/stage537_onesided_fixture.json`.
 import CombinatorCalculusPlayground.Universality.TwinPStar
 
@@ -27,7 +30,14 @@ open TwinElim.Lit
 
 -- ### `hc1` at P2, H2
 /-- `hc1` = `S (S (S S)) (S S) (S y (S (S (S S)) (S (S S)) (S S)))` (17 leaves). Pinned at P2 in Stage 535 as `om121_P2` (Lemma M + Proposition A). -/
+def hc1 : Tm := .app (.app (.app (.S) (.app (.S) (.app (.S) (.S)))) (.app (.S) (.S))) (.app (.app (.S) (.c true)) (.app (.app (.app (.S) (.app (.S) (.app (.S) (.S)))) (.app (.S) (.app (.S) (.S)))) (.app (.S) (.S))))
+
 def C0_hc1 : GT Nat := a (a (a s (a s (a s s))) (a s s)) (a (a s y0) (a (a (a s (a s (a s s))) (a s (a s s))) (a s s)))
+
+theorem ctx_hc1 : TwinEQ.toCtx C0_hc1 = C45.back hc1 := by decide
+
+/-- `hc1` is a one-`Y` (one-hole) term [kernel]. -/
+theorem hc1_oneY : TwinGK.oneYP hc1 = true := by decide +kernel
 
 /-- `hc1` is H-rejected [kernel]. -/
 theorem hc1_rej : CertAut.Hacc (TwinEQ.toCtx C0_hc1) = false := by decide +kernel
@@ -76,6 +86,10 @@ theorem arg_hc1_P2_H2 : TwinPPA.argFreeT 21 (TwinPPA.tlit T2_hc1_P2_H2) (ofT twi
 /-- the root is not a run state of `twinP2₂` [kernel]. -/
 theorem root_hc1_P2_H2 : (TwinPPA.runsT (TwinPPA.tlit T2_hc1_P2_H2) (ofT twinP2₂)).contains 2 = false := by decide +kernel
 
+/-- **vacuity** [kernel]: `twinP2₂` has no run state at all in this automaton, so the certificate shows that `twinP2₂`
+never occurs in a reduct of the pure filling (R72 review n1). -/
+theorem vac_hc1_P2_H2 : TwinPPA.runsT (TwinPPA.tlit T2_hc1_P2_H2) (ofT twinP2₂) = [] := by decide +kernel
+
 /-- the one-sided check [kernel]. -/
 theorem one_hc1_P2_H2 : TwinPStar.oneOK 21 T2_hc1_P2_H2 (at2 [] O_hc1_P2_H2) 2 C0_hc1 twinP2₂ twinP2₁ = true :=
   TwinPStar.oneOK_intro out_hc1_P2_H2 mem_hc1_P2_H2 closed_hc1_P2_H2 arg_hc1_P2_H2 root_hc1_P2_H2
@@ -85,9 +99,21 @@ fillings are not joinable. -/
 theorem sep_hc1_P2_H2 : ¬ Joinable (fill (TwinEQ.toCtx C0_hc1) twinP2₁) (fill (TwinEQ.toCtx C0_hc1) twinP2₂) :=
   TwinPStar.not_joinable_of_oneOK₂ TwinPStar.pside_all.2.2.2.1 TwinPStar.pside_all.2.2.1.1 hc1_rej n_hc1_P2_H2 one_hc1_P2_H2
 
+/-- the separation in the Stage 535 / C61 form, on `C45.back hc1` [kernel]. -/
+theorem sepB_hc1_P2_H2 : ¬ Joinable (fill (C45.back hc1) twinP2₁) (fill (C45.back hc1) twinP2₂) := by
+  rw [← ctx_hc1]
+  exact sep_hc1_P2_H2
+
 -- ### `hc2` at P1, H1
 /-- `hc2` = `S (S (S S)) (S y) (S (S S) (S S) (S (S S) (S S)))` (16 leaves). Pinned at P1 in Stage 535 as `om131_P1` (Lemma M + Proposition A). -/
+def hc2 : Tm := .app (.app (.app (.S) (.app (.S) (.app (.S) (.S)))) (.app (.S) (.c true))) (.app (.app (.app (.S) (.app (.S) (.S))) (.app (.S) (.S))) (.app (.app (.S) (.app (.S) (.S))) (.app (.S) (.S))))
+
 def C0_hc2 : GT Nat := a (a (a s (a s (a s s))) (a s y0)) (a (a (a s (a s s)) (a s s)) (a (a s (a s s)) (a s s)))
+
+theorem ctx_hc2 : TwinEQ.toCtx C0_hc2 = C45.back hc2 := by decide
+
+/-- `hc2` is a one-`Y` (one-hole) term [kernel]. -/
+theorem hc2_oneY : TwinGK.oneYP hc2 = true := by decide +kernel
 
 /-- `hc2` is H-rejected [kernel]. -/
 theorem hc2_rej : CertAut.Hacc (TwinEQ.toCtx C0_hc2) = false := by decide +kernel
@@ -139,6 +165,10 @@ theorem arg_hc2_P1_H1 : TwinPPA.argFreeT 24 (TwinPPA.tlit T2_hc2_P1_H1) (ofT twi
 /-- the root is not a run state of `twin₁` [kernel]. -/
 theorem root_hc2_P1_H1 : (TwinPPA.runsT (TwinPPA.tlit T2_hc2_P1_H1) (ofT twin₁)).contains 2 = false := by decide +kernel
 
+/-- **vacuity** [kernel]: `twin₁` has no run state at all in this automaton, so the certificate shows that `twin₁`
+never occurs in a reduct of the pure filling (R72 review n1). -/
+theorem vac_hc2_P1_H1 : TwinPPA.runsT (TwinPPA.tlit T2_hc2_P1_H1) (ofT twin₁) = [] := by decide +kernel
+
 /-- the one-sided check [kernel]. -/
 theorem one_hc2_P1_H1 : TwinPStar.oneOK 24 T2_hc2_P1_H1 (at2 [] O_hc2_P1_H1) 2 C0_hc2 twin₁ twin₂ = true :=
   TwinPStar.oneOK_intro out_hc2_P1_H1 mem_hc2_P1_H1 closed_hc2_P1_H1 arg_hc2_P1_H1 root_hc2_P1_H1
@@ -148,9 +178,21 @@ fillings are not joinable. -/
 theorem sep_hc2_P1_H1 : ¬ Joinable (fill (TwinEQ.toCtx C0_hc2) twin₁) (fill (TwinEQ.toCtx C0_hc2) twin₂) :=
   TwinPStar.not_joinable_of_oneOK TwinPStar.pside_all.1 TwinPStar.pside_all.2.1.1 hc2_rej n_hc2_P1_H1 one_hc2_P1_H1
 
+/-- the separation in the Stage 535 / C61 form, on `C45.back hc2` [kernel]. -/
+theorem sepB_hc2_P1_H1 : ¬ Joinable (fill (C45.back hc2) twin₁) (fill (C45.back hc2) twin₂) := by
+  rw [← ctx_hc2]
+  exact sep_hc2_P1_H1
+
 -- ### `hc3` at P4, H1
 /-- `hc3` = `S (S (S (S S S (S y)))) (S S) (S (S S) (S S))` (15 leaves). Pinned at P4 in Stage 535 as `nv6_P4` (Lemma M + Proposition A). -/
+def hc3 : Tm := .app (.app (.app (.S) (.app (.S) (.app (.S) (.app (.app (.app (.S) (.S)) (.S)) (.app (.S) (.c true)))))) (.app (.S) (.S))) (.app (.app (.S) (.app (.S) (.S))) (.app (.S) (.S)))
+
 def C0_hc3 : GT Nat := a (a (a s (a s (a s (a (a (a s s) s) (a s y0))))) (a s s)) (a (a s (a s s)) (a s s))
+
+theorem ctx_hc3 : TwinEQ.toCtx C0_hc3 = C45.back hc3 := by decide
+
+/-- `hc3` is a one-`Y` (one-hole) term [kernel]. -/
+theorem hc3_oneY : TwinGK.oneYP hc3 = true := by decide +kernel
 
 /-- `hc3` is H-rejected [kernel]. -/
 theorem hc3_rej : CertAut.Hacc (TwinEQ.toCtx C0_hc3) = false := by decide +kernel
@@ -206,6 +248,10 @@ theorem arg_hc3_P4_H1 : TwinPPA.argFreeT 28 (TwinPPA.tlit T2_hc3_P4_H1) (ofT twi
 /-- the root is not a run state of `twinP4₁` [kernel]. -/
 theorem root_hc3_P4_H1 : (TwinPPA.runsT (TwinPPA.tlit T2_hc3_P4_H1) (ofT twinP4₁)).contains 2 = false := by decide +kernel
 
+/-- **vacuity** [kernel]: `twinP4₁` has no run state at all in this automaton, so the certificate shows that `twinP4₁`
+never occurs in a reduct of the pure filling (R72 review n1). -/
+theorem vac_hc3_P4_H1 : TwinPPA.runsT (TwinPPA.tlit T2_hc3_P4_H1) (ofT twinP4₁) = [] := by decide +kernel
+
 /-- the one-sided check [kernel]. -/
 theorem one_hc3_P4_H1 : TwinPStar.oneOK 28 T2_hc3_P4_H1 (at2 [] O_hc3_P4_H1) 2 C0_hc3 twinP4₁ twinP4₂ = true :=
   TwinPStar.oneOK_intro out_hc3_P4_H1 mem_hc3_P4_H1 closed_hc3_P4_H1 arg_hc3_P4_H1 root_hc3_P4_H1
@@ -215,9 +261,21 @@ fillings are not joinable. -/
 theorem sep_hc3_P4_H1 : ¬ Joinable (fill (TwinEQ.toCtx C0_hc3) twinP4₁) (fill (TwinEQ.toCtx C0_hc3) twinP4₂) :=
   TwinPStar.not_joinable_of_oneOK TwinPStar.pside_all.2.2.2.2.2.2.1 TwinPStar.pside_all.2.2.2.2.2.2.2.1 hc3_rej n_hc3_P4_H1 one_hc3_P4_H1
 
+/-- the separation in the Stage 535 / C61 form, on `C45.back hc3` [kernel]. -/
+theorem sepB_hc3_P4_H1 : ¬ Joinable (fill (C45.back hc3) twinP4₁) (fill (C45.back hc3) twinP4₂) := by
+  rw [← ctx_hc3]
+  exact sep_hc3_P4_H1
+
 -- ### `hc4` at P4, H1
 /-- `hc4` = `S (S (S S S)) S (S S S) S S y` (12 leaves). Not pinned in Stage 535. -/
+def hc4 : Tm := .app (.app (.app (.app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.S)) (.S)))) (.S)) (.app (.app (.S) (.S)) (.S))) (.S)) (.S)) (.c true)
+
 def C0_hc4 : GT Nat := a (a (a (a (a (a s (a s (a (a s s) s))) s) (a (a s s) s)) s) s) y0
+
+theorem ctx_hc4 : TwinEQ.toCtx C0_hc4 = C45.back hc4 := by decide
+
+/-- `hc4` is a one-`Y` (one-hole) term [kernel]. -/
+theorem hc4_oneY : TwinGK.oneYP hc4 = true := by decide +kernel
 
 /-- `hc4` is H-rejected [kernel]. -/
 theorem hc4_rej : CertAut.Hacc (TwinEQ.toCtx C0_hc4) = false := by decide +kernel
@@ -266,6 +324,10 @@ theorem arg_hc4_P4_H1 : TwinPPA.argFreeT 21 (TwinPPA.tlit T2_hc4_P4_H1) (ofT twi
 /-- the root is not a run state of `twinP4₁` [kernel]. -/
 theorem root_hc4_P4_H1 : (TwinPPA.runsT (TwinPPA.tlit T2_hc4_P4_H1) (ofT twinP4₁)).contains 2 = false := by decide +kernel
 
+/-- **vacuity** [kernel]: `twinP4₁` has no run state at all in this automaton, so the certificate shows that `twinP4₁`
+never occurs in a reduct of the pure filling (R72 review n1). -/
+theorem vac_hc4_P4_H1 : TwinPPA.runsT (TwinPPA.tlit T2_hc4_P4_H1) (ofT twinP4₁) = [] := by decide +kernel
+
 /-- the one-sided check [kernel]. -/
 theorem one_hc4_P4_H1 : TwinPStar.oneOK 21 T2_hc4_P4_H1 (at2 [] O_hc4_P4_H1) 2 C0_hc4 twinP4₁ twinP4₂ = true :=
   TwinPStar.oneOK_intro out_hc4_P4_H1 mem_hc4_P4_H1 closed_hc4_P4_H1 arg_hc4_P4_H1 root_hc4_P4_H1
@@ -275,9 +337,21 @@ fillings are not joinable. -/
 theorem sep_hc4_P4_H1 : ¬ Joinable (fill (TwinEQ.toCtx C0_hc4) twinP4₁) (fill (TwinEQ.toCtx C0_hc4) twinP4₂) :=
   TwinPStar.not_joinable_of_oneOK TwinPStar.pside_all.2.2.2.2.2.2.1 TwinPStar.pside_all.2.2.2.2.2.2.2.1 hc4_rej n_hc4_P4_H1 one_hc4_P4_H1
 
+/-- the separation in the Stage 535 / C61 form, on `C45.back hc4` [kernel]. -/
+theorem sepB_hc4_P4_H1 : ¬ Joinable (fill (C45.back hc4) twinP4₁) (fill (C45.back hc4) twinP4₂) := by
+  rw [← ctx_hc4]
+  exact sep_hc4_P4_H1
+
 -- ### `hc5` at P3, H2
 /-- `hc5` = `S (S (S (S (S (S (S S) (S S) y)))))` (11 leaves). Not pinned in Stage 535. -/
+def hc5 : Tm := .app (.S) (.app (.S) (.app (.S) (.app (.S) (.app (.S) (.app (.app (.app (.S) (.app (.S) (.S))) (.app (.S) (.S))) (.c true))))))
+
 def C0_hc5 : GT Nat := a s (a s (a s (a s (a s (a (a (a s (a s s)) (a s s)) y0)))))
+
+theorem ctx_hc5 : TwinEQ.toCtx C0_hc5 = C45.back hc5 := by decide
+
+/-- `hc5` is a one-`Y` (one-hole) term [kernel]. -/
+theorem hc5_oneY : TwinGK.oneYP hc5 = true := by decide +kernel
 
 /-- `hc5` is H-rejected [kernel]. -/
 theorem hc5_rej : CertAut.Hacc (TwinEQ.toCtx C0_hc5) = false := by decide +kernel
@@ -318,6 +392,10 @@ theorem arg_hc5_P3_H2 : TwinPPA.argFreeT 13 (TwinPPA.tlit T2_hc5_P3_H2) (ofT twi
 /-- the root is not a run state of `twinP3₂` [kernel]. -/
 theorem root_hc5_P3_H2 : (TwinPPA.runsT (TwinPPA.tlit T2_hc5_P3_H2) (ofT twinP3₂)).contains 2 = false := by decide +kernel
 
+/-- **vacuity** [kernel]: `twinP3₂` has no run state at all in this automaton, so the certificate shows that `twinP3₂`
+never occurs in a reduct of the pure filling (R72 review n1). -/
+theorem vac_hc5_P3_H2 : TwinPPA.runsT (TwinPPA.tlit T2_hc5_P3_H2) (ofT twinP3₂) = [] := by decide +kernel
+
 /-- the one-sided check [kernel]. -/
 theorem one_hc5_P3_H2 : TwinPStar.oneOK 13 T2_hc5_P3_H2 (at2 [] O_hc5_P3_H2) 2 C0_hc5 twinP3₂ twinP3₁ = true :=
   TwinPStar.oneOK_intro out_hc5_P3_H2 mem_hc5_P3_H2 closed_hc5_P3_H2 arg_hc5_P3_H2 root_hc5_P3_H2
@@ -327,9 +405,21 @@ fillings are not joinable. -/
 theorem sep_hc5_P3_H2 : ¬ Joinable (fill (TwinEQ.toCtx C0_hc5) twinP3₁) (fill (TwinEQ.toCtx C0_hc5) twinP3₂) :=
   TwinPStar.not_joinable_of_oneOK₂ TwinPStar.pside_all.2.2.2.2.2.1 TwinPStar.pside_all.2.2.2.2.1.1 hc5_rej n_hc5_P3_H2 one_hc5_P3_H2
 
+/-- the separation in the Stage 535 / C61 form, on `C45.back hc5` [kernel]. -/
+theorem sepB_hc5_P3_H2 : ¬ Joinable (fill (C45.back hc5) twinP3₁) (fill (C45.back hc5) twinP3₂) := by
+  rw [← ctx_hc5]
+  exact sep_hc5_P3_H2
+
 -- ### `hc6` at P3, H1
 /-- `hc6` = `S (S S S) (S S) (S (S S S)) S y` (12 leaves). Not pinned in Stage 535. -/
+def hc6 : Tm := .app (.app (.app (.app (.app (.S) (.app (.app (.S) (.S)) (.S))) (.app (.S) (.S))) (.app (.S) (.app (.app (.S) (.S)) (.S)))) (.S)) (.c true)
+
 def C0_hc6 : GT Nat := a (a (a (a (a s (a (a s s) s)) (a s s)) (a s (a (a s s) s))) s) y0
+
+theorem ctx_hc6 : TwinEQ.toCtx C0_hc6 = C45.back hc6 := by decide
+
+/-- `hc6` is a one-`Y` (one-hole) term [kernel]. -/
+theorem hc6_oneY : TwinGK.oneYP hc6 = true := by decide +kernel
 
 /-- `hc6` is H-rejected [kernel]. -/
 theorem hc6_rej : CertAut.Hacc (TwinEQ.toCtx C0_hc6) = false := by decide +kernel
@@ -380,6 +470,10 @@ theorem arg_hc6_P3_H1 : TwinPPA.argFreeT 23 (TwinPPA.tlit T2_hc6_P3_H1) (ofT twi
 /-- the root is not a run state of `twinP3₁` [kernel]. -/
 theorem root_hc6_P3_H1 : (TwinPPA.runsT (TwinPPA.tlit T2_hc6_P3_H1) (ofT twinP3₁)).contains 2 = false := by decide +kernel
 
+/-- **vacuity** [kernel]: `twinP3₁` has no run state at all in this automaton, so the certificate shows that `twinP3₁`
+never occurs in a reduct of the pure filling (R72 review n1). -/
+theorem vac_hc6_P3_H1 : TwinPPA.runsT (TwinPPA.tlit T2_hc6_P3_H1) (ofT twinP3₁) = [] := by decide +kernel
+
 /-- the one-sided check [kernel]. -/
 theorem one_hc6_P3_H1 : TwinPStar.oneOK 23 T2_hc6_P3_H1 (at2 [] O_hc6_P3_H1) 2 C0_hc6 twinP3₁ twinP3₂ = true :=
   TwinPStar.oneOK_intro out_hc6_P3_H1 mem_hc6_P3_H1 closed_hc6_P3_H1 arg_hc6_P3_H1 root_hc6_P3_H1
@@ -389,9 +483,21 @@ fillings are not joinable. -/
 theorem sep_hc6_P3_H1 : ¬ Joinable (fill (TwinEQ.toCtx C0_hc6) twinP3₁) (fill (TwinEQ.toCtx C0_hc6) twinP3₂) :=
   TwinPStar.not_joinable_of_oneOK TwinPStar.pside_all.2.2.2.2.1 TwinPStar.pside_all.2.2.2.2.2.1.1 hc6_rej n_hc6_P3_H1 one_hc6_P3_H1
 
+/-- the separation in the Stage 535 / C61 form, on `C45.back hc6` [kernel]. -/
+theorem sepB_hc6_P3_H1 : ¬ Joinable (fill (C45.back hc6) twinP3₁) (fill (C45.back hc6) twinP3₂) := by
+  rw [← ctx_hc6]
+  exact sep_hc6_P3_H1
+
 -- ### `hc7` at P3, H2
 /-- `hc7` = `S (S S (S S S (S (S S)) y)) S` (11 leaves). Not pinned in Stage 535. -/
+def hc7 : Tm := .app (.app (.S) (.app (.app (.S) (.S)) (.app (.app (.app (.app (.S) (.S)) (.S)) (.app (.S) (.app (.S) (.S)))) (.c true)))) (.S)
+
 def C0_hc7 : GT Nat := a (a s (a (a s s) (a (a (a (a s s) s) (a s (a s s))) y0))) s
+
+theorem ctx_hc7 : TwinEQ.toCtx C0_hc7 = C45.back hc7 := by decide
+
+/-- `hc7` is a one-`Y` (one-hole) term [kernel]. -/
+theorem hc7_oneY : TwinGK.oneYP hc7 = true := by decide +kernel
 
 /-- `hc7` is H-rejected [kernel]. -/
 theorem hc7_rej : CertAut.Hacc (TwinEQ.toCtx C0_hc7) = false := by decide +kernel
@@ -437,6 +543,10 @@ theorem arg_hc7_P3_H2 : TwinPPA.argFreeT 18 (TwinPPA.tlit T2_hc7_P3_H2) (ofT twi
 /-- the root is not a run state of `twinP3₂` [kernel]. -/
 theorem root_hc7_P3_H2 : (TwinPPA.runsT (TwinPPA.tlit T2_hc7_P3_H2) (ofT twinP3₂)).contains 2 = false := by decide +kernel
 
+/-- **vacuity** [kernel]: `twinP3₂` has no run state at all in this automaton, so the certificate shows that `twinP3₂`
+never occurs in a reduct of the pure filling (R72 review n1). -/
+theorem vac_hc7_P3_H2 : TwinPPA.runsT (TwinPPA.tlit T2_hc7_P3_H2) (ofT twinP3₂) = [] := by decide +kernel
+
 /-- the one-sided check [kernel]. -/
 theorem one_hc7_P3_H2 : TwinPStar.oneOK 18 T2_hc7_P3_H2 (at2 [] O_hc7_P3_H2) 2 C0_hc7 twinP3₂ twinP3₁ = true :=
   TwinPStar.oneOK_intro out_hc7_P3_H2 mem_hc7_P3_H2 closed_hc7_P3_H2 arg_hc7_P3_H2 root_hc7_P3_H2
@@ -446,9 +556,21 @@ fillings are not joinable. -/
 theorem sep_hc7_P3_H2 : ¬ Joinable (fill (TwinEQ.toCtx C0_hc7) twinP3₁) (fill (TwinEQ.toCtx C0_hc7) twinP3₂) :=
   TwinPStar.not_joinable_of_oneOK₂ TwinPStar.pside_all.2.2.2.2.2.1 TwinPStar.pside_all.2.2.2.2.1.1 hc7_rej n_hc7_P3_H2 one_hc7_P3_H2
 
+/-- the separation in the Stage 535 / C61 form, on `C45.back hc7` [kernel]. -/
+theorem sepB_hc7_P3_H2 : ¬ Joinable (fill (C45.back hc7) twinP3₁) (fill (C45.back hc7) twinP3₂) := by
+  rw [← ctx_hc7]
+  exact sep_hc7_P3_H2
+
 -- ### `hc8` at P1, H1
 /-- `hc8` = `S S S S S (S (S S S) S y (S S))` (13 leaves). Not pinned in Stage 535. -/
+def hc8 : Tm := .app (.app (.app (.app (.app (.S) (.S)) (.S)) (.S)) (.S)) (.app (.app (.app (.app (.S) (.app (.app (.S) (.S)) (.S))) (.S)) (.c true)) (.app (.S) (.S)))
+
 def C0_hc8 : GT Nat := a (a (a (a (a s s) s) s) s) (a (a (a (a s (a (a s s) s)) s) y0) (a s s))
+
+theorem ctx_hc8 : TwinEQ.toCtx C0_hc8 = C45.back hc8 := by decide
+
+/-- `hc8` is a one-`Y` (one-hole) term [kernel]. -/
+theorem hc8_oneY : TwinGK.oneYP hc8 = true := by decide +kernel
 
 /-- `hc8` is H-rejected [kernel]. -/
 theorem hc8_rej : CertAut.Hacc (TwinEQ.toCtx C0_hc8) = false := by decide +kernel
@@ -496,6 +618,10 @@ theorem arg_hc8_P1_H1 : TwinPPA.argFreeT 20 (TwinPPA.tlit T2_hc8_P1_H1) (ofT twi
 /-- the root is not a run state of `twin₁` [kernel]. -/
 theorem root_hc8_P1_H1 : (TwinPPA.runsT (TwinPPA.tlit T2_hc8_P1_H1) (ofT twin₁)).contains 2 = false := by decide +kernel
 
+/-- **vacuity** [kernel]: `twin₁` has no run state at all in this automaton, so the certificate shows that `twin₁`
+never occurs in a reduct of the pure filling (R72 review n1). -/
+theorem vac_hc8_P1_H1 : TwinPPA.runsT (TwinPPA.tlit T2_hc8_P1_H1) (ofT twin₁) = [] := by decide +kernel
+
 /-- the one-sided check [kernel]. -/
 theorem one_hc8_P1_H1 : TwinPStar.oneOK 20 T2_hc8_P1_H1 (at2 [] O_hc8_P1_H1) 2 C0_hc8 twin₁ twin₂ = true :=
   TwinPStar.oneOK_intro out_hc8_P1_H1 mem_hc8_P1_H1 closed_hc8_P1_H1 arg_hc8_P1_H1 root_hc8_P1_H1
@@ -505,9 +631,21 @@ fillings are not joinable. -/
 theorem sep_hc8_P1_H1 : ¬ Joinable (fill (TwinEQ.toCtx C0_hc8) twin₁) (fill (TwinEQ.toCtx C0_hc8) twin₂) :=
   TwinPStar.not_joinable_of_oneOK TwinPStar.pside_all.1 TwinPStar.pside_all.2.1.1 hc8_rej n_hc8_P1_H1 one_hc8_P1_H1
 
+/-- the separation in the Stage 535 / C61 form, on `C45.back hc8` [kernel]. -/
+theorem sepB_hc8_P1_H1 : ¬ Joinable (fill (C45.back hc8) twin₁) (fill (C45.back hc8) twin₂) := by
+  rw [← ctx_hc8]
+  exact sep_hc8_P1_H1
+
 -- ### `hc9` at P2, H2
 /-- `hc9` = `S S (S S (S S) (S (S S S)) y)` (11 leaves). Not pinned in Stage 535. -/
+def hc9 : Tm := .app (.app (.S) (.S)) (.app (.app (.app (.app (.S) (.S)) (.app (.S) (.S))) (.app (.S) (.app (.app (.S) (.S)) (.S)))) (.c true))
+
 def C0_hc9 : GT Nat := a (a s s) (a (a (a (a s s) (a s s)) (a s (a (a s s) s))) y0)
+
+theorem ctx_hc9 : TwinEQ.toCtx C0_hc9 = C45.back hc9 := by decide
+
+/-- `hc9` is a one-`Y` (one-hole) term [kernel]. -/
+theorem hc9_oneY : TwinGK.oneYP hc9 = true := by decide +kernel
 
 /-- `hc9` is H-rejected [kernel]. -/
 theorem hc9_rej : CertAut.Hacc (TwinEQ.toCtx C0_hc9) = false := by decide +kernel
@@ -559,6 +697,10 @@ theorem arg_hc9_P2_H2 : TwinPPA.argFreeT 24 (TwinPPA.tlit T2_hc9_P2_H2) (ofT twi
 /-- the root is not a run state of `twinP2₂` [kernel]. -/
 theorem root_hc9_P2_H2 : (TwinPPA.runsT (TwinPPA.tlit T2_hc9_P2_H2) (ofT twinP2₂)).contains 2 = false := by decide +kernel
 
+/-- **vacuity** [kernel]: `twinP2₂` has no run state at all in this automaton, so the certificate shows that `twinP2₂`
+never occurs in a reduct of the pure filling (R72 review n1). -/
+theorem vac_hc9_P2_H2 : TwinPPA.runsT (TwinPPA.tlit T2_hc9_P2_H2) (ofT twinP2₂) = [] := by decide +kernel
+
 /-- the one-sided check [kernel]. -/
 theorem one_hc9_P2_H2 : TwinPStar.oneOK 24 T2_hc9_P2_H2 (at2 [] O_hc9_P2_H2) 2 C0_hc9 twinP2₂ twinP2₁ = true :=
   TwinPStar.oneOK_intro out_hc9_P2_H2 mem_hc9_P2_H2 closed_hc9_P2_H2 arg_hc9_P2_H2 root_hc9_P2_H2
@@ -568,9 +710,21 @@ fillings are not joinable. -/
 theorem sep_hc9_P2_H2 : ¬ Joinable (fill (TwinEQ.toCtx C0_hc9) twinP2₁) (fill (TwinEQ.toCtx C0_hc9) twinP2₂) :=
   TwinPStar.not_joinable_of_oneOK₂ TwinPStar.pside_all.2.2.2.1 TwinPStar.pside_all.2.2.1.1 hc9_rej n_hc9_P2_H2 one_hc9_P2_H2
 
+/-- the separation in the Stage 535 / C61 form, on `C45.back hc9` [kernel]. -/
+theorem sepB_hc9_P2_H2 : ¬ Joinable (fill (C45.back hc9) twinP2₁) (fill (C45.back hc9) twinP2₂) := by
+  rw [← ctx_hc9]
+  exact sep_hc9_P2_H2
+
 -- ### `hc10` at P1, H1
 /-- `hc10` = `S (S S S) (S S (S S)) S (S y)` (11 leaves). Not pinned in Stage 535. -/
+def hc10 : Tm := .app (.app (.app (.app (.S) (.app (.app (.S) (.S)) (.S))) (.app (.app (.S) (.S)) (.app (.S) (.S)))) (.S)) (.app (.S) (.c true))
+
 def C0_hc10 : GT Nat := a (a (a (a s (a (a s s) s)) (a (a s s) (a s s))) s) (a s y0)
+
+theorem ctx_hc10 : TwinEQ.toCtx C0_hc10 = C45.back hc10 := by decide
+
+/-- `hc10` is a one-`Y` (one-hole) term [kernel]. -/
+theorem hc10_oneY : TwinGK.oneYP hc10 = true := by decide +kernel
 
 /-- `hc10` is H-rejected [kernel]. -/
 theorem hc10_rej : CertAut.Hacc (TwinEQ.toCtx C0_hc10) = false := by decide +kernel
@@ -622,6 +776,10 @@ theorem arg_hc10_P1_H1 : TwinPPA.argFreeT 24 (TwinPPA.tlit T2_hc10_P1_H1) (ofT t
 /-- the root is not a run state of `twin₁` [kernel]. -/
 theorem root_hc10_P1_H1 : (TwinPPA.runsT (TwinPPA.tlit T2_hc10_P1_H1) (ofT twin₁)).contains 2 = false := by decide +kernel
 
+/-- **vacuity** [kernel]: `twin₁` has no run state at all in this automaton, so the certificate shows that `twin₁`
+never occurs in a reduct of the pure filling (R72 review n1). -/
+theorem vac_hc10_P1_H1 : TwinPPA.runsT (TwinPPA.tlit T2_hc10_P1_H1) (ofT twin₁) = [] := by decide +kernel
+
 /-- the one-sided check [kernel]. -/
 theorem one_hc10_P1_H1 : TwinPStar.oneOK 24 T2_hc10_P1_H1 (at2 [] O_hc10_P1_H1) 2 C0_hc10 twin₁ twin₂ = true :=
   TwinPStar.oneOK_intro out_hc10_P1_H1 mem_hc10_P1_H1 closed_hc10_P1_H1 arg_hc10_P1_H1 root_hc10_P1_H1
@@ -630,6 +788,11 @@ theorem one_hc10_P1_H1 : TwinPStar.oneOK 24 T2_hc10_P1_H1 (at2 [] O_hc10_P1_H1) 
 fillings are not joinable. -/
 theorem sep_hc10_P1_H1 : ¬ Joinable (fill (TwinEQ.toCtx C0_hc10) twin₁) (fill (TwinEQ.toCtx C0_hc10) twin₂) :=
   TwinPStar.not_joinable_of_oneOK TwinPStar.pside_all.1 TwinPStar.pside_all.2.1.1 hc10_rej n_hc10_P1_H1 one_hc10_P1_H1
+
+/-- the separation in the Stage 535 / C61 form, on `C45.back hc10` [kernel]. -/
+theorem sepB_hc10_P1_H1 : ¬ Joinable (fill (C45.back hc10) twin₁) (fill (C45.back hc10) twin₂) := by
+  rw [← ctx_hc10]
+  exact sep_hc10_P1_H1
 
 -- ## Control: the C74 context at P1
 
@@ -661,9 +824,10 @@ noncomputable def T2_ctl74 : List (List (List (List Nat))) := [
 noncomputable def O_ctl74 : List (List (List (Nat × Nat))) := [
   [[(0, 2), (2, 3), (4, 5), (6, 12), (7, 8), (8, 9), (10, 11), (14, 15), (16, 17)], [], [(0, 6), (6, 10)], [(0, 4)], [], [(6, 7)], [], [], [], [(15, 16)], [], [(13, 14)], [(0, 13)], [], [], [], [], [(14, 18)], []]]
 
-/-- **the one-sided check rejects a certificate with `τ¹` in argument position** [kernel]: the subterm
-automaton of the C74 filling `C[twin₂]` passes the table, (M) and (C), but a run state of `twin₁` is an
-argument, so `oneOK` is false. -/
+/-- **the trivial rejection** [kernel]: the subterm automaton of the C74 filling `C[twin₂]` passes the
+table, (M) and (C), but a run state of `twin₁` is an argument, so `oneOK` is false. On this context `twin₁`
+is an argument of the term itself (H₁ is false at the empty reduction), so no certificate could pass; the
+check-level rejections are the toy mutants `toy_mut`, `toy_root` below. -/
 theorem ctl74_checks : TwinPPA.outOK 19 T2_ctl74 (at2 [] O_ctl74) = true ∧
     (TwinPPA.runsT (TwinPPA.tlit T2_ctl74) (sub (ofT twin₂) (toY C0_ctl74))).contains 18 = true ∧
     TwinPPA.closedT (TwinPPA.tlit T2_ctl74) (at2 [] O_ctl74) (List.range 19) = true ∧ TwinPPA.argFreeT 19 (TwinPPA.tlit T2_ctl74) (ofT twin₁) = false ∧
@@ -672,5 +836,36 @@ theorem ctl74_checks : TwinPPA.outOK 19 T2_ctl74 (at2 [] O_ctl74) = true ∧
 /-- the same rejection, from the generic `TwinPStar.c74_oneOK_false` [kernel]. -/
 theorem ctl74_generic : TwinPStar.oneOK 19 T2_ctl74 (at2 [] O_ctl74) 18 C0_ctl74 twin₁ twin₂ = false :=
   (TwinPStar.c74_oneOK_false TwinPStar.pside_all.1.1 TwinPStar.pside_all.2.1.1 (by decide)).1
+
+-- ## Control: a non-vacuous one-sided certificate (toy; Stage 537 review n1)
+
+/-- the toy context `y S S` (τ² = `S`, τ¹ = `S S`; pure filling `S S S`). -/
+def toyC : GT Nat := .app (.app (.c 0) .S) .S
+
+/-- states 0 = `S`, 2 = `S S`, 3 = `S S S`; transitions (0, 0, 2), (2, 0, 3); root 3. -/
+def toyT : List (List (List (List Nat))) := [[[[2]]], [], [[[3]]], []]
+
+def toyO : List (List (List (Nat × Nat))) := [[[(0, 2)], [], [(0, 3)], []]]
+
+/-- τ¹ = `S S` **has** a run (state 2): the certificate is not vacuous [kernel]. -/
+theorem toy_runs : TwinPPA.runsT (TwinPPA.tlit toyT) (ofT (.app .S .S)) = [2] := by decide +kernel
+
+/-- the one-sided check passes: state 2 is never an argument and not the root [kernel]. -/
+theorem toy_one : TwinPStar.oneOK 4 toyT (at2 [] toyO) 3 toyC (.app .S .S) .S = true := by decide +kernel
+
+/-- **an applied-only presence certified** [kernel]: no reduct of `S S S` has `S S` unapplied. -/
+theorem toy_H1 : TwinPStar.H₁ toyC (.app .S .S) .S :=
+  TwinPStar.h1_of_oneOK (by decide) .S toy_one
+
+/-- mutant: transition (0, 2, 3) added, putting the run state 2 of τ¹ in argument position — rejected by the
+check [kernel]. -/
+def toyT' : List (List (List (List Nat))) := [[[[2], [], [3]]], [], [[[3]]], []]
+
+def toyO' : List (List (List (Nat × Nat))) := [[[(0, 2), (2, 3)], [], [(0, 3)], []]]
+
+theorem toy_mut : TwinPStar.oneOK 4 toyT' (at2 [] toyO') 3 toyC (.app .S .S) .S = false := by decide +kernel
+
+/-- mutant: the root is a run state of τ¹ (filling and context chosen so that (M) holds) — rejected [kernel]. -/
+theorem toy_root : TwinPStar.oneOK 4 toyT (at2 [] toyO) 2 (.c 0) (.app .S .S) (.app .S .S) = false := by decide +kernel
 
 end TwinPStarCerts

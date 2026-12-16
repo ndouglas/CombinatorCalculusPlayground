@@ -137,3 +137,17 @@ def test_separation_theorems_emitted():
         n1, n2 = A.PAIR_TWINS[c['pair']]
         assert 'theorem sep_%s_%s_%s : ¬ Joinable (fill (TwinEQ.toCtx C0_%s) %s) (fill (TwinEQ.toCtx C0_%s) %s)' % (
             c['name'], c['pair'], c['side'], c['name'], n1, c['name'], n2) in text
+
+
+def test_vacuity_ties_and_toy_emitted():
+    text = ''.join(O.build(FX).values())
+    for c in CERTS:
+        nm, tag = c['name'], '%s_%s_%s' % (c['name'], c['pair'], c['side'])
+        _, _, _, nb = O.sides_of(c['pair'], c['side'])
+        assert 'theorem vac_%s : TwinPPA.runsT (TwinPPA.tlit T2_%s) (ofT %s) = [] := by decide +kernel' % (tag, tag, nb) in text
+        assert 'theorem ctx_%s : TwinEQ.toCtx C0_%s = C45.back %s := by decide' % (nm, nm, nm) in text
+        assert 'theorem %s_oneY : TwinGK.oneYP %s = true := by decide +kernel' % (nm, nm) in text
+        assert 'theorem sepB_%s : ¬ Joinable (fill (C45.back %s)' % (tag, nm) in text
+        assert R5.show(R5.parse(c['term'])).count('y') == 1
+    for name in ('toy_runs', 'toy_one', 'toy_H1', 'toy_mut', 'toy_root'):
+        assert 'theorem %s ' % name in text
