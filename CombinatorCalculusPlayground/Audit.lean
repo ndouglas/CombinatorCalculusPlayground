@@ -164,6 +164,7 @@ import CombinatorCalculusPlayground.Universality.TwinLemmaBCerts2
 import CombinatorCalculusPlayground.Universality.TwinLemmaBCerts3
 import CombinatorCalculusPlayground.Universality.TwinLemmaBCerts4
 import CombinatorCalculusPlayground.Universality.TwinLemmaBCerts5
+import CombinatorCalculusPlayground.Universality.TwinPropN
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -17175,3 +17176,134 @@ theorem Stage530.t3_link : TwinInvDeferCerts.t3 = TwinInvCerts.t3 := rfl
 #guard_msgs in #print axioms TwinLemmaBCerts.ctl_arg_rejected
 /-- info: 'TwinLemmaBCerts.ctl_drop_rejected' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinLemmaBCerts.ctl_drop_rejected
+-- ## Stage 541: Proposition N, Corollaries N1 / N2, Lemma T, Proposition L (`Universality/TwinPropN.lean`)
+/-- info: 'TwinPropN.hasY_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropN.hasY_app
+/-- info: 'TwinPropN.gsub_trans' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropN.gsub_trans
+/-- info: 'TwinPropN.hasY_of_gsub' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropN.hasY_of_gsub
+/-- info: 'TwinPropN.lc_gsub' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropN.lc_gsub
+/-- info: 'TwinPropN.targ_node' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropN.targ_node
+/-- info: 'TwinPropN.targ_of_gsub_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropN.targ_of_gsub_app
+/-- info: 'TwinPropN.gsub_step' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropN.gsub_step
+/-- info: 'TwinPropN.stepsY_trans' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropN.stepsY_trans
+/-- info: 'TwinPropN.stepsY_single' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropN.stepsY_single
+/-- info: 'TwinPropN.stepsY_snoc' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropN.stepsY_snoc
+/-- info: 'TwinPropN.stepsY_congL' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropN.stepsY_congL
+/-- info: 'TwinPropN.stepsY_congR' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropN.stepsY_congR
+/-- info: 'TwinPropN.stepY_of_step' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropN.stepY_of_step
+/-- info: 'TwinPropN.stepsY_of_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropN.stepsY_of_steps
+/-- info: 'TwinPropN.step_of_stepY_free' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropN.step_of_stepY_free
+/-- info: 'TwinPropN.nb_app' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropN.nb_app
+/-- info: 'TwinPropN.nb_of_noY' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropN.nb_of_noY
+/-- info: 'TwinPropN.nb_of_gsub' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropN.nb_of_gsub
+/-- info: 'TwinPropN.nb_node' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropN.nb_node
+/-- info: 'TwinPropN.stepY_nb' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropN.stepY_nb
+/-- info: 'TwinPropN.stepsY_nb' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropN.stepsY_nb
+/-- info: 'TwinPropN.steps_of_stepsY_free' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropN.steps_of_stepsY_free
+/-- info: 'TwinPropN.src_gsub' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropN.src_gsub
+/-- info: 'TwinPropN.src_step' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropN.src_step
+/-- info: 'TwinPropN.stepY_freeSrc' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropN.stepY_freeSrc
+/-- info: 'TwinPropN.stepsY_freeSrc' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropN.stepsY_freeSrc
+/-- info: 'TwinPropN.propN' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropN.propN
+/-- info: 'TwinPropN.tf_iff_hy' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropN.tf_iff_hy
+/-- info: 'TwinPropN.corN1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropN.corN1
+/-- info: 'TwinPropN.toY_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropN.toY_app
+/-- info: 'TwinPropN.hasY_pure' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropN.hasY_pure
+/-- info: 'TwinPropN.nb_rs' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropN.nb_rs
+/-- info: 'TwinPropN.rsM_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropN.rsM_ok
+/-- info: 'TwinPropN.macc_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropN.macc_pure
+/-- info: 'TwinPropN.mv_rs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropN.mv_rs
+/-- info: 'TwinPropN.rs_rejected' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropN.rs_rejected
+/-- info: 'TwinPropN.notJoin_of_N' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropN.notJoin_of_N
+/-- info: 'TwinPropN.notJoin_rs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropN.notJoin_rs
+/-- info: 'TwinPropN.corN1_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropN.corN1_P1
+/-- info: 'TwinPropN.corN1_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropN.corN1_P2
+/-- info: 'TwinPropN.corN1_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropN.corN1_P3
+/-- info: 'TwinPropN.corN1_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropN.corN1_P4
+/-- info: 'TwinPropN.corN2_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropN.corN2_P1
+/-- info: 'TwinPropN.corN2_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropN.corN2_P2
+/-- info: 'TwinPropN.corN2_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropN.corN2_P3
+/-- info: 'TwinPropN.corN2_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropN.corN2_P4
+/-- info: 'TwinPropN.ctlY_normal' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropN.ctlY_normal
+/-- info: 'TwinPropN.ctl_propN' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropN.ctl_propN
+/-- info: 'TwinPropN.proj_refl' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropN.proj_refl
+/-- info: 'TwinPropN.proj_stepsY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropN.proj_stepsY
+/-- info: 'TwinPropN.proj_absorb' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropN.proj_absorb
+/-- info: 'TwinPropN.proj_step' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropN.proj_step
+/-- info: 'TwinPropN.proj_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropN.proj_steps
+/-- info: 'TwinPropN.lemmaT' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropN.lemmaT
+/-- info: 'TwinPropN.spl_of_isSAB' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropN.spl_of_isSAB
+/-- info: 'TwinPropN.spl_sub_yh' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropN.spl_sub_yh
+/-- info: 'TwinPropN.lc_sub_yh' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropN.lc_sub_yh
+/-- info: 'TwinPropN.steps_sub_of_stepsY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropN.steps_sub_of_stepsY
+/-- info: 'TwinPropN.proj_noHole' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropN.proj_noHole
+/-- info: 'TwinPropN.proj_occ' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropN.proj_occ
+/-- info: 'TwinPropN.targ_in_place' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropN.targ_in_place
+/-- info: 'TwinPropN.propL' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropN.propL
+/-- info: 'TwinPropN.condI_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropN.condI_sound
+/-- info: 'TwinPropN.condsOK_pairs' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropN.condsOK_pairs
+/-- info: 'TwinPropN.propL_sides' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropN.propL_sides

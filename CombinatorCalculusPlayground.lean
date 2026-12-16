@@ -193,3 +193,4 @@ import CombinatorCalculusPlayground.Universality.TwinLemmaBCerts2
 import CombinatorCalculusPlayground.Universality.TwinLemmaBCerts3
 import CombinatorCalculusPlayground.Universality.TwinLemmaBCerts4
 import CombinatorCalculusPlayground.Universality.TwinLemmaBCerts5
+import CombinatorCalculusPlayground.Universality.TwinPropN
