@@ -211,27 +211,31 @@ def pside(name):
     return 'TwinPStar.pside_all' + '.2' * i + ('.1' if i < 7 else '')
 
 
-def emit_cert(c):
+def emit_term(nm, term, note):
+    """the term block of an instance: `Tm`, context, `C45.back` tie, one-hole check, H-rejection."""
+    t = R5.parse(term)
+    return ['/-- `%s` = `%s` (%d leaves).%s -/' % (nm, term, R5.size(t), note),
+            'def %s : Tm := %s\n' % (nm, D.lean_dot(t)),
+            'def C0_%s : GT Nat := %s\n' % (nm, A.gt_lit(t)),
+            'theorem ctx_%s : TwinEQ.toCtx C0_%s = C45.back %s := by decide\n' % (nm, nm, nm),
+            '/-- `%s` is a one-`Y` (one-hole) term [kernel]. -/' % nm,
+            'theorem %s_oneY : TwinGK.oneYP %s = true := by decide +kernel\n' % (nm, nm),
+            '/-- `%s` is H-rejected [kernel]. -/' % nm,
+            'theorem %s_rej : CertAut.Hacc (TwinEQ.toCtx C0_%s) = false := by decide +kernel\n' % (nm, nm)]
+
+
+def emit_cert_body(c, label, runs=None):
+    """the certificate block: table, the five checks, `oneOK`, the separation (`sep_*`, `sepB_*`). `runs = None`: the
+    certificate is vacuous (`vac_*`: the forbidden side has no run state); otherwise `runs` is the forbidden side's run
+    state list (`runs_*`, a non-vacuous certificate)."""
     nm, p, s = c['name'], c['pair'], c['side']
     tag = '%s_%s_%s' % (nm, p, s)
-    t = R5.parse(c['term'])
     tf, tb, nf, nb = sides_of(p, s)
     n1, n2 = A.PAIR_TWINS[p]
     n = c['nstates']; T_ = '(TwinPPA.tlit T2_%s)' % tag; O_ = '(at2 [] O_%s)' % tag
-    pin = (' Pinned at %s in Stage 535 as `%s_%s` (Lemma M + Proposition A).' % (p, c['pinned535'], p)
-           if c['pinned535'] else ' Not pinned in Stage 535.')
-    L = ['-- ### `%s` at %s, %s' % (nm, p, s),
-         '/-- `%s` = `%s` (%d leaves).%s -/' % (nm, c['term'], R5.size(t), pin),
-         'def %s : Tm := %s\n' % (nm, D.lean_dot(t)),
-         'def C0_%s : GT Nat := %s\n' % (nm, A.gt_lit(t)),
-         'theorem ctx_%s : TwinEQ.toCtx C0_%s = C45.back %s := by decide\n' % (nm, nm, nm),
-         '/-- `%s` is a one-`Y` (one-hole) term [kernel]. -/' % nm,
-         'theorem %s_oneY : TwinGK.oneYP %s = true := by decide +kernel\n' % (nm, nm),
-         '/-- `%s` is H-rejected [kernel]. -/' % nm,
-         'theorem %s_rej : CertAut.Hacc (TwinEQ.toCtx C0_%s) = false := by decide +kernel\n' % (nm, nm)]
-    tl, T = A.emit_tab(tag, c, None, 'one-sided for %s: on `C[%s]`, forbids `%s`; fc mode %d, K = %d'
-                       % ({'H1': 'H₁', 'H2': 'H₂'}[s], nf, nb, c['mode'], c['K']))
-    L += tl
+    tl, T = A.emit_tab(tag, c, None, 'one-sided for %s: on `C[%s]`, forbids `%s`; %s'
+                       % ({'H1': 'H₁', 'H2': 'H₂'}[s], nf, nb, label))
+    L = list(tl)
     parts = A.close_parts(c, T)
     L += ['theorem n_%s : 2 ≤ %d := by decide\n' % (tag, n),
           '/-- the adjacency lists are the table rows, targets are states [kernel]. -/',
@@ -259,11 +263,17 @@ def emit_cert(c):
           'theorem arg_%s : TwinPPA.argFreeT %d %s (ofT %s) = true := by decide +kernel\n' % (tag, n, T_, nb),
           '/-- the root is not a run state of `%s` [kernel]. -/' % nb,
           'theorem root_%s : (TwinPPA.runsT %s (ofT %s)).contains %d = false := by decide +kernel\n'
-          % (tag, T_, nb, c['root']),
-          '/-- **vacuity** [kernel]: `%s` has no run state at all in this automaton, so the certificate shows that `%s`\n'
-          'never occurs in a reduct of the pure filling (R72 review n1). -/' % (nb, nb),
-          'theorem vac_%s : TwinPPA.runsT %s (ofT %s) = [] := by decide +kernel\n' % (tag, T_, nb),
-          '/-- the one-sided check [kernel]. -/',
+          % (tag, T_, nb, c['root'])]
+    if runs is None:
+        L += ['/-- **vacuity** [kernel]: `%s` has no run state at all in this automaton, so the certificate shows that `%s`\n'
+              'never occurs in a reduct of the pure filling (R72 review n1). -/' % (nb, nb),
+              'theorem vac_%s : TwinPPA.runsT %s (ofT %s) = [] := by decide +kernel\n' % (tag, T_, nb)]
+    else:
+        L += ['/-- **non-vacuous** [kernel]: `%s` has the run state(s) %s, never an argument and not the root. -/'
+              % (nb, ', '.join(map(str, runs))),
+              'theorem runs_%s : TwinPPA.runsT %s (ofT %s) = [%s] := by decide +kernel\n'
+              % (tag, T_, nb, ', '.join(map(str, runs)))]
+    L += ['/-- the one-sided check [kernel]. -/',
           'theorem one_%s : TwinPStar.oneOK %d T2_%s %s %d C0_%s %s %s = true :=' % (tag, n, tag, O_, c['root'], nm, nb, nf),
           '  TwinPStar.oneOK_intro out_%s mem_%s closed_%s arg_%s root_%s\n' % (tag, tag, tag, tag, tag),
           '/-- **`%s` is separated for %s by a one-sided certificate** [kernel] (%s + Theorem A*): the two twin\n'
@@ -276,6 +286,14 @@ def emit_cert(c):
           '  rw [← ctx_%s]' % nm,
           '  exact sep_%s\n' % tag]
     return L
+
+
+def emit_cert(c):
+    nm, p, s = c['name'], c['pair'], c['side']
+    pin = (' Pinned at %s in Stage 535 as `%s_%s` (Lemma M + Proposition A).' % (p, c['pinned535'], p)
+           if c['pinned535'] else ' Not pinned in Stage 535.')
+    return (['-- ### `%s` at %s, %s' % (nm, p, s)] + emit_term(nm, c['term'], pin)
+            + emit_cert_body(c, 'fc mode %d, K = %d' % (c['mode'], c['K'])))
 
 
 def emit_control():
