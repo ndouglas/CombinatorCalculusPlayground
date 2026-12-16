@@ -11741,3 +11741,35 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Cost: certificate files 3.2 min (chained imports, one at a time), full build 49 s incremental; 1,501 Audit pins.
 - Reviewed once (0 blocking, 0 major, 3 minor, 4 nits; all applied: labels, y-free B1 [paper], ft10 figures). No joinable pair;
   RTA #97 open. Notes §132.
+
+## 2026-12-16 — Stage 540 (docs, R74): Proposition N (C76 on right-spine contexts at P1–P4), Lemma T and Proposition L, C77; real non-vacuous certificates; ft10 cheaper
+
+- Recon `docs/rta97-r74-recon-2026-12-16.md`; code and outputs `probes/prototypes/stage540/` (untracked); lefford
+  `~/ccp/s540` (`xargs -P` over C++ `hunt540`, hard `ulimit -v` per launcher), laptop under `memguard.sh`. Nothing
+  new in Lean.
+- **Proposition N** [paper, R74, reviewed once; checked in Python]: if no node of C[y] applies y-material to y-free
+  material, R_y adds no y-free unapplied term; so at the P1–P4 pairs **TF_s ⇔ H_s on every right-spine context**
+  (Corollary N1, y-active class including all `X y`), and since every right-spine context is H-rejected,
+  **TF₁ ∨ TF₂ ⇒ not joinable** there (Corollary N2). Reviewer: 349,224 one-step checks and 31,144 inclusion cases,
+  0 failures; control without (N) fails 33,158 / 48,129.
+- **Lemma T + Proposition L** [paper, R74, reviewed once; checked in Python]: at P1–P4 the y-rule can only matter
+  inside a fired y-headed subterm of an inert reduct; head-first; F* is the case with no y-headed subterm.
+- **C77** [conjecture]: TF_s ⇒ H_s^y for every {S, y}-term at P1–P4 (⇒ C76). No counterexample in 1,001,839
+  H-rejected one-hole contexts (9–13 leaves), 246,246 one-hole contexts ≤ 11 leaves, 431,048 y-headed multi-hole
+  terms, 82,500 S S S y X [measured, capped: every H-rejected y-active R_y search capped].
+- Scope (review n1 / m1): N1, N2, C77 and the y-headed equivalence narrowed to P1–P4 (non-nesting and Prop L's side
+  conditions are known only there).
+- **Task 2** [checked in Python, 2 checkers; independent checker 51 / 51 + 3 / 3]: 51 certificates with τ_s in a
+  proper reduct of the pure filling, always applied; τ_s absent from the context in **49** (n2). Real non-vacuity
+  only in the **8 persistent** `S (S A_s) (S S S y) B_s` instances (11–41 reducts); the 40 created-once ones are
+  non-vacuous on exactly one reduct (consumed next step). Smallest at 11 leaves — the frozen contexts at 9–10 checked
+  separately by the reviewer (n3).
+- **ft10**: L = 8, K = 2 certificates at 1.92 M redex matches (was 6.42 M), ≈ 8 min kernel per item; not pinned.
+- Review (0 blocking, 0 major, 4 minor, 7 nits; all applied, report §6). Reviewer's scripts and outputs in
+  `probes/prototypes/stage540/review_r74/` (untracked).
+- Process (n4): attached launch ssh in run2 (third stage running), uncapped launching shells with 78 GB committed,
+  one laptop run without memguard, two overlaps, run8b python child unrecorded and left to time out, one timestamp
+  corrected. Lefford and laptop clean.
+- Next: pin the 8 persistent certificates and ft10; Proposition N in Lean (kernel C76 on right-spine contexts);
+  Lemma T / Prop L in Lean; C77's open core (typed (N)); general non-nesting. No joinable pair; RTA #97 open.
+  Notes §133.
