@@ -186,3 +186,4 @@ import CombinatorCalculusPlayground.Universality.TwinPPACerts32
 import CombinatorCalculusPlayground.Universality.TwinPPACerts33
 import CombinatorCalculusPlayground.Universality.TwinPPACerts34
 import CombinatorCalculusPlayground.Universality.TwinPStar
+import CombinatorCalculusPlayground.Universality.TwinPStarCerts

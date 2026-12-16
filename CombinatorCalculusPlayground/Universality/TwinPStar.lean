@@ -8,7 +8,8 @@
 --   40-state automaton `δM = toTrans 40 (fun a b => [M.d a b])` — `Closed` from `M_check` (`closed_δM`), `YRule` from
 --   `M_row1_row4` and "a pure term runs into its `mv`" (`runs_mv`, `yRule_δM`) —, the induction "every `y` applied ⇒
 --   same M value" (`mv_sub_applied`), and `TwinPPA.macc_of_pure`. Instances at the eight P1–P4 sides
---   (`lemmaPStar_sides`, via `TwinPPA.mv_sides`).
+--   (`lemmaPStar_sides`, via `TwinPPA.mv_sides`). Control: on the H-accepted context `y S S` the conclusion fails
+--   (`ctl_Haccepted`).
 -- * **Theorem A\*** (`theoremAStar`, `theoremAStar₂`): H₁ (no reduct of `fill C τ²` contains `τ¹` unapplied) + `C`
 --   H-rejected + `τ¹` K-free, normal, `mv τ¹ = 4` ⇒ the two fillings are not joinable. Symmetrically with H₂. No pair
 --   table, no Lemma J, no non-nesting, no distinctness, nothing about `τ²`.
@@ -307,6 +308,18 @@ theorem lemmaPStar_sides {C₀ : GT Nat} (hH : CertAut.Hacc (TwinEQ.toCtx C₀) 
   · exact lemmaPStar p₆.1 p₆.2.1 p₆.2.2 hH hs
   · exact lemmaPStar p₇.1 p₇.2.1 p₇.2.2 hH hs
   · exact lemmaPStar p₈.1 p₈.2.1 p₈.2.2 hH hs
+
+/-- the H-accepted context `y S S` (control). -/
+def ctlAcc : GT Nat := .app (.app (.c 0) .S) .S
+
+/-- **control: Lemma P* needs H-rejection** [kernel]: `y S S` is H-accepted (M value 4), and one S-step of
+`twin₁ S S` consumes `twin₁` — the reduct `A S (B S) S` (`twin₁ = S A B`) has no unapplied `twin₁`. -/
+theorem ctl_Haccepted : CertAut.Hacc (TwinEQ.toCtx ctlAcc) = true ∧
+    ∃ u, fill (TwinEQ.toCtx ctlAcc) twin₁ ⟶* u ∧ ¬ ArgOcc twin₁ u := by
+  refine ⟨by decide +kernel, _, .tail (.appL (.S_red _ _ _)) (.refl _), fun h => ?_⟩
+  have h' := argOccB_iff.mpr h
+  revert h'
+  decide +kernel
 
 -- ## 4. Theorem A*
 

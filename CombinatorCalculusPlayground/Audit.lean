@@ -156,6 +156,8 @@ import CombinatorCalculusPlayground.Universality.TwinPPACerts31
 import CombinatorCalculusPlayground.Universality.TwinPPACerts32
 import CombinatorCalculusPlayground.Universality.TwinPPACerts33
 import CombinatorCalculusPlayground.Universality.TwinPPACerts34
+import CombinatorCalculusPlayground.Universality.TwinPStar
+import CombinatorCalculusPlayground.Universality.TwinPStarCerts
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -13802,3 +13804,266 @@ theorem Stage530.t3_link : TwinInvDeferCerts.t3 = TwinInvCerts.t3 := rfl
 #guard_msgs in #print axioms TwinPPACerts.arg_om191_P1
 /-- info: 'TwinPPACerts.sep_om191_P1' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinPPACerts.sep_om191_P1
+
+-- ## Stage 537: Lemma P*, Theorem A*, the C74 counterexample, one-sided certificates (`Universality/TwinPStar.lean`)
+/-- info: 'TwinPStar.argInB_iff' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStar.argInB_iff
+/-- info: 'TwinPStar.argOccB_iff' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStar.argOccB_iff
+/-- info: 'TwinPStar.argIn_of_ofT' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPStar.argIn_of_ofT
+/-- info: 'TwinPStar.yArg_of_yArgB' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStar.yArg_of_yArgB
+/-- info: 'TwinPStar.yArgB_of_yArg' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStar.yArgB_of_yArg
+/-- info: 'TwinPStar.targIn_sub' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPStar.targIn_sub
+/-- info: 'TwinPStar.arg_state_of_runs' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPStar.arg_state_of_runs
+/-- info: 'TwinPStar.mv_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPStar.mv_lt
+/-- info: 'TwinPStar.mem_δM' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPStar.mem_δM
+/-- info: 'TwinPStar.noJ_ofT' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPStar.noJ_ofT
+/-- info: 'TwinPStar.noJ_toY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPStar.noJ_toY
+/-- info: 'TwinPStar.runs_mv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPStar.runs_mv
+/-- info: 'TwinPStar.mlabel_δM' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPStar.mlabel_δM
+/-- info: 'TwinPStar.closed_δM' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPStar.closed_δM
+/-- info: 'TwinPStar.row14' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPStar.row14
+/-- info: 'TwinPStar.yRule_δM' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPStar.yRule_δM
+/-- info: 'TwinPStar.mv_sub_applied' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPStar.mv_sub_applied
+/-- info: 'TwinPStar.lemmaPStar' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPStar.lemmaPStar
+/-- info: 'TwinPStar.sides_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStar.sides_ok
+/-- info: 'TwinPStar.pside_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPStar.pside_all
+/-- info: 'TwinPStar.lemmaPStar_sides' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPStar.lemmaPStar_sides
+/-- info: 'TwinPStar.ctl_Haccepted' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStar.ctl_Haccepted
+/-- info: 'TwinPStar.theoremAStar' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPStar.theoremAStar
+/-- info: 'TwinPStar.theoremAStar₂' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPStar.theoremAStar₂
+/-- info: 'TwinPStar.toY_lit' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPStar.toY_lit
+/-- info: 'TwinPStar.shape_not_argFree' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPStar.shape_not_argFree
+/-- info: 'TwinPStar.sub_c74' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPStar.sub_c74
+/-- info: 'TwinPStar.sub_y' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPStar.sub_y
+/-- info: 'TwinPStar.c74_not_argFree' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPStar.c74_not_argFree
+/-- info: 'TwinPStar.c74_argFreeOK' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPStar.c74_argFreeOK
+/-- info: 'TwinPStar.c74_argFreeT' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPStar.c74_argFreeT
+/-- info: 'TwinPStar.c74_rejected' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStar.c74_rejected
+/-- info: 'TwinPStar.c74_P1234' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPStar.c74_P1234
+/-- info: 'TwinPStar.oneOK_intro' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStar.oneOK_intro
+/-- info: 'TwinPStar.h1_of_oneOK' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPStar.h1_of_oneOK
+/-- info: 'TwinPStar.not_joinable_of_oneOK' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPStar.not_joinable_of_oneOK
+/-- info: 'TwinPStar.not_joinable_of_oneOK₂' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPStar.not_joinable_of_oneOK₂
+/-- info: 'TwinPStar.c74_oneOK_false' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPStar.c74_oneOK_false
+-- ## Stage 537: the one-sided instances (`Universality/TwinPStarCerts.lean`, generated by `probes/stage537_onesided.py`)
+/-- info: 'TwinPStarCerts.hc1_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.hc1_rej
+/-- info: 'TwinPStarCerts.n_hc1_P2_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPStarCerts.n_hc1_P2_H2
+/-- info: 'TwinPStarCerts.out_hc1_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.out_hc1_P2_H2
+/-- info: 'TwinPStarCerts.mem_hc1_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.mem_hc1_P2_H2
+/-- info: 'TwinPStarCerts.closed_hc1_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.closed_hc1_P2_H2
+/-- info: 'TwinPStarCerts.arg_hc1_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.arg_hc1_P2_H2
+/-- info: 'TwinPStarCerts.root_hc1_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.root_hc1_P2_H2
+/-- info: 'TwinPStarCerts.one_hc1_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.one_hc1_P2_H2
+/-- info: 'TwinPStarCerts.sep_hc1_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPStarCerts.sep_hc1_P2_H2
+/-- info: 'TwinPStarCerts.hc2_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.hc2_rej
+/-- info: 'TwinPStarCerts.n_hc2_P1_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPStarCerts.n_hc2_P1_H1
+/-- info: 'TwinPStarCerts.out_hc2_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.out_hc2_P1_H1
+/-- info: 'TwinPStarCerts.mem_hc2_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.mem_hc2_P1_H1
+/-- info: 'TwinPStarCerts.closed_hc2_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.closed_hc2_P1_H1
+/-- info: 'TwinPStarCerts.arg_hc2_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.arg_hc2_P1_H1
+/-- info: 'TwinPStarCerts.root_hc2_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.root_hc2_P1_H1
+/-- info: 'TwinPStarCerts.one_hc2_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.one_hc2_P1_H1
+/-- info: 'TwinPStarCerts.sep_hc2_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPStarCerts.sep_hc2_P1_H1
+/-- info: 'TwinPStarCerts.hc3_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.hc3_rej
+/-- info: 'TwinPStarCerts.n_hc3_P4_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPStarCerts.n_hc3_P4_H1
+/-- info: 'TwinPStarCerts.out_hc3_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.out_hc3_P4_H1
+/-- info: 'TwinPStarCerts.mem_hc3_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.mem_hc3_P4_H1
+/-- info: 'TwinPStarCerts.closed_hc3_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.closed_hc3_P4_H1
+/-- info: 'TwinPStarCerts.arg_hc3_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.arg_hc3_P4_H1
+/-- info: 'TwinPStarCerts.root_hc3_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.root_hc3_P4_H1
+/-- info: 'TwinPStarCerts.one_hc3_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.one_hc3_P4_H1
+/-- info: 'TwinPStarCerts.sep_hc3_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPStarCerts.sep_hc3_P4_H1
+/-- info: 'TwinPStarCerts.hc4_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.hc4_rej
+/-- info: 'TwinPStarCerts.n_hc4_P4_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPStarCerts.n_hc4_P4_H1
+/-- info: 'TwinPStarCerts.out_hc4_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.out_hc4_P4_H1
+/-- info: 'TwinPStarCerts.mem_hc4_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.mem_hc4_P4_H1
+/-- info: 'TwinPStarCerts.closed_hc4_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.closed_hc4_P4_H1
+/-- info: 'TwinPStarCerts.arg_hc4_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.arg_hc4_P4_H1
+/-- info: 'TwinPStarCerts.root_hc4_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.root_hc4_P4_H1
+/-- info: 'TwinPStarCerts.one_hc4_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.one_hc4_P4_H1
+/-- info: 'TwinPStarCerts.sep_hc4_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPStarCerts.sep_hc4_P4_H1
+/-- info: 'TwinPStarCerts.hc5_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.hc5_rej
+/-- info: 'TwinPStarCerts.n_hc5_P3_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPStarCerts.n_hc5_P3_H2
+/-- info: 'TwinPStarCerts.out_hc5_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.out_hc5_P3_H2
+/-- info: 'TwinPStarCerts.mem_hc5_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.mem_hc5_P3_H2
+/-- info: 'TwinPStarCerts.closed_hc5_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.closed_hc5_P3_H2
+/-- info: 'TwinPStarCerts.arg_hc5_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.arg_hc5_P3_H2
+/-- info: 'TwinPStarCerts.root_hc5_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.root_hc5_P3_H2
+/-- info: 'TwinPStarCerts.one_hc5_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.one_hc5_P3_H2
+/-- info: 'TwinPStarCerts.sep_hc5_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPStarCerts.sep_hc5_P3_H2
+/-- info: 'TwinPStarCerts.hc6_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.hc6_rej
+/-- info: 'TwinPStarCerts.n_hc6_P3_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPStarCerts.n_hc6_P3_H1
+/-- info: 'TwinPStarCerts.out_hc6_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.out_hc6_P3_H1
+/-- info: 'TwinPStarCerts.mem_hc6_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.mem_hc6_P3_H1
+/-- info: 'TwinPStarCerts.closed_hc6_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.closed_hc6_P3_H1
+/-- info: 'TwinPStarCerts.arg_hc6_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.arg_hc6_P3_H1
+/-- info: 'TwinPStarCerts.root_hc6_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.root_hc6_P3_H1
+/-- info: 'TwinPStarCerts.one_hc6_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.one_hc6_P3_H1
+/-- info: 'TwinPStarCerts.sep_hc6_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPStarCerts.sep_hc6_P3_H1
+/-- info: 'TwinPStarCerts.hc7_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.hc7_rej
+/-- info: 'TwinPStarCerts.n_hc7_P3_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPStarCerts.n_hc7_P3_H2
+/-- info: 'TwinPStarCerts.out_hc7_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.out_hc7_P3_H2
+/-- info: 'TwinPStarCerts.mem_hc7_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.mem_hc7_P3_H2
+/-- info: 'TwinPStarCerts.closed_hc7_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.closed_hc7_P3_H2
+/-- info: 'TwinPStarCerts.arg_hc7_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.arg_hc7_P3_H2
+/-- info: 'TwinPStarCerts.root_hc7_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.root_hc7_P3_H2
+/-- info: 'TwinPStarCerts.one_hc7_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.one_hc7_P3_H2
+/-- info: 'TwinPStarCerts.sep_hc7_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPStarCerts.sep_hc7_P3_H2
+/-- info: 'TwinPStarCerts.hc8_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.hc8_rej
+/-- info: 'TwinPStarCerts.n_hc8_P1_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPStarCerts.n_hc8_P1_H1
+/-- info: 'TwinPStarCerts.out_hc8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.out_hc8_P1_H1
+/-- info: 'TwinPStarCerts.mem_hc8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.mem_hc8_P1_H1
+/-- info: 'TwinPStarCerts.closed_hc8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.closed_hc8_P1_H1
+/-- info: 'TwinPStarCerts.arg_hc8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.arg_hc8_P1_H1
+/-- info: 'TwinPStarCerts.root_hc8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.root_hc8_P1_H1
+/-- info: 'TwinPStarCerts.one_hc8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.one_hc8_P1_H1
+/-- info: 'TwinPStarCerts.sep_hc8_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPStarCerts.sep_hc8_P1_H1
+/-- info: 'TwinPStarCerts.hc9_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.hc9_rej
+/-- info: 'TwinPStarCerts.n_hc9_P2_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPStarCerts.n_hc9_P2_H2
+/-- info: 'TwinPStarCerts.out_hc9_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.out_hc9_P2_H2
+/-- info: 'TwinPStarCerts.mem_hc9_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.mem_hc9_P2_H2
+/-- info: 'TwinPStarCerts.closed_hc9_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.closed_hc9_P2_H2
+/-- info: 'TwinPStarCerts.arg_hc9_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.arg_hc9_P2_H2
+/-- info: 'TwinPStarCerts.root_hc9_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.root_hc9_P2_H2
+/-- info: 'TwinPStarCerts.one_hc9_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.one_hc9_P2_H2
+/-- info: 'TwinPStarCerts.sep_hc9_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPStarCerts.sep_hc9_P2_H2
+/-- info: 'TwinPStarCerts.hc10_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.hc10_rej
+/-- info: 'TwinPStarCerts.n_hc10_P1_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPStarCerts.n_hc10_P1_H1
+/-- info: 'TwinPStarCerts.out_hc10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.out_hc10_P1_H1
+/-- info: 'TwinPStarCerts.mem_hc10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.mem_hc10_P1_H1
+/-- info: 'TwinPStarCerts.closed_hc10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.closed_hc10_P1_H1
+/-- info: 'TwinPStarCerts.arg_hc10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.arg_hc10_P1_H1
+/-- info: 'TwinPStarCerts.root_hc10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.root_hc10_P1_H1
+/-- info: 'TwinPStarCerts.one_hc10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.one_hc10_P1_H1
+/-- info: 'TwinPStarCerts.sep_hc10_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPStarCerts.sep_hc10_P1_H1
+/-- info: 'TwinPStarCerts.ctl74_checks' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPStarCerts.ctl74_checks
+/-- info: 'TwinPStarCerts.ctl74_generic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPStarCerts.ctl74_generic
