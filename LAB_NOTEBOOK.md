@@ -11593,3 +11593,26 @@ separation stands; `stage425_pairs16w40_4m.out`).
   Reviewer's `mychk.py`, scripts and outputs in `probes/prototypes/stage533/review_r70/` (untracked).
 - Not done: kernel batch emitter (Stage 535); conveyor-envelope abstraction (Stage 534); the 28 N = 15 instances;
   full N = 11. No new conjecture registered. No joinable pair; RTA #97 open. Notes §126.
+
+## 2026-12-16 — Stage 534 (docs, R71): the conveyor envelope reduced — PP for 619 of the 669 open Ω instances, the other 50 by deferred elimination; all 3,476 Ω instances separated; Lemma M, Proposition A, C74
+
+- Recon `docs/rta97-r71-recon-2026-12-16.md`; code `probes/prototypes/stage534/`, outputs and every certificate
+  `lefford_out/` (untracked); lefford `~/ccp/s534` (`poolguard.Pool`, 20–24 workers), laptop under `memguard.sh`.
+  Nothing new in Lean.
+- `fc` (compiled completion) reproduces Stage 533 exactly, ≈ 250–500× faster; M-labelled cut states + exact twin-side
+  states (modes 5 / 8) are the lever.
+- **Ω: PP for 619 / 669** [checked in Python, kernel-faithful, 2–3 checkers; reproduced by reviewer]; the other 50 by
+  deferred elimination only (8 instances / 3 terms with no closing completion up to 18.1 M transitions, 42 with only
+  unverified dense triage passes) — the envelope is reduced, not closed (review m1). **3,476 / 3,476 Ω separated.**
+- The 28 never-examined N = 15 instances: separated twice (PP + deferred elimination). C47 at P1–P4: no open instance
+  among the 883 certified C61 failures.
+- Lemma M and Proposition A [paper, R71, reviewed once]: purity free for M-labelled automata (358 / 2,773 Stage 533 Ω
+  passes are M-labelled, m3); (A₁) or (A₂) on every certificate measured, partly vacuously (n3). **C74** registered
+  [conjecture], ⇒ C73 for T / U / V only (m2).
+- N = 11 partial census: five contiguous shape windows, 34,485 PP of 37,484 items (n2).
+- Review (0 blocking, 3 major, 6 minor, 5 nits; all applied, report §8): reviewer's `rchk.py` accepts all 647 + 300
+  certificates; 176 / 176 β-records pass the Stage 530 checker; Prop A attack 0 / 177k. Reviewer's scripts and outputs
+  in `probes/prototypes/stage534/review_r71/` (untracked).
+- Process: stated lefford maximum 80.1 GB, foreground jobs not placed in time — possible budget overrun recorded (n1).
+- Not done: kernel emitter (Stage 535, M-labelling or Pure fixpoint); C74 at scale (Stage 536); the 8 PP-resistant and
+  42 dense instances. No joinable pair; RTA #97 open. Notes §127.
