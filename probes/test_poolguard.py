@@ -146,3 +146,24 @@ def test_stage416_classify_resets():
     H.classify(H.S)  # allocates nothing, so what is left is what its reset() failed to drop
     assert len(H.L) == H.BASE[0]
     assert H.APPD == {}
+
+
+class _ReentrantStderr:
+    """Stand-in for sys.stderr while the main thread is mid-write: any write is a reentrant call."""
+
+    def write(self, s):
+        raise RuntimeError("reentrant call inside <_io.BufferedWriter name='<stderr>'>")
+
+    def flush(self):
+        raise RuntimeError("reentrant call inside <_io.BufferedWriter name='<stderr>'>")
+
+
+def test_sigterm_handler_survives_reentrant_stderr(monkeypatch, capfd):
+    """The SIGTERM handler must still exit 143 (unwinding the pool) if it interrupts a stderr write."""
+    import poolguard
+
+    monkeypatch.setattr(sys, "stderr", _ReentrantStderr())
+    with pytest.raises(SystemExit) as exc:
+        poolguard._term(signal.SIGTERM, None)
+    assert exc.value.code == 143
+    assert "received SIGTERM" in capfd.readouterr().err

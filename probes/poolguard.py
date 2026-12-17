@@ -105,7 +105,9 @@ class _Guarded:
 
 
 def _term(signum, frame):
-    print(f"poolguard: parent {os.getpid()} received SIGTERM, terminating the pool", file=sys.stderr, flush=True)
+    # os.write, not print: the signal can land while the main thread is inside a sys.stderr write, and a buffered
+    # write from the handler then raises "reentrant call", skipping the SystemExit that tears the pool down.
+    os.write(2, f"poolguard: parent {os.getpid()} received SIGTERM, terminating the pool\n".encode())
     raise SystemExit(143)  # unwinds `with Pool(...)` so workers get terminated
 
 
