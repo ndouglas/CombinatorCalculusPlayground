@@ -22,6 +22,10 @@
 --   every element of `P(τ)` is `S X Y` (ii), then an `R_y`-reduct of `t` shows `τ` unapplied ⇔ an S-reduct does, or
 --   some S-reduct contains a y-headed subterm `U` with an `R_y`-reduct having `τ` as a right child. (i) and (ii) hold
 --   at the eight P1–P4 sides (`condsOK_pairs`, `TwinLemmaB.preStar_shape`).
+--   Proposition F* is the case with no y-headed subterm (`propFStar_L`).
+-- * **Non-vacuity witnesses** (`red1`, `follow`, `nvB`, `nv_of_nvB`, `not_gsub_of`): a Boolean check that a list of
+--   reduct-index paths leads from a term to pairwise distinct proper reducts containing `τ`, never unapplied there;
+--   used by `TwinPropNCerts*` to make the non-vacuity of R74's Task 2 certificates [kernel].
 -- * Control (`ctl_propN`): without (N) the inclusion of Proposition N fails — `y S` (at P1, `τ' = twin₂`) is
 --   S-normal, but one y-step shows `B S` unapplied.
 import CombinatorCalculusPlayground.Universality.TwinLemmaB
@@ -164,7 +168,7 @@ theorem nb_of_gsub {m : Tm} : ∀ {t : Tm}, GSub m t → NB t = true → NB m = 
     rw [nb_app, Bool.and_eq_true] at ht
     exact ih ht.2
 
-/-- under (N), `y f` … : a node with `y` in its function part has `y` in its argument. -/
+/-- under (N), a node with `y` in its function part has `y` in its argument. -/
 theorem nb_node {f c : Tm} (h : NB (.app f c) = true) (hf : hasY f = true) : hasY c = true := by
   rw [nb_app, hf] at h
   simp only [Bool.not_true, Bool.false_or, Bool.and_eq_true] at h
@@ -787,6 +791,24 @@ theorem propL {A B τ : Tm} (hA : hasY A = false) (hB : hasY B = false) (hτ : h
     · obtain ⟨w', s', h'⟩ := targ_in_place hU hT g
       exact ⟨w', stepsY_trans (stepsY_of_steps hs) s', .inr h'⟩
 
+/-- a y-headed term contains a node `y a`. -/
+theorem yh_node : ∀ {U : Tm}, YH U → ∃ a, GSub (.app (.c true) a) U := by
+  intro U h
+  induction h with
+  | base a => exact ⟨a, .refl _⟩
+  | app _ _ ih => obtain ⟨a, g⟩ := ih; exact ⟨a, .left g⟩
+
+/-- **Proposition F\* from Proposition L** [kernel] (R74 §1.2, consequence 1): if `y` is never applied in an S-reduct
+of `t` (frozen), the y-rule adds nothing: an `R_y`-reduct shows `τ` unapplied ⇔ an S-reduct does. -/
+theorem propFStar_L {A B τ : Tm} (hA : hasY A = false) (hB : hasY B = false) (hτ : hasY τ = false)
+    (hi : ∀ T, GSub T τ → T ≠ τ → lc T ≤ lc (sab A B)) (hii : ∀ u, GT.Steps u τ → TwinLemmaB.isSAB u = true)
+    {t : Tm} (hf : ∀ v, GT.Steps t v → ∀ a, ¬ GSub (.app (.c true) a) v) :
+    (∃ v, StepsY A B t v ∧ UOcc τ v) ↔ Reach (UOcc τ) t := by
+  rw [propL hA hB hτ hi hii t]
+  refine ⟨fun h => h.elim id fun ⟨w, hs, U, g, hU, _⟩ => ?_, .inl⟩
+  obtain ⟨a, ga⟩ := yh_node hU
+  exact absurd (gsub_trans ga g) (hf w hs a)
+
 /-- condition (i) as a Boolean: `τ = f x` with `|f|, |x| ≤ |τ'|`. -/
 def condI (τ τ' : Tm) : Bool :=
   match τ with
@@ -842,5 +864,107 @@ theorem propL_sides {τ τ' : Tm} (hp : (τ, τ') ∈ TwinLemmaB.pairs ∨ (τ',
   have hshape := TwinLemmaB.preStar_shape
   simp only [List.all_eq_true] at hshape
   exact hshape τ hτ u hm
+
+-- ## 9. Non-vacuity witnesses for one-sided certificates
+
+/-- the root contractum, if the root is a redex. -/
+def rootRed : Tm → List Tm
+  | .app (.app (.app .S a) b) c => [.app (.app a c) (.app b c)]
+  | _ => []
+
+/-- **all one-step S-reducts** (root first, then the function part, then the argument). -/
+def red1 : Tm → List Tm
+  | .app f x => rootRed (.app f x) ++ (red1 f).map (fun f' => .app f' x) ++ (red1 x).map (fun x' => .app f x')
+  | _ => []
+
+theorem step_of_rootRed {v w : Tm} (h : w ∈ rootRed v) : GT.Step v w := by
+  match v, h with
+  | .app (.app (.app .S a) b) c, h =>
+    simp only [rootRed, List.mem_singleton] at h
+    subst h
+    exact .S_red a b c
+
+theorem step_of_red1 : ∀ {v w : Tm}, w ∈ red1 v → GT.Step v w
+  | .S, _, h => by cases h
+  | .c _, _, h => by cases h
+  | .app f x, w, h => by
+    simp only [red1, List.mem_append, List.mem_map] at h
+    rcases h with (h | ⟨f', hf, rfl⟩) | ⟨x', hx, rfl⟩
+    · exact step_of_rootRed h
+    · exact .appL (step_of_red1 hf)
+    · exact .appR (step_of_red1 hx)
+
+/-- follow a path of reduct indices. -/
+def follow : Tm → List Nat → Option Tm
+  | t, [] => some t
+  | t, i :: is =>
+    match (red1 t)[i]? with
+    | some u => follow u is
+    | none => none
+
+theorem steps_of_follow : ∀ {t w : Tm} {p : List Nat}, follow t p = some w → GT.Steps t w
+  | t, w, [], h => by
+    simp only [follow, Option.some.injEq] at h
+    subst h
+    exact .refl _
+  | t, w, i :: is, h => by
+    simp only [follow] at h
+    split at h
+    · rename_i u hu
+      exact .tail (step_of_red1 (List.mem_of_getElem? hu)) (steps_of_follow h)
+    · cases h
+
+/-- no repetitions (Boolean). -/
+def nodupB : List Tm → Bool
+  | [] => true
+  | x :: xs => !xs.contains x && nodupB xs
+
+theorem nodup_of_nodupB : ∀ {L : List Tm}, nodupB L = true → L.Nodup
+  | [], _ => List.nodup_nil
+  | x :: xs, h => by
+    simp only [nodupB, Bool.and_eq_true, Bool.not_eq_true'] at h
+    refine List.nodup_cons.mpr ⟨fun hx => ?_, nodup_of_nodupB h.2⟩
+    rw [List.contains_iff_mem.mpr hx] at h
+    cases h.1
+
+/-- the endpoints of the paths. -/
+def ends (t : Tm) (ps : List (List Nat)) : List Tm := ps.map fun p => (follow t p).getD t
+
+/-- **the non-vacuity check**: every path leads to a proper reduct of `t` containing `τ`, never unapplied there;
+the endpoints are pairwise distinct. -/
+def nvB (t τ : Tm) (ps : List (List Nat)) : Bool :=
+  ps.all (fun p => match follow t p with
+    | some w => (w != t) && TwinLemmaB.gsubB τ w && !TwinLemmaB.upreB [τ] w
+    | none => false) && nodupB (ends t ps)
+
+theorem uocc_of_upreB {τ w : Tm} (h : UOcc τ w) : TwinLemmaB.upreB [τ] w = true := by
+  simp only [TwinLemmaB.upreB, List.any_cons, List.any_nil, Bool.or_false, Bool.or_eq_true, beq_iff_eq,
+    TwinLemmaB.targB_iff]
+  exact h
+
+/-- **non-vacuity from the check** [kernel]: `|ps|` pairwise distinct proper reducts of `t`, each containing `τ` as a
+subterm and none showing it unapplied. -/
+theorem nv_of_nvB {t τ : Tm} {ps : List (List Nat)} (h : nvB t τ ps = true) :
+    ∃ ws : List Tm, ws.length = ps.length ∧ ws.Nodup ∧
+      ∀ w ∈ ws, w ≠ t ∧ GT.Steps t w ∧ GSub τ w ∧ ¬ UOcc τ w := by
+  simp only [nvB, Bool.and_eq_true, List.all_eq_true] at h
+  refine ⟨ends t ps, by simp [ends], nodup_of_nodupB h.2, ?_⟩
+  intro w hw
+  simp only [ends, List.mem_map] at hw
+  obtain ⟨p, hp, rfl⟩ := hw
+  have hc := h.1 p hp
+  split at hc
+  · rename_i w e
+    simp only [Bool.and_eq_true, bne_iff_ne, ne_eq, Bool.not_eq_true'] at hc
+    rw [e]
+    refine ⟨hc.1.1, steps_of_follow e, TwinLemmaB.gsubB_iff.mp hc.1.2, fun ho => ?_⟩
+    rw [uocc_of_upreB (w := w) ho] at hc
+    cases hc.2
+  · cases hc
+
+/-- `τ` is not a subterm of `t` (Boolean form). -/
+theorem not_gsub_of {τ t : Tm} (h : TwinLemmaB.gsubB τ t = false) : ¬ GSub τ t := fun g => by
+  rw [TwinLemmaB.gsubB_iff.mpr g] at h
+  cases h
 
 end TwinPropN

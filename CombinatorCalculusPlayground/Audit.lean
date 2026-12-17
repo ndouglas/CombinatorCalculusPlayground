@@ -165,6 +165,10 @@ import CombinatorCalculusPlayground.Universality.TwinLemmaBCerts3
 import CombinatorCalculusPlayground.Universality.TwinLemmaBCerts4
 import CombinatorCalculusPlayground.Universality.TwinLemmaBCerts5
 import CombinatorCalculusPlayground.Universality.TwinPropN
+import CombinatorCalculusPlayground.Universality.TwinPropNCerts1
+import CombinatorCalculusPlayground.Universality.TwinPropNCerts2
+import CombinatorCalculusPlayground.Universality.TwinPropNCerts3
+import CombinatorCalculusPlayground.Universality.TwinPropNCerts4
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -17176,7 +17180,7 @@ theorem Stage530.t3_link : TwinInvDeferCerts.t3 = TwinInvCerts.t3 := rfl
 #guard_msgs in #print axioms TwinLemmaBCerts.ctl_arg_rejected
 /-- info: 'TwinLemmaBCerts.ctl_drop_rejected' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinLemmaBCerts.ctl_drop_rejected
--- ## Stage 541: Proposition N, Corollaries N1 / N2, Lemma T, Proposition L (`Universality/TwinPropN.lean`)
+-- ## Stage 541: Proposition N, Corollaries N1 / N2, Lemma T, Proposition L (`Universality/TwinPropN.lean`); R74's Task 2 certificates (`Universality/TwinPropNCerts*.lean`)
 /-- info: 'TwinPropN.hasY_app' does not depend on any axioms -/
 #guard_msgs in #print axioms TwinPropN.hasY_app
 /-- info: 'TwinPropN.gsub_trans' does not depend on any axioms -/
@@ -17301,9 +17305,2019 @@ theorem Stage530.t3_link : TwinInvDeferCerts.t3 = TwinInvCerts.t3 := rfl
 #guard_msgs in #print axioms TwinPropN.targ_in_place
 /-- info: 'TwinPropN.propL' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinPropN.propL
+/-- info: 'TwinPropN.yh_node' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropN.yh_node
+/-- info: 'TwinPropN.propFStar_L' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropN.propFStar_L
 /-- info: 'TwinPropN.condI_sound' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinPropN.condI_sound
 /-- info: 'TwinPropN.condsOK_pairs' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinPropN.condsOK_pairs
 /-- info: 'TwinPropN.propL_sides' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinPropN.propL_sides
+/-- info: 'TwinPropN.step_of_rootRed' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropN.step_of_rootRed
+/-- info: 'TwinPropN.step_of_red1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropN.step_of_red1
+/-- info: 'TwinPropN.steps_of_follow' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropN.steps_of_follow
+/-- info: 'TwinPropN.nodup_of_nodupB' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropN.nodup_of_nodupB
+/-- info: 'TwinPropN.uocc_of_upreB' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropN.uocc_of_upreB
+/-- info: 'TwinPropN.nv_of_nvB' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropN.nv_of_nvB
+/-- info: 'TwinPropN.not_gsub_of' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropN.not_gsub_of
+/-- info: 'TwinPropNCerts.ctx_pt1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_pt1
+/-- info: 'TwinPropNCerts.pt1_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.pt1_oneY
+/-- info: 'TwinPropNCerts.pt1_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.pt1_rej
+/-- info: 'TwinPropNCerts.n_pt1_P1_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_pt1_P1_H2
+/-- info: 'TwinPropNCerts.out_pt1_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_pt1_P1_H2
+/-- info: 'TwinPropNCerts.mem_pt1_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_pt1_P1_H2
+/-- info: 'TwinPropNCerts.closed_pt1_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_pt1_P1_H2
+/-- info: 'TwinPropNCerts.arg_pt1_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_pt1_P1_H2
+/-- info: 'TwinPropNCerts.root_pt1_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_pt1_P1_H2
+/-- info: 'TwinPropNCerts.runs_pt1_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_pt1_P1_H2
+/-- info: 'TwinPropNCerts.one_pt1_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_pt1_P1_H2
+/-- info: 'TwinPropNCerts.sep_pt1_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_pt1_P1_H2
+/-- info: 'TwinPropNCerts.sepB_pt1_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_pt1_P1_H2
+/-- info: 'TwinPropNCerts.nv_pt1_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_pt1_P1_H2
+/-- info: 'TwinPropNCerts.fresh_pt1_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_pt1_P1_H2
+/-- info: 'TwinPropNCerts.ctx_pt2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_pt2
+/-- info: 'TwinPropNCerts.pt2_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.pt2_oneY
+/-- info: 'TwinPropNCerts.pt2_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.pt2_rej
+/-- info: 'TwinPropNCerts.n_pt2_P3_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_pt2_P3_H2
+/-- info: 'TwinPropNCerts.out_pt2_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_pt2_P3_H2
+/-- info: 'TwinPropNCerts.mem_pt2_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_pt2_P3_H2
+/-- info: 'TwinPropNCerts.closed_pt2_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_pt2_P3_H2
+/-- info: 'TwinPropNCerts.arg_pt2_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_pt2_P3_H2
+/-- info: 'TwinPropNCerts.root_pt2_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_pt2_P3_H2
+/-- info: 'TwinPropNCerts.runs_pt2_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_pt2_P3_H2
+/-- info: 'TwinPropNCerts.one_pt2_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_pt2_P3_H2
+/-- info: 'TwinPropNCerts.sep_pt2_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_pt2_P3_H2
+/-- info: 'TwinPropNCerts.sepB_pt2_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_pt2_P3_H2
+/-- info: 'TwinPropNCerts.nv_pt2_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_pt2_P3_H2
+/-- info: 'TwinPropNCerts.fresh_pt2_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_pt2_P3_H2
+/-- info: 'TwinPropNCerts.ctx_pt3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_pt3
+/-- info: 'TwinPropNCerts.pt3_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.pt3_oneY
+/-- info: 'TwinPropNCerts.pt3_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.pt3_rej
+/-- info: 'TwinPropNCerts.n_pt3_P2_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_pt3_P2_H2
+/-- info: 'TwinPropNCerts.out_pt3_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_pt3_P2_H2
+/-- info: 'TwinPropNCerts.mem_pt3_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_pt3_P2_H2
+/-- info: 'TwinPropNCerts.closed_pt3_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_pt3_P2_H2
+/-- info: 'TwinPropNCerts.arg_pt3_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_pt3_P2_H2
+/-- info: 'TwinPropNCerts.root_pt3_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_pt3_P2_H2
+/-- info: 'TwinPropNCerts.runs_pt3_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_pt3_P2_H2
+/-- info: 'TwinPropNCerts.one_pt3_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_pt3_P2_H2
+/-- info: 'TwinPropNCerts.sep_pt3_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_pt3_P2_H2
+/-- info: 'TwinPropNCerts.sepB_pt3_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_pt3_P2_H2
+/-- info: 'TwinPropNCerts.nv_pt3_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_pt3_P2_H2
+/-- info: 'TwinPropNCerts.fresh_pt3_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_pt3_P2_H2
+/-- info: 'TwinPropNCerts.ctx_pt4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_pt4
+/-- info: 'TwinPropNCerts.pt4_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.pt4_oneY
+/-- info: 'TwinPropNCerts.pt4_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.pt4_rej
+/-- info: 'TwinPropNCerts.n_pt4_P3_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_pt4_P3_H1
+/-- info: 'TwinPropNCerts.out_pt4_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_pt4_P3_H1
+/-- info: 'TwinPropNCerts.mem_pt4_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_pt4_P3_H1
+/-- info: 'TwinPropNCerts.closed_pt4_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_pt4_P3_H1
+/-- info: 'TwinPropNCerts.arg_pt4_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_pt4_P3_H1
+/-- info: 'TwinPropNCerts.root_pt4_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_pt4_P3_H1
+/-- info: 'TwinPropNCerts.runs_pt4_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_pt4_P3_H1
+/-- info: 'TwinPropNCerts.one_pt4_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_pt4_P3_H1
+/-- info: 'TwinPropNCerts.sep_pt4_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_pt4_P3_H1
+/-- info: 'TwinPropNCerts.sepB_pt4_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_pt4_P3_H1
+/-- info: 'TwinPropNCerts.nv_pt4_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_pt4_P3_H1
+/-- info: 'TwinPropNCerts.fresh_pt4_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_pt4_P3_H1
+/-- info: 'TwinPropNCerts.ctx_pt5' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_pt5
+/-- info: 'TwinPropNCerts.pt5_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.pt5_oneY
+/-- info: 'TwinPropNCerts.pt5_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.pt5_rej
+/-- info: 'TwinPropNCerts.n_pt5_P4_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_pt5_P4_H2
+/-- info: 'TwinPropNCerts.out_pt5_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_pt5_P4_H2
+/-- info: 'TwinPropNCerts.mem_pt5_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_pt5_P4_H2
+/-- info: 'TwinPropNCerts.closed_pt5_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_pt5_P4_H2
+/-- info: 'TwinPropNCerts.arg_pt5_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_pt5_P4_H2
+/-- info: 'TwinPropNCerts.root_pt5_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_pt5_P4_H2
+/-- info: 'TwinPropNCerts.runs_pt5_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_pt5_P4_H2
+/-- info: 'TwinPropNCerts.one_pt5_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_pt5_P4_H2
+/-- info: 'TwinPropNCerts.sep_pt5_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_pt5_P4_H2
+/-- info: 'TwinPropNCerts.sepB_pt5_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_pt5_P4_H2
+/-- info: 'TwinPropNCerts.nv_pt5_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_pt5_P4_H2
+/-- info: 'TwinPropNCerts.fresh_pt5_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_pt5_P4_H2
+/-- info: 'TwinPropNCerts.ctx_pt6' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_pt6
+/-- info: 'TwinPropNCerts.pt6_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.pt6_oneY
+/-- info: 'TwinPropNCerts.pt6_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.pt6_rej
+/-- info: 'TwinPropNCerts.n_pt6_P4_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_pt6_P4_H1
+/-- info: 'TwinPropNCerts.out_pt6_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_pt6_P4_H1
+/-- info: 'TwinPropNCerts.mem_pt6_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_pt6_P4_H1
+/-- info: 'TwinPropNCerts.range_pt6_P4_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.range_pt6_P4_H1
+/-- info: 'TwinPropNCerts.cl0_pt6_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl0_pt6_P4_H1
+/-- info: 'TwinPropNCerts.cl1_pt6_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl1_pt6_P4_H1
+/-- info: 'TwinPropNCerts.cl2_pt6_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl2_pt6_P4_H1
+/-- info: 'TwinPropNCerts.cl3_pt6_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl3_pt6_P4_H1
+/-- info: 'TwinPropNCerts.cl4_pt6_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl4_pt6_P4_H1
+/-- info: 'TwinPropNCerts.closed_pt6_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_pt6_P4_H1
+/-- info: 'TwinPropNCerts.arg_pt6_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_pt6_P4_H1
+/-- info: 'TwinPropNCerts.root_pt6_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_pt6_P4_H1
+/-- info: 'TwinPropNCerts.runs_pt6_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_pt6_P4_H1
+/-- info: 'TwinPropNCerts.one_pt6_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_pt6_P4_H1
+/-- info: 'TwinPropNCerts.sep_pt6_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_pt6_P4_H1
+/-- info: 'TwinPropNCerts.sepB_pt6_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_pt6_P4_H1
+/-- info: 'TwinPropNCerts.nv_pt6_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_pt6_P4_H1
+/-- info: 'TwinPropNCerts.fresh_pt6_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_pt6_P4_H1
+/-- info: 'TwinPropNCerts.ctx_pt7' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_pt7
+/-- info: 'TwinPropNCerts.pt7_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.pt7_oneY
+/-- info: 'TwinPropNCerts.pt7_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.pt7_rej
+/-- info: 'TwinPropNCerts.n_pt7_P2_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_pt7_P2_H1
+/-- info: 'TwinPropNCerts.out_pt7_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_pt7_P2_H1
+/-- info: 'TwinPropNCerts.mem_pt7_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_pt7_P2_H1
+/-- info: 'TwinPropNCerts.range_pt7_P2_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.range_pt7_P2_H1
+/-- info: 'TwinPropNCerts.cl0_pt7_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl0_pt7_P2_H1
+/-- info: 'TwinPropNCerts.cl1_pt7_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl1_pt7_P2_H1
+/-- info: 'TwinPropNCerts.cl2_pt7_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl2_pt7_P2_H1
+/-- info: 'TwinPropNCerts.cl3_pt7_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl3_pt7_P2_H1
+/-- info: 'TwinPropNCerts.cl4_pt7_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl4_pt7_P2_H1
+/-- info: 'TwinPropNCerts.cl5_pt7_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl5_pt7_P2_H1
+/-- info: 'TwinPropNCerts.cl6_pt7_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl6_pt7_P2_H1
+/-- info: 'TwinPropNCerts.closed_pt7_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_pt7_P2_H1
+/-- info: 'TwinPropNCerts.arg_pt7_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_pt7_P2_H1
+/-- info: 'TwinPropNCerts.root_pt7_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_pt7_P2_H1
+/-- info: 'TwinPropNCerts.runs_pt7_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_pt7_P2_H1
+/-- info: 'TwinPropNCerts.one_pt7_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_pt7_P2_H1
+/-- info: 'TwinPropNCerts.sep_pt7_P2_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_pt7_P2_H1
+/-- info: 'TwinPropNCerts.sepB_pt7_P2_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_pt7_P2_H1
+/-- info: 'TwinPropNCerts.nv_pt7_P2_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_pt7_P2_H1
+/-- info: 'TwinPropNCerts.fresh_pt7_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_pt7_P2_H1
+/-- info: 'TwinPropNCerts.ctx_pt8' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_pt8
+/-- info: 'TwinPropNCerts.pt8_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.pt8_oneY
+/-- info: 'TwinPropNCerts.pt8_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.pt8_rej
+/-- info: 'TwinPropNCerts.n_pt8_P1_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_pt8_P1_H1
+/-- info: 'TwinPropNCerts.out_pt8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_pt8_P1_H1
+/-- info: 'TwinPropNCerts.mem_pt8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_pt8_P1_H1
+/-- info: 'TwinPropNCerts.range_pt8_P1_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.range_pt8_P1_H1
+/-- info: 'TwinPropNCerts.cl0_pt8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl0_pt8_P1_H1
+/-- info: 'TwinPropNCerts.cl1_pt8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl1_pt8_P1_H1
+/-- info: 'TwinPropNCerts.cl2_pt8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl2_pt8_P1_H1
+/-- info: 'TwinPropNCerts.cl3_pt8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl3_pt8_P1_H1
+/-- info: 'TwinPropNCerts.cl4_pt8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl4_pt8_P1_H1
+/-- info: 'TwinPropNCerts.cl5_pt8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl5_pt8_P1_H1
+/-- info: 'TwinPropNCerts.cl6_pt8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl6_pt8_P1_H1
+/-- info: 'TwinPropNCerts.cl7_pt8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl7_pt8_P1_H1
+/-- info: 'TwinPropNCerts.cl8_pt8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl8_pt8_P1_H1
+/-- info: 'TwinPropNCerts.cl9_pt8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl9_pt8_P1_H1
+/-- info: 'TwinPropNCerts.cl10_pt8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl10_pt8_P1_H1
+/-- info: 'TwinPropNCerts.cl11_pt8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl11_pt8_P1_H1
+/-- info: 'TwinPropNCerts.cl12_pt8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl12_pt8_P1_H1
+/-- info: 'TwinPropNCerts.cl13_pt8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl13_pt8_P1_H1
+/-- info: 'TwinPropNCerts.cl14_pt8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl14_pt8_P1_H1
+/-- info: 'TwinPropNCerts.cl15_pt8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl15_pt8_P1_H1
+/-- info: 'TwinPropNCerts.cl16_pt8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl16_pt8_P1_H1
+/-- info: 'TwinPropNCerts.cl17_pt8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl17_pt8_P1_H1
+/-- info: 'TwinPropNCerts.cl18_pt8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl18_pt8_P1_H1
+/-- info: 'TwinPropNCerts.cl19_pt8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl19_pt8_P1_H1
+/-- info: 'TwinPropNCerts.cl20_pt8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl20_pt8_P1_H1
+/-- info: 'TwinPropNCerts.cl21_pt8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl21_pt8_P1_H1
+/-- info: 'TwinPropNCerts.cl22_pt8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl22_pt8_P1_H1
+/-- info: 'TwinPropNCerts.cl23_pt8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl23_pt8_P1_H1
+/-- info: 'TwinPropNCerts.cl24_pt8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl24_pt8_P1_H1
+/-- info: 'TwinPropNCerts.cl25_pt8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl25_pt8_P1_H1
+/-- info: 'TwinPropNCerts.closed_pt8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_pt8_P1_H1
+/-- info: 'TwinPropNCerts.arg_pt8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_pt8_P1_H1
+/-- info: 'TwinPropNCerts.root_pt8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_pt8_P1_H1
+/-- info: 'TwinPropNCerts.runs_pt8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_pt8_P1_H1
+/-- info: 'TwinPropNCerts.one_pt8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_pt8_P1_H1
+/-- info: 'TwinPropNCerts.sep_pt8_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_pt8_P1_H1
+/-- info: 'TwinPropNCerts.sepB_pt8_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_pt8_P1_H1
+/-- info: 'TwinPropNCerts.nv_pt8_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_pt8_P1_H1
+/-- info: 'TwinPropNCerts.fresh_pt8_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_pt8_P1_H1
+/-- info: 'TwinPropNCerts.ctx_co1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co1
+/-- info: 'TwinPropNCerts.co1_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co1_oneY
+/-- info: 'TwinPropNCerts.co1_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co1_rej
+/-- info: 'TwinPropNCerts.n_co1_P1_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co1_P1_H2
+/-- info: 'TwinPropNCerts.out_co1_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co1_P1_H2
+/-- info: 'TwinPropNCerts.mem_co1_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co1_P1_H2
+/-- info: 'TwinPropNCerts.closed_co1_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co1_P1_H2
+/-- info: 'TwinPropNCerts.arg_co1_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co1_P1_H2
+/-- info: 'TwinPropNCerts.root_co1_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co1_P1_H2
+/-- info: 'TwinPropNCerts.runs_co1_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co1_P1_H2
+/-- info: 'TwinPropNCerts.one_co1_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co1_P1_H2
+/-- info: 'TwinPropNCerts.sep_co1_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co1_P1_H2
+/-- info: 'TwinPropNCerts.sepB_co1_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co1_P1_H2
+/-- info: 'TwinPropNCerts.nv_co1_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co1_P1_H2
+/-- info: 'TwinPropNCerts.fresh_co1_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co1_P1_H2
+/-- info: 'TwinPropNCerts.ctx_co2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co2
+/-- info: 'TwinPropNCerts.co2_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co2_oneY
+/-- info: 'TwinPropNCerts.co2_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co2_rej
+/-- info: 'TwinPropNCerts.n_co2_P1_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co2_P1_H2
+/-- info: 'TwinPropNCerts.out_co2_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co2_P1_H2
+/-- info: 'TwinPropNCerts.mem_co2_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co2_P1_H2
+/-- info: 'TwinPropNCerts.closed_co2_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co2_P1_H2
+/-- info: 'TwinPropNCerts.arg_co2_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co2_P1_H2
+/-- info: 'TwinPropNCerts.root_co2_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co2_P1_H2
+/-- info: 'TwinPropNCerts.runs_co2_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co2_P1_H2
+/-- info: 'TwinPropNCerts.one_co2_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co2_P1_H2
+/-- info: 'TwinPropNCerts.sep_co2_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co2_P1_H2
+/-- info: 'TwinPropNCerts.sepB_co2_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co2_P1_H2
+/-- info: 'TwinPropNCerts.nv_co2_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co2_P1_H2
+/-- info: 'TwinPropNCerts.fresh_co2_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co2_P1_H2
+/-- info: 'TwinPropNCerts.ctx_co3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co3
+/-- info: 'TwinPropNCerts.co3_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co3_oneY
+/-- info: 'TwinPropNCerts.co3_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co3_rej
+/-- info: 'TwinPropNCerts.n_co3_P1_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co3_P1_H1
+/-- info: 'TwinPropNCerts.out_co3_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co3_P1_H1
+/-- info: 'TwinPropNCerts.mem_co3_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co3_P1_H1
+/-- info: 'TwinPropNCerts.closed_co3_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co3_P1_H1
+/-- info: 'TwinPropNCerts.arg_co3_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co3_P1_H1
+/-- info: 'TwinPropNCerts.root_co3_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co3_P1_H1
+/-- info: 'TwinPropNCerts.runs_co3_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co3_P1_H1
+/-- info: 'TwinPropNCerts.one_co3_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co3_P1_H1
+/-- info: 'TwinPropNCerts.sep_co3_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co3_P1_H1
+/-- info: 'TwinPropNCerts.sepB_co3_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co3_P1_H1
+/-- info: 'TwinPropNCerts.nv_co3_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co3_P1_H1
+/-- info: 'TwinPropNCerts.fresh_co3_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co3_P1_H1
+/-- info: 'TwinPropNCerts.ctx_co4' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co4
+/-- info: 'TwinPropNCerts.co4_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co4_oneY
+/-- info: 'TwinPropNCerts.co4_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co4_rej
+/-- info: 'TwinPropNCerts.n_co4_P1_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co4_P1_H1
+/-- info: 'TwinPropNCerts.out_co4_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co4_P1_H1
+/-- info: 'TwinPropNCerts.mem_co4_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co4_P1_H1
+/-- info: 'TwinPropNCerts.closed_co4_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co4_P1_H1
+/-- info: 'TwinPropNCerts.arg_co4_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co4_P1_H1
+/-- info: 'TwinPropNCerts.root_co4_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co4_P1_H1
+/-- info: 'TwinPropNCerts.runs_co4_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co4_P1_H1
+/-- info: 'TwinPropNCerts.one_co4_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co4_P1_H1
+/-- info: 'TwinPropNCerts.sep_co4_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co4_P1_H1
+/-- info: 'TwinPropNCerts.sepB_co4_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co4_P1_H1
+/-- info: 'TwinPropNCerts.nv_co4_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co4_P1_H1
+/-- info: 'TwinPropNCerts.fresh_co4_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co4_P1_H1
+/-- info: 'TwinPropNCerts.ctx_co5' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co5
+/-- info: 'TwinPropNCerts.co5_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co5_oneY
+/-- info: 'TwinPropNCerts.co5_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co5_rej
+/-- info: 'TwinPropNCerts.n_co5_P3_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co5_P3_H1
+/-- info: 'TwinPropNCerts.out_co5_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co5_P3_H1
+/-- info: 'TwinPropNCerts.mem_co5_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co5_P3_H1
+/-- info: 'TwinPropNCerts.closed_co5_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co5_P3_H1
+/-- info: 'TwinPropNCerts.arg_co5_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co5_P3_H1
+/-- info: 'TwinPropNCerts.root_co5_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co5_P3_H1
+/-- info: 'TwinPropNCerts.runs_co5_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co5_P3_H1
+/-- info: 'TwinPropNCerts.one_co5_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co5_P3_H1
+/-- info: 'TwinPropNCerts.sep_co5_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co5_P3_H1
+/-- info: 'TwinPropNCerts.sepB_co5_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co5_P3_H1
+/-- info: 'TwinPropNCerts.nv_co5_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co5_P3_H1
+/-- info: 'TwinPropNCerts.fresh_co5_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co5_P3_H1
+/-- info: 'TwinPropNCerts.ctx_co6' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co6
+/-- info: 'TwinPropNCerts.co6_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co6_oneY
+/-- info: 'TwinPropNCerts.co6_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co6_rej
+/-- info: 'TwinPropNCerts.n_co6_P3_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co6_P3_H1
+/-- info: 'TwinPropNCerts.out_co6_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co6_P3_H1
+/-- info: 'TwinPropNCerts.mem_co6_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co6_P3_H1
+/-- info: 'TwinPropNCerts.closed_co6_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co6_P3_H1
+/-- info: 'TwinPropNCerts.arg_co6_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co6_P3_H1
+/-- info: 'TwinPropNCerts.root_co6_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co6_P3_H1
+/-- info: 'TwinPropNCerts.runs_co6_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co6_P3_H1
+/-- info: 'TwinPropNCerts.one_co6_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co6_P3_H1
+/-- info: 'TwinPropNCerts.sep_co6_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co6_P3_H1
+/-- info: 'TwinPropNCerts.sepB_co6_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co6_P3_H1
+/-- info: 'TwinPropNCerts.nv_co6_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co6_P3_H1
+/-- info: 'TwinPropNCerts.fresh_co6_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co6_P3_H1
+/-- info: 'TwinPropNCerts.ctx_co7' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co7
+/-- info: 'TwinPropNCerts.co7_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co7_oneY
+/-- info: 'TwinPropNCerts.co7_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co7_rej
+/-- info: 'TwinPropNCerts.n_co7_P3_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co7_P3_H2
+/-- info: 'TwinPropNCerts.out_co7_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co7_P3_H2
+/-- info: 'TwinPropNCerts.mem_co7_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co7_P3_H2
+/-- info: 'TwinPropNCerts.closed_co7_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co7_P3_H2
+/-- info: 'TwinPropNCerts.arg_co7_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co7_P3_H2
+/-- info: 'TwinPropNCerts.root_co7_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co7_P3_H2
+/-- info: 'TwinPropNCerts.runs_co7_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co7_P3_H2
+/-- info: 'TwinPropNCerts.one_co7_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co7_P3_H2
+/-- info: 'TwinPropNCerts.sep_co7_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co7_P3_H2
+/-- info: 'TwinPropNCerts.sepB_co7_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co7_P3_H2
+/-- info: 'TwinPropNCerts.nv_co7_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co7_P3_H2
+/-- info: 'TwinPropNCerts.fresh_co7_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co7_P3_H2
+/-- info: 'TwinPropNCerts.ctx_co8' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co8
+/-- info: 'TwinPropNCerts.co8_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co8_oneY
+/-- info: 'TwinPropNCerts.co8_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co8_rej
+/-- info: 'TwinPropNCerts.n_co8_P3_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co8_P3_H2
+/-- info: 'TwinPropNCerts.out_co8_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co8_P3_H2
+/-- info: 'TwinPropNCerts.mem_co8_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co8_P3_H2
+/-- info: 'TwinPropNCerts.closed_co8_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co8_P3_H2
+/-- info: 'TwinPropNCerts.arg_co8_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co8_P3_H2
+/-- info: 'TwinPropNCerts.root_co8_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co8_P3_H2
+/-- info: 'TwinPropNCerts.runs_co8_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co8_P3_H2
+/-- info: 'TwinPropNCerts.one_co8_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co8_P3_H2
+/-- info: 'TwinPropNCerts.sep_co8_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co8_P3_H2
+/-- info: 'TwinPropNCerts.sepB_co8_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co8_P3_H2
+/-- info: 'TwinPropNCerts.nv_co8_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co8_P3_H2
+/-- info: 'TwinPropNCerts.fresh_co8_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co8_P3_H2
+/-- info: 'TwinPropNCerts.ctx_co9' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co9
+/-- info: 'TwinPropNCerts.co9_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co9_oneY
+/-- info: 'TwinPropNCerts.co9_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co9_rej
+/-- info: 'TwinPropNCerts.n_co9_P3_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co9_P3_H2
+/-- info: 'TwinPropNCerts.out_co9_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co9_P3_H2
+/-- info: 'TwinPropNCerts.mem_co9_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co9_P3_H2
+/-- info: 'TwinPropNCerts.closed_co9_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co9_P3_H2
+/-- info: 'TwinPropNCerts.arg_co9_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co9_P3_H2
+/-- info: 'TwinPropNCerts.root_co9_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co9_P3_H2
+/-- info: 'TwinPropNCerts.runs_co9_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co9_P3_H2
+/-- info: 'TwinPropNCerts.one_co9_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co9_P3_H2
+/-- info: 'TwinPropNCerts.sep_co9_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co9_P3_H2
+/-- info: 'TwinPropNCerts.sepB_co9_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co9_P3_H2
+/-- info: 'TwinPropNCerts.nv_co9_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co9_P3_H2
+/-- info: 'TwinPropNCerts.fresh_co9_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co9_P3_H2
+/-- info: 'TwinPropNCerts.ctx_co10' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co10
+/-- info: 'TwinPropNCerts.co10_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co10_oneY
+/-- info: 'TwinPropNCerts.co10_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co10_rej
+/-- info: 'TwinPropNCerts.n_co10_P3_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co10_P3_H2
+/-- info: 'TwinPropNCerts.out_co10_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co10_P3_H2
+/-- info: 'TwinPropNCerts.mem_co10_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co10_P3_H2
+/-- info: 'TwinPropNCerts.closed_co10_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co10_P3_H2
+/-- info: 'TwinPropNCerts.arg_co10_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co10_P3_H2
+/-- info: 'TwinPropNCerts.root_co10_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co10_P3_H2
+/-- info: 'TwinPropNCerts.runs_co10_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co10_P3_H2
+/-- info: 'TwinPropNCerts.one_co10_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co10_P3_H2
+/-- info: 'TwinPropNCerts.sep_co10_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co10_P3_H2
+/-- info: 'TwinPropNCerts.sepB_co10_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co10_P3_H2
+/-- info: 'TwinPropNCerts.nv_co10_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co10_P3_H2
+/-- info: 'TwinPropNCerts.fresh_co10_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co10_P3_H2
+/-- info: 'TwinPropNCerts.ctx_co11' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co11
+/-- info: 'TwinPropNCerts.co11_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co11_oneY
+/-- info: 'TwinPropNCerts.co11_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co11_rej
+/-- info: 'TwinPropNCerts.n_co11_P3_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co11_P3_H1
+/-- info: 'TwinPropNCerts.out_co11_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co11_P3_H1
+/-- info: 'TwinPropNCerts.mem_co11_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co11_P3_H1
+/-- info: 'TwinPropNCerts.closed_co11_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co11_P3_H1
+/-- info: 'TwinPropNCerts.arg_co11_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co11_P3_H1
+/-- info: 'TwinPropNCerts.root_co11_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co11_P3_H1
+/-- info: 'TwinPropNCerts.runs_co11_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co11_P3_H1
+/-- info: 'TwinPropNCerts.one_co11_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co11_P3_H1
+/-- info: 'TwinPropNCerts.sep_co11_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co11_P3_H1
+/-- info: 'TwinPropNCerts.sepB_co11_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co11_P3_H1
+/-- info: 'TwinPropNCerts.nv_co11_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co11_P3_H1
+/-- info: 'TwinPropNCerts.fresh_co11_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co11_P3_H1
+/-- info: 'TwinPropNCerts.ctx_co12' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co12
+/-- info: 'TwinPropNCerts.co12_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co12_oneY
+/-- info: 'TwinPropNCerts.co12_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co12_rej
+/-- info: 'TwinPropNCerts.n_co12_P3_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co12_P3_H2
+/-- info: 'TwinPropNCerts.out_co12_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co12_P3_H2
+/-- info: 'TwinPropNCerts.mem_co12_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co12_P3_H2
+/-- info: 'TwinPropNCerts.closed_co12_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co12_P3_H2
+/-- info: 'TwinPropNCerts.arg_co12_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co12_P3_H2
+/-- info: 'TwinPropNCerts.root_co12_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co12_P3_H2
+/-- info: 'TwinPropNCerts.runs_co12_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co12_P3_H2
+/-- info: 'TwinPropNCerts.one_co12_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co12_P3_H2
+/-- info: 'TwinPropNCerts.sep_co12_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co12_P3_H2
+/-- info: 'TwinPropNCerts.sepB_co12_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co12_P3_H2
+/-- info: 'TwinPropNCerts.nv_co12_P3_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co12_P3_H2
+/-- info: 'TwinPropNCerts.fresh_co12_P3_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co12_P3_H2
+/-- info: 'TwinPropNCerts.ctx_co13' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co13
+/-- info: 'TwinPropNCerts.co13_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co13_oneY
+/-- info: 'TwinPropNCerts.co13_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co13_rej
+/-- info: 'TwinPropNCerts.n_co13_P3_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co13_P3_H1
+/-- info: 'TwinPropNCerts.out_co13_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co13_P3_H1
+/-- info: 'TwinPropNCerts.mem_co13_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co13_P3_H1
+/-- info: 'TwinPropNCerts.closed_co13_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co13_P3_H1
+/-- info: 'TwinPropNCerts.arg_co13_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co13_P3_H1
+/-- info: 'TwinPropNCerts.root_co13_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co13_P3_H1
+/-- info: 'TwinPropNCerts.runs_co13_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co13_P3_H1
+/-- info: 'TwinPropNCerts.one_co13_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co13_P3_H1
+/-- info: 'TwinPropNCerts.sep_co13_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co13_P3_H1
+/-- info: 'TwinPropNCerts.sepB_co13_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co13_P3_H1
+/-- info: 'TwinPropNCerts.nv_co13_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co13_P3_H1
+/-- info: 'TwinPropNCerts.fresh_co13_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co13_P3_H1
+/-- info: 'TwinPropNCerts.ctx_co14' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co14
+/-- info: 'TwinPropNCerts.co14_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co14_oneY
+/-- info: 'TwinPropNCerts.co14_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co14_rej
+/-- info: 'TwinPropNCerts.n_co14_P3_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co14_P3_H1
+/-- info: 'TwinPropNCerts.out_co14_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co14_P3_H1
+/-- info: 'TwinPropNCerts.mem_co14_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co14_P3_H1
+/-- info: 'TwinPropNCerts.closed_co14_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co14_P3_H1
+/-- info: 'TwinPropNCerts.arg_co14_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co14_P3_H1
+/-- info: 'TwinPropNCerts.root_co14_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co14_P3_H1
+/-- info: 'TwinPropNCerts.runs_co14_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co14_P3_H1
+/-- info: 'TwinPropNCerts.one_co14_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co14_P3_H1
+/-- info: 'TwinPropNCerts.sep_co14_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co14_P3_H1
+/-- info: 'TwinPropNCerts.sepB_co14_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co14_P3_H1
+/-- info: 'TwinPropNCerts.nv_co14_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co14_P3_H1
+/-- info: 'TwinPropNCerts.fresh_co14_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co14_P3_H1
+/-- info: 'TwinPropNCerts.ctx_co15' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co15
+/-- info: 'TwinPropNCerts.co15_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co15_oneY
+/-- info: 'TwinPropNCerts.co15_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co15_rej
+/-- info: 'TwinPropNCerts.n_co15_P2_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co15_P2_H2
+/-- info: 'TwinPropNCerts.out_co15_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co15_P2_H2
+/-- info: 'TwinPropNCerts.mem_co15_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co15_P2_H2
+/-- info: 'TwinPropNCerts.closed_co15_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co15_P2_H2
+/-- info: 'TwinPropNCerts.arg_co15_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co15_P2_H2
+/-- info: 'TwinPropNCerts.root_co15_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co15_P2_H2
+/-- info: 'TwinPropNCerts.runs_co15_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co15_P2_H2
+/-- info: 'TwinPropNCerts.one_co15_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co15_P2_H2
+/-- info: 'TwinPropNCerts.sep_co15_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co15_P2_H2
+/-- info: 'TwinPropNCerts.sepB_co15_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co15_P2_H2
+/-- info: 'TwinPropNCerts.nv_co15_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co15_P2_H2
+/-- info: 'TwinPropNCerts.fresh_co15_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co15_P2_H2
+/-- info: 'TwinPropNCerts.ctx_co16' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co16
+/-- info: 'TwinPropNCerts.co16_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co16_oneY
+/-- info: 'TwinPropNCerts.co16_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co16_rej
+/-- info: 'TwinPropNCerts.n_co16_P2_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co16_P2_H2
+/-- info: 'TwinPropNCerts.out_co16_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co16_P2_H2
+/-- info: 'TwinPropNCerts.mem_co16_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co16_P2_H2
+/-- info: 'TwinPropNCerts.closed_co16_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co16_P2_H2
+/-- info: 'TwinPropNCerts.arg_co16_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co16_P2_H2
+/-- info: 'TwinPropNCerts.root_co16_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co16_P2_H2
+/-- info: 'TwinPropNCerts.runs_co16_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co16_P2_H2
+/-- info: 'TwinPropNCerts.one_co16_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co16_P2_H2
+/-- info: 'TwinPropNCerts.sep_co16_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co16_P2_H2
+/-- info: 'TwinPropNCerts.sepB_co16_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co16_P2_H2
+/-- info: 'TwinPropNCerts.nv_co16_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co16_P2_H2
+/-- info: 'TwinPropNCerts.fresh_co16_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co16_P2_H2
+/-- info: 'TwinPropNCerts.ctx_co17' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co17
+/-- info: 'TwinPropNCerts.co17_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co17_oneY
+/-- info: 'TwinPropNCerts.co17_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co17_rej
+/-- info: 'TwinPropNCerts.n_co17_P4_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co17_P4_H2
+/-- info: 'TwinPropNCerts.out_co17_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co17_P4_H2
+/-- info: 'TwinPropNCerts.mem_co17_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co17_P4_H2
+/-- info: 'TwinPropNCerts.closed_co17_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co17_P4_H2
+/-- info: 'TwinPropNCerts.arg_co17_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co17_P4_H2
+/-- info: 'TwinPropNCerts.root_co17_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co17_P4_H2
+/-- info: 'TwinPropNCerts.runs_co17_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co17_P4_H2
+/-- info: 'TwinPropNCerts.one_co17_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co17_P4_H2
+/-- info: 'TwinPropNCerts.sep_co17_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co17_P4_H2
+/-- info: 'TwinPropNCerts.sepB_co17_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co17_P4_H2
+/-- info: 'TwinPropNCerts.nv_co17_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co17_P4_H2
+/-- info: 'TwinPropNCerts.fresh_co17_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co17_P4_H2
+/-- info: 'TwinPropNCerts.ctx_co18' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co18
+/-- info: 'TwinPropNCerts.co18_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co18_oneY
+/-- info: 'TwinPropNCerts.co18_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co18_rej
+/-- info: 'TwinPropNCerts.n_co18_P4_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co18_P4_H2
+/-- info: 'TwinPropNCerts.out_co18_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co18_P4_H2
+/-- info: 'TwinPropNCerts.mem_co18_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co18_P4_H2
+/-- info: 'TwinPropNCerts.closed_co18_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co18_P4_H2
+/-- info: 'TwinPropNCerts.arg_co18_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co18_P4_H2
+/-- info: 'TwinPropNCerts.root_co18_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co18_P4_H2
+/-- info: 'TwinPropNCerts.runs_co18_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co18_P4_H2
+/-- info: 'TwinPropNCerts.one_co18_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co18_P4_H2
+/-- info: 'TwinPropNCerts.sep_co18_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co18_P4_H2
+/-- info: 'TwinPropNCerts.sepB_co18_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co18_P4_H2
+/-- info: 'TwinPropNCerts.nv_co18_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co18_P4_H2
+/-- info: 'TwinPropNCerts.fresh_co18_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co18_P4_H2
+/-- info: 'TwinPropNCerts.ctx_co19' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co19
+/-- info: 'TwinPropNCerts.co19_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co19_oneY
+/-- info: 'TwinPropNCerts.co19_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co19_rej
+/-- info: 'TwinPropNCerts.n_co19_P1_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co19_P1_H2
+/-- info: 'TwinPropNCerts.out_co19_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co19_P1_H2
+/-- info: 'TwinPropNCerts.mem_co19_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co19_P1_H2
+/-- info: 'TwinPropNCerts.closed_co19_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co19_P1_H2
+/-- info: 'TwinPropNCerts.arg_co19_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co19_P1_H2
+/-- info: 'TwinPropNCerts.root_co19_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co19_P1_H2
+/-- info: 'TwinPropNCerts.runs_co19_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co19_P1_H2
+/-- info: 'TwinPropNCerts.one_co19_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co19_P1_H2
+/-- info: 'TwinPropNCerts.sep_co19_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co19_P1_H2
+/-- info: 'TwinPropNCerts.sepB_co19_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co19_P1_H2
+/-- info: 'TwinPropNCerts.nv_co19_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co19_P1_H2
+/-- info: 'TwinPropNCerts.fresh_co19_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co19_P1_H2
+/-- info: 'TwinPropNCerts.ctx_co20' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co20
+/-- info: 'TwinPropNCerts.co20_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co20_oneY
+/-- info: 'TwinPropNCerts.co20_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co20_rej
+/-- info: 'TwinPropNCerts.n_co20_P1_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co20_P1_H1
+/-- info: 'TwinPropNCerts.out_co20_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co20_P1_H1
+/-- info: 'TwinPropNCerts.mem_co20_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co20_P1_H1
+/-- info: 'TwinPropNCerts.closed_co20_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co20_P1_H1
+/-- info: 'TwinPropNCerts.arg_co20_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co20_P1_H1
+/-- info: 'TwinPropNCerts.root_co20_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co20_P1_H1
+/-- info: 'TwinPropNCerts.runs_co20_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co20_P1_H1
+/-- info: 'TwinPropNCerts.one_co20_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co20_P1_H1
+/-- info: 'TwinPropNCerts.sep_co20_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co20_P1_H1
+/-- info: 'TwinPropNCerts.sepB_co20_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co20_P1_H1
+/-- info: 'TwinPropNCerts.nv_co20_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co20_P1_H1
+/-- info: 'TwinPropNCerts.fresh_co20_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co20_P1_H1
+/-- info: 'TwinPropNCerts.ctx_co21' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co21
+/-- info: 'TwinPropNCerts.co21_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co21_oneY
+/-- info: 'TwinPropNCerts.co21_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co21_rej
+/-- info: 'TwinPropNCerts.n_co21_P1_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co21_P1_H1
+/-- info: 'TwinPropNCerts.out_co21_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co21_P1_H1
+/-- info: 'TwinPropNCerts.mem_co21_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co21_P1_H1
+/-- info: 'TwinPropNCerts.closed_co21_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co21_P1_H1
+/-- info: 'TwinPropNCerts.arg_co21_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co21_P1_H1
+/-- info: 'TwinPropNCerts.root_co21_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co21_P1_H1
+/-- info: 'TwinPropNCerts.runs_co21_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co21_P1_H1
+/-- info: 'TwinPropNCerts.one_co21_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co21_P1_H1
+/-- info: 'TwinPropNCerts.sep_co21_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co21_P1_H1
+/-- info: 'TwinPropNCerts.sepB_co21_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co21_P1_H1
+/-- info: 'TwinPropNCerts.nv_co21_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co21_P1_H1
+/-- info: 'TwinPropNCerts.fresh_co21_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co21_P1_H1
+/-- info: 'TwinPropNCerts.ctx_co22' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co22
+/-- info: 'TwinPropNCerts.co22_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co22_oneY
+/-- info: 'TwinPropNCerts.co22_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co22_rej
+/-- info: 'TwinPropNCerts.n_co22_P2_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co22_P2_H2
+/-- info: 'TwinPropNCerts.out_co22_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co22_P2_H2
+/-- info: 'TwinPropNCerts.mem_co22_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co22_P2_H2
+/-- info: 'TwinPropNCerts.closed_co22_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co22_P2_H2
+/-- info: 'TwinPropNCerts.arg_co22_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co22_P2_H2
+/-- info: 'TwinPropNCerts.root_co22_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co22_P2_H2
+/-- info: 'TwinPropNCerts.runs_co22_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co22_P2_H2
+/-- info: 'TwinPropNCerts.one_co22_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co22_P2_H2
+/-- info: 'TwinPropNCerts.sep_co22_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co22_P2_H2
+/-- info: 'TwinPropNCerts.sepB_co22_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co22_P2_H2
+/-- info: 'TwinPropNCerts.nv_co22_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co22_P2_H2
+/-- info: 'TwinPropNCerts.fresh_co22_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co22_P2_H2
+/-- info: 'TwinPropNCerts.ctx_co23' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co23
+/-- info: 'TwinPropNCerts.co23_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co23_oneY
+/-- info: 'TwinPropNCerts.co23_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co23_rej
+/-- info: 'TwinPropNCerts.n_co23_P4_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co23_P4_H2
+/-- info: 'TwinPropNCerts.out_co23_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co23_P4_H2
+/-- info: 'TwinPropNCerts.mem_co23_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co23_P4_H2
+/-- info: 'TwinPropNCerts.closed_co23_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co23_P4_H2
+/-- info: 'TwinPropNCerts.arg_co23_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co23_P4_H2
+/-- info: 'TwinPropNCerts.root_co23_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co23_P4_H2
+/-- info: 'TwinPropNCerts.runs_co23_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co23_P4_H2
+/-- info: 'TwinPropNCerts.one_co23_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co23_P4_H2
+/-- info: 'TwinPropNCerts.sep_co23_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co23_P4_H2
+/-- info: 'TwinPropNCerts.sepB_co23_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co23_P4_H2
+/-- info: 'TwinPropNCerts.nv_co23_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co23_P4_H2
+/-- info: 'TwinPropNCerts.fresh_co23_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co23_P4_H2
+/-- info: 'TwinPropNCerts.ctx_co24' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co24
+/-- info: 'TwinPropNCerts.co24_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co24_oneY
+/-- info: 'TwinPropNCerts.co24_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co24_rej
+/-- info: 'TwinPropNCerts.n_co24_P1_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co24_P1_H2
+/-- info: 'TwinPropNCerts.out_co24_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co24_P1_H2
+/-- info: 'TwinPropNCerts.mem_co24_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co24_P1_H2
+/-- info: 'TwinPropNCerts.closed_co24_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co24_P1_H2
+/-- info: 'TwinPropNCerts.arg_co24_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co24_P1_H2
+/-- info: 'TwinPropNCerts.root_co24_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co24_P1_H2
+/-- info: 'TwinPropNCerts.runs_co24_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co24_P1_H2
+/-- info: 'TwinPropNCerts.one_co24_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co24_P1_H2
+/-- info: 'TwinPropNCerts.sep_co24_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co24_P1_H2
+/-- info: 'TwinPropNCerts.sepB_co24_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co24_P1_H2
+/-- info: 'TwinPropNCerts.nv_co24_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co24_P1_H2
+/-- info: 'TwinPropNCerts.fresh_co24_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co24_P1_H2
+/-- info: 'TwinPropNCerts.ctx_co25' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co25
+/-- info: 'TwinPropNCerts.co25_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co25_oneY
+/-- info: 'TwinPropNCerts.co25_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co25_rej
+/-- info: 'TwinPropNCerts.n_co25_P4_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co25_P4_H1
+/-- info: 'TwinPropNCerts.out_co25_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co25_P4_H1
+/-- info: 'TwinPropNCerts.mem_co25_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co25_P4_H1
+/-- info: 'TwinPropNCerts.closed_co25_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co25_P4_H1
+/-- info: 'TwinPropNCerts.arg_co25_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co25_P4_H1
+/-- info: 'TwinPropNCerts.root_co25_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co25_P4_H1
+/-- info: 'TwinPropNCerts.runs_co25_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co25_P4_H1
+/-- info: 'TwinPropNCerts.one_co25_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co25_P4_H1
+/-- info: 'TwinPropNCerts.sep_co25_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co25_P4_H1
+/-- info: 'TwinPropNCerts.sepB_co25_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co25_P4_H1
+/-- info: 'TwinPropNCerts.nv_co25_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co25_P4_H1
+/-- info: 'TwinPropNCerts.fresh_co25_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co25_P4_H1
+/-- info: 'TwinPropNCerts.ctx_co26' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co26
+/-- info: 'TwinPropNCerts.co26_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co26_oneY
+/-- info: 'TwinPropNCerts.co26_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co26_rej
+/-- info: 'TwinPropNCerts.n_co26_P4_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co26_P4_H2
+/-- info: 'TwinPropNCerts.out_co26_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co26_P4_H2
+/-- info: 'TwinPropNCerts.mem_co26_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co26_P4_H2
+/-- info: 'TwinPropNCerts.closed_co26_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co26_P4_H2
+/-- info: 'TwinPropNCerts.arg_co26_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co26_P4_H2
+/-- info: 'TwinPropNCerts.root_co26_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co26_P4_H2
+/-- info: 'TwinPropNCerts.runs_co26_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co26_P4_H2
+/-- info: 'TwinPropNCerts.one_co26_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co26_P4_H2
+/-- info: 'TwinPropNCerts.sep_co26_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co26_P4_H2
+/-- info: 'TwinPropNCerts.sepB_co26_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co26_P4_H2
+/-- info: 'TwinPropNCerts.nv_co26_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co26_P4_H2
+/-- info: 'TwinPropNCerts.fresh_co26_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co26_P4_H2
+/-- info: 'TwinPropNCerts.ctx_co27' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co27
+/-- info: 'TwinPropNCerts.co27_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co27_oneY
+/-- info: 'TwinPropNCerts.co27_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co27_rej
+/-- info: 'TwinPropNCerts.n_co27_P2_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co27_P2_H2
+/-- info: 'TwinPropNCerts.out_co27_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co27_P2_H2
+/-- info: 'TwinPropNCerts.mem_co27_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co27_P2_H2
+/-- info: 'TwinPropNCerts.closed_co27_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co27_P2_H2
+/-- info: 'TwinPropNCerts.arg_co27_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co27_P2_H2
+/-- info: 'TwinPropNCerts.root_co27_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co27_P2_H2
+/-- info: 'TwinPropNCerts.runs_co27_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co27_P2_H2
+/-- info: 'TwinPropNCerts.one_co27_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co27_P2_H2
+/-- info: 'TwinPropNCerts.sep_co27_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co27_P2_H2
+/-- info: 'TwinPropNCerts.sepB_co27_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co27_P2_H2
+/-- info: 'TwinPropNCerts.nv_co27_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co27_P2_H2
+/-- info: 'TwinPropNCerts.fresh_co27_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co27_P2_H2
+/-- info: 'TwinPropNCerts.ctx_co28' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co28
+/-- info: 'TwinPropNCerts.co28_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co28_oneY
+/-- info: 'TwinPropNCerts.co28_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co28_rej
+/-- info: 'TwinPropNCerts.n_co28_P1_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co28_P1_H2
+/-- info: 'TwinPropNCerts.out_co28_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co28_P1_H2
+/-- info: 'TwinPropNCerts.mem_co28_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co28_P1_H2
+/-- info: 'TwinPropNCerts.closed_co28_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co28_P1_H2
+/-- info: 'TwinPropNCerts.arg_co28_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co28_P1_H2
+/-- info: 'TwinPropNCerts.root_co28_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co28_P1_H2
+/-- info: 'TwinPropNCerts.runs_co28_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co28_P1_H2
+/-- info: 'TwinPropNCerts.one_co28_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co28_P1_H2
+/-- info: 'TwinPropNCerts.sep_co28_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co28_P1_H2
+/-- info: 'TwinPropNCerts.sepB_co28_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co28_P1_H2
+/-- info: 'TwinPropNCerts.nv_co28_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co28_P1_H2
+/-- info: 'TwinPropNCerts.fresh_co28_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co28_P1_H2
+/-- info: 'TwinPropNCerts.ctx_co29' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co29
+/-- info: 'TwinPropNCerts.co29_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co29_oneY
+/-- info: 'TwinPropNCerts.co29_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co29_rej
+/-- info: 'TwinPropNCerts.n_co29_P4_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co29_P4_H1
+/-- info: 'TwinPropNCerts.out_co29_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co29_P4_H1
+/-- info: 'TwinPropNCerts.mem_co29_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co29_P4_H1
+/-- info: 'TwinPropNCerts.closed_co29_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co29_P4_H1
+/-- info: 'TwinPropNCerts.arg_co29_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co29_P4_H1
+/-- info: 'TwinPropNCerts.root_co29_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co29_P4_H1
+/-- info: 'TwinPropNCerts.runs_co29_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co29_P4_H1
+/-- info: 'TwinPropNCerts.one_co29_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co29_P4_H1
+/-- info: 'TwinPropNCerts.sep_co29_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co29_P4_H1
+/-- info: 'TwinPropNCerts.sepB_co29_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co29_P4_H1
+/-- info: 'TwinPropNCerts.nv_co29_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co29_P4_H1
+/-- info: 'TwinPropNCerts.fresh_co29_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co29_P4_H1
+/-- info: 'TwinPropNCerts.ctx_co30' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co30
+/-- info: 'TwinPropNCerts.co30_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co30_oneY
+/-- info: 'TwinPropNCerts.co30_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co30_rej
+/-- info: 'TwinPropNCerts.n_co30_P2_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co30_P2_H2
+/-- info: 'TwinPropNCerts.out_co30_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co30_P2_H2
+/-- info: 'TwinPropNCerts.mem_co30_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co30_P2_H2
+/-- info: 'TwinPropNCerts.closed_co30_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co30_P2_H2
+/-- info: 'TwinPropNCerts.arg_co30_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co30_P2_H2
+/-- info: 'TwinPropNCerts.root_co30_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co30_P2_H2
+/-- info: 'TwinPropNCerts.runs_co30_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co30_P2_H2
+/-- info: 'TwinPropNCerts.one_co30_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co30_P2_H2
+/-- info: 'TwinPropNCerts.sep_co30_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co30_P2_H2
+/-- info: 'TwinPropNCerts.sepB_co30_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co30_P2_H2
+/-- info: 'TwinPropNCerts.nv_co30_P2_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co30_P2_H2
+/-- info: 'TwinPropNCerts.fresh_co30_P2_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co30_P2_H2
+/-- info: 'TwinPropNCerts.ctx_co31' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co31
+/-- info: 'TwinPropNCerts.co31_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co31_oneY
+/-- info: 'TwinPropNCerts.co31_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co31_rej
+/-- info: 'TwinPropNCerts.n_co31_P4_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co31_P4_H1
+/-- info: 'TwinPropNCerts.out_co31_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co31_P4_H1
+/-- info: 'TwinPropNCerts.mem_co31_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co31_P4_H1
+/-- info: 'TwinPropNCerts.closed_co31_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co31_P4_H1
+/-- info: 'TwinPropNCerts.arg_co31_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co31_P4_H1
+/-- info: 'TwinPropNCerts.root_co31_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co31_P4_H1
+/-- info: 'TwinPropNCerts.runs_co31_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co31_P4_H1
+/-- info: 'TwinPropNCerts.one_co31_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co31_P4_H1
+/-- info: 'TwinPropNCerts.sep_co31_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co31_P4_H1
+/-- info: 'TwinPropNCerts.sepB_co31_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co31_P4_H1
+/-- info: 'TwinPropNCerts.nv_co31_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co31_P4_H1
+/-- info: 'TwinPropNCerts.fresh_co31_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co31_P4_H1
+/-- info: 'TwinPropNCerts.ctx_co32' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co32
+/-- info: 'TwinPropNCerts.co32_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co32_oneY
+/-- info: 'TwinPropNCerts.co32_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co32_rej
+/-- info: 'TwinPropNCerts.n_co32_P1_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co32_P1_H1
+/-- info: 'TwinPropNCerts.out_co32_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co32_P1_H1
+/-- info: 'TwinPropNCerts.mem_co32_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co32_P1_H1
+/-- info: 'TwinPropNCerts.closed_co32_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co32_P1_H1
+/-- info: 'TwinPropNCerts.arg_co32_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co32_P1_H1
+/-- info: 'TwinPropNCerts.root_co32_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co32_P1_H1
+/-- info: 'TwinPropNCerts.runs_co32_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co32_P1_H1
+/-- info: 'TwinPropNCerts.one_co32_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co32_P1_H1
+/-- info: 'TwinPropNCerts.sep_co32_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co32_P1_H1
+/-- info: 'TwinPropNCerts.sepB_co32_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co32_P1_H1
+/-- info: 'TwinPropNCerts.nv_co32_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co32_P1_H1
+/-- info: 'TwinPropNCerts.fresh_co32_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co32_P1_H1
+/-- info: 'TwinPropNCerts.ctx_co33' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co33
+/-- info: 'TwinPropNCerts.co33_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co33_oneY
+/-- info: 'TwinPropNCerts.co33_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co33_rej
+/-- info: 'TwinPropNCerts.n_co33_P2_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co33_P2_H1
+/-- info: 'TwinPropNCerts.out_co33_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co33_P2_H1
+/-- info: 'TwinPropNCerts.mem_co33_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co33_P2_H1
+/-- info: 'TwinPropNCerts.closed_co33_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co33_P2_H1
+/-- info: 'TwinPropNCerts.arg_co33_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co33_P2_H1
+/-- info: 'TwinPropNCerts.root_co33_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co33_P2_H1
+/-- info: 'TwinPropNCerts.runs_co33_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co33_P2_H1
+/-- info: 'TwinPropNCerts.one_co33_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co33_P2_H1
+/-- info: 'TwinPropNCerts.sep_co33_P2_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co33_P2_H1
+/-- info: 'TwinPropNCerts.sepB_co33_P2_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co33_P2_H1
+/-- info: 'TwinPropNCerts.nv_co33_P2_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co33_P2_H1
+/-- info: 'TwinPropNCerts.fresh_co33_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co33_P2_H1
+/-- info: 'TwinPropNCerts.ctx_co34' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co34
+/-- info: 'TwinPropNCerts.co34_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co34_oneY
+/-- info: 'TwinPropNCerts.co34_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co34_rej
+/-- info: 'TwinPropNCerts.n_co34_P2_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co34_P2_H1
+/-- info: 'TwinPropNCerts.out_co34_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co34_P2_H1
+/-- info: 'TwinPropNCerts.mem_co34_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co34_P2_H1
+/-- info: 'TwinPropNCerts.closed_co34_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co34_P2_H1
+/-- info: 'TwinPropNCerts.arg_co34_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co34_P2_H1
+/-- info: 'TwinPropNCerts.root_co34_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co34_P2_H1
+/-- info: 'TwinPropNCerts.runs_co34_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co34_P2_H1
+/-- info: 'TwinPropNCerts.one_co34_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co34_P2_H1
+/-- info: 'TwinPropNCerts.sep_co34_P2_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co34_P2_H1
+/-- info: 'TwinPropNCerts.sepB_co34_P2_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co34_P2_H1
+/-- info: 'TwinPropNCerts.nv_co34_P2_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co34_P2_H1
+/-- info: 'TwinPropNCerts.fresh_co34_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co34_P2_H1
+/-- info: 'TwinPropNCerts.ctx_co35' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co35
+/-- info: 'TwinPropNCerts.co35_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co35_oneY
+/-- info: 'TwinPropNCerts.co35_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co35_rej
+/-- info: 'TwinPropNCerts.n_co35_P2_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co35_P2_H1
+/-- info: 'TwinPropNCerts.out_co35_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co35_P2_H1
+/-- info: 'TwinPropNCerts.mem_co35_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co35_P2_H1
+/-- info: 'TwinPropNCerts.closed_co35_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co35_P2_H1
+/-- info: 'TwinPropNCerts.arg_co35_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co35_P2_H1
+/-- info: 'TwinPropNCerts.root_co35_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co35_P2_H1
+/-- info: 'TwinPropNCerts.runs_co35_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co35_P2_H1
+/-- info: 'TwinPropNCerts.one_co35_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co35_P2_H1
+/-- info: 'TwinPropNCerts.sep_co35_P2_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co35_P2_H1
+/-- info: 'TwinPropNCerts.sepB_co35_P2_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co35_P2_H1
+/-- info: 'TwinPropNCerts.nv_co35_P2_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co35_P2_H1
+/-- info: 'TwinPropNCerts.fresh_co35_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co35_P2_H1
+/-- info: 'TwinPropNCerts.ctx_co36' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co36
+/-- info: 'TwinPropNCerts.co36_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co36_oneY
+/-- info: 'TwinPropNCerts.co36_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co36_rej
+/-- info: 'TwinPropNCerts.n_co36_P4_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co36_P4_H2
+/-- info: 'TwinPropNCerts.out_co36_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co36_P4_H2
+/-- info: 'TwinPropNCerts.mem_co36_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co36_P4_H2
+/-- info: 'TwinPropNCerts.closed_co36_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co36_P4_H2
+/-- info: 'TwinPropNCerts.arg_co36_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co36_P4_H2
+/-- info: 'TwinPropNCerts.root_co36_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co36_P4_H2
+/-- info: 'TwinPropNCerts.runs_co36_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co36_P4_H2
+/-- info: 'TwinPropNCerts.one_co36_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co36_P4_H2
+/-- info: 'TwinPropNCerts.sep_co36_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co36_P4_H2
+/-- info: 'TwinPropNCerts.sepB_co36_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co36_P4_H2
+/-- info: 'TwinPropNCerts.nv_co36_P4_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co36_P4_H2
+/-- info: 'TwinPropNCerts.fresh_co36_P4_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co36_P4_H2
+/-- info: 'TwinPropNCerts.ctx_co37' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co37
+/-- info: 'TwinPropNCerts.co37_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co37_oneY
+/-- info: 'TwinPropNCerts.co37_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co37_rej
+/-- info: 'TwinPropNCerts.n_co37_P2_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co37_P2_H1
+/-- info: 'TwinPropNCerts.out_co37_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co37_P2_H1
+/-- info: 'TwinPropNCerts.mem_co37_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co37_P2_H1
+/-- info: 'TwinPropNCerts.closed_co37_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co37_P2_H1
+/-- info: 'TwinPropNCerts.arg_co37_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co37_P2_H1
+/-- info: 'TwinPropNCerts.root_co37_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co37_P2_H1
+/-- info: 'TwinPropNCerts.runs_co37_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co37_P2_H1
+/-- info: 'TwinPropNCerts.one_co37_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co37_P2_H1
+/-- info: 'TwinPropNCerts.sep_co37_P2_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co37_P2_H1
+/-- info: 'TwinPropNCerts.sepB_co37_P2_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co37_P2_H1
+/-- info: 'TwinPropNCerts.nv_co37_P2_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co37_P2_H1
+/-- info: 'TwinPropNCerts.fresh_co37_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co37_P2_H1
+/-- info: 'TwinPropNCerts.ctx_co38' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co38
+/-- info: 'TwinPropNCerts.co38_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co38_oneY
+/-- info: 'TwinPropNCerts.co38_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co38_rej
+/-- info: 'TwinPropNCerts.n_co38_P2_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co38_P2_H1
+/-- info: 'TwinPropNCerts.out_co38_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co38_P2_H1
+/-- info: 'TwinPropNCerts.mem_co38_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co38_P2_H1
+/-- info: 'TwinPropNCerts.closed_co38_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co38_P2_H1
+/-- info: 'TwinPropNCerts.arg_co38_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co38_P2_H1
+/-- info: 'TwinPropNCerts.root_co38_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co38_P2_H1
+/-- info: 'TwinPropNCerts.runs_co38_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co38_P2_H1
+/-- info: 'TwinPropNCerts.one_co38_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co38_P2_H1
+/-- info: 'TwinPropNCerts.sep_co38_P2_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co38_P2_H1
+/-- info: 'TwinPropNCerts.sepB_co38_P2_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co38_P2_H1
+/-- info: 'TwinPropNCerts.nv_co38_P2_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co38_P2_H1
+/-- info: 'TwinPropNCerts.fresh_co38_P2_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co38_P2_H1
+/-- info: 'TwinPropNCerts.ctx_co39' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co39
+/-- info: 'TwinPropNCerts.co39_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co39_oneY
+/-- info: 'TwinPropNCerts.co39_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co39_rej
+/-- info: 'TwinPropNCerts.n_co39_P4_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co39_P4_H1
+/-- info: 'TwinPropNCerts.out_co39_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co39_P4_H1
+/-- info: 'TwinPropNCerts.mem_co39_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co39_P4_H1
+/-- info: 'TwinPropNCerts.closed_co39_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co39_P4_H1
+/-- info: 'TwinPropNCerts.arg_co39_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co39_P4_H1
+/-- info: 'TwinPropNCerts.root_co39_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co39_P4_H1
+/-- info: 'TwinPropNCerts.runs_co39_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co39_P4_H1
+/-- info: 'TwinPropNCerts.one_co39_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co39_P4_H1
+/-- info: 'TwinPropNCerts.sep_co39_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co39_P4_H1
+/-- info: 'TwinPropNCerts.sepB_co39_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co39_P4_H1
+/-- info: 'TwinPropNCerts.nv_co39_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co39_P4_H1
+/-- info: 'TwinPropNCerts.fresh_co39_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co39_P4_H1
+/-- info: 'TwinPropNCerts.ctx_co40' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_co40
+/-- info: 'TwinPropNCerts.co40_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.co40_oneY
+/-- info: 'TwinPropNCerts.co40_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.co40_rej
+/-- info: 'TwinPropNCerts.n_co40_P4_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_co40_P4_H1
+/-- info: 'TwinPropNCerts.out_co40_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_co40_P4_H1
+/-- info: 'TwinPropNCerts.mem_co40_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_co40_P4_H1
+/-- info: 'TwinPropNCerts.closed_co40_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_co40_P4_H1
+/-- info: 'TwinPropNCerts.arg_co40_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_co40_P4_H1
+/-- info: 'TwinPropNCerts.root_co40_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_co40_P4_H1
+/-- info: 'TwinPropNCerts.runs_co40_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_co40_P4_H1
+/-- info: 'TwinPropNCerts.one_co40_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_co40_P4_H1
+/-- info: 'TwinPropNCerts.sep_co40_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_co40_P4_H1
+/-- info: 'TwinPropNCerts.sepB_co40_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_co40_P4_H1
+/-- info: 'TwinPropNCerts.nv_co40_P4_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_co40_P4_H1
+/-- info: 'TwinPropNCerts.fresh_co40_P4_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_co40_P4_H1
+/-- info: 'TwinPropNCerts.ctx_pe1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_pe1
+/-- info: 'TwinPropNCerts.pe1_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.pe1_oneY
+/-- info: 'TwinPropNCerts.pe1_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.pe1_rej
+/-- info: 'TwinPropNCerts.n_pe1_P3_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_pe1_P3_H1
+/-- info: 'TwinPropNCerts.out_pe1_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_pe1_P3_H1
+/-- info: 'TwinPropNCerts.mem_pe1_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_pe1_P3_H1
+/-- info: 'TwinPropNCerts.closed_pe1_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_pe1_P3_H1
+/-- info: 'TwinPropNCerts.arg_pe1_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_pe1_P3_H1
+/-- info: 'TwinPropNCerts.root_pe1_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_pe1_P3_H1
+/-- info: 'TwinPropNCerts.runs_pe1_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_pe1_P3_H1
+/-- info: 'TwinPropNCerts.one_pe1_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_pe1_P3_H1
+/-- info: 'TwinPropNCerts.sep_pe1_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_pe1_P3_H1
+/-- info: 'TwinPropNCerts.sepB_pe1_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_pe1_P3_H1
+/-- info: 'TwinPropNCerts.nv_pe1_P3_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_pe1_P3_H1
+/-- info: 'TwinPropNCerts.fresh_pe1_P3_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_pe1_P3_H1
+/-- info: 'TwinPropNCerts.ctx_sx1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_sx1
+/-- info: 'TwinPropNCerts.sx1_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.sx1_oneY
+/-- info: 'TwinPropNCerts.sx1_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.sx1_rej
+/-- info: 'TwinPropNCerts.n_sx1_P1_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_sx1_P1_H1
+/-- info: 'TwinPropNCerts.out_sx1_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_sx1_P1_H1
+/-- info: 'TwinPropNCerts.mem_sx1_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_sx1_P1_H1
+/-- info: 'TwinPropNCerts.closed_sx1_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_sx1_P1_H1
+/-- info: 'TwinPropNCerts.arg_sx1_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_sx1_P1_H1
+/-- info: 'TwinPropNCerts.root_sx1_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_sx1_P1_H1
+/-- info: 'TwinPropNCerts.runs_sx1_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_sx1_P1_H1
+/-- info: 'TwinPropNCerts.one_sx1_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_sx1_P1_H1
+/-- info: 'TwinPropNCerts.sep_sx1_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_sx1_P1_H1
+/-- info: 'TwinPropNCerts.sepB_sx1_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_sx1_P1_H1
+/-- info: 'TwinPropNCerts.nv_sx1_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_sx1_P1_H1
+/-- info: 'TwinPropNCerts.ctx_sx2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_sx2
+/-- info: 'TwinPropNCerts.sx2_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.sx2_oneY
+/-- info: 'TwinPropNCerts.sx2_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.sx2_rej
+/-- info: 'TwinPropNCerts.n_sx2_P1_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_sx2_P1_H1
+/-- info: 'TwinPropNCerts.out_sx2_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_sx2_P1_H1
+/-- info: 'TwinPropNCerts.mem_sx2_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_sx2_P1_H1
+/-- info: 'TwinPropNCerts.range_sx2_P1_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.range_sx2_P1_H1
+/-- info: 'TwinPropNCerts.cl0_sx2_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl0_sx2_P1_H1
+/-- info: 'TwinPropNCerts.cl1_sx2_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl1_sx2_P1_H1
+/-- info: 'TwinPropNCerts.closed_sx2_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_sx2_P1_H1
+/-- info: 'TwinPropNCerts.arg_sx2_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_sx2_P1_H1
+/-- info: 'TwinPropNCerts.root_sx2_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_sx2_P1_H1
+/-- info: 'TwinPropNCerts.runs_sx2_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_sx2_P1_H1
+/-- info: 'TwinPropNCerts.one_sx2_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_sx2_P1_H1
+/-- info: 'TwinPropNCerts.sep_sx2_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_sx2_P1_H1
+/-- info: 'TwinPropNCerts.sepB_sx2_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_sx2_P1_H1
+/-- info: 'TwinPropNCerts.nv_sx2_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_sx2_P1_H1
+/-- info: 'TwinPropNCerts.ctx_ex1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_ex1
+/-- info: 'TwinPropNCerts.ex1_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ex1_oneY
+/-- info: 'TwinPropNCerts.ex1_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.ex1_rej
+/-- info: 'TwinPropNCerts.n_ex1_P1_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_ex1_P1_H1
+/-- info: 'TwinPropNCerts.out_ex1_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_ex1_P1_H1
+/-- info: 'TwinPropNCerts.mem_ex1_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_ex1_P1_H1
+/-- info: 'TwinPropNCerts.closed_ex1_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_ex1_P1_H1
+/-- info: 'TwinPropNCerts.arg_ex1_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_ex1_P1_H1
+/-- info: 'TwinPropNCerts.root_ex1_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_ex1_P1_H1
+/-- info: 'TwinPropNCerts.runs_ex1_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_ex1_P1_H1
+/-- info: 'TwinPropNCerts.one_ex1_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_ex1_P1_H1
+/-- info: 'TwinPropNCerts.sep_ex1_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_ex1_P1_H1
+/-- info: 'TwinPropNCerts.sepB_ex1_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_ex1_P1_H1
+/-- info: 'TwinPropNCerts.nv_ex1_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_ex1_P1_H1
+/-- info: 'TwinPropNCerts.fresh_ex1_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_ex1_P1_H1
+/-- info: 'TwinPropNCerts.ctx_ex2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_ex2
+/-- info: 'TwinPropNCerts.ex2_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ex2_oneY
+/-- info: 'TwinPropNCerts.ex2_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.ex2_rej
+/-- info: 'TwinPropNCerts.n_ex2_P1_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_ex2_P1_H2
+/-- info: 'TwinPropNCerts.out_ex2_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_ex2_P1_H2
+/-- info: 'TwinPropNCerts.mem_ex2_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_ex2_P1_H2
+/-- info: 'TwinPropNCerts.closed_ex2_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_ex2_P1_H2
+/-- info: 'TwinPropNCerts.arg_ex2_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_ex2_P1_H2
+/-- info: 'TwinPropNCerts.root_ex2_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_ex2_P1_H2
+/-- info: 'TwinPropNCerts.runs_ex2_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_ex2_P1_H2
+/-- info: 'TwinPropNCerts.one_ex2_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_ex2_P1_H2
+/-- info: 'TwinPropNCerts.sep_ex2_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_ex2_P1_H2
+/-- info: 'TwinPropNCerts.sepB_ex2_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_ex2_P1_H2
+/-- info: 'TwinPropNCerts.nv_ex2_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_ex2_P1_H2
+/-- info: 'TwinPropNCerts.fresh_ex2_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_ex2_P1_H2
+/-- info: 'TwinPropNCerts.ctx_ex3' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_ex3
+/-- info: 'TwinPropNCerts.ex3_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ex3_oneY
+/-- info: 'TwinPropNCerts.ex3_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.ex3_rej
+/-- info: 'TwinPropNCerts.n_ex3_P1_H2' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_ex3_P1_H2
+/-- info: 'TwinPropNCerts.out_ex3_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_ex3_P1_H2
+/-- info: 'TwinPropNCerts.mem_ex3_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_ex3_P1_H2
+/-- info: 'TwinPropNCerts.closed_ex3_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_ex3_P1_H2
+/-- info: 'TwinPropNCerts.arg_ex3_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_ex3_P1_H2
+/-- info: 'TwinPropNCerts.root_ex3_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_ex3_P1_H2
+/-- info: 'TwinPropNCerts.runs_ex3_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.runs_ex3_P1_H2
+/-- info: 'TwinPropNCerts.one_ex3_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_ex3_P1_H2
+/-- info: 'TwinPropNCerts.sep_ex3_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_ex3_P1_H2
+/-- info: 'TwinPropNCerts.sepB_ex3_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_ex3_P1_H2
+/-- info: 'TwinPropNCerts.nv_ex3_P1_H2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.nv_ex3_P1_H2
+/-- info: 'TwinPropNCerts.fresh_ex3_P1_H2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.fresh_ex3_P1_H2
+/-- info: 'TwinPropNCerts.ctx_ft10' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ctx_ft10
+/-- info: 'TwinPropNCerts.ft10_oneY' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.ft10_oneY
+/-- info: 'TwinPropNCerts.ft10_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.ft10_rej
+/-- info: 'TwinPropNCerts.n_ft10_P1_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.n_ft10_P1_H1
+/-- info: 'TwinPropNCerts.out_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.out_ft10_P1_H1
+/-- info: 'TwinPropNCerts.mem_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.mem_ft10_P1_H1
+/-- info: 'TwinPropNCerts.range_ft10_P1_H1' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinPropNCerts.range_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl0_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl0_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl1_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl1_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl2_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl2_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl3_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl3_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl4_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl4_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl5_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl5_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl6_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl6_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl7_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl7_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl8_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl8_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl9_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl9_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl10_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl10_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl11_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl11_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl12_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl12_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl13_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl13_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl14_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl14_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl15_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl15_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl16_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl16_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl17_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl17_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl18_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl18_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl19_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl19_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl20_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl20_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl21_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl21_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl22_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl22_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl23_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl23_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl24_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl24_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl25_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl25_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl26_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl26_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl27_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl27_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl28_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl28_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl29_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl29_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl30_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl30_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl31_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl31_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl32_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl32_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl33_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl33_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl34_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl34_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl35_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl35_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl36_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl36_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl37_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl37_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl38_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl38_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl39_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl39_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl40_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl40_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl41_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl41_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl42_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl42_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl43_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl43_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl44_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl44_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl45_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl45_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl46_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl46_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl47_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl47_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl48_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl48_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl49_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl49_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl50_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl50_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl51_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl51_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl52_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl52_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl53_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl53_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl54_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl54_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl55_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl55_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl56_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl56_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl57_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl57_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl58_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl58_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl59_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl59_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl60_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl60_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl61_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl61_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl62_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl62_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl63_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl63_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl64_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl64_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl65_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl65_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl66_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl66_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl67_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl67_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl68_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl68_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl69_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl69_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl70_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl70_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl71_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl71_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl72_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl72_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl73_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl73_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl74_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl74_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl75_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl75_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl76_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl76_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl77_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl77_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl78_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl78_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl79_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl79_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl80_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl80_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl81_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl81_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl82_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl82_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl83_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl83_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl84_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl84_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl85_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl85_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl86_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl86_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl87_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl87_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl88_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl88_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl89_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl89_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl90_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl90_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl91_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl91_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl92_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl92_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl93_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl93_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl94_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl94_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl95_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl95_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl96_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl96_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl97_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl97_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl98_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl98_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl99_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl99_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl100_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl100_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl101_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl101_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl102_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl102_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl103_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl103_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl104_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl104_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl105_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl105_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl106_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl106_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl107_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl107_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl108_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl108_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl109_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl109_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl110_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl110_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl111_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl111_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl112_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl112_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl113_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl113_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl114_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl114_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl115_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl115_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl116_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl116_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl117_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl117_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl118_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl118_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl119_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl119_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl120_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl120_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl121_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl121_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl122_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl122_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl123_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl123_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl124_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl124_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl125_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl125_ft10_P1_H1
+/-- info: 'TwinPropNCerts.cl126_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.cl126_ft10_P1_H1
+/-- info: 'TwinPropNCerts.closed_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.closed_ft10_P1_H1
+/-- info: 'TwinPropNCerts.arg_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.arg_ft10_P1_H1
+/-- info: 'TwinPropNCerts.root_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.root_ft10_P1_H1
+/-- info: 'TwinPropNCerts.vac_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.vac_ft10_P1_H1
+/-- info: 'TwinPropNCerts.one_ft10_P1_H1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.one_ft10_P1_H1
+/-- info: 'TwinPropNCerts.sep_ft10_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sep_ft10_P1_H1
+/-- info: 'TwinPropNCerts.sepB_ft10_P1_H1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropNCerts.sepB_ft10_P1_H1
+/-- info: 'TwinPropNCerts.ctl_arg_rejected' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.ctl_arg_rejected
+/-- info: 'TwinPropNCerts.ctl_drop_rejected' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.ctl_drop_rejected
+/-- info: 'TwinPropNCerts.ctl_nv' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinPropNCerts.ctl_nv
