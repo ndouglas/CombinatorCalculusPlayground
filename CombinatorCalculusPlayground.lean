@@ -199,3 +199,4 @@ import CombinatorCalculusPlayground.Universality.TwinPropNCerts2
 import CombinatorCalculusPlayground.Universality.TwinPropNCerts3
 import CombinatorCalculusPlayground.Universality.TwinPropNCerts4
 import CombinatorCalculusPlayground.Universality.TwinTT
+import CombinatorCalculusPlayground.Universality.TwinClaimP
