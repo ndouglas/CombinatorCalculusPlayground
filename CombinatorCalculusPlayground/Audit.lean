@@ -19412,6 +19412,8 @@ theorem Stage530.t3_link : TwinInvDeferCerts.t3 = TwinInvCerts.t3 := rfl
 #guard_msgs in #print axioms TwinTT.tt_V
 /-- info: 'TwinTT.tt_U' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinTT.tt_U
+/-- info: 'TwinTT.tt_of_schema' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.tt_of_schema
 /-- info: 'TwinTT.corN1_TT' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinTT.corN1_TT
 /-- info: 'TwinTT.notJoin_of_N_TT' depends on axioms: [propext, Quot.sound] -/

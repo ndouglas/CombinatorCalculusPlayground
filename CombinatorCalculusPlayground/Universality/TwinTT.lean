@@ -18,7 +18,7 @@
 -- * **TT from leaf counts** (`tt_of_lc`): two K-free normal sides `S Aᵢ (fᵢ xᵢ)` with `Aᵢ ≠ S`, `|xᵢ| < |Aᵢ|`,
 --   `|τ¹| < |τ²|` and both children of `τ²` smaller than `τ¹` satisfy TT.
 -- * **TT for the schemas, every parameter** (`tt_theta`, `tt_omega`, `tt_kappa`, `tt_T`, `tt_U`, `tt_V`): for all
---   K-free normal `X`, `Y`, `V` and every `k`.
+--   K-free normal `X`, `Y`, `V` and every `k`; `tt_of_schema`: every pair in `InSchemas` (either orientation).
 -- * **Route theorems over TT** (`notJoin_rs_TT`, `notJoin_of_N_TT`, `corN1_TT`, `theoremAStar_TT`, `c75_rs_TT`,
 --   `propFStar_TT`, `propL_TT`, `propFStarL_TT`), and the P1–P4 corollaries re-derived from them (`corN2_P1_TT` …,
 --   `c75_rs_P1_TT` …) as a consistency check.
@@ -382,6 +382,22 @@ theorem tt_V {X : Term} (kX : KFree X) (nX : NormalForm X) : TT (TwinFamilies.V�
 /-- **TT on U(X) = Ω₀(X, S)** [kernel], every K-free normal `X`. -/
 theorem tt_U {X : Term} (kX : KFree X) (nX : NormalForm X) : TT (TwinFamilies.U₁ X) (TwinFamilies.U₂ X) :=
   tt_omega 0 kX nX .S TwinFamilies.nf_S
+
+/-- membership in the known schemas Θ ∪ Ω_k ∪ K, in either orientation, with K-free normal parameters (C80's
+right-hand side, R76 §1.7). -/
+inductive InSchemas : Term → Term → Prop
+  | theta {X Y : Term} : KFree X → NormalForm X → KFree Y → NormalForm Y → InSchemas (Θ₁ X Y) (Θ₂ X Y)
+  | omega (k : Nat) {X Y : Term} : KFree X → NormalForm X → KFree Y → NormalForm Y → InSchemas (Ω₁ k X Y) (Ω₂ k X Y)
+  | kappa {V : Term} : KFree V → NormalForm V → InSchemas (TwinKappa.K₁ V) (TwinKappa.K₂ V)
+  | swap {τ₁ τ₂ : Term} : InSchemas τ₁ τ₂ → InSchemas τ₂ τ₁
+
+/-- **schema membership ⇒ TT** [kernel] (so C80 ⇒ TT on the pairs C80 covers). -/
+theorem tt_of_schema {τ₁ τ₂ : Term} (h : InSchemas τ₁ τ₂) : TT τ₁ τ₂ := by
+  induction h with
+  | theta kX nX kY nY => exact tt_theta kX nX kY nY
+  | omega k kX nX kY nY => exact tt_omega k kX nX kY nY
+  | kappa kV nV => exact tt_kappa kV nV
+  | swap _ ih => exact ih.symm
 
 -- ## 6. The route theorems over TT
 
