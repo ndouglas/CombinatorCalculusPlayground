@@ -169,6 +169,7 @@ import CombinatorCalculusPlayground.Universality.TwinPropNCerts1
 import CombinatorCalculusPlayground.Universality.TwinPropNCerts2
 import CombinatorCalculusPlayground.Universality.TwinPropNCerts3
 import CombinatorCalculusPlayground.Universality.TwinPropNCerts4
+import CombinatorCalculusPlayground.Universality.TwinTT
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -19329,3 +19330,147 @@ theorem Stage530.t3_link : TwinInvDeferCerts.t3 = TwinInvCerts.t3 := rfl
 #guard_msgs in #print axioms TwinPropNCerts.ctl_drop_rejected
 /-- info: 'TwinPropNCerts.ctl_nv' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinPropNCerts.ctl_nv
+
+-- ## Stage 544: TT in the kernel for every schema pair; Proposition RS; the A*/B/N route over TT (`Universality/TwinTT.lean`)
+/-- info: 'TwinTT.lc_app' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinTT.lc_app
+/-- info: 'TwinTT.lc_S' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinTT.lc_S
+/-- info: 'TwinTT.lc_rsp' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.lc_rsp
+/-- info: 'TwinTT.normal_app_left' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinTT.normal_app_left
+/-- info: 'TwinTT.normal_app_right' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinTT.normal_app_right
+/-- info: 'TwinTT.normal_rsp' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinTT.normal_rsp
+/-- info: 'TwinTT.rsp_step' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinTT.rsp_step
+/-- info: 'TwinTT.prsp_step' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinTT.prsp_step
+/-- info: 'TwinTT.prsp_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinTT.prsp_steps
+/-- info: 'TwinTT.not_step_S' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinTT.not_step_S
+/-- info: 'TwinTT.step_to_SA' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinTT.step_to_SA
+/-- info: 'TwinTT.step_to_sab' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinTT.step_to_sab
+/-- info: 'TwinTT.sab_step_inv' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinTT.sab_step_inv
+/-- info: 'TwinTT.sab_steps_inv' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinTT.sab_steps_inv
+/-- info: 'TwinTT.eq_of_isSAB' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinTT.eq_of_isSAB
+/-- info: 'TwinTT.lemmaPS' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinTT.lemmaPS
+/-- info: 'TwinTT.propRS_a' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinTT.propRS_a
+/-- info: 'TwinTT.propRS_b' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinTT.propRS_b
+/-- info: 'TwinTT.ii_of_lc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.ii_of_lc
+/-- info: 'TwinTT.mv_ofT' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinTT.mv_ofT
+/-- info: 'TwinTT.thmSH' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.thmSH
+/-- info: 'TwinTT.Side.mv4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.Side.mv4
+/-- info: 'TwinTT.Side.pside' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.Side.pside
+/-- info: 'TwinTT.Side.sabT' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinTT.Side.sabT
+/-- info: 'TwinTT.TT.symm' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinTT.TT.symm
+/-- info: 'TwinTT.TT.ne' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinTT.TT.ne
+/-- info: 'TwinTT.lc_ofT' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinTT.lc_ofT
+/-- info: 'TwinTT.condI_app' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinTT.condI_app
+/-- info: 'TwinTT.not_gsub_of_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.not_gsub_of_lt
+/-- info: 'TwinTT.not_gsub_app' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.not_gsub_app
+/-- info: 'TwinTT.side_of_lc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.side_of_lc
+/-- info: 'TwinTT.tt_of_lc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.tt_of_lc
+/-- info: 'TwinTT.kfree_sWrap' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinTT.kfree_sWrap
+/-- info: 'TwinTT.app_ne_S' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinTT.app_ne_S
+/-- info: 'TwinTT.tt_theta' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.tt_theta
+/-- info: 'TwinTT.tt_omega' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.tt_omega
+/-- info: 'TwinTT.tt_kappa' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.tt_kappa
+/-- info: 'TwinTT.tt_T' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.tt_T
+/-- info: 'TwinTT.tt_V' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.tt_V
+/-- info: 'TwinTT.tt_U' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.tt_U
+/-- info: 'TwinTT.corN1_TT' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinTT.corN1_TT
+/-- info: 'TwinTT.notJoin_of_N_TT' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.notJoin_of_N_TT
+/-- info: 'TwinTT.notJoin_rs_TT' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.notJoin_rs_TT
+/-- info: 'TwinTT.theoremAStar_TT' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.theoremAStar_TT
+/-- info: 'TwinTT.c75_rs_TT' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.c75_rs_TT
+/-- info: 'TwinTT.propFStar_TT' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinTT.propFStar_TT
+/-- info: 'TwinTT.propL_TT' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.propL_TT
+/-- info: 'TwinTT.propFStarL_TT' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.propFStarL_TT
+/-- info: 'TwinTT.tt_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.tt_P1
+/-- info: 'TwinTT.tt_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.tt_P2
+/-- info: 'TwinTT.tt_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.tt_P3
+/-- info: 'TwinTT.tt_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.tt_P4
+/-- info: 'TwinTT.corN2_P1_TT' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.corN2_P1_TT
+/-- info: 'TwinTT.corN2_P2_TT' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.corN2_P2_TT
+/-- info: 'TwinTT.corN2_P3_TT' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.corN2_P3_TT
+/-- info: 'TwinTT.corN2_P4_TT' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.corN2_P4_TT
+/-- info: 'TwinTT.c75_rs_P1_TT' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.c75_rs_P1_TT
+/-- info: 'TwinTT.c75_rs_P2_TT' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.c75_rs_P2_TT
+/-- info: 'TwinTT.c75_rs_P3_TT' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.c75_rs_P3_TT
+/-- info: 'TwinTT.c75_rs_P4_TT' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.c75_rs_P4_TT
+/-- info: 'TwinTT.tt_P1234_facts' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.tt_P1234_facts
+/-- info: 'TwinTT.ctl_ii_not_TT' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinTT.ctl_ii_not_TT
+/-- info: 'TwinTT.ctl_i_not_TT' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinTT.ctl_i_not_TT
+/-- info: 'TwinTT.ctl_ss_not_TT' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinTT.ctl_ss_not_TT
+/-- info: 'TwinTT.ctl_ss_mv' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinTT.ctl_ss_mv
+/-- info: 'TwinTT.census20_eq' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinTT.census20_eq
+/-- info: 'TwinTT.tt_census20' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.tt_census20
+/-- info: 'TwinTT.ctx20_rs' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinTT.ctx20_rs
+/-- info: 'TwinTT.ctx20_normal' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinTT.ctx20_normal
+/-- info: 'TwinTT.tf_ctx20' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinTT.tf_ctx20
+/-- info: 'TwinTT.notJoin_census20' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinTT.notJoin_census20
