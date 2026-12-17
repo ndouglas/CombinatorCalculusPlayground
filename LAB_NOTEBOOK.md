@@ -11845,15 +11845,16 @@ separation stands; `stage425_pairs16w40_4m.out`).
 
 ## 2026-12-16 — Stage 544 (Lean): TT in the kernel for every schema pair; Proposition RS; the A\*/B/N route stated over TT
 
-- New `Universality/TwinTT.lean` (72 theorems, hand-written, ≈ 1 s; axioms within [propext, Quot.sound]; all pinned
-  in `Audit.lean`). Not reviewed.
+- New `Universality/TwinTT.lean` (73 theorems, hand-written, ≈ 1 s; axioms within [propext, Quot.sound]; all pinned
+  in `Audit.lean`). Reviewed once (0 B, 0 m, 2 minor, 4 nits; all applied: TT reworded as a sufficient bundle, `tt_P1234_facts` extended, `lemmaPS_iff` added, P3 = V(S) correction in notes §137).
 - **Proposition RS** [kernel]: Lemma PS (⇒) by induction on the reduction (the last non-`S X Y` step is the root step
   `S S b A′ → S A′ (b A′)`), Lemma RS for proper right-spine nodes of any shape (a node's reduct stays on the proper
   spine), and confluence + normality to identify the spine node with A. Leaf-count form `ii_of_lc`: `S A (f x)` normal
   with |x| < |A| satisfies (ii). (b): `S S f A ⟶ S A (f A)`.
 - **Theorem SH, M half** [kernel]: `mv (ofT τ) = mT τ`, then `TwinEQ.mT_of_eq`. The twin ⇒ shape half not attempted.
 - **TT** (`Side`, `TT`): the per-side list (K-free, normal, `S A B` with A ≠ S, (i) as `condI`, (ii)) plus
-  non-nesting, read off the route lemmas' signatures; MV4 / `PSide` / `sab` form / distinctness derived.
+  non-nesting: a sufficient bundle for the route lemmas' signatures, stronger in the shape field (MV4 strengthened to
+  A ≠ S; review n1); MV4 / `PSide` / `sab` form / distinctness derived.
 - **TT-schema** [kernel]: `tt_of_lc` turns TT into five leaf-count inequalities; `tt_theta`, `tt_omega` (∀ k),
   `tt_kappa`, `tt_T` / `tt_U` / `tt_V` for all K-free normal parameters; `tt_of_schema` for both orientations. The
   feared obstacle — (i)/(ii) for Ω_k for all k — did not materialise: in every schema side B's argument is Y (or S)

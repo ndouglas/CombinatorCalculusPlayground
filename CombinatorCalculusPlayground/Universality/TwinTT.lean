@@ -11,7 +11,8 @@
 -- * **Theorem SH, M half** (`mv_ofT`, `thmSH`): a K-free `S A B` with `A ≠ S` has M value 4 (`TwinEQ.mT_Sab`: the
 --   closed-value table facts `cvCheck_ok`, `sabCheck_ok` by `decide`, and induction). The twin ⇒ shape half of R76's
 --   Theorem SH is **not** formalised here.
--- * **TT** (`Side`, `TT`): exactly the per-pair hypotheses of the kernel route lemmas — per side K-free, normal, shape
+-- * **TT** (`Side`, `TT`): a sufficient bundle for the kernel route lemmas (stronger in the shape field: the union of
+--   their per-pair hypotheses, with MV4 strengthened to C79's shape fact; `ctl_ss_mv` shows the gap) — per side K-free, normal, shape
 --   `S A B` with `A ≠ S`, condition (i) (`TwinPropN.condI` against the other side), condition (ii) (every `u ⟶* τ` is
 --   `S X Y`); and non-nesting both ways. Derived: `Side.mv4` (SH), `Side.pside` (Lemma P*'s hypotheses),
 --   `Side.sabT` (the `sab` form), `TT.ne`, `TT.symm`.
@@ -181,6 +182,18 @@ theorem lemmaPS {A B : Tm} {u v : Tm} (h : GT.Steps u v) (e : v = .app (.app .S 
       · exact .inr ⟨b, A', b₂, a₂⟩
     · exact .inr h
 
+/-- **Lemma PS** [kernel] (R76 §1.2, both directions): some `u ⟶* S A B` is not `S X Y` ⇔ `b A′ ⟶* B` and
+`A′ ⟶* A` for some `b`, `A′` (⇐: `S S b A′ ⟶ S A′ (b A′) ⟶* S A B`). -/
+theorem lemmaPS_iff {A B : Tm} : (∃ u, GT.Steps u (.app (.app .S A) B) ∧ isSAB u = false) ↔
+    ∃ b A', GT.Steps (.app b A') B ∧ GT.Steps A' A := by
+  constructor
+  · rintro ⟨u, hu, hs⟩
+    rcases lemmaPS hu rfl with h | h
+    · rw [hs] at h; cases h
+    · exact h
+  · rintro ⟨b, A', h₁, h₂⟩
+    exact ⟨_, .tail (.S_red _ _ _) (GT.Steps.congApp (GT.Steps.congR h₂) h₁), rfl⟩
+
 /-- **Proposition RS (a)** [kernel] (R76 §1.2): for `S A B` normal, if some `u ⟶* S A B` is not `S X Y` (side
 condition (ii) fails), then `A` is a proper right-spine node of `B`. -/
 theorem propRS_a {A B : Tm} (hn : Normal (.app (.app .S A) B)) {u : Tm} (hu : GT.Steps u (.app (.app .S A) B))
@@ -244,9 +257,11 @@ structure Side (τ τ' : Term) : Prop where
   cii : ∀ u, GT.Steps u (ofT τ) → isSAB u = true
 
 /-- **TT** (C79, R75 / R76): both sides satisfy `Side` against the other, and neither side is a subterm of the
-other. These are exactly the per-pair hypotheses of `TwinPStar.theoremAStar`, `TwinLemmaB.corB1_nest` /
-`propFStar`, `TwinPropN.corN1` / `notJoin_of_N` / `notJoin_rs` and `TwinPropN.propL` / `propFStar_L`
-(M value 4 is derived: `Side.mv4`). -/
+other. A **sufficient bundle** (stronger in the shape field) for the per-pair hypotheses of
+`TwinPStar.theoremAStar`, `TwinLemmaB.corB1_nest` / `propFStar`, `TwinPropN.corN1` / `notJoin_of_N` / `notJoin_rs`
+and `TwinPropN.propL` / `propFStar_L`: their union, with M value 4 strengthened to the shape `S A B`, `A ≠ S`
+(M value 4 is derived: `Side.mv4`; `ctl_ss_mv` is an M-value-4 pair failing the shape field, where the old lemmas
+apply but the `*_TT` versions do not). -/
 structure TT (τ₁ τ₂ : Term) : Prop where
   s₁ : Side τ₁ τ₂
   s₂ : Side τ₂ τ₁
@@ -512,11 +527,19 @@ theorem c75_rs_P3_TT {C₀ : GT Nat} (hC : TwinPropN.rsB C₀ = true) (h : TF C�
 theorem c75_rs_P4_TT {C₀ : GT Nat} (hC : TwinPropN.rsB C₀ = true) (h : TF C₀ twinP4₁ ∧ TF C₀ twinP4₂) :
     CertAut.Hacc (TwinEQ.toCtx C₀) = false ∧ H₁ C₀ twinP4₁ twinP4₂ ∧ H₁ C₀ twinP4₂ twinP4₁ := c75_rs_TT tt_P4 hC h
 
-/-- the TT bundle at P1–P4 contains the old per-pair facts: Lemma P*'s side hypotheses and non-nesting
-(`TwinPStar.pside_all`, `TwinLemmaB.nn_P1`–`nn_P4` were by `decide`) [kernel]. -/
-theorem tt_P1234_facts : PSide twin₁ ∧ PSide twin₂ ∧ ¬ GSub (ofT twinP4₁) (ofT twinP4₂) ∧
-    ¬ GSub (ofT twinP4₂) (ofT twinP4₁) :=
-  ⟨tt_P1.s₁.pside, tt_P1.s₂.pside, tt_P4.nn₁, tt_P4.nn₂⟩
+/-- the TT bundle at P1–P4 contains the old per-pair facts [kernel]: Lemma P*'s side hypotheses at all eight sides
+(the statement of `TwinPStar.pside_all`) and non-nesting at all four pairs (`TwinLemmaB.nn_P1`–`nn_P4`), both of which
+were by `decide`. -/
+theorem tt_P1234_facts :
+    (PSide twin₁ ∧ PSide twin₂ ∧ PSide twinP2₁ ∧ PSide twinP2₂ ∧ PSide twinP3₁ ∧ PSide twinP3₂ ∧
+      PSide twinP4₁ ∧ PSide twinP4₂) ∧
+    (¬ GSub (ofT twin₁) (ofT twin₂) ∧ ¬ GSub (ofT twin₂) (ofT twin₁)) ∧
+    (¬ GSub (ofT twinP2₁) (ofT twinP2₂) ∧ ¬ GSub (ofT twinP2₂) (ofT twinP2₁)) ∧
+    (¬ GSub (ofT twinP3₁) (ofT twinP3₂) ∧ ¬ GSub (ofT twinP3₂) (ofT twinP3₁)) ∧
+    (¬ GSub (ofT twinP4₁) (ofT twinP4₂) ∧ ¬ GSub (ofT twinP4₂) (ofT twinP4₁)) :=
+  ⟨⟨tt_P1.s₁.pside, tt_P1.s₂.pside, tt_P2.s₁.pside, tt_P2.s₂.pside, tt_P3.s₁.pside, tt_P3.s₂.pside,
+      tt_P4.s₁.pside, tt_P4.s₂.pside⟩,
+    ⟨tt_P1.nn₁, tt_P1.nn₂⟩, ⟨tt_P2.nn₁, tt_P2.nn₂⟩, ⟨tt_P3.nn₁, tt_P3.nn₂⟩, ⟨tt_P4.nn₁, tt_P4.nn₂⟩⟩
 
 -- ## 7. Controls
 

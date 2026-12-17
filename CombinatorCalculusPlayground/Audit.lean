@@ -19364,6 +19364,8 @@ theorem Stage530.t3_link : TwinInvDeferCerts.t3 = TwinInvCerts.t3 := rfl
 #guard_msgs in #print axioms TwinTT.eq_of_isSAB
 /-- info: 'TwinTT.lemmaPS' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinTT.lemmaPS
+/-- info: 'TwinTT.lemmaPS_iff' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinTT.lemmaPS_iff
 /-- info: 'TwinTT.propRS_a' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinTT.propRS_a
 /-- info: 'TwinTT.propRS_b' depends on axioms: [propext] -/
