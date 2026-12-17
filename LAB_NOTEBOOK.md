@@ -11959,3 +11959,43 @@ separation stands; `stage425_pairs16w40_4m.out`).
   fixed; one single-process local batch stopped by TaskStop. Lefford and laptop clean.
 - Next: port `NotC82.lean`; H₂ for the Θ family; port Lemma X / Theorem C / Theorem RS; tagged certificates; save
   worker certificates. No joinable pair; RTA #97 open. Notes §140.
+
+## 2026-12-17 — Stage 548 (docs, R79): the 13 H₁-failing contexts at Θ(S (S (S S) S), S) separated by H₂ (Lean prototype); all 687 H₁-failing records H₂-certified; PP fallback; C87 (H₁ ∨ H₂), C87^PP, C87′
+
+- Report `docs/rta97-r79-recon-2026-12-16.md`; Lean prototype `probes/prototypes/stage548/lean/H2Theta.lean` (compiled
+  with `lake env lean` against main = 8d3fd21, not in the tree); code and outputs `probes/prototypes/stage548/`
+  (untracked); lefford `~/ccp/s548` (deleted after), laptop under `memguard.sh`.
+- **The 13 contexts separated** [Lean prototype, reviewed once; to be pinned]: `H2Theta.sep_all` proves
+  `¬ Joinable (fill (toCtx C) τ¹) (fill (toCtx C) τ²)` for exactly R78 review m1's 13 contexts (smallest `S S S y B_s`),
+  each via the tracked `TwinPStar.not_joinable_of_oneOK₂` with a one-sided H₂ certificate on the pure C[τ¹] (R73's `tac`;
+  105–856 transitions); axioms [propext, Quot.sound]. Every certificate is vacuous: τ² has no run state, so τ² occurs in
+  no reduct of C[τ¹] (that last step a short compositionality argument [paper]; review n4). The kernel control
+  `ctl_k0_H1` is weak (fails at (M)); sharper control for pinning: a rejected (4, 1) table with `argFreeT` = false.
+  Contexts 4, 5, 6, 7, 10 are only capped-twin-free (review n4).
+- **Enumeration** [checked in Python, reproduced by the reviewer]: at P ≤ 7 tokens over {S, B_s, y} (19,258 items, plus
+  2,363 in 4 of 160 8-token chunks) and ≤ 5 over {S, B¹, B², y}; the Θ family members, Ω₀, the third (δ) pair, and the
+  other census pairs ≤ 4 tokens (140 labels): 48,702 H-rejected non-(N) items (duplicates included), 687 ¬H₁ records
+  (679 distinct contexts), all H₂-certified, all vacuous. Within the tested ranges H₁ failures were found only at the
+  C82-failing (δ) pairs (review n1).
+- **PP fallback** (R4): where `tac` diverges (`S (S S) S (S y) S`, open at 1.8 / 2.1 M nodes), R71's `fc` gives a
+  two-sided PP certificate (43,485 transitions, 6,795,681 matches); all 30 PP certificates pass the reviewer's check of
+  every `TwinPPA.not_joinable_of_tab` hypothesis. That theorem is already pair-generic, so pinning is an instantiation
+  (review n3).
+- **C87** [conjecture] stated once (review m1): H₁ ∨ H₂ for every H-rejected context twin-free on both sides; **C87^PP**
+  (H₁ ∨ H₂ ∨ PP) weaker and registered separately; **C87′** (at a (δ) side, ¬H_s ⇒ H_{3−s} vacuously). Evidence: H₁ ∨ H₂
+  certified at 48,632 items, PP only at 30 (open cases of C87 — `S (S S) S (S y) S` is H-rejected, non-(N), twin-free
+  both sides, without a one-sided certificate), open at 40 [open; capped]. Whether PP with (A₁) / (A₂) gives H₁ / H₂ is
+  open.
+- **Archive** (review m2): `certs548.tar`'s 59,689 files are ≈ 48,549 certificates of reported items + ≈ 11,140 orphans
+  from stopped R2 tasks; names carry an unseeded Python `hash`, no term stored, PP pair `'X'` — linkable only by (M)
+  matching (≈ 4 min for the 1,125 H₂ files; 47 H₂ orphans at P).
+- Review (0 blocking, 0 major, 3 minor, 4 nits; all applied, report §6). Reviewer's scripts and outputs in
+  `probes/prototypes/stage548/review_r79/` (untracked).
+- Process (review m3): R1 ran 11 s with 86.5 GB of caps alive (> 80 GB; broken `&&` copy chain, files not verified
+  before launch); R4 recorded no child PIDs (4 `tac` children left to exit under their 120 s limit); ≈ 6 min of two
+  heavy laptop jobs; one wait loop started and stopped; timeline's 126 / 27 vs the file's 127 / 26. All disclosed,
+  nothing harmed; lefford and laptop clean.
+- Next: pin `H2Theta.lean` (sharper control, docstrings, vacuity lemma); rebuild a certificate manifest by (M) matching,
+  then pin the 687 H₂ certificates; pin one PP certificate; decide PP ⇒ H; hand proof of C87′ at the Θ family; the
+  8-token layer. Stage 549 brief: md5 before launch, child PID file, certificates tagged with context and pair. No
+  joinable pair; RTA #97 open. Notes §141.
