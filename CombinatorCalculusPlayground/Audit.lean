@@ -4428,6 +4428,11 @@ import CombinatorCalculusPlayground.Universality.TwinH2Theta
 #guard_msgs in #print axioms TwinEQ.FreeTwin.c42_eq_c43_of_R56irreducible
 
 -- ## Stage 511 (part 2): R53's address lift, address witnesses and `decidable_of_AC` (`Universality/AddressAC.lean`)
+-- Stage 550 relabel (re-review m1): the global hypothesis of `ACd.ac`, `decidable_of_AC` and
+-- `joinable_or_not_of_AC` is AC (C51), which is **believed false**: C51 is false modulo PP (in the kernel since
+-- Stage 532) and Proposition T (a paper sketch with gaps), notes §124 / Stage 531. If so, these three theorems are
+-- vacuous; C51 is on no sufficient set. Not kernel-refuted. AddressAC.lean's docstring ("AC itself is a conjecture")
+-- is stale on this point; it is left unedited because TwinPP imports it (a rebuild of every Twin* file).
 
 /-- info: 'AddressAC.address_lift' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms AddressAC.address_lift

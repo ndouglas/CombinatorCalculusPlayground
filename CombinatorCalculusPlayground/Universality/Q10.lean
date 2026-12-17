@@ -15,8 +15,8 @@ hypotheses, never as axioms:
   `headSteps_of_hnf`), nothing here chooses. Before the Stage 550 fix the oracle's specification ranged over all
   terms and the type was empty (`HnfOracleAll.empty`), so this file's first version was vacuous (review B1);
 * `htop : TopTerm` — top termination (Waldmann 1998): the root steps of a K-free head-divergent engine stop;
-* `h14 : ∀ t, KFree t → ¬ ArgSpiral t` — BEKW Theorem 14 (Waldmann 2000): no K-free term reduces to itself applied
-  to further arguments.
+* `h14 : ∀ t, KFree t → ¬ ArgSpiral t` — BEKW Theorem 14 (Waldmann 2000): no K-free term reduces to itself
+  applied to further arguments.
 
 **Automaton half** [kernel, by `decide`]: a rank `r` on the 35 states strictly increases along every transition
 `d p c ≠ 34`, except the single loop `d 13 0 = 13` (`rankCheck_ok`); no transition yields state 0
