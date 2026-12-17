@@ -11905,3 +11905,22 @@ separation stands; `stage425_pairs16w40_4m.out`).
   compile overlapped it; `slice.py` killed by memguard at 8 GB. Lefford and laptop clean.
 - Next: port `ClaimP.lean` with `C82y` restricted to atom-free arguments; C82 / C83 evidence at schema sides beyond
   P1–P4; tagged C83 certificates; C80 via C84. No joinable pair; RTA #97 open. Notes §138.
+
+## 2026-12-17 — Stage 546 (Lean): Claim P and pure C82 ⇒ C77 in the kernel at every TT side; C81 refuted; Lemmas RB / RT
+
+- New `Universality/TwinClaimP.lean` (93 theorems, hand-written, ≈ 1 s; axioms within [propext, Quot.sound]; all
+  pinned in `Audit.lean`); `probes/test_stage546_claimp.py` (7 tests). Not reviewed.
+- **Claim P** [kernel]: the Stage 545 prototype ported (`claimP`, `ProjN`, parallel L₀, `cred_hs`); the dead `abs3`
+  absorption form dropped (`cred_app`: a complete fired reduction targets an application).
+- **C82y ∧ Claim P ⇒ C77** [kernel] (`c77_of_c82`, `c77_of_c82_TT`), unchanged.
+- **Review m1 closed**: `C82` stated over pure S-terms in τ′-form (`CRedS`, `HSp`, `HArg`), exactly R77 §1.3;
+  `c82yP_of_c82` (L₀ on complete reductions), `c77_of_c82yP` (invariant `cFree`: no `c false`), hence
+  `c77_of_pureC82_TT` and `c77At_of_TT` — **pure C82 ⇒ C77 on {S, y}-terms at every TT side** [kernel]. Instances
+  `c77_P1`–`c77_P4`, `c77_census20`. The C82y and pure versions are incomparable; both kept.
+- **Control** [kernel]: `not_c81y` (C81 over `FRed`, pending arguments allowed, fails at P1 side 2),
+  `c81_witness_not_cred` (the witness does not consume `p`), `c82yP_of_c81y` (C81 ⇒ C82).
+- **Lemmas RB / RT** [kernel] over `NfTwin1` (free atom; C43P's `TwinPair` has none): `lemmaRB` (nested right-spine
+  normal forms), `rt_last` (the last spine node of nf(G a) is `rt G a`), `lemmaRT` (`rt B = rt B′`); κ instances.
+  Python: `rt_last` on all 1,373 normal G with 2–10 leaves (1,368 reached).
+- Lean friction: none beyond two elaboration fixes. Process: laptop only, memguard, one heavy job at a time; two full
+  `lake build`s and one final pytest. Notes §139.
