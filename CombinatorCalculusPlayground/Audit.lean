@@ -19595,6 +19595,8 @@ theorem Stage530.t3_link : TwinInvDeferCerts.t3 = TwinInvCerts.t3 := rfl
 #guard_msgs in #print axioms TwinClaimP.c77_of_c82yP
 /-- info: 'TwinClaimP.hsp_lt' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinClaimP.hsp_lt
+/-- info: 'TwinClaimP.harg_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinClaimP.harg_lt
 /-- info: 'TwinClaimP.sub_hsp' does not depend on any axioms -/
 #guard_msgs in #print axioms TwinClaimP.sub_hsp
 /-- info: 'TwinClaimP.harg_sub' depends on axioms: [propext, Quot.sound] -/
@@ -19603,6 +19605,24 @@ theorem Stage530.t3_link : TwinInvDeferCerts.t3 = TwinInvCerts.t3 := rfl
 #guard_msgs in #print axioms TwinClaimP.credS_of_cred
 /-- info: 'TwinClaimP.c82yP_of_c82' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinClaimP.c82yP_of_c82
+/-- info: 'TwinClaimP.targ_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinClaimP.targ_lt
+/-- info: 'TwinClaimP.credS_hsp' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinClaimP.credS_hsp
+/-- info: 'TwinClaimP.rootC_of_sub' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinClaimP.rootC_of_sub
+/-- info: 'TwinClaimP.yh_sub_app' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinClaimP.yh_sub_app
+/-- info: 'TwinClaimP.credS_lift' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinClaimP.credS_lift
+/-- info: 'TwinClaimP.hsp_lift' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinClaimP.hsp_lift
+/-- info: 'TwinClaimP.c82_of_c82yP' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinClaimP.c82_of_c82yP
+/-- info: 'TwinClaimP.c82_iff_c82yP_TT' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinClaimP.c82_iff_c82yP_TT
+/-- info: 'TwinClaimP.c82_of_c82y_TT' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinClaimP.c82_of_c82y_TT
 /-- info: 'TwinClaimP.c77_of_pureC82' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinClaimP.c77_of_pureC82
 /-- info: 'TwinClaimP.c77_of_pureC82_TT' depends on axioms: [propext, Quot.sound] -/
@@ -19629,32 +19649,28 @@ theorem Stage530.t3_link : TwinInvDeferCerts.t3 = TwinInvCerts.t3 := rfl
 #guard_msgs in #print axioms TwinClaimP.not_c81y
 /-- info: 'TwinClaimP.c81_witness_not_cred' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinClaimP.c81_witness_not_cred
-/-- info: 'TwinClaimP.rspG_normal' does not depend on any axioms -/
-#guard_msgs in #print axioms TwinClaimP.rspG_normal
-/-- info: 'TwinClaimP.rspG_step' does not depend on any axioms -/
-#guard_msgs in #print axioms TwinClaimP.rspG_step
-/-- info: 'TwinClaimP.rspG_steps' does not depend on any axioms -/
-#guard_msgs in #print axioms TwinClaimP.rspG_steps
-/-- info: 'TwinClaimP.rspG_nested' does not depend on any axioms -/
-#guard_msgs in #print axioms TwinClaimP.rspG_nested
+/-- info: 'TwinClaimP.not_c81' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinClaimP.not_c81
+/-- info: 'TwinClaimP.c81_counterexample_S' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinClaimP.c81_counterexample_S
+/-- info: 'TwinClaimP.c82_of_c81' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinClaimP.c82_of_c81
+/-- info: 'TwinClaimP.abs3_dead' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinClaimP.abs3_dead
+/-- info: 'TwinClaimP.rsub_normal' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinClaimP.rsub_normal
+/-- info: 'TwinClaimP.rsub_step' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinClaimP.rsub_step
+/-- info: 'TwinClaimP.rsub_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinClaimP.rsub_steps
+/-- info: 'TwinClaimP.rsub_nested' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinClaimP.rsub_nested
 /-- info: 'TwinClaimP.rb_one' does not depend on any axioms -/
 #guard_msgs in #print axioms TwinClaimP.rb_one
 /-- info: 'TwinClaimP.lemmaRB' does not depend on any axioms -/
 #guard_msgs in #print axioms TwinClaimP.lemmaRB
-/-- info: 'TwinClaimP.chain_normal' does not depend on any axioms -/
-#guard_msgs in #print axioms TwinClaimP.chain_normal
-/-- info: 'TwinClaimP.chain_rt' depends on axioms: [propext] -/
-#guard_msgs in #print axioms TwinClaimP.chain_rt
-/-- info: 'TwinClaimP.rt_of_not' depends on axioms: [propext] -/
-#guard_msgs in #print axioms TwinClaimP.rt_of_not
-/-- info: 'TwinClaimP.rlast_step' does not depend on any axioms -/
-#guard_msgs in #print axioms TwinClaimP.rlast_step
-/-- info: 'TwinClaimP.rlast_steps' does not depend on any axioms -/
-#guard_msgs in #print axioms TwinClaimP.rlast_steps
-/-- info: 'TwinClaimP.rlast_normal' does not depend on any axioms -/
-#guard_msgs in #print axioms TwinClaimP.rlast_normal
-/-- info: 'TwinClaimP.rlast_unique' does not depend on any axioms -/
-#guard_msgs in #print axioms TwinClaimP.rlast_unique
+/-- info: 'TwinClaimP.rt_eq_omega' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwinClaimP.rt_eq_omega
 /-- info: 'TwinClaimP.rt_last' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinClaimP.rt_last
 /-- info: 'TwinClaimP.lemmaRT_gen' depends on axioms: [propext] -/

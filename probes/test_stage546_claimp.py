@@ -156,7 +156,9 @@ def test_rb_rt_kappa():
 STATED = ['claimP', 'c77_of_c82', 'c77_of_c82_TT', 'c81_counterexample', 'c82yP_of_c82y', 'c77_of_c82yP',
           'c82yP_of_c82', 'credS_of_cred', 'c77_of_pureC82', 'c77_of_pureC82_TT', 'c77At_of_TT', 'c77_P1', 'c77_P2',
           'c77_P3', 'c77_P4', 'c77_census20', 'not_c81y', 'c81_witness_not_cred', 'c82yP_of_c81y', 'lemmaRB',
-          'rt_last', 'lemmaRT_gen', 'lemmaRT', 'lemmaRB_kappa', 'lemmaRT_kappa']
+          'rt_last', 'lemmaRT_gen', 'lemmaRT', 'lemmaRB_kappa', 'lemmaRT_kappa', 'rt_eq_omega',
+          'c82_of_c82yP', 'c82_iff_c82yP_TT', 'c82_of_c82y_TT', 'not_c81', 'c81_counterexample_S', 'c82_of_c81',
+          'abs3_dead']
 
 
 def test_lean_states_theorems():

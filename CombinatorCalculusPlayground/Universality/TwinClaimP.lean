@@ -16,16 +16,26 @@
 --   reductions, `credS_of_cred`) and `c77_of_c82yP` (the `c77_of_c82` proof with the invariant "free of `c false`",
 --   `cFree`) give `c77_of_pureC82`, `c77_of_pureC82_TT` (every TT side) and `c77At_of_TT`; instances at P1–P4 and at
 --   the 20-leaf census pair Θ(S (S (S S)), S S) (`c77_P1` … `c77_P4`, `c77_census20`). `C82y ⇒ C82yP`
---   (`c82yP_of_c82y`); `c77_of_c82_TT` and `c77_of_pureC82_TT` are incomparable (stronger hypothesis and stronger
---   conclusion vs. weaker hypothesis and conclusion on `{S, y}`-terms).
--- * **Control: R76's C81 is false** (`c81_counterexample`, `not_c81y`): without consumption (`FRed`: pending
---   arguments allowed), P1 side 2 fails with `y S p` in one parallel step; the witness reduction is not a `CRed`
---   (`c81_witness_not_cred`), and C81 ⇒ C82 (`c82yP_of_c81y`), so the absorption hypothesis is what is needed.
+--   (`c82yP_of_c82y`). **Reverse L₀** (`credS_lift`, `rootC_of_sub`, `hsp_lift`, `c82_of_c82yP`): at TT sides
+--   `C82 ⇔ C82yP` (`c82_iff_c82yP_TT`), so `C82y ⇒ C82` there (`c82_of_c82y_TT`). `c77_of_c82_TT` and
+--   `c77_of_pureC82_TT` are incomparable (stronger hypothesis and conclusion on every `Tm` vs. the pure hypothesis and
+--   conclusion on `{S, y}`-terms). `CRedS` is an inductive rendering of "consumes every argument": every `CRedS`
+--   reduction consumes every argument (the inclusion the evidence needs); its adequacy is not proved.
+-- * **Control: R76's C81 is false** in both forms (`not_c81`, τ′-form over `FRedS`, the witness one parallel
+--   S-step `c81_counterexample_S`; `not_c81y`, y-form over `FRed`, `c81_counterexample`): with pending, unconsumed
+--   arguments allowed, P1 side 2 fails; the witness is not a `CRed` (`c81_witness_not_cred`); C81 ⇒ C82
+--   (`c82_of_c81`, `c82yP_of_c81y`). So the pending-argument relaxation of C82 is false.
+-- * Clean-up: the prototype's dead `abs3` absorption form is dropped (`abs3_dead`: impossible, since a `CRed` target
+--   is an application, `cred_app`); the dead y-step-at-a-hole case of `projN_step` is closed the same way.
 -- * **Lemmas RB / RT** (R77 §2.2), over R56's arity-1 twin notion with a free atom (`TwinKappa.Free.NfTwin1`; C43P's
---   `TwinPair` quantifies over closed arguments and has no free atom): `lemmaRB` — nf(B a), nf(B′ a) are right-spine
---   nodes of the common normal form, hence nested; `lemmaRT` — the right-spine tail `rt B = rt B′` (`rt`: strip
---   `S X ·`), from `rt_last` (the last right-spine node of nf(G a) is `rt G a`, for every normal `G`).
+--   `TwinPair` quantifies over closed arguments and has no free atom): `lemmaRB` [new] — nf(B a), nf(B′ a) are
+--   right-spine nodes (`TwinOmega.Free.RSub`) of the common normal form, hence nested (next to R60's C60,
+--   `TwinOmega.Free.not_rsub`). **Lemma RT is R60's ω-EQ**, in the kernel since Stage 515 (`TwinOmega.Free.omega_eq`,
+--   notes §108): `rt = TwinOmega.Free.omega` (`rt_eq_omega`), `rt_last` is `lemmaOmega`, `lemmaRT_gen` /
+--   `lemmaRT` are corollaries of `omega_eq`. Kernel instances at κ only (reducible; no irreducible pair is proved
+--   `NfTwin1` in the kernel).
 import CombinatorCalculusPlayground.Universality.TwinTT
+import CombinatorCalculusPlayground.Universality.TwinOmega
 
 set_option autoImplicit false
 
@@ -220,7 +230,9 @@ theorem projN_step {A B : Tm} {n : Nat} : ∀ {v v' : Tm}, DPar A B v v' → ∀
     | app hg ha =>
       cases hg with
       | c => exact ⟨_, .refl _, .hole (.base _) (.base (projN_dparN ha))⟩
-      | hole hU hs => exact ⟨_, .refl _, .hole (.app _ hU) (.abs1 hs (projN_dparN ha) (.y_red a))⟩
+      | hole _ hs =>
+        obtain ⟨_, _, e⟩ := cred_app hs
+        cases e
   | app sf sx ihf ihx =>
     intro u h
     cases h with
@@ -474,12 +486,13 @@ theorem cred_hs {A B : Tm} (hA : hasY A = false) (hB : hasY B = false) {n : Nat}
 
 -- ## 6. C82 (C81 repaired, y-form) and the converse of Proposition R
 
-/-- **C82, y-form** (C81 with the reduction required to consume every argument; equivalent by L₀ to the τ'-form:
-`τ' p₁ … p_k`, each `p_j` inside some contracted redex, `p₁` by the head redex `S A B p₁`): for a y-headed
+/-- **C82, y-form** (C81 with the reduction required to consume every argument; read through L₀ it is the τ′-form
+`τ' p₁ … p_k`, each `p_j` inside some contracted redex, `p₁` by the head redex `S A B p₁` — for pure arguments the
+two forms are equivalent at TT sides, `c82_iff_c82yP_TT`): for a y-headed
 `U = y p₁ … p_k` with **y-free** arguments, if a complete fired reduction of `U` of `L` parallel steps ends in a term
 with `τ` as an argument, then some `p_j` reaches a term showing `τ` unapplied within `L - 1` parallel steps.
 A y-free `Tm` may contain the second inert atom `c false`, so `C82y` is **stronger** than the pure-S C82 of R77 §1.3
-(`C82` in §8, τ′-form; `C82yP`, its y-form; `c82yP_of_c82y`). (R76's C81, without the consumption requirement, is
+(`C82` in §8, τ′-form; `C82yP`, its y-form; `c82yP_of_c82y`; at TT sides `C82y ⇒ C82`, `c82_of_c82y_TT`). (R76's C81, without the consumption requirement, is
 false: §7, §9.) -/
 def C82y (A B τ : Tm) : Prop :=
   ∀ {U T : Tm} {L : Nat}, YH U → (∀ p, YArg p U → hasY p = false) → CRed A B L U T → TArgIn τ T →
@@ -773,7 +786,7 @@ inductive CRedS (A B : Tm) : Nat → Tm → Tm → Prop
       RootC A B (.app (.app T₀ b') c') T₁ → CRedS A B (n + 1) (.app (.app U b) c) T₁
   | snoc {n : Nat} {U T T' : Tm} : CRedS A B n U T → DPar A B T T' → CRedS A B (n + 1) U T'
 
-/-- **C82** (R77 §1.3, as corrected; pure S): at a side `τ` with filler `τ′ = S A B`, for pure `p₁, …, p_k`
+/-- **C82** (the inductive form of R77 §1.3's C82, as corrected; pure S): at a side `τ` with filler `τ′ = S A B`, for pure `p₁, …, p_k`
 (`k ≥ 1`), if a reduction of `τ′ p⃗` of `L` parallel steps consumes every argument (`CRedS`) and ends with `τ`
 as an argument (unapplied, strictly below the root), then some `p_j` reaches a term showing `τ` unapplied (the root
 counts) within `L - 1` parallel steps. -/
@@ -786,6 +799,13 @@ theorem hsp_lt {h : Tm} : ∀ {U : Tm}, HSp h U → TwinLemmaB.lc h < TwinLemmaB
   induction hU with
   | base a => have := TwinLemmaB.lc_pos a; show _ < _ + _; omega
   | app a _ ih => have := TwinLemmaB.lc_pos a; show _ < _ + _; omega
+
+theorem harg_lt {h : Tm} : ∀ {q V : Tm}, HArg h q V → TwinLemmaB.lc h < TwinLemmaB.lc V := by
+  intro q V hq
+  induction hq with
+  | base a => have := TwinLemmaB.lc_pos a; show _ < _ + _; omega
+  | here a hs => have := hsp_lt hs; show _ < _ + _; omega
+  | left _ ih => show _ < _ + _; omega
 
 theorem sub_hsp {A B : Tm} : ∀ {U : Tm}, YH U → HSp (sab A B) (sub (sab A B) U) := by
   intro U hU
@@ -856,6 +876,178 @@ theorem c82yP_of_c82 {A B τ : Tm} (hA : hasY A = false) (hB : hasY B = false) (
   rw [hfix p hp'] at hw
   exact ⟨p, hp', w, hw, ho⟩
 
+-- ### The converse: C82 (y-form, pure) ⇒ C82 (τ′-form) under normal `S A B` and non-nesting (reverse L₀)
+
+theorem targ_lt {X : Tm} : ∀ {w : Tm}, TArgIn X w → TwinLemmaB.lc X < TwinLemmaB.lc w := by
+  intro w h
+  induction h with
+  | here f => have := TwinLemmaB.lc_pos f; show _ < _ + _; omega
+  | left _ ih => show _ < _ + _; omega
+  | right _ ih => show _ < _ + _; omega
+
+theorem credS_hsp {A B : Tm} {n : Nat} {U T : Tm} (h : CRedS A B n U T) : HSp (sab A B) U := by
+  induction h with
+  | base _ => exact .base _
+  | abs1 _ _ _ ih => exact .app _ ih
+  | abs2 _ _ _ _ ih => exact .app _ (.app _ ih)
+  | snoc _ _ ih => exact ih
+
+/-- every root contraction of `v[y := S A B]` is the image of a root contraction of `v`. -/
+theorem rootC_of_sub {A B : Tm} (hA : hasY A = false) (hB : hasY B = false) :
+    ∀ {v w : Tm}, RootC A B (sub (sab A B) v) w → ∃ v', RootC A B v v' ∧ sub (sab A B) v' = w
+  | .S, w, h => by
+      have h' : RootC A B (GT.S : Tm) w := h
+      cases h'
+  | .c false, w, h => by
+      have h' : RootC A B (GT.c false : Tm) w := h
+      cases h'
+  | .c true, w, h => by
+      have h' : RootC A B (sab A B) w := h
+      cases h'
+  | .app f a, w, h => by
+    have h' : RootC A B (GT.app (sub (sab A B) f) (sub (sab A B) a)) w := h
+    generalize eF : sub (sab A B) f = F at h'
+    generalize eA : sub (sab A B) a = Aa at h'
+    cases h' with
+    | S_red p q r =>
+      subst eA
+      by_cases hf : f = .c true
+      · subst hf
+        have e : sab A B = .app (.app .S p) q := eF
+        injection e with e₁ e₂
+        injection e₁ with _ e₃
+        subst e₂ e₃
+        refine ⟨_, .y_red a, ?_⟩
+        simp only [TwinLemmaB.sub_app, TwinPP.sub_of_hasY hA, TwinPP.sub_of_hasY hB]
+      · obtain ⟨g, b', rfl, eg, rfl⟩ := TwinPP.sub_eq_app hf eF
+        by_cases hg : g = .c true
+        · subst hg
+          have e : sab A B = .app .S p := eg
+          injection e with e₁ _
+          cases e₁
+        · obtain ⟨h₀, a', rfl, eh, rfl⟩ := TwinPP.sub_eq_app hg eg
+          by_cases hh : h₀ = .c true
+          · subst hh
+            have e : sab A B = .S := eh
+            cases e
+          · obtain rfl := TwinPP.sub_eq_S hh eh
+            exact ⟨_, .S_red a' b' a, rfl⟩
+    | y_red x => exact absurd eF (sub_ne_y f)
+
+/-- a y-headed `Uy` whose image is `U c` (with `U` a `τ′`-spine) splits as `f cy`. -/
+theorem yh_sub_app {A B : Tm} {Uy U c : Tm} (hU : YH Uy) (e : sub (sab A B) Uy = .app U c) (hs : HSp (sab A B) U) :
+    ∃ f cy, Uy = .app f cy ∧ YH f ∧ sub (sab A B) f = U ∧ sub (sab A B) cy = c := by
+  cases hU with
+  | base a =>
+    have e' : GT.app (sab A B) (sub (sab A B) a) = .app U c := e
+    injection e' with e₁ _
+    subst e₁
+    exact absurd (hsp_lt hs) (Nat.lt_irrefl _)
+  | app a hf =>
+    have e' : GT.app (sub (sab A B) _) (sub (sab A B) a) = .app U c := e
+    injection e' with e₁ e₂
+    exact ⟨_, a, rfl, hf, e₁, e₂⟩
+
+/-- **reverse L₀ on complete reductions**: a complete reduction of `τ′ p⃗` is the image of a complete fired
+reduction of any y-headed preimage. -/
+theorem credS_lift {A B : Tm} (hA : hasY A = false) (hB : hasY B = false) (hn : TwinKappa.Free.Normal (sab A B))
+    {n : Nat} {U T : Tm} (h : CRedS A B n U T) :
+    ∀ {Uy : Tm}, YH Uy → sub (sab A B) Uy = U → ∃ Ty, CRed A B n Uy Ty ∧ sub (sab A B) Ty = T := by
+  induction h with
+  | @base n a a' ha =>
+    intro Uy hU e
+    cases hU with
+    | base x =>
+      have e' : GT.app (sab A B) (sub (sab A B) x) = .app (sab A B) a := e
+      injection e' with _ e₂
+      subst e₂
+      obtain ⟨v, hv, rfl⟩ := dparN_of_sub hA hB hn ha
+      refine ⟨_, .base hv, ?_⟩
+      simp only [TwinLemmaB.sub_app, TwinPP.sub_of_hasY hA, TwinPP.sub_of_hasY hB]
+    | app x hf =>
+      have e' : GT.app (sub (sab A B) _) (sub (sab A B) x) = .app (sab A B) a := e
+      injection e' with e₁ _
+      have := hsp_lt (sub_hsp (A := A) (B := B) hf)
+      rw [e₁] at this
+      exact absurd this (Nat.lt_irrefl _)
+  | abs1 hU₀ hc hr ih =>
+    intro Uy hU e
+    obtain ⟨f, cy, rfl, hf, ef, ec⟩ := yh_sub_app hU e (credS_hsp hU₀)
+    obtain ⟨T₀y, h₀, rfl⟩ := ih hf ef
+    subst ec
+    obtain ⟨v, hv, rfl⟩ := dparN_of_sub hA hB hn hc
+    obtain ⟨v', hr', e'⟩ := rootC_of_sub (v := .app T₀y v) hA hB hr
+    exact ⟨v', .abs1 h₀ hv hr', e'⟩
+  | abs2 hU₀ hb hc hr ih =>
+    intro Uy hU e
+    obtain ⟨g, cy, rfl, hg, eg, ec⟩ := yh_sub_app hU e (.app _ (credS_hsp hU₀))
+    obtain ⟨f, by', rfl, hf, ef, eb⟩ := yh_sub_app hg eg (credS_hsp hU₀)
+    obtain ⟨T₀y, h₀, rfl⟩ := ih hf ef
+    subst ec eb
+    obtain ⟨vb, hvb, rfl⟩ := dparN_of_sub hA hB hn hb
+    obtain ⟨vc, hvc, rfl⟩ := dparN_of_sub hA hB hn hc
+    obtain ⟨v', hr', e'⟩ := rootC_of_sub (v := .app (.app T₀y vb) vc) hA hB hr
+    exact ⟨v', .abs2 h₀ hvb hvc hr', e'⟩
+  | snoc _ s ih =>
+    intro Uy hU e
+    obtain ⟨Ty, h₀, rfl⟩ := ih hU e
+    obtain ⟨v', hv', e'⟩ := dpar_of_sub hA hB hn s
+    exact ⟨v', .snoc h₀ hv', e'⟩
+
+/-- a `τ′`-spine with pure arguments has a y-headed preimage with the same arguments. -/
+theorem hsp_lift {A B : Tm} : ∀ {U : Tm}, HSp (sab A B) U → (∀ p, HArg (sab A B) p U → pureS p = true) →
+    ∃ Uy, YH Uy ∧ sub (sab A B) Uy = U ∧ ∀ p, YArg p Uy → HArg (sab A B) p U := by
+  intro U hU
+  induction hU with
+  | base a =>
+    intro hp
+    refine ⟨.app (.c true) a, .base a, ?_, ?_⟩
+    · show GT.app (sab A B) (sub (sab A B) a) = _
+      rw [TwinPP.sub_of_hasY (hasY_of_pureS (hp a (.base a)))]
+    · intro p hq
+      cases hq with
+      | base => exact .base _
+      | here _ hf => cases hf
+      | left hf => cases hf
+  | @app f a hf ih =>
+    intro hp
+    obtain ⟨fy, hfy, ef, hmap⟩ := ih (fun p hq => hp p (.left hq))
+    refine ⟨.app fy a, .app a hfy, ?_, ?_⟩
+    · show GT.app (sub (sab A B) fy) (sub (sab A B) a) = _
+      rw [ef, TwinPP.sub_of_hasY (hasY_of_pureS (hp a (.here a hf)))]
+    · intro p hq
+      cases hq with
+      | base => cases hfy
+      | here _ _ => exact .here _ hf
+      | left hq' => exact .left (hmap p hq')
+
+/-- **C82 (y-form, pure) ⇒ C82 (τ′-form)** for `S A B` normal, y-free `A`, `B`, `τ` and non-nesting (reverse L₀). -/
+theorem c82_of_c82yP {A B τ : Tm} (hA : hasY A = false) (hB : hasY B = false) (hn : TwinKappa.Free.Normal (sab A B))
+    (hτ : hasY τ = false) (h₁ : ¬ GSub τ (sab A B)) (h₂ : ¬ GSub (sab A B) τ) (hC : C82yP A B τ) : C82 A B τ := by
+  intro U T L hU hp hr hT
+  obtain ⟨Uy, hUy, e, hmap⟩ := hsp_lift hU hp
+  obtain ⟨Ty, hry, rfl⟩ := credS_lift hA hB hn hr hUy e
+  have hTy : TArgIn τ Ty := by
+    rcases (TwinLemmaB.uocc_sub_iff hτ h₁ h₂).mp (Or.inr hT) with e' | h'
+    · subst e'
+      rw [TwinPP.sub_of_hasY hτ] at hT
+      exact absurd (targ_lt hT) (Nat.lt_irrefl _)
+    · exact h'
+  obtain ⟨p, hq, w, hw, ho⟩ := hC hUy (fun p hq => hp p (hmap p hq)) hry hTy
+  exact ⟨p, hmap p hq, w, hw, ho⟩
+
+/-- **at every TT side, C82 (τ′-form, pure) ⇔ its y-form `C82yP`**, and so `C82y ⇒ C82` there [kernel]. -/
+theorem c82_iff_c82yP_TT {τ₁ τ₂ : Term} (h : TwinTT.TT τ₁ τ₂) {A B : Tm} (e : TwinPP.ofT τ₂ = sab A B) :
+    C82 A B (TwinPP.ofT τ₁) ↔ C82yP A B (TwinPP.ofT τ₁) := by
+  obtain ⟨hA, hB, hN⟩ := TwinLemmaB.side_data h.s₂.normal e
+  have h₁ := h.nn₁; have h₂ := h.nn₂
+  rw [e] at h₁ h₂
+  exact ⟨c82yP_of_c82 hA hB (TwinPP.hasY_ofT τ₁), c82_of_c82yP hA hB hN (TwinPP.hasY_ofT τ₁) h₁ h₂⟩
+
+theorem c82_of_c82y_TT {τ₁ τ₂ : Term} (h : TwinTT.TT τ₁ τ₂) {A B : Tm} (e : TwinPP.ofT τ₂ = sab A B)
+    (hC : C82y A B (TwinPP.ofT τ₁)) : C82 A B (TwinPP.ofT τ₁) :=
+  (c82_iff_c82yP_TT h e).mpr (c82yP_of_c82y hC)
+
 /-- **pure C82 ⇒ C77 on `{S, y}`-terms** at any side with TT's per-pair facts (review m1 closed in the kernel). -/
 theorem c77_of_pureC82 {A B τ : Tm} (hA : pureS A = true) (hB : pureS B = true)
     (hn : TwinKappa.Free.Normal (sab A B)) (hτ : hasY τ = false) (h₁ : ¬ GSub τ (sab A B)) (h₂ : ¬ GSub (sab A B) τ)
@@ -866,8 +1058,8 @@ theorem c77_of_pureC82 {A B τ : Tm} (hA : pureS A = true) (hB : pureS B = true)
 /-- **pure C82 ⇒ C77 at every TT side** [kernel]: for a pair with `TwinTT.TT τ₁ τ₂` (every member of Θ / Ω_k / K,
 `TwinTT.tt_of_schema`), side `τ₁` with filler `τ₂ = S A B`: C82 (pure S, τ′-form) at side `τ₁` implies C77 at side
 `τ₁` on `{S, y}`-terms. (`c77_of_c82_TT` assumes the y-form `C82y`, which also quantifies over arguments with the
-second inert atom `c false` and is not implied by pure C82; in exchange it concludes C77 for every `Tm`. The two
-results are incomparable.) -/
+second inert atom `c false` and is not implied by pure C82 — at TT sides it implies it, `c82_of_c82y_TT`; in exchange
+it concludes C77 for every `Tm`. The two results are incomparable.) -/
 theorem c77_of_pureC82_TT {τ₁ τ₂ : Term} (h : TwinTT.TT τ₁ τ₂) {A B : Tm} (e : TwinPP.ofT τ₂ = sab A B)
     (hC : C82 A B (TwinPP.ofT τ₁)) : C77 A B (TwinPP.ofT τ₁) := by
   obtain ⟨-, -, hN⟩ := TwinLemmaB.side_data h.s₂.normal e
@@ -941,7 +1133,7 @@ def C81y (A B τ : Tm) : Prop :=
   ∀ {U T : Tm} {L : Nat}, YH U → (∀ p, YArg p U → pureS p = true) → FRed A B L U T → TArgIn τ T →
     ∃ p, YArg p U ∧ ∃ w, DParN A B (L - 1) p w ∧ UOcc τ w
 
-/-- C81 would imply pure C82 (C82 is the weaker statement). -/
+/-- `C81y ⇒ C82yP` (the y-forms; τ′-form: `c82_of_c81`). -/
 theorem c82yP_of_c81y {A B τ : Tm} (h : C81y A B τ) : C82yP A B τ :=
   fun hU hp hr hT => h hU hp (.cred hr) hT
 
@@ -983,7 +1175,59 @@ theorem c81_witness_not_cred :
   | abs1 h₀ _ _ => exact absurd (cred_pos h₀) (by decide)
   | abs2 h₀ _ _ _ => exact absurd (cred_pos h₀) (by decide)
   | snoc h₀ _ => exact absurd (cred_pos h₀) (by decide)
+/-- **C81 in τ′-form** (R76's statement): over `FRedS` — a complete reduction of `τ′ p₁ … p_i` (`CRedS`) with
+further arguments pending — C82's conclusion. -/
+inductive FRedS (A B : Tm) : Nat → Tm → Tm → Prop
+  | cred {n : Nat} {U T : Tm} : CRedS A B n U T → FRedS A B n U T
+  | pend {n : Nat} {U T c c' : Tm} : FRedS A B n U T → DParN A B n c c' → FRedS A B n (.app U c) (.app T c')
+  | snoc {n : Nat} {U T T' : Tm} : FRedS A B n U T → DPar A B T T' → FRedS A B (n + 1) U T'
+
+def C81 (A B τ : Tm) : Prop :=
+  ∀ {U T : Tm} {L : Nat}, HSp (sab A B) U → (∀ p, HArg (sab A B) p U → pureS p = true) → FRedS A B L U T →
+    TArgIn τ T → ∃ p, HArg (sab A B) p U ∧ ∃ w, DParN A B (L - 1) p w ∧ UOcc τ w
+
+/-- **R76's C81 (τ′-form) is false at P1 side 2** [kernel]: `τ′ S p` reaches `A S (B S) τ` in one parallel S-step
+(the head redex `S A B S` and the redex inside `p`). -/
+theorem not_c81 : ¬ C81 Ac Bc τ₂c := by
+  intro h
+  have hr : FRedS Ac Bc 1 (.app (.app (sab Ac Bc) 𝕊) pc) (.app (.app (.app Ac 𝕊) (.app Bc 𝕊)) τ₂c) :=
+    .pend (.cred (.base (.zero _))) (dparN_one (.app (.app (.refl _) (.S_red _ _ _)) (.refl _)))
+  have hp : ∀ p, HArg (sab Ac Bc) p (.app (.app (sab Ac Bc) 𝕊) pc) → pureS p = true := by
+    intro p hq
+    cases hq with
+    | here _ _ => rfl
+    | left hq' =>
+      cases hq' with
+      | base => rfl
+      | here _ hf => exact absurd (hsp_lt hf) (by decide)
+      | left hf => exact absurd (harg_lt hf) (Nat.lt_irrefl _)
+  obtain ⟨p, hq, w, hw, ho⟩ := h (.app _ (.base _)) hp hr (.here _)
+  cases hw
+  have hns := (c81_counterexample).2.2
+  cases hq with
+  | here _ _ => exact hns.2 ho
+  | left hq' =>
+    cases hq' with
+    | base => exact hns.1 ho
+    | here _ hf => exact absurd (hsp_lt hf) (by decide)
+    | left hf => exact absurd (harg_lt hf) (Nat.lt_irrefl _)
+
+/-- the τ′-form witness is one disjoint parallel step [kernel]. -/
+theorem c81_counterexample_S :
+    DPar Ac Bc (.app (.app (sab Ac Bc) 𝕊) pc) (.app (.app (.app Ac 𝕊) (.app Bc 𝕊)) τ₂c) :=
+  .app (.S_red _ _ _) (.app (.app (.refl _) (.S_red _ _ _)) (.refl _))
+
+/-- C81 (τ′-form) ⇒ C82 [kernel]. -/
+theorem c82_of_c81 {A B τ : Tm} (h : C81 A B τ) : C82 A B τ := fun hU hp hr hT => h hU hp (.cred hr) hT
 end C81false
+
+/-- the prototype's third absorption form is impossible [kernel]: a `CRed` target `T₀` is an application, so
+`T₀ a b c` is never a root redex. -/
+theorem abs3_dead {A B : Tm} {n : Nat} {U T₀ a b c T₁ : Tm} (h : CRed A B n U T₀) :
+    ¬ RootC A B (.app (.app (.app T₀ a) b) c) T₁ := by
+  intro r
+  obtain ⟨f, x, rfl⟩ := cred_app h
+  cases r
 
 -- ## 10. Lemmas RB / RT (R77 §2.2): right-spine laws of arity-1 twins
 
@@ -991,177 +1235,108 @@ section RBRT
 variable {α : Type}
 open TwinKappa.Free (Normal NfTwin1)
 
-/-- `N` is a node of the right spine of `t` (`TwinTT.RSp` for any atom type). -/
-inductive RSpG (N : GT α) : GT α → Prop
-  | here : RSpG N N
-  | arg (f : GT α) {x : GT α} : RSpG N x → RSpG N (.app f x)
+open TwinOmega.Free (RSub)
 
-theorem rspG_normal {N t : GT α} (h : RSpG N t) : Normal t → Normal N := by
+theorem rsub_normal {N t : GT α} (h : RSub N t) : Normal t → Normal N := by
   induction h with
-  | here => exact id
-  | arg f _ ih => exact fun hn => ih (fun _ s => hn _ (.appR s))
+  | refl => exact id
+  | right f _ ih => exact fun hn => ih (fun _ s => hn _ (.appR s))
 
 /-- a right-spine node of `t` has a reduct on the right spine of any one-step reduct (Lemma RS, any atoms). -/
-theorem rspG_step {t t' : GT α} (h : GT.Step t t') : ∀ {N : GT α}, RSpG N t → ∃ N', GT.Steps N N' ∧ RSpG N' t' := by
+theorem rsub_step {t t' : GT α} (h : GT.Step t t') : ∀ {N : GT α}, RSub N t → ∃ N', GT.Steps N N' ∧ RSub N' t' := by
   induction h with
   | S_red a b c =>
     intro N hN
     cases hN with
-    | here => exact ⟨_, .single (.S_red a b c), .here⟩
-    | arg _ hc => exact ⟨N, .refl N, .arg _ (.arg b hc)⟩
+    | refl => exact ⟨_, .single (.S_red a b c), .refl _⟩
+    | right _ hc => exact ⟨N, .refl N, .right _ (.right b hc)⟩
   | appL s _ =>
     intro N hN
     cases hN with
-    | here => exact ⟨_, .single (.appL s), .here⟩
-    | arg _ hx => exact ⟨N, .refl N, .arg _ hx⟩
+    | refl => exact ⟨_, .single (.appL s), .refl _⟩
+    | right _ hx => exact ⟨N, .refl N, .right _ hx⟩
   | appR s ih =>
     intro N hN
     cases hN with
-    | here => exact ⟨_, .single (.appR s), .here⟩
-    | arg _ hx =>
+    | refl => exact ⟨_, .single (.appR s), .refl _⟩
+    | right _ hx =>
       obtain ⟨N', s', h'⟩ := ih hx
-      exact ⟨N', s', .arg _ h'⟩
+      exact ⟨N', s', .right _ h'⟩
 
-theorem rspG_steps {t t' : GT α} (h : GT.Steps t t') : ∀ {N : GT α}, RSpG N t → ∃ N', GT.Steps N N' ∧ RSpG N' t' := by
+theorem rsub_steps {t t' : GT α} (h : GT.Steps t t') : ∀ {N : GT α}, RSub N t → ∃ N', GT.Steps N N' ∧ RSub N' t' := by
   induction h with
   | refl => intro N hN; exact ⟨N, .refl N, hN⟩
   | tail s _ ih =>
     intro N hN
-    obtain ⟨N₁, s₁, h₁⟩ := rspG_step s hN
+    obtain ⟨N₁, s₁, h₁⟩ := rsub_step s hN
     obtain ⟨N₂, s₂, h₂⟩ := ih h₁
     exact ⟨N₂, s₁.trans s₂, h₂⟩
 
 /-- two nodes of one right spine are nested along it. -/
-theorem rspG_nested {M M' N : GT α} (h : RSpG M N) (h' : RSpG M' N) : RSpG M M' ∨ RSpG M' M := by
+theorem rsub_nested {M M' N : GT α} (h : RSub M N) (h' : RSub M' N) : RSub M M' ∨ RSub M' M := by
   induction h with
-  | here => exact .inr h'
-  | arg f hx ih =>
+  | refl => exact .inr h'
+  | right f hx ih =>
     cases h' with
-    | here => exact .inl (.arg f hx)
-    | arg _ hx' => exact ih hx'
+    | refl => exact .inl (.right f hx)
+    | right _ hx' => exact ih hx'
 
 /-- **Lemma RB, one term** [kernel]: for `S A B` normal and `a` normal, if `S A B a ⟶* N` with `N` normal, then
 `B a` has a normal reduct that is a right-spine node of `N`. -/
 theorem rb_one {A B a N : GT α} (hG : Normal (.app (.app .S A) B)) (ha : Normal a) (hN : Normal N)
-    (hs : GT.Steps (.app (.app (.app .S A) B) a) N) : ∃ M, GT.Steps (.app B a) M ∧ Normal M ∧ RSpG M N := by
+    (hs : GT.Steps (.app (.app (.app .S A) B) a) N) : ∃ M, GT.Steps (.app B a) M ∧ Normal M ∧ RSub M N := by
   cases hs with
   | refl => exact absurd (.S_red A B a) (hN _)
   | tail s rest =>
     cases s with
     | S_red =>
-      obtain ⟨M, hM, hr⟩ := rspG_steps rest (.arg _ .here)
-      exact ⟨M, hM, rspG_normal hr hN, hr⟩
+      obtain ⟨M, hM, hr⟩ := rsub_steps rest (.right _ (.refl _))
+      exact ⟨M, hM, rsub_normal hr hN, hr⟩
     | appL s' => exact absurd s' (hG _)
     | appR s' => exact absurd s' (ha _)
 
 /-- **Lemma RB** [kernel] (R77 §2.2): for normal `S A B`, `S A′ B′` that are arity-1 twins with a common normal
 form `N` (`NfTwin1`, free atom `c 1`), `B a` and `B′ a` have normal forms `M`, `M′` that are right-spine nodes of
-`N`; hence one of them is a right-spine node of the other. -/
+`N`; hence one of them is a right-spine node of the other. New in the kernel; it sits next to R60's C60
+(`TwinOmega.Free.not_rsub`: neither side of an `NfTwin1` pair is a right-spine node of the other). -/
 theorem lemmaRB {A B A' B' : GT Nat} (hG : Normal (.app (.app .S A) B)) (hG' : Normal (.app (.app .S A') B'))
     (tw : NfTwin1 (.app (.app .S A) B) (.app (.app .S A') B')) :
-    ∃ N M M', Normal N ∧ GT.Steps (.app B (.c 1)) M ∧ Normal M ∧ RSpG M N ∧
-      GT.Steps (.app B' (.c 1)) M' ∧ Normal M' ∧ RSpG M' N ∧ (RSpG M M' ∨ RSpG M' M) := by
+    ∃ N M M', Normal N ∧ GT.Steps (.app B (.c 1)) M ∧ Normal M ∧ RSub M N ∧
+      GT.Steps (.app B' (.c 1)) M' ∧ Normal M' ∧ RSub M' N ∧ (RSub M M' ∨ RSub M' M) := by
   obtain ⟨N, hN, h₁, h₂⟩ := tw
   obtain ⟨M, s, n, r⟩ := rb_one hG (TwinKappa.Free.nf_c 1) hN h₁
   obtain ⟨M', s', n', r'⟩ := rb_one hG' (TwinKappa.Free.nf_c 1) hN h₂
-  exact ⟨N, M, M', hN, s, n, r, s', n', r', rspG_nested r r'⟩
+  exact ⟨N, M, M', hN, s, n, r, s', n', r', rsub_nested r r'⟩
 
 /-- the **right-spine tail** of `g`: strip `S X ·` from the right (`rt (S X Y) = rt Y`). -/
 def rt : GT α → GT α
   | .app (.app .S _) Y => rt Y
   | g => g
 
-/-- `g` is reached from `G` by taking right children of `S X Y` nodes. -/
-inductive Chain (G : GT α) : GT α → Prop
-  | refl : Chain G G
-  | next {X Y : GT α} : Chain G (.app (.app .S X) Y) → Chain G Y
+/-- **`rt` is R60's `ω`** (`TwinOmega.Free.omega`, Stage 515) [kernel]. -/
+theorem rt_eq_omega : ∀ t : GT α, rt t = TwinOmega.Free.omega t
+  | .S => rfl
+  | .c _ => rfl
+  | .app .S _ => rfl
+  | .app (.c _) _ => rfl
+  | .app (.app .S _) b => by
+      show rt b = TwinOmega.Free.omega b
+      exact rt_eq_omega b
+  | .app (.app (.c _) _) _ => rfl
+  | .app (.app (.app _ _) _) _ => rfl
 
-/-- the **last right-spine node** of `t` is `g a` (its right child the atom `a`). -/
-inductive RLast (a : GT α) : GT α → GT α → Prop
-  | base (g : GT α) : RLast a (.app g a) g
-  | arg (f : GT α) {t g : GT α} : RLast a t g → RLast a (.app f t) g
-
-theorem chain_normal {G g : GT α} (h : Chain G g) (hG : Normal G) : Normal g := by
-  induction h with
-  | refl => exact hG
-  | next _ ih => exact fun _ s => ih _ (.appR s)
-
-theorem chain_rt {G g : GT α} (h : Chain G g) : rt g = rt G := by
-  induction h with
-  | refl => rfl
-  | @next X Y _ ih => rw [← ih]; rfl
-
-theorem rt_of_not {g : GT α} (h : ∀ X Y, g ≠ .app (.app .S X) Y) : rt g = g := by
-  match g, h with
-  | .S, _ => rfl
-  | .c _, _ => rfl
-  | .app .S _, _ => rfl
-  | .app (.c _) _, _ => rfl
-  | .app (.app .S X) Y, h => exact absurd rfl (h X Y)
-  | .app (.app (.c _) _) _, _ => rfl
-  | .app (.app (.app _ _) _) _, _ => rfl
-
-theorem rlast_step {G : GT α} (hG : Normal G) {a : α} {t t' : GT α} (h : GT.Step t t') :
-    ∀ {g : GT α}, RLast (.c a) t g → Chain G g → ∃ g', RLast (.c a) t' g' ∧ Chain G g' := by
-  induction h with
-  | S_red p q r =>
-    intro g hl hc
-    cases hl with
-    | base => exact ⟨q, .arg _ (.base q), .next hc⟩
-    | arg _ hx => exact ⟨g, .arg _ (.arg _ hx), hc⟩
-  | @appL f f' x s _ =>
-    intro g hl hc
-    cases hl with
-    | base => exact absurd s (chain_normal hc hG _)
-    | arg _ hx => exact ⟨g, .arg _ hx, hc⟩
-  | appR s ih =>
-    intro g hl hc
-    cases hl with
-    | base => cases s
-    | arg _ hx =>
-      obtain ⟨g', h', c'⟩ := ih hx hc
-      exact ⟨g', .arg _ h', c'⟩
-
-theorem rlast_steps {G : GT α} (hG : Normal G) {a : α} {t t' : GT α} (h : GT.Steps t t') :
-    ∀ {g : GT α}, RLast (.c a) t g → Chain G g → ∃ g', RLast (.c a) t' g' ∧ Chain G g' := by
-  induction h with
-  | refl => intro g hl hc; exact ⟨g, hl, hc⟩
-  | tail s _ ih =>
-    intro g hl hc
-    obtain ⟨g₁, h₁, c₁⟩ := rlast_step hG s hl hc
-    exact ih h₁ c₁
-
-theorem rlast_normal {a t g : GT α} (h : RLast a t g) (hn : Normal t) : Normal (.app g a) := by
-  induction h with
-  | base => exact hn
-  | arg f _ ih => exact ih (fun _ s => hn _ (.appR s))
-
-theorem rlast_unique {a : α} {t g g' : GT α} (h : RLast (.c a) t g) (h' : RLast (.c a) t g') : g = g' := by
-  induction h with
-  | base => cases h' with
-    | base => rfl
-    | arg _ hx => cases hx
-  | arg f hx ih => cases h' with
-    | base => cases hx
-    | arg _ hx' => exact ih hx'
-
-/-- **the last right-spine node of nf(G a)** [kernel]: for normal `G` and an atom `a`, if `G a ⟶* N` with `N`
-normal, the last right-spine node of `N` is `rt G a`. -/
+/-- **the last right-spine node of nf(G a)** [kernel; = R60's Lemma Ω, `TwinOmega.Free.lemmaOmega`, Stage 515]:
+for normal `G` and an atom `a`, if `G a ⟶* N` with `N` normal, the bottom function of `N` (the function part of
+its last right-spine node, `TwinOmega.Free.bf`) is `rt G`. -/
 theorem rt_last {G N : GT α} {a : α} (hG : Normal G) (hN : Normal N) (hs : GT.Steps (.app G (.c a)) N) :
-    RLast (.c a) N (rt G) := by
-  obtain ⟨g, hl, hc⟩ := rlast_steps hG hs (.base G) .refl
-  have hn := rlast_normal hl hN
-  have hns : ∀ X Y, g ≠ .app (.app .S X) Y := by
-    rintro X Y rfl
-    exact hn _ (.S_red X Y _)
-  rw [← chain_rt hc, rt_of_not hns]
-  exact hl
+    TwinOmega.Free.bf N = rt G := by
+  rw [rt_eq_omega]; exact TwinOmega.Free.lemmaOmega hG hs hN
 
-/-- **Lemma RT** [kernel] (R77 §2.2): normal arity-1 twins (`NfTwin1`) have the same right-spine tail; for
-`S A B`, `S A′ B′`, `rt B = rt B′` (the first right-spine node of `B` not of the form `S X Y` equals that of `B′`). -/
+/-- **Lemma RT** (R77 §2.2) **is R60's ω-EQ** (`TwinOmega.Free.omega_eq`, [kernel] since Stage 515, notes §108; R77
+and its review missed the link): normal arity-1 twins (`NfTwin1`) have the same right-spine tail; for `S A B`,
+`S A′ B′`, `rt B = rt B′`. Here a corollary of `omega_eq`. -/
 theorem lemmaRT_gen {x y : GT Nat} (hx : Normal x) (hy : Normal y) (tw : NfTwin1 x y) : rt x = rt y := by
-  obtain ⟨N, hN, h₁, h₂⟩ := tw
-  exact rlast_unique (rt_last hx hN h₁) (rt_last hy hN h₂)
+  rw [rt_eq_omega, rt_eq_omega]; exact TwinOmega.Free.omega_eq hx hy tw
 
 theorem lemmaRT {A B A' B' : GT Nat} (hG : Normal (.app (.app .S A) B)) (hG' : Normal (.app (.app .S A') B'))
     (tw : NfTwin1 (.app (.app .S A) B) (.app (.app .S A') B')) : rt B = rt B' := by
@@ -1178,9 +1353,9 @@ theorem kappa_normal : Normal (TwinKappa.Free.κ₁ : GT Nat) ∧ Normal (TwinKa
 
 /-- **Lemma RB at κ** [kernel] (consistency: κ is not in Θ / Ω_k and is reducible, R57). -/
 theorem lemmaRB_kappa : ∃ N M M', Normal N ∧
-    GT.Steps (.app (GT.S ⬝ (GT.S ⬝ GT.S ⬝ (GT.S ⬝ GT.S)) ⬝ GT.S : GT Nat) (.c 1)) M ∧ Normal M ∧ RSpG M N ∧
-    GT.Steps (.app (GT.S ⬝ (GT.S ⬝ (GT.S ⬝ GT.S ⬝ GT.S)) ⬝ GT.S : GT Nat) (.c 1)) M' ∧ Normal M' ∧ RSpG M' N ∧
-    (RSpG M M' ∨ RSpG M' M) :=
+    GT.Steps (.app (GT.S ⬝ (GT.S ⬝ GT.S ⬝ (GT.S ⬝ GT.S)) ⬝ GT.S : GT Nat) (.c 1)) M ∧ Normal M ∧ RSub M N ∧
+    GT.Steps (.app (GT.S ⬝ (GT.S ⬝ (GT.S ⬝ GT.S ⬝ GT.S)) ⬝ GT.S : GT Nat) (.c 1)) M' ∧ Normal M' ∧ RSub M' N ∧
+    (RSub M M' ∨ RSub M' M) :=
   lemmaRB kappa_normal.1 kappa_normal.2 TwinKappa.Free.kappa_nfTwin1
 
 /-- **Lemma RT at κ** [kernel]: both right-spine tails are `S`. -/
