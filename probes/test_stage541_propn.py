@@ -188,7 +188,7 @@ def test_prop_l_condition_i():
 def test_theorems_stated():
     for n in ('stepY_nb', 'stepsY_nb', 'propN', 'tf_iff_hy', 'corN1', 'nb_rs', 'rsM_ok', 'rs_rejected',
               'notJoin_of_N', 'notJoin_rs', 'corN1_P1', 'corN1_P2', 'corN1_P3', 'corN1_P4', 'corN2_P1', 'corN2_P2',
-              'corN2_P3', 'corN2_P4', 'ctl_propN', 'lemmaT', 'propL', 'condsOK_pairs', 'propL_sides'):
+              'corN2_P3', 'corN2_P4', 'c75_rs_P1', 'c75_rs_P2', 'c75_rs_P3', 'c75_rs_P4', 'ctl_propN', 'lemmaT', 'propL', 'condsOK_pairs', 'propL_sides'):
         assert re.search(r'^theorem %s\b' % n, TEXT, re.M), n
 
 

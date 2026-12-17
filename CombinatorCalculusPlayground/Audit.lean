@@ -17273,6 +17273,14 @@ theorem Stage530.t3_link : TwinInvDeferCerts.t3 = TwinInvCerts.t3 := rfl
 #guard_msgs in #print axioms TwinPropN.corN2_P3
 /-- info: 'TwinPropN.corN2_P4' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwinPropN.corN2_P4
+/-- info: 'TwinPropN.c75_rs_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropN.c75_rs_P1
+/-- info: 'TwinPropN.c75_rs_P2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropN.c75_rs_P2
+/-- info: 'TwinPropN.c75_rs_P3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropN.c75_rs_P3
+/-- info: 'TwinPropN.c75_rs_P4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwinPropN.c75_rs_P4
 /-- info: 'TwinPropN.ctlY_normal' does not depend on any axioms -/
 #guard_msgs in #print axioms TwinPropN.ctlY_normal
 /-- info: 'TwinPropN.ctl_propN' depends on axioms: [propext] -/

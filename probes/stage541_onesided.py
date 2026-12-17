@@ -42,7 +42,8 @@ NV_MAX = 12               # witnesses per certificate (the shallowest NV_MAX - 1
 FAMILY_NOTE = {
     'pt': 'created and persistent `S (S A_s) (S S S y) B_s` (R74 §2): `τ_s` is created by the first step and stays, '
           'applied, in further reducts because its argument keeps reducing',
-    'co': 'created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step',
+    'co': 'created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates '
+          '`τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]',
     'pe': 'an applied element of `P(τ_s)` reduces to `τ_s` (R74 §2, P3)',
     'sx': '`S S S y X` with `τ_s` literally inside `X` (R74 §2, SX family): not fresh',
     'ex': 'extra hunt certificate (R74 §2, `t2d` / `t2e`, not in R74\'s fixture)',
@@ -218,8 +219,11 @@ def emit_nv(c):
          % (nf, len(paths), nb),
          'def P_%s : List (List Nat) := [%s]\n' % (tag, ', '.join('[%s]' % ', '.join(map(str, q)) for q in paths)),
          '/-- **non-vacuity** [kernel]: %d pairwise distinct proper reducts of the pure filling `C[%s]` (depth ≤ %d) '
-         'contain `%s`, none\nwith `%s` unapplied — the certificate is exercised beyond the start term. -/'
-         % (len(paths), nf, depth, nb, nb),
+         'contain `%s`, none\nwith `%s` unapplied (the pinned witnesses: at most %d, BFS capped at %d terms — a lower '
+         'bound, not a count). With `runs_*`,\nthe certificate\'s runs on these reducts use `%s`\'s run state (runs are '
+         'compositional): the certificate is exercised beyond\nthe start term — a consequence, not a separate kernel '
+         'lemma. -/'
+         % (len(paths), nf, depth, nb, nb, NV_MAX, NV_CAP, nb),
          'theorem nv_%s : ∃ ws : List Tm, ws.length = %d ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ %s ∧\n'
          '    GT.Steps %s w ∧ GSub (ofT %s) w ∧ ¬ TwinLemmaB.UOcc (ofT %s) w :=' % (tag, len(paths), start, start, nb, nb),
          '  TwinPropN.nv_of_nvB (ps := P_%s) (by decide +kernel)\n' % tag]

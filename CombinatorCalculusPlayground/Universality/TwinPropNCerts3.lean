@@ -25,7 +25,7 @@ open TwinObstr (toY)
 open TwinElim.Lit
 
 -- ### `co1`
-/-- `co1` = `S (S (S S (S S S))) S (S (S S S) S) y` (14 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co1` = `S (S (S S (S S S))) S (S (S S S) S) y` (14 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co1 : Tm := .app (.app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.S)) (.app (.app (.S) (.S)) (.S))))) (.S)) (.app (.app (.S) (.app (.app (.S) (.S)) (.S))) (.S))) (.c true)
 
 def C0_co1 : GT Nat := a (a (a (a s (a s (a (a s s) (a (a s s) s)))) s) (a (a s (a (a s s) s)) s)) y0
@@ -120,7 +120,9 @@ theorem sepB_co1_P1_H2 : ¬ Joinable (fill (C45.back co1) twin₁) (fill (C45.ba
 def P_co1_P1_H2 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twin₁]` (depth ≤ 1) contain `twin₂`, none
-with `twin₂` unapplied — the certificate is exercised beyond the start term. -/
+with `twin₂` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twin₂`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co1_P1_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twin₁) (toY C0_co1)) ∧
     GT.Steps (sub (ofT twin₁) (toY C0_co1)) w ∧ GSub (ofT twin₂) w ∧ ¬ TwinLemmaB.UOcc (ofT twin₂) w :=
   TwinPropN.nv_of_nvB (ps := P_co1_P1_H2) (by decide +kernel)
@@ -129,7 +131,7 @@ theorem nv_co1_P1_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co1_P1_H2 : ¬ GSub (ofT twin₂) (sub (ofT twin₁) (toY C0_co1)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co2`
-/-- `co2` = `S (S (S (S S (S S S))) S (S (S S S) S) y)` (15 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co2` = `S (S (S (S S (S S S))) S (S (S S S) S) y)` (15 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co2 : Tm := .app (.S) (.app (.app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.S)) (.app (.app (.S) (.S)) (.S))))) (.S)) (.app (.app (.S) (.app (.app (.S) (.S)) (.S))) (.S))) (.c true))
 
 def C0_co2 : GT Nat := a s (a (a (a (a s (a s (a (a s s) (a (a s s) s)))) s) (a (a s (a (a s s) s)) s)) y0)
@@ -224,7 +226,9 @@ theorem sepB_co2_P1_H2 : ¬ Joinable (fill (C45.back co2) twin₁) (fill (C45.ba
 def P_co2_P1_H2 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twin₁]` (depth ≤ 1) contain `twin₂`, none
-with `twin₂` unapplied — the certificate is exercised beyond the start term. -/
+with `twin₂` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twin₂`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co2_P1_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twin₁) (toY C0_co2)) ∧
     GT.Steps (sub (ofT twin₁) (toY C0_co2)) w ∧ GSub (ofT twin₂) w ∧ ¬ TwinLemmaB.UOcc (ofT twin₂) w :=
   TwinPropN.nv_of_nvB (ps := P_co2_P1_H2) (by decide +kernel)
@@ -233,7 +237,7 @@ theorem nv_co2_P1_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co2_P1_H2 : ¬ GSub (ofT twin₂) (sub (ofT twin₁) (toY C0_co2)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co3`
-/-- `co3` = `S (S (S (S S) S)) S (S S S) y` (11 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co3` = `S (S (S (S S) S)) S (S S S) y` (11 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co3 : Tm := .app (.app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.S)))) (.S)) (.app (.app (.S) (.S)) (.S))) (.c true)
 
 def C0_co3 : GT Nat := a (a (a (a s (a s (a (a s (a s s)) s))) s) (a (a s s) s)) y0
@@ -327,7 +331,9 @@ theorem sepB_co3_P1_H1 : ¬ Joinable (fill (C45.back co3) twin₁) (fill (C45.ba
 def P_co3_P1_H1 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twin₂]` (depth ≤ 1) contain `twin₁`, none
-with `twin₁` unapplied — the certificate is exercised beyond the start term. -/
+with `twin₁` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twin₁`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co3_P1_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twin₂) (toY C0_co3)) ∧
     GT.Steps (sub (ofT twin₂) (toY C0_co3)) w ∧ GSub (ofT twin₁) w ∧ ¬ TwinLemmaB.UOcc (ofT twin₁) w :=
   TwinPropN.nv_of_nvB (ps := P_co3_P1_H1) (by decide +kernel)
@@ -336,7 +342,7 @@ theorem nv_co3_P1_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co3_P1_H1 : ¬ GSub (ofT twin₁) (sub (ofT twin₂) (toY C0_co3)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co4`
-/-- `co4` = `S (S (S (S (S S) S)) S (S S S) y)` (12 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co4` = `S (S (S (S (S S) S)) S (S S S) y)` (12 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co4 : Tm := .app (.S) (.app (.app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.S)))) (.S)) (.app (.app (.S) (.S)) (.S))) (.c true))
 
 def C0_co4 : GT Nat := a s (a (a (a (a s (a s (a (a s (a s s)) s))) s) (a (a s s) s)) y0)
@@ -430,7 +436,9 @@ theorem sepB_co4_P1_H1 : ¬ Joinable (fill (C45.back co4) twin₁) (fill (C45.ba
 def P_co4_P1_H1 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twin₂]` (depth ≤ 1) contain `twin₁`, none
-with `twin₁` unapplied — the certificate is exercised beyond the start term. -/
+with `twin₁` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twin₁`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co4_P1_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twin₂) (toY C0_co4)) ∧
     GT.Steps (sub (ofT twin₂) (toY C0_co4)) w ∧ GSub (ofT twin₁) w ∧ ¬ TwinLemmaB.UOcc (ofT twin₁) w :=
   TwinPropN.nv_of_nvB (ps := P_co4_P1_H1) (by decide +kernel)
@@ -439,7 +447,7 @@ theorem nv_co4_P1_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co4_P1_H1 : ¬ GSub (ofT twin₁) (sub (ofT twin₂) (toY C0_co4)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co5`
-/-- `co5` = `S (S (S (S (S S) (S S))) S (S S (S S)) y)` (14 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co5` = `S (S (S (S (S S) (S S))) S (S S (S S)) y)` (14 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co5 : Tm := .app (.S) (.app (.app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.app (.S) (.S))))) (.S)) (.app (.app (.S) (.S)) (.app (.S) (.S)))) (.c true))
 
 def C0_co5 : GT Nat := a s (a (a (a (a s (a s (a (a s (a s s)) (a s s)))) s) (a (a s s) (a s s))) y0)
@@ -535,7 +543,9 @@ theorem sepB_co5_P3_H1 : ¬ Joinable (fill (C45.back co5) twinP3₁) (fill (C45.
 def P_co5_P3_H1 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twinP3₂]` (depth ≤ 1) contain `twinP3₁`, none
-with `twinP3₁` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP3₁` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP3₁`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co5_P3_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP3₂) (toY C0_co5)) ∧
     GT.Steps (sub (ofT twinP3₂) (toY C0_co5)) w ∧ GSub (ofT twinP3₁) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP3₁) w :=
   TwinPropN.nv_of_nvB (ps := P_co5_P3_H1) (by decide +kernel)
@@ -544,7 +554,7 @@ theorem nv_co5_P3_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co5_P3_H1 : ¬ GSub (ofT twinP3₁) (sub (ofT twinP3₂) (toY C0_co5)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co6`
-/-- `co6` = `S (S (S (S S) (S S))) S (S S (S S)) y` (13 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co6` = `S (S (S (S S) (S S))) S (S S (S S)) y` (13 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co6 : Tm := .app (.app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.app (.S) (.S))))) (.S)) (.app (.app (.S) (.S)) (.app (.S) (.S)))) (.c true)
 
 def C0_co6 : GT Nat := a (a (a (a s (a s (a (a s (a s s)) (a s s)))) s) (a (a s s) (a s s))) y0
@@ -640,7 +650,9 @@ theorem sepB_co6_P3_H1 : ¬ Joinable (fill (C45.back co6) twinP3₁) (fill (C45.
 def P_co6_P3_H1 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twinP3₂]` (depth ≤ 1) contain `twinP3₁`, none
-with `twinP3₁` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP3₁` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP3₁`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co6_P3_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP3₂) (toY C0_co6)) ∧
     GT.Steps (sub (ofT twinP3₂) (toY C0_co6)) w ∧ GSub (ofT twinP3₁) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP3₁) w :=
   TwinPropN.nv_of_nvB (ps := P_co6_P3_H1) (by decide +kernel)
@@ -649,7 +661,7 @@ theorem nv_co6_P3_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co6_P3_H1 : ¬ GSub (ofT twinP3₁) (sub (ofT twinP3₂) (toY C0_co6)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co7`
-/-- `co7` = `S (S (S (S S) (S S (S S)))) (S y) (S (S S S) (S S))` (17 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co7` = `S (S (S (S S) (S S (S S)))) (S y) (S (S S S) (S S))` (17 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co7 : Tm := .app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.app (.app (.S) (.S)) (.app (.S) (.S)))))) (.app (.S) (.c true))) (.app (.app (.S) (.app (.app (.S) (.S)) (.S))) (.app (.S) (.S)))
 
 def C0_co7 : GT Nat := a (a (a s (a s (a (a s (a s s)) (a (a s s) (a s s))))) (a s y0)) (a (a s (a (a s s) s)) (a s s))
@@ -736,7 +748,9 @@ theorem sepB_co7_P3_H2 : ¬ Joinable (fill (C45.back co7) twinP3₁) (fill (C45.
 def P_co7_P3_H2 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twinP3₁]` (depth ≤ 1) contain `twinP3₂`, none
-with `twinP3₂` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP3₂` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP3₂`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co7_P3_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP3₁) (toY C0_co7)) ∧
     GT.Steps (sub (ofT twinP3₁) (toY C0_co7)) w ∧ GSub (ofT twinP3₂) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP3₂) w :=
   TwinPropN.nv_of_nvB (ps := P_co7_P3_H2) (by decide +kernel)
@@ -745,7 +759,7 @@ theorem nv_co7_P3_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co7_P3_H2 : ¬ GSub (ofT twinP3₂) (sub (ofT twinP3₁) (toY C0_co7)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co8`
-/-- `co8` = `S (S (S (S (S S) (S S (S S)))) (S y) (S (S S S) (S S)))` (18 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co8` = `S (S (S (S (S S) (S S (S S)))) (S y) (S (S S S) (S S)))` (18 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co8 : Tm := .app (.S) (.app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.app (.app (.S) (.S)) (.app (.S) (.S)))))) (.app (.S) (.c true))) (.app (.app (.S) (.app (.app (.S) (.S)) (.S))) (.app (.S) (.S))))
 
 def C0_co8 : GT Nat := a s (a (a (a s (a s (a (a s (a s s)) (a (a s s) (a s s))))) (a s y0)) (a (a s (a (a s s) s)) (a s s)))
@@ -832,7 +846,9 @@ theorem sepB_co8_P3_H2 : ¬ Joinable (fill (C45.back co8) twinP3₁) (fill (C45.
 def P_co8_P3_H2 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twinP3₁]` (depth ≤ 1) contain `twinP3₂`, none
-with `twinP3₂` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP3₂` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP3₂`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co8_P3_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP3₁) (toY C0_co8)) ∧
     GT.Steps (sub (ofT twinP3₁) (toY C0_co8)) w ∧ GSub (ofT twinP3₂) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP3₂) w :=
   TwinPropN.nv_of_nvB (ps := P_co8_P3_H2) (by decide +kernel)
@@ -841,7 +857,7 @@ theorem nv_co8_P3_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co8_P3_H2 : ¬ GSub (ofT twinP3₂) (sub (ofT twinP3₁) (toY C0_co8)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co9`
-/-- `co9` = `S (S (S (S S) (S S (S S)))) (S (S y)) (S (S S S) (S S))` (18 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co9` = `S (S (S (S S) (S S (S S)))) (S (S y)) (S (S S S) (S S))` (18 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co9 : Tm := .app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.app (.app (.S) (.S)) (.app (.S) (.S)))))) (.app (.S) (.app (.S) (.c true)))) (.app (.app (.S) (.app (.app (.S) (.S)) (.S))) (.app (.S) (.S)))
 
 def C0_co9 : GT Nat := a (a (a s (a s (a (a s (a s s)) (a (a s s) (a s s))))) (a s (a s y0))) (a (a s (a (a s s) s)) (a s s))
@@ -929,7 +945,9 @@ theorem sepB_co9_P3_H2 : ¬ Joinable (fill (C45.back co9) twinP3₁) (fill (C45.
 def P_co9_P3_H2 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twinP3₁]` (depth ≤ 1) contain `twinP3₂`, none
-with `twinP3₂` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP3₂` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP3₂`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co9_P3_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP3₁) (toY C0_co9)) ∧
     GT.Steps (sub (ofT twinP3₁) (toY C0_co9)) w ∧ GSub (ofT twinP3₂) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP3₂) w :=
   TwinPropN.nv_of_nvB (ps := P_co9_P3_H2) (by decide +kernel)
@@ -938,7 +956,7 @@ theorem nv_co9_P3_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co9_P3_H2 : ¬ GSub (ofT twinP3₂) (sub (ofT twinP3₁) (toY C0_co9)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co10`
-/-- `co10` = `S (S (S (S S) (S S (S S)))) S (S (S S S) (S S)) y` (17 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co10` = `S (S (S (S S) (S S (S S)))) S (S (S S S) (S S)) y` (17 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co10 : Tm := .app (.app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.app (.app (.S) (.S)) (.app (.S) (.S)))))) (.S)) (.app (.app (.S) (.app (.app (.S) (.S)) (.S))) (.app (.S) (.S)))) (.c true)
 
 def C0_co10 : GT Nat := a (a (a (a s (a s (a (a s (a s s)) (a (a s s) (a s s))))) s) (a (a s (a (a s s) s)) (a s s))) y0
@@ -1032,7 +1050,9 @@ theorem sepB_co10_P3_H2 : ¬ Joinable (fill (C45.back co10) twinP3₁) (fill (C4
 def P_co10_P3_H2 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twinP3₁]` (depth ≤ 1) contain `twinP3₂`, none
-with `twinP3₂` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP3₂` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP3₂`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co10_P3_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP3₁) (toY C0_co10)) ∧
     GT.Steps (sub (ofT twinP3₁) (toY C0_co10)) w ∧ GSub (ofT twinP3₂) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP3₂) w :=
   TwinPropN.nv_of_nvB (ps := P_co10_P3_H2) (by decide +kernel)
@@ -1041,7 +1061,7 @@ theorem nv_co10_P3_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co10_P3_H2 : ¬ GSub (ofT twinP3₂) (sub (ofT twinP3₁) (toY C0_co10)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co11`
-/-- `co11` = `S (S (S (S S) (S S))) (S y) (S S (S S))` (13 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co11` = `S (S (S (S S) (S S))) (S y) (S S (S S))` (13 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co11 : Tm := .app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.app (.S) (.S))))) (.app (.S) (.c true))) (.app (.app (.S) (.S)) (.app (.S) (.S)))
 
 def C0_co11 : GT Nat := a (a (a s (a s (a (a s (a s s)) (a s s)))) (a s y0)) (a (a s s) (a s s))
@@ -1126,7 +1146,9 @@ theorem sepB_co11_P3_H1 : ¬ Joinable (fill (C45.back co11) twinP3₁) (fill (C4
 def P_co11_P3_H1 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twinP3₂]` (depth ≤ 1) contain `twinP3₁`, none
-with `twinP3₁` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP3₁` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP3₁`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co11_P3_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP3₂) (toY C0_co11)) ∧
     GT.Steps (sub (ofT twinP3₂) (toY C0_co11)) w ∧ GSub (ofT twinP3₁) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP3₁) w :=
   TwinPropN.nv_of_nvB (ps := P_co11_P3_H1) (by decide +kernel)
@@ -1135,7 +1157,7 @@ theorem nv_co11_P3_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co11_P3_H1 : ¬ GSub (ofT twinP3₁) (sub (ofT twinP3₂) (toY C0_co11)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co12`
-/-- `co12` = `S (S (S (S (S S) (S S (S S)))) S (S (S S S) (S S)) y)` (18 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co12` = `S (S (S (S (S S) (S S (S S)))) S (S (S S S) (S S)) y)` (18 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co12 : Tm := .app (.S) (.app (.app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.app (.app (.S) (.S)) (.app (.S) (.S)))))) (.S)) (.app (.app (.S) (.app (.app (.S) (.S)) (.S))) (.app (.S) (.S)))) (.c true))
 
 def C0_co12 : GT Nat := a s (a (a (a (a s (a s (a (a s (a s s)) (a (a s s) (a s s))))) s) (a (a s (a (a s s) s)) (a s s))) y0)
@@ -1229,7 +1251,9 @@ theorem sepB_co12_P3_H2 : ¬ Joinable (fill (C45.back co12) twinP3₁) (fill (C4
 def P_co12_P3_H2 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twinP3₁]` (depth ≤ 1) contain `twinP3₂`, none
-with `twinP3₂` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP3₂` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP3₂`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co12_P3_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP3₁) (toY C0_co12)) ∧
     GT.Steps (sub (ofT twinP3₁) (toY C0_co12)) w ∧ GSub (ofT twinP3₂) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP3₂) w :=
   TwinPropN.nv_of_nvB (ps := P_co12_P3_H2) (by decide +kernel)
@@ -1238,7 +1262,7 @@ theorem nv_co12_P3_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co12_P3_H2 : ¬ GSub (ofT twinP3₂) (sub (ofT twinP3₁) (toY C0_co12)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co13`
-/-- `co13` = `S (S (S (S (S S) (S S))) (S y) (S S (S S)))` (14 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co13` = `S (S (S (S (S S) (S S))) (S y) (S S (S S)))` (14 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co13 : Tm := .app (.S) (.app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.app (.S) (.S))))) (.app (.S) (.c true))) (.app (.app (.S) (.S)) (.app (.S) (.S))))
 
 def C0_co13 : GT Nat := a s (a (a (a s (a s (a (a s (a s s)) (a s s)))) (a s y0)) (a (a s s) (a s s)))
@@ -1323,7 +1347,9 @@ theorem sepB_co13_P3_H1 : ¬ Joinable (fill (C45.back co13) twinP3₁) (fill (C4
 def P_co13_P3_H1 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twinP3₂]` (depth ≤ 1) contain `twinP3₁`, none
-with `twinP3₁` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP3₁` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP3₁`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co13_P3_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP3₂) (toY C0_co13)) ∧
     GT.Steps (sub (ofT twinP3₂) (toY C0_co13)) w ∧ GSub (ofT twinP3₁) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP3₁) w :=
   TwinPropN.nv_of_nvB (ps := P_co13_P3_H1) (by decide +kernel)
@@ -1332,7 +1358,7 @@ theorem nv_co13_P3_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co13_P3_H1 : ¬ GSub (ofT twinP3₁) (sub (ofT twinP3₂) (toY C0_co13)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co14`
-/-- `co14` = `S (S (S (S S) (S S))) (S (S y)) (S S (S S))` (14 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co14` = `S (S (S (S S) (S S))) (S (S y)) (S S (S S))` (14 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co14 : Tm := .app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.app (.S) (.S))))) (.app (.S) (.app (.S) (.c true)))) (.app (.app (.S) (.S)) (.app (.S) (.S)))
 
 def C0_co14 : GT Nat := a (a (a s (a s (a (a s (a s s)) (a s s)))) (a s (a s y0))) (a (a s s) (a s s))
@@ -1418,7 +1444,9 @@ theorem sepB_co14_P3_H1 : ¬ Joinable (fill (C45.back co14) twinP3₁) (fill (C4
 def P_co14_P3_H1 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twinP3₂]` (depth ≤ 1) contain `twinP3₁`, none
-with `twinP3₁` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP3₁` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP3₁`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co14_P3_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP3₂) (toY C0_co14)) ∧
     GT.Steps (sub (ofT twinP3₂) (toY C0_co14)) w ∧ GSub (ofT twinP3₁) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP3₁) w :=
   TwinPropN.nv_of_nvB (ps := P_co14_P3_H1) (by decide +kernel)
@@ -1427,7 +1455,7 @@ theorem nv_co14_P3_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co14_P3_H1 : ¬ GSub (ofT twinP3₁) (sub (ofT twinP3₂) (toY C0_co14)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co15`
-/-- `co15` = `S (S (S S (S (S S) S))) S (S (S S (S S)) S) y` (16 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co15` = `S (S (S S (S (S S) S))) S (S (S S (S S)) S) y` (16 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co15 : Tm := .app (.app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.S)) (.app (.app (.S) (.app (.S) (.S))) (.S))))) (.S)) (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.S) (.S)))) (.S))) (.c true)
 
 def C0_co15 : GT Nat := a (a (a (a s (a s (a (a s s) (a (a s (a s s)) s)))) s) (a (a s (a (a s s) (a s s))) s)) y0
@@ -1528,7 +1556,9 @@ theorem sepB_co15_P2_H2 : ¬ Joinable (fill (C45.back co15) twinP2₁) (fill (C4
 def P_co15_P2_H2 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twinP2₁]` (depth ≤ 1) contain `twinP2₂`, none
-with `twinP2₂` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP2₂` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP2₂`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co15_P2_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP2₁) (toY C0_co15)) ∧
     GT.Steps (sub (ofT twinP2₁) (toY C0_co15)) w ∧ GSub (ofT twinP2₂) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP2₂) w :=
   TwinPropN.nv_of_nvB (ps := P_co15_P2_H2) (by decide +kernel)
@@ -1537,7 +1567,7 @@ theorem nv_co15_P2_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co15_P2_H2 : ¬ GSub (ofT twinP2₂) (sub (ofT twinP2₁) (toY C0_co15)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co16`
-/-- `co16` = `S (S (S (S S (S (S S) S))) S (S (S S (S S)) S) y)` (17 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co16` = `S (S (S (S S (S (S S) S))) S (S (S S (S S)) S) y)` (17 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co16 : Tm := .app (.S) (.app (.app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.S)) (.app (.app (.S) (.app (.S) (.S))) (.S))))) (.S)) (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.S) (.S)))) (.S))) (.c true))
 
 def C0_co16 : GT Nat := a s (a (a (a (a s (a s (a (a s s) (a (a s (a s s)) s)))) s) (a (a s (a (a s s) (a s s))) s)) y0)
@@ -1638,7 +1668,9 @@ theorem sepB_co16_P2_H2 : ¬ Joinable (fill (C45.back co16) twinP2₁) (fill (C4
 def P_co16_P2_H2 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twinP2₁]` (depth ≤ 1) contain `twinP2₂`, none
-with `twinP2₂` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP2₂` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP2₂`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co16_P2_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP2₁) (toY C0_co16)) ∧
     GT.Steps (sub (ofT twinP2₁) (toY C0_co16)) w ∧ GSub (ofT twinP2₂) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP2₂) w :=
   TwinPropN.nv_of_nvB (ps := P_co16_P2_H2) (by decide +kernel)
@@ -1647,7 +1679,7 @@ theorem nv_co16_P2_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co16_P2_H2 : ¬ GSub (ofT twinP2₂) (sub (ofT twinP2₁) (toY C0_co16)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co17`
-/-- `co17` = `S (S (S (S S (S S)) S)) S (S (S (S S S)) S) y` (16 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co17` = `S (S (S (S S (S S)) S)) S (S (S (S S S)) S) y` (16 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co17 : Tm := .app (.app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.S) (.S)))) (.S)))) (.S)) (.app (.app (.S) (.app (.S) (.app (.app (.S) (.S)) (.S)))) (.S))) (.c true)
 
 def C0_co17 : GT Nat := a (a (a (a s (a s (a (a s (a (a s s) (a s s))) s))) s) (a (a s (a s (a (a s s) s))) s)) y0
@@ -1754,7 +1786,9 @@ theorem sepB_co17_P4_H2 : ¬ Joinable (fill (C45.back co17) twinP4₁) (fill (C4
 def P_co17_P4_H2 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twinP4₁]` (depth ≤ 1) contain `twinP4₂`, none
-with `twinP4₂` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP4₂` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP4₂`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co17_P4_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP4₁) (toY C0_co17)) ∧
     GT.Steps (sub (ofT twinP4₁) (toY C0_co17)) w ∧ GSub (ofT twinP4₂) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP4₂) w :=
   TwinPropN.nv_of_nvB (ps := P_co17_P4_H2) (by decide +kernel)
@@ -1763,7 +1797,7 @@ theorem nv_co17_P4_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co17_P4_H2 : ¬ GSub (ofT twinP4₂) (sub (ofT twinP4₁) (toY C0_co17)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co18`
-/-- `co18` = `S (S (S (S (S S (S S)) S)) S (S (S (S S S)) S) y)` (17 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co18` = `S (S (S (S (S S (S S)) S)) S (S (S (S S S)) S) y)` (17 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co18 : Tm := .app (.S) (.app (.app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.S) (.S)))) (.S)))) (.S)) (.app (.app (.S) (.app (.S) (.app (.app (.S) (.S)) (.S)))) (.S))) (.c true))
 
 def C0_co18 : GT Nat := a s (a (a (a (a s (a s (a (a s (a (a s s) (a s s))) s))) s) (a (a s (a s (a (a s s) s))) s)) y0)
@@ -1870,7 +1904,9 @@ theorem sepB_co18_P4_H2 : ¬ Joinable (fill (C45.back co18) twinP4₁) (fill (C4
 def P_co18_P4_H2 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twinP4₁]` (depth ≤ 1) contain `twinP4₂`, none
-with `twinP4₂` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP4₂` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP4₂`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co18_P4_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP4₁) (toY C0_co18)) ∧
     GT.Steps (sub (ofT twinP4₁) (toY C0_co18)) w ∧ GSub (ofT twinP4₂) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP4₂) w :=
   TwinPropN.nv_of_nvB (ps := P_co18_P4_H2) (by decide +kernel)
@@ -1879,7 +1915,7 @@ theorem nv_co18_P4_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co18_P4_H2 : ¬ GSub (ofT twinP4₂) (sub (ofT twinP4₁) (toY C0_co18)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co19`
-/-- `co19` = `S (S (S S (S S S))) (S (S y)) (S (S S S) S)` (15 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co19` = `S (S (S S (S S S))) (S (S y)) (S (S S S) S)` (15 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co19 : Tm := .app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.S)) (.app (.app (.S) (.S)) (.S))))) (.app (.S) (.app (.S) (.c true)))) (.app (.app (.S) (.app (.app (.S) (.S)) (.S))) (.S))
 
 def C0_co19 : GT Nat := a (a (a s (a s (a (a s s) (a (a s s) s)))) (a s (a s y0))) (a (a s (a (a s s) s)) s)
@@ -1973,7 +2009,9 @@ theorem sepB_co19_P1_H2 : ¬ Joinable (fill (C45.back co19) twin₁) (fill (C45.
 def P_co19_P1_H2 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twin₁]` (depth ≤ 1) contain `twin₂`, none
-with `twin₂` unapplied — the certificate is exercised beyond the start term. -/
+with `twin₂` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twin₂`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co19_P1_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twin₁) (toY C0_co19)) ∧
     GT.Steps (sub (ofT twin₁) (toY C0_co19)) w ∧ GSub (ofT twin₂) w ∧ ¬ TwinLemmaB.UOcc (ofT twin₂) w :=
   TwinPropN.nv_of_nvB (ps := P_co19_P1_H2) (by decide +kernel)
@@ -1982,7 +2020,7 @@ theorem nv_co19_P1_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co19_P1_H2 : ¬ GSub (ofT twin₂) (sub (ofT twin₁) (toY C0_co19)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co20`
-/-- `co20` = `S (S (S (S S) S)) (S y) (S S S)` (11 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co20` = `S (S (S (S S) S)) (S y) (S S S)` (11 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co20 : Tm := .app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.S)))) (.app (.S) (.c true))) (.app (.app (.S) (.S)) (.S))
 
 def C0_co20 : GT Nat := a (a (a s (a s (a (a s (a s s)) s))) (a s y0)) (a (a s s) s)
@@ -2071,7 +2109,9 @@ theorem sepB_co20_P1_H1 : ¬ Joinable (fill (C45.back co20) twin₁) (fill (C45.
 def P_co20_P1_H1 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twin₂]` (depth ≤ 1) contain `twin₁`, none
-with `twin₁` unapplied — the certificate is exercised beyond the start term. -/
+with `twin₁` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twin₁`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co20_P1_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twin₂) (toY C0_co20)) ∧
     GT.Steps (sub (ofT twin₂) (toY C0_co20)) w ∧ GSub (ofT twin₁) w ∧ ¬ TwinLemmaB.UOcc (ofT twin₁) w :=
   TwinPropN.nv_of_nvB (ps := P_co20_P1_H1) (by decide +kernel)
@@ -2080,7 +2120,7 @@ theorem nv_co20_P1_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co20_P1_H1 : ¬ GSub (ofT twin₁) (sub (ofT twin₂) (toY C0_co20)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co21`
-/-- `co21` = `S (S (S (S (S S) S)) (S y) (S S S))` (12 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co21` = `S (S (S (S (S S) S)) (S y) (S S S))` (12 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co21 : Tm := .app (.S) (.app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.S)))) (.app (.S) (.c true))) (.app (.app (.S) (.S)) (.S)))
 
 def C0_co21 : GT Nat := a s (a (a (a s (a s (a (a s (a s s)) s))) (a s y0)) (a (a s s) s))
@@ -2169,7 +2209,9 @@ theorem sepB_co21_P1_H1 : ¬ Joinable (fill (C45.back co21) twin₁) (fill (C45.
 def P_co21_P1_H1 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twin₂]` (depth ≤ 1) contain `twin₁`, none
-with `twin₁` unapplied — the certificate is exercised beyond the start term. -/
+with `twin₁` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twin₁`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co21_P1_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twin₂) (toY C0_co21)) ∧
     GT.Steps (sub (ofT twin₂) (toY C0_co21)) w ∧ GSub (ofT twin₁) w ∧ ¬ TwinLemmaB.UOcc (ofT twin₁) w :=
   TwinPropN.nv_of_nvB (ps := P_co21_P1_H1) (by decide +kernel)
@@ -2178,7 +2220,7 @@ theorem nv_co21_P1_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co21_P1_H1 : ¬ GSub (ofT twin₁) (sub (ofT twin₂) (toY C0_co21)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co22`
-/-- `co22` = `S (S (S S (S (S S) S))) (S (S y)) (S (S S (S S)) S)` (17 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co22` = `S (S (S S (S (S S) S))) (S (S y)) (S (S S (S S)) S)` (17 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co22 : Tm := .app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.S)) (.app (.app (.S) (.app (.S) (.S))) (.S))))) (.app (.S) (.app (.S) (.c true)))) (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.S) (.S)))) (.S))
 
 def C0_co22 : GT Nat := a (a (a s (a s (a (a s s) (a (a s (a s s)) s)))) (a s (a s y0))) (a (a s (a (a s s) (a s s))) s)
@@ -2273,7 +2315,9 @@ theorem sepB_co22_P2_H2 : ¬ Joinable (fill (C45.back co22) twinP2₁) (fill (C4
 def P_co22_P2_H2 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twinP2₁]` (depth ≤ 1) contain `twinP2₂`, none
-with `twinP2₂` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP2₂` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP2₂`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co22_P2_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP2₁) (toY C0_co22)) ∧
     GT.Steps (sub (ofT twinP2₁) (toY C0_co22)) w ∧ GSub (ofT twinP2₂) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP2₂) w :=
   TwinPropN.nv_of_nvB (ps := P_co22_P2_H2) (by decide +kernel)
@@ -2282,7 +2326,7 @@ theorem nv_co22_P2_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co22_P2_H2 : ¬ GSub (ofT twinP2₂) (sub (ofT twinP2₁) (toY C0_co22)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co23`
-/-- `co23` = `S (S (S (S S (S S)) S)) (S y) (S (S (S S S)) S)` (16 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co23` = `S (S (S (S S (S S)) S)) (S y) (S (S (S S S)) S)` (16 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co23 : Tm := .app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.S) (.S)))) (.S)))) (.app (.S) (.c true))) (.app (.app (.S) (.app (.S) (.app (.app (.S) (.S)) (.S)))) (.S))
 
 def C0_co23 : GT Nat := a (a (a s (a s (a (a s (a (a s s) (a s s))) s))) (a s y0)) (a (a s (a s (a (a s s) s))) s)
@@ -2387,7 +2431,9 @@ theorem sepB_co23_P4_H2 : ¬ Joinable (fill (C45.back co23) twinP4₁) (fill (C4
 def P_co23_P4_H2 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twinP4₁]` (depth ≤ 1) contain `twinP4₂`, none
-with `twinP4₂` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP4₂` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP4₂`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co23_P4_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP4₁) (toY C0_co23)) ∧
     GT.Steps (sub (ofT twinP4₁) (toY C0_co23)) w ∧ GSub (ofT twinP4₂) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP4₂) w :=
   TwinPropN.nv_of_nvB (ps := P_co23_P4_H2) (by decide +kernel)
@@ -2396,7 +2442,7 @@ theorem nv_co23_P4_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co23_P4_H2 : ¬ GSub (ofT twinP4₂) (sub (ofT twinP4₁) (toY C0_co23)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co24`
-/-- `co24` = `S (S (S S (S S S))) (S y) (S (S S S) S)` (14 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co24` = `S (S (S S (S S S))) (S y) (S (S S S) S)` (14 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co24 : Tm := .app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.S)) (.app (.app (.S) (.S)) (.S))))) (.app (.S) (.c true))) (.app (.app (.S) (.app (.app (.S) (.S)) (.S))) (.S))
 
 def C0_co24 : GT Nat := a (a (a s (a s (a (a s s) (a (a s s) s)))) (a s y0)) (a (a s (a (a s s) s)) s)
@@ -2490,7 +2536,9 @@ theorem sepB_co24_P1_H2 : ¬ Joinable (fill (C45.back co24) twin₁) (fill (C45.
 def P_co24_P1_H2 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twin₁]` (depth ≤ 1) contain `twin₂`, none
-with `twin₂` unapplied — the certificate is exercised beyond the start term. -/
+with `twin₂` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twin₂`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co24_P1_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twin₁) (toY C0_co24)) ∧
     GT.Steps (sub (ofT twin₁) (toY C0_co24)) w ∧ GSub (ofT twin₂) w ∧ ¬ TwinLemmaB.UOcc (ofT twin₂) w :=
   TwinPropN.nv_of_nvB (ps := P_co24_P1_H2) (by decide +kernel)
@@ -2499,7 +2547,7 @@ theorem nv_co24_P1_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co24_P1_H2 : ¬ GSub (ofT twin₂) (sub (ofT twin₁) (toY C0_co24)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co25`
-/-- `co25` = `S (S (S (S (S S)) S)) (S y) (S (S S) S)` (13 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co25` = `S (S (S (S (S S)) S)) (S y) (S (S S) S)` (13 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co25 : Tm := .app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.app (.S) (.app (.S) (.S)))) (.S)))) (.app (.S) (.c true))) (.app (.app (.S) (.app (.S) (.S))) (.S))
 
 def C0_co25 : GT Nat := a (a (a s (a s (a (a s (a s (a s s))) s))) (a s y0)) (a (a s (a s s)) s)
@@ -2601,7 +2649,9 @@ theorem sepB_co25_P4_H1 : ¬ Joinable (fill (C45.back co25) twinP4₁) (fill (C4
 def P_co25_P4_H1 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twinP4₂]` (depth ≤ 1) contain `twinP4₁`, none
-with `twinP4₁` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP4₁` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP4₁`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co25_P4_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP4₂) (toY C0_co25)) ∧
     GT.Steps (sub (ofT twinP4₂) (toY C0_co25)) w ∧ GSub (ofT twinP4₁) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP4₁) w :=
   TwinPropN.nv_of_nvB (ps := P_co25_P4_H1) (by decide +kernel)
@@ -2610,7 +2660,7 @@ theorem nv_co25_P4_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co25_P4_H1 : ¬ GSub (ofT twinP4₁) (sub (ofT twinP4₂) (toY C0_co25)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co26`
-/-- `co26` = `S (S (S (S (S S (S S)) S)) (S y) (S (S (S S S)) S))` (17 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co26` = `S (S (S (S (S S (S S)) S)) (S y) (S (S (S S S)) S))` (17 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co26 : Tm := .app (.S) (.app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.S) (.S)))) (.S)))) (.app (.S) (.c true))) (.app (.app (.S) (.app (.S) (.app (.app (.S) (.S)) (.S)))) (.S)))
 
 def C0_co26 : GT Nat := a s (a (a (a s (a s (a (a s (a (a s s) (a s s))) s))) (a s y0)) (a (a s (a s (a (a s s) s))) s))
@@ -2715,7 +2765,9 @@ theorem sepB_co26_P4_H2 : ¬ Joinable (fill (C45.back co26) twinP4₁) (fill (C4
 def P_co26_P4_H2 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twinP4₁]` (depth ≤ 1) contain `twinP4₂`, none
-with `twinP4₂` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP4₂` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP4₂`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co26_P4_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP4₁) (toY C0_co26)) ∧
     GT.Steps (sub (ofT twinP4₁) (toY C0_co26)) w ∧ GSub (ofT twinP4₂) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP4₂) w :=
   TwinPropN.nv_of_nvB (ps := P_co26_P4_H2) (by decide +kernel)
@@ -2724,7 +2776,7 @@ theorem nv_co26_P4_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co26_P4_H2 : ¬ GSub (ofT twinP4₂) (sub (ofT twinP4₁) (toY C0_co26)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co27`
-/-- `co27` = `S (S (S S (S (S S) S))) (S y) (S (S S (S S)) S)` (16 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co27` = `S (S (S S (S (S S) S))) (S y) (S (S S (S S)) S)` (16 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co27 : Tm := .app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.S)) (.app (.app (.S) (.app (.S) (.S))) (.S))))) (.app (.S) (.c true))) (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.S) (.S)))) (.S))
 
 def C0_co27 : GT Nat := a (a (a s (a s (a (a s s) (a (a s (a s s)) s)))) (a s y0)) (a (a s (a (a s s) (a s s))) s)
@@ -2818,7 +2870,9 @@ theorem sepB_co27_P2_H2 : ¬ Joinable (fill (C45.back co27) twinP2₁) (fill (C4
 def P_co27_P2_H2 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twinP2₁]` (depth ≤ 1) contain `twinP2₂`, none
-with `twinP2₂` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP2₂` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP2₂`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co27_P2_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP2₁) (toY C0_co27)) ∧
     GT.Steps (sub (ofT twinP2₁) (toY C0_co27)) w ∧ GSub (ofT twinP2₂) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP2₂) w :=
   TwinPropN.nv_of_nvB (ps := P_co27_P2_H2) (by decide +kernel)
@@ -2827,7 +2881,7 @@ theorem nv_co27_P2_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co27_P2_H2 : ¬ GSub (ofT twinP2₂) (sub (ofT twinP2₁) (toY C0_co27)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co28`
-/-- `co28` = `S (S (S (S S (S S S))) (S y) (S (S S S) S))` (15 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co28` = `S (S (S (S S (S S S))) (S y) (S (S S S) S))` (15 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co28 : Tm := .app (.S) (.app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.S)) (.app (.app (.S) (.S)) (.S))))) (.app (.S) (.c true))) (.app (.app (.S) (.app (.app (.S) (.S)) (.S))) (.S)))
 
 def C0_co28 : GT Nat := a s (a (a (a s (a s (a (a s s) (a (a s s) s)))) (a s y0)) (a (a s (a (a s s) s)) s))
@@ -2921,7 +2975,9 @@ theorem sepB_co28_P1_H2 : ¬ Joinable (fill (C45.back co28) twin₁) (fill (C45.
 def P_co28_P1_H2 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twin₁]` (depth ≤ 1) contain `twin₂`, none
-with `twin₂` unapplied — the certificate is exercised beyond the start term. -/
+with `twin₂` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twin₂`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co28_P1_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twin₁) (toY C0_co28)) ∧
     GT.Steps (sub (ofT twin₁) (toY C0_co28)) w ∧ GSub (ofT twin₂) w ∧ ¬ TwinLemmaB.UOcc (ofT twin₂) w :=
   TwinPropN.nv_of_nvB (ps := P_co28_P1_H2) (by decide +kernel)
@@ -2930,7 +2986,7 @@ theorem nv_co28_P1_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co28_P1_H2 : ¬ GSub (ofT twin₂) (sub (ofT twin₁) (toY C0_co28)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co29`
-/-- `co29` = `S (S (S (S (S (S S)) S)) (S y) (S (S S) S))` (14 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co29` = `S (S (S (S (S (S S)) S)) (S y) (S (S S) S))` (14 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co29 : Tm := .app (.S) (.app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.app (.S) (.app (.S) (.S)))) (.S)))) (.app (.S) (.c true))) (.app (.app (.S) (.app (.S) (.S))) (.S)))
 
 def C0_co29 : GT Nat := a s (a (a (a s (a s (a (a s (a s (a s s))) s))) (a s y0)) (a (a s (a s s)) s))
@@ -3032,7 +3088,9 @@ theorem sepB_co29_P4_H1 : ¬ Joinable (fill (C45.back co29) twinP4₁) (fill (C4
 def P_co29_P4_H1 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twinP4₂]` (depth ≤ 1) contain `twinP4₁`, none
-with `twinP4₁` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP4₁` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP4₁`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co29_P4_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP4₂) (toY C0_co29)) ∧
     GT.Steps (sub (ofT twinP4₂) (toY C0_co29)) w ∧ GSub (ofT twinP4₁) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP4₁) w :=
   TwinPropN.nv_of_nvB (ps := P_co29_P4_H1) (by decide +kernel)
@@ -3041,7 +3099,7 @@ theorem nv_co29_P4_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co29_P4_H1 : ¬ GSub (ofT twinP4₁) (sub (ofT twinP4₂) (toY C0_co29)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co30`
-/-- `co30` = `S (S (S (S S (S (S S) S))) (S y) (S (S S (S S)) S))` (17 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co30` = `S (S (S (S S (S (S S) S))) (S y) (S (S S (S S)) S))` (17 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co30 : Tm := .app (.S) (.app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.S)) (.app (.app (.S) (.app (.S) (.S))) (.S))))) (.app (.S) (.c true))) (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.S) (.S)))) (.S)))
 
 def C0_co30 : GT Nat := a s (a (a (a s (a s (a (a s s) (a (a s (a s s)) s)))) (a s y0)) (a (a s (a (a s s) (a s s))) s))
@@ -3135,7 +3193,9 @@ theorem sepB_co30_P2_H2 : ¬ Joinable (fill (C45.back co30) twinP2₁) (fill (C4
 def P_co30_P2_H2 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twinP2₁]` (depth ≤ 1) contain `twinP2₂`, none
-with `twinP2₂` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP2₂` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP2₂`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co30_P2_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP2₁) (toY C0_co30)) ∧
     GT.Steps (sub (ofT twinP2₁) (toY C0_co30)) w ∧ GSub (ofT twinP2₂) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP2₂) w :=
   TwinPropN.nv_of_nvB (ps := P_co30_P2_H2) (by decide +kernel)
@@ -3144,7 +3204,7 @@ theorem nv_co30_P2_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co30_P2_H2 : ¬ GSub (ofT twinP2₂) (sub (ofT twinP2₁) (toY C0_co30)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co31`
-/-- `co31` = `S (S (S (S (S S)) S)) (S (S y)) (S (S S) S)` (14 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co31` = `S (S (S (S (S S)) S)) (S (S y)) (S (S S) S)` (14 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co31 : Tm := .app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.app (.S) (.app (.S) (.S)))) (.S)))) (.app (.S) (.app (.S) (.c true)))) (.app (.app (.S) (.app (.S) (.S))) (.S))
 
 def C0_co31 : GT Nat := a (a (a s (a s (a (a s (a s (a s s))) s))) (a s (a s y0))) (a (a s (a s s)) s)
@@ -3246,7 +3306,9 @@ theorem sepB_co31_P4_H1 : ¬ Joinable (fill (C45.back co31) twinP4₁) (fill (C4
 def P_co31_P4_H1 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twinP4₂]` (depth ≤ 1) contain `twinP4₁`, none
-with `twinP4₁` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP4₁` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP4₁`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co31_P4_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP4₂) (toY C0_co31)) ∧
     GT.Steps (sub (ofT twinP4₂) (toY C0_co31)) w ∧ GSub (ofT twinP4₁) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP4₁) w :=
   TwinPropN.nv_of_nvB (ps := P_co31_P4_H1) (by decide +kernel)
@@ -3255,7 +3317,7 @@ theorem nv_co31_P4_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co31_P4_H1 : ¬ GSub (ofT twinP4₁) (sub (ofT twinP4₂) (toY C0_co31)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co32`
-/-- `co32` = `S (S (S (S S) S)) (S (S y)) (S S S)` (12 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co32` = `S (S (S (S S) S)) (S (S y)) (S S S)` (12 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co32 : Tm := .app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.S)))) (.app (.S) (.app (.S) (.c true)))) (.app (.app (.S) (.S)) (.S))
 
 def C0_co32 : GT Nat := a (a (a s (a s (a (a s (a s s)) s))) (a s (a s y0))) (a (a s s) s)
@@ -3344,7 +3406,9 @@ theorem sepB_co32_P1_H1 : ¬ Joinable (fill (C45.back co32) twin₁) (fill (C45.
 def P_co32_P1_H1 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twin₂]` (depth ≤ 1) contain `twin₁`, none
-with `twin₁` unapplied — the certificate is exercised beyond the start term. -/
+with `twin₁` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twin₁`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co32_P1_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twin₂) (toY C0_co32)) ∧
     GT.Steps (sub (ofT twin₂) (toY C0_co32)) w ∧ GSub (ofT twin₁) w ∧ ¬ TwinLemmaB.UOcc (ofT twin₁) w :=
   TwinPropN.nv_of_nvB (ps := P_co32_P1_H1) (by decide +kernel)
@@ -3353,7 +3417,7 @@ theorem nv_co32_P1_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co32_P1_H1 : ¬ GSub (ofT twin₁) (sub (ofT twin₂) (toY C0_co32)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co33`
-/-- `co33` = `S (S (S (S S) S)) (S y) (S (S S) S)` (12 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co33` = `S (S (S (S S) S)) (S y) (S (S S) S)` (12 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co33 : Tm := .app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.S)))) (.app (.S) (.c true))) (.app (.app (.S) (.app (.S) (.S))) (.S))
 
 def C0_co33 : GT Nat := a (a (a s (a s (a (a s (a s s)) s))) (a s y0)) (a (a s (a s s)) s)
@@ -3445,7 +3509,9 @@ theorem sepB_co33_P2_H1 : ¬ Joinable (fill (C45.back co33) twinP2₁) (fill (C4
 def P_co33_P2_H1 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twinP2₂]` (depth ≤ 1) contain `twinP2₁`, none
-with `twinP2₁` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP2₁` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP2₁`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co33_P2_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP2₂) (toY C0_co33)) ∧
     GT.Steps (sub (ofT twinP2₂) (toY C0_co33)) w ∧ GSub (ofT twinP2₁) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP2₁) w :=
   TwinPropN.nv_of_nvB (ps := P_co33_P2_H1) (by decide +kernel)
@@ -3454,7 +3520,7 @@ theorem nv_co33_P2_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co33_P2_H1 : ¬ GSub (ofT twinP2₁) (sub (ofT twinP2₂) (toY C0_co33)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co34`
-/-- `co34` = `S (S (S (S (S S) S)) (S y) (S (S S) S))` (13 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co34` = `S (S (S (S (S S) S)) (S y) (S (S S) S))` (13 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co34 : Tm := .app (.S) (.app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.S)))) (.app (.S) (.c true))) (.app (.app (.S) (.app (.S) (.S))) (.S)))
 
 def C0_co34 : GT Nat := a s (a (a (a s (a s (a (a s (a s s)) s))) (a s y0)) (a (a s (a s s)) s))
@@ -3546,7 +3612,9 @@ theorem sepB_co34_P2_H1 : ¬ Joinable (fill (C45.back co34) twinP2₁) (fill (C4
 def P_co34_P2_H1 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twinP2₂]` (depth ≤ 1) contain `twinP2₁`, none
-with `twinP2₁` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP2₁` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP2₁`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co34_P2_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP2₂) (toY C0_co34)) ∧
     GT.Steps (sub (ofT twinP2₂) (toY C0_co34)) w ∧ GSub (ofT twinP2₁) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP2₁) w :=
   TwinPropN.nv_of_nvB (ps := P_co34_P2_H1) (by decide +kernel)
@@ -3555,7 +3623,7 @@ theorem nv_co34_P2_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co34_P2_H1 : ¬ GSub (ofT twinP2₁) (sub (ofT twinP2₂) (toY C0_co34)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co35`
-/-- `co35` = `S (S (S (S S) S)) (S (S y)) (S (S S) S)` (13 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co35` = `S (S (S (S S) S)) (S (S y)) (S (S S) S)` (13 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co35 : Tm := .app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.S)))) (.app (.S) (.app (.S) (.c true)))) (.app (.app (.S) (.app (.S) (.S))) (.S))
 
 def C0_co35 : GT Nat := a (a (a s (a s (a (a s (a s s)) s))) (a s (a s y0))) (a (a s (a s s)) s)
@@ -3647,7 +3715,9 @@ theorem sepB_co35_P2_H1 : ¬ Joinable (fill (C45.back co35) twinP2₁) (fill (C4
 def P_co35_P2_H1 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twinP2₂]` (depth ≤ 1) contain `twinP2₁`, none
-with `twinP2₁` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP2₁` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP2₁`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co35_P2_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP2₂) (toY C0_co35)) ∧
     GT.Steps (sub (ofT twinP2₂) (toY C0_co35)) w ∧ GSub (ofT twinP2₁) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP2₁) w :=
   TwinPropN.nv_of_nvB (ps := P_co35_P2_H1) (by decide +kernel)
@@ -3656,7 +3726,7 @@ theorem nv_co35_P2_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co35_P2_H1 : ¬ GSub (ofT twinP2₁) (sub (ofT twinP2₂) (toY C0_co35)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co36`
-/-- `co36` = `S (S (S (S S (S S)) S)) (S (S y)) (S (S (S S S)) S)` (17 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co36` = `S (S (S (S S (S S)) S)) (S (S y)) (S (S (S S S)) S)` (17 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co36 : Tm := .app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.app (.app (.S) (.S)) (.app (.S) (.S)))) (.S)))) (.app (.S) (.app (.S) (.c true)))) (.app (.app (.S) (.app (.S) (.app (.app (.S) (.S)) (.S)))) (.S))
 
 def C0_co36 : GT Nat := a (a (a s (a s (a (a s (a (a s s) (a s s))) s))) (a s (a s y0))) (a (a s (a s (a (a s s) s))) s)
@@ -3761,7 +3831,9 @@ theorem sepB_co36_P4_H2 : ¬ Joinable (fill (C45.back co36) twinP4₁) (fill (C4
 def P_co36_P4_H2 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twinP4₁]` (depth ≤ 1) contain `twinP4₂`, none
-with `twinP4₂` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP4₂` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP4₂`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co36_P4_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP4₁) (toY C0_co36)) ∧
     GT.Steps (sub (ofT twinP4₁) (toY C0_co36)) w ∧ GSub (ofT twinP4₂) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP4₂) w :=
   TwinPropN.nv_of_nvB (ps := P_co36_P4_H2) (by decide +kernel)
@@ -3770,7 +3842,7 @@ theorem nv_co36_P4_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co36_P4_H2 : ¬ GSub (ofT twinP4₂) (sub (ofT twinP4₁) (toY C0_co36)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co37`
-/-- `co37` = `S (S (S (S (S S) S)) S (S (S S) S) y)` (13 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co37` = `S (S (S (S (S S) S)) S (S (S S) S) y)` (13 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co37 : Tm := .app (.S) (.app (.app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.S)))) (.S)) (.app (.app (.S) (.app (.S) (.S))) (.S))) (.c true))
 
 def C0_co37 : GT Nat := a s (a (a (a (a s (a s (a (a s (a s s)) s))) s) (a (a s (a s s)) s)) y0)
@@ -3878,7 +3950,9 @@ theorem sepB_co37_P2_H1 : ¬ Joinable (fill (C45.back co37) twinP2₁) (fill (C4
 def P_co37_P2_H1 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twinP2₂]` (depth ≤ 1) contain `twinP2₁`, none
-with `twinP2₁` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP2₁` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP2₁`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co37_P2_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP2₂) (toY C0_co37)) ∧
     GT.Steps (sub (ofT twinP2₂) (toY C0_co37)) w ∧ GSub (ofT twinP2₁) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP2₁) w :=
   TwinPropN.nv_of_nvB (ps := P_co37_P2_H1) (by decide +kernel)
@@ -3887,7 +3961,7 @@ theorem nv_co37_P2_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co37_P2_H1 : ¬ GSub (ofT twinP2₁) (sub (ofT twinP2₂) (toY C0_co37)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co38`
-/-- `co38` = `S (S (S (S S) S)) S (S (S S) S) y` (12 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co38` = `S (S (S (S S) S)) S (S (S S) S) y` (12 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co38 : Tm := .app (.app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.app (.S) (.S))) (.S)))) (.S)) (.app (.app (.S) (.app (.S) (.S))) (.S))) (.c true)
 
 def C0_co38 : GT Nat := a (a (a (a s (a s (a (a s (a s s)) s))) s) (a (a s (a s s)) s)) y0
@@ -3995,7 +4069,9 @@ theorem sepB_co38_P2_H1 : ¬ Joinable (fill (C45.back co38) twinP2₁) (fill (C4
 def P_co38_P2_H1 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twinP2₂]` (depth ≤ 1) contain `twinP2₁`, none
-with `twinP2₁` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP2₁` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP2₁`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co38_P2_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP2₂) (toY C0_co38)) ∧
     GT.Steps (sub (ofT twinP2₂) (toY C0_co38)) w ∧ GSub (ofT twinP2₁) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP2₁) w :=
   TwinPropN.nv_of_nvB (ps := P_co38_P2_H1) (by decide +kernel)
@@ -4004,7 +4080,7 @@ theorem nv_co38_P2_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co38_P2_H1 : ¬ GSub (ofT twinP2₁) (sub (ofT twinP2₂) (toY C0_co38)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co39`
-/-- `co39` = `S (S (S (S (S (S S)) S)) S (S (S S) S) y)` (14 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co39` = `S (S (S (S (S (S S)) S)) S (S (S S) S) y)` (14 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co39 : Tm := .app (.S) (.app (.app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.app (.S) (.app (.S) (.S)))) (.S)))) (.S)) (.app (.app (.S) (.app (.S) (.S))) (.S))) (.c true))
 
 def C0_co39 : GT Nat := a s (a (a (a (a s (a s (a (a s (a s (a s s))) s))) s) (a (a s (a s s)) s)) y0)
@@ -4126,7 +4202,9 @@ theorem sepB_co39_P4_H1 : ¬ Joinable (fill (C45.back co39) twinP4₁) (fill (C4
 def P_co39_P4_H1 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twinP4₂]` (depth ≤ 1) contain `twinP4₁`, none
-with `twinP4₁` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP4₁` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP4₁`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co39_P4_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP4₂) (toY C0_co39)) ∧
     GT.Steps (sub (ofT twinP4₂) (toY C0_co39)) w ∧ GSub (ofT twinP4₁) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP4₁) w :=
   TwinPropN.nv_of_nvB (ps := P_co39_P4_H1) (by decide +kernel)
@@ -4135,7 +4213,7 @@ theorem nv_co39_P4_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w �
 theorem fresh_co39_P4_H1 : ¬ GSub (ofT twinP4₁) (sub (ofT twinP4₂) (toY C0_co39)) := TwinPropN.not_gsub_of (by decide +kernel)
 
 -- ### `co40`
-/-- `co40` = `S (S (S (S (S S)) S)) S (S (S S) S) y` (13 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s ⟶ τ_s (q B_s)`; `τ_s` is consumed at the next step. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
+/-- `co40` = `S (S (S (S (S S)) S)) S (S (S S) S) y` (13 leaves). R74 Task 2, created once (R74 §2): `S (S A_s) q B_s`, `S (S A_s) S B_s y` or a wrapper `S (…)` of one; a step creates `τ_s` applied (`S (S A_s) q B_s ⟶ τ_s (q B_s)`), and it is consumed at the next step [checked in Python]. H-rejected and one-hole [kernel]; `τ_s` with one run state, never an argument nor the root (`runs_*`), present in proper reducts (`nv_*`) [kernel]. -/
 def co40 : Tm := .app (.app (.app (.app (.S) (.app (.S) (.app (.app (.S) (.app (.S) (.app (.S) (.S)))) (.S)))) (.S)) (.app (.app (.S) (.app (.S) (.S))) (.S))) (.c true)
 
 def C0_co40 : GT Nat := a (a (a (a s (a s (a (a s (a s (a s s))) s))) s) (a (a s (a s s)) s)) y0
@@ -4257,7 +4335,9 @@ theorem sepB_co40_P4_H1 : ¬ Joinable (fill (C45.back co40) twinP4₁) (fill (C4
 def P_co40_P4_H1 : List (List Nat) := [[0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twinP4₂]` (depth ≤ 1) contain `twinP4₁`, none
-with `twinP4₁` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP4₁` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP4₁`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_co40_P4_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP4₂) (toY C0_co40)) ∧
     GT.Steps (sub (ofT twinP4₂) (toY C0_co40)) w ∧ GSub (ofT twinP4₁) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP4₁) w :=
   TwinPropN.nv_of_nvB (ps := P_co40_P4_H1) (by decide +kernel)
@@ -4350,7 +4430,9 @@ theorem sepB_pe1_P3_H1 : ¬ Joinable (fill (C45.back pe1) twinP3₁) (fill (C45.
 def P_pe1_P3_H1 : List (List Nat) := [[1]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twinP3₂]` (depth ≤ 1) contain `twinP3₁`, none
-with `twinP3₁` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP3₁` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP3₁`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_pe1_P3_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP3₂) (toY C0_pe1)) ∧
     GT.Steps (sub (ofT twinP3₂) (toY C0_pe1)) w ∧ GSub (ofT twinP3₁) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP3₁) w :=
   TwinPropN.nv_of_nvB (ps := P_pe1_P3_H1) (by decide +kernel)
@@ -4476,7 +4558,9 @@ theorem sepB_sx1_P1_H1 : ¬ Joinable (fill (C45.back sx1) twin₁) (fill (C45.ba
 def P_sx1_P1_H1 : List (List Nat) := [[0], [0, 0], [0, 0, 0], [0, 0, 1], [0, 0, 2], [0, 0, 0, 0], [0, 0, 0, 1], [0, 0, 0, 2], [0, 0, 0, 3], [0, 0, 0, 4], [0, 0, 1, 0], [0, 0, 1, 0, 0, 1, 6, 7]]
 
 /-- **non-vacuity** [kernel]: 12 pairwise distinct proper reducts of the pure filling `C[twin₂]` (depth ≤ 8) contain `twin₁`, none
-with `twin₁` unapplied — the certificate is exercised beyond the start term. -/
+with `twin₁` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twin₁`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_sx1_P1_H1 : ∃ ws : List Tm, ws.length = 12 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twin₂) (toY C0_sx1)) ∧
     GT.Steps (sub (ofT twin₂) (toY C0_sx1)) w ∧ GSub (ofT twin₁) w ∧ ¬ TwinLemmaB.UOcc (ofT twin₁) w :=
   TwinPropN.nv_of_nvB (ps := P_sx1_P1_H1) (by decide +kernel)
@@ -4617,7 +4701,9 @@ theorem sepB_sx2_P1_H1 : ¬ Joinable (fill (C45.back sx2) twin₁) (fill (C45.ba
 def P_sx2_P1_H1 : List (List Nat) := [[0], [0, 0], [0, 0, 0], [0, 0, 1], [0, 0, 2], [0, 0, 0, 0], [0, 0, 0, 1], [0, 0, 0, 2], [0, 0, 0, 3], [0, 0, 0, 4], [0, 0, 1, 0], [0, 0, 1, 0, 2, 2, 2, 2]]
 
 /-- **non-vacuity** [kernel]: 12 pairwise distinct proper reducts of the pure filling `C[twin₂]` (depth ≤ 8) contain `twin₁`, none
-with `twin₁` unapplied — the certificate is exercised beyond the start term. -/
+with `twin₁` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twin₁`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_sx2_P1_H1 : ∃ ws : List Tm, ws.length = 12 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twin₂) (toY C0_sx2)) ∧
     GT.Steps (sub (ofT twin₂) (toY C0_sx2)) w ∧ GSub (ofT twin₁) w ∧ ¬ TwinLemmaB.UOcc (ofT twin₁) w :=
   TwinPropN.nv_of_nvB (ps := P_sx2_P1_H1) (by decide +kernel)
@@ -4719,7 +4805,9 @@ theorem sepB_ex1_P1_H1 : ¬ Joinable (fill (C45.back ex1) twin₁) (fill (C45.ba
 def P_ex1_P1_H1 : List (List Nat) := [[0, 0]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twin₂]` (depth ≤ 2) contain `twin₁`, none
-with `twin₁` unapplied — the certificate is exercised beyond the start term. -/
+with `twin₁` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twin₁`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_ex1_P1_H1 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twin₂) (toY C0_ex1)) ∧
     GT.Steps (sub (ofT twin₂) (toY C0_ex1)) w ∧ GSub (ofT twin₁) w ∧ ¬ TwinLemmaB.UOcc (ofT twin₁) w :=
   TwinPropN.nv_of_nvB (ps := P_ex1_P1_H1) (by decide +kernel)
@@ -4828,7 +4916,9 @@ theorem sepB_ex2_P1_H2 : ¬ Joinable (fill (C45.back ex2) twin₁) (fill (C45.ba
 def P_ex2_P1_H2 : List (List Nat) := [[1]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twin₁]` (depth ≤ 1) contain `twin₂`, none
-with `twin₂` unapplied — the certificate is exercised beyond the start term. -/
+with `twin₂` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twin₂`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_ex2_P1_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twin₁) (toY C0_ex2)) ∧
     GT.Steps (sub (ofT twin₁) (toY C0_ex2)) w ∧ GSub (ofT twin₂) w ∧ ¬ TwinLemmaB.UOcc (ofT twin₂) w :=
   TwinPropN.nv_of_nvB (ps := P_ex2_P1_H2) (by decide +kernel)
@@ -4937,7 +5027,9 @@ theorem sepB_ex3_P1_H2 : ¬ Joinable (fill (C45.back ex3) twin₁) (fill (C45.ba
 def P_ex3_P1_H2 : List (List Nat) := [[1, 1]]
 
 /-- **non-vacuity** [kernel]: 1 pairwise distinct proper reducts of the pure filling `C[twin₁]` (depth ≤ 2) contain `twin₂`, none
-with `twin₂` unapplied — the certificate is exercised beyond the start term. -/
+with `twin₂` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twin₂`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_ex3_P1_H2 : ∃ ws : List Tm, ws.length = 1 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twin₁) (toY C0_ex3)) ∧
     GT.Steps (sub (ofT twin₁) (toY C0_ex3)) w ∧ GSub (ofT twin₂) w ∧ ¬ TwinLemmaB.UOcc (ofT twin₂) w :=
   TwinPropN.nv_of_nvB (ps := P_ex3_P1_H2) (by decide +kernel)

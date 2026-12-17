@@ -11784,6 +11784,8 @@ separation stands; `stage425_pairs16w40_4m.out`).
   `propL_sides`); F* from L (`propFStar_L`). Control `ctl_propN` (`y S`). Non-vacuity machinery `red1` / `nvB`.
 - `TwinPropNCerts1–4.lean` (generated, `probes/stage541_onesided.py`, fixture, tests): 54 one-sided separations
   [kernel] — the 8 persistent `S (S A_s) (S S S y) B_s`, 40 created-once, `pe1`, 2 SX, 3 extras — with non-vacuity
-  [kernel] (`nv_*`: 11–12 distinct reducts to depth 7–8 for the persistent ones; `fresh_*` on 52 / 54). Plus `ft10` at P1, H₁ (L = 8, K = 2, vacuous): 55 separations in all.
+  [kernel] (`nv_*` for the persistent ones: at least 11–12 pinned (witness cap 12, BFS cap 3,000 terms; R74: 11–41 reducts), up to depth 7–8 within the cap; `fresh_*` on 52 / 54). Plus `ft10` at P1, H₁ (L = 8, K = 2, vacuous): 55 separations in all.
 - Cost: Task 2 files 1.9 min (peak 1.6 GB); the ft10 file 10.2 min (peak 3.0 GB); ≈ 12.2 min added build.
-- Not reviewed. No joinable pair; RTA #97 open. Notes §134.
+- C75 in literal form on right-spine contexts: `c75_rs_P1`–`P4` [kernel] (review n5).
+- Reviewed once (0 blocking, 0 major, 2 minor, 4 nits; all applied: witness cap not a count (n1), created-once
+  shapes and a [checked in Python] label in the emitted docstrings (n2), nits). No joinable pair; RTA #97 open. Notes §134.

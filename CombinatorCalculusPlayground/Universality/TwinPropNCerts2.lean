@@ -335,7 +335,9 @@ theorem sepB_pt8_P1_H1 : ¬ Joinable (fill (C45.back pt8) twin₁) (fill (C45.ba
 def P_pt8_P1_H1 : List (List Nat) := [[0], [0, 1], [0, 1, 1], [0, 1, 1, 1], [0, 1, 1, 1, 1], [0, 1, 1, 1, 2], [0, 1, 1, 1, 1, 1], [0, 1, 1, 1, 1, 2], [0, 1, 1, 1, 1, 3], [0, 1, 1, 1, 2, 2], [0, 1, 1, 1, 1, 1, 1], [0, 1, 1, 1, 2, 2, 2, 2]]
 
 /-- **non-vacuity** [kernel]: 12 pairwise distinct proper reducts of the pure filling `C[twin₂]` (depth ≤ 8) contain `twin₁`, none
-with `twin₁` unapplied — the certificate is exercised beyond the start term. -/
+with `twin₁` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twin₁`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_pt8_P1_H1 : ∃ ws : List Tm, ws.length = 12 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twin₂) (toY C0_pt8)) ∧
     GT.Steps (sub (ofT twin₂) (toY C0_pt8)) w ∧ GSub (ofT twin₁) w ∧ ¬ TwinLemmaB.UOcc (ofT twin₁) w :=
   TwinPropN.nv_of_nvB (ps := P_pt8_P1_H1) (by decide +kernel)

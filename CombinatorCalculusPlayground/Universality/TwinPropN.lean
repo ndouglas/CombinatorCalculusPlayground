@@ -14,7 +14,8 @@
 -- * **Corollary N2** (`rs_rejected`, `notJoin_rs`, `corN2_P1`–`corN2_P4`): every right-spine context is H-rejected —
 --   its M value lies in the finite set `rsM`, closed under `w ↦ M(v, w)` for accepting `v` and disjoint from `macc`
 --   (`rsM_ok`, one `decide +kernel`) —, so with Theorem A* (`theoremAStar`, `…₂`): at a P1–P4 pair, a right-spine
---   context with `TF₁ ∨ TF₂` has non-joinable fillings.
+--   context with `TF₁ ∨ TF₂` has non-joinable fillings. C75 there in its literal form: `c75_rs_P1`–`c75_rs_P4`
+--   (H-rejected, and twin-free ⇒ `H₁ ∧ H₂`).
 -- * **Lemma T** (`lemmaT`): every `R_y`-reduct `v` of `t` projects onto an S-reduct `v°` of `t`: they agree outside
 --   holes, and each hole of `v°` is a y-headed term `y u₁ … u_k` (`k ≥ 1`, `YH`) that `R_y`-reduces to the
 --   corresponding part of `v` (`Proj`).
@@ -526,6 +527,30 @@ theorem corN2_P4 {C₀ : GT Nat} (hC : rsB C₀ = true) (h : TF C₀ twinP4₁ �
     ¬ Joinable (fill (TwinEQ.toCtx C₀) twinP4₁) (fill (TwinEQ.toCtx C₀) twinP4₂) :=
   notJoin_rs TwinPStar.pside_all.2.2.2.2.2.2.1 TwinPStar.pside_all.2.2.2.2.2.2.2 rfl rfl TwinLemmaB.nn_P4.1
     TwinLemmaB.nn_P4.2 hC h
+
+/-- **C75 on right-spine contexts at P1** [kernel] (R72's C75 in its literal form, here with both halves): a
+right-spine context is H-rejected, and if it is twin-free (`TF₁ ∧ TF₂`) then `H₁` and `H₂` hold. -/
+theorem c75_rs_P1 {C₀ : GT Nat} (hC : rsB C₀ = true) (h : TF C₀ twin₁ ∧ TF C₀ twin₂) :
+    CertAut.Hacc (TwinEQ.toCtx C₀) = false ∧ H₁ C₀ twin₁ twin₂ ∧ H₁ C₀ twin₂ twin₁ :=
+  ⟨rs_rejected hC, (corN1_P1 (nb_rs hC)).1.mp h.1, (corN1_P1 (nb_rs hC)).2.mp h.2⟩
+
+/-- **C75 on right-spine contexts at P2** [kernel] (R72's C75 in its literal form, here with both halves): a
+right-spine context is H-rejected, and if it is twin-free (`TF₁ ∧ TF₂`) then `H₁` and `H₂` hold. -/
+theorem c75_rs_P2 {C₀ : GT Nat} (hC : rsB C₀ = true) (h : TF C₀ twinP2₁ ∧ TF C₀ twinP2₂) :
+    CertAut.Hacc (TwinEQ.toCtx C₀) = false ∧ H₁ C₀ twinP2₁ twinP2₂ ∧ H₁ C₀ twinP2₂ twinP2₁ :=
+  ⟨rs_rejected hC, (corN1_P2 (nb_rs hC)).1.mp h.1, (corN1_P2 (nb_rs hC)).2.mp h.2⟩
+
+/-- **C75 on right-spine contexts at P3** [kernel] (R72's C75 in its literal form, here with both halves): a
+right-spine context is H-rejected, and if it is twin-free (`TF₁ ∧ TF₂`) then `H₁` and `H₂` hold. -/
+theorem c75_rs_P3 {C₀ : GT Nat} (hC : rsB C₀ = true) (h : TF C₀ twinP3₁ ∧ TF C₀ twinP3₂) :
+    CertAut.Hacc (TwinEQ.toCtx C₀) = false ∧ H₁ C₀ twinP3₁ twinP3₂ ∧ H₁ C₀ twinP3₂ twinP3₁ :=
+  ⟨rs_rejected hC, (corN1_P3 (nb_rs hC)).1.mp h.1, (corN1_P3 (nb_rs hC)).2.mp h.2⟩
+
+/-- **C75 on right-spine contexts at P4** [kernel] (R72's C75 in its literal form, here with both halves): a
+right-spine context is H-rejected, and if it is twin-free (`TF₁ ∧ TF₂`) then `H₁` and `H₂` hold. -/
+theorem c75_rs_P4 {C₀ : GT Nat} (hC : rsB C₀ = true) (h : TF C₀ twinP4₁ ∧ TF C₀ twinP4₂) :
+    CertAut.Hacc (TwinEQ.toCtx C₀) = false ∧ H₁ C₀ twinP4₁ twinP4₂ ∧ H₁ C₀ twinP4₂ twinP4₁ :=
+  ⟨rs_rejected hC, (corN1_P4 (nb_rs hC)).1.mp h.1, (corN1_P4 (nb_rs hC)).2.mp h.2⟩
 
 -- ## 6. Control: Proposition N needs (N)
 

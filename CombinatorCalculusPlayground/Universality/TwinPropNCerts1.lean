@@ -128,7 +128,9 @@ theorem sepB_pt1_P1_H2 : ¬ Joinable (fill (C45.back pt1) twin₁) (fill (C45.ba
 def P_pt1_P1_H2 : List (List Nat) := [[0], [0, 1], [0, 1, 1], [0, 1, 1, 1], [0, 1, 1, 1, 1], [0, 1, 1, 1, 2], [0, 1, 1, 1, 1, 1], [0, 1, 1, 1, 1, 2], [0, 1, 1, 1, 1, 1, 1], [0, 1, 1, 1, 1, 1, 2], [0, 1, 1, 1, 1, 1, 3]]
 
 /-- **non-vacuity** [kernel]: 11 pairwise distinct proper reducts of the pure filling `C[twin₁]` (depth ≤ 7) contain `twin₂`, none
-with `twin₂` unapplied — the certificate is exercised beyond the start term. -/
+with `twin₂` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twin₂`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_pt1_P1_H2 : ∃ ws : List Tm, ws.length = 11 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twin₁) (toY C0_pt1)) ∧
     GT.Steps (sub (ofT twin₁) (toY C0_pt1)) w ∧ GSub (ofT twin₂) w ∧ ¬ TwinLemmaB.UOcc (ofT twin₂) w :=
   TwinPropN.nv_of_nvB (ps := P_pt1_P1_H2) (by decide +kernel)
@@ -248,7 +250,9 @@ theorem sepB_pt2_P3_H2 : ¬ Joinable (fill (C45.back pt2) twinP3₁) (fill (C45.
 def P_pt2_P3_H2 : List (List Nat) := [[0], [0, 1], [0, 1, 1], [0, 1, 1, 1], [0, 1, 1, 1, 1], [0, 1, 1, 1, 2], [0, 1, 1, 1, 1, 1], [0, 1, 1, 1, 1, 2], [0, 1, 1, 1, 1, 1, 1], [0, 1, 1, 1, 1, 1, 2], [0, 1, 1, 1, 1, 1, 3]]
 
 /-- **non-vacuity** [kernel]: 11 pairwise distinct proper reducts of the pure filling `C[twinP3₁]` (depth ≤ 7) contain `twinP3₂`, none
-with `twinP3₂` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP3₂` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP3₂`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_pt2_P3_H2 : ∃ ws : List Tm, ws.length = 11 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP3₁) (toY C0_pt2)) ∧
     GT.Steps (sub (ofT twinP3₁) (toY C0_pt2)) w ∧ GSub (ofT twinP3₂) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP3₂) w :=
   TwinPropN.nv_of_nvB (ps := P_pt2_P3_H2) (by decide +kernel)
@@ -367,7 +371,9 @@ theorem sepB_pt3_P2_H2 : ¬ Joinable (fill (C45.back pt3) twinP2₁) (fill (C45.
 def P_pt3_P2_H2 : List (List Nat) := [[0], [0, 1], [0, 1, 1], [0, 1, 1, 1], [0, 1, 1, 1, 1], [0, 1, 1, 1, 2], [0, 1, 1, 1, 1, 1], [0, 1, 1, 1, 1, 2], [0, 1, 1, 1, 2, 2], [0, 1, 1, 1, 1, 1, 1], [0, 1, 1, 1, 1, 1, 2], [0, 1, 1, 1, 2, 2, 2]]
 
 /-- **non-vacuity** [kernel]: 12 pairwise distinct proper reducts of the pure filling `C[twinP2₁]` (depth ≤ 7) contain `twinP2₂`, none
-with `twinP2₂` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP2₂` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP2₂`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_pt3_P2_H2 : ∃ ws : List Tm, ws.length = 12 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP2₁) (toY C0_pt3)) ∧
     GT.Steps (sub (ofT twinP2₁) (toY C0_pt3)) w ∧ GSub (ofT twinP2₂) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP2₂) w :=
   TwinPropN.nv_of_nvB (ps := P_pt3_P2_H2) (by decide +kernel)
@@ -497,7 +503,9 @@ theorem sepB_pt4_P3_H1 : ¬ Joinable (fill (C45.back pt4) twinP3₁) (fill (C45.
 def P_pt4_P3_H1 : List (List Nat) := [[0], [0, 1], [0, 1, 1], [0, 1, 1, 1], [0, 1, 1, 1, 1], [0, 1, 1, 1, 2], [0, 1, 1, 1, 1, 1], [0, 1, 1, 1, 1, 2], [0, 1, 1, 1, 1, 3], [0, 1, 1, 1, 2, 2], [0, 1, 1, 1, 1, 1, 1], [0, 1, 1, 1, 2, 2, 2, 2]]
 
 /-- **non-vacuity** [kernel]: 12 pairwise distinct proper reducts of the pure filling `C[twinP3₂]` (depth ≤ 8) contain `twinP3₁`, none
-with `twinP3₁` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP3₁` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP3₁`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_pt4_P3_H1 : ∃ ws : List Tm, ws.length = 12 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP3₂) (toY C0_pt4)) ∧
     GT.Steps (sub (ofT twinP3₂) (toY C0_pt4)) w ∧ GSub (ofT twinP3₁) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP3₁) w :=
   TwinPropN.nv_of_nvB (ps := P_pt4_P3_H1) (by decide +kernel)
@@ -632,7 +640,9 @@ theorem sepB_pt5_P4_H2 : ¬ Joinable (fill (C45.back pt5) twinP4₁) (fill (C45.
 def P_pt5_P4_H2 : List (List Nat) := [[0], [0, 1], [0, 1, 1], [0, 1, 1, 1], [0, 1, 1, 1, 1], [0, 1, 1, 1, 2], [0, 1, 1, 1, 1, 1], [0, 1, 1, 1, 1, 2], [0, 1, 1, 1, 2, 2], [0, 1, 1, 1, 1, 1, 1], [0, 1, 1, 1, 1, 1, 2], [0, 1, 1, 1, 2, 2, 2, 2]]
 
 /-- **non-vacuity** [kernel]: 12 pairwise distinct proper reducts of the pure filling `C[twinP4₁]` (depth ≤ 8) contain `twinP4₂`, none
-with `twinP4₂` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP4₂` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP4₂`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_pt5_P4_H2 : ∃ ws : List Tm, ws.length = 12 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP4₁) (toY C0_pt5)) ∧
     GT.Steps (sub (ofT twinP4₁) (toY C0_pt5)) w ∧ GSub (ofT twinP4₂) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP4₂) w :=
   TwinPropN.nv_of_nvB (ps := P_pt5_P4_H2) (by decide +kernel)
@@ -834,7 +844,9 @@ theorem sepB_pt6_P4_H1 : ¬ Joinable (fill (C45.back pt6) twinP4₁) (fill (C45.
 def P_pt6_P4_H1 : List (List Nat) := [[0], [0, 1], [0, 1, 1], [0, 1, 1, 1], [0, 1, 1, 1, 1], [0, 1, 1, 1, 2], [0, 1, 1, 1, 1, 1], [0, 1, 1, 1, 1, 2], [0, 1, 1, 1, 2, 2], [0, 1, 1, 1, 1, 1, 1], [0, 1, 1, 1, 1, 1, 2], [0, 1, 1, 1, 2, 2, 3, 3]]
 
 /-- **non-vacuity** [kernel]: 12 pairwise distinct proper reducts of the pure filling `C[twinP4₂]` (depth ≤ 8) contain `twinP4₁`, none
-with `twinP4₁` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP4₁` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP4₁`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_pt6_P4_H1 : ∃ ws : List Tm, ws.length = 12 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP4₂) (toY C0_pt6)) ∧
     GT.Steps (sub (ofT twinP4₂) (toY C0_pt6)) w ∧ GSub (ofT twinP4₁) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP4₁) w :=
   TwinPropN.nv_of_nvB (ps := P_pt6_P4_H1) (by decide +kernel)
@@ -1034,7 +1046,9 @@ theorem sepB_pt7_P2_H1 : ¬ Joinable (fill (C45.back pt7) twinP2₁) (fill (C45.
 def P_pt7_P2_H1 : List (List Nat) := [[0], [0, 1], [0, 1, 1], [0, 1, 1, 1], [0, 1, 1, 1, 1], [0, 1, 1, 1, 2], [0, 1, 1, 1, 1, 1], [0, 1, 1, 1, 1, 2], [0, 1, 1, 1, 1, 3], [0, 1, 1, 1, 2, 2], [0, 1, 1, 1, 1, 1, 1], [0, 1, 1, 1, 2, 2, 2, 3]]
 
 /-- **non-vacuity** [kernel]: 12 pairwise distinct proper reducts of the pure filling `C[twinP2₂]` (depth ≤ 8) contain `twinP2₁`, none
-with `twinP2₁` unapplied — the certificate is exercised beyond the start term. -/
+with `twinP2₁` unapplied (the pinned witnesses: at most 12, BFS capped at 3000 terms — a lower bound, not a count). With `runs_*`,
+the certificate's runs on these reducts use `twinP2₁`'s run state (runs are compositional): the certificate is exercised beyond
+the start term — a consequence, not a separate kernel lemma. -/
 theorem nv_pt7_P2_H1 : ∃ ws : List Tm, ws.length = 12 ∧ ws.Nodup ∧ ∀ w ∈ ws, w ≠ (sub (ofT twinP2₂) (toY C0_pt7)) ∧
     GT.Steps (sub (ofT twinP2₂) (toY C0_pt7)) w ∧ GSub (ofT twinP2₁) w ∧ ¬ TwinLemmaB.UOcc (ofT twinP2₁) w :=
   TwinPropN.nv_of_nvB (ps := P_pt7_P2_H1) (by decide +kernel)
