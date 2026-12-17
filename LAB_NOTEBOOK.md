@@ -11999,3 +11999,37 @@ separation stands; `stage425_pairs16w40_4m.out`).
   then pin the 687 H₂ certificates; pin one PP certificate; decide PP ⇒ H; hand proof of C87′ at the Θ family; the
   8-token layer. Stage 549 brief: md5 before launch, child PID file, certificates tagged with context and pair. No
   joinable pair; RTA #97 open. Notes §141.
+
+## 2026-12-17 — Stage 549 (docs, R80): Q10 proved modulo Theorem B's external hypotheses (Lean prototype `q10_iff`); C44′ reformulated (Escape Theorem, dichotomy, Lemma X); deep-equal ⇒ INF-equal only, converse C91; C88–C91
+
+- Report `docs/rta97-r80-c44-2026-12-17.md`; Lean prototype `probes/prototypes/stage549/lean/Q10.lean` (compiled with
+  `lake env lean` against main = 574c84a, not in the tree); code and outputs `probes/prototypes/stage549/` (untracked);
+  laptop only, under `memguard.sh`; lefford not used.
+- **Q10** [Lean prototype + tracked `exists_stream`, modulo Theorem B's external hypotheses, reviewed once; to be pinned
+  in Stage 550]: `q10_iff : HnfAut.st t = 34 ↔ NoHnf t` for K-free t, given `HnfOracle`, `TopTerm` (Waldmann 1998) and
+  `h14` (BEKW Thm 14, Waldmann 2000). New: `Q10Proto.st_eng_eq_34` (δ-chain along an `IsStream`: gfp
+  {10, 13, 20, 23, 24, 25}, sole loop δ(13, 0) = 13, rank, items eventually S contradict `items_unbounded`); the link
+  is the tracked, Audit-pinned `Descent.exists_stream`, not a paper step as submitted (review m1; the reviewer's
+  `Q10_copy.lean` composes them). For Fig. 14 as transcribed in R32 (rows 22–33 and ∞ hand-copied; review m2). (S2)
+  is empty; Q10 leaves R75's sufficient sets; H1 loses its Q10 condition.
+- **Deep-equality vs INF** (review M1): only deep-equal ⇒ INF-equal is proved. The submitted ⟺ recursed through hnf
+  nodes with no base on infinite hnf-only paths (`S S S (S (S S)) (S S)`, ≥ 40 levels, no state-34 node) and
+  x ↦ δ(0, x) has two fixed points (5, 10). **C91** (INF equality ⇒ deep-equality) [conjecture]: 0 mixed groups at
+  hnf-tree depth 10 / 14 among non-34 terms ≤ 12 leaves [measured, capped]. C44′ and (S3) stay defined by
+  deep-equality.
+- **C44′** open. Lemma E (= Theorem H) excludes one-level burial; Escape Theorem (an escaping atom makes {X[R]}
+  pairwise INF-equal; deep-equal if C91 holds) and its Corollary (refutes the free-atom form) [paper, R80, reviewed
+  once]; dichotomy [sketch, "outermost" fixed after review m3]; Lemma X: C44′ ⇒ λβη-equality and equality in
+  extensional S-algebras [paper, reviewed once]; no extensional s-generated S-algebra of size 2–3 [checked in Python,
+  reproduced]. **C88** (No-Escape), **C88′**, **C89** (over deep-equality; weaker than C44′, strictness unknown),
+  **C90** (no restricted twins) [conjecture].
+- Hunts [measured, capped]: E1 / E1b restricted twins 0; E3 burial 0 (250,944 contexts); E4 escape 0 at depth 3
+  (8–11 leaves; none below 8, review n1).
+- Literature: RTA #97 and Q10 open as found; lean-ski PR #86's "Lock 1" (depth-wise InfEq ⇒ convertible) is C30.
+- Review (0 blocking, 1 major, 3 minor, 5 nits; all applied, report §6). Reviewer's scripts and outputs in
+  `probes/prototypes/stage549/review_r80/` (untracked).
+- Process (review n5): two early light `python3 -c` calls ran outside memguard (disclosed, harmless); the reviewer's
+  final re-runs light and unguarded. Laptop clean; `~/ccp/s549` never created.
+- Next: pin `Q10.lean` + a `q10_iff` corollary (Stage 550); re-verify Fig. 14 rows 22–33 and ∞; C88 via a potential
+  along the item path; SAT search for 4–8-element extensional S-algebras; C91 determinacy lemma. No joinable pair;
+  RTA #97 open. Notes §142.
