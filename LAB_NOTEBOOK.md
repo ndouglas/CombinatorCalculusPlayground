@@ -12062,3 +12062,36 @@ separation stands; `stage425_pairs16w40_4m.out`).
   build hit memguard's 12 GB); Audit axioms within [propext, Quot.sound]. Tests: `1183 passed, 48 skipped in 1112.05s`
   (before the fix: `1179 passed, 48 skipped`). Reviewed once: 1 B (B1, fixed), 0 M, 2 m (applied), 3 nits.
 - Process: laptop only, memguard, one heavy job at a time; nothing left running. Notes §143.
+
+## 2026-12-17 — Stage 551 (docs, R81): C91 proved modulo Q10's hypotheses (deep-equal ⟺ INF-equal); C88 via the nesting potential: No-Escape on the hnf part, Lemma N refuted (P₀, the F family), escape ⟸ T∞, comb lemma, C92; extensional S-algebras ≤ 7
+
+- Report `docs/rta97-r81-c88-2026-12-17.md`; Lean prototype `probes/prototypes/stage551/lean/Nest.lean` (compiled with
+  `lake env lean` against main = d67f012, not in the tree); code and outputs `probes/prototypes/stage551/` (untracked);
+  laptop under `memguard.sh`; lefford for `tinf_par.py`, `tfam.py` and the size-8 `extalg` split.
+- **C91** [paper + checked in Python, modulo q10_iff's hypotheses, reviewed once; kernel needs a rank certificate]:
+  INF-equal ⇒ deep-equal for closed K-free terms, so **deep-equal ⟺ INF-equal**. A state disagreement lives on an
+  infinite hnf-only path; arity-1 hnfs are literal, so unary runs are finite; the pair gfp over `HnfAut.tab` is empty
+  (124 pairs in the crude version). The reviewer recomputed it by a nested νμ fixpoint (empty, 5 iterations); R80's
+  5/10, 10/23 concern is handled. R80's "deep-equal if C91 holds" caveat dropped going forward.
+- **Nesting potential**: nest never increases under S steps (Lemma M) and drops at hnf nodes (Lemma D) [Lean prototype
+  `Nest.lean`, reviewed once, to be pinned: builds against d67f012, axioms as claimed, no new hypotheses]. Theorem 1
+  (No-Escape on the hnf part); Theorem 2: C88 ⟸ Lemma N, and escape ⇒ Lemma N fails at a no-hnf node of depth
+  ≤ nest(X[a]) (proof of (ii) replaced by the greedy descent, review m1) [paper, R81, reviewed once].
+- **Lemma N false** [Lean prototype (p-path) + paper + Python]: P₀ = `S (S (S S)) (S (S S)) (S S) S` ⟶h F(0, 0) (one
+  step), F(m, n) = Bᵐ c (Bⁿ c) S has an infinite p-path (`F_step`, `Ctx` level; reviewer's `infinite_ppath`;
+  checked m ≤ n ≤ 30). C88 holds at P₀ a (INF depth 2; the comb height decreases, not nest).
+- **Escape ⟸ T∞** (Theorem 3), comb lemma (w = S S u Sʲ literal, shrinking, ending in a literal S P) [paper, R81,
+  reviewed once]; necessary state 23 everywhere [checked]; **C92** (no closed term with INF T∞) [conjecture], C88 ⇒
+  C92; complete state-23 depth ≤ 5 for terms ≤ 16 leaves [measured, capped]. T∞ ⇒ C44′ refutation is speculation
+  (review n6).
+- **Extensional S-algebras**: 1, 0, 0, 2, 4, 7, 11 of sizes 1–7 (custom C search; size 8 not completed) [checked in
+  Python; ≤ 5 reproduced]; all constant (left zero) on state-34 = no-hnf terms (modulo q10_iff), value INF-determined,
+  so constant on deep-equal pairs with C91: no evidence for C89 / Lemma X.
+- `nest.py` covers contexts with exactly one occurrence of a, 2–10 leaves (66,196; review n2): Lemma N on all 276
+  no-hnf ones; first failure P₀ a (11 leaves).
+- Review (0 blocking, 0 major, 1 minor, 6 nits; all applied, report §7). Reviewer's scripts and outputs in
+  `probes/prototypes/stage551/review_r81/` (untracked).
+- Process (review n4): lefford T∞ caps `ulimit -v 4200000` KiB = 4.30 GB each, 19 × = 81.7 GB decimal / 76.1 GiB
+  (within 80 only as GiB); extalg 62.5 GB. Light laptop breaches disclosed. `~/ccp/s551` removed; machines clean.
+- Next: C92 (T∞ term or proof); C88 via (nest, comb height); pin C91 by a rank certificate; pin `Nest.lean` with
+  `infinite_ppath`. No joinable pair; RTA #97 open. Notes §144.
