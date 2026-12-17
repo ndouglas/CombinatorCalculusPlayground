@@ -1,17 +1,22 @@
-# R75: where RTA #97 stands after Stages 530–541. The reduction as a dependency graph; two one-hole routes (pair product PP and Theorem A* / Lemma B / Proposition N) that split the one-hole residual along twin-freeness; the bottleneck set recomputed; and C77's y-headed case reduced to a pure-S "no cross-generation" statement C78 (Proposition R), with uniform one-sided certificates proving C78 for every argument tuple (k ≤ 4) with M values in {2, 6, 9, 10, 11} and per-instance certificates for every pure-argument y-headed term with ≤ 9 leaves except 24 P2 items (Stage 542, synthesis + Task 2; not reviewed)
+# R75: where RTA #97 stands after Stages 530–541. The reduction as a dependency graph; two one-hole routes (pair product PP and Theorem A* / Lemma B / Proposition N) that split the one-hole residual along twin-freeness; the bottleneck set recomputed (C44′ apart; TT, C77, MH^A, C73^{2NTF} co-equal behind it); C77 implies a pure-S "no cross-generation" statement C78 (Proposition R, C77 ⇒ C78) — the converse C78^len ⇒ C77 is a sketch with a gap (Lemma T's case 3 duplicates holes); uniform one-sided certificates proving C78 for every argument tuple (k ≤ 4) with M values in {2, 6, 9, 10, 11} and per-instance certificates for every pure-argument y-headed term with ≤ 9 leaves except 24 P2 items (Stage 542, synthesis + Task 2; reviewed once, §8)
 
 **Scope.** The Stage 542 brief (R75). Reads R58 and R69 (synthesis format, labels), the recons R70–R74 as corrected by
 their reviews, notes §123–§134, STATUS.md, and the kernel files `Universality/{TwinPP, TwinPPA, TwinPStar, TwinLemmaB,
 TwinPropN, TwinInvariant*, C45, C43P, CertAut, TwinEQ, AddressAC}.lean`. Every kernel name cited was grep-checked in the
 source (§7). Task 1 is the synthesis (§0–§4, §6); Task 2 (§5) is new mathematics and new computation. Code and
-artefacts: `probes/prototypes/stage542/` (untracked). Nothing new in Lean. **Not reviewed.**
+artefacts: `probes/prototypes/stage542/` (untracked). Nothing new in Lean. **Reviewed once (§8)**; the reviewer's
+scripts and outputs are kept untracked in `probes/prototypes/stage542/review_r75/`.
 
 **Labels** (as R69–R74).
 * **[kernel]**: a named Lean theorem, axioms ⊆ {propext, Quot.sound}; [kernel per instance]: a `decide +kernel` instance.
-* **[paper, Rnn, reviewed once]**: argued in a recon and adversarially reviewed once. **[paper, R75, not reviewed]**: new
-  here. **[paper sketch, R75]**: a sketch with named gaps.
+* **[paper, Rnn, reviewed once]**: argued in a recon and adversarially reviewed once; **[paper, R75, reviewed once]**:
+  new here and checked line by line by the Stage 542 reviewer. **[paper sketch, R75]**: a sketch with named gaps
+  (**[paper sketch, R75, gap]**: an argument the review found broken, gap stated).
+* **[as labelled, reviewed once]**: the synthesis graph of §2; the reviewer read every cited kernel statement against
+  its arrow (§8).
 * **[checked in Python, 2 checkers]**: a finite certificate produced by one program and accepted by an independently
   written checker (here `ucert.py` / `check542.py`), plus semantic controls; not pinned in the kernel.
+  **[checked in Python, 2 checkers + reviewer]**: in addition accepted by the reviewer's own checker (`myu.py`).
 * **[measured, capped]**: a capped search; a negative says nothing beyond its caps.
 * **[conjecture]**.
 
@@ -33,9 +38,10 @@ falls, with no proof idea.** What changed since R69 is the one-hole residual. It
 certificate routes, both with kernel soundness theorems, and they **split the one-hole residual along twin-freeness**:
 
 * **Route PP** (Stages 531–535; `TwinPP.not_joinable_of_pairOK` [kernel]): a y-closed tree automaton plus a pair table.
-  It needs C73 (completeness) and non-nesting (NN), and it works on every context tested, including the 2NTF ones; but
-  C73 is a universal regular-completeness statement, its evidence is time-capped (R70 m2), and the **8 no-completion
-  instances** (R71 §4) still have no PP certificate.
+  It needs C73 (completeness) and non-nesting (NN). It certified every 2NTF context tested (the 13 C74 contexts of
+  R72) and most of C73's census (74,354 / 76,096 at N ≤ 10, 17,196 / 18,000 sampled at N = 11–13, the remainder
+  time-capped unresolved, §2.3); but C73 is a universal regular-completeness statement, its evidence is time-capped
+  (R70 m2), and the **8 no-completion instances** (R71 §4) still have no PP certificate.
 * **Route A\*** (Stages 536–541): `TwinPStar.theoremAStar` [kernel] reduces non-joinability of an H-rejected C to the
   one-sided pure statement H₁ ∨ H₂; `TwinLemmaB.{lemmaB, lemmaL0, corB1_nest}` [kernel] make H_s a statement about the
   two-rule system R_y on C[y]; `TwinPropN.{propN, corN1, notJoin_of_N}` [kernel] prove **TF_s ⇒ H_s on every
@@ -45,37 +51,45 @@ certificate routes, both with kernel soundness theorems, and they **split the on
 
 So the one-hole residual is **{C77 (or C76) on contexts with TF₁ ∨ TF₂} ∪ {C73 on 2NTF contexts}**, with NN and the
 per-pair hypotheses MV4 / non-nesting / Proposition L's side conditions (i), (ii). This **bypasses C73 on twin-free
-and one-side-twin-free contexts** (every H-rejected one-hole context with ≤ 13 leaves at P1–P4, as far as R74's capped inert searches see: no 2NTF item
-among 4.03 M (context, pair) items, §3.2), but **not on 2NTF contexts**, where PP is the only known route
+and one-side-twin-free contexts** (every H-rejected one-hole context with 9–13 leaves at P1–P4, as far as R74's capped
+inert searches see: of 4,035,028 (context, pair) items, 1,551 have one side violated and **0 both**, §3.2), but **not on 2NTF contexts**, where PP is the only known route
 (the C74 counterexample family `S (S (S τ¹) (S τ²)) y` is 2NTF and is separated only by PP). It does **not** touch MH's
 heterogeneous fillings: Theorem A\* and Lemma P\* are proved for multi-hole contexts with the **same** side in every hole
 (`toCtx` sends every hole to one τ), while C44′ produces a different twin pair per hole.
 
 **The sufficient set** {C44′, C73, NN, C73^H, NN^H, Q10} of R69 is still sufficient, modulo the per-pair facts of §3.3,
-which R69 left implicit. The new route gives a second sufficient set **{C44′, C77 (or C78), C73^{2NTF}, TT, MH^A, Q10}**
+which R69 left implicit. The new route gives a second sufficient set **{C44′, C77, C73^{2NTF}, TT, MH^A, Q10}**
 (§3.5), where C73^{2NTF} is C73 restricted to 2NTF contexts, **TT** (new, C79) is the twin-side typing every per-pair
 hypothesis needs, and MH^A is the heterogeneous multi-hole form of the A\* route, unwritten. Neither set is smaller in
-kind: each trades a universal regular-completeness conjecture for another universal statement. **The bottleneck** is
-the pair {C44′, TT}: the twin layer stands on an unproved classification of twin pairs (C44′ says the
-deep-equal region is twin-generated; TT says every twin side has the shapes on which every per-pair lemma of Stages
-531–541 was proved). The one-hole items are per-instance decidable with clean (if capped) evidence; MH is still two
-unwritten sketches (§3.4); Q10 is avoidable.
+kind: each trades a universal regular-completeness conjecture for another universal statement. (C78 is a necessary
+consequence of C77 and a pure-S target, not a proven replacement for it: §5.2.) **The bottleneck.** C44′ stands apart
+(no proof idea; P(closed in five stages) 0.02, §3.6). Behind it, **TT, C77, MH^A and C73^{2NTF} are co-equal open
+items**: the §3.6 guesses do not single out TT over C77 or MH^A. TT differs in kind, not in likelihood: like C44′ it is
+an unproved classification of twin pairs (C44′ says the deep-equal region is twin-generated; TT says every twin side has
+the shapes on which every per-pair lemma of Stages 531–541 was proved). The one-hole items are **per-instance
+certifiable when a certificate is found**, with no completeness: a violation of TF or H is r.e. (BFS), but TF_s and H_s
+themselves are only semi-decided by certificates whose completeness is open (the one-sided analogue of C73); only the
+per-pair hypotheses (normality, MV4, NN, Pre\*) are decidable (⚠1). The 8 no-completion instances have neither a PP nor
+a one-sided certificate and are, as far as the reviewer's capped searches see, twin-free on both sides: they are the
+unresolved residual of **both** routes. MH is still two unwritten sketches (§3.4); Q10 is avoidable.
 
-**Task 2 (C77's y-headed case).** (a) **Proposition R** [paper, R75, not reviewed]: at the P1–P4 sides, C77 follows from
-a pure-S statement about twin sides applied to pure arguments, **C78^len** ("no cross-generation": if τ' p₁ … p_k
-builds τ_s unapplied below its root within m steps, then some p_j builds τ_s unapplied within fewer than m steps), and
-conversely C77 implies the length-free C78. So the "y-headed term with a y-free argument" core is exactly the
-pure-argument case: the y-containing arguments are handled by induction on the length of a violating reduction. (b)
+**Task 2 (C77's y-headed case).** (a) **Proposition R** [paper, R75, reviewed once]: at the P1–P4 sides, **C77 implies
+C78**, a pure-S statement about twin sides applied to pure arguments ("no cross-generation": if no p_j builds τ_s
+unapplied, then τ' p₁ … p_k does not). The converse attempted here, **C78^len ⇒ C77** (C78^len: if τ' p⃗ builds τ_s
+unapplied below its root within m steps, some p_j builds it within fewer than m steps), is **not proved** [paper
+sketch, R75, gap]: its length bookkeeping fails because Lemma T's case 3 duplicates holes (review M1; a concrete
+instance at P1 side 1, §5.2). So C78 is a necessary consequence of C77 and a pure-S target, not a proven
+replacement; whether C77's y-headed core reduces to the pure-argument case is open. (b)
 **C78 holds uniformly for every argument tuple whose M values lie in {2, 6, 9, 10, 11}** (k ≤ 4, all eight sides; 6,240 uniform
-certificates [checked in Python, 2 checkers]): {4, 7} is an upward ideal of the pure M algebra, so such arguments never
+certificates [checked in Python, 2 checkers + reviewer]): {4, 7} is an upward ideal of the pure M algebra, so such arguments never
 contain a twin side, and one automaton covers the whole infinite class. (c) **C78, hence C77's y-headed form, holds for
 every pure-argument y-headed term y p⃗ with ≤ 9 leaves at all eight sides**, by per-instance certificates
-(16,415 of the 16,440 (term, side) items) [checked in Python, 2 checkers], except 24 items at P2 that no completion
+(16,415 of the 16,440 (term, side) items) [checked in Python, 2 checkers; 440 / 440 sampled certificates regenerated
+by the reviewer under other hash seeds pass the reviewer's checker], except 24 items at P2 that no completion
 strategy closed (bounded check: τ_s never occurs in 2·10⁵–10⁶ reducts of each) and 1 whose argument builds τ_s itself
 (§5.4); and for 1,392 designed arguments built from the pieces of τ_s (`S A_s`, B_s, `S X`, Y; §5.4b). Almost every
 certificate is **vacuous** (all but 6 of 24,047): τ_s never occurs at all, applied or not, in any reduct of τ' p⃗ for
-these arguments. No counterexample. C78 registered; TT
-registered as C79.
+these arguments. No counterexample. C78 registered [conjecture]; TT registered as C79 [conjecture].
 
 No joinable pair. **RTA #97 open.**
 
@@ -109,7 +123,7 @@ fillings (C[τ⃗¹], C[τ⃗²]), C multi-hole, hole i filled by the sides of a
 
 ## 2. The dependency graph
 
-### 2.1 Nodes
+### 2.1 Nodes [as labelled, reviewed once]
 
 Open statements (all [conjecture] unless said otherwise):
 
@@ -122,11 +136,11 @@ Open statements (all [conjecture] unless said otherwise):
 | **C73** | PP-completeness: every H-rejected one-hole C has an (M)(C)(Y) automaton with (PP), non-nested pairs | per pair |
 | **C73^H** | multi-mark PP-completeness, under NN^H | per hole family |
 | **NN** | twin sides never nested | all twin pairs |
-| **NN^H** | no side of hole i a subterm of a side of hole j | hole families |
+| **NN^H** | no side of hole i equal to or a subterm of a side of hole j | hole families |
 | **C75** | H-rejected, twin-free (TF₁ ∧ TF₂) C ⇒ H₁ ∨ H₂ | T / U / V pairs |
 | **C76** | H-rejected C: TF_s ⇒ H_s, each s | P1–P4 (stated), any MV4 non-nested pair |
 | **C77** | every {S, y}-term t: TF_s(t) ⇒ H_s^y(t) (no H-rejection, any number of holes) | P1–P4 |
-| **C78 / C78^len** (new, §5) | pure p⃗: τ' p⃗ builds τ_s unapplied below its root only if some p_j builds it (C78^len: strictly faster) | P1–P4 |
+| **C78** (new, §5) | pure p⃗: τ' p⃗ builds τ_s unapplied only if some p_j builds it (C78^len, the stronger "strictly faster" form, appears only in §5.2's broken sketch) | P1–P4 |
 | **TT** = **C79** (new, §3.3) | every irreducible arity-1 free-atom twin side is `S A B` with A ≠ S, sides non-nested, and (i), (ii) of Proposition L hold | all twin pairs |
 | **MH^A** (new name, §3.4) | the A\*-route for heterogeneous multi-hole fillings (heterogeneous Lemma P\*, heterogeneous Theorem A\*, C76^H) | hole families |
 | **Prop. T** | blocked ⇒ no address witness (¬AC modulo PP) | [paper sketch, R69], 4 gaps |
@@ -142,7 +156,8 @@ C64 / C65 / C66 needed only by reading-based certificates, i.e. only by MH as lo
 ### 2.2 Arrows
 
 Each arrow "X ⇐ Y" means Y (with the listed side facts) implies X. Label, then the kernel name if any. **⚠** marks an
-arrow that is weaker than it is commonly cited as (§4 discusses each).
+arrow that is weaker than it is commonly cited as (§4 discusses each). Reviewed once: every kernel name and every
+[kernel] arrow was read against its Lean statement and hypotheses; none is weaker than drawn (§8).
 
 ```
 RTA #97 decidable
@@ -172,23 +187,26 @@ C76 ⇐ C77                                                                [pape
 C77 ⇔ C77 on y-headed terms y u⃗                                          [⇐: kernel TwinPropN.propL + lemmaT (sides
                                                                            (i), (ii): condsOK_pairs, preStar_shape);
                                                                            ⇒ and the TF transfer: paper, R74]
-C77 ⇐ C78^len                                                            [paper, R75, not reviewed: Proposition R §5.2]
-C78 ⇐ C77                                                                [paper, R75, not reviewed: §5.2]
-C78 on M-values in {2,6,9,10,11}, k ≤ 4; C78 on pure-argument terms ≤ 9 leaves, 24 P2 items open   [checked in Python, 2 checkers: §5.3–5.4]
+C78 ⇐ C77                                                                [paper, R75, reviewed once: §5.2]
+(C77 ⇐ C78^len: attempted, NOT proved; on no route)                      [paper sketch, R75, gap: Lemma T case 3
+                                                                           duplicates holes, §5.2 (review M1)]
+C78 on M-values in {2,6,9,10,11}, k ≤ 4; C78 on pure-argument terms ≤ 9 leaves, 24 P2 items open   [checked in Python, 2 checkers + reviewer: §5.3–5.4]
 C75 ⇐ C76                                                                [paper, R73, reviewed once: TF₁ ∧ TF₂ ⇒ H₁ ∧ H₂]
 H_s ⇔ no R_y-reduct of C[y] shows τ_s unapplied                          [kernel: TwinLemmaB.corB1_nest (non-nesting)]
 H_s ⇔ no reduct of C[τ^{3−s}] matches the finite pattern Π(τ_s)          [kernel: TwinLemmaB.h1_iff_pi, pre_finite]
 Lemma P*: every reduct of C[τ] shows τ unapplied (H-rejected, τ MV4)     [kernel: TwinPStar.lemmaPStar]
-MV4(pair) ⇐ both sides of shape S A B with A ≠ S                          [paper, R75, not reviewed: §3.3; a 40×40
-                                                                           table fact]
+MV4(pair) ⇐ both sides of shape S A B with A ≠ S                          [paper, R75, reviewed once: §3.3; a 40×40
+                                                                           table fact, recomputed from `mrows`]
 MV4, non-nesting, (i), (ii) at P1–P4                                     [kernel: pside_all, nn_P1–P4, condsOK_pairs,
                                                                            preStar_shape]
-non-nesting for T(X), U(X), V(X)                                         [paper + checked in Python, bounded |X| ≤ 11,
-                                                                           R70]
+non-nesting for T(X), U(X), V(X)                                         [paper + checked in Python, bounded |X| ≤ 12
+                                                                           (R70 to 11; this stage to 12, §3.3)]
 MH (heterogeneous) ⇐ C73^H ∧ NN^H                                        [paper sketch, R69: Lemma L / J multi-mark
                                                                            not written]                       ⚠5
-MH (homogeneous: one pair, one side per filling) ⇐ C76 on that context   [kernel: theoremAStar is multi-hole;
-                                                                           corN1 multi-hole on (N)]
+MH (homogeneous: one pair, one side per filling)
+   ⇐ C76 (multi-hole form) / C77 on that context                         [kernel: theoremAStar is multi-hole;
+                                                                           corN1 multi-hole on (N); C77 gives the
+                                                                           multi-hole H via corB1_nest]
 MH (heterogeneous) ⇐ MH^A                                                [paper sketch, R75 §3.4]             ⚠5
 ¬AC ⇐ PP on b1 / P1 ∧ Proposition T                                      [PP kernel; Prop. T paper sketch, 4 gaps]
 ```
@@ -201,7 +219,7 @@ MH (heterogeneous) ⇐ MH^A                                                [pape
 | C72 on the 40 blocked instances | modulo PP | **kernel** (`TwinPPCertsB1–B10`) | §125 |
 | C73 evidence | 40 + 60 + 28 | 74,354 / 76,096 census N ≤ 10, 17,196 / 18,000 sampled N = 11–13, 61,980 N = 11 census certificates; time-capped unresolved (R70 m2) | §126, §127, §129 |
 | Ω (3,476 instances) | 160 separated | **all separated** (PP 3,392 incl. 619 R71 + deferred elimination 50 + earlier) [checked in Python / kernel for subsets] | §127 |
-| the 8 no-completion instances | — | separated **only** by deferred elimination [checked in Python, Stage 530 checker]; no PP, no one-sided certificate | §127, §131 |
+| the 8 no-completion instances | — | separated **only** by deferred elimination [checked in Python, Stage 530 checker]; no PP, no one-sided certificate; twin-free on both sides as far as the reviewer's capped searches see (inert BFS cap 100,000, H BFS cap 30,000) | §127, §131 |
 | purity / sterility, PS′, Proposition F | — | paper, reviewed once; Lemma M, Proposition A **kernel** (`TwinPPA`) | §126, §128 |
 | C74 (A-completeness) | — | registered (R71), **refuted** [kernel] `c74_P1234` | §129, §130 |
 | Lemma P\*, Theorem A\* | — | **kernel** (`lemmaPStar`, `theoremAStar`) | §130 |
@@ -229,8 +247,10 @@ is the single most under-stated dependency of the current ledger (⚠2–⚠4).
 * **C73.** The A\* route **replaces C73 on every one-hole context with TF₁ ∨ TF₂** by C77 (or C76, the weaker
   H-rejected form), and on (N)-contexts and frozen contexts it needs nothing (kernel). It **does not replace C73 on
   2NTF contexts**: there H₁ and H₂ fail (`tf_of_h1`), so Theorem A\* has nothing to say, and Lemma J's alignment (PP) is
-  the only known argument. Measured, 2NTF is rare: in R74's hunt records (every H-rejected one-hole context with
-  9–13 leaves × P1–P4, 4.03 M (context, pair) items) **no (context, pair) item is 2NTF**; one side is violated on 1,551
+  the only known argument. Measured, none found at ≤ 13 leaves: in R74's hunt records (every H-rejected one-hole
+  context with 9–13 leaves × P1–P4, 4,035,028 (context, pair) items) **no (context, pair) item is 2NTF**. This says
+  little about rarity: the known 2NTF family `S (S (S τ¹) (S τ²)) y` starts at |τ¹| + |τ²| + 5 ≥ 24 leaves. One side
+  is violated on 1,551
   items (6, 42, 245, 1,228 at N = 10, 11, 12, 13, and 30 more in other rows of `out1`) [measured, capped: a violation is exact, its
   absence is capped at R74's inert caps; `ntf2.py` on `stage540/out1`, `out12`, `out14`]. 2NTF is nevertheless infinite
   (every C74 context
@@ -254,15 +274,16 @@ it makes that side useless for Theorem A\*.
 > of the form `S A B` with A ≠ S; the two sides are not nested; and Proposition L's (i) (every proper subterm of τ_s
 > has ≤ |τ^{3−s}| leaves) and (ii) (every element of Pre\*(τ_s) is `S X Y`) hold.
 
-* **MV4 follows from the shape** [paper, R75, not reviewed; a finite table fact]: on pure values, M(S, a) ∈ {2, 6, 7, 11}
-  with 2 only for a = S (value 0), and rows 6, 7, 11 of the M table are constantly 4 (`probes/prototypes/stage542/mv.py`
-  prints the pure 8 × 8 table). So M(S A B) = 4 whenever A ≠ S. The kernel excludes only pairs with **both** sides
-  `S S b` (`TwinEQ.ss_R56reducible`); it says explicitly that it does not exclude sides `S` or `S u`
-  (TwinEQ.lean header), and one-sided `S S b` is not excluded either.
+* **MV4 follows from the shape** [paper, R75, reviewed once; a finite table fact]: on pure values, M(S, a) ∈ {2, 6, 7, 11}
+  with 2 only for a = S (value 0), and rows 6, 7, 11 of the M table are constantly 4 on pure values (not on all 40
+  columns) (`probes/prototypes/stage542/mv.py` prints the pure 8 × 8 table). So M(S A B) = 4 whenever A ≠ S.
+  `TwinEQ.ss_R56reducible` excludes pairs with **both** sides `S S b` only for `NfTwin1` pairs (a common normal form),
+  not for `FreeTwin` in general; the TwinEQ.lean header says explicitly that sides `S` or `S u` are not excluded, and
+  one-sided `S S b` is not excluded either.
 * **Evidence**: R54's census (all 10 primitive pairs ≤ 16 leaves are `S a b` with σ ∈ {23, 24, 25}); the three
   families T / U / V (P1–P4 among them), non-nesting for |X| ≤ 11 [paper + checked in Python, bounded, R70], (i) by
-  leaf count for T(X) [paper, R75: |τ¹| = |X| + 7, |τ²| = 2|X| + 9; largest proper subterms 5 + |X| and
-  max(5, |X| + 2)]; (ii) at the eight sides in the kernel (`preStar_shape`); **all five facts (shape, MV4, non-nesting,
+  leaf count for T(X) [paper, R75: |τ¹| = |X| + 7, |τ²| = 2|X| + 9; largest proper subterms max(5, |X| + 2) (in τ¹)
+  and |X| + 5 (in τ²)]; (ii) at the eight sides in the kernel (`preStar_shape`); **all five facts (shape, MV4, non-nesting,
   (i), (ii)) hold on both sides of T(X), U(X) and V(X) for every pure X with ≤ 11 leaves (3 × 23,714 instances, and with ≤ 12 leaves below; the
   constructors match `TwinFamilies.lean` and reproduce P1–P4 at X = S, S S)** [checked in Python, `tt_T.py`,
   `tt_T8.txt`, `tt_UV8.txt`, `tt_TUV9.txt`, `tt_TUV11.txt`; Pre\* by backward BFS, finite on all]. At |X| = 12 the 20,000-term Pre\* cap left 22 + 3 + 22
@@ -271,7 +292,7 @@ it makes that side useless for Theorem A\*.
   pairs outside them. R54's open question "do finitely many
   families cover all primitive pairs?" is the strong form of TT.
 * **Where it is used**: Lemma P\* / Theorem A\* (MV4), Proposition N and Corollary N1 (non-nesting, `ofT τ = S A B`),
-  `corB1_nest` (non-nesting), Proposition L and therefore the C77 ⇔ y-headed reduction and Proposition R ((i), (ii)),
+  `corB1_nest` (non-nesting), Proposition L and therefore the C77 ⇔ y-headed reduction and §5.2's sketch ((i), (ii)),
   PP (non-nesting). Without TT, route A\* and route PP are both proved only for the pairs on which these finite facts
   are checked.
 * **Why it is separate from NN.** R69 registered NN alone because PP needs only non-nesting. The A\* route needs more
@@ -283,14 +304,15 @@ it makes that side useless for Theorem A\*.
   `notJoin_of_N` take any `C₀ : GT Nat` and `toCtx` sends **every** hole to the same τ: they cover multi-hole contexts
   filled **homogeneously** (one pair, side s in every hole on one side, side 3−s in every hole on the other).
 * **C44′ produces heterogeneous fillings** (a different pair per hole). The A\* route for them, **MH^A**
-  [paper sketch, R75, not reviewed]: (a) *heterogeneous Lemma P\**: if every filler has M value 4, the marked lifting
+  [paper sketch, R75, reviewed once]: (a) *heterogeneous Lemma P\**: if every filler has M value 4, the marked lifting
   into the 40-state M automaton goes through with one mark for all holes (the y-rule of δM depends only on the M value
   of the filler, `M_row1_row4`), so every reduct of C[τ⃗] shows **some** τᵢ unapplied — a multi-substitution form of
   `TwinPP.lemmaL` is needed (not written); (b) *heterogeneous Theorem A\**: if no reduct of C[τ⃗²] shows any τ¹ᵢ unapplied,
   the fillings are not joinable; (c) *C76^H*: TF (for the set {τ¹ᵢ}) ⇒ H^H, through an R_y system with one y-rule per
   hole kind (Proposition N's proof is local to each node and extends verbatim to several y-rules [paper sketch]).
   **Gap**: if τ¹ᵢ = τ²ⱼ for two holes (a side shared by two pairs: chains a ~ b ~ c of twins), H^H fails trivially on
-  both sides, so MH^A needs a cross-hole disjointness hypothesis of NN^H type; and 2NTF^H needs C73^H.
+  both sides, so MH^A needs a cross-hole disjointness hypothesis of NN^H type (NN^H read with equality, as in §2.1;
+  the reviewer confirmed the gap is real and covered so); and 2NTF^H needs C73^H.
 * **So MH's open content is the same in both routes** — a multi-hole completeness statement plus a cross-hole
   non-nesting / disjointness item — but MH^A's completeness statement (C76^H) is the one-sided, non-regular one.
 
@@ -298,12 +320,16 @@ it makes that side useless for Theorem A\*.
 
 * **R69 / PP set**: {C44′, C73, NN, C73^H, NN^H, Q10} + the per-pair facts PP uses (normal, K-free, non-nested: NN ⊂
   TT). Still sufficient.
-* **A\* set (new)**: {C44′, Q10, TT, C77 (or C78^len via Proposition R), C73^{2NTF}, MH^A with C76^H, C73^{H,2NTF},
-  NN^H}. Sufficient modulo the unwritten MH^A sketch.
+* **A\* set (new)**: {C44′, Q10, TT, C77, C73^{2NTF}, MH^A with C76^H, C73^{H,2NTF}, NN^H}. Sufficient modulo the
+  unwritten MH^A sketch. C77 stays the member: C78 is a necessary consequence of C77 (Proposition R) and a pure-S
+  target, not a proven replacement (the converse is a sketch with a gap, §5.2).
 * **Minimal open core common to both**: {C44′, TT (⊇ NN), a one-hole completeness statement, a multi-hole
   completeness statement, a cross-hole non-nesting item, Q10}. The two routes differ only in which completeness
-  statements fill the two middle slots. **The bottleneck is C44′ together with TT**: both are classification
-  statements about twins, both have no proof idea, and the rest of the twin layer is conditional on them.
+  statements fill the two middle slots. **The bottleneck**: C44′ stands apart (no proof idea, 0.02 in §3.6); TT, the
+  one-hole completeness statement (C77 here, C73 in the PP set), MH^A / the multi-hole statement and C73^{2NTF} are
+  co-equal open items behind it — §3.6 does not single out TT over C77 or MH^A. TT and C44′ are both classification
+  statements about twins on which the rest of the twin layer is conditional; that is a difference in kind, not in
+  likelihood.
 
 ### 3.6 Probabilities (honest guesses, not computed): P(true) / P(closed in five stages)
 
@@ -351,6 +377,9 @@ it makes that side useless for Theorem A\*.
 * **¬AC** remains "modulo Proposition T (four gaps)"; nothing since R69 closed a gap.
 * **Head-first, the activation lemma, C77's y-headed equivalence (⇒ direction)** are [paper, R74, reviewed once], not
   kernel (§134 "Not formalised").
+* **Proposition R is one-directional** (review M1): C77 ⇒ C78 is proved; C78^len ⇒ C77 is a sketch whose length
+  bookkeeping fails (Lemma T's case 3 duplicates holes). "C77's open core is exactly the pure-argument case" is not
+  established; C78 is a necessary condition, not a known sufficient one.
 
 ---
 
@@ -363,7 +392,7 @@ sides), the violation happens strictly inside a fired y-headed subterm U = y u�
 head-first [paper, R74], after the head step U's reducts are reducts of A u₁ (B u₁) u₂ … u_k. The open core is a
 y-headed U with a y-free argument.
 
-### 5.2 Proposition R: C77 reduces to a pure-argument statement [paper, R75, not reviewed]
+### 5.2 Proposition R: C77 implies a pure-argument statement C78 [paper, R75, reviewed once]; the converse is a sketch with a gap [paper sketch, R75, gap]
 
 > **C78** [conjecture, new]. At each of the eight P1–P4 sides τ_s, with τ' = τ^{3−s}: for all pure p₁, …, p_k (k ≥ 1), if
 > no p_j has a reduct showing τ_s unapplied (the root counts), then no reduct of τ' p₁ … p_k shows τ_s unapplied.
@@ -372,14 +401,20 @@ y-headed U with a y-free argument.
 > reaches, in fewer than m steps, a term showing τ_s unapplied (the root counts).
 
 C78 is C77 restricted to y-headed terms whose arguments are all y-free (for such U, R_y-reducts of U are the images of
-reducts of τ' p⃗ under L₀, and TF_s(y p⃗) says exactly that no p_j shows τ_s); C78^len ⇒ C78 (take the shortest
-violation). C78 has no y, no rule other than S and no H-rejection: it says that a twin side, applied to pure material,
+reducts of τ' p⃗ under L₀, and TF_s(y p⃗) says exactly that no p_j shows τ_s). C78^len ⇒ C78: a violation strictly
+below the root is excluded by C78^len directly; a reduct of τ' p⃗ *equal* to τ_s (the root case, outside C78^len) is
+excluded by (ii), since τ' p⃗ has an S-spine with ≥ 3 arguments while Pre\*(τ_s) ⊆ `S X Y`. C78 has no y, no rule other than S and no H-rejection: it says that a twin side, applied to pure material,
 never manufactures its twin unapplied unless the material does so by itself.
 
-> **Proposition R.** At the eight P1–P4 sides: **C78^len ⇒ C77**, and **C77 ⇒ C78**.
+> **Proposition R.** At the eight P1–P4 sides: **C77 ⇒ C78** [paper, R75, reviewed once].
+>
+> *Attempted converse, not proved:* C78^len ⇒ C77 [paper sketch, R75, gap: see *Gap* below].
 
-*Proof.* C77 ⇒ C78: apply C77 to t = y p⃗ and use L₀ (`TwinLemmaB.lemmaL0`) and `uocc_sub_iff` (non-nesting). For the
-main direction, suppose C77 fails at side s and pick a counterexample t (TF_s(t), and some R_y-reduction ρ of t shows
+*Proof of C77 ⇒ C78.* Apply C77 to t = y p⃗ and use L₀ (`TwinLemmaB.lemmaL0`) and `uocc_sub_iff` (non-nesting):
+TF_s(y p⃗) ⇔ no p_j shows τ_s (S-reducts of y p⃗ only reduce inside the p_j), and H_s^y(y p⃗) ⇔ no reduct of τ' p⃗
+shows τ_s. ∎
+
+*Sketch of the attempted converse (broken at (2)).* Suppose C77 fails at side s and pick a counterexample t (TF_s(t), and some R_y-reduction ρ of t shows
 τ_s unapplied) with the **length L of ρ minimal over all counterexamples**. Apply Lemma T (`TwinPropN.lemmaT`) to ρ:
 v = K[T⃗], v° = K[U⃗] an inert S-reduct of t, each U_i = y u⃗ (k ≥ 1) with U_i ⟶*_{R_y} T_i. Two observations about the
 construction in Lemma T's proof (R74 §1.1): (1) a hole is created only by a y-step at its root (case 2) or by extending a
@@ -387,29 +422,45 @@ hole whose head already fired (case 4), so **every hole's reduction U_i ⟶* T_i
 the reduction U_i ⟶* T_i can be chosen to use **at most as many steps as ρ spends inside region i** — in case 2 reduce
 the absorbed holes inside a° first (U = y a° ⟶* y a) and then fire the head (no duplication); in case 4 reduce U_i and
 the absorbed argument holes first, then make the one S-step; every step of ρ is attributed to at most one region, so
-the reduction lengths L_i satisfy L_i ≤ L. Now the unapplied τ_s of v lies (a) in K outside all holes, so v° shows it
+the reduction lengths L_i satisfy L_i ≤ L. **[False as stated: see *Gap*.]**
+Now the unapplied τ_s of v lies (a) in K outside all holes, so v° shows it
 and TF_s(t) fails — impossible; (c) at a hole root or (d) strictly containing a hole — impossible by Proposition L's
 side conditions (i), (ii) (`TwinPropN.propL`, `condsOK_pairs`, `preStar_shape`); or (b) strictly inside some T_i. In
 case (b), substitute τ' for y: by L₀ the reduction U_i ⟶^{L_i} T_i maps step for step (an S-redex of v[τ'] is the image
 of an S-redex of v or the τ' c redex of a y-step, since A and B are normal and the head S of a substituted τ' can only
 head the pattern τ' c) to τ' p⃗ ⟶^{L_i} T_i[τ'] with p_j = u_j[τ'], and τ_s stays unapplied strictly below the root
-(τ_s is y-free and non-nesting). C78^len gives some p_j and a reduction of p_j of length m′ < L_i ≤ L showing τ_s
+(τ_s is y-free and non-nesting). C78^len gives some p_j and a reduction of p_j of length m′ < L_i (with L_i ≤ L only by the false (2)) showing τ_s
 unapplied; by L₀ again, u_j has an R_y-reduction of length m′ showing τ_s unapplied. But u_j sits in argument position in
 v°, an inert reduct of t, so TF_s(u_j) holds (an inert reduct of u_j showing τ_s, placed in v°, would show it in an
-inert reduct of t, the root of u_j being a right child). So u_j is a counterexample with a shorter violating reduction,
-contradicting minimality. ∎
+inert reduct of t, the root of u_j being a right child). So u_j would be a counterexample with a shorter violating
+reduction — **if** m′ < L, which needs L_i ≤ L. (No ∎: the argument breaks at (2).)
 
-*What this buys.* The y-containing arguments of y-headed terms are no longer a separate difficulty: they are absorbed
-by the induction. C77's open core is exactly **pure twin sides applied to pure arguments**. C78 is also the natural
-statement behind R74's observations that every H_s violation in the `X y` hunt had X building τ_s alone and that
-generic (inert) arguments never build τ_s.
+*Gap (review M1).* Lemma T's case 3 (an S-step in K) **duplicates holes**: in the kernel, `proj_step`'s `S` case
+returns `.app (.app ha hc) (.app hb hc)`, using `hc` twice. When a later y-step absorbs both copies (`proj_absorb` with
+`proj_stepsY`), the new hole's reduction reduces each copy separately, so a step of ρ made before the duplication is
+counted once per copy. Concrete instance at P1 side 1 (τ' = twin₂ = S A B, A = `S S (S S S)`), t = `y (S S S (y S))`:
+ρ = (1) `y S → A S (B S)` (the inner hole H); (2) `S S (S S S) S (B S) → S S (S S S S) (B S)` (inside H, so L_H = 2);
+(3) `S S S c → S c (S c)` (a K-step, duplicating H); (4) the outer y fires. So L = 4, but Lemma T's hole is
+U = `y (S (y S) (S (y S)))`, whose reduction has 2 + 2 + 1 = **5 > L**. Nesting k duplications gives L_i ≈ 2^k L_H with
+L ≈ L_H + k + 1. In case (b), C78^len then yields m′ < L_i, which need not be < L, and the minimality contradiction is
+not reached. Possible repairs (not attempted): take each hole at the ancestor of its y-node, so that ρ restricted to its
+descendants has length ≤ L (arguments added later by case 4 must be handled); or state C78^len with the unshared
+measure that Lemma T actually produces, on both sides.
 
-*Weak points* (for the review). The length bookkeeping in (2) is argued from Lemma T's proof, not from its kernel
-statement (`lemmaT` gives `Proj` without lengths); a kernel version needs a length-indexed `Proj`. The step-for-step
-form of L₀ is argued here; the kernel `lemmaL0` is stated for `Steps` without lengths. C78^len is strictly stronger
-than C78; I do not know whether C78 alone implies C77 (the induction needs a decreasing measure).
+*What survives.* C77 ⇒ C78, so C78 is a necessary condition for C77 and a pure-S target (a counterexample to C78
+refutes C77); the localisation to y-headed holes (kernel); cases (a), (c), (d) of the sketch (`proj_noHole`,
+`proj_occ`) and the TF_s(u_j) transfer (an argument of a y-spine is a right child), all checked by the reviewer; and, as
+a **heuristic only**, the picture that y-containing arguments are absorbed by an induction. Whether C77's open core is
+exactly the pure-argument case is **open**. C78 is also the natural statement behind R74's observations that every
+H_s violation in the `X y` hunt had X building τ_s alone and that generic (inert) arguments never build τ_s.
 
-### 5.3 C78 for every argument tuple of M values outside {4, 7} [checked in Python, 2 checkers; the class argument paper, R75, not reviewed]
+*Weak points.* The main one is the *Gap* above. Beyond it: `lemmaT` gives `Proj` without lengths, so any repaired
+converse needs a length-indexed `Proj` in the kernel. The step-for-step form of L₀ is true and is read off the kernel
+proof (`lemmaL0` is stated with `Steps`, but each step maps to exactly one `StepY`, `stepY_of_step` /
+`step_of_stepY`; checked by the reviewer). C78^len is strictly stronger than C78; whether C78 (or any length form)
+implies C77 is open.
+
+### 5.3 C78 for every argument tuple (k ≤ 4) of M values in {2, 6, 9, 10, 11} (value 0, the term S, excluded) [checked in Python, 2 checkers + reviewer; the class argument paper, R75, reviewed once]
 
 **The ideal.** On the eight pure M values {0, 2, 4, 6, 7, 9, 10, 11} the CertAut table has M(4, ·) = M(7, ·) = 4 and
 M(·, 4), M(·, 7) ∈ {4, 7} (`mv.py`): **{4, 7} is an upward ideal** — a pure term with a subterm of value 4 or 7 has value
@@ -431,6 +482,9 @@ soundness), and no reduct shows τ_s unapplied.
 **Result.** All eight sides, k = 1, 2, 3, 4, every m⃗ ∈ {2, 6, 9, 10, 11}^k (value 0 is the single term S, covered in
 §5.4): **6,240 / 6,240 certificates close at L = 6, K = 1 and pass the checker** (k ≤ 3: 1,240, up to 1,129
 transitions, `uni.jsonl`, `uni_check.txt`; k = 4: 5,000, up to 2,639 transitions, `uni4.jsonl`, `uni4_check.txt`). All are **vacuous**: τ_s has no run state, i.e. τ_s does not even occur, applied or not.
+The reviewer's own checker (`myu.py`) accepts all 6,240. **Not covered**: tuples that mix S (value 0) with V₀ values —
+an infinite class (e.g. τ' S p with M(p) = 9) that neither the uniform certificates (V₀ ∖ {0} only) nor §5.4 (beyond 9
+leaves) cover.
 
 **Controls** [checked in Python]. (i) Negative: for each of the eight sides the start term `S z (S A_s) B_s` (z an
 abstract value-9 leaf), which reduces to z B_s τ_s, completes and **fails** (A) in 8 / 8 (`ctl542.py`). (ii) Semantic,
@@ -439,12 +493,12 @@ terms each, 132,673 reducts): the root is a run state of every reduct and τ_s i
 32 certificates × 12 concrete argument pairs ≤ 8 leaves, 145,693 reducts: same (`ctl2.py`). (iv) Semantic, k = 3, 4:
 24 random certificates × 6 random concrete tuples ≤ 7 leaves, 75,439 reducts: same (`ctl5.py`).
 
-**Consequence** [paper, R75, not reviewed]: C78, hence (by L₀ and non-nesting) C77's statement for the y-headed term
+**Consequence** [paper, R75, reviewed once]: C78, hence (by L₀ and non-nesting) C77's statement for the y-headed term
 y p⃗, holds at all eight sides for **every** pure argument tuple of length ≤ 4 with values in V₀ ∖ {0} = {2, 6, 9, 10, 11} — the first proof of
 C77 on an infinite class of y-headed terms with y-free arguments (the open core; such terms violate (N)). It is a thin
 class; the content of C78 is in values 4 and 7.
 
-### 5.4 C78 for every pure-argument y-headed term with ≤ 9 leaves, except 24 P2 items [checked in Python, 2 checkers]
+### 5.4 C78 for every pure-argument y-headed term with ≤ 9 leaves, except 24 P2 items [checked in Python, 2 checkers + reviewer]
 
 `w542.py` (lefford, run F): for every y-headed term y p₁ … p_k with pure p's and N leaves (N = 2 … 9, every shape,
 k = 1 … N − 1) and every side, a one-sided certificate for the pure start term τ' p⃗ by the same completion with concrete
@@ -481,18 +535,20 @@ the second rescue ((5,3), (3,3), (7,3), (5,4), 100 s, 600,000 transitions) nor a
 144 runs, 0 certificates; `lefford_out/r3/`, `rescue3.jsonl`), nor further seeds 11–13 and 21–25 on
 `y S (S (S S) S) S` / P2 side 1 locally (`hard3.txt`); TF holds for their arguments
 (BFS, 5,000 terms); **bounded check** [measured, capped]: BFS of all one-step reducts of τ' p⃗ (≤ 150 leaves) explored
-219,156–309,152 terms per item (cap 100,000 reached mid-level; `openbfs_a.jsonl`, `openbfs_b.jsonl`) and 710,562–1,040,602
-on 11 of them (cap 300,000–600,000; `openbfs_c.jsonl`, `openbfs_big.jsonl`): **τ_s never occurs, applied or not**. One of
+219,156–309,152 terms per item (cap 100,000 reached mid-level; `openbfs_a.jsonl`, `openbfs_b.jsonl`) and, on 11 of them
+with caps 300,000–600,000, 710,562–1,040,602 on 10 (`openbfs_big.jsonl`) and 308,109 on `y S (S (S (S S)) S) S S` at
+P2 side 2 (`openbfs_c.jsonl`); the reviewer's own BFS reproduces 229,079 / 308,109 terms (depth 17) on the two items it
+reran: **τ_s never occurs, applied or not**. One of
 them, `y S (S (S S) S) S` at P2 side 1, did get a certificate once, at (L, K) = (5, 3) with 115,826 transitions, accepted
 by `check542.py` (`hard1.txt`, a run with a random hash seed); 16 later runs of the same strategy (R2, R3's six seeds, seeds 11–13 and 21–25) did not close
 it, and the automaton was not saved, so it is counted as open.
 
-### 5.4b Designed arguments built from the pieces of τ_s [checked in Python, 2 checkers]
+### 5.4b Designed arguments built from the pieces of τ_s [checked in Python, 2 checkers]; the choice of arguments is a design heuristic
 
 `pieces542.py`: per side, the pieces {S, A_s, B_s, S A_s, S B_s} ∪ {X, Y, S X : S X Y ∈ Pre\*(τ_s)} (5–12 pieces); the
 arguments are a piece, a piece applied to a piece, or `S a b` with pieces a, b (k = 1), and every pair of pieces
-(k = 2). These are the arguments a counterexample to C78 would be made of (§5.5): they carry the halves of the
-Π(τ_s)-redexes literally.
+(k = 2). As a **design heuristic, not a reduction**, these are the arguments a counterexample to C78 would plausibly be
+made of (§5.5): they carry the halves of the Π(τ_s)-redexes literally.
 
 | side set | items | certified (C78 holds) | argument builds τ_s itself (TF fails; C78 does not apply) | open | violation |
 |---|---|---|---|---|---|
@@ -504,9 +560,10 @@ Per side 30–520 items (P2 side 1 has the fewest pieces). Strategies: (12, 1) c
 up to 18,485 transitions. The 38 TF failures are arguments such as `S X Y` itself or `S (S X) Y`-shaped applications
 that reduce to τ_s on their own. **One** certificate (P2 side 1, arguments `S`, `S (S S) S`) gives τ_s a run state
 (τ_s is accepted by some state, never in argument position): non-vacuous at the automaton level, but a BFS of 23,936
-reducts of τ' S (S (S S) S) finds no occurrence of τ_s at all [measured, capped]. Semantic control (`ctl4.py`, 300
-random certified items regenerated, BFS ≤ 600 reducts each, 85,522 reducts): the root is a run state of every reduct,
-τ_s never unapplied. **So even arguments that literally carry `S A_s`, B_s, `S X`, Y never make τ' build τ_s.**
+reducts of τ' S (S (S S) S) finds no occurrence of τ_s at all [measured, capped]. Semantic control (`ctl4.py`; the
+only artefact, `ctl4.out`, records 200 random certified items regenerated, BFS ≤ 600 reducts each, 55,827 reducts;
+`ctl4.py` was edited after that run): the root is a run state of every reduct, τ_s never unapplied. **So in these tests,
+even arguments that literally carry `S A_s`, B_s, `S X`, Y never make τ' build τ_s.**
 
 ### 5.5 What C78 needs, and C78's status
 
@@ -524,13 +581,16 @@ random certified items regenerated, BFS ≤ 600 reducts each, 85,522 reducts): t
   `gen1.py`, `gen2.py`) z receives at most 3 arguments in head position, and **no term of any of the eight graphs
   contains `S A_s` or any `S X` with `S X Y ∈ Pre*(τ_s)`**, while the third component does occur (B_s, or some Y, is a
   subterm of the filler's material at P1–P3 side 1) [checked in Python, exhaustive: the graphs are finite, 27–846
-  terms]. So the `S X` half of every Π(τ_s)-redex must come from the arguments: a counterexample needs p to *carry*
-  or build `S X` and get it placed as the second argument of a 3-argument S-spine whose third argument is Y, without
-  p ever doing so alone. The designed piece search (§5.4b) tries exactly this.
+  terms]. So the `S X` half of a Π(τ_s)-redex **cannot come from τ' alone** (with inert arguments τ' never builds it).
+  *Inferred, not shown*: with real p, p interacts with A and B, so `S X` could be assembled from pieces of both. As a
+  heuristic, a counterexample needs p to *carry* or help build `S X` and get it placed as the second argument of a
+  3-argument S-spine whose third argument is Y, without p ever doing so alone. The designed piece search (§5.4b) tries
+  exactly this.
 * **Status.** C78 [conjecture]: proved for the V₀ classes (k ≤ 4) and for all pure-argument y-headed terms ≤ 9
   leaves except 24 P2 items [checked in Python, 2 checkers]; no counterexample; τ_s never even occurs in the bounded
   searches on the 24. C78^len: no separate evidence (the certificates prove the
-  length-free form; on certified items the length condition is vacuous since τ_s never occurs).
+  length-free form; on certified items the length condition is vacuous since τ_s never occurs); and after review M1,
+  C78^len is not known to imply C77 either.
 
 ---
 
@@ -547,7 +607,9 @@ Ranked by (expected progress on the bottleneck set) × (certainty).
 2. **Kernel: the V₀ ideal and the uniform C78 certificates (small).** `{4, 7}` ideal as one `decide +kernel` over
    `CertAut.M`; a uniform one-sided soundness lemma (abstract leaf states with the M sub-automaton: every pure term of
    value v runs into the leaf) — a small extension of `TwinPStar.not_joinable_of_oneOK`'s soundness; pin a few of the
-   6,240 certificates. Then Proposition R in Lean needs a length-indexed `Proj` / L₀ (medium).
+   6,240 certificates. Proposition R's converse first needs a repaired measure (review M1, §5.2 *Gap*: holes taken
+   at the ancestor of their y-node, or C78^len with Lemma T's unshared measure); only then a length-indexed `Proj` / L₀
+   in Lean (medium).
 3. **C73^{2NTF} (compute + kernel, medium).** A uniform PP family for the C74 context family and its wrappers; and a
    generated census of 2NTF contexts (R74's records to N = 13 contain none, §3.2; 2NTF needs contexts that carry or
    build both sides, so generate them from the sides: wrappers of `S (S (S τ¹) (S τ²)) y`, `S τ¹ τ² y` and contexts
@@ -566,8 +628,9 @@ Ranked by (expected progress on the bottleneck set) × (certainty).
 on an H-rejected y-active context is capped, R74 §1.4 — they cannot find what they look for).
 
 **Honest assessment.** The one-hole layer is now in good shape: two kernel-sound routes, one of them (A\*) reducing the
-remaining open content to a pure-S statement about twin sides applied to pure material (C78), which is clean, plausible
-and checkable per instance. But the whole twin layer is conditional on two classification statements — C44′ (deep
+remaining open content, C77, implies a pure-S statement about twin sides applied to pure material (C78), which is
+clean, plausible and certifiable per instance when a certificate is found; whether C78 also suffices is open (§5.2
+*Gap*). But the whole twin layer is conditional on two classification statements — C44′ (deep
 equality is twin-generated) and TT (twin sides have the shapes the lemmas need) — and neither has a proof idea. A
 decision of RTA #97 is not in sight; a theorem "RTA #97 is decidable iff C44′, given TT, C77, C73^{2NTF} and MH" is the
 realistic target of this line. **RTA #97 open.**
@@ -585,7 +648,8 @@ realistic target of this line. **RTA #97 open.**
 * `gen2.py` — Π-pieces in the generic graphs (§5.5); `ntf2.py` — 2NTF count over R74's hunt records (§3.2);
   `tt_T.py`, `tt_T8.txt`, `tt_UV8.txt`, `tt_TUV9.txt`, `tt_TUV11.txt`, `tt_TUV12.txt`, `tt_TUV12b.txt` — TT facts on
   T / U / V (§3.3).
-* `w542.py` — run F (pure-argument y-headed terms, per-instance certificates; automata not saved; the completion's
+* `w542.py` — run F (pure-argument y-headed terms, per-instance certificates; its docstring lists stale strategies
+  (6,1), (8,1), (6,2), 20 s — the code and §5.4 use (12,1), (6,1), (16,1), (8,2), 15 s; automata not saved; the completion's
   outcome depends on Python's set-iteration order, i.e. on `PYTHONHASHSEED`, so a regeneration with the recorded
   (L, K) gives *a* certificate on easy items but may fail to close on hard ones — the third rescue saves any automaton it finds,
   `lefford_out/r3/cert_*.json`; it found none); `r542.py`, `r542p.py` — rescue passes (local / pooled); `ftab.py` — the
@@ -616,13 +680,20 @@ rescue `r542p.py`), run R2 (`run4.sh`: second rescue of the 24 items left, deepe
 3 processes = 78 GB), run R3 (`run5.sh`: 24 items × 6 hash seeds, `r542one.py` via `xargs -P 24`; **process slip**:
 each task is a `timeout 200` wrapper plus its python, both under the 2.9 GB `ulimit`, so the nominal cap sum was
 148 GB > 80 GB (wrappers ≈ 1 MB each, real worst case < 72 GB); not stopped, because the task PIDs were not recorded
-and may not be killed from a process listing; bounded by the 200 s / 2,400 s timeouts). Each of F, F2, R: 22 workers + pool parent + `timeout` + launching shell, `ulimit -v 3 GB` on every process
-(25 × 3 = 75 GB ≤ 80 GB), never two runs at once; launched with `ssh -n` and `setsid nohup … &`; PIDs written to
-`out/*.pid` and killed only by those PIDs (`lefford_timeline.txt`). Slip: the first launching ssh stayed attached
-(the remote command continued after the background `&`); it was stopped locally, the remote run unaffected; later
-launches used a subshell. Outputs copied to `lefford_out/`; `~/ccp/s542` deleted at the end (§7, cleanliness).
+and may not be killed from a process listing — the lesson of R74 m4 ("record PIDs of children too") recurred;
+`run5.sh`'s header still claims "27 × 2.9 = 78 GB"; bounded by the 200 s / 2,400 s timeouts). Each of F, F2, R: 22 workers + pool parent + `timeout` + launching shell, `ulimit -v 3 GB` on every process
+(25 × 3 = 75 GB ≤ 80 GB); never two runs at once was intended, but **is not evidenced for F → F2**: the timeline
+records run F's N = 9 pool continuing at 20:50:56, F2 (75 GB nominal) launched at 21:02:58 with no N = 9 end time, and
+the local `f9.jsonl` copy is stamped 21:03:03, so two ~72–75 GB runs may have overlapped. Launched with `ssh -n` and
+`setsid nohup … &`; PIDs written to `out/*.pid` and killed only by those PIDs (`lefford_timeline.txt`), but the
+`out/*.pid` and `*.done` files were **not copied back** to `lefford_out/`, so the PID discipline cannot be audited from
+the artefacts. Slip: the first launching ssh stayed attached (the remote command continued after the background `&`),
+the 4th stage in a row (R72, R73, R74 m4); it was stopped locally, the remote run unaffected; later launches used a
+subshell. Slip: `probes/prototypes/stage540/__pycache__/lib540.cpython-312.pyc` was written during this stage (a
+`PYTHONDONTWRITEBYTECODE` slip while importing `lib540`); untracked, deleted file by file before the review commit. Outputs copied to `lefford_out/`; `~/ccp/s542` deleted at the end (§7, cleanliness).
 
-**Kernel names cited, grep-checked** in `CombinatorCalculusPlayground/` (file of definition): `conv_iff_joinable`
+**Kernel names cited, grep-checked** in `CombinatorCalculusPlayground/` (file of definition; the reviewer grep-checked
+all of them again and read the statement of every theorem the §2 graph leans on): `conv_iff_joinable`
 (Reachability), `stepsDecidable` (Decidability), `AddressAC.decidable_of_AC`, `C45.{certified_iff_Hacc,
 joinable_of_Hacc}`, `TwinEQ.{FreeTwin, twinPair, ss_R56reducible, st_eq}`, `AddressAC.{address_lift, AddrWitness.not_joinable}`, `TwinRoute.certOK_sound`, `TwinOmega.joinable_iff_Hacc_on_nfTwin1`,
 `TwinFinalHit.not_joinable_of_inPStarA_FH`, `TwinInvCerts.c61_false`, `TwinInvSep.sep_of_elim_defer`,
@@ -633,3 +704,66 @@ no_pairOKF_of_pure}`, `TwinPPA.{macc_of_pure, M_row1_row4, mv_sides, not_joinabl
 `TwinLemmaB.{lemmaB, lemmaB_term, h1_iff_pi, lemmaL0, corB1, corB1_nest, uocc_sub_iff, propFStar, tf_of_h1, tf_iff_pi, nn_P1,
 pre_finite, preStar_shape}`, `TwinPropN.{propN, tf_iff_hy, corN1, corN1_P1, corN2_P1, notJoin_of_N, notJoin_rs, c75_rs_P1,
 rs_rejected, nb_rs, lemmaT, propL, propL_sides, condsOK_pairs, propFStar_L}`.
+
+---
+
+## 8. Review corrections (Stage 542)
+
+Adversarial review: **0 blocking, 1 major, 3 minor, 11 nits.** All applied by editing; no new compute beyond the
+reviewer's. Verdict: the synthesis is sound in its kernel citations, the {4, 7} ideal and the certificates are right
+and reproducible; the major finding is that Proposition R's main direction (C78^len ⇒ C77) is not proved. The
+reviewer's independent confirmation:
+
+* **The dependency graph.** Every kernel name of §7 and §1–§4 exists; every [kernel] arrow of §2.2 matches its Lean
+  statement and hypotheses (read for `TwinPP.not_joinable_of_pairOK` — no MV4 and no H-rejection, any number of
+  holes; `TwinPStar.theoremAStar(₂)` / `lemmaPStar` — MV4 on the H side only, `toCtx` homogeneous; `TwinPropN.corN1` /
+  `notJoin_of_N`; `TwinLemmaB.tf_of_h1`, `corB1_nest`, `propFStar`, `h1_iff_pi`, `pre_finite`, `preStar_shape`,
+  `condsOK_pairs`, `lemmaL0`). No arrow is weaker than drawn except Proposition R. "A\* replaces C73 on TF₁ ∨ TF₂" and
+  "2NTF needs C73" are exact; no circularity.
+* **MV4 from the shape and the {4, 7} ideal** recomputed from the Lean `mrows` (`mtab.py`, `ideal.py`): pure values
+  {0, 2, 4, 6, 7, 9, 10, 11}, no application has value 0, **M(S A B) = 4 for every pure A ≠ S**; {4, 7} an upward
+  ideal on pure values; the S-law on all 40³ triples, 0 failures; 377 of 2,674,440 at 15 leaves.
+* **Certificates.** The reviewer's own checker (`myu.py`) accepts **all 6,240 uniform certificates** (τ_s has no run
+  state in any; `mleaf` covers {2, 6, 9, 10, 11}); semantic control, 920 items / 1,324,432 reducts, 0 violations.
+  **440 / 440** run-F and rescue certificates regenerated under other `PYTHONHASHSEED`s pass the same checker; the 5
+  non-vacuous P2 items regenerate and pass.
+* **The 16,440 run-F census reproduced exactly** from the raw files (16,415 cert / 24 open / 1 TF fail; f10 partial
+  12,130 cert, 6 TF fails); the open-item BFS numbers (229,079 and 308,109 terms, depth 17) reproduced; the §5.4b piece
+  counts exact.
+* **TT spot-checks** (own Pre\*): 360 random X with |X| = 10–12, 0 failures; the hardest cap-limited instance finite
+  and `S X Y`-shaped; constructors match `TwinFamilies.lean`; instance counts 23,714 / 58,786 right.
+* **The 2NTF count exact**: 4,035,028 (context, pair) items, 1,551 one-sided, 0 both.
+* **The 8 no-completion instances**: inert BFS (cap 100,000) and H BFS (cap 30,000) find no violation on either side —
+  twin-free on both sides as far as capped searches see, so unresolved in both routes.
+* **Process**: all five launchers capped at the top; `~/ccp/s542` absent and no Stage 542 process on lefford or the
+  laptop; no tracked file modified.
+
+The reviewer's scripts and outputs are kept untracked in `probes/prototypes/stage542/review_r75/` (`r75rev/`:
+`mtab.py`, `sides.py`, `ideal.py`, `myu.py`, `regen.py`, `sem.py`, `openmy.py`, `tt_spot.py`, `tt_spot_lib.py`,
+`tt_hard.py`, `nc8tf.py`, `nonvac.py`).
+
+| finding | fix |
+|---|---|
+| M1 Proposition R's length bookkeeping "L_i ≤ L" is false: Lemma T's case 3 duplicates holes (`proj_step`'s `S` case uses `hc` twice), so a step before the duplication is counted once per copy; concrete instance at P1 side 1, t = `y (S S S (y S))`, L = 4 vs hole reduction 5; so C78^len ⇒ C77 is not proved | Proposition R downgraded: C77 ⇒ C78 [paper, R75, reviewed once]; the converse [paper sketch, R75, gap] with a *Gap* paragraph (mechanism, the counterexample, two possible repairs) and *What survives*; "C77's open core is exactly the pure-argument case" withdrawn; "C78^len via Proposition R" dropped from the title, §0 (Task 2 (a), the second sufficient set), §2.1 (C78 row), §2.2 (arrow now marked "NOT proved; on no route"), §3.5 (C77 stays the member; C78 a necessary consequence and a pure-S target, not a proven replacement); new ⚠ bullet in §4; Weak points name the gap; §5.5 status; §6 next stage 2 (repair the measure first); honest assessment |
+| m1 bottleneck justification: "the one-hole items are per-instance decidable" is false (TF_s / H_s only semi-decided by certificates whose completeness is open; the 8 no-completion instances have no certificate in either route and are twin-free on both sides as far as capped searches see); "PP works on every context tested" contradicts §2.3; the §3.6 table does not single out TT over C77 / MH^A | §0: "per-instance certifiable when a certificate is found (no completeness)", violations r.e., only the per-pair hypotheses decidable; the 8 instances named as the unresolved residual of both routes (with the reviewer's capped searches); Route PP restated with its actual evidence (13 C74 contexts; 74,354 / 76,096 and 17,196 / 18,000, remainder time-capped); bottleneck restated in §0 and §3.5: C44′ stands apart, TT, C77, MH^A, C73^{2NTF} co-equal behind it (TT differs in kind, not likelihood); §2.3 row for the 8 instances |
+| m2 Task 2 wording: §5.3 title "outside {4, 7}" includes value 0 (S), whose mixed tuples are an uncovered infinite class; §5.5 "the `S X` half must come from the arguments" inferred from inert-argument graphs only; §5.4b "the arguments a counterexample would be made of" a heuristic | §5.3 title "{2, 6, 9, 10, 11} (value 0, the term S, excluded)", and a "Not covered" sentence (tuples mixing S with V₀, e.g. τ' S p with M(p) = 9); §5.5 "cannot come from τ' alone", labelled inferred, with p ↔ A, B interaction named, the rest "as a heuristic"; §5.4b "design heuristic, not a reduction" (also in the heading) |
+| m3 process: run R3 nominal cap sum 148 GB > 80 GB and task PIDs unrecorded (repeat of R74 m4), `run5.sh` header still says 78 GB; attached first launching ssh (4th stage in a row); one laptop smoke test without memguard; F N = 9 pool completion before F2 launch not evidenced (`f9.jsonl` copied 5 s after F2's launch); `out/*.pid` / `*.done` not copied back; `stage540/__pycache__/lib540.cpython-312.pyc` written during this stage | §7 compute log: the R74 m4 recurrence and the stale `run5.sh` header added to the R3 slip; "never two runs at once" now "intended, not evidenced for F → F2" with the timestamps; `.pid` / `.done` not copied back; attached ssh named as the 4th stage in a row; the `__pycache__` slip recorded (untracked; deleted file by file before this commit); the memguard-less smoke test was already disclosed |
+| nit a `ctl4`: report said 300 items / 85,522 reducts; the only artefact `ctl4.out` says 200 / 55,827, and `ctl4.py` was edited afterwards | §5.4b quotes the artefact (200 items, 55,827 reducts) and notes the later edit |
+| nit b "710,562–1,040,602 on 11 of them": one of the 11 explored 308,109 | §5.4: range for 10, 308,109 for `y S (S (S (S S)) S) S S` at P2 side 2; reviewer's reproduction recorded |
+| nit c §2.2 non-nesting for T / U / V "bounded to 11 leaves of X, R70" stale | §2.2: X up to 12 leaves (R70 to 11, this stage to 12) |
+| nit d rows 6, 7, 11 constantly 4 only on pure columns | §3.3: "on pure values (not on all 40 columns)" |
+| nit e largest proper subterms of τ¹ / τ² in the wrong order | §3.3: max(5, n + 2) in τ¹, n + 5 in τ² (n the leaf count of X) |
+| nit f "C78^len ⇒ C78 (take the shortest violation)": the root case is outside C78^len and is excluded by (ii) | §5.2: root case excluded by (ii) (τ' p⃗ has an S-spine with ≥ 3 arguments, Pre\*(τ_s) ⊆ `S X Y`); "shortest" dropped |
+| nit g `w542.py` docstring lists stale strategies | §7: the stale docstring noted next to the strategies actually used (the file is untracked prototype code; left as is) |
+| nit h "2NTF is rare" unsupported (known 2NTF family starts at ≥ 24 leaves) | §3.2: "none found at ≤ 13 leaves", the exact capped count 4,035,028 / 1,551 one-sided / 0 both, and the ≥ 24-leaf remark; §0 the same count |
+| nit i `ss_R56reducible` is for `NfTwin1`, not `FreeTwin` in general | §3.3 reworded |
+| nit j poolguard's SIGTERM handler crashes (`RuntimeError: reentrant call inside <stderr>`, a `print` in the handler; `f10.err`) — a bug in the tracked `probes/poolguard.py` | Recorded here for a ticket; not fixed in this docs-only stage (harmless here: 0 processes left) |
+| nit k §2.2 "MH (homogeneous) ⇐ C76": the multi-hole use needs C76 in multi-hole form; C77 supplies it via `corB1_nest` | §2.2: "C76 (multi-hole form) / C77", with the `corB1_nest` note |
+
+Status after review: no joinable pair. **Synthesis graph** [as labelled, reviewed once]: every kernel arrow as
+drawn. **Proposition R**: C77 ⇒ C78 [paper, R75, reviewed once]; the converse C78^len ⇒ C77 [paper sketch, R75, gap:
+Lemma T case 3 duplicates holes]. **The {4, 7}-ideal class**: C78 for every argument tuple (k ≤ 4) with M values in
+{2, 6, 9, 10, 11} [checked in Python, 2 checkers + reviewer]; per-instance C78 for every pure-argument y-headed term
+≤ 9 leaves except 24 P2 items [checked in Python, 2 checkers; 440 / 440 regenerated certificates pass the reviewer's
+checker]. **C78, C79 (TT)** [conjecture]. Bottleneck: C44′ apart; TT, C77, MH^A, C73^{2NTF} co-equal. C73, C76, C77
+open in general; the 8 no-completion instances unresolved in both routes. **RTA #97 open.**
