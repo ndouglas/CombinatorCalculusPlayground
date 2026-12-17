@@ -11813,3 +11813,32 @@ separation stands; `stage425_pairs16w40_4m.out`).
   SIGTERM handler bug recorded for a ticket. Lefford and laptop clean.
 - Next: TT census beyond T / U / V; kernel {4, 7} ideal and uniform certificates; C73^{2NTF}; C78 for value-4
   arguments (the 24 P2 items); repair Proposition R's measure. No joinable pair; RTA #97 open. Notes §135.
+
+## 2026-12-16 — Stage 543 (docs, R76): twin-pair census to 20 leaves; TT on the schemas Θ, Ω_k, K; the shape half of TT a theorem; C78^len false, a parallel-step / head-step repair (C81)
+
+- Report `docs/rta97-r76-recon-2026-12-16.md`; code and outputs `probes/prototypes/stage543/` (untracked); lefford
+  `~/ccp/s543` (C++ census, hard `ulimit -v` per process), laptop under `memguard.sh`. Nothing new in Lean.
+- **Census** [checked in Python, capped by the 4.6 % normalisation blind spot, reproduced by the reviewer]: all
+  28,436,824 normal pure terms ≤ 20 leaves (`census543.cpp`; 1,312,156 not normalised within the caps); R57's 1,244
+  arity-1 pairs reproduced; 3,348 twin pairs, **66 irreducible** (8 new at 20 leaves, all Θ), all in Θ ∪ Ω_k ∪ K and
+  all satisfying TT; 1,690 of 3,282 reducible pairs fail TT. Reviewer's completeness control: the 66 are exactly the
+  Θ / Ω_k / K members with both sides ≤ 20. At 20 leaves only Θ members fit, so that layer is weak evidence for C80.
+- **Theorems** [paper, R76, reviewed once; table facts checked in Python]: Theorem SH (every pair C44′ can produce has
+  both sides `S A B`, A ≠ S, hence MV4; right-child argument + two BEKW-table facts, re-derived by the reviewer from
+  `HnfAut.lean`); Lemma PS, Corollary PS ((ii) fails iff some b has b A ⟶\* B; so (ii) is decidable per pair),
+  Lemma RS, Proposition RS (A ∉ RS⁺(B) is sufficient for (ii), not equivalent); Theorem TT-schema (TT on every member
+  of Θ, Ω_k, K; ≈ 4.15 M bounded instances, 0 failures). TT's open content: NN, (i), (ii) outside the schemas.
+- **Conjectures**: C80 (schema coverage = C55 + K; C80 ⇒ TT); C81 (head-step, parallel-step C78); Claim P (Lemma T's
+  hole reductions within L parallel steps). C81 ⇒ C78; C81 ∧ Claim P ⇒ C77 [paper sketch, R76, reviewed once: sound
+  given Claim P]. C81's only evidence: the 19 distinct Pre\*(τ_s) arguments (11 non-trivial), where μ = m\* − 1 is
+  automatic. **C78^len refuted**: every p ∈ Pre\*(τ_s) ∖ {τ_s}, 11 at P1–P4 (one at m = 2).
+- **MH^A**: C44′ as stated does not exclude crossed fillings (`S a b` / `S b a`); needs a per-hole mark. The only
+  instance is trivially separated; the non-normalising version [paper, unargued].
+- Review (0 blocking, 0 major, 4 minor, 11 nits; all applied, report §7). Reviewer's scripts and outputs in
+  `probes/prototypes/stage543/review_r76/` (untracked).
+- Process (m4): the C1 launch backgrounded the whole `&&` list (root cause the brief's launch-form template, now
+  fixed): ≈ 3 min uncapped subshell, attached ssh (5th stage), `launch.pid` in `$HOME`; one uncapped < 1 s smoke run;
+  dash's `ulimit -v` sets the hard limit (children ran under the inherited 1 GB); `val12.py` and `fam543 kappa 17`
+  stopped; a `__pycache__` slip (deleted file by file). Lefford and laptop clean.
+- Next: kernel SH and RS, then TT-schema in the kernel; C80 at 21–22 leaves; Claim P (length-indexed parallel
+  `Proj`); C81 evidence beyond Pre\*(τ_s); MH^A with per-hole marks. No joinable pair; RTA #97 open. Notes §136.
