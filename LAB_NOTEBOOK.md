@@ -11926,3 +11926,36 @@ separation stands; `stage425_pairs16w40_4m.out`).
   `lemmaOmega`, `lemmaRT` from `omega_eq`. κ instances only.
 - Lean friction: none beyond small elaboration fixes. Process: laptop only, memguard, one heavy job at a time.
   Notes §139.
+
+## 2026-12-17 — Stage 547 (docs, R78): C82 false on an infinite family of TT sides (C77 / C78 / C83 in every-TT-side form); the failure reaches H-rejected twin-free contexts; Lemma X, the anchor theorem, Theorem RS; the V₀ class for every k
+
+- Report `docs/rta97-r78-recon-2026-12-16.md`; Lean prototype `probes/prototypes/stage547/lean/NotC82.lean` (compiled
+  with `lake env lean` against main = 5bed5c5, not in the tree); code and outputs `probes/prototypes/stage547/`
+  (untracked); lefford `~/ccp/s547` (deleted after), laptop under `memguard.sh`.
+- **C82 refuted** [Lean prototype + checked in Python, reproduced by the reviewer]: at side 1 of every
+  Θ(S (S (S S) Y), Y) (Y normal K-free; TT by `tt_theta`), p = B_s is normal and never shows τ_s, but
+  τ′ B_s ⟶³ A B_s (S B_s τ_s (Y B_s)) — the filler's B carries `S A_s` at an argument position. `theta_family`:
+  `TT ∧ ¬ C82At ∧ ¬ C77At`. Also Ω₀(S (S (S S)) S, S) side 1 (Python). Found as the only 2 violations in Task 2.
+- **Scope** (review m2): C82 / C83 refuted as stated (every TT side); C77 / C78 refuted only in their every-TT-side
+  form — the registered P1–P4 forms stay open. The kernel's `c77At_of_TT` stands but is vacuous on the family.
+- **The failure reaches the A\* route** (review m1): at Θ(S (S (S S) S), S) side 1, 13 H-rejected, non-(N) contexts
+  ≤ 6 tokens with ¬H₁, smallest `S S S y B_s` (TF₁ ∧ TF₂ exact, 5-step R_y path to τ¹). Theorem A\* through side 1
+  unavailable there; C75 / C76 carried to schema members false at side 1; non-joinability rests on H₂ alone [open;
+  capped searches: no H₂ violation in 100k reducts, no common reduct in 384k / 282k].
+- **(δ)** (`S A_s` an argument-position subterm of τ′) at 3 of 284 sides, (δ′) at the same 3; **C86** [conjecture]: C82
+  at (δ)-free sides (281 sides, 0 failures, depth-capped); its rationale [heuristic] (review n1). The third (δ) side
+  resists: 1,056 capped items, 0 hits, plus a hand reason (review n3).
+- **Lemma X, Theorem C, Corollary C1, Lemma LM, Theorem RS, Corollary RS1** [paper, R78, reviewed once]: τ′-material is
+  never a third component; every created node is anchored on a p-node line; right-spine occurrences settled outside
+  Pre\*(PT(τ_s)). **C85** [conjecture] (right-spine slice of C83).
+- **V₀ class for every k** [checked in Python]: uniform certificates for τ′ W\* at 8 P1–P4 + 200 census sides; only
+  35 saved (172 checked in the lefford worker and not kept; review m3), 3 more rebuilt by the reviewer; the third (δ)
+  side was "not closed" only by lefford's 300 s limit (124 s locally).
+- Task 2: 4,912,161 census-side items, 2 violations; Task 3: C83's 285 items all capped. Numbers recounted by the
+  reviewer.
+- Review (0 blocking, 0 major, 3 minor, 4 nits; all applied, report §6). Reviewer's scripts and outputs in
+  `probes/prototypes/stage547/review_r78/` (untracked).
+- Process: lefford runs R–R5, caps written before launch, kills by recorded PID; `lib545.targ_set` store leak found and
+  fixed; one single-process local batch stopped by TaskStop. Lefford and laptop clean.
+- Next: port `NotC82.lean`; H₂ for the Θ family; port Lemma X / Theorem C / Theorem RS; tagged certificates; save
+  worker certificates. No joinable pair; RTA #97 open. Notes §140.
