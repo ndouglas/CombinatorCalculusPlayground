@@ -11789,3 +11789,27 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - C75 in literal form on right-spine contexts: `c75_rs_P1`–`P4` [kernel] (review n5).
 - Reviewed once (0 blocking, 0 major, 2 minor, 4 nits; all applied: witness cap not a count (n1), created-once
   shapes and a [checked in Python] label in the emitted docstrings (n2), nits). No joinable pair; RTA #97 open. Notes §134.
+
+## 2026-12-16 — Stage 542 (docs, R75): synthesis after Stages 530–541; Proposition R (C77 ⇒ C78; converse a sketch with a gap); C78 on the {4, 7}-ideal class and on pure-argument y-headed terms ≤ 9 leaves
+
+- Report `docs/rta97-r75-synthesis-2026-12-16.md`; code and outputs `probes/prototypes/stage542/` (untracked);
+  lefford `~/ccp/s542` (poolguard, hard `ulimit -v` per process), laptop under `memguard.sh`. Nothing new in Lean.
+- **Synthesis** [as labelled, reviewed once]: the reduction as a dependency graph; every kernel arrow checked by the
+  reviewer against its Lean statement. The one-hole residual splits along twin-freeness: route A\* needs C77 on
+  TF₁ ∨ TF₂, route PP C73^{2NTF} on 2NTF contexts (0 of 4,035,028 capped (context, pair) items at ≤ 13 leaves are 2NTF;
+  1,551 one-sided). Bottleneck: C44′ apart; TT (= C79, twin-side typing) [conjecture], C77, MH^A, C73^{2NTF} co-equal
+  behind it. The 8 no-completion instances: unresolved in both routes (twin-free on both sides, capped).
+- **Proposition R**: C77 ⇒ C78 (pure-S "no cross-generation") [paper, R75, reviewed once]; the converse
+  C78^len ⇒ C77 is **not proved** [paper sketch, R75, gap] — Lemma T's case 3 duplicates holes; counterexample to the
+  length step at P1 side 1, `y (S S S (y S))` (4-step violation vs 5-step hole reduction) (review M1).
+- **C78 evidence** [checked in Python, 2 checkers + reviewer]: {4, 7} is an upward ideal of the pure M algebra;
+  6,240 uniform certificates (k ≤ 4, values {2, 6, 9, 10, 11}); run F 16,415 / 16,440 pure-argument y-headed items
+  ≤ 9 leaves certified, 24 P2 items open, 1 TF failure; 1,392 piece-argument certificates. All but 6 of 24,047 vacuous.
+- Review (0 blocking, 1 major, 3 minor, 11 nits; all applied, report §8). Reviewer's scripts and outputs in
+  `probes/prototypes/stage542/review_r75/` (untracked); 440 / 440 regenerated certificates pass its checker; census
+  reproduced exactly.
+- Process (m3): run R3 nominal caps 148 GB > 80 GB with task PIDs unrecorded (R74 m4 again); attached first ssh (4th
+  stage); F → F2 overlap unevidenced; `.pid` / `.done` not copied back; a stray `__pycache__` (deleted). poolguard
+  SIGTERM handler bug recorded for a ticket. Lefford and laptop clean.
+- Next: TT census beyond T / U / V; kernel {4, 7} ideal and uniform certificates; C73^{2NTF}; C78 for value-4
+  arguments (the 24 P2 items); repair Proposition R's measure. No joinable pair; RTA #97 open. Notes §135.
