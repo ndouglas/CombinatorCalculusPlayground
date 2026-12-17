@@ -12095,3 +12095,34 @@ separation stands; `stage425_pairs16w40_4m.out`).
   (within 80 only as GiB); extalg 62.5 GB. Light laptop breaches disclosed. `~/ccp/s551` removed; machines clean.
 - Next: C92 (T∞ term or proof); C88 via (nest, comb height); pin C91 by a rank certificate; pin `Nest.lean` with
   `infinite_ppath`. No joinable pair; RTA #97 open. Notes §144.
+
+## 2026-12-17 — Stage 552 (docs, R82): C92 proved (no closed S-term has INF T∞; Lean prototype, no hypotheses); last-argument lemma, sharpened comb lemma; C88 for closed operators: α/β dichotomy, α-only escapes impossible, C93
+
+- Report `docs/rta97-r82-c92-2026-12-17.md`; Lean prototype `probes/prototypes/stage552/lean/C92.lean` (compiled with
+  `lake env lean` against main = c53723f, not in the tree); code and outputs `probes/prototypes/stage552/` (untracked);
+  laptop under `memguard.sh`; lefford for the 15–18-leaf (p,P)-depth census.
+- **C92** [Lean prototype `C92P.no_Tinf`, no hypotheses, axioms [propext, Quot.sound], reviewed once; to be pinned with
+  the reviewer's controls]: every `TinfClass` (closed terms each head-reducing to S p q with p, q again in the class; a
+  gfp condition, no finiteness clause) is empty. Size descent via Div, the last-argument lemma (Lemma L: a T∞ last
+  argument on N's head path is a bare child of N's hnf), the sharpened comb lemma (w = Bᵏ(S P) literally) and the
+  last-argument chain [Lean prototype]. Corollary: finite complete T∞ depth (reviewer's `finite_depth`) [Lean
+  prototype]. R81 Theorem 3 vacuous; closed-T∞ escape route closed. Pinning needs the routine `Ctx` ↔ K-free
+  `Term` / `HeadSteps` bridge via `headSteps_of_hnf` (review n1).
+- Reviewer controls (`review_r82/r82rev/C92_copy.lean`): `gfp_is_class`, `finite_depth`, `champ_TD5` (R81's 16-leaf
+  champion reaches T∞ depth 5), `XClass_inhabited` (Ω-like rule inhabits the shape: emptiness comes from S); paper =
+  Lean step for step.
+- Census: (p,P)-depth never 3 to 17 leaves [measured, lefford; 18 stopped]; literal-P comb check is corroboration
+  only (review n4). Lemma L st-23 variant: 12,510 pairs ≤ 12 leaves, 0 violations [checked in Python]; reviewer
+  reproduced the census to 14 leaves and the 12,510 pairs.
+- **C88, closed operators**: Proposition 4 (α/β dichotomy) and Proposition 5 (α-only escapes impossible: every escape
+  reaches a β-node along some α-path) [paper, R82, reviewed once]. Review m1: the potential's decrease along α-nodes is
+  established only for α-only subtrees as a whole; for mixed α/β trees it is [conjecture] (Lemma C's induction breaks
+  at a β child). Div does transfer to 𝓔, so Lemma L applies at α-nodes with children in 𝓔. **C93** (C88 for closed
+  operators Z a) [conjecture]; C88 ⇒ C93.
+- Review (0 blocking, 0 major, 1 minor, 5 nits; all applied, report §6). Reviewer's scripts and outputs in
+  `probes/prototypes/stage552/review_r82/` (untracked).
+- Process (review n5): lefford cap 34 × 2,250,000 KiB = 76.5 M ≤ 78.125 M KiB (compliant); launch-form deviations and
+  one unguarded 0.6 s Lean run disclosed; the 18-leaf python PID was taken from timeout's child list, not recorded at
+  launch; **poolguard SIGTERM teardown hang = tooling defect, to ticket**. `~/ccp/s552` removed; machines clean.
+- Next: pin C92 with the reviewer's controls; C93 (a per-node potential through β children); C88 for min-hold
+  operators. No joinable pair; RTA #97 open. Notes §145.
