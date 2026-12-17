@@ -11870,3 +11870,38 @@ separation stands; `stage425_pairs16w40_4m.out`).
   Everything else compiled on the first attempt.
 - Process: laptop only, memguard; one small `lake env lean` (≈ 1 s, 4 GB cap) of the new file was run while the
   final pytest was going (a breach of "one heavy job at a time", though light). Notes §137.
+
+## 2026-12-17 — Stage 545 (docs, R77): Claim P proved (Lean prototype); C81 false; C82y ∧ Claim P ⇒ C77 at every TT side; C83; the census to 21 leaves, Lemmas RB / RT, the offset law C84
+
+- Report `docs/rta97-r77-recon-2026-12-16.md`; Lean prototype `probes/prototypes/stage545/lean/ClaimP.lean` (compiled
+  with `lake env lean` against main = d99a2f5, not in the tree); code and outputs `probes/prototypes/stage545/`
+  (untracked); lefford `~/ccp/s545` (C++ census, `ulimit -v` per process), laptop under `memguard.sh`.
+- **Claim P** [Lean prototype, reviewed once; to be pinned]: `claimP` — L disjoint parallel R_y steps from t give an
+  S-reduct v° with every hole reduced by a complete fired reduction (`CRed`: head y-step fired, every argument
+  consumed) of L parallel steps; the kernel's `proj_step` with holes run in lockstep (`dparN_app`).
+- **C81 refuted** [Lean prototype + checked in Python, reproduced by the reviewer]: at P1 side 2 one parallel step
+  contracts the head redex and finishes an argument's reduction to τ_s (`c81_counterexample`); 715 / 2,470 Pre\*-built
+  k = 2 tuples fail.
+- **C82** [conjecture] (C81 for argument-consuming reductions). **C82y ∧ Claim P ⇒ C77** at every side of every TT
+  pair, hence on every Θ / Ω_k / K member [Lean prototype, reviewed once; to be pinned]. `C82y` allows arguments with
+  the second inert atom `c false` — stronger than pure C82 (review m1); pure C82 ⇒ C77 on {S, y}-terms is a paper
+  restriction step [paper, R77, reviewed once], a Stage 546 kernel item. C82 ⇒ C78 [paper, R77, reviewed once].
+  Evidence: 0 violations on 403,212 (side, tuple) items, all at the eight P1–P4 sides (review m2) [checked in Python,
+  exact parallel BFS, capped depth]; `lib545`'s silent leaf cap never triggered (reviewer).
+- **C83** [conjecture] (no creation of τ_s outside argument lines); C83 ⇒ C82, C83 ⇒ C78 [paper, R77, reviewed once].
+  399 items, 0 violations, **all capped**: `c83.py` silently drops reducts above 200 leaves, so "closed" means closed
+  below 200 leaves (review m3).
+- **Census to 21 leaves** [checked in Python + C++, 5.35 % blind spot at N = 21, reproduced by the reviewer]:
+  50,852,019 terms at N = 21; 76 new irreducible pairs, all in Θ / Ω_k / K and all TT; the 142 irreducible pairs ≤ 21
+  are exactly the schema members ≤ 21 (all three schemas occur at 21). Θ̂ search (parameters ≤ 9 leaves): every non-Θ
+  solution is in K(V); same-Y slice to 25-leaf sides: only schema pairs [checked in Python, capped].
+- **Lemma RB, Lemma RT** [paper, R77, reviewed once; checked in Python]: nf(B a), nf(B′ a) are nested right-spine
+  nodes of the common normal form; rt(B) = rt(B′). **C84** [conjecture] (offset law: irreducible ⇔ nf(B a) ≠ nf(B′ a),
+  then the same right child); holds on 9,289 census pairs (reviewer).
+- Review (0 blocking, 0 major, 4 minor, 10 nits; all applied, report §6). Reviewer's scripts and outputs in
+  `probes/prototypes/stage545/review_r77/` (untracked).
+- Process (m4): F11's written cap sum counted one 3 GB process, but remote shell, `timeout` and python each carry it
+  (60.5 GB, not 54.5; ≤ 80); `th.sh` not copied back. A depth-6 laptop run stopped by TaskStop (single process); a 2 s
+  compile overlapped it; `slice.py` killed by memguard at 8 GB. Lefford and laptop clean.
+- Next: port `ClaimP.lean` with `C82y` restricted to atom-free arguments; C82 / C83 evidence at schema sides beyond
+  P1–P4; tagged C83 certificates; C80 via C84. No joinable pair; RTA #97 open. Notes §138.
