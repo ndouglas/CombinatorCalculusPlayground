@@ -55,17 +55,17 @@ inductive RootC (A B : Tm) : Tm → Tm → Prop
 
 /-- **a complete fired hole reduction of `n` parallel steps** (what Lemma T's holes carry): the hole `y a` is created
 by its head y-step (`base`: `a` reduced in lockstep for `n` steps, then the root y-step, `a` untouched); an argument
-is absorbed only by the parallel step that contracts the root redex containing it (`abs1`–`abs3`: the hole and the
+is absorbed only by the parallel step that contracts the root redex containing it (`abs1`, `abs2`: the hole and the
 absorbed arguments reduced in lockstep, then the root contraction, the absorbed arguments untouched); `snoc` adds a
-parallel step anywhere. So every argument of the hole is **consumed** (lies inside a contracted redex) at some step. -/
+parallel step anywhere. So every argument of the hole is **consumed** (lies inside a contracted redex) at some step.
+(A third absorption form, `T₀ a′ b′ c′` contracted at the root, cannot occur: `T₀` is an application, never `S`,
+`cred_app`; the prototype's `abs3` is dropped.) -/
 inductive CRed (A B : Tm) : Nat → Tm → Tm → Prop
   | base {n : Nat} {a a' : Tm} : DParN A B n a a' → CRed A B (n + 1) (.app (.c true) a) (.app (.app A a') (.app B a'))
   | abs1 {n : Nat} {U T₀ c c' T₁ : Tm} : CRed A B n U T₀ → DParN A B n c c' → RootC A B (.app T₀ c') T₁ →
       CRed A B (n + 1) (.app U c) T₁
   | abs2 {n : Nat} {U T₀ b b' c c' T₁ : Tm} : CRed A B n U T₀ → DParN A B n b b' → DParN A B n c c' →
       RootC A B (.app (.app T₀ b') c') T₁ → CRed A B (n + 1) (.app (.app U b) c) T₁
-  | abs3 {n : Nat} {U T₀ a a' b b' c c' T₁ : Tm} : CRed A B n U T₀ → DParN A B n a a' → DParN A B n b b' →
-      DParN A B n c c' → RootC A B (.app (.app (.app T₀ a') b') c') T₁ → CRed A B (n + 1) (.app (.app (.app U a) b) c) T₁
   | snoc {n : Nat} {U T T' : Tm} : CRed A B n U T → DPar A B T T' → CRed A B (n + 1) U T'
 
 -- ## 1. Basic facts
@@ -127,7 +127,6 @@ theorem cred_dparN {A B : Tm} {n : Nat} {U T : Tm} (h : CRed A B n U T) : DParN 
   | base ha => exact .snoc (dparN_app (dparN_const _ _) ha) (.y_red _)
   | abs1 _ hc hr ih => exact .snoc (dparN_app ih hc) (rootC_dpar hr)
   | abs2 _ hb hc hr ih => exact .snoc (dparN_app (dparN_app ih hb) hc) (rootC_dpar hr)
-  | abs3 _ ha hb hc hr ih => exact .snoc (dparN_app (dparN_app (dparN_app ih ha) hb) hc) (rootC_dpar hr)
   | snoc _ s ih => exact .snoc ih s
 
 theorem cred_mono {A B : Tm} {n : Nat} {U T : Tm} (h : CRed A B n U T) : CRed A B (n + 1) U T := .snoc h (.refl T)
@@ -140,8 +139,22 @@ theorem cred_yh {A B : Tm} {n : Nat} {U T : Tm} (h : CRed A B n U T) : YH U := b
   | base _ => exact .base _
   | abs1 _ _ _ ih => exact .app _ ih
   | abs2 _ _ _ _ ih => exact .app _ (.app _ ih)
-  | abs3 _ _ _ _ _ ih => exact .app _ (.app _ (.app _ ih))
   | snoc _ _ ih => exact ih
+
+theorem dpar_app_app {A B : Tm} {t t' : Tm} (h : DPar A B t t') (ht : ∃ f x, t = .app f x) : ∃ f x, t' = .app f x := by
+  cases h with
+  | refl => exact ht
+  | S_red => exact ⟨_, _, rfl⟩
+  | y_red => exact ⟨_, _, rfl⟩
+  | app => exact ⟨_, _, rfl⟩
+
+/-- the target of a complete fired reduction is an application. -/
+theorem cred_app {A B : Tm} {n : Nat} {U T : Tm} (h : CRed A B n U T) : ∃ f x, T = .app f x := by
+  induction h with
+  | base _ => exact ⟨_, _, rfl⟩
+  | abs1 _ _ hr _ => cases hr <;> exact ⟨_, _, rfl⟩
+  | abs2 _ _ _ hr _ => cases hr <;> exact ⟨_, _, rfl⟩
+  | snoc _ s ih => exact dpar_app_app s ih
 
 -- ## 2. The length-indexed projection
 
@@ -197,9 +210,9 @@ theorem projN_step {A B : Tm} {n : Nat} : ∀ {v v' : Tm}, DPar A B v v' → ∀
           | S =>
             exact ⟨_, .single (.S_red _ _ _),
               projN_mono (.app (.app ha hc) (.app hb hc))⟩
-          | hole hU hs =>
-            exact ⟨_, .refl _, .hole (.app _ (.app _ (.app _ hU)))
-              (.abs3 hs (projN_dparN ha) (projN_dparN hb) (projN_dparN hc) (.S_red a b c))⟩
+          | hole _ hs =>
+            obtain ⟨_, _, e⟩ := cred_app hs
+            cases e
   | y_red a =>
     intro u h
     cases h with
@@ -455,16 +468,6 @@ theorem cred_hs {A B : Tm} (hA : hasY A = false) (hB : hasY B = false) {n : Nat}
       cases hg with
       | base => cases (cred_yh hU)
       | app _ hg' => exact .abs2 (ih hg') (dparN_sub hA hB hb) (dparN_sub hA hB hc) (rootC_sub hA hB hr)
-  | abs3 hU ha hb hc hr ih =>
-    intro U' hs
-    cases hs with
-    | app _ hg =>
-      cases hg with
-      | app _ hg' =>
-        cases hg' with
-        | base => cases (cred_yh hU)
-        | app _ hg'' =>
-          exact .abs3 (ih hg'') (dparN_sub hA hB ha) (dparN_sub hA hB hb) (dparN_sub hA hB hc) (rootC_sub hA hB hr)
   | snoc _ s ih =>
     intro U' hs
     exact .snoc (ih hs) (dpar_sub hA hB s)
@@ -760,7 +763,7 @@ inductive HArg (h : Tm) : Tm → Tm → Prop
 
 /-- **a complete reduction of `τ′ p₁ … p_k`** (`τ′ = S A B`) of `n` parallel steps: as `CRed`, with the head redex
 `S A B p₁` in place of the y-redex (`base`: `p₁` reduced for `n` steps, then the head redex contracted, `p₁′`
-untouched); every further argument is consumed by the root contraction that absorbs it (`abs1`–`abs3`); `snoc` adds
+untouched); every further argument is consumed by the root contraction that absorbs it (`abs1`, `abs2`); `snoc` adds
 a parallel step anywhere. On pure arguments no y-step can occur, so these are S-reductions. -/
 inductive CRedS (A B : Tm) : Nat → Tm → Tm → Prop
   | base {n : Nat} {a a' : Tm} : DParN A B n a a' → CRedS A B (n + 1) (.app (sab A B) a) (.app (.app A a') (.app B a'))
@@ -768,8 +771,6 @@ inductive CRedS (A B : Tm) : Nat → Tm → Tm → Prop
       CRedS A B (n + 1) (.app U c) T₁
   | abs2 {n : Nat} {U T₀ b b' c c' T₁ : Tm} : CRedS A B n U T₀ → DParN A B n b b' → DParN A B n c c' →
       RootC A B (.app (.app T₀ b') c') T₁ → CRedS A B (n + 1) (.app (.app U b) c) T₁
-  | abs3 {n : Nat} {U T₀ a a' b b' c c' T₁ : Tm} : CRedS A B n U T₀ → DParN A B n a a' → DParN A B n b b' →
-      DParN A B n c c' → RootC A B (.app (.app (.app T₀ a') b') c') T₁ → CRedS A B (n + 1) (.app (.app (.app U a) b) c) T₁
   | snoc {n : Nat} {U T T' : Tm} : CRedS A B n U T → DPar A B T T' → CRedS A B (n + 1) U T'
 
 /-- **C82** (R77 §1.3, as corrected; pure S): at a side `τ` with filler `τ′ = S A B`, for pure `p₁, …, p_k`
@@ -839,8 +840,6 @@ theorem credS_of_cred {A B : Tm} (hA : hasY A = false) (hB : hasY B = false) {n 
     rw [e]; exact .base (dparN_sub hA hB ha)
   | abs1 _ hc hr ih => exact .abs1 ih (dparN_sub hA hB hc) (rootC_sub hA hB hr)
   | abs2 _ hb hc hr ih => exact .abs2 ih (dparN_sub hA hB hb) (dparN_sub hA hB hc) (rootC_sub hA hB hr)
-  | abs3 _ ha hb hc hr ih =>
-    exact .abs3 ih (dparN_sub hA hB ha) (dparN_sub hA hB hb) (dparN_sub hA hB hc) (rootC_sub hA hB hr)
   | snoc _ s ih => exact .snoc ih (dpar_sub hA hB s)
 
 /-- **C82 (τ′-form, pure) ⇒ C82 (y-form, pure)** (L₀, the direction needed). -/

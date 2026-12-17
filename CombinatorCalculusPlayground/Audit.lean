@@ -19507,6 +19507,10 @@ theorem Stage530.t3_link : TwinInvDeferCerts.t3 = TwinInvCerts.t3 := rfl
 #guard_msgs in #print axioms TwinClaimP.cred_pos
 /-- info: 'TwinClaimP.cred_yh' does not depend on any axioms -/
 #guard_msgs in #print axioms TwinClaimP.cred_yh
+/-- info: 'TwinClaimP.dpar_app_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinClaimP.dpar_app_app
+/-- info: 'TwinClaimP.cred_app' does not depend on any axioms -/
+#guard_msgs in #print axioms TwinClaimP.cred_app
 /-- info: 'TwinClaimP.projN_refl' does not depend on any axioms -/
 #guard_msgs in #print axioms TwinClaimP.projN_refl
 /-- info: 'TwinClaimP.projN_mono' does not depend on any axioms -/
