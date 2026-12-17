@@ -11773,3 +11773,19 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Next: pin the 8 persistent certificates and ft10; Proposition N in Lean (kernel C76 on right-spine contexts);
   Lemma T / Prop L in Lean; C77's open core (typed (N)); general non-nesting. No joinable pair; RTA #97 open.
   Notes §133.
+
+## 2026-12-16 — Stage 541 (Lean): Proposition N, Corollaries N1 / N2, Lemma T, Proposition L in the kernel; R74's Task 2 certificates pinned with kernel non-vacuity
+
+- `Universality/TwinPropN.lean` (hand-written) [kernel]: condition (N) (`NB`) preserved by R_y steps with the
+  y-content (`stepY_nb`); **Proposition N** (`propN`, `tf_iff_hy`); **Corollary N1** (`corN1`, any number of holes,
+  `corN1_P1`–`P4`); right-spine contexts satisfy (N) (`nb_rs`) and are H-rejected (`rs_rejected`, M closure `rsM`
+  by one decide); **Corollary N2** (`notJoin_rs`, `corN2_P1`–`P4`: TF₁ ∨ TF₂ ⇒ not joinable). **Lemma T**
+  (`lemmaT`, projection `Proj`) and **Proposition L** (`propL`, side conditions decided at the eight sides,
+  `propL_sides`); F* from L (`propFStar_L`). Control `ctl_propN` (`y S`). Non-vacuity machinery `red1` / `nvB`.
+- `TwinPropNCerts1–4.lean` (generated, `probes/stage541_onesided.py`, fixture, tests): 54 one-sided separations
+  [kernel] — the 8 persistent `S (S A_s) (S S S y) B_s`, 40 created-once, `pe1`, 2 SX, 3 extras — with non-vacuity
+  [kernel] (`nv_*` for the persistent ones: at least 11–12 pinned (witness cap 12, BFS cap 3,000 terms; R74: 11–41 reducts), up to depth 7–8 within the cap; `fresh_*` on 52 / 54). Plus `ft10` at P1, H₁ (L = 8, K = 2, vacuous): 55 separations in all.
+- Cost: Task 2 files 1.9 min (peak 1.6 GB); the ft10 file 10.2 min (peak 3.0 GB); ≈ 12.2 min added build.
+- C75 in literal form on right-spine contexts: `c75_rs_P1`–`P4` [kernel] (review n5).
+- Reviewed once (0 blocking, 0 major, 2 minor, 4 nits; all applied: witness cap not a count (n1), created-once
+  shapes and a [checked in Python] label in the emitted docstrings (n2), nits). No joinable pair; RTA #97 open. Notes §134.
