@@ -10,8 +10,10 @@ normal form? `HnfAut.noHnf_of_st` is the easy half (state 34 ⇒ no hnf). This f
 to **exactly the external hypotheses of Theorem B** (`items_unbounded_of_noHnf`, `Descent.lean`), passed as
 hypotheses, never as axioms:
 
-* `O : HnfOracle` — an hnf oracle (decides head normalisation, with its specification); one exists classically
-  (by `headSteps_of_hnf`), nothing here chooses;
+* `O : HnfOracle` — an hnf oracle on K-free terms (decides head normalisation, with its specification); one exists
+  classically (`probes/lean_checks/OracleNonempty.lean`, a meta-level check using choice, via
+  `headSteps_of_hnf`), nothing here chooses. Before the Stage 550 fix the oracle's specification ranged over all
+  terms and the type was empty (`HnfOracleAll.empty`), so this file's first version was vacuous (review B1);
 * `htop : TopTerm` — top termination (Waldmann 1998): the root steps of a K-free head-divergent engine stop;
 * `h14 : ∀ t, KFree t → ¬ ArgSpiral t` — BEKW Theorem 14 (Waldmann 2000): no K-free term reduces to itself applied
   to further arguments.
@@ -224,8 +226,8 @@ theorem q10_head (O : HnfOracle) (htop : TopTerm) (h14 : ∀ t, KFree t → ¬ A
     {t : Term} (hk : KFree t) (hst : HnfAut.st t ≠ 34) :
     ∃ w, HeadSteps t w ∧ spineLength w ≤ 2 := by
   cases hO : O.hnf t with
-  | some w => exact ⟨w, O.some_spec hO⟩
-  | none => exact absurd (q10_terms O htop h14 hk (O.none_spec hO)) hst
+  | some w => exact ⟨w, O.some_spec hk hO⟩
+  | none => exact absurd (q10_terms O htop h14 hk (O.none_spec hk hO)) hst
 
 /-- **Q10 as an iff** [kernel, modulo `O`, `htop` (top termination, Waldmann 1998), `h14` (BEKW Theorem 14,
 Waldmann 2000) — exactly Theorem B's hypotheses]: a K-free term is in state 34 iff it has no head normal form. -/
