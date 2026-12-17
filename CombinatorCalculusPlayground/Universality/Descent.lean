@@ -64,12 +64,55 @@ theorem findLeast_spec {p : Nat → Prop} [DecidablePred p] (h : ∃ n, p n) :
     p (findLeast h).1 ∧ ∀ m, m < (findLeast h).1 → ¬ p m :=
   (findLeast h).2
 
-/-- An hnf oracle: decides head normalisation and comes with its specification. Classically one exists;
-nothing below chooses. -/
+/-- An hnf oracle: decides head normalisation of **K-free** terms and comes with its specification. Classically
+one exists (`probes/lean_checks/OracleNonempty.lean`, a meta-level check using choice, outside the library); nothing below chooses. Stage 550 fix: until then the specification ranged over all terms, and since head
+steps fire only the S rule, `K S S S` had no valid answer — the type was empty (`HnfOracleAll.empty`) and every
+oracle-relative theorem was vacuous. -/
 structure HnfOracle where
+  hnf : Term → Option Term
+  some_spec : ∀ {t h : Term}, KFree t → hnf t = some h → HeadSteps t h ∧ spineLength h ≤ 2
+  none_spec : ∀ {t : Term}, KFree t → hnf t = none → NoHnf t
+
+/-! ### Regression control (Stage 550 review B1): the pre-fix oracle type is empty
+
+`HnfOracleAll` is `HnfOracle` as stated from Stage 426 to Stage 550, its specification over **all** terms. `K S S S`
+has spine length 3 and no head step (head steps fire only the S rule), yet one K step gives `S S`: no answer is
+valid, so the type is uninhabited (`HnfOracleAll.empty`, axioms [propext]) and every theorem taking it as a
+hypothesis was vacuous. Kept only to document the defect; nothing uses it. -/
+
+/-- The pre-Stage-550 oracle specification (over all terms, K included). Uninhabitable: `HnfOracleAll.empty`. -/
+structure HnfOracleAll where
   hnf : Term → Option Term
   some_spec : ∀ {t h : Term}, hnf t = some h → HeadSteps t h ∧ spineLength h ≤ 2
   none_spec : ∀ {t : Term}, hnf t = none → NoHnf t
+
+/-- `K S S S`. -/
+def kSSS : Term := app (app (app K S) S) S
+
+theorem kSSS_not_noHnf : ¬ NoHnf kSSS := fun h => by
+  have := h _ (Steps.tail (Step.appL (Step.K_red S S)) (Steps.refl _))
+  simp [spineLength] at this
+
+theorem kSSS_no_headStep {u : Term} (h : HeadStep kSSS u) : False := by
+  unfold kSSS at h
+  cases h with
+  | arg _ h1 => cases h1 with
+    | arg _ h2 => cases h2 with
+      | arg _ h3 => cases h3
+
+theorem kSSS_headSteps {w : Term} (h : HeadSteps kSSS w) : w = kSSS := by
+  cases h with
+  | refl => rfl
+  | tail s _ => exact (kSSS_no_headStep s).elim
+
+/-- **The pre-fix oracle type is empty** [kernel, regression control]: `K S S S` admits neither answer. -/
+theorem HnfOracleAll.empty (O : HnfOracleAll) : False := by
+  cases hO : O.hnf kSSS with
+  | none => exact kSSS_not_noHnf (O.none_spec hO)
+  | some w =>
+    obtain ⟨hs, hsp⟩ := O.some_spec hO
+    rw [kSSS_headSteps hs] at hsp
+    simp [kSSS, spineLength] at hsp
 
 /-- `n` root steps from the engine `G b`, each after the operator head-reduces to a two-argument hnf. -/
 inductive RootChainN : Nat → Term → Term → Term → Term → Prop
@@ -105,10 +148,10 @@ def Good (G b : Term) : Prop := KFree (app G b) ∧ NoHnf (app G b)
 through it keeps the engine good. -/
 theorem Good.hnf_shape (O : HnfOracle) {G b h : Term} (hg : Good G b) (hh : O.hnf G = some h) :
     ∃ p q, h = app (app S p) q ∧ HeadSteps G (app (app S p) q) ∧ Good (app p b) (app q b) := by
-  obtain ⟨hs, hsp⟩ := O.some_spec hh
+  have hkG : KFree G := by cases hg.1 with | app hl _ => exact hl
+  obtain ⟨hs, hsp⟩ := O.some_spec hkG hh
   have hsb : app G b ⟶* app h b := (hs.congArg b).steps
   have h3 := hg.2 _ hsb
-  have hkG : KFree G := by cases hg.1 with | app hl _ => exact hl
   have hkh : KFree h := hkG.of_steps hs.steps
   simp only [spineLength] at h3
   have h2 : spineLength h = 2 := by omega
@@ -207,10 +250,12 @@ theorem exists_stop (O : HnfOracle) (htop : TopTerm) (e : GoodEng) :
   · exact ⟨i, h⟩
   · refine ⟨n, ?_⟩
     have hnh := hn _ _ (rootIter_good O e.good n hall).2
+    have hkn : KFree (rootIter O e.G e.b n).1 := by
+      cases (rootIter_good O e.good n hall).1.1 with | app hl _ => exact hl
     cases ho : O.hnf (rootIter O e.G e.b n).1 with
     | none => rfl
     | some h =>
-      obtain ⟨hs, hsp⟩ := O.some_spec ho
+      obtain ⟨hs, hsp⟩ := O.some_spec hkn ho
       have := hnh _ hs.steps
       omega
 
@@ -236,10 +281,10 @@ private theorem stop_good (O : HnfOracle) (htop : TopTerm) (e : GoodEng) :
     Good (split (rootIter O e.G e.b (stopIdx O htop e)).1).1
       (split (rootIter O e.G e.b (stopIdx O htop e)).1).2 := by
   obtain ⟨hnone, hbelow⟩ := stopIdx_spec O htop e
-  have hno := O.none_spec hnone
   have hg := (rootIter_good O e.good _ hbelow).1
   have hk : KFree (rootIter O e.G e.b (stopIdx O htop e)).1 := by
     cases hg.1 with | app hl _ => exact hl
+  have hno := O.none_spec hk hnone
   have heq := split_eq hno.self
   rw [heq] at hk hno
   exact ⟨hk, hno⟩
@@ -255,7 +300,9 @@ theorem descendRound_round (O : HnfOracle) (htop : TopTerm) (e : GoodEng) :
     Round e.G e.b (descendRound O htop e).1.G (descendRound O htop e).1.b (descendRound O htop e).2 := by
   obtain ⟨hnone, hbelow⟩ := stopIdx_spec O htop e
   have hchain := (rootIter_good O e.good _ hbelow).2
-  have heq := split_eq (O.none_spec hnone).self
+  have hk : KFree (rootIter O e.G e.b (stopIdx O htop e)).1 := by
+    cases (rootIter_good O e.good _ hbelow).1.1 with | app hl _ => exact hl
+  have heq := split_eq (O.none_spec hk hnone).self
   simp only [descendRound]
   generalize stopIdx O htop e = i at hchain heq
   cases i with
