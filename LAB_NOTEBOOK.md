@@ -12156,3 +12156,20 @@ separation stands; `stage425_pairs16w40_4m.out`).
   deleted. `~/ccp/s553` removed; machines clean.
 - Next: kernel port of Theorem 1 (mirror on `Ctx`, multi-atom `Hidden`); C93 / C94 (an order decreasing along
   β-successors); pin C92. No joinable pair; RTA #97 open. Notes §146.
+
+## 2026-12-17 — Stage 554 (kernel pins): C92 over kernel terms, Nest, NotC82; C91 by a rank certificate
+
+- New tracked modules `Universality/Nest.lean`, `C92.lean`, `NotC82.lean`, `C91.lean`; 160 theorems pinned in
+  `Audit.lean`, axioms ⊆ [propext, Quot.sound]. No compute beyond builds (laptop, `memguard.sh`). Not reviewed.
+- **C92** [kernel, no hypotheses]: `no_Tinf` (marked terms, R82), `no_Tinf_head` (K-free `Term`, `HeadSteps`),
+  `no_Tinf_conv` (any reduction, via `headSteps_of_hnf`, `hnf2_of_joinable`, confluence), `finite_depth_term`;
+  reviewer's controls `gfp_is_class`, `finite_depth`, `champ_TD5`, `champ_not_tdc6`, `XClass_inhabited`; consistency
+  witnesses for `TinfClass`, `HeadTinf`, `ConvTinf`. Warnings fixed; `hnfFuel_sound` made choice-free (the
+  prototype's `champ_TD5` depended on `Classical.choice` through a `by_cases` on an `∃`).
+- **Nest** [kernel]: R81 + reviewer's `infinite_ppath`; `P0_F` docstring fixed (one head step).
+- **NotC82** [kernel]: `theta_family` (TT ∧ ¬C82At ∧ ¬C77At on Θ(S (S (S S) Y), Y), every normal K-free Y).
+- **C91** [kernel, modulo q10_iff's hypotheses]: rank certificate `rk ≤ 3` on disagreeing state pairs over
+  `HnfAut.tab` (`decide +kernel`; column classes: 6 on the `d0` rows); `HnfBisim` (hnf skeleton of INF equality,
+  witness `HnfBisim.witness`); `states_eq_of_bisim`, `c91`; arity-1 runs finite by `lit_hnf1`. The INF ⇒
+  hnf-bisimulation link stays paper (no INF in Lean).
+- Next: review; kernel port of R83's Theorem 1; C93 / C94. No joinable pair; RTA #97 open. Notes §147.
