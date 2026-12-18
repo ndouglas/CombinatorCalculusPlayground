@@ -204,3 +204,4 @@ import CombinatorCalculusPlayground.Universality.Q10
 import CombinatorCalculusPlayground.Universality.TwinH2Theta
 import CombinatorCalculusPlayground.Universality.Nest
 import CombinatorCalculusPlayground.Universality.C92
+import CombinatorCalculusPlayground.Universality.NotC82
