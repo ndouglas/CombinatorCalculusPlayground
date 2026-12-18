@@ -12126,3 +12126,33 @@ separation stands; `stage425_pairs16w40_4m.out`).
   launch; **poolguard SIGTERM teardown hang = tooling defect, to ticket**. `~/ccp/s552` removed; machines clean.
 - Next: pin C92 with the reviewer's controls; C93 (a per-node potential through β children); C88 for min-hold
   operators. No joinable pair; RTA #97 open. Notes §145.
+
+## 2026-12-17 — Stage 553 (docs, R83): C88 ⟺ C93 (general No-Escape reduces to a closed operator applied to the atom; paper, no project hypothesis); β-feeding: blocks are atoms, block consumption, β-successor a closed escape but not smaller; C93 obstruction located; C94
+
+- Report `docs/rta97-r83-c93-2026-12-18.md`; code and outputs `probes/prototypes/stage553/` (untracked); laptop under
+  `memguard.sh`; lefford for the 14–18-leaf C93 census.
+- **Theorem 1: C88 ⟺ C93** [paper, R83, reviewed once; node-by-node INF semantics; over Waldmann's INF modulo top
+  termination with an atom (review n4)]. Lemmas 0 (inertness), R (replacement, multi-atom form, review n3), Bk (blocks
+  are atoms), T (C93 ⇒ C93⁺, trailing closed arguments), Act (activation; case (i) on the full path term, review n3);
+  minimal-size induction. No project hypothesis used. Reviewer: every lemma attacked, no gap; R / Bk / Act
+  consequences 0 violations on every {S, a}-context of 2–8 leaves (503,098 / 2,353 / 2,353) [checked in Python].
+- **β-feeding** [paper, R83, reviewed once]: Lemma BC (the block is consumed in the next round), Lemma βS (C = a with
+  Z₁ = S A literally, or C = a u⃗ L; st(Z₁) ≠ 23 at β-nodes via kernel `noHnf_of_st`), Proposition 6 (the β-successor
+  Z^β = (A (Q₀ a))[S/a] is a closed escape), Corollary 7 (𝓔_op closed under α-children and β-successors; C93 ⟺
+  𝓔_op = ∅), Proposition 8 (C92's descent on 𝓔_op stops only at β-nodes and β q-children). Size does not descend:
+  3,481 of 8,367 genuine 13-leaf β-roots with st(Z^β) = 23 have a larger Z^β (review m1: the submitted population
+  20,793 included 965 roots with A, not C, a-headed; corrected from 3,758 of 8,755; C = a u⃗ L 4,849, not 5,814).
+- **C94** (closed-class emptiness) registered [conjecture]; C94 ⇒ C93 ⟺ C88; approximant depth ≤ 4 at ≤ 15 leaves
+  [measured].
+- Census [measured, capped]: all 11,765,051 closed st-23 Z of 7–17 leaves (review n2) show a, depth ≤ 5 (F-family
+  α-roots); β-roots ≤ depth 2; longest β-chain 3 at ≤ 15 leaves (first at 10, review n5), 4 at 16–17; 18 leaves
+  stopped. Caps can give a false "visible" and K = 6 binds (37 terms 10–14 leaves vis 2 → 1 at K = 12), so depth
+  statistics are cap-dependent (review n1); the population covers every escape only modulo q10_iff's hypotheses
+  (review n4). Reviewer reproduced 7–14 exactly.
+- Review (0 blocking, 0 major, 1 minor, 6 nits; all applied, report §8). Reviewer's scripts and outputs in
+  `probes/prototypes/stage553/review_r83/` (untracked).
+- Process (review n6): lefford cap 34 × 2,250,000 KiB = 76.5 M ≤ 78.125 M KiB (compliant), exact launch form, all PIDs
+  recorded (fixes R82 n5); 18-leaf line stopped by SIGKILL to the recorded parent; `/tmp/rows.txt` slip disclosed and
+  deleted. `~/ccp/s553` removed; machines clean.
+- Next: kernel port of Theorem 1 (mirror on `Ctx`, multi-atom `Hidden`); C93 / C94 (an order decreasing along
+  β-successors); pin C92. No joinable pair; RTA #97 open. Notes §146.
