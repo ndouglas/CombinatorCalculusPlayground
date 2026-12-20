@@ -177,6 +177,10 @@ import CombinatorCalculusPlayground.Universality.Nest
 import CombinatorCalculusPlayground.Universality.C92
 import CombinatorCalculusPlayground.Universality.NotC82
 import CombinatorCalculusPlayground.Universality.C91
+import CombinatorCalculusPlayground.Universality.ADepth
+import CombinatorCalculusPlayground.Universality.DepthTower
+import CombinatorCalculusPlayground.Universality.PrefixRed
+import CombinatorCalculusPlayground.Universality.C95Obstr
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -20481,3 +20485,310 @@ theorem Stage530.t3_link : TwinInvDeferCerts.t3 = TwinInvCerts.t3 := rfl
 #guard_msgs in #print axioms C91.st_X34S
 /-- info: 'C91.bisim_R2' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms C91.bisim_R2
+
+-- Stage 559: A∞-depth certificates — ADepth (shared CertItem / DepthLE, checkers, lifting, permanence), DepthTower
+-- (R86: Theorem U, period, Theorem L glue, choice-free), PrefixRed (R87: PRL + K-free BoundBelow witnesses, Theorem U′),
+-- C95Obstr (R85: AinfClass closure facts, witness, controls).
+/-- info: 'ADepth.depthLE_S' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ADepth.depthLE_S
+/-- info: 'ADepth.apps_append' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ADepth.apps_append
+/-- info: 'ADepth.unapps_spec' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ADepth.unapps_spec
+/-- info: 'ADepth.unapps_apps' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ADepth.unapps_apps
+/-- info: 'ADepth.rootS' does not depend on any axioms -/
+#guard_msgs in #print axioms ADepth.rootS
+/-- info: 'ADepth.iter_sound' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ADepth.iter_sound
+/-- info: 'ADepth.certItemB_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ADepth.certItemB_sound
+/-- info: 'ADepth.hnfB_sound' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ADepth.hnfB_sound
+/-- info: 'ADepth.pathB_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ADepth.pathB_sound
+/-- info: 'ADepth.hnfWithin_sound' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ADepth.hnfWithin_sound
+/-- info: 'ADepth.checkC_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ADepth.checkC_sound
+/-- info: 'ADepth.certItem_head' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ADepth.certItem_head
+/-- info: 'ADepth.depthLE_head' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ADepth.depthLE_head
+/-- info: 'ADepth.certItem_prefix' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ADepth.certItem_prefix
+/-- info: 'ADepth.depthLE_noHnf' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ADepth.depthLE_noHnf
+/-- info: 'ADepth.prefix_lift' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ADepth.prefix_lift
+/-- info: 'ADepth.headStep_app_of_spine' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ADepth.headStep_app_of_spine
+/-- info: 'ADepth.headStep_apps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ADepth.headStep_apps
+/-- info: 'ADepth.perm_aux' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ADepth.perm_aux
+/-- info: 'ADepth.certItem_perm' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ADepth.certItem_perm
+/-- info: 'DepthTower.t1_le3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DepthTower.t1_le3
+/-- info: 'DepthTower.t2_le4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DepthTower.t2_le4
+/-- info: 'DepthTower.t3_le5' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DepthTower.t3_le5
+/-- info: 'DepthTower.t4_le6' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DepthTower.t4_le6
+/-- info: 'DepthTower.ruleF' does not depend on any axioms -/
+#guard_msgs in #print axioms DepthTower.ruleF
+/-- info: 'DepthTower.ruleD' does not depend on any axioms -/
+#guard_msgs in #print axioms DepthTower.ruleD
+/-- info: 'DepthTower.ruleD0' does not depend on any axioms -/
+#guard_msgs in #print axioms DepthTower.ruleD0
+/-- info: 'DepthTower.phaseA' does not depend on any axioms -/
+#guard_msgs in #print axioms DepthTower.phaseA
+/-- info: 'DepthTower.phaseB' does not depend on any axioms -/
+#guard_msgs in #print axioms DepthTower.phaseB
+/-- info: 'DepthTower.root_GHB' does not depend on any axioms -/
+#guard_msgs in #print axioms DepthTower.root_GHB
+/-- info: 'DepthTower.kfree_Y' does not depend on any axioms -/
+#guard_msgs in #print axioms DepthTower.kfree_Y
+/-- info: 'DepthTower.kfree_D' does not depend on any axioms -/
+#guard_msgs in #print axioms DepthTower.kfree_D
+/-- info: 'DepthTower.st_Y' depends on axioms: [propext] -/
+#guard_msgs in #print axioms DepthTower.st_Y
+/-- info: 'DepthTower.st_D' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DepthTower.st_D
+/-- info: 'DepthTower.noHnf_HB' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DepthTower.noHnf_HB
+/-- info: 'DepthTower.cert_root' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DepthTower.cert_root
+/-- info: 'DepthTower.cert_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DepthTower.cert_step
+/-- info: 'DepthTower.st_E' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DepthTower.st_E
+/-- info: 'DepthTower.cert_last' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DepthTower.cert_last
+/-- info: 'DepthTower.node_depth' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DepthTower.node_depth
+/-- info: 'DepthTower.theoremU' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DepthTower.theoremU
+/-- info: 'DepthTower.unfold1' does not depend on any axioms -/
+#guard_msgs in #print axioms DepthTower.unfold1
+/-- info: 'DepthTower.unfoldU' depends on axioms: [propext] -/
+#guard_msgs in #print axioms DepthTower.unfoldU
+/-- info: 'DepthTower.stepH' does not depend on any axioms -/
+#guard_msgs in #print axioms DepthTower.stepH
+/-- info: 'DepthTower.unfoldUH' depends on axioms: [propext] -/
+#guard_msgs in #print axioms DepthTower.unfoldUH
+/-- info: 'DepthTower.chainG' depends on axioms: [propext] -/
+#guard_msgs in #print axioms DepthTower.chainG
+/-- info: 'DepthTower.chainSG' depends on axioms: [propext] -/
+#guard_msgs in #print axioms DepthTower.chainSG
+/-- info: 'DepthTower.period' depends on axioms: [propext] -/
+#guard_msgs in #print axioms DepthTower.period
+/-- info: 'DepthTower.All34.append' depends on axioms: [propext] -/
+#guard_msgs in #print axioms DepthTower.All34.append
+/-- info: 'DepthTower.st_BB' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DepthTower.st_BB
+/-- info: 'DepthTower.good23' depends on axioms: [propext] -/
+#guard_msgs in #print axioms DepthTower.good23
+/-- info: 'DepthTower.good34' depends on axioms: [propext] -/
+#guard_msgs in #print axioms DepthTower.good34
+/-- info: 'DepthTower.unfoldU34' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DepthTower.unfoldU34
+/-- info: 'DepthTower.All34.nil'' depends on axioms: [propext] -/
+#guard_msgs in #print axioms DepthTower.All34.nil'
+/-- info: 'DepthTower.All34.cons'' depends on axioms: [propext] -/
+#guard_msgs in #print axioms DepthTower.All34.cons'
+/-- info: 'DepthTower.st_Gk' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DepthTower.st_Gk
+/-- info: 'DepthTower.st_Dj' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DepthTower.st_Dj
+/-- info: 'DepthTower.st_bb' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DepthTower.st_bb
+/-- info: 'DepthTower.unfoldUH34' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DepthTower.unfoldUH34
+/-- info: 'DepthTower.chainG34' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DepthTower.chainG34
+/-- info: 'DepthTower.chainSG34' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DepthTower.chainSG34
+/-- info: 'DepthTower.period34' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DepthTower.period34
+/-- info: 'DepthTower.st_Hk' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DepthTower.st_Hk
+/-- info: 'DepthTower.phaseA34' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DepthTower.phaseA34
+/-- info: 'DepthTower.phaseB34' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DepthTower.phaseB34
+/-- info: 'DepthTower.root34' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DepthTower.root34
+/-- info: 'DepthTower.sz_pos' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DepthTower.sz_pos
+/-- info: 'DepthTower.hstep_sz_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DepthTower.hstep_sz_le
+/-- info: 'DepthTower.hsteps_sz_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DepthTower.hsteps_sz_le
+/-- info: 'DepthTower.sz_apps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DepthTower.sz_apps
+/-- info: 'DepthTower.configs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DepthTower.configs
+/-- info: 'DepthTower.lowerL' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DepthTower.lowerL
+/-- info: 'PrefixRed.PRL_prefix' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PrefixRed.PRL_prefix
+/-- info: 'PrefixRed.PRL_item' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PrefixRed.PRL_item
+/-- info: 'PrefixRed.c96_mono' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PrefixRed.c96_mono
+/-- info: 'PrefixRed.c96_adm' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PrefixRed.c96_adm
+/-- info: 'PrefixRed.spine_lt_leaves' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PrefixRed.spine_lt_leaves
+/-- info: 'PrefixRed.boundBelow_four' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PrefixRed.boundBelow_four
+/-- info: 'PrefixRed.prefixB_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PrefixRed.prefixB_sound
+/-- info: 'PrefixRed.hnf2B_sound' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PrefixRed.hnf2B_sound
+/-- info: 'PrefixRed.w1_nonlit' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PrefixRed.w1_nonlit
+/-- info: 'PrefixRed.w1_t1_hnf' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PrefixRed.w1_t1_hnf
+/-- info: 'PrefixRed.w1_leaves' does not depend on any axioms -/
+#guard_msgs in #print axioms PrefixRed.w1_leaves
+/-- info: 'PrefixRed.w1_prefix' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PrefixRed.w1_prefix
+/-- info: 'PrefixRed.w1_noHnf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PrefixRed.w1_noHnf
+/-- info: 'PrefixRed.w2_p_hnf' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PrefixRed.w2_p_hnf
+/-- info: 'PrefixRed.w2_leaves' does not depend on any axioms -/
+#guard_msgs in #print axioms PrefixRed.w2_leaves
+/-- info: 'PrefixRed.w2_prefix' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PrefixRed.w2_prefix
+/-- info: 'PrefixRed.w2_noHnf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PrefixRed.w2_noHnf
+/-- info: 'PrefixRed.control_size' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PrefixRed.control_size
+/-- info: 'PrefixRed.control_state' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PrefixRed.control_state
+/-- info: 'PrefixRed.w1_PRL' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PrefixRed.w1_PRL
+/-- info: 'PrefixRed.w2_PRL' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PrefixRed.w2_PRL
+/-- info: 'PrefixRed.ruleC' does not depend on any axioms -/
+#guard_msgs in #print axioms PrefixRed.ruleC
+/-- info: 'PrefixRed.rootU' does not depend on any axioms -/
+#guard_msgs in #print axioms PrefixRed.rootU
+/-- info: 'PrefixRed.kfree_Cc' does not depend on any axioms -/
+#guard_msgs in #print axioms PrefixRed.kfree_Cc
+/-- info: 'PrefixRed.st_Cc' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PrefixRed.st_Cc
+/-- info: 'PrefixRed.st_HX' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PrefixRed.st_HX
+/-- info: 'PrefixRed.noHnf_HX' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PrefixRed.noHnf_HX
+/-- info: 'PrefixRed.nodeU_depth' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PrefixRed.nodeU_depth
+/-- info: 'PrefixRed.theoremU'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PrefixRed.theoremU'
+/-- info: 'PrefixRed.u_leaves' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PrefixRed.u_leaves
+/-- info: 'PrefixRed.u_noHnf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PrefixRed.u_noHnf
+/-- info: 'PrefixRed.boundBelow_mono' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PrefixRed.boundBelow_mono
+/-- info: 'PrefixRed.checkTerm_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PrefixRed.checkTerm_sound
+/-- info: 'PrefixRed.boundBelow_of_allOK' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PrefixRed.boundBelow_of_allOK
+/-- info: 'PrefixRed.boundBelow_ten' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PrefixRed.boundBelow_ten
+/-- info: 'PrefixRed.boundBelow_nine' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PrefixRed.boundBelow_nine
+/-- info: 'PrefixRed.w1_PRL_inst' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PrefixRed.w1_PRL_inst
+/-- info: 'PrefixRed.w2_PRL_inst' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PrefixRed.w2_PRL_inst
+/-- info: 'PrefixRed.PRL_prefix_inst' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PrefixRed.PRL_prefix_inst
+/-- info: 'PrefixRed.spine_apps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PrefixRed.spine_apps
+/-- info: 'PrefixRed.kSSS_noStep' does not depend on any axioms -/
+#guard_msgs in #print axioms PrefixRed.kSSS_noStep
+/-- info: 'PrefixRed.kSSS_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms PrefixRed.kSSS_steps
+/-- info: 'PrefixRed.kSSS_noCert' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PrefixRed.kSSS_noCert
+/-- info: 'PrefixRed.kSSS_not_kfree' does not depend on any axioms -/
+#guard_msgs in #print axioms PrefixRed.kSSS_not_kfree
+/-- info: 'PrefixRed.not_boundBelowAll' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PrefixRed.not_boundBelowAll
+/-- info: 'PrefixRed.control_KSSS' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PrefixRed.control_KSSS
+/-- info: 'PrefixRed.i9_item' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PrefixRed.i9_item
+/-- info: 'PrefixRed.PRL_item_inst' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PrefixRed.PRL_item_inst
+/-- info: 'PrefixRed.e8_noHnf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PrefixRed.e8_noHnf
+/-- info: 'PrefixRed.not_boundBelow_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PrefixRed.not_boundBelow_zero
+/-- info: 'C95.AinfClass.witness' does not depend on any axioms -/
+#guard_msgs in #print axioms C95.AinfClass.witness
+/-- info: 'C95.HSN.toSteps' does not depend on any axioms -/
+#guard_msgs in #print axioms C95.HSN.toSteps
+/-- info: 'C95.HSN.zero_eq' does not depend on any axioms -/
+#guard_msgs in #print axioms C95.HSN.zero_eq
+/-- info: 'C95.HSN.cmp' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C95.HSN.cmp
+/-- info: 'C95.Hnf2.stuck' does not depend on any axioms -/
+#guard_msgs in #print axioms C95.Hnf2.stuck
+/-- info: 'C95.Hnf2.hsn' does not depend on any axioms -/
+#guard_msgs in #print axioms C95.Hnf2.hsn
+/-- info: 'C95.Hnf2.of_app' does not depend on any axioms -/
+#guard_msgs in #print axioms C95.Hnf2.of_app
+/-- info: 'C95.lift' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C95.lift
+/-- info: 'C95.AinfClass.not_S' does not depend on any axioms -/
+#guard_msgs in #print axioms C95.AinfClass.not_S
+/-- info: 'C95.AinfClass.not_S1' does not depend on any axioms -/
+#guard_msgs in #print axioms C95.AinfClass.not_S1
+/-- info: 'C95.AinfClass.not_hnf2' does not depend on any axioms -/
+#guard_msgs in #print axioms C95.AinfClass.not_hnf2
+/-- info: 'C95.AinfClass.never_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C95.AinfClass.never_at
+/-- info: 'C95.AinfClass.never' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C95.AinfClass.never
+/-- info: 'C95.AinfClass.noHnf2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C95.AinfClass.noHnf2
+/-- info: 'C95.AinfClass.reducts' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C95.AinfClass.reducts
+/-- info: 'C95.AinfClass.sup_app' does not depend on any axioms -/
+#guard_msgs in #print axioms C95.AinfClass.sup_app
+/-- info: 'C95.tauClass_inhabited' does not depend on any axioms -/
+#guard_msgs in #print axioms C95.tauClass_inhabited
+/-- info: 'C95.bekw_cycle' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C95.bekw_cycle
+/-- info: 'C95.hnf2_of_spine' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C95.hnf2_of_spine
+/-- info: 'C95.AinfClass.not_depthLE_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C95.AinfClass.not_depthLE_zero
+/-- info: 'HeadSteps.toN' does not depend on any axioms -/
+#guard_msgs in #print axioms HeadSteps.toN
+/-- info: 'HeadSteps.kfree' does not depend on any axioms -/
+#guard_msgs in #print axioms HeadSteps.kfree
+-- Stage 559: Theorem L in certificate form (DepthTower.theoremL: t_k has no certificate of length ≤ 1).
+/-- info: 'DepthTower.bot_apps' depends on axioms: [propext] -/
+#guard_msgs in #print axioms DepthTower.bot_apps
+/-- info: 'DepthTower.kfree_of_apps' does not depend on any axioms -/
+#guard_msgs in #print axioms DepthTower.kfree_of_apps
+/-- info: 'DepthTower.kfree_tk' does not depend on any axioms -/
+#guard_msgs in #print axioms DepthTower.kfree_tk
+/-- info: 'DepthTower.certItem_st' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DepthTower.certItem_st
+/-- info: 'DepthTower.certItem_noHnf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DepthTower.certItem_noHnf
+/-- info: 'DepthTower.noHnf_tk' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DepthTower.noHnf_tk
+/-- info: 'DepthTower.theoremL' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DepthTower.theoremL
