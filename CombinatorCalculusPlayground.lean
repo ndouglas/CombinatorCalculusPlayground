@@ -225,3 +225,4 @@ import CombinatorCalculusPlayground.Universality.ARC101
 import CombinatorCalculusPlayground.Universality.ARProp1
 import CombinatorCalculusPlayground.Universality.ARCellSxy
 import CombinatorCalculusPlayground.Universality.ARConserv
+import CombinatorCalculusPlayground.Universality.ARCollapse
