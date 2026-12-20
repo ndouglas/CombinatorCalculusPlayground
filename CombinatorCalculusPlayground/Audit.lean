@@ -199,6 +199,7 @@ import CombinatorCalculusPlayground.Universality.ARConserv
 import CombinatorCalculusPlayground.Universality.ARCollapse
 import CombinatorCalculusPlayground.Universality.NoArgSpiral
 import CombinatorCalculusPlayground.Universality.OracleFree
+import CombinatorCalculusPlayground.Universality.TopTermination
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -21729,3 +21730,179 @@ example : TopTerm → ∀ t, KFree t → (HnfAut.st t = 34 ↔ NoHnf t) := R94.q
 example : ∀ {R : Term → Term → Prop}, TopTerm → C91.HnfBisim R → ∀ {t u : Term}, R t u →
     HnfAut.st t = HnfAut.st u := @R94.c91_top
 example : TopTerm → ∀ {t : Term}, KFree t → HnfAut.st t ≠ 34 → ¬¬ R94.HasHnf t := @R94.q10_head_nn
+
+-- ## Stage 568: head-reduction top termination for S and HYPOTHESIS-FREE Q10 and C91 (Universality/TopTermination.lean;
+-- R95, reviewed 0B/3m, applied). `R95.topAcc` (Waldmann 1998 Thm 7.3.6 + 7.5.10, head-reduction core) has no hypotheses
+-- beyond `KFree`; `R95.q10_iff`, `R95.c91` have none; `R95.topTerm_of_oracle` discharges the library's `TopTerm`.
+-- `classify` and `InQ.step` use [propext] only (review nit 3).
+/-- info: 'R95.TopAcc.inv' does not depend on any axioms -/
+#guard_msgs in #print axioms R95.TopAcc.inv
+/-- info: 'R95.no_headStep_S2' does not depend on any axioms -/
+#guard_msgs in #print axioms R95.no_headStep_S2
+/-- info: 'R95.headSteps_through' does not depend on any axioms -/
+#guard_msgs in #print axioms R95.headSteps_through
+/-- info: 'R95.hnf_unique' does not depend on any axioms -/
+#guard_msgs in #print axioms R95.hnf_unique
+/-- info: 'R95.TopAcc.of_headSteps' does not depend on any axioms -/
+#guard_msgs in #print axioms R95.TopAcc.of_headSteps
+/-- info: 'R95.TopAcc.of_headStep' does not depend on any axioms -/
+#guard_msgs in #print axioms R95.TopAcc.of_headStep
+/-- info: 'R95.TopAcc.of_root' does not depend on any axioms -/
+#guard_msgs in #print axioms R95.TopAcc.of_root
+/-- info: 'R95.TopAcc.of_noHnf' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R95.TopAcc.of_noHnf
+/-- info: 'R95.isP_app_app' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R95.isP_app_app
+/-- info: 'R95.isP_S_app' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R95.isP_S_app
+/-- info: 'R95.KFree.left' does not depend on any axioms -/
+#guard_msgs in #print axioms R95.KFree.left
+/-- info: 'R95.KFree.right' does not depend on any axioms -/
+#guard_msgs in #print axioms R95.KFree.right
+/-- info: 'R95.InQ.kfree' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R95.InQ.kfree
+/-- info: 'R95.InQ.ne_S' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R95.InQ.ne_S
+/-- info: 'R95.InQ.m2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R95.InQ.m2
+/-- info: 'R95.InQ.sApp' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R95.InQ.sApp
+/-- info: 'R95.InQ.of_sApp' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R95.InQ.of_sApp
+/-- info: 'R95.InQ.up_left' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R95.InQ.up_left
+/-- info: 'R95.InQ.up_right' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R95.InQ.up_right
+/-- info: 'R95.InQ.of_subterm' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R95.InQ.of_subterm
+/-- info: 'R95.step_app' does not depend on any axioms -/
+#guard_msgs in #print axioms R95.step_app
+/-- info: 'R95.InQ.step' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R95.InQ.step
+/-- info: 'R95.QQQ.step' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R95.QQQ.step
+/-- info: 'R95.QQQ.steps' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R95.QQQ.steps
+/-- info: 'R95.QQQ.spine' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.QQQ.spine
+/-- info: 'R95.qqq_noHnf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.qqq_noHnf
+/-- info: 'R95.top_qqq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.top_qqq
+/-- info: 'R95.QQ.inQ' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R95.QQ.inQ
+/-- info: 'R95.QQ.mk' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R95.QQ.mk
+/-- info: 'R95.top_qq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.top_qq
+/-- info: 'R95.Inv.step' does not depend on any axioms -/
+#guard_msgs in #print axioms R95.Inv.step
+/-- info: 'R95.Inv.steps' does not depend on any axioms -/
+#guard_msgs in #print axioms R95.Inv.steps
+/-- info: 'R95.next_redex' does not depend on any axioms -/
+#guard_msgs in #print axioms R95.next_redex
+/-- info: 'R95.op_hnf' does not depend on any axioms -/
+#guard_msgs in #print axioms R95.op_hnf
+/-- info: 'R95.TopAcc.of_m2' does not depend on any axioms -/
+#guard_msgs in #print axioms R95.TopAcc.of_m2
+/-- info: 'R95.classify' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R95.classify
+/-- info: 'R95.l3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.l3
+/-- info: 'R95.l4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.l4
+/-- info: 'R95.InQ2.kfree' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R95.InQ2.kfree
+/-- info: 'R95.l5a' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.l5a
+/-- info: 'R95.l5b' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.l5b
+/-- info: 'R95.rbar_STS' does not depend on any axioms -/
+#guard_msgs in #print axioms R95.rbar_STS
+/-- info: 'R95.rbar_STT' does not depend on any axioms -/
+#guard_msgs in #print axioms R95.rbar_STT
+/-- info: 'R95.rbar_T' does not depend on any axioms -/
+#guard_msgs in #print axioms R95.rbar_T
+/-- info: 'R95.KFree.hnf_parts' does not depend on any axioms -/
+#guard_msgs in #print axioms R95.KFree.hnf_parts
+/-- info: 'R95.l7' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.l7
+/-- info: 'R95.l9b' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.l9b
+/-- info: 'R95.l10' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.l10
+/-- info: 'R95.ladder_step' does not depend on any axioms -/
+#guard_msgs in #print axioms R95.ladder_step
+/-- info: 'R95.kf_next' does not depend on any axioms -/
+#guard_msgs in #print axioms R95.kf_next
+/-- info: 'R95.app_of_sub' does not depend on any axioms -/
+#guard_msgs in #print axioms R95.app_of_sub
+/-- info: 'R95.rx_good' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.rx_good
+/-- info: 'R95.rx_zQ' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.rx_zQ
+/-- info: 'R95.rx_yApp' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.rx_yApp
+/-- info: 'R95.rx_zApp' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.rx_zApp
+/-- info: 'R95.rx_any' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.rx_any
+/-- info: 'R95.topAcc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.topAcc
+/-- info: 'R95.topAcc_nn' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.topAcc_nn
+/-- info: 'R95.topTermNN' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.topTermNN
+/-- info: 'R95.round_nn' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.round_nn
+/-- info: 'R95.loop_chain' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.loop_chain
+/-- info: 'R95.loop_false' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.loop_false
+/-- info: 'R95.not34' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.not34
+/-- info: 'R95.q10_terms' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.q10_terms
+/-- info: 'R95.q10_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.q10_iff
+/-- info: 'R95.q10_head_nn' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.q10_head_nn
+/-- info: 'R95.c91' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.c91
+/-- info: 'R95.c91_witness' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.c91_witness
+/-- info: 'R95.topTerm_of_markov' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.topTerm_of_markov
+/-- info: 'R95.markov_of_oracle' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.markov_of_oracle
+/-- info: 'R95.topTerm_of_oracle' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.topTerm_of_oracle
+/-- info: 'R95.noInfRootChain' does not depend on any axioms -/
+#guard_msgs in #print axioms R95.noInfRootChain
+/-- info: 'R95.noInfRootChain_kfree' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.noInfRootChain_kfree
+/-- info: 'R95.chk_ok' does not depend on any axioms -/
+#guard_msgs in #print axioms R95.chk_ok
+/-- info: 'R95.qd_lt' does not depend on any axioms -/
+#guard_msgs in #print axioms R95.qd_lt
+/-- info: 'R95.qst_lt' does not depend on any axioms -/
+#guard_msgs in #print axioms R95.qst_lt
+/-- info: 'R95.qd_m2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.qd_m2
+/-- info: 'R95.qd_s0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.qd_s0
+/-- info: 'R95.qst_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.qst_iff
+/-- info: 'R95.inQ_iff_qst' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R95.inQ_iff_qst
+-- Signature pins: `R95.q10_iff` and `R95.c91` with NO hypotheses (no `HnfOracle`, `TopTerm`, `h14`, `MarkovHead`).
+example : ∀ t, KFree t → (HnfAut.st t = 34 ↔ NoHnf t) := R95.q10_iff
+example : ∀ {R : Term → Term → Prop}, C91.HnfBisim R → ∀ {t u : Term}, R t u →
+    HnfAut.st t = HnfAut.st u := @R95.c91
+example : ∀ {t : Term}, KFree t → NoHnf t → HnfAut.st t = 34 := @R95.q10_terms
+example : ∀ {t : Term}, KFree t → HnfAut.st t ≠ 34 → ¬¬ R94.HasHnf t := @R95.q10_head_nn
+example : ∀ {G b : Term}, KFree (Term.app G b) → R95.TopAcc G b := @R95.topAcc
+example : HnfOracle → TopTerm := R95.topTerm_of_oracle
+example : R95.MarkovHead → TopTerm := R95.topTerm_of_markov
+example : HnfAut.st (Term.app (Term.app (Term.app Term.S Term.S) Term.S) Term.S) =
+    HnfAut.st (Term.app (Term.app Term.S Term.S) (Term.app Term.S Term.S)) := R95.c91_witness
