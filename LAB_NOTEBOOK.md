@@ -12237,3 +12237,29 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Process: lefford nominal 35 × 2,200,000 = 77.0 M ≤ 78.125 M KiB; `~/ccp/s557` removed; machines clean (reviewer-checked).
 - Next: C98 (the period analysis one level down), a descent for the residual class (C97); engine-different core of C44′. Next free conjecture C99.
   No joinable pair; RTA #97 open. Notes §150.
+
+## 2026-12-20 — Stage 558 (docs, R87): the residual cases — no bound; Proposition E; Prefix Reduction Lemma (Lean repaired); census ≤ 19 leaves; Theorem U′; C99
+
+- Report `docs/rta97-r87-residual-2026-12-20.md`; code, outputs and the Lean prototype `lean/PrefixRed.lean` in `probes/prototypes/stage558/`
+  (untracked; the submitted version kept as `lean/PrefixRed_v1.lean`); the reviewer's files (incl. `Vac.lean`) in
+  `probes/prototypes/stage558/review_r87/` (untracked); laptop under `memguard.sh`, lefford for n = 17–19.
+- **Proposition E** [paper, R87, reviewed once; C95 ⇒ C97 modulo TopTerm]: C97 ⇒ C95; C95 ⇒ C97 modulo "every closed no-hnf S-term has a
+  permanent item". A size bound on the residual cases is therefore C95 itself (modulo that fact). Proposition R, Round Lemma [paper, reviewed once].
+- **Prefix Reduction Lemma** [paper, R87, reviewed once]: strictly extends the Reduction Lemma (2,996 of 7,535 residual terms at 12 leaves).
+  Certificate form [Lean prototype]: the submitted version was **vacuous** (review B1: `BoundBelow` over all terms; `K S S S` has no
+  certificate). Repaired to K-free terms; satisfiability witness `boundBelow_ten : BoundBelow F96 10` by `decide +kernel` over all 2,056
+  K-free terms of ≤ 9 leaves (151 state-34 terms by generated certificates, re-checked by the kernel); `w1_PRL_inst`, `w2_PRL_inst`,
+  `PRL_prefix_inst`; control `control_KSSS`. 8.6 s, 2.1 GB; 58 theorems, axioms ⊆ propext, Quot.sound (`PrefixRed_build2.out`).
+- **Residual census** 8–19 leaves [checked in Python, exact upper bounds; SO_H capped]: adepth ≤ 5 at 17 leaves, ≤ 6 at 18 and 19 (C96's bound not
+  met); maximum certified depth max(4, ⌊(n − 6)/2⌋) for 12 ≤ n ≤ 19. **Theorem U′** adepth(u_j) ≤ j + 1 [Lean prototype]. Minimal obstruction:
+  the 9-leaf head class of S S S (S S S) S (S S).
+- **C99** [conjecture]: adepth(t) ≤ max(4, ⌊(|t| − 6)/2⌋); with the census below 12 ⇒ C96; ⟺ its SO case at ≥ 20 leaves modulo the item fact
+  (unconditionally in certificate form). Task 2 (C98) assessed only.
+- Review (1 blocking, 1 major, 5 minor, 6 nits; all applied): B1 Lean PRL vacuous, repaired; m1 item fact for the C99 equivalence; n1 Prop E
+  only C95 ⇒ C97 uses TopTerm; n2 adepth definition; n3 SO uncapped vs SO_H; n4 "≥ 39" capped; n5 manual polling, timeline incomplete. Reviewer
+  verification: Lean recompiles (39 theorems, axioms clean); 17-leaf 8 / 34 and 19-leaf 10 at depth 6 (+ sample) reproduced by an independent
+  checker; census arithmetic consistent.
+- Process: lefford nominal 35 × 2,200,000 = 77.0 M ≤ 78.125 M KiB; `~/ccp/s558` removed; machines clean (reviewer-checked); manual polling disclosed.
+- Next: C99 on the SO class; lower bounds (adepth(u_j) ≥ j + 1, C98); the item fact without TopTerm; engine-different core of C44′. Next free
+  conjecture C100. No joinable pair; RTA #97 open. Notes §151.
+
