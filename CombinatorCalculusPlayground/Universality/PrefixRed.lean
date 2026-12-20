@@ -472,35 +472,35 @@ theorem spine_apps : ∀ (h : Term) (r : List Term), spineLength (apps h r) = sp
       rw [apps_cons, spine_apps (app h a) r]
       simp [spineLength, List.length_cons]; omega
 
-def kSSS : Term := app (app (app K S) S) S
+def vacKSSS : Term := app (app (app K S) S) S
 
-theorem kSSS_noStep (u : Term) (h : HeadStep kSSS u) : False := by
-  unfold kSSS at h
+theorem kSSS_noStep (u : Term) (h : HeadStep vacKSSS u) : False := by
+  unfold vacKSSS at h
   cases h with
   | arg _ h1 => cases h1 with
     | arg _ h2 => cases h2 with
       | arg _ h3 => cases h3
 
-theorem kSSS_steps (u : Term) (h : HeadSteps kSSS u) : u = kSSS := by
+theorem kSSS_steps (u : Term) (h : HeadSteps vacKSSS u) : u = vacKSSS := by
   cases h with
   | refl => rfl
   | tail h1 _ => exact absurd h1 (kSSS_noStep _)
 
-theorem kSSS_noCert (d : Nat) : ¬ DepthLE kSSS d := by
+theorem kSSS_noCert (d : Nat) : ¬ DepthLE vacKSSS d := by
   intro hd
   cases hd with
   | hnf hw hs =>
-      rw [kSSS_steps _ hw] at hs; simp [kSSS, spineLength] at hs
+      rw [kSSS_steps _ hw] at hs; simp [vacKSSS, spineLength] at hs
   | item hc _ =>
       obtain ⟨E, r, h, hn⟩ := hc
       have he := kSSS_steps _ h
       have h3 := hn.self
       have hs := congrArg spineLength he
       rw [spine_apps] at hs
-      simp [kSSS, spineLength] at hs
+      simp [vacKSSS, spineLength] at hs
       omega
 
-theorem kSSS_not_kfree : ¬ KFree kSSS := by
+theorem kSSS_not_kfree : ¬ KFree vacKSSS := by
   intro h
   cases h with
   | app h1 _ => cases h1 with
@@ -513,11 +513,11 @@ def BoundBelowAll (f : Nat → Nat) (n : Nat) : Prop :=
 
 theorem not_boundBelowAll (f : Nat → Nat) (n : Nat) (hn : 5 ≤ n) : ¬ BoundBelowAll f n := by
   intro hb
-  obtain ⟨d, _, hd⟩ := hb kSSS (by simp [kSSS, leafCount]; omega)
+  obtain ⟨d, _, hd⟩ := hb vacKSSS (by simp [vacKSSS, leafCount]; omega)
   exact kSSS_noCert d hd
 
 /-- the control: K S S S refutes v1's bound at n = 10 but not the K-free one, which holds. -/
-theorem control_KSSS : ¬ BoundBelowAll F96 10 ∧ ¬ KFree kSSS ∧ BoundBelow F96 10 :=
+theorem control_KSSS : ¬ BoundBelowAll F96 10 ∧ ¬ KFree vacKSSS ∧ BoundBelow F96 10 :=
   ⟨not_boundBelowAll F96 10 (by decide), kSSS_not_kfree, boundBelow_ten⟩
 
 

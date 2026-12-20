@@ -52,7 +52,7 @@ def test_witnesses():
     assert 'theorem PRL_prefix_inst' in p and 'exact PRL_prefix F96 9 c96_mono boundBelow_nine h hk hn hl' in p
     assert re.search(r'PRL_item F96 10 \(c96_adm 10 \(by decide\)\) boundBelow_ten', p)
     assert re.search(r'def BoundBelow .*\n  ∀ u, KFree u →', p)
-    assert re.search(r'theorem control_KSSS : ¬ BoundBelowAll F96 10 ∧ ¬ KFree kSSS ∧ BoundBelow F96 10', p)
+    assert re.search(r'theorem control_KSSS : ¬ BoundBelowAll F96 10 ∧ ¬ KFree vacKSSS ∧ BoundBelow F96 10', p)
     c = src('C95Obstr.lean')
     assert 'theorem AinfClass.witness : AinfClass (fun _ => False)' in c
     assert 'theorem tauClass_inhabited : TauClass TauOnly ∧ TauOnly K' in c
