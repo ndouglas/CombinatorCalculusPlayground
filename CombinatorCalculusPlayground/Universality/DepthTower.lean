@@ -1,18 +1,19 @@
 import CombinatorCalculusPlayground.Universality.ADepth
 
 /-!
-# Stage 559: the R86 tower t_k — Theorem U (adepth(t_k) ≤ k + 2), the root's period, Theorem L's glue
+# Stage 559: the R86 tower t_k — Theorem U (certificate form: `DepthLE (tk k) (k + 2)`), the root's period, Theorem L
 
-Promoted from the Stage 557 (R86) prototype `probes/prototypes/stage557/lean/DepthCert.lean` in the reviewer's
-choice-free version `review_r86/r86rev/DC4.lean` (R86 review; nit 2 — stale title and duplicated `period34` bullet —
-fixed here). Report: `docs/rta97-r86-depth-2026-12-19.md`. Certificates are the shared `ADepth.CertItem` /
+Promoted from the Stage 557 (R86) Lean prototype (untracked) in the R86 reviewer's choice-free version (R86 review;
+nit 2 — stale title and duplicated `period34` bullet — fixed here). Report: `docs/rta97-r86-depth-2026-12-19.md`
+(§2.2, §3.4, §6). Certificates are the shared `ADepth.CertItem` /
 `ADepth.DepthLE` over kernel terms (`ADepth.lean`); size is the kernel's `leafCount`.
 
 The family (R86 §2.2): Y₀ = S (S S), Y_{j+1} = S S Y_j, D_j = Y_j S, t_k = S (S S S S) (S S) D_k, G = S S D_k,
 H = G G, B = S (S G) H, node k j = D_j H B.
 
 * `t1_le3 : DepthLE (tk 1) 3`, `t2_le4`, `t3_le5`, `t4_le6` — explicit item paths, by `decide +kernel` (`pathB`).
-* **`theoremU`** — `DepthLE (tk k) (k + 2)` for every k ≥ 1 (Theorem U), uniform proof via the macro rules
+* **`theoremU`** — `DepthLE (tk k) (k + 2)` for every k ≥ 1 (Theorem U [kernel, certificate form]; the reading
+  adepth(t_k) ≤ k + 2 is [paper], adepth not being defined in Lean), uniform proof via the macro rules
   (`rootS`, `ruleF`, `ruleD`, `ruleD0`), `phaseA`, `phaseB`, `root_GHB`, `st_Y`, `st_D`.
 * `period` — the root's period (R86 §3.4): G B_n B_{n+1} r⃗ ⟶h* G B_{n+1} B_{n+2} (s⃗ ++ r⃗) for every k, n, r⃗
   (`unfoldU`, `stepH`, `unfoldUH`, `chainG`, `chainSG`); r⃗ is never consumed.
@@ -23,14 +24,17 @@ H = G G, B = S (S G) H, node k j = D_j H B.
 * `root34` — t_k ⟶h* G B₀ B₁ r⃗₀ with every entry of r⃗₀ in state 34 (k ≥ 1; `phaseA34`, `phaseB34`).
 * `configs`, **`lowerL`** — Theorem L's glue: every head reduct of t_k is followed by one whose bottom-p argument has
   state 34, for every p. So every permanent item of t_k has no hnf and (with `cert_root`, `ADepth.certItem_perm`:
-  t_k has a permanent item) adepth(t_k) ≥ 2 [paper glue, R86 §3.4]. This is the reviewer's choice-free proof (DC4's
-  `lowerL'`); the prototype's `lowerL` depended on choice (via `omega`).
+  t_k has a permanent item) adepth(t_k) ≥ 2 [paper glue, R86 §3.4]. This is the R86 reviewer's choice-free proof
+  (the reviewer's `lowerL'`); the prototype's `lowerL` depended on choice (via `omega`).
 
 * **`theoremL`** (Stage 559) — Theorem L in certificate form [kernel]: for k ≥ 1, `¬ DepthLE (tk k) d` for d ≤ 1.
   Every certified item of t_k is in state 34 (`certItem_st`: `ADepth.certItem_perm` keeps it at a fixed bottom
   position, `lowerL` finds state 34 there), hence has no hnf (`certItem_noHnf`), and t_k itself has none
   (`noHnf_tk`). With `theoremU`, the certified depth of t_k lies in [2, k + 2]. (The adepth reading, adepth(t_k) ≥ 2,
-  stays [paper]: it needs that every A∞ item is a certified one.)
+  stays [paper] only because adepth itself has no Lean definition: "a permanent item, in the head-reduction sense,
+  is a `CertItem`" already follows from existing lemmas — `CertItem` asks only for a `NoHnf` prefix, which
+  `NoHnf.of_headSeq` (`HeadNorm.lean`: K-free and every head reduct of spine ≥ 3) supplies; Stage 559 review n2.)
+* `control_pathB` — negative controls: two bad item paths for t₂ are rejected by `pathB`.
 
 Hypotheses: `1 ≤ k` only (`theoremU`, `period34`, `root34`, `lowerL`); it is met at every k ≥ 1, e.g. `t1_le3` is
 `theoremU`'s statement at k = 1 checked independently by kernel evaluation. No hypothesis structures.
@@ -54,7 +58,8 @@ def Hh (k : Nat) : Term := app (G k) (G k)
 def B (k : Nat) : Term := ap2 S (app S (G k)) (Hh k)
 def node (k j : Nat) : Term := ap2 (D j) (Hh k) (B k)
 
-/-- adepth(t₁) ≤ 3: t₁ ∋ D₁ H B ∋ D₀ H B ∋ B (hnf). Steps / indices from `leanpath.out`. -/
+/-- adepth(t₁) ≤ 3 (certificate form): t₁ ∋ D₁ H B ∋ D₀ H B ∋ B (hnf). Steps / indices from the R86 probe's path
+search (untracked prototype output; R86 report §2.2). -/
 theorem t1_le3 : DepthLE (tk 1) 3 :=
   pathB_sound [(44, 4, node 1 1), (3, 4, node 1 0), (8, 4, B 1)] (tk 1) 0 (by decide +kernel)
 
@@ -71,6 +76,14 @@ theorem t3_le5 : DepthLE (tk 3) 5 :=
 theorem t4_le6 : DepthLE (tk 4) 6 :=
   pathB_sound [(89, 4, node 4 4), (3, 4, node 4 3), (3, 4, node 4 2), (3, 4, node 4 1), (3, 4, node 4 0),
     (8, 4, B 4)] (tk 4) 0 (by decide +kernel)
+
+/-- (Stage 559 review n4) negative controls for `pathB`, the R86 prototype's expected-to-fail `control_bad` /
+`control_bad2`: t₂'s path with one item step skipped (`node 2 1` then `B 2` directly), and with the wrong argument
+index 3 at the first step, are both rejected. -/
+theorem control_pathB :
+    pathB (tk 2) [(59, 4, node 2 2), (3, 4, node 2 1), (8, 4, B 2)] 0 = false ∧
+    pathB (tk 2) [(59, 3, node 2 2), (3, 4, node 2 1), (3, 4, node 2 0), (8, 4, B 2)] 0 = false := by
+  decide +kernel
 
 
 -- ## Theorem U for every k ≥ 1 (R86 §2.2): DepthLE (tk k) (k + 2)
@@ -698,14 +711,9 @@ theorem root34 (k : Nat) (hk : 1 ≤ k) : ∃ r : List Term, All34 r ∧ HeadSte
 
 -- ## Theorem L, the glue: every late enough head reduct of t_k has, at any fixed bottom position, an entry of state 34
 
-theorem sz_pos : ∀ t, 1 ≤ leafCount t
-  | .S => by simp [leafCount]
-  | .K => by simp [leafCount]
-  | .app f x => by have := sz_pos f; simp only [leafCount]; omega
-
 theorem hstep_sz_le {t u : Term} (h : HeadStep t u) : leafCount t ≤ leafCount u := by
   induction h with
-  | root f g x => have := sz_pos x; simp only [leafCount]; omega
+  | root f g x => have := leafCount_pos x; simp only [leafCount]; omega
   | arg a _ ih => simp only [leafCount]; omega
 
 theorem hsteps_sz_le {t u : Term} (h : HeadSteps t u) : leafCount t ≤ leafCount u := by
@@ -722,8 +730,8 @@ theorem sz_apps : ∀ (l : List Term) (h : Term), l.length ≤ leafCount (apps h
           intro l
           induction l with
           | nil => intro g; simp [apps]
-          | cons b l ih => intro g; have := ih (app g b); have := sz_pos b; simp only [apps, leafCount, List.length_cons] at *; omega
-        have := this l (app h a); have := sz_pos (app h a); omega
+          | cons b l ih => intro g; have := ih (app g b); have := leafCount_pos b; simp only [apps, leafCount, List.length_cons] at *; omega
+        have := this l (app h a); have := leafCount_pos (app h a); omega
       simpa using h2
 
 /-- the configurations C_n on the head path of t_k, with their frozen part `S` (all in state 34, length ≥ n). -/
@@ -742,7 +750,7 @@ theorem configs (k : Nat) (hk : 1 ≤ k) : ∀ n, ∃ S : List Term, All34 S ∧
 /-- the bottom-`p` argument of `w` (p = 0: the last argument). -/
 def bot (w : Term) (p : Nat) : Option Term := ((unapps w).2.reverse)[p]?
 
-/-- **Glue of Theorem L** (R86 review, choice-free version `DC4.lean`). For every head reduct w of t_k and every position p,
+/-- **Glue of Theorem L** (R86 review, the reviewer's choice-free version). For every head reduct w of t_k and every position p,
 some later head reduct w′ has at bottom position p a term of BEKW state 34. So a permanent item of t_k (constant at a
 fixed bottom position from some reduct on) has state 34, hence no hnf (`HnfAut.noHnf_of_st`): adepth(t_k) ≥ 2 [paper glue]. -/
 theorem lowerL (k : Nat) (hk : 1 ≤ k) (w : Term) (hw : HeadSteps (tk k) w) (p : Nat) :

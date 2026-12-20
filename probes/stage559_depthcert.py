@@ -1,6 +1,6 @@
 # Stage 559: generator of the certificate table `tab` in Universality/PrefixRed.lean (the block between BEGIN / END;
 # the rest of that file is hand-written). Ported from the Stage 558 prototype gencert.py (R87 review B1 repair) onto
-# the tracked BEKW table (stage468_hnfaut.TAB); output is byte-identical to the prototype's gen9.out.
+# the tracked BEKW table (stage468_hnfaut.TAB); output is identical to the prototype's gen9.out apart from the header line.
 #
 # For every closed S-term of <= NMAX leaves in BEKW state 34, find a certificate in the format of the Lean checker
 # `ADepth.checkC`: item(n, i, c) = after n head steps the prefix keeping the first i arguments is in state 34 and

@@ -62,6 +62,27 @@ def test_witnesses():
     assert 'theorem theoremL (k : Nat) (hk : 1 ≤ k) : ∀ d, d ≤ 1 → ¬ DepthLE (tk k) d' in t
 
 
+def test_review_fixes():
+    # Stage 559 review n3: PRL_item with a no-hnf item (t = e8 e8, n = 10) and PRL_prefix with a non-empty r.
+    p = src('PrefixRed.lean')
+    assert 'theorem PRL_item_nohnf_inst : ∃ d, d ≤ F96 10 ∧ DepthLE (app e8 e8) d' in p
+    assert 'theorem PRL_prefix_nonempty_inst : ∃ d, d ≤ F96 10 ∧ DepthLE (apps e8 [S, S]) d' in p
+    # n4: negative controls for the item-path checkers (a bad certificate is rejected).
+    assert re.search(r'theorem control_checkC : checkC \(\.item 8 3 \(\.hnf 0\)\) e8 = true ∧ '
+                     r'checkC \(\.item 8 2 \(\.hnf 0\)\) e8 = false', p)
+    t = src('DepthTower.lean')
+    assert re.search(r'theorem control_pathB :\n    pathB \(tk 2\) .* = false ∧', t)
+    # n5: the K-free scope is stated.
+    assert 'Scope: K-free terms' in src('ADepth.lean')
+    # nit 3: no root-namespace names from these modules; library lemmas reused.
+    for f in FILES:
+        assert '_root_.' not in src(f), f
+    assert 'sz_pos' not in t and 'leafCount_pos' in t
+    # nit 2: no untracked prototype paths cited.
+    for f in FILES:
+        assert not re.search(r'probes/prototypes|DC4\.lean|leanpath\.out|prlwit\.py', src(f)), f
+
+
 def test_pins():
     audit = open(os.path.join(ROOT, 'CombinatorCalculusPlayground', 'Audit.lean')).read()
     for f, ns in FILES.items():

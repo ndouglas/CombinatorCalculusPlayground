@@ -5,7 +5,7 @@ import CombinatorCalculusPlayground.Universality.ADepth
 /-!
 # Stage 559: C95's hypothesis structure `AinfClass`, its closure facts, and two controls
 
-Promoted from the Stage 556 (R85) prototype `probes/prototypes/stage556/lean/C95Obstr.lean` (reviewed, R85 review;
+Promoted from the Stage 556 (R85) Lean prototype (untracked; reviewed, R85 review;
 nit 5 — an unlabelled meta-claim in the docstring — fixed here). Report: `docs/rta97-r85-c95-2026-12-19.md`.
 Stated over kernel terms (`Term`, `HeadStep`, `HeadSteps`, `KFree`, `HeadStep.det` from `HeadNorm.lean`).
 
@@ -49,7 +49,8 @@ inductive HSN : Nat → Term → Term → Prop
   | refl (t : Term) : HSN 0 t t
   | tail {n : Nat} {t u v : Term} : HeadStep t u → HSN n u v → HSN (n + 1) t v
 
-theorem _root_.HeadSteps.toN {t u : Term} (h : HeadSteps t u) : ∃ n, HSN n t u := by
+/-- a head sequence has a length (in namespace `C95`; Stage 559 review nit 3: no root-namespace names). -/
+theorem HSN.of_headSteps {t u : Term} (h : HeadSteps t u) : ∃ n, HSN n t u := by
   induction h with
   | refl t => exact ⟨0, .refl t⟩
   | tail s _ ih => obtain ⟨n, hn⟩ := ih; exact ⟨n + 1, .tail s hn⟩
@@ -124,14 +125,14 @@ variable {A : Term → Prop}
 theorem AinfClass.not_S (hA : AinfClass A) : ¬ A S := by
   intro h
   obtain ⟨E, c, hs, _, _⟩ := hA.unfold _ h
-  obtain ⟨n, hn⟩ := hs.toN
+  obtain ⟨n, hn⟩ := HSN.of_headSteps hs
   have := Hnf2.hsn (show Hnf2 S from Or.inl rfl) hn
   cases this
 
 theorem AinfClass.not_S1 (hA : AinfClass A) (f : Term) : ¬ A (app S f) := by
   intro h
   obtain ⟨E, c, hs, hE, _⟩ := hA.unfold _ h
-  obtain ⟨n, hn⟩ := hs.toN
+  obtain ⟨n, hn⟩ := HSN.of_headSteps hs
   have := Hnf2.hsn (show Hnf2 (app S f) from Or.inr (Or.inl ⟨f, rfl⟩)) hn
   cases this
   exact hA.not_S hE
@@ -142,7 +143,7 @@ theorem AinfClass.not_hnf2 (hA : AinfClass A) {w : Term} (hw : Hnf2 w) : ¬ A w 
   · exact hA.not_S h
   · exact hA.not_S1 f h
   · obtain ⟨E, c, hs, hE, _⟩ := hA.unfold _ h
-    obtain ⟨n, hn⟩ := hs.toN
+    obtain ⟨n, hn⟩ := HSN.of_headSteps hs
     have := Hnf2.hsn (show Hnf2 (app (app S f) g) from Or.inr (Or.inr ⟨f, g, rfl⟩)) hn
     cases this
     exact hA.not_S1 f hE
@@ -158,7 +159,7 @@ theorem AinfClass.never_at (hA : AinfClass A) (m : Nat)
   | app E₀ c₀ ihE₀ _ =>
     intro hE w hw hH
     obtain ⟨E₁, c₁, hs, hA₁, _⟩ := hA.unfold _ hE
-    obtain ⟨p, hp⟩ := hs.toN
+    obtain ⟨p, hp⟩ := HSN.of_headSteps hs
     rcases hp.cmp hw with ⟨hle, h⟩ | ⟨hlt, h⟩
     · -- w is on the way to `E₁ c₁`
       generalize hk : p - m = k at h
@@ -189,21 +190,16 @@ theorem AinfClass.never (hA : AinfClass A) : ∀ m E, A E → ∀ w, HSN m E w �
   | ind m ih => exact hA.never_at m ih
 
 theorem AinfClass.noHnf2 (hA : AinfClass A) {t w : Term} (ht : A t) (h : HeadSteps t w) : ¬ Hnf2 w := by
-  obtain ⟨n, hn⟩ := h.toN
+  obtain ⟨n, hn⟩ := HSN.of_headSteps h
   exact hA.never n t ht w hn
-
-theorem _root_.HeadSteps.kfree {t u : Term} (hk : KFree t) (h : HeadSteps t u) : KFree u := by
-  induction h with
-  | refl => exact hk
-  | tail s _ ih => exact ih (hk.of_step s.step)
 
 /-- **Closure under head reduction** (R84 Lemma A2, first clause; review n1's coinductive proof). -/
 theorem AinfClass.reducts (hA : AinfClass A) : AinfClass (fun u => ∃ t, A t ∧ HeadSteps t u) := by
-  refine ⟨fun u ⟨t, ht, hs⟩ => hs.kfree (hA.kfree t ht), ?_⟩
+  refine ⟨fun u ⟨t, ht, hs⟩ => (hA.kfree t ht).of_steps hs.steps, ?_⟩
   rintro u ⟨t, ht, htu⟩
   obtain ⟨E, c, hs, hE, hc⟩ := hA.unfold _ ht
-  obtain ⟨n, hn⟩ := hs.toN
-  obtain ⟨m, hm⟩ := htu.toN
+  obtain ⟨n, hn⟩ := HSN.of_headSteps hs
+  obtain ⟨m, hm⟩ := HSN.of_headSteps htu
   rcases hn.cmp hm with ⟨_, h⟩ | ⟨_, h⟩
   · exact ⟨E, c, h.toSteps, ⟨E, hE, .refl E⟩, ⟨c, hc, .refl c⟩⟩
   · obtain ⟨j, E', _, hj', rfl⟩ := lift (m - n) h fun j _ f g hh =>
@@ -275,6 +271,6 @@ theorem hnf2_of_spine : ∀ {w : Term}, KFree w → spineLength w ≤ 2 → Hnf2
 theorem AinfClass.not_depthLE_zero (hA : AinfClass A) {t : Term} (ht : A t) : ¬ ADepth.DepthLE t 0 := by
   intro h
   cases h with
-  | hnf hw hs => exact hA.noHnf2 ht hw (hnf2_of_spine (hw.kfree (hA.kfree t ht)) hs)
+  | hnf hw hs => exact hA.noHnf2 ht hw (hnf2_of_spine ((hA.kfree t ht).of_steps hw.steps) hs)
 
 end C95

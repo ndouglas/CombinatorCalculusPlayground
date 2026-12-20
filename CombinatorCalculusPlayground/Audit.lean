@@ -20537,6 +20537,8 @@ theorem Stage530.t3_link : TwinInvDeferCerts.t3 = TwinInvCerts.t3 := rfl
 #guard_msgs in #print axioms DepthTower.t3_le5
 /-- info: 'DepthTower.t4_le6' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms DepthTower.t4_le6
+/-- info: 'DepthTower.control_pathB' depends on axioms: [propext] -/
+#guard_msgs in #print axioms DepthTower.control_pathB
 /-- info: 'DepthTower.ruleF' does not depend on any axioms -/
 #guard_msgs in #print axioms DepthTower.ruleF
 /-- info: 'DepthTower.ruleD' does not depend on any axioms -/
@@ -20621,8 +20623,6 @@ theorem Stage530.t3_link : TwinInvDeferCerts.t3 = TwinInvCerts.t3 := rfl
 #guard_msgs in #print axioms DepthTower.phaseB34
 /-- info: 'DepthTower.root34' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms DepthTower.root34
-/-- info: 'DepthTower.sz_pos' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms DepthTower.sz_pos
 /-- info: 'DepthTower.hstep_sz_le' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms DepthTower.hstep_sz_le
 /-- info: 'DepthTower.hsteps_sz_le' depends on axioms: [propext, Quot.sound] -/
@@ -20733,10 +20733,18 @@ theorem Stage530.t3_link : TwinInvDeferCerts.t3 = TwinInvCerts.t3 := rfl
 #guard_msgs in #print axioms PrefixRed.e8_noHnf
 /-- info: 'PrefixRed.not_boundBelow_zero' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms PrefixRed.not_boundBelow_zero
+/-- info: 'PrefixRed.PRL_item_nohnf_inst' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PrefixRed.PRL_item_nohnf_inst
+/-- info: 'PrefixRed.PRL_prefix_nonempty_inst' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PrefixRed.PRL_prefix_nonempty_inst
+/-- info: 'PrefixRed.control_checkC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PrefixRed.control_checkC
 /-- info: 'C95.AinfClass.witness' does not depend on any axioms -/
 #guard_msgs in #print axioms C95.AinfClass.witness
 /-- info: 'C95.HSN.toSteps' does not depend on any axioms -/
 #guard_msgs in #print axioms C95.HSN.toSteps
+/-- info: 'C95.HSN.of_headSteps' does not depend on any axioms -/
+#guard_msgs in #print axioms C95.HSN.of_headSteps
 /-- info: 'C95.HSN.zero_eq' does not depend on any axioms -/
 #guard_msgs in #print axioms C95.HSN.zero_eq
 /-- info: 'C95.HSN.cmp' depends on axioms: [propext] -/
@@ -20773,10 +20781,6 @@ theorem Stage530.t3_link : TwinInvDeferCerts.t3 = TwinInvCerts.t3 := rfl
 #guard_msgs in #print axioms C95.hnf2_of_spine
 /-- info: 'C95.AinfClass.not_depthLE_zero' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms C95.AinfClass.not_depthLE_zero
-/-- info: 'HeadSteps.toN' does not depend on any axioms -/
-#guard_msgs in #print axioms HeadSteps.toN
-/-- info: 'HeadSteps.kfree' does not depend on any axioms -/
-#guard_msgs in #print axioms HeadSteps.kfree
 -- Stage 559: Theorem L in certificate form (DepthTower.theoremL: t_k has no certificate of length ≤ 1).
 /-- info: 'DepthTower.bot_apps' depends on axioms: [propext] -/
 #guard_msgs in #print axioms DepthTower.bot_apps

@@ -4,9 +4,9 @@ import CombinatorCalculusPlayground.Universality.HnfAut
 /-!
 # Stage 559: A∞-depth certificates — the shared definitions (`CertItem`, `DepthLE`), checkers, lifting, permanence
 
-Promoted from the Stage 557 (R86) prototype `probes/prototypes/stage557/lean/DepthCert.lean` (reviewed, R86 review;
-choice-free variant `review_r86/r86rev/DC4.lean`) and the Stage 558 (R87) prototype
-`probes/prototypes/stage558/lean/PrefixRed.lean` (repaired after R87 review B1). Both prototypes defined `CertItem`
+Promoted from the Stage 557 (R86) and Stage 558 (R87) Lean prototypes (untracked; described in the reports
+`docs/rta97-r86-depth-2026-12-19.md` §3.4, §6 and `docs/rta97-r87-residual-2026-12-20.md` §2.3, §7; the R86 one
+reviewed, in the reviewer's choice-free variant; the R87 one repaired after R87 review B1). Both prototypes defined `CertItem`
 and `DepthLE` separately (identically); this module is the ONE library definition, used by `DepthTower.lean`
 (R86: Theorem U, the period, Theorem L's glue) and `PrefixRed.lean` (R87: the Prefix Reduction Lemma, Theorem U′).
 
@@ -14,16 +14,24 @@ Everything is stated over the kernel's terms (`Term`), head steps (`HeadStep`, `
 the no-hnf predicate `NoHnf` (`InfSpine.lean`) and the BEKW automaton `HnfAut.st` (`HnfAut.noHnf_of_st`: a K-free
 term in state 34 has no hnf). Kernel evaluation of head steps is `C92.hstepT` / `C92.hstepT_sound`.
 
+**Scope: K-free terms** (Stage 559 review n5). `HeadStep` has no K rule (it is S-only), while `NoHnf` uses full
+reduction. So `CertItem`, `DepthLE` and `certItem_perm`'s "every later head reduct" are meaningful only for K-free
+terms; on a term with K they refer to the S-only relation, not to real head reduction (e.g. `K S S S` has hnf `S S`
+but no certificate, `PrefixRed.kSSS_noCert`). Every use in the library is on K-free terms (`PrefixRed.BoundBelow`
+quantifies over K-free terms only).
+
 * `CertItem t c` — `t ⟶h* (E c) r⃗` with `NoHnf E`: a certified item. `certItem_perm`: `c` then stays in place in
   every later head reduct, i.e. it is a permanent item of `t` (R86 §1.1, IC) [kernel].
 * `DepthLE t n` — a certified item path of length `n` from `t` to a term with a head reduct of spine length ≤ 2.
   Reading: `DepthLE t n` gives adepth(t) ≤ n (R86 §1.1, [paper] reading of a permanent item as an A∞ item; the
-  predicate itself is what is checked). `DepthLE` is an inductive predicate, not a hypothesis structure; its
-  inhabitants are `depthLE_S`, the tower instances `DepthTower.t1_le3` … `t4_le6`, `DepthTower.theoremU`,
-  `PrefixRed.theoremU'`, and the 2,056-term table behind `PrefixRed.boundBelow_ten`; `PrefixRed.kSSS_noCert` shows it
-  is not trivially true.
+  predicate itself is what is checked; Theorems U, U′ and L are therefore [kernel, certificate form]). `DepthLE` is
+  an inductive predicate, not a hypothesis structure; its inhabitants are `depthLE_S`, the tower instances
+  `DepthTower.t1_le3` … `t4_le6`, `DepthTower.theoremU`, `PrefixRed.theoremU'`, and the 2,056 K-free terms of ≤ 9
+  leaves behind `PrefixRed.boundBelow_ten` (the 151 state-34 terms by the 151-row certificate table `tab`, the other
+  1,905 by `hnfWithin`); `PrefixRed.kSSS_noCert` shows it is not trivially true.
 * Checkers (kernel-evaluated by `decide +kernel`): `pathB` / `pathB_sound` (R86: explicit item paths), `checkC` /
-  `checkC_sound` (R87: certificate trees `Cert`), with `iter`, `certItemB`, `hnfB`, `hnfWithin`.
+  `checkC_sound` (R87: certificate trees `Cert`), with `iter`, `certItemB`, `hnfB`, `hnfWithin`. Negative controls
+  (bad certificates rejected): `DepthTower.control_pathB`, `PrefixRed.control_checkC`.
 * Lifting (R87 §2): `certItem_head`, `depthLE_head` (certificates are invariant under head reduction),
   `certItem_prefix` (an item of a prefix of a head reduct is an item of the term), `depthLE_noHnf` (a certificate of
   a no-hnf term starts with an item), `prefix_lift`.
@@ -55,6 +63,8 @@ def unapps : Term → Term × List Term
   | .app f x => ((unapps f).1, (unapps f).2 ++ [x])
   | t => (t, [])
 
+/-- `apps` over a concatenation (a local copy of the root `apps_append` of `Sawtooth.lean`, which this module does
+not import). -/
 theorem apps_append : ∀ (h : Term) (l₁ l₂ : List Term), apps h (l₁ ++ l₂) = apps (apps h l₁) l₂
   | h, [], l₂ => rfl
   | h, a :: l₁, l₂ => by simp [apps_append (app h a) l₁ l₂]
