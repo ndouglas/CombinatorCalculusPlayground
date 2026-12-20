@@ -2,7 +2,7 @@ import CombinatorCalculusPlayground.Universality.Q10
 import CombinatorCalculusPlayground.Universality.HeadNorm
 
 /-!
-# Stage 554: C91 in the kernel — hnf-bisimilar K-free terms have the same BEKW state (INF-equal ⇒ deep-equal)
+# Stage 554: C91 in the kernel over hnf bisimulations (INF link [paper]) — hnf-bisimilar K-free terms have the same BEKW state
 
 R81 §4 (Theorem 4, [paper + Python], reviewed once): for closed K-free `t`, `u`, INF(t) = INF(u) ⇒ the BEKW state
 labellings of the common INF agree at every node (deep-equal), modulo `q10_iff`'s hypotheses. The paper proof:
@@ -36,7 +36,8 @@ level is by the size of a literal ancestor (`lit_hnf1`: a K-free term reducing t
 `a₀ ⟶* a`, by head normalisation). `k = 4` contradicts `boundCheck`.
 
 Consistency witnesses: `HnfBisim.witness` (the pairs of K-free terms with a common normal-form reduct; it relates
-distinct terms, `witness_ctl`). Control: `ctl_unary_fix` — `d0` fixes 5 and 10, so without the literal-unary
+distinct but convertible terms, `witness_ctl`) and `bisim_R2` (two syntactically different no-hnf terms `X` and
+`X S` in state 34, `X = S (S S S) S (S S S)`, no hypotheses; Stage 554 review n1). Control: `ctl_unary_fix` — `d0` fixes 5 and 10, so without the literal-unary
 argument the pair (5, 10) would sustain itself (R81 review).
 -/
 
@@ -353,8 +354,9 @@ theorem states_eq_of_bisim (hR : HnfBisim R) (hq : ∀ t, KFree t → NoHnf t �
     omega
 
 /-- **C91** [kernel, modulo `q10_iff`'s hypotheses: the hnf oracle `O`, top termination `htop` (Waldmann 1998),
-BEKW Theorem 14 `h14` (Waldmann 2000)]: hnf-bisimilar (in particular INF-equal) K-free terms have the same BEKW
-state; applied at every pair of corresponding nodes, their state labellings agree (deep equality). -/
+BEKW Theorem 14 `h14` (Waldmann 2000)]: hnf-bisimilar K-free terms have the same BEKW
+state; applied at every pair of corresponding nodes, their state labellings agree (deep equality). The kernel result is
+over hnf bisimulations; the link "INF-equal ⇒ hnf-bisimilar" (hence INF-equal ⇒ deep-equal) is [paper]. -/
 theorem c91 (O : HnfOracle) (htop : TopTerm) (h14 : ∀ t, KFree t → ¬ ArgSpiral t) (hR : HnfBisim R)
     {t u : Term} (h : R t u) : st t = st u :=
   states_eq_of_bisim hR (fun _ hk hn => Q10.q10_terms O htop h14 hk hn) h
@@ -393,5 +395,24 @@ theorem witness_ctl : NFRel (app (app (app S S) S) S) (app (app S S) (app S S)) 
     app (app (app S S) S) S ≠ app (app S S) (app S S) :=
   ⟨⟨.app (.app (.app .S .S) .S) .S, .app (.app .S .S) (.app .S .S), _, .S2 .S (.S1 .S),
     Steps.tail (Step.S_red S S S) (Steps.refl _), Steps.refl _⟩, by decide⟩
+
+/-- `S (S S S) S (S S S)`: in state 34, so without hnf. -/
+def X34 : Term := app (app (app S (app (app S S) S)) S) (app (app S S) S)
+
+theorem st_X34 : st X34 = 34 := by decide
+theorem st_X34S : st (app X34 S) = 34 := by decide
+
+/-- the pair `(X, X S)`. -/
+def R2 (t u : Term) : Prop := t = X34 ∧ u = app X34 S
+
+/-- **A second `HnfBisim` witness** (Stage 554 review n1): it relates two distinct no-hnf terms, `X` and `X S`,
+where the rank argument is not needed (no hypotheses: `HnfAut.noHnf_of_st`). -/
+theorem bisim_R2 : HnfBisim R2 where
+  kfree := by
+    rintro t u ⟨rfl, rfl⟩
+    exact ⟨kFree_iff.mp rfl, kFree_iff.mp rfl⟩
+  step := by
+    rintro t u ⟨rfl, rfl⟩
+    exact Or.inl ⟨HnfAut.noHnf_of_st (kFree_iff.mp rfl) st_X34, HnfAut.noHnf_of_st (kFree_iff.mp rfl) st_X34S⟩
 
 end C91

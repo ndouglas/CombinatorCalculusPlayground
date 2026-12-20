@@ -27,7 +27,8 @@ to head steps (`HeadStep.ofTerm`). Two kernel statements:
 
 **Controls** (reviewer's, R82 §8): `gfp_is_class` (the ∀-depth set is a `TinfClass`: the hypothesis is the gfp),
 `finite_depth`, `champ_TD5` (R81's 16-leaf champion has a complete T∞ prefix of depth 5: the approximants are
-inhabited), `champ_not_tdc6`, `XClass_inhabited` (with an Ω-like step `□ ⟶ S □ □` the same coinductive shape IS
+inhabited), `champ_not_tdc6`, `champT_KTD5` (the same champion as a kernel `Term` has `KTD` depth 5: the kernel-term
+approximants are inhabited, Stage 554 review m1), `XClass_inhabited` (with an Ω-like step `□ ⟶ S □ □` the same coinductive shape IS
 inhabited: emptiness is not an artefact of the definition). Consistency witnesses of the three hypothesis structures:
 `TinfClass.witness`, `HeadTinf.witness`, `ConvTinf.witness` (the empty predicate; the theorems say it is the only one).
 
@@ -944,6 +945,105 @@ theorem champ_TD5 : TD 5 champ := tdc_sound 200 5 champ (by decide)
 
 /-- ... and depth 6 fails for it (so the gfp test genuinely bites at depth 6 for this term, consistent with R81). -/
 theorem champ_not_tdc6 : tdc 3000 6 champ = false := by decide
+
+-- Kernel-term control (Stage 554 review m1): the approximants `KTD` over `Term` are inhabited too.
+
+/-- Boolean K-freeness. -/
+def kfb : Term → Bool
+  | .S => true
+  | .K => false
+  | .app f x => kfb f && kfb x
+
+theorem kfb_sound : ∀ t, kfb t = true → KFree t
+  | .S, _ => .S
+  | .K, h => by simp [kfb] at h
+  | .app f x, h => by
+      simp [kfb] at h
+      exact .app (kfb_sound f h.1) (kfb_sound x h.2)
+
+/-- one head step on kernel terms, as a function. -/
+def hstepT : Term → Option Term
+  | .app (.app (.app .S a) b) c => some (Term.app (Term.app a c) (Term.app b c))
+  | .app f x => (hstepT f).map (fun f' => Term.app f' x)
+  | _ => none
+
+theorem hstepT_sound : ∀ t u, hstepT t = some u → _root_.HeadStep t u := by
+  intro t
+  induction t with
+  | S => intro u h; simp [hstepT] at h
+  | K => intro u h; simp [hstepT] at h
+  | app f x ihf _ =>
+      intro u h
+      match f, ihf, h with
+      | .app (.app .S a) b, _, h => simp [hstepT] at h; subst h; exact _root_.HeadStep.root a b x
+      | .S, _, h => simp [hstepT] at h
+      | .K, _, h => simp [hstepT] at h
+      | .app .S y, _, h => simp [hstepT] at h
+      | .app .K y, _, h => simp [hstepT] at h
+      | .app (.app .K z) y, _, h => simp [hstepT] at h
+      | .app (.app (.app g z) w) y, ihf, h =>
+          simp only [hstepT] at h
+          cases e : hstepT (Term.app (Term.app (Term.app g z) w) y) with
+          | none => rw [e] at h; simp at h
+          | some f' => rw [e] at h; simp at h; subst h; exact _root_.HeadStep.arg x (ihf f' e)
+
+/-- head-reduce to an arity-2 hnf within `fuel` steps. -/
+def hnfT : Nat → Term → Option (Term × Term)
+  | 0, _ => none
+  | fuel + 1, t =>
+      match t with
+      | .app (.app .S p) q => some (p, q)
+      | _ => match hstepT t with
+             | some u => hnfT fuel u
+             | none => none
+
+theorem hnfT_sound : ∀ n t p q, hnfT n t = some (p, q) →
+    _root_.HeadSteps t (Term.app (Term.app Term.S p) q) := by
+  intro n
+  induction n with
+  | zero => intro t p q h; simp [hnfT] at h
+  | succ n ih =>
+      intro t p q h
+      unfold hnfT at h
+      split at h
+      · injection h with h; injection h with e1 e2; subst e1; subst e2; exact .refl _
+      · revert h
+        cases e : hstepT t with
+        | none => intro h; cases h
+        | some u => intro h; exact .tail (hstepT_sound t u e) (ih u p q h)
+
+/-- a Boolean evaluator for `KTD`. -/
+def ktdc (fuel : Nat) : Nat → Term → Bool
+  | 0, t => kfb t
+  | n + 1, t => kfb t && (match hnfT fuel t with
+      | some (p, q) => ktdc fuel n p && ktdc fuel n q
+      | none => false)
+
+theorem ktdc_sound (fuel : Nat) : ∀ n t, ktdc fuel n t = true → KTD n t := by
+  intro n
+  induction n with
+  | zero => intro t h; exact kfb_sound t h
+  | succ n ih =>
+      intro t h
+      simp only [ktdc, Bool.and_eq_true] at h
+      obtain ⟨h1, h2⟩ := h
+      refine ⟨kfb_sound t h1, ?_⟩
+      cases e : hnfT fuel t with
+      | none => rw [e] at h2; simp at h2
+      | some pq =>
+          obtain ⟨p, q⟩ := pq
+          rw [e] at h2; simp only [Bool.and_eq_true] at h2
+          exact ⟨p, q, hnfT_sound fuel t p q e, ih p h2.1, ih q h2.2⟩
+
+/-- the champion as a kernel term (the same tree as `champ`). -/
+def champT : Term := Term.app (Term.app (Term.app (Term.app Term.S (Term.app Term.S Term.S))
+  (Term.app Term.S Term.S)) (Term.app (Term.app Term.S Term.S) (Term.app (Term.app Term.S Term.S)
+  (Term.app (Term.app Term.S Term.S) (Term.app Term.S (Term.app Term.S (Term.app Term.S Term.S))))))) Term.S
+
+theorem champT_ofTerm : ofTerm champT = champ := rfl
+
+/-- **Non-vacuity control on kernel terms** (Stage 554 review m1): the champion has `KTD` depth 5. -/
+theorem champT_KTD5 : KTD 5 champT := ktdc_sound 200 5 champT (by decide)
 
 /-- Structural control: the same coinductive shape over a step relation extended by an Ω-like constant
 (hole ⟶ S hole hole) IS inhabited. So emptiness is not a structural artefact of the definition. -/

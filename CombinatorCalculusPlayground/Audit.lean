@@ -20462,3 +20462,22 @@ theorem Stage530.t3_link : TwinInvDeferCerts.t3 = TwinInvCerts.t3 := rfl
 #guard_msgs in #print axioms C91.HnfBisim.witness
 /-- info: 'C91.witness_ctl' does not depend on any axioms -/
 #guard_msgs in #print axioms C91.witness_ctl
+-- Stage 554 review (m1, n1): kernel-term KTD control, second HnfBisim witness.
+/-- info: 'C92.kfb_sound' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C92.kfb_sound
+/-- info: 'C92.hstepT_sound' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C92.hstepT_sound
+/-- info: 'C92.hnfT_sound' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C92.hnfT_sound
+/-- info: 'C92.ktdc_sound' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C92.ktdc_sound
+/-- info: 'C92.champT_ofTerm' does not depend on any axioms -/
+#guard_msgs in #print axioms C92.champT_ofTerm
+/-- info: 'C92.champT_KTD5' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C92.champT_KTD5
+/-- info: 'C91.st_X34' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C91.st_X34
+/-- info: 'C91.st_X34S' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C91.st_X34S
+/-- info: 'C91.bisim_R2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C91.bisim_R2

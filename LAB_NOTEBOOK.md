@@ -12157,10 +12157,10 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Next: kernel port of Theorem 1 (mirror on `Ctx`, multi-atom `Hidden`); C93 / C94 (an order decreasing along
   β-successors); pin C92. No joinable pair; RTA #97 open. Notes §146.
 
-## 2026-12-17 — Stage 554 (kernel pins): C92 over kernel terms, Nest, NotC82; C91 by a rank certificate
+## 2026-12-17 — Stage 554 (kernel pins): C92 over kernel terms, Nest, NotC82; C91 by a rank certificate (kernel over hnf bisimulations, INF link [paper])
 
-- New tracked modules `Universality/Nest.lean`, `C92.lean`, `NotC82.lean`, `C91.lean`; 160 theorems pinned in
-  `Audit.lean`, axioms ⊆ [propext, Quot.sound]. No compute beyond builds (laptop, `memguard.sh`). Not reviewed.
+- New tracked modules `Universality/Nest.lean`, `C92.lean`, `NotC82.lean`, `C91.lean`; 169 theorems pinned in
+  `Audit.lean`, axioms ⊆ [propext, Quot.sound]. No compute beyond builds (laptop, `memguard.sh`). Reviewed once.
 - **C92** [kernel, no hypotheses]: `no_Tinf` (marked terms, R82), `no_Tinf_head` (K-free `Term`, `HeadSteps`),
   `no_Tinf_conv` (any reduction, via `headSteps_of_hnf`, `hnf2_of_joinable`, confluence), `finite_depth_term`;
   reviewer's controls `gfp_is_class`, `finite_depth`, `champ_TD5`, `champ_not_tdc6`, `XClass_inhabited`; consistency
@@ -12172,4 +12172,8 @@ separation stands; `stage425_pairs16w40_4m.out`).
   `HnfAut.tab` (`decide +kernel`; column classes: 6 on the `d0` rows); `HnfBisim` (hnf skeleton of INF equality,
   witness `HnfBisim.witness`); `states_eq_of_bisim`, `c91`; arity-1 runs finite by `lit_hnf1`. The INF ⇒
   hnf-bisimulation link stays paper (no INF in Lean).
-- Next: review; kernel port of R83's Theorem 1; C93 / C94. No joinable pair; RTA #97 open. Notes §147.
+- Review (0 blocking, 0 major, 1 minor, 3 nits; all applied): m1 `champT_KTD5` (kernel-term `KTD` control); n1
+  `bisim_R2` (`X = S (S S S) S (S S S)` and `X S`, state 34); n2 labels: C91 is [kernel] over hnf bisimulations, the
+  INF link [paper]; n3 `probes/test_stage554_c91.py` (gfp sizes 1122, 528, 78, 2, 0; certificate with and without
+  column folding). 169 pins in all.
+- Next: kernel port of R83's Theorem 1; C93 / C94. No joinable pair; RTA #97 open. Notes §147.
