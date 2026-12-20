@@ -1,4 +1,5 @@
 import CombinatorCalculusPlayground
+import CombinatorCalculusPlayground.Universality.NoArgSpiralGuard
 
 open Term
 
