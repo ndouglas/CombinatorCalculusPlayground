@@ -206,3 +206,7 @@ import CombinatorCalculusPlayground.Universality.Nest
 import CombinatorCalculusPlayground.Universality.C92
 import CombinatorCalculusPlayground.Universality.NotC82
 import CombinatorCalculusPlayground.Universality.C91
+import CombinatorCalculusPlayground.Universality.ADepth
+import CombinatorCalculusPlayground.Universality.DepthTower
+import CombinatorCalculusPlayground.Universality.PrefixRed
+import CombinatorCalculusPlayground.Universality.C95Obstr
