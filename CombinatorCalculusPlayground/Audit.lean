@@ -181,6 +181,22 @@ import CombinatorCalculusPlayground.Universality.ADepth
 import CombinatorCalculusPlayground.Universality.DepthTower
 import CombinatorCalculusPlayground.Universality.PrefixRed
 import CombinatorCalculusPlayground.Universality.C95Obstr
+import CombinatorCalculusPlayground.Universality.ARBase
+import CombinatorCalculusPlayground.Universality.AREta
+import CombinatorCalculusPlayground.Universality.ARPeelA
+import CombinatorCalculusPlayground.Universality.ARProp3
+import CombinatorCalculusPlayground.Universality.ARArity
+import CombinatorCalculusPlayground.Universality.ARSt
+import CombinatorCalculusPlayground.Universality.ARBisim
+import CombinatorCalculusPlayground.Universality.ARCell1
+import CombinatorCalculusPlayground.Universality.AREta2
+import CombinatorCalculusPlayground.Universality.ARThm2
+import CombinatorCalculusPlayground.Universality.ARPropT
+import CombinatorCalculusPlayground.Universality.ARC101
+import CombinatorCalculusPlayground.Universality.ARProp1
+import CombinatorCalculusPlayground.Universality.ARCellSxy
+import CombinatorCalculusPlayground.Universality.ARConserv
+import CombinatorCalculusPlayground.Universality.ARCollapse
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -20796,3 +20812,755 @@ theorem Stage530.t3_link : TwinInvDeferCerts.t3 = TwinInvCerts.t3 := rfl
 #guard_msgs in #print axioms DepthTower.noHnf_tk
 /-- info: 'DepthTower.theoremL' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms DepthTower.theoremL
+-- Stage 564: the arity-collapse chain (R88-R91, promoted: ARBase ... ARCellSxy), conservation for CL(S) with
+-- atoms PROVED (ARConserv.conservation), and AR / AR0 / C100 assembled (ARCollapse: *_of_conservation; ar0, c100, ar).
+/-- info: 'ARBase.Step.cnt_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARBase.Step.cnt_le
+/-- info: 'ARBase.Step.cnt_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARBase.Step.cnt_zero
+/-- info: 'ARBase.Steps.cnt_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARBase.Steps.cnt_le
+/-- info: 'ARBase.Steps.cnt_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARBase.Steps.cnt_zero
+/-- info: 'ARBase.steps_app_cases' does not depend on any axioms -/
+#guard_msgs in #print axioms ARBase.steps_app_cases
+/-- info: 'ARBase.steps_split' does not depend on any axioms -/
+#guard_msgs in #print axioms ARBase.steps_split
+/-- info: 'ARBase.steps_S2'' does not depend on any axioms -/
+#guard_msgs in #print axioms ARBase.steps_S2'
+/-- info: 'ARBase.steps_S2' does not depend on any axioms -/
+#guard_msgs in #print axioms ARBase.steps_S2
+/-- info: 'ARBase.two_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARBase.two_le
+/-- info: 'ARBase.eta' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARBase.eta
+/-- info: 'ARBase.join_of_steps_left' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ARBase.join_of_steps_left
+/-- info: 'ARBase.join_comm' does not depend on any axioms -/
+#guard_msgs in #print axioms ARBase.join_comm
+/-- info: 'ARBase.join_symm' does not depend on any axioms -/
+#guard_msgs in #print axioms ARBase.join_symm
+/-- info: 'ARBase.Steps.apps' does not depend on any axioms -/
+#guard_msgs in #print axioms ARBase.Steps.apps
+/-- info: 'ARBase.sz_pos' does not depend on any axioms -/
+#guard_msgs in #print axioms ARBase.sz_pos
+/-- info: 'ARBase.cnt_Cl' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ARBase.cnt_Cl
+/-- info: 'ARBase.ev_toGT' does not depend on any axioms -/
+#guard_msgs in #print axioms ARBase.ev_toGT
+/-- info: 'ARBase.map_toGT' does not depend on any axioms -/
+#guard_msgs in #print axioms ARBase.map_toGT
+/-- info: 'ARBase.cnt_toGT' does not depend on any axioms -/
+#guard_msgs in #print axioms ARBase.cnt_toGT
+/-- info: 'ARBase.Cl_toGT' does not depend on any axioms -/
+#guard_msgs in #print axioms ARBase.Cl_toGT
+/-- info: 'ARBase.join_inst' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ARBase.join_inst
+/-- info: 'ARBase.toGT_step' does not depend on any axioms -/
+#guard_msgs in #print axioms ARBase.toGT_step
+/-- info: 'ARBase.toGT_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms ARBase.toGT_steps
+/-- info: 'ARBase.ev_join' does not depend on any axioms -/
+#guard_msgs in #print axioms ARBase.ev_join
+/-- info: 'R88Eta.eta_inst' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R88Eta.eta_inst
+/-- info: 'R88Eta.steps_rigid' does not depend on any axioms -/
+#guard_msgs in #print axioms R88Eta.steps_rigid
+/-- info: 'R88Eta.join_rigid' does not depend on any axioms -/
+#guard_msgs in #print axioms R88Eta.join_rigid
+/-- info: 'R88Eta.ss_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms R88Eta.ss_steps
+/-- info: 'R88Eta.lemmaB2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R88Eta.lemmaB2
+/-- info: 'R88Eta.lemmaB2_inst' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R88Eta.lemmaB2_inst
+/-- info: 'R88Eta.cnt_cfree' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R88Eta.cnt_cfree
+/-- info: 'R88Eta.steps_of_join_normal' does not depend on any axioms -/
+#guard_msgs in #print axioms R88Eta.steps_of_join_normal
+/-- info: 'R88Eta.nf_c1c3_c2c3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R88Eta.nf_c1c3_c2c3
+/-- info: 'R88Eta.steps_after' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R88Eta.steps_after
+/-- info: 'R88Eta.no_join_count' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R88Eta.no_join_count
+/-- info: 'R88Eta.nf_Sc1' does not depend on any axioms -/
+#guard_msgs in #print axioms R88Eta.nf_Sc1
+/-- info: 'R88Eta.nf_Sc1c2' does not depend on any axioms -/
+#guard_msgs in #print axioms R88Eta.nf_Sc1c2
+/-- info: 'R88Eta.lemma0_Sxy' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R88Eta.lemma0_Sxy
+/-- info: 'R88Eta.lemma0_Sx' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R88Eta.lemma0_Sx
+/-- info: 'R88Eta.S3_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms R88Eta.S3_steps
+/-- info: 'R88Eta.lemma0_inst' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R88Eta.lemma0_inst
+/-- info: 'R88PeelA.Step.bsub_step' does not depend on any axioms -/
+#guard_msgs in #print axioms R88PeelA.Step.bsub_step
+/-- info: 'R88PeelA.Steps.bsub_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms R88PeelA.Steps.bsub_steps
+/-- info: 'R88PeelA.sub_eq_S' does not depend on any axioms -/
+#guard_msgs in #print axioms R88PeelA.sub_eq_S
+/-- info: 'R88PeelA.sub_eq_SP' does not depend on any axioms -/
+#guard_msgs in #print axioms R88PeelA.sub_eq_SP
+/-- info: 'R88PeelA.sub_eq_SPQ' does not depend on any axioms -/
+#guard_msgs in #print axioms R88PeelA.sub_eq_SPQ
+/-- info: 'R88PeelA.Step.lift_sub' does not depend on any axioms -/
+#guard_msgs in #print axioms R88PeelA.Step.lift_sub
+/-- info: 'R88PeelA.Steps.lift_sub' does not depend on any axioms -/
+#guard_msgs in #print axioms R88PeelA.Steps.lift_sub
+/-- info: 'R88PeelA.Step.no1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R88PeelA.Step.no1
+/-- info: 'R88PeelA.Steps.no1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R88PeelA.Steps.no1
+/-- info: 'R88PeelA.sub_inj' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R88PeelA.sub_inj
+/-- info: 'R88PeelA.sub_id' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R88PeelA.sub_id
+/-- info: 'R88PeelA.join_iff_sub' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R88PeelA.join_iff_sub
+/-- info: 'R88PeelA.lemmaA2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R88PeelA.lemmaA2
+/-- info: 'R88PeelA.lemmaA2_inst' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R88PeelA.lemmaA2_inst
+/-- info: 'R88P3.mixCheck_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R88P3.mixCheck_ok
+/-- info: 'R88P3.a2mem_of' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R88P3.a2mem_of
+/-- info: 'R88P3.ne_appS' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R88P3.ne_appS
+/-- info: 'R88P3.cnt_one' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R88P3.cnt_one
+/-- info: 'R88P3.col_join' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R88P3.col_join
+/-- info: 'R88P3.col_hnf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R88P3.col_hnf
+/-- info: 'R88P3.col_of' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R88P3.col_of
+/-- info: 'R88P3.row_of' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R88P3.row_of
+/-- info: 'R88P3.prop3_arity2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R88P3.prop3_arity2
+/-- info: 'R88P3.toGT_kappa' does not depend on any axioms -/
+#guard_msgs in #print axioms R88P3.toGT_kappa
+/-- info: 'R88P3.prop3_inst' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R88P3.prop3_inst
+/-- info: 'R91AE.ev_map_appN' does not depend on any axioms -/
+#guard_msgs in #print axioms R91AE.ev_map_appN
+/-- info: 'R91AE.kfree_appT' does not depend on any axioms -/
+#guard_msgs in #print axioms R91AE.kfree_appT
+/-- info: 'R91AE.cnt_appN' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91AE.cnt_appN
+/-- info: 'R91AE.twin_closed' does not depend on any axioms -/
+#guard_msgs in #print axioms R91AE.twin_closed
+/-- info: 'R91AE.strict_hnf' does not depend on any axioms -/
+#guard_msgs in #print axioms R91AE.strict_hnf
+/-- info: 'R91AE.st_appT' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91AE.st_appT
+/-- info: 'R91AE.kfree_rz' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91AE.kfree_rz
+/-- info: 'R91AE.a2closed_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91AE.a2closed_ok
+/-- info: 'R91AE.a2mem_of' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91AE.a2mem_of
+/-- info: 'R91AE.strict_A2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91AE.strict_A2
+/-- info: 'R91AE.twin_st' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91AE.twin_st
+/-- info: 'R91AE.reachCheck_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91AE.reachCheck_ok
+/-- info: 'R91AE.row34' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91AE.row34
+/-- info: 'R91AE.a2mem_34' does not depend on any axioms -/
+#guard_msgs in #print axioms R91AE.a2mem_34
+/-- info: 'R91AE.d2Check_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91AE.d2Check_ok
+/-- info: 'R91AE.ctl_d2A2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91AE.ctl_d2A2
+/-- info: 'R91AE.pair2Check_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91AE.pair2Check_ok
+/-- info: 'R91AE.pair3Check_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91AE.pair3Check_ok
+/-- info: 'R91AE.stF_34' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91AE.stF_34
+/-- info: 'R91AE.stF_add' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91AE.stF_add
+/-- info: 'R91AE.col3_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91AE.col3_lt
+/-- info: 'R91AE.stF_col3_2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91AE.stF_col3_2
+/-- info: 'R91AE.stF_col3_3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91AE.stF_col3_3
+/-- info: 'R91AE.stF_col3_1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91AE.stF_col3_1
+/-- info: 'R91AE.strict_le3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91AE.strict_le3
+/-- info: 'R91AE.strict3_le5' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91AE.strict3_le5
+/-- info: 'R91AE.st_eq_strict' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91AE.st_eq_strict
+/-- info: 'R91AE.inst_strict2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91AE.inst_strict2
+/-- info: 'R91AE.inst_st' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91AE.inst_st
+/-- info: 'R91AE.row0Low_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91AE.row0Low_ok
+/-- info: 'R91AE.a2High_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91AE.a2High_ok
+/-- info: 'R91AE.normal_arg' does not depend on any axioms -/
+#guard_msgs in #print axioms R91AE.normal_arg
+/-- info: 'R91AE.low_tower' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91AE.low_tower
+/-- info: 'R91AE.Step.bsub4_step' does not depend on any axioms -/
+#guard_msgs in #print axioms R91AE.Step.bsub4_step
+/-- info: 'R91AE.Steps.bsub4_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms R91AE.Steps.bsub4_steps
+/-- info: 'R91AE.bsub4_eq_S' does not depend on any axioms -/
+#guard_msgs in #print axioms R91AE.bsub4_eq_S
+/-- info: 'R91AE.bsub4_eq_SP' does not depend on any axioms -/
+#guard_msgs in #print axioms R91AE.bsub4_eq_SP
+/-- info: 'R91AE.bsub4_eq_SPQ' does not depend on any axioms -/
+#guard_msgs in #print axioms R91AE.bsub4_eq_SPQ
+/-- info: 'R91AE.Step.lift4' does not depend on any axioms -/
+#guard_msgs in #print axioms R91AE.Step.lift4
+/-- info: 'R91AE.Steps.lift4' does not depend on any axioms -/
+#guard_msgs in #print axioms R91AE.Steps.lift4
+/-- info: 'R91AE.Step.noOne_step' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91AE.Step.noOne_step
+/-- info: 'R91AE.Steps.noOne_steps' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91AE.Steps.noOne_steps
+/-- info: 'R91AE.bsub4_inj' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91AE.bsub4_inj
+/-- info: 'R91AE.bsub4_toGT' does not depend on any axioms -/
+#guard_msgs in #print axioms R91AE.bsub4_toGT
+/-- info: 'R91AE.noOne_toGT' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91AE.noOne_toGT
+/-- info: 'R91AE.peel3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91AE.peel3
+/-- info: 'R91AE.lemma0_3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91AE.lemma0_3
+/-- info: 'R91AE.towers3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91AE.towers3
+/-- info: 'R91AE.no_strict3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91AE.no_strict3
+/-- info: 'R91AE.prop4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91AE.prop4
+/-- info: 'R91AE.ctl_towers' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91AE.ctl_towers
+/-- info: 'R91AE.sxSSX_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91AE.sxSSX_ok
+/-- info: 'R91AE.ssxSxy_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91AE.ssxSxy_ok
+/-- info: 'R91AE.strict_not_Sx_SSX' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91AE.strict_not_Sx_SSX
+/-- info: 'R91AE.strict_not_SSX_Sxy' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91AE.strict_not_SSX_Sxy
+/-- info: 'R91AE.eta_split' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91AE.eta_split
+/-- info: 'R91AE.down' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91AE.down
+/-- info: 'R91AE.collapse' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91AE.collapse
+/-- info: 'R91AE.collapse_inst' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91AE.collapse_inst
+/-- info: 'R91AE.etaHnf_of_strict' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91AE.etaHnf_of_strict
+/-- info: 'R91AE.ne_of_strict' does not depend on any axioms -/
+#guard_msgs in #print axioms R91AE.ne_of_strict
+/-- info: 'R91AE.strict_le3_strictR88' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91AE.strict_le3_strictR88
+/-- info: 'R91AE.st_eq_strictR88' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91AE.st_eq_strictR88
+/-- info: 'R91AE.no_strict3_strictR88' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91AE.no_strict3_strictR88
+/-- info: 'R91AE.prop4_strictR88' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91AE.prop4_strictR88
+/-- info: 'R91AE.strict_not_Sx_SSX_strictR88' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91AE.strict_not_Sx_SSX_strictR88
+/-- info: 'R91AE.strict_not_SSX_Sxy_strictR88' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91AE.strict_not_SSX_Sxy_strictR88
+/-- info: 'R88ST.inj2Check_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R88ST.inj2Check_ok
+/-- info: 'R88ST.ctl_row2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R88ST.ctl_row2
+/-- info: 'R88ST.a2mem_of' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R88ST.a2mem_of
+/-- info: 'R88ST.hnfRow_of' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R88ST.hnfRow_of
+/-- info: 'R88ST.row2_of' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R88ST.row2_of
+/-- info: 'R88ST.st_eq_strict2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R88ST.st_eq_strict2
+/-- info: 'R88ST.inst_P1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R88ST.inst_P1
+/-- info: 'R88ST.inst_P1_ne' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R88ST.inst_P1_ne
+/-- info: 'R88AR.lit_normal' does not depend on any axioms -/
+#guard_msgs in #print axioms R88AR.lit_normal
+/-- info: 'R88AR.lit_eq_of_bisim' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R88AR.lit_eq_of_bisim
+/-- info: 'R88AR.not_bisim_of_ne' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R88AR.not_bisim_of_ne
+/-- info: 'R88AR.inst_eq' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R88AR.inst_eq
+/-- info: 'R88AR.inst_ne' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R88AR.inst_ne
+/-- info: 'R89C1.cnt_pure' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R89C1.cnt_pure
+/-- info: 'R89C1.lsp_of_normal' does not depend on any axioms -/
+#guard_msgs in #print axioms R89C1.lsp_of_normal
+/-- info: 'R89C1.gd_ne' does not depend on any axioms -/
+#guard_msgs in #print axioms R89C1.gd_ne
+/-- info: 'R89C1.step_ne_c' does not depend on any axioms -/
+#guard_msgs in #print axioms R89C1.step_ne_c
+/-- info: 'R89C1.gd_app' does not depend on any axioms -/
+#guard_msgs in #print axioms R89C1.gd_app
+/-- info: 'R89C1.gd_app_inv' does not depend on any axioms -/
+#guard_msgs in #print axioms R89C1.gd_app_inv
+/-- info: 'R89C1.gd_of_pure' does not depend on any axioms -/
+#guard_msgs in #print axioms R89C1.gd_of_pure
+/-- info: 'R89C1.Step.gd' does not depend on any axioms -/
+#guard_msgs in #print axioms R89C1.Step.gd
+/-- info: 'R89C1.Steps.gd' does not depend on any axioms -/
+#guard_msgs in #print axioms R89C1.Steps.gd
+/-- info: 'R89C1.Step.bd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R89C1.Step.bd
+/-- info: 'R89C1.Steps.bd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R89C1.Steps.bd
+/-- info: 'R89C1.not_bd_of_gd' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R89C1.not_bd_of_gd
+/-- info: 'R89C1.bd_apps' does not depend on any axioms -/
+#guard_msgs in #print axioms R89C1.bd_apps
+/-- info: 'R89C1.apps_append' does not depend on any axioms -/
+#guard_msgs in #print axioms R89C1.apps_append
+/-- info: 'R89C1.head_bad' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R89C1.head_bad
+/-- info: 'R89C1.appN_ext' does not depend on any axioms -/
+#guard_msgs in #print axioms R89C1.appN_ext
+/-- info: 'R89C1.Steps.ext' does not depend on any axioms -/
+#guard_msgs in #print axioms R89C1.Steps.ext
+/-- info: 'R89C1.gd_ext' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R89C1.gd_ext
+/-- info: 'R89C1.bd_ext' does not depend on any axioms -/
+#guard_msgs in #print axioms R89C1.bd_ext
+/-- info: 'R89C1.steps_S1' does not depend on any axioms -/
+#guard_msgs in #print axioms R89C1.steps_S1
+/-- info: 'R89C1.not_join_gd_bd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R89C1.not_join_gd_bd
+/-- info: 'R89C1.cell1_ge2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R89C1.cell1_ge2
+/-- info: 'R89C1.cell1_le1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R89C1.cell1_le1
+/-- info: 'R89C1.cell1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R89C1.cell1
+/-- info: 'R89C1.cell1_normal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R89C1.cell1_normal
+/-- info: 'R89C1.cell1_inst' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R89C1.cell1_inst
+/-- info: 'R89C1.gd_control' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R89C1.gd_control
+/-- info: 'R89C1.bd_control' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R89C1.bd_control
+/-- info: 'R89E2.one_shape' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R89E2.one_shape
+/-- info: 'R89E2.two_shape' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R89E2.two_shape
+/-- info: 'R89E2.er' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R89E2.er
+/-- info: 'R89E2.strict2_cnt3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R89E2.strict2_cnt3
+/-- info: 'R89E2.Step.hd' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R89E2.Step.hd
+/-- info: 'R89E2.Steps.hd' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R89E2.Steps.hd
+/-- info: 'R89E2.hd_apps' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R89E2.hd_apps
+/-- info: 'R89E2.head_atom' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R89E2.head_atom
+/-- info: 'R89E2.no_hnf2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R89E2.no_hnf2
+/-- info: 'R89E2.no_strict_lss' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R89E2.no_strict_lss
+/-- info: 'R89E2.er_inst' does not depend on any axioms -/
+#guard_msgs in #print axioms R89E2.er_inst
+/-- info: 'R89E2.control_kappa' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R89E2.control_kappa
+/-- info: 'R89E2.lss_inst' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R89E2.lss_inst
+/-- info: 'R90T2.Step.app_tgt' does not depend on any axioms -/
+#guard_msgs in #print axioms R90T2.Step.app_tgt
+/-- info: 'R90T2.Steps.app_tgt' does not depend on any axioms -/
+#guard_msgs in #print axioms R90T2.Steps.app_tgt
+/-- info: 'R90T2.Steps.of_normal' does not depend on any axioms -/
+#guard_msgs in #print axioms R90T2.Steps.of_normal
+/-- info: 'R90T2.nf_SS' does not depend on any axioms -/
+#guard_msgs in #print axioms R90T2.nf_SS
+/-- info: 'R90T2.steps_atom1' does not depend on any axioms -/
+#guard_msgs in #print axioms R90T2.steps_atom1
+/-- info: 'R90T2.steps_atom2' does not depend on any axioms -/
+#guard_msgs in #print axioms R90T2.steps_atom2
+/-- info: 'R90T2.to_bhead' does not depend on any axioms -/
+#guard_msgs in #print axioms R90T2.to_bhead
+/-- info: 'R90T2.rt_claim' does not depend on any axioms -/
+#guard_msgs in #print axioms R90T2.rt_claim
+/-- info: 'R90T2.rt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R90T2.rt
+/-- info: 'R90T2.first_hnf' does not depend on any axioms -/
+#guard_msgs in #print axioms R90T2.first_hnf
+/-- info: 'R90T2.side1_hnf' does not depend on any axioms -/
+#guard_msgs in #print axioms R90T2.side1_hnf
+/-- info: 'R90T2.side1_to' does not depend on any axioms -/
+#guard_msgs in #print axioms R90T2.side1_to
+/-- info: 'R90T2.thm2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R90T2.thm2
+/-- info: 'R90T2.thm2_symm' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R90T2.thm2_symm
+/-- info: 'R90T2.Step.hdq90' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R90T2.Step.hdq90
+/-- info: 'R90T2.Steps.hdq90' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R90T2.Steps.hdq90
+/-- info: 'R90T2.notC_of_atom_head' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R90T2.notC_of_atom_head
+/-- info: 'R90T2.thm2_inst' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R90T2.thm2_inst
+/-- info: 'R90T2.thm2_app' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R90T2.thm2_app
+/-- info: 'R90T2.control_tower' does not depend on any axioms -/
+#guard_msgs in #print axioms R90T2.control_tower
+/-- info: 'R90T2.rt_inst' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R90T2.rt_inst
+/-- info: 'R90PT.gp_shift' does not depend on any axioms -/
+#guard_msgs in #print axioms R90PT.gp_shift
+/-- info: 'R90PT.tw_red' does not depend on any axioms -/
+#guard_msgs in #print axioms R90PT.tw_red
+/-- info: 'R90PT.Neu.not_S' does not depend on any axioms -/
+#guard_msgs in #print axioms R90PT.Neu.not_S
+/-- info: 'R90PT.Neu.normal' does not depend on any axioms -/
+#guard_msgs in #print axioms R90PT.Neu.normal
+/-- info: 'R90PT.nf_SA' does not depend on any axioms -/
+#guard_msgs in #print axioms R90PT.nf_SA
+/-- info: 'R90PT.tw_normal' does not depend on any axioms -/
+#guard_msgs in #print axioms R90PT.tw_normal
+/-- info: 'R90PT.Y_normal' does not depend on any axioms -/
+#guard_msgs in #print axioms R90PT.Y_normal
+/-- info: 'R90PT.gp_neu' does not depend on any axioms -/
+#guard_msgs in #print axioms R90PT.gp_neu
+/-- info: 'R90PT.one' does not depend on any axioms -/
+#guard_msgs in #print axioms R90PT.one
+/-- info: 'R90PT.redA' does not depend on any axioms -/
+#guard_msgs in #print axioms R90PT.redA
+/-- info: 'R90PT.redB' does not depend on any axioms -/
+#guard_msgs in #print axioms R90PT.redB
+/-- info: 'R90PT.redC' does not depend on any axioms -/
+#guard_msgs in #print axioms R90PT.redC
+/-- info: 'R90PT.bY_neu' does not depend on any axioms -/
+#guard_msgs in #print axioms R90PT.bY_neu
+/-- info: 'R90PT.bYc_neu' does not depend on any axioms -/
+#guard_msgs in #print axioms R90PT.bYc_neu
+/-- info: 'R90PT.nfA_normal' does not depend on any axioms -/
+#guard_msgs in #print axioms R90PT.nfA_normal
+/-- info: 'R90PT.nfB_normal' does not depend on any axioms -/
+#guard_msgs in #print axioms R90PT.nfB_normal
+/-- info: 'R90PT.nfC_normal' does not depend on any axioms -/
+#guard_msgs in #print axioms R90PT.nfC_normal
+/-- info: 'R90PT.gp_fst2' does not depend on any axioms -/
+#guard_msgs in #print axioms R90PT.gp_fst2
+/-- info: 'R90PT.gp_snd' does not depend on any axioms -/
+#guard_msgs in #print axioms R90PT.gp_snd
+/-- info: 'R90PT.hd_even' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R90PT.hd_even
+/-- info: 'R90PT.hd_odd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R90PT.hd_odd
+/-- info: 'R90PT.tw_inj' does not depend on any axioms -/
+#guard_msgs in #print axioms R90PT.tw_inj
+/-- info: 'R90PT.Y_inj' does not depend on any axioms -/
+#guard_msgs in #print axioms R90PT.Y_inj
+/-- info: 'R90PT.A_inj' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R90PT.A_inj
+/-- info: 'R90PT.B_inj' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R90PT.B_inj
+/-- info: 'R90PT.C_inj' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R90PT.C_inj
+/-- info: 'R90PT.par' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R90PT.par
+/-- info: 'R90PT.hdG' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R90PT.hdG
+/-- info: 'R90PT.hdB' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R90PT.hdB
+/-- info: 'R90PT.hdlaB' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R90PT.hdlaB
+/-- info: 'R90PT.hdC' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R90PT.hdC
+/-- info: 'R90PT.hdlaC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R90PT.hdlaC
+/-- info: 'R90PT.hdA_odd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R90PT.hdA_odd
+/-- info: 'R90PT.hdlaA_even' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R90PT.hdlaA_even
+/-- info: 'R90PT.A_ne_B' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R90PT.A_ne_B
+/-- info: 'R90PT.A_ne_C' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R90PT.A_ne_C
+/-- info: 'R90PT.B_ne_C' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R90PT.B_ne_C
+/-- info: 'R90PT.redT' does not depend on any axioms -/
+#guard_msgs in #print axioms R90PT.redT
+/-- info: 'R90PT.nfT_inj' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R90PT.nfT_inj
+/-- info: 'R90PT.of_normal' does not depend on any axioms -/
+#guard_msgs in #print axioms R90PT.of_normal
+/-- info: 'R90PT.join_nf' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R90PT.join_nf
+/-- info: 'R90PT.propT' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R90PT.propT
+/-- info: 'R90PT.propT_inst' does not depend on any axioms -/
+#guard_msgs in #print axioms R90PT.propT_inst
+/-- info: 'R91C.st91_lt' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91C.st91_lt
+/-- info: 'R91C.st91_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91C.st91_step
+/-- info: 'R91C.st91_steps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91C.st91_steps
+/-- info: 'R91C.h1_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91C.h1_ok
+/-- info: 'R91C.h2_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91C.h2_ok
+/-- info: 'R91C.inH1_S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91C.inH1_S
+/-- info: 'R91C.inH2_S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91C.inH2_S
+/-- info: 'R91C.inH1_of_steps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91C.inH1_of_steps
+/-- info: 'R91C.inH2_of_steps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91C.inH2_of_steps
+/-- info: 'R91C.low_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91C.low_ok
+/-- info: 'R91C.low_spec' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91C.low_spec
+/-- info: 'R91C.st0_S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91C.st0_S
+/-- info: 'R91C.tower_of_low' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91C.tower_of_low
+/-- info: 'R91C.cnt_AF' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91C.cnt_AF
+/-- info: 'R91C.ii_split' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91C.ii_split
+/-- info: 'R91C.gp91_shift' does not depend on any axioms -/
+#guard_msgs in #print axioms R91C.gp91_shift
+/-- info: 'R91C.tw_red91' does not depend on any axioms -/
+#guard_msgs in #print axioms R91C.tw_red91
+/-- info: 'R91C.gp91_st' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91C.gp91_st
+/-- info: 'R91C.certI' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91C.certI
+/-- info: 'R91C.certIII' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91C.certIII
+/-- info: 'R91C.certII23' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91C.certII23
+/-- info: 'R91C.certII4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91C.certII4
+/-- info: 'R91C.bad34' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91C.bad34
+/-- info: 'R91C.d3434' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91C.d3434
+/-- info: 'R91C.gs_from4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91C.gs_from4
+/-- info: 'R91C.af_twr' does not depend on any axioms -/
+#guard_msgs in #print axioms R91C.af_twr
+/-- info: 'R91C.towerHead' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91C.towerHead
+/-- info: 'R91C.towerHead4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91C.towerHead4
+/-- info: 'R91C.lt6' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R91C.lt6
+/-- info: 'R91C.c101' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91C.c101
+/-- info: 'R91C.c101_A1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91C.c101_A1
+/-- info: 'R91C.c101_B1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91C.c101_B1
+/-- info: 'R91C.cy_iff_tower' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91C.cy_iff_tower
+/-- info: 'R91P1.Twin1.r56' does not depend on any axioms -/
+#guard_msgs in #print axioms R91P1.Twin1.r56
+/-- info: 'R91P1.ARRel.rel' does not depend on any axioms -/
+#guard_msgs in #print axioms R91P1.ARRel.rel
+/-- info: 'R91P1.ar0_of_ar' does not depend on any axioms -/
+#guard_msgs in #print axioms R91P1.ar0_of_ar
+/-- info: 'R91P1.nn_and' does not depend on any axioms -/
+#guard_msgs in #print axioms R91P1.nn_and
+/-- info: 'R91P1.nn_em' does not depend on any axioms -/
+#guard_msgs in #print axioms R91P1.nn_em
+/-- info: 'R91P1.rel_nn' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91P1.rel_nn
+/-- info: 'R91P1.ar_nn_of_ar0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91P1.ar_nn_of_ar0
+/-- info: 'R91P1.ar_nn' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R91P1.ar_nn
+/-- info: 'R91P1.arrel_inst' does not depend on any axioms -/
+#guard_msgs in #print axioms R91P1.arrel_inst
+/-- info: 'ARCell.twr_eq' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ARCell.twr_eq
+/-- info: 'ARCell.side_eq' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ARCell.side_eq
+/-- info: 'ARCell.cellSxy' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARCell.cellSxy
+/-- info: 'ARCell.cellSxy_hyps' does not depend on any axioms -/
+#guard_msgs in #print axioms ARCell.cellSxy_hyps
+/-- info: 'ARConserv.Step.sz_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARConserv.Step.sz_le
+/-- info: 'ARConserv.Steps.sz_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARConserv.Steps.sz_le
+/-- info: 'ARConserv.Step.atLt' does not depend on any axioms -/
+#guard_msgs in #print axioms ARConserv.Step.atLt
+/-- info: 'ARConserv.Steps.atLt' does not depend on any axioms -/
+#guard_msgs in #print axioms ARConserv.Steps.atLt
+/-- info: 'ARConserv.atLt_abound' does not depend on any axioms -/
+#guard_msgs in #print axioms ARConserv.atLt_abound
+/-- info: 'ARConserv.mem_enum' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARConserv.mem_enum
+/-- info: 'ARConserv.kfree_toTerm' does not depend on any axioms -/
+#guard_msgs in #print axioms ARConserv.kfree_toTerm
+/-- info: 'ARConserv.toTerm_step' does not depend on any axioms -/
+#guard_msgs in #print axioms ARConserv.toTerm_step
+/-- info: 'ARConserv.toTerm_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms ARConserv.toTerm_steps
+/-- info: 'ARConserv.no_cycle' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARConserv.no_cycle
+/-- info: 'ARConserv.sn_of_noChain' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARConserv.sn_of_noChain
+/-- info: 'ARConserv.chain_steps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARConserv.chain_steps
+/-- info: 'ARConserv.steps_to_normal' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ARConserv.steps_to_normal
+/-- info: 'ARConserv.conservation' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARConserv.conservation
+/-- info: 'ARConserv.redex_or_not' does not depend on any axioms -/
+#guard_msgs in #print axioms ARConserv.redex_or_not
+/-- info: 'ARConserv.nf_app_of' does not depend on any axioms -/
+#guard_msgs in #print axioms ARConserv.nf_app_of
+/-- info: 'ARConserv.normal_or_step' does not depend on any axioms -/
+#guard_msgs in #print axioms ARConserv.normal_or_step
+/-- info: 'ARConserv.wn_of_sn' does not depend on any axioms -/
+#guard_msgs in #print axioms ARConserv.wn_of_sn
+/-- info: 'ARConserv.sn_appL' does not depend on any axioms -/
+#guard_msgs in #print axioms ARConserv.sn_appL
+/-- info: 'ARConserv.sn_of_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms ARConserv.sn_of_steps
+/-- info: 'ARConserv.sn_S' does not depend on any axioms -/
+#guard_msgs in #print axioms ARConserv.sn_S
+/-- info: 'ARConserv.not_sn_of_chain' does not depend on any axioms -/
+#guard_msgs in #print axioms ARConserv.not_sn_of_chain
+/-- info: 'ARConserv.not_SN_ez' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARConserv.not_SN_ez
+/-- info: 'ARConserv.not_WN_ez' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARConserv.not_WN_ez
+/-- info: 'ARCollapse.kfree_ofGT' does not depend on any axioms -/
+#guard_msgs in #print axioms ARCollapse.kfree_ofGT
+/-- info: 'ARCollapse.toGT_ofGT' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ARCollapse.toGT_ofGT
+/-- info: 'ARCollapse.normalForm_ofGT' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ARCollapse.normalForm_ofGT
+/-- info: 'ARCollapse.link' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ARCollapse.link
+/-- info: 'ARCollapse.ofGT_link_inst' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ARCollapse.ofGT_link_inst
+/-- info: 'ARCollapse.ofGT_ne' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ARCollapse.ofGT_ne
+/-- info: 'ARCollapse.twin_conv' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ARCollapse.twin_conv
+/-- info: 'ARCollapse.twin_conv'' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ARCollapse.twin_conv'
+/-- info: 'ARCollapse.normal_appL' does not depend on any axioms -/
+#guard_msgs in #print axioms ARCollapse.normal_appL
+/-- info: 'ARCollapse.normal_appR' does not depend on any axioms -/
+#guard_msgs in #print axioms ARCollapse.normal_appR
+/-- info: 'ARCollapse.shape' does not depend on any axioms -/
+#guard_msgs in #print axioms ARCollapse.shape
+/-- info: 'ARCollapse.classify' does not depend on any axioms -/
+#guard_msgs in #print axioms ARCollapse.classify
+/-- info: 'ARCollapse.not_E1_S' does not depend on any axioms -/
+#guard_msgs in #print axioms ARCollapse.not_E1_S
+/-- info: 'ARCollapse.eta_conv' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ARCollapse.eta_conv
+/-- info: 'ARCollapse.sx_ssx' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARCollapse.sx_ssx
+/-- info: 'ARCollapse.ssx_sxy' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARCollapse.ssx_sxy
+/-- info: 'ARCollapse.twin_symm' does not depend on any axioms -/
+#guard_msgs in #print axioms ARCollapse.twin_symm
+/-- info: 'ARCollapse.dispatch' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARCollapse.dispatch
+/-- info: 'ARCollapse.collapseGT' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARCollapse.collapseGT
+/-- info: 'ARCollapse.eta2GT' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARCollapse.eta2GT
+/-- info: 'ARCollapse.noOne_Cl' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ARCollapse.noOne_Cl
+/-- info: 'ARCollapse.noThree_Cl' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ARCollapse.noThree_Cl
+/-- info: 'ARCollapse.map_Cl' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ARCollapse.map_Cl
+/-- info: 'ARCollapse.normal_map' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ARCollapse.normal_map
+/-- info: 'ARCollapse.peelA' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARCollapse.peelA
+/-- info: 'ARCollapse.peelB' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ARCollapse.peelB
+/-- info: 'ARCollapse.reducible_of_peel' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARCollapse.reducible_of_peel
+/-- info: 'ARCollapse.sn_appN' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARCollapse.sn_appN
+/-- info: 'ARCollapse.nfTwin_of_twin' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ARCollapse.nfTwin_of_twin
+/-- info: 'ARCollapse.twin_dec' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ARCollapse.twin_dec
+/-- info: 'ARCollapse.ar0_of_conservation' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARCollapse.ar0_of_conservation
+/-- info: 'ARCollapse.c100_of_conservation' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARCollapse.c100_of_conservation
+/-- info: 'ARCollapse.ar_of_conservation' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARCollapse.ar_of_conservation
+/-- info: 'ARCollapse.rel_pos' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARCollapse.rel_pos
+/-- info: 'ARCollapse.ar_of_dec_aux' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARCollapse.ar_of_dec_aux
+/-- info: 'ARCollapse.ar_of_dec' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARCollapse.ar_of_dec
+/-- info: 'ARCollapse.ar0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARCollapse.ar0
+/-- info: 'ARCollapse.c100' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARCollapse.c100
+/-- info: 'ARCollapse.ar' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARCollapse.ar
+/-- info: 'ARCollapse.ar_of_em' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARCollapse.ar_of_em
+/-- info: 'ARCollapse.cl_Sk₁' does not depend on any axioms -/
+#guard_msgs in #print axioms ARCollapse.cl_Sk₁
+/-- info: 'ARCollapse.cl_Sk₂' does not depend on any axioms -/
+#guard_msgs in #print axioms ARCollapse.cl_Sk₂
+/-- info: 'ARCollapse.nf_Sk₁' does not depend on any axioms -/
+#guard_msgs in #print axioms ARCollapse.nf_Sk₁
+/-- info: 'ARCollapse.nf_Sk₂' does not depend on any axioms -/
+#guard_msgs in #print axioms ARCollapse.nf_Sk₂
+/-- info: 'ARCollapse.ne_Sk' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ARCollapse.ne_Sk
+/-- info: 'ARCollapse.dispatch_inst' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARCollapse.dispatch_inst
+/-- info: 'ARCollapse.nfTwin2_Sk' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ARCollapse.nfTwin2_Sk
+/-- info: 'ARCollapse.peel_inst' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARCollapse.peel_inst
+/-- info: 'ARCollapse.c100_inst' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARCollapse.c100_inst
+/-- info: 'ARCollapse.cl_k₁' does not depend on any axioms -/
+#guard_msgs in #print axioms ARCollapse.cl_k₁
+/-- info: 'ARCollapse.cl_k₂' does not depend on any axioms -/
+#guard_msgs in #print axioms ARCollapse.cl_k₂
+/-- info: 'ARCollapse.r56Twin_kappa' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ARCollapse.r56Twin_kappa
+/-- info: 'ARCollapse.ar0_inst' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARCollapse.ar0_inst
+/-- info: 'ARCollapse.ar_inst' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARCollapse.ar_inst
