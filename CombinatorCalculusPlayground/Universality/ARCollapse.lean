@@ -22,8 +22,8 @@ The statements are R56's / R58's, over `C45.GT Nat` with the library's transcrip
 Results (all [kernel]):
 * `ar0_of_conservation : Conservation → AR0`, `c100_of_conservation : Conservation → C100`,
   `ar_of_conservation : Conservation → ARnn` where `ARnn` is AR with `¬¬` on each pair's conclusion: R91 Prop 1's
-  (⇐) splits on "R56-reducible or not", which is not decidable; classically `ARnn ↔ AR`, and constructively
-  `ar_of_dec : AR0 → (∀ x y, R56Reducible x y ∨ ¬ R56Reducible x y) → AR` isolates exactly that step;
+  (⇐) splits on "R56-reducible or not", which is not known to be decidable (not decided here); classically
+  `ARnn ↔ AR`, and constructively `ar_of_dec : AR0 → (∀ x y, R56Reducible x y ∨ ¬ R56Reducible x y) → AR` isolates exactly that step;
 * with `ARConserv.conservation`: **`ar0 : AR0`, `c100 : C100`, `ar : ARnn`** outright, and `ar_of_em`.
 
 Glue (R91 §6 remaining work): (a) the GT ↔ Term normal-form link (`ofGT`, `link`: a closed normal `GT` side is the
@@ -36,7 +36,9 @@ on normal forms; no conservation needed there). Conservation is used only to get
 one at arity N ≥ 2 (`sn_appN`, subterms of an SN term are SN) and to decide "twin at arity 1" (`twin_dec`), which turns
 the cell's `¬¬` into a twin.
 Witnesses at the use sites: `ofGT_link_inst`, `dispatch_inst` (S κᵢ), `peel_inst`, `c100_inst`, `ar0_inst` (κ),
-`ar_inst`.
+`ar_inst`. Branch coverage (review n2): `ar0_inst2` (κ at arity 2: `ar0`'s collapse branch), `dispatch_inst_sxy`,
+`sxy_path_inst` (S (S S) κᵢ: collapse → dispatch → `cellSxy` → `twin_dec`), `cellSxy_joint` (all of `cellSxy`'s
+hypotheses at one pair); the branches with no instance, and why, are listed at "Branch coverage" below.
 -/
 
 namespace ARCollapse
@@ -436,5 +438,100 @@ theorem ar_inst : ¬¬ R91P1.ARRel (TwinKappa.Free.κ₁ : GT Nat) TwinKappa.Fre
     ¬¬ R91P1.ARRel (S ⬝ TwinKappa.Free.κ₁ : GT Nat) (S ⬝ TwinKappa.Free.κ₂) :=
   ⟨ar _ _ cl_k₁ cl_k₂ r56Twin_kappa,
     ar _ _ cl_Sk₁ cl_Sk₂ ⟨nf_Sk₁, nf_Sk₂, ne_Sk, 2, nfTwin2_Sk⟩⟩
+
+/-! ## Branch coverage (Stage 564 review n2)
+
+`ar0_inst` takes `ar0`'s arity-1 branch (κ's R56 twin law is given at n = 1); `ar0_inst2` gives κ's twin law at
+n = 2, so `ar0`'s `m + 2` branch (collapse) has a jointly inhabited instance. The pair `S (S S) κᵢ` (closed, normal,
+distinct, twins at arities 1 and 2, both sides in the η-case at arity 2, of class (Sxy, Sxy), not of peel shape) runs
+the non-peel branch: collapse → dispatch → `cellSxy` → `twin_dec` (`sxy_path_inst`), and meets all of `cellSxy`'s
+hypotheses at once (`ARCell`-joint instance `cellSxy_joint`). It is R56-reducible (context `S (S S) □`,
+`sxy_reducible`), so it is not an `ar0` instance. Not reached, and why:
+* `ar0`'s collapse → dispatch → `twin_dec` path on an **irreducible** pair needs an irreducible closed twin pair with
+  both sides in the η-case (`x c₁ ⟶* S p q`), so with an `S`-headed arity-1 normal form. The only kernel-irreducible
+  pairs are K(V) (`TwinKappa.Free.K_irreducible`), and `K₁ V c₁`, `K₂ V c₁` have `c₁`-headed normal forms (checked in
+  Python for every normal V ≤ 5 leaves; for κ, `κN (c 1)`), so no K(V) enters the η-case; a new irreducibility proof
+  (non-twin proofs for every sub-pair position, as for K(V)) is beyond a review fix.
+* A strict arity-2 pair (twins at 2, not at 1) takes the peel branch (`dispatch_inst`, `c100_inst`), and by
+  `reducible_of_peel` it is R56-reducible, so it is never an `ar0` instance.
+* `c100`'s non-peel branches (twin at arity 1 from the η-split; `¬¬` twin at arity 1 from `dispatch`) contradict the
+  hypothesis `¬ NfTwinAt 1`, and `dispatch`'s other non-peel cells (`S` side; (Sx, SSX), (SSX, Sxy), (Sx, Sxy)) are
+  refuted by `not_E1_S`, the state cells and Theorem 1: these branches have no instance by the theorems themselves. -/
+
+/-- `ar0` with κ's R56 twin law at arity 2 (common normal form `κN c₁ ⬝ c₂`): the `m + 2` branch, jointly inhabited. -/
+theorem ar0_inst2 : R91P1.Twin1 (TwinKappa.Free.κ₁ : GT Nat) TwinKappa.Free.κ₂ :=
+  ar0 _ _ cl_k₁ cl_k₂
+    ⟨TwinKappa.Free.K₁_nf TwinKappa.Free.nf_S, TwinKappa.Free.K₂_nf TwinKappa.Free.nf_S, TwinKappa.Free.K_ne_term S,
+      2, TwinKappa.Free.κN (c 1) ⬝ c 2,
+      TwinKappa.Free.nf_app_of_hd TwinKappa.Free.κN_nf (TwinKappa.Free.nf_c 2) rfl,
+      GT.Steps.congL (TwinKappa.Free.κ₁_app _), GT.Steps.congL (TwinKappa.Free.κ₂_app _)⟩
+    TwinKappa.Free.kappa_irreducible.not_R56Reducible
+
+theorem cl_SSSk₁ : Cl (S ⬝ (S ⬝ S) ⬝ TwinKappa.Free.κ₁ : GT Nat) := ⟨⟨trivial, trivial, trivial⟩, cl_k₁⟩
+theorem cl_SSSk₂ : Cl (S ⬝ (S ⬝ S) ⬝ TwinKappa.Free.κ₂ : GT Nat) := ⟨⟨trivial, trivial, trivial⟩, cl_k₂⟩
+theorem nf_SSSk₁ : Normal (S ⬝ (S ⬝ S) ⬝ TwinKappa.Free.κ₁ : GT Nat) :=
+  TwinKappa.Free.nf_SAB (TwinKappa.Free.nf_SA TwinKappa.Free.nf_S) (TwinKappa.Free.K₁_nf TwinKappa.Free.nf_S)
+theorem nf_SSSk₂ : Normal (S ⬝ (S ⬝ S) ⬝ TwinKappa.Free.κ₂ : GT Nat) :=
+  TwinKappa.Free.nf_SAB (TwinKappa.Free.nf_SA TwinKappa.Free.nf_S) (TwinKappa.Free.K₂_nf TwinKappa.Free.nf_S)
+theorem ne_SSSk : (S ⬝ (S ⬝ S) ⬝ TwinKappa.Free.κ₁ : GT Nat) ≠ S ⬝ (S ⬝ S) ⬝ TwinKappa.Free.κ₂ := fun e => by
+  injection e with _ e; exact TwinKappa.Free.K_ne_term S e
+
+/-- `S (S S) κᵢ c₁ ⟶* S (κN c₁) (c₁ (κN c₁))` (two root steps, then κ inside). -/
+theorem SSSk₁_c1 : GT.Steps (S ⬝ (S ⬝ S) ⬝ TwinKappa.Free.κ₁ ⬝ c 1 : GT Nat)
+    (S ⬝ TwinKappa.Free.κN (c 1) ⬝ (c 1 ⬝ TwinKappa.Free.κN (c 1))) :=
+  .tail (.S_red _ _ _) (.tail (.S_red _ _ _) ((GT.Steps.congL (GT.Steps.congR (TwinKappa.Free.κ₁_app _))).trans
+    (GT.Steps.congR (GT.Steps.congR (TwinKappa.Free.κ₁_app _)))))
+
+theorem SSSk₂_c1 : GT.Steps (S ⬝ (S ⬝ S) ⬝ TwinKappa.Free.κ₂ ⬝ c 1 : GT Nat)
+    (S ⬝ TwinKappa.Free.κN (c 1) ⬝ (c 1 ⬝ TwinKappa.Free.κN (c 1))) :=
+  .tail (.S_red _ _ _) (.tail (.S_red _ _ _) ((GT.Steps.congL (GT.Steps.congR (TwinKappa.Free.κ₂_app _))).trans
+    (GT.Steps.congR (GT.Steps.congR (TwinKappa.Free.κ₂_app _)))))
+
+theorem nf_SSSk_w : Normal (S ⬝ TwinKappa.Free.κN (c 1) ⬝ (c 1 ⬝ TwinKappa.Free.κN (c 1)) : GT Nat) :=
+  TwinKappa.Free.nf_SAB TwinKappa.Free.κN_nf (TwinKappa.Free.nf_cA TwinKappa.Free.κN_nf)
+
+theorem twin1_SSSk : TwinAt 1 (S ⬝ (S ⬝ S) ⬝ TwinKappa.Free.κ₁) (S ⬝ (S ⬝ S) ⬝ TwinKappa.Free.κ₂) :=
+  ⟨_, SSSk₁_c1, SSSk₂_c1⟩
+
+theorem twin2_SSSk : TwinAt 2 (S ⬝ (S ⬝ S) ⬝ TwinKappa.Free.κ₁) (S ⬝ (S ⬝ S) ⬝ TwinKappa.Free.κ₂) :=
+  TwinKappa.Free.TwinAt.add twin1_SSSk 1
+
+theorem e1_SSSk₁ : E1 (S ⬝ (S ⬝ S) ⬝ TwinKappa.Free.κ₁) := ⟨_, _, SSSk₁_c1⟩
+theorem e1_SSSk₂ : E1 (S ⬝ (S ⬝ S) ⬝ TwinKappa.Free.κ₂) := ⟨_, _, SSSk₂_c1⟩
+
+theorem not_peel_SSSk : ¬ PeelShape (S ⬝ (S ⬝ S) ⬝ TwinKappa.Free.κ₁) (S ⬝ (S ⬝ S) ⬝ TwinKappa.Free.κ₂) := by
+  rintro (⟨a, b, e, -⟩ | ⟨a, b, e, -⟩)
+  · injection e with e _; cases e
+  · injection e with e _; injection e with _ e; cases e
+
+/-- **one pair meeting all of `ARCell.cellSxy`'s hypotheses at once** (x₁ = x₂ = S S, yᵢ = κᵢ). -/
+theorem cellSxy_joint : ¬¬ TwinAt 1 (S ⬝ (S ⬝ S) ⬝ TwinKappa.Free.κ₁) (S ⬝ (S ⬝ S) ⬝ TwinKappa.Free.κ₂) :=
+  ARCell.cellSxy ⟨trivial, trivial⟩ cl_k₁ ⟨trivial, trivial⟩ cl_k₂ (by decide) (by decide) ne_SSSk twin2_SSSk
+    ⟨_, _, SSSk₁_c1⟩ ⟨_, _, SSSk₂_c1⟩
+
+/-- `dispatch` at `S (S S) κᵢ`: every hypothesis inhabited, and the pair is not of peel shape, so the `(Sxy, Sxy)`
+branch (`cellSxy`) is the one taken. -/
+theorem dispatch_inst_sxy : ¬¬ TwinAt 1 (S ⬝ (S ⬝ S) ⬝ TwinKappa.Free.κ₁) (S ⬝ (S ⬝ S) ⬝ TwinKappa.Free.κ₂) := by
+  rcases dispatch cl_SSSk₁ cl_SSSk₂ nf_SSSk₁ nf_SSSk₂ ne_SSSk twin2_SSSk e1_SSSk₁ e1_SSSk₂ with h | h
+  · exact h
+  · exact absurd h not_peel_SSSk
+
+/-- **collapse → dispatch → `twin_dec`** at `S (S S) κᵢ` (twin law given at arity 2), as inside `ar0`'s `m + 2`
+branch, with SN at arity 1 from conservation: every hypothesis of each step inhabited. -/
+theorem sxy_path_inst : NfTwinAt 1 (S ⬝ (S ⬝ S) ⬝ TwinKappa.Free.κ₁) (S ⬝ (S ⬝ S) ⬝ TwinKappa.Free.κ₂) := by
+  have sx : SN (appN (S ⬝ (S ⬝ S) ⬝ TwinKappa.Free.κ₁ : GT Nat) 1) := conservation _ ⟨_, nf_SSSk_w, SSSk₁_c1⟩
+  have sy : SN (appN (S ⬝ (S ⬝ S) ⬝ TwinKappa.Free.κ₂ : GT Nat) 1) := conservation _ ⟨_, nf_SSSk_w, SSSk₂_c1⟩
+  rcases collapseGT cl_SSSk₁ cl_SSSk₂ nf_SSSk₁ nf_SSSk₂ ne_SSSk 2 twin2_SSSk with h1 | ⟨h2, e₁, e₂⟩
+  · exact nfTwin_of_twin sx sy h1
+  · rcases dispatch cl_SSSk₁ cl_SSSk₂ nf_SSSk₁ nf_SSSk₂ ne_SSSk h2 e₁ e₂ with hnn | hp
+    · rcases twin_dec sx sy with h1 | h1
+      · exact nfTwin_of_twin sx sy h1
+      · exact absurd h1 hnn
+    · exact absurd hp not_peel_SSSk
+
+/-- `S (S S) κᵢ` is R56-reducible (context `S (S S) □`, hole pair κ), so it is not an `ar0` instance. -/
+theorem sxy_reducible : R56Reducible (S ⬝ (S ⬝ S) ⬝ TwinKappa.Free.κ₁) (S ⬝ (S ⬝ S) ⬝ TwinKappa.Free.κ₂) :=
+  ⟨false, true, S ⬝ (S ⬝ S), TwinKappa.Free.κ₁, S ⬝ (S ⬝ S), TwinKappa.Free.κ₂, rfl, rfl,
+    .app .leafS (.app .leafS .leafS), .hole r56Twin_kappa, rfl⟩
 
 end ARCollapse

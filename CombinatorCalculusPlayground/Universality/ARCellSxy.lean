@@ -12,8 +12,10 @@ the common reduct has ≤ 2 copies of `c₂` (the count is decidable); otherwise
 (`R90T2.thm2`, `thm2_symm`) give condition (iii) of C101 on each side, C101 (`R91C.c101`) makes both sides tower
 sides `S tᵢ tⱼ`, and Proposition T (`R90PT.propT`) says distinct tower sides are not twins at arity 2. The conclusion
 is the double negation (the case split "twin at 1 or not" is the only classical step; with conservation it is
-decidable, `ARCollapse`). Non-vacuity (`cellSxy_hyps`): at the equal sides x = S S, y = S every hypothesis but distinctness holds, and the
-distinct tower sides S (S S) S, S (S (S S)) S meet every hypothesis but the twin law (which Proposition T refutes).
+decidable, `ARCollapse`). Non-vacuity, piecewise (`cellSxy_hyps`): at the equal sides x = S S, y = S every hypothesis
+but distinctness holds, and the distinct tower sides S (S S) S, S (S (S S)) S meet every hypothesis but the twin law
+(which Proposition T refutes). Jointly: `ARCollapse.cellSxy_joint` (x₁ = x₂ = S S, yᵢ = κᵢ meets every hypothesis at
+once; stated downstream, where κ's closedness and arity-1 law are at hand).
 -/
 
 namespace ARCell

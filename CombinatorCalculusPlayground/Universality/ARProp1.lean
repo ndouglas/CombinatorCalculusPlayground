@@ -12,7 +12,8 @@ Over `C45.GT Nat`. `R56Twin`, `R56Rel`, `R56Reducible` are the library's transcr
 * `ar0_of_ar` : AR → AR₀ (constructive).
 * `ar_nn_of_ar0` : AR₀ → for every closed R56 twin pair, `¬¬ ARRel x y` (constructive; strong induction on size).
   The only non-constructive step of R88's (⇐) is the case split "reducible or not", and R56-reducibility is not
-  decidable; so in a choice-free setting the conclusion is the double negation (classically: AR₀ → AR).
+  known to be decidable (not decided here); so in a choice-free setting the conclusion is the double negation
+  (classically: AR₀ → AR).
 -/
 
 namespace R91P1
@@ -114,8 +115,8 @@ theorem ar_nn_of_ar0 (h0 : AR0) : ∀ N x y, sz x + sz y < N → Cl x → Cl y �
 theorem ar_nn (h0 : AR0) {x y : GT Nat} (hx : Cl x) (hy : Cl y) (ht : R56Twin x y) : ¬¬ ARRel x y :=
   ar_nn_of_ar0 h0 _ x y (Nat.lt_succ_self _) hx hy ht
 
-/-- non-vacuity: `ARRel` relates distinct terms (an `app` node over a hole is possible only with a hole pair);
-here the trivial instance `S S`, `S S` (no hole) shows the `leafS`/`app` constructors typecheck at closed terms. -/
+/-- non-vacuity of the hole-free constructors: `ARRel (S S) (S S)` by `app` over two `leafS` (no hole; the context
+`C` is the whole term). Instances with holes are `ARCollapse.ar0_inst` (κ, the `hole` constructor via AR₀). -/
 theorem arrel_inst : ARRel (S ⬝ S : GT Nat) (S ⬝ S) := .app .leafS .leafS
 
 end R91P1
