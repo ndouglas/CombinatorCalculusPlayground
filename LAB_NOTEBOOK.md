@@ -12215,3 +12215,25 @@ separation stands; `stage425_pairs16w40_4m.out`).
   scripts in `probes/prototypes/stage556/review_r85/` (untracked).
 - Process: lefford cap 34 × 2,250,000 KiB = 76.5 M ≤ 78.125 M KiB; `~/ccp/s556` removed; machines clean.
 - Next: lower bound for t_k; a descent for C95 / C96; engine-different core of C44′. No joinable pair; RTA #97 open. Notes §149.
+
+## 2026-12-20 — Stage 557 (docs, R86): C96 open — exact census ≤ 19 leaves, Theorem U / Theorem L for t_k, Reduction Lemma, C97 ≡ a size bound
+
+- Report `docs/rta97-r86-depth-2026-12-19.md`; code, outputs and the Lean prototype `lean/DepthCert.lean` in `probes/prototypes/stage557/`
+  (untracked); the reviewer's scripts and outputs (incl. the choice-free `DC4.lean`) in `probes/prototypes/stage557/review_r86/` (untracked);
+  laptop under `memguard.sh`, lefford for n = 17–19.
+- **Census** [checked in Python, exact, ≤ 19 leaves; modulo `HnfAut.noHnf_of_st`]: C96 holds for every closed S-term of 8–19 leaves (189,381,761
+  state-34 terms certified; every other term reaches an hnf). Upper bounds only. At 17 and 19 leaves the first rung meets C96 exactly (42 at 6,
+  476 at 7), not re-certified at larger caps; best bounds ≤ 4 (≤ 15 leaves), ≤ 5 (16 leaves).
+- **Theorem U** (adepth(t_k) ≤ k + 2, k ≥ 1) and **Theorem L** (adepth(t_k) ≥ 2, k ≥ 1, the first lower bound on record) [Lean prototype, not in
+  library; axioms ⊆ propext, Quot.sound; the author's `lowerL` carried Classical.choice from an `omega`, the reviewer's `lowerL'` is choice-free].
+  The last definitional step of Theorem L is on paper. **C98** [conjecture]: adepth(t_k) ≥ k + 2.
+- **Counter lemma** adepth(D_j a b) = min(1 + adepth(D_{j−1} a b), adepth(a b)) and **Reduction Lemma** [paper, R86, reviewed once]: for an admissible f,
+  only residual terms (R84's two cases) can break the bound. **C97** [conjecture] (the residual step) is **equivalent to a size bound on A∞-depth**
+  (review m1), not a smaller sub-claim; C97 ⇒ C95. Descent measures (head piece, Dershowitz–Manna on pieces) not supported [measured, capped].
+- Review (0 blocking, 1 major, 5 minor, 6 nits; all applied except nit 2, the untracked Lean docstring): m1 C97 ≡ size bound; n1 choice from `omega`;
+  n2 no slack at 17 / 19; n3 H B item checked for k ≤ 12; n4 C88′ transfer and C91 restored in Task 2; n5 not all axioms printed. Reviewer
+  verification: census n ≤ 13 reproduced exactly by an independent reimplementation, state-34 counts 8–19 by an independent DP, rule sound
+  and an upper bound, `DepthCert.lean` recompiles, Theorem L / counter lemma / Reduction Lemma checked, 14k + 36 and DM negatives reproduced.
+- Process: lefford nominal 35 × 2,200,000 = 77.0 M ≤ 78.125 M KiB; `~/ccp/s557` removed; machines clean (reviewer-checked).
+- Next: C98 (the period analysis one level down), a descent for the residual class (C97); engine-different core of C44′. Next free conjecture C99.
+  No joinable pair; RTA #97 open. Notes §150.
