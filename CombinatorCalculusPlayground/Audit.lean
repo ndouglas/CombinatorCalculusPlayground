@@ -197,6 +197,7 @@ import CombinatorCalculusPlayground.Universality.ARProp1
 import CombinatorCalculusPlayground.Universality.ARCellSxy
 import CombinatorCalculusPlayground.Universality.ARConserv
 import CombinatorCalculusPlayground.Universality.ARCollapse
+import CombinatorCalculusPlayground.Universality.NoArgSpiral
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -21600,3 +21601,77 @@ theorem Stage530.t3_link : TwinInvDeferCerts.t3 = TwinInvCerts.t3 := rfl
 #guard_msgs in #print axioms ARCollapse.sxy_path_inst
 /-- info: 'ARCollapse.sxy_reducible' depends on axioms: [propext] -/
 #guard_msgs in #print axioms ARCollapse.sxy_reducible
+
+-- ## Stage 566: h14 in the kernel (Universality/NoArgSpiral.lean; R93, reviewed 0B/0m). `R93Spiral.h14`
+-- (no K-free argument spiral, BEKW Thm 14 left-spine case) with no hypotheses; non-vacuity control `spiralK`; the
+-- `h14`-free corollaries `X_nh` of all nine consumers of `h14`.
+/-- info: 'R93Spiral.Bnd.mono' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R93Spiral.Bnd.mono
+/-- info: 'R93Spiral.bnd_maxLab' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R93Spiral.bnd_maxLab
+/-- info: 'R93Spiral.labAcc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R93Spiral.labAcc
+/-- info: 'R93Spiral.acc_S' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R93Spiral.acc_S
+/-- info: 'R93Spiral.acc_K' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R93Spiral.acc_K
+/-- info: 'R93Spiral.acc_app' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R93Spiral.acc_app
+/-- info: 'R93Spiral.gt_wf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R93Spiral.gt_wf
+/-- info: 'R93Spiral.Gt.mono' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R93Spiral.Gt.mono
+/-- info: 'R93Spiral.rho_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R93Spiral.rho_step
+/-- info: 'R93Spiral.gt_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R93Spiral.gt_step
+/-- info: 'R93Spiral.gt_appL' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R93Spiral.gt_appL
+/-- info: 'R93Spiral.Star.mono' does not depend on any axioms -/
+#guard_msgs in #print axioms R93Spiral.Star.mono
+/-- info: 'R93Spiral.plus_of_cons' does not depend on any axioms -/
+#guard_msgs in #print axioms R93Spiral.plus_of_cons
+/-- info: 'R93Spiral.plus_of_star' does not depend on any axioms -/
+#guard_msgs in #print axioms R93Spiral.plus_of_star
+/-- info: 'R93Spiral.plus_apps' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R93Spiral.plus_apps
+/-- info: 'R93Spiral.star_of_steps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R93Spiral.star_of_steps
+/-- info: 'R93Spiral.acc_plus' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R93Spiral.acc_plus
+/-- info: 'R93Spiral.leafCount_apps_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R93Spiral.leafCount_apps_le
+/-- info: 'R93Spiral.apps_cons_ne' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R93Spiral.apps_cons_ne
+/-- info: 'R93Spiral.no_plus_apps' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R93Spiral.no_plus_apps
+/-- info: 'R93Spiral.h14' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R93Spiral.h14
+/-- info: 'R93Spiral.bounded_sn' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R93Spiral.bounded_sn
+/-- info: 'R93Spiral.ctl_K_shortens' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R93Spiral.ctl_K_shortens
+/-- info: 'R93Spiral.ctl_gt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R93Spiral.ctl_gt
+/-- info: 'R93Spiral.spiralK' does not depend on any axioms -/
+#guard_msgs in #print axioms R93Spiral.spiralK
+/-- info: 'R93Spiral.spiralK_notKFree' does not depend on any axioms -/
+#guard_msgs in #print axioms R93Spiral.spiralK_notKFree
+/-- info: 'IsStream.items_unbounded_nh' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms IsStream.items_unbounded_nh
+/-- info: 'IsStream.recurrence_needs_divergent_item_nh' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms IsStream.recurrence_needs_divergent_item_nh
+/-- info: 'IsStream.not_literally_periodic_nh' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms IsStream.not_literally_periodic_nh
+/-- info: 'items_unbounded_of_noHnf_nh' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms items_unbounded_of_noHnf_nh
+/-- info: 'Q10.st_eng_eq_34_nh' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Q10.st_eng_eq_34_nh
+/-- info: 'Q10.q10_terms_nh' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Q10.q10_terms_nh
+/-- info: 'Q10.q10_head_nh' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Q10.q10_head_nh
+/-- info: 'Q10.q10_iff_nh' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Q10.q10_iff_nh
+/-- info: 'C91.c91_nh' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C91.c91_nh
