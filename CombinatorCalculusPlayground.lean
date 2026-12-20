@@ -202,3 +202,7 @@ import CombinatorCalculusPlayground.Universality.TwinTT
 import CombinatorCalculusPlayground.Universality.TwinClaimP
 import CombinatorCalculusPlayground.Universality.Q10
 import CombinatorCalculusPlayground.Universality.TwinH2Theta
+import CombinatorCalculusPlayground.Universality.Nest
+import CombinatorCalculusPlayground.Universality.C92
+import CombinatorCalculusPlayground.Universality.NotC82
+import CombinatorCalculusPlayground.Universality.C91

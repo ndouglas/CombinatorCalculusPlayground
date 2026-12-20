@@ -173,6 +173,10 @@ import CombinatorCalculusPlayground.Universality.TwinTT
 import CombinatorCalculusPlayground.Universality.TwinClaimP
 import CombinatorCalculusPlayground.Universality.Q10
 import CombinatorCalculusPlayground.Universality.TwinH2Theta
+import CombinatorCalculusPlayground.Universality.Nest
+import CombinatorCalculusPlayground.Universality.C92
+import CombinatorCalculusPlayground.Universality.NotC82
+import CombinatorCalculusPlayground.Universality.C91
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -20136,3 +20140,344 @@ theorem Stage530.t3_link : TwinInvDeferCerts.t3 = TwinInvCerts.t3 := rfl
 #guard_msgs in #print axioms TwinH2Theta.ctl_arg_rejected
 /-- info: 'TwinH2Theta.ctl_drop_rejected' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwinH2Theta.ctl_drop_rejected
+
+-- Stage 554: Nest (R81), C92 + controls + kernel-term bridge (R82), NotC82 (R78), C91 rank certificate (R81).
+/-- info: 'Nest.NestLe.succ' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.NestLe.succ
+/-- info: 'Nest.NestLe.mono' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.NestLe.mono
+/-- info: 'Nest.NestLe.appL' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.NestLe.appL
+/-- info: 'Nest.NestLe.appR' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.NestLe.appR
+/-- info: 'Nest.NestLe.redex' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.NestLe.redex
+/-- info: 'Nest.CStep.nestLe' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.CStep.nestLe
+/-- info: 'Nest.CSteps.nestLe' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.CSteps.nestLe
+/-- info: 'Nest.nestLe_hnf2' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.nestLe_hnf2
+/-- info: 'Nest.nestLe_hnf1' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.nestLe_hnf1
+/-- info: 'Nest.nestLe_zero_iff' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Nest.nestLe_zero_iff
+/-- info: 'Nest.HSteps.trans' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.HSteps.trans
+/-- info: 'Nest.HStep.toCStep' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.HStep.toCStep
+/-- info: 'Nest.HSteps.toCSteps' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.HSteps.toCSteps
+/-- info: 'Nest.F_succ' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.F_succ
+/-- info: 'Nest.F_zero' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.F_zero
+/-- info: 'Nest.P0_F' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.P0_F
+/-- info: 'Nest.F_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Nest.F_step
+/-- info: 'Nest.pnext_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Nest.pnext_le
+/-- info: 'Nest.pit_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Nest.pit_le
+/-- info: 'Nest.infinite_ppath' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Nest.infinite_ppath
+/-- info: 'Nest.nest_P0_le1' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.nest_P0_le1
+/-- info: 'Nest.nest_P0_not0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Nest.nest_P0_not0
+/-- info: 'Nest.size_pos' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Nest.size_pos
+/-- info: 'Nest.size_app_l' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Nest.size_app_l
+/-- info: 'Nest.size_app_r' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Nest.size_app_r
+/-- info: 'Nest.HSteps.snoc' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.HSteps.snoc
+/-- info: 'Nest.stuck_S' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.stuck_S
+/-- info: 'Nest.stuck_S1' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.stuck_S1
+/-- info: 'Nest.stuck_S2' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.stuck_S2
+/-- info: 'Nest.no_into_S' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.no_into_S
+/-- info: 'Nest.no_into_S1' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.no_into_S1
+/-- info: 'Nest.HStep.det' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.HStep.det
+/-- info: 'Nest.HSteps.stuck_eq' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.HSteps.stuck_eq
+/-- info: 'Nest.HSteps.det_path' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.HSteps.det_path
+/-- info: 'Nest.HStep.hf' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Nest.HStep.hf
+/-- info: 'Nest.HSteps.hf' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Nest.HSteps.hf
+/-- info: 'Nest.HStep.size_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Nest.HStep.size_le
+/-- info: 'Nest.HSteps.size_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Nest.HSteps.size_le
+/-- info: 'Nest.HSteps.last' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.HSteps.last
+/-- info: 'Nest.hnf_shape' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.hnf_shape
+/-- info: 'Nest.HStep.mapps' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.HStep.mapps
+/-- info: 'Nest.HSteps.mapps' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.HSteps.mapps
+/-- info: 'Nest.apps_snoc' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.apps_snoc
+/-- info: 'Nest.spine_view' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.spine_view
+/-- info: 'Nest.HSteps.toN' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.HSteps.toN
+/-- info: 'Nest.HStepsN.toSteps' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.HStepsN.toSteps
+/-- info: 'Nest.HStepsN.det_path' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Nest.HStepsN.det_path
+/-- info: 'Nest.HStepsN.mapps' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.HStepsN.mapps
+/-- info: 'Nest.HStep.nestLe' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.HStep.nestLe
+/-- info: 'Nest.nestLe_zero_apps' does not depend on any axioms -/
+#guard_msgs in #print axioms Nest.nestLe_zero_apps
+/-- info: 'C92.TinfClass.not_S' does not depend on any axioms -/
+#guard_msgs in #print axioms C92.TinfClass.not_S
+/-- info: 'C92.TinfClass.div' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C92.TinfClass.div
+/-- info: 'C92.sub_hf' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C92.sub_hf
+/-- info: 'C92.sub_apps' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C92.sub_apps
+/-- info: 'C92.TinfClass.mirror' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C92.TinfClass.mirror
+/-- info: 'C92.TinfClass.lemmaL' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C92.TinfClass.lemmaL
+/-- info: 'C92.LC.step' does not depend on any axioms -/
+#guard_msgs in #print axioms C92.LC.step
+/-- info: 'C92.LC.steps' does not depend on any axioms -/
+#guard_msgs in #print axioms C92.LC.steps
+/-- info: 'C92.comb0' does not depend on any axioms -/
+#guard_msgs in #print axioms C92.comb0
+/-- info: 'C92.lc_target' does not depend on any axioms -/
+#guard_msgs in #print axioms C92.lc_target
+/-- info: 'C92.comb1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C92.comb1
+/-- info: 'C92.tailS_app' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C92.tailS_app
+/-- info: 'C92.size_tailS' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C92.size_tailS
+/-- info: 'C92.inv_tail' does not depend on any axioms -/
+#guard_msgs in #print axioms C92.inv_tail
+/-- info: 'C92.lit_shape' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C92.lit_shape
+/-- info: 'C92.Bk_ne_S' does not depend on any axioms -/
+#guard_msgs in #print axioms C92.Bk_ne_S
+/-- info: 'C92.TinfClass.comb' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C92.TinfClass.comb
+/-- info: 'C92.RSp.size_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C92.RSp.size_le
+/-- info: 'C92.RSp.trans' does not depend on any axioms -/
+#guard_msgs in #print axioms C92.RSp.trans
+/-- info: 'C92.RSp.antisymm' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C92.RSp.antisymm
+/-- info: 'C92.RSp.total' does not depend on any axioms -/
+#guard_msgs in #print axioms C92.RSp.total
+/-- info: 'C92.last_rsp' does not depend on any axioms -/
+#guard_msgs in #print axioms C92.last_rsp
+/-- info: 'C92.lastArg_chain' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C92.lastArg_chain
+/-- info: 'C92.size_Bk_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C92.size_Bk_lt
+/-- info: 'C92.rsp_Bk' does not depend on any axioms -/
+#guard_msgs in #print axioms C92.rsp_Bk
+/-- info: 'C92.Bk_spine' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C92.Bk_spine
+/-- info: 'C92.inv_SSwp' does not depend on any axioms -/
+#guard_msgs in #print axioms C92.inv_SSwp
+/-- info: 'C92.no_Tinf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C92.no_Tinf
+/-- info: 'C92.TinfClass.witness' does not depend on any axioms -/
+#guard_msgs in #print axioms C92.TinfClass.witness
+/-- info: 'C92.hf_ofTerm' does not depend on any axioms -/
+#guard_msgs in #print axioms C92.hf_ofTerm
+/-- info: 'C92.HeadStep.ofTerm' does not depend on any axioms -/
+#guard_msgs in #print axioms C92.HeadStep.ofTerm
+/-- info: 'C92.HeadSteps.ofTerm' does not depend on any axioms -/
+#guard_msgs in #print axioms C92.HeadSteps.ofTerm
+/-- info: 'C92.HeadTinf.witness' does not depend on any axioms -/
+#guard_msgs in #print axioms C92.HeadTinf.witness
+/-- info: 'C92.HeadTinf.toClass' does not depend on any axioms -/
+#guard_msgs in #print axioms C92.HeadTinf.toClass
+/-- info: 'C92.no_Tinf_head' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C92.no_Tinf_head
+/-- info: 'C92.ConvTinf.witness' does not depend on any axioms -/
+#guard_msgs in #print axioms C92.ConvTinf.witness
+/-- info: 'C92.hnf2_of_spine_le_two' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C92.hnf2_of_spine_le_two
+/-- info: 'C92.ConvTinf.toHead' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C92.ConvTinf.toHead
+/-- info: 'C92.no_Tinf_conv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C92.no_Tinf_conv
+/-- info: 'C92.hnf_unique' does not depend on any axioms -/
+#guard_msgs in #print axioms C92.hnf_unique
+/-- info: 'C92.gfp_is_class' does not depend on any axioms -/
+#guard_msgs in #print axioms C92.gfp_is_class
+/-- info: 'C92.finite_depth' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C92.finite_depth
+/-- info: 'C92.KTD.toTD' does not depend on any axioms -/
+#guard_msgs in #print axioms C92.KTD.toTD
+/-- info: 'C92.finite_depth_term' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C92.finite_depth_term
+/-- info: 'C92.hfb_sound' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C92.hfb_sound
+/-- info: 'C92.hstep_sound' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C92.hstep_sound
+/-- info: 'C92.hnfFuel_sound' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C92.hnfFuel_sound
+/-- info: 'C92.tdc_sound' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C92.tdc_sound
+/-- info: 'C92.champ_TD5' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C92.champ_TD5
+/-- info: 'C92.champ_not_tdc6' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C92.champ_not_tdc6
+/-- info: 'C92.XClass_inhabited' does not depend on any axioms -/
+#guard_msgs in #print axioms C92.XClass_inhabited
+/-- info: 'NotC82.shapes' does not depend on any axioms -/
+#guard_msgs in #print axioms NotC82.shapes
+/-- info: 'NotC82.normal_Bs' does not depend on any axioms -/
+#guard_msgs in #print axioms NotC82.normal_Bs
+/-- info: 'NotC82.dpar_normal' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NotC82.dpar_normal
+/-- info: 'NotC82.dparN_normal' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NotC82.dparN_normal
+/-- info: 'NotC82.not_uocc_Bs' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NotC82.not_uocc_Bs
+/-- info: 'NotC82.cred3' does not depend on any axioms -/
+#guard_msgs in #print axioms NotC82.cred3
+/-- info: 'NotC82.targ3' does not depend on any axioms -/
+#guard_msgs in #print axioms NotC82.targ3
+/-- info: 'NotC82.not_c82' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NotC82.not_c82
+/-- info: 'NotC82.not_c77' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NotC82.not_c77
+/-- info: 'NotC82.cFree_of_pureS'' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NotC82.cFree_of_pureS'
+/-- info: 'NotC82.targ_lc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NotC82.targ_lc
+/-- info: 'NotC82.f_not_uocc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NotC82.f_not_uocc
+/-- info: 'NotC82.f_cred3' does not depend on any axioms -/
+#guard_msgs in #print axioms NotC82.f_cred3
+/-- info: 'NotC82.f_targ3' does not depend on any axioms -/
+#guard_msgs in #print axioms NotC82.f_targ3
+/-- info: 'NotC82.not_c82_family' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NotC82.not_c82_family
+/-- info: 'NotC82.not_c77_family' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NotC82.not_c77_family
+/-- info: 'NotC82.theta_family' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NotC82.theta_family
+/-- info: 'C91.boundCheck_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C91.boundCheck_ok
+/-- info: 'C91.unCheck_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C91.unCheck_ok
+/-- info: 'C91.clsCheck_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C91.clsCheck_ok
+/-- info: 'C91.colCheck_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C91.colCheck_ok
+/-- info: 'C91.sigCheck_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C91.sigCheck_ok
+/-- info: 'C91.epCheck_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C91.epCheck_ok
+/-- info: 'C91.eq_0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C91.eq_0
+/-- info: 'C91.eq_1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C91.eq_1
+/-- info: 'C91.eq_2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C91.eq_2
+/-- info: 'C91.eq_3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C91.eq_3
+/-- info: 'C91.eq_4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C91.eq_4
+/-- info: 'C91.eqCheck_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C91.eqCheck_ok
+/-- info: 'C91.d_0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C91.d_0
+/-- info: 'C91.d_1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C91.d_1
+/-- info: 'C91.d_2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C91.d_2
+/-- info: 'C91.d_3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C91.d_3
+/-- info: 'C91.d_4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C91.d_4
+/-- info: 'C91.dCheck_ok' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C91.dCheck_ok
+/-- info: 'C91.dis_intro' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C91.dis_intro
+/-- info: 'C91.rk_bound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C91.rk_bound
+/-- info: 'C91.un_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C91.un_step
+/-- info: 'C91.cls_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C91.cls_lt
+/-- info: 'C91.col' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C91.col
+/-- info: 'C91.sig_ge' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C91.sig_ge
+/-- info: 'C91.ep_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C91.ep_step
+/-- info: 'C91.eq_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C91.eq_step
+/-- info: 'C91.d_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C91.d_step
+/-- info: 'C91.ctl_unary_fix' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C91.ctl_unary_fix
+/-- info: 'C91.st_S0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C91.st_S0
+/-- info: 'C91.st_S1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C91.st_S1
+/-- info: 'C91.st_S2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C91.st_S2
+/-- info: 'C91.headSteps_eq_of_S1' does not depend on any axioms -/
+#guard_msgs in #print axioms C91.headSteps_eq_of_S1
+/-- info: 'C91.lit_hnf1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C91.lit_hnf1
+/-- info: 'C91.dis_of_ne' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C91.dis_of_ne
+/-- info: 'C91.rank_level' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C91.rank_level
+/-- info: 'C91.rank_ge' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C91.rank_ge
+/-- info: 'C91.states_eq_of_bisim' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C91.states_eq_of_bisim
+/-- info: 'C91.c91' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C91.c91
+/-- info: 'C91.Lit.kfree' does not depend on any axioms -/
+#guard_msgs in #print axioms C91.Lit.kfree
+/-- info: 'C91.NFRel.refl' does not depend on any axioms -/
+#guard_msgs in #print axioms C91.NFRel.refl
+/-- info: 'C91.HnfBisim.witness' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C91.HnfBisim.witness
+/-- info: 'C91.witness_ctl' does not depend on any axioms -/
+#guard_msgs in #print axioms C91.witness_ctl
+-- Stage 554 review (m1, n1): kernel-term KTD control, second HnfBisim witness.
+/-- info: 'C92.kfb_sound' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C92.kfb_sound
+/-- info: 'C92.hstepT_sound' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C92.hstepT_sound
+/-- info: 'C92.hnfT_sound' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C92.hnfT_sound
+/-- info: 'C92.ktdc_sound' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C92.ktdc_sound
+/-- info: 'C92.champT_ofTerm' does not depend on any axioms -/
+#guard_msgs in #print axioms C92.champT_ofTerm
+/-- info: 'C92.champT_KTD5' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C92.champT_KTD5
+/-- info: 'C91.st_X34' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C91.st_X34
+/-- info: 'C91.st_X34S' depends on axioms: [propext] -/
+#guard_msgs in #print axioms C91.st_X34S
+/-- info: 'C91.bisim_R2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms C91.bisim_R2
