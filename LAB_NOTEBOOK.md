@@ -12196,3 +12196,22 @@ separation stands; `stage425_pairs16w40_4m.out`).
   ulimit slips (n7); `~/ccp/s555` removed; machines clean.
 - Next: C95 (last-argument lemma for no-hnf classes, comb of the last root step); kernel ports of Theorems 1 and 2; the
   engine-different core of C44′. No joinable pair; RTA #97 open. Notes §148.
+
+## 2026-12-19 — Stage 556 (docs, R85): C95 open — homomorphic finite certificates impossible (Proposition 11, 11′), measured depth estimates grow along t_k (k + 2 at K = 40…300), C96 ⇒ C95
+
+- Report `docs/rta97-r85-c95-2026-12-19.md`; code, outputs and the Lean prototype `lean/C95Obstr.lean` in `probes/prototypes/stage556/`
+  (untracked); laptop under `memguard.sh`; lefford for the 15-leaf census and family searches.
+- **Proposition 11** [paper, R85, reviewed once]: every finite application-homomorphic abstraction has a non-empty C95 gfp (the squares of a
+  no-hnf term cycle); BEKW cycle {34} (`bekw_cycle`, Lean prototype). **Proposition 11′** (reviewer): also with a sound step relation and
+  at least one step per unfolding. Non-homomorphic / configuration-based methods not covered. **Control 1**: rational τ = S τ τ τ is a
+  C95-class (`tauClass_inhabited`, Lean prototype).
+- Lean prototype `C95Obstr` [not in library; axioms ⊆ propext, Quot.sound]: `AinfClass`, `never`, `reducts`, `sup_app`, `witness`.
+- Evidence [measured, upper estimates]: tower family t_k = S (S S S S) (S S) (Y_k S), depth k + 2 at K = 40…300 (independent estimator);
+  no uniform bound supported, none refuted, lower bound not proved; R84's ≤ 4 at ≤ 14 leaves not contradicted. 15-leaf census: 74 terms
+  of depth 5 at K = 6 (loose).
+- **C96** [conjecture] adepth ≤ ⌊(n − 4)/2⌋ (inf ∅ := 0); C96 ⇒ C95 [paper, R85, reviewed once].
+- Review (0 blocking, 1 major, 6 minor, 5 nits; all applied except nits 2, 5, report §7): m1 headline reworded; n1 Prop 11 as proved + 11′;
+  n2 C93 ⇒ C95 non sequitur; n3 adepth convention; n4 K = 40 hnf shape S (S G) (G G); n5 R84 ≤ 4; n6 until-loops breach. Reviewer's
+  scripts in `probes/prototypes/stage556/review_r85/` (untracked).
+- Process: lefford cap 34 × 2,250,000 KiB = 76.5 M ≤ 78.125 M KiB; `~/ccp/s556` removed; machines clean.
+- Next: lower bound for t_k; a descent for C95 / C96; engine-different core of C44′. No joinable pair; RTA #97 open. Notes §149.
