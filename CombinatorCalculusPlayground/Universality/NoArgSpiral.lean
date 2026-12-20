@@ -32,8 +32,8 @@ a corollary with the suffix `_nh` and `h14` discharged by `R93Spiral.h14`: `IsSt
 `Q10.st_eng_eq_34_nh`, `Q10.q10_terms_nh`, `Q10.q10_head_nh`, `Q10.q10_iff_nh`, `C91.c91_nh`. The Q10 / Theorem B
 line then rests on `HnfOracle` and `TopTerm` only.
 
-Promoted from the reviewed prototype `probes/prototypes/stage566/lean/NoArgSpiral.lean` (R93, Stage 566 review:
-0 B, 0 m; review n3 and nits 1–2 applied). No `sorry`, no `native_decide`, no `Classical`; axioms pinned in
+Promoted from the reviewed R93 Lean prototype (report `docs/rta97-r93-external-2026-12-20.md`; Stage 566 review:
+0 B, 0 m; review n3 and nits 1–2 applied). Axioms within [propext, Quot.sound], pinned in
 `Audit.lean`.
 -/
 
