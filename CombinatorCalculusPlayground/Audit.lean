@@ -198,6 +198,7 @@ import CombinatorCalculusPlayground.Universality.ARCellSxy
 import CombinatorCalculusPlayground.Universality.ARConserv
 import CombinatorCalculusPlayground.Universality.ARCollapse
 import CombinatorCalculusPlayground.Universality.NoArgSpiral
+import CombinatorCalculusPlayground.Universality.OracleFree
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -21675,3 +21676,56 @@ theorem Stage530.t3_link : TwinInvDeferCerts.t3 = TwinInvCerts.t3 := rfl
 #guard_msgs in #print axioms Q10.q10_iff_nh
 /-- info: 'C91.c91_nh' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms C91.c91_nh
+
+-- ## Stage 567: Q10 and C91 without HnfOracle and without h14 (Universality/OracleFree.lean; R94, reviewed
+-- 0B/1m, reviewer's h14-free variant). `R94.q10_iff_top`, `R94.q10_terms_top`, `R94.c91_top`, `R94.q10_head_nn` take
+-- `TopTerm` only; the loop block closes by operator shrinking (`loop_shrink`, `loop_chain_false`).
+/-- info: 'R94.em_hnf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R94.em_hnf
+/-- info: 'R94.hnf_shape' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R94.hnf_shape
+/-- info: 'R94.round_lift' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R94.round_lift
+/-- info: 'R94.round_zero' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R94.round_zero
+/-- info: 'R94.round_aux' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R94.round_aux
+/-- info: 'R94.round_nn' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R94.round_nn
+/-- info: 'R94.st_round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R94.st_round
+/-- info: 'R94.round_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R94.round_step
+/-- info: 'R94.ext_le' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R94.ext_le
+/-- info: 'R94.ext_succ' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R94.ext_succ
+/-- info: 'R94.loop_chain' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R94.loop_chain
+/-- info: 'R94.leafCount_S' does not depend on any axioms -/
+#guard_msgs in #print axioms R94.leafCount_S
+/-- info: 'R94.loop_shrink' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R94.loop_shrink
+/-- info: 'R94.loop_chain_false' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R94.loop_chain_false
+/-- info: 'R94.loop_false' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R94.loop_false
+/-- info: 'R94.not34' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R94.not34
+/-- info: 'R94.q10_terms_top' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R94.q10_terms_top
+/-- info: 'R94.q10_iff_top' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R94.q10_iff_top
+/-- info: 'R94.q10_head_nn' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R94.q10_head_nn
+/-- info: 'R94.c91_top' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R94.c91_top
+/-- info: 'R94.rank_le_7' depends on axioms: [propext] -/
+#guard_msgs in #print axioms R94.rank_le_7
+/-- info: 'R94.c91_top_witness' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms R94.c91_top_witness
+-- Signature pins: the Q10 line with `TopTerm` as its only hypothesis (no `HnfOracle`, no `h14`).
+example : TopTerm → ∀ t, KFree t → (HnfAut.st t = 34 ↔ NoHnf t) := R94.q10_iff_top
+example : ∀ {R : Term → Term → Prop}, TopTerm → C91.HnfBisim R → ∀ {t u : Term}, R t u →
+    HnfAut.st t = HnfAut.st u := @R94.c91_top
+example : TopTerm → ∀ {t : Term}, KFree t → HnfAut.st t ≠ 34 → ¬¬ R94.HasHnf t := @R94.q10_head_nn
