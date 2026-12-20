@@ -21564,3 +21564,39 @@ theorem Stage530.t3_link : TwinInvDeferCerts.t3 = TwinInvCerts.t3 := rfl
 #guard_msgs in #print axioms ARCollapse.ar0_inst
 /-- info: 'ARCollapse.ar_inst' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ARCollapse.ar_inst
+/-- info: 'ARCollapse.ar0_inst2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARCollapse.ar0_inst2
+/-- info: 'ARCollapse.cl_SSSk₁' does not depend on any axioms -/
+#guard_msgs in #print axioms ARCollapse.cl_SSSk₁
+/-- info: 'ARCollapse.cl_SSSk₂' does not depend on any axioms -/
+#guard_msgs in #print axioms ARCollapse.cl_SSSk₂
+/-- info: 'ARCollapse.nf_SSSk₁' does not depend on any axioms -/
+#guard_msgs in #print axioms ARCollapse.nf_SSSk₁
+/-- info: 'ARCollapse.nf_SSSk₂' does not depend on any axioms -/
+#guard_msgs in #print axioms ARCollapse.nf_SSSk₂
+/-- info: 'ARCollapse.ne_SSSk' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ARCollapse.ne_SSSk
+/-- info: 'ARCollapse.SSSk₁_c1' does not depend on any axioms -/
+#guard_msgs in #print axioms ARCollapse.SSSk₁_c1
+/-- info: 'ARCollapse.SSSk₂_c1' does not depend on any axioms -/
+#guard_msgs in #print axioms ARCollapse.SSSk₂_c1
+/-- info: 'ARCollapse.nf_SSSk_w' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ARCollapse.nf_SSSk_w
+/-- info: 'ARCollapse.twin1_SSSk' does not depend on any axioms -/
+#guard_msgs in #print axioms ARCollapse.twin1_SSSk
+/-- info: 'ARCollapse.twin2_SSSk' does not depend on any axioms -/
+#guard_msgs in #print axioms ARCollapse.twin2_SSSk
+/-- info: 'ARCollapse.e1_SSSk₁' does not depend on any axioms -/
+#guard_msgs in #print axioms ARCollapse.e1_SSSk₁
+/-- info: 'ARCollapse.e1_SSSk₂' does not depend on any axioms -/
+#guard_msgs in #print axioms ARCollapse.e1_SSSk₂
+/-- info: 'ARCollapse.not_peel_SSSk' does not depend on any axioms -/
+#guard_msgs in #print axioms ARCollapse.not_peel_SSSk
+/-- info: 'ARCollapse.cellSxy_joint' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARCollapse.cellSxy_joint
+/-- info: 'ARCollapse.dispatch_inst_sxy' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARCollapse.dispatch_inst_sxy
+/-- info: 'ARCollapse.sxy_path_inst' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ARCollapse.sxy_path_inst
+/-- info: 'ARCollapse.sxy_reducible' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ARCollapse.sxy_reducible

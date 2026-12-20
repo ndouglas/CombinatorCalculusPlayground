@@ -22,7 +22,10 @@ def src(f):
 
 
 def theorems(f):
-    return [m.group(1) for m in re.finditer(r'^theorem (\S+)', src(f), re.M)]
+    # every theorem declaration, whatever its modifiers (private / protected / noncomputable / @[attr]), so that a
+    # modified declaration cannot escape the pin guard (Stage 564 review nit 3)
+    return [m.group(1) for m in re.finditer(r'^(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable)\s+)*'
+                                            r'theorem (\S+)', src(f), re.M)]
 
 
 def test_modules_imported():
@@ -112,6 +115,33 @@ def test_pins():
                           r"#guard_msgs in #print axioms %s\n" % (re.escape(n), re.escape(n)), audit)
             assert m, n
             assert set((m.group(2) or '').replace(' ', '').split(',')) - {''} <= {'propext', 'Quot.sound'}, n
+
+
+def test_pin_guard_sees_modifiers():
+    # the guard's pattern catches modified theorems (a private / protected theorem would otherwise go unpinned)
+    for f in FILES:
+        assert not re.search(r'^\s*(?:@\[[^\]]*\]\s*)?(?:private|protected)\s', src(f), re.M), f
+        bare = len(re.findall(r'^theorem ', src(f), re.M))
+        assert len(theorems(f)) == bare, f
+    probe = 'theorem a : True := trivial\nprivate theorem b : True := trivial\nprotected theorem c : True := trivial\n'
+    got = [m.group(1) for m in re.finditer(r'^(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable)\s+)*'
+                                           r'theorem (\S+)', probe, re.M)]
+    assert got == ['a', 'b', 'c'], got
+
+
+def test_branch_coverage_witnesses():
+    a = src('ARCollapse.lean')
+    for w in ('theorem ar0_inst2', 'theorem dispatch_inst_sxy', 'theorem sxy_path_inst', 'theorem cellSxy_joint',
+              'theorem sxy_reducible'):
+        assert w in a, w
+    assert 'ARCell.cellSxy ⟨trivial, trivial⟩ cl_k₁ ⟨trivial, trivial⟩ cl_k₂' in a
+
+
+def test_no_undecidability_claim():
+    # R56-reducibility is not known to be decidable; no doc may call it undecidable (Stage 564 review n1)
+    for f in FILES:
+        s = src(f)
+        assert not re.search(r'not decidable|undecidable', s), f
 
 
 def test_no_forbidden():
