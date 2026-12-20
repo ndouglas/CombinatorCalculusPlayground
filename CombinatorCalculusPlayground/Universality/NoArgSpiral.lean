@@ -261,8 +261,8 @@ theorem no_plus_apps {M : Nat} (l : List Term) :
   | intro u _ ih => intro hp; exact ih _ hp (plus_apps hp l)
 
 /-- **`h14` discharged** [kernel, no hypotheses]: no K-free term reduces to itself applied to further
-arguments. This is exactly the hypothesis `h14` of `items_unbounded_of_noHnf`, `Q10.q10_iff` and
-`IsStream.items_unbounded`. -/
+arguments. This is exactly the hypothesis `h14` of the nine consumers listed in the module docstring (each has an
+`_nh` corollary below). -/
 theorem h14 : ∀ t, KFree t → ¬ ArgSpiral t := by
   rintro t hk ⟨a, as, h⟩
   obtain ⟨M, hs⟩ := star_of_steps hk h
@@ -354,6 +354,6 @@ theorem Q10.q10_iff_nh (O : HnfOracle) (htop : TopTerm) {t : Term} (hk : KFree t
   Q10.q10_iff O htop R93Spiral.h14 hk
 
 /-- C91 [kernel, modulo `HnfOracle` and `TopTerm` only]: hnf-bisimilar K-free terms have the same BEKW state. -/
-theorem C91.c91_nh (O : HnfOracle) (htop : TopTerm) {R : Term → Term → Prop} (hR : C91.HnfBisim R) {t u : Term}
+theorem C91.c91_nh {R : Term → Term → Prop} (O : HnfOracle) (htop : TopTerm) (hR : C91.HnfBisim R) {t u : Term}
     (h : R t u) : HnfAut.st t = HnfAut.st u :=
   C91.c91 O htop R93Spiral.h14 hR h
