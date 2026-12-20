@@ -12282,3 +12282,20 @@ separation stands; `stage425_pairs16w40_4m.out`).
   copies, Sawtooth not imported): Theorem U / U′ labelled [kernel, certificate form]; Theorem L's adepth gap is only adepth's definition
   (`NoHnf.of_headSeq`); new `PRL_item_nohnf_inst`, `PRL_prefix_nonempty_inst`, `control_checkC`, `control_pathB`; ADepth K-free scope; duplicates
   `sz_pos`, `HeadSteps.kfree`, root `HeadSteps.toN` removed / moved to `C95.HSN.of_headSteps`; R86 / R87 erratum lines. Audit 153 pins. Notes §152 Review.
+
+## 2026-12-20 — Stage 560 (docs, R88): AR reduced to arity-2 pairs; Propositions 1, 3, 4, Corollary 5; C90 route (incomplete) and capped searches; core ≤ 14; C100
+
+- Report `docs/rta97-r88-ar-c90-2026-12-20.md`; code, outputs and the six Lean prototypes in `probes/prototypes/stage560/` (untracked, 866 MB, to be pruned
+  before any promotion); the reviewer's files in `probes/prototypes/stage560/review_r88/` (untracked); laptop under `memguard.sh`, lefford `~/ccp/s560`.
+- **AR**: Lemma η, Lemmas 0, A, B [paper, R88, reviewed once; Lean prototypes]; **Proposition 3** (equal BEKW states for every twin pair), **Proposition 4**
+  (every twin pair is a twin at arity ≤ 2), **Corollary 5** (AR ⟺ no irreducible strict arity-2 twin of shape (Sx, Sxy) or (Sxy, Sxy)) [paper + table;
+  Lean prototypes for strict pairs, choice-free; least-arity choice and conservation not in Lean]; Proposition 1 (AR ⟺ AR₀); C91 vacuous on twin pairs [Lean].
+  Census ≤ 19 leaves: 954 strict arity-2 pairs, all (Sx, Sx) / (SSX, SSX), 0 strict arity-3 [measured, capped]. **C100** (strict twins peel) [conjecture].
+- **C90**: route [sketch, incomplete — mixed escape]; exhaustive search (1,515,804 contexts) 0 candidates, but it cannot reach pair sizes ≥ 19 (`dec`
+  inert, no positive control: required before reliance); designed hunt 200 fillings all convertible [measured, capped]. **Core** ≤ 14 leaves empty within caps;
+  C₀[P1] engines not found convertible by literal keys (weak test).
+- Review (0 B, 2 m, 5 n, 6 nits; all applied): m1 mixed escape missing from the C90 split (total escape only via C88); m2 search insensitive below 19 leaves;
+  n1 TwinAt not "undecidable"; n2 conservation not in Lean; n3 C₀[P1] claim weakened; n4 compute-log deviations; n5 866 MB to prune; nits 1–6. Reviewer
+  verification: six prototypes build, 146 theorems axiom-clean, hypotheses inhabited; table facts re-derived (561 pairs); independent census ≤ 14 reproduces 17 pairs.
+- Process: two concurrent laptop jobs, uncapped lefford `python3.11 -c`, about 55 `test -f` polls disclosed; `~/ccp/s560` removed; machines clean.
+- Next: positive control for `c90_search`; C90 escape cases; C100 by η-descent; Lemmas 0, A, B at all arities in Lean. Next free conjecture C101. No joinable pair; RTA #97 open. Notes §153.
