@@ -226,3 +226,4 @@ import CombinatorCalculusPlayground.Universality.ARProp1
 import CombinatorCalculusPlayground.Universality.ARCellSxy
 import CombinatorCalculusPlayground.Universality.ARConserv
 import CombinatorCalculusPlayground.Universality.ARCollapse
+import CombinatorCalculusPlayground.Universality.NoArgSpiral
