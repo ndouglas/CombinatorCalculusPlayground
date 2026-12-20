@@ -12299,3 +12299,11 @@ separation stands; `stage425_pairs16w40_4m.out`).
   verification: six prototypes build, 146 theorems axiom-clean, hypotheses inhabited; table facts re-derived (561 pairs); independent census ≤ 14 reproduces 17 pairs.
 - Process: two concurrent laptop jobs, uncapped lefford `python3.11 -c`, about 55 `test -f` polls disclosed; `~/ccp/s560` removed; machines clean.
 - Next: positive control for `c90_search`; C90 escape cases; C100 by η-descent; Lemmas 0, A, B at all arities in Lean. Next free conjecture C101. No joinable pair; RTA #97 open. Notes §153.
+
+## 2026-12-20 — Stage 561 (docs, R89): the cell (Sx, Sxy) is empty at every arity (Theorem 1); Lemma η₂, SS-spine exclusion, rigid-tail lemma; (Sxy, Sxy) residual
+
+- Report `docs/rta97-r89-ar-2026-12-20.md`; code, outputs and the two Lean prototypes in `probes/prototypes/stage561/` (untracked); the reviewer's files in `probes/prototypes/stage561/review_r89/` (untracked); laptop under `memguard.sh`, no lefford use.
+- **Theorem 1** (guardedness vs bad occurrences, confluence): (S x, S x′ y′), x′ ≠ S, is a twin pair at no arity [paper, R89, reviewed once; Lean prototype]. So C100 ⟺ no strict arity-2 (Sxy, Sxy) pair. **Lemma η₂**, **SS-spine exclusion** [paper, reviewed once; Lean prototype]; **rigid-tail lemma** [paper, reviewed once].
+- Residual census ≤ 13 leaves [checked in Python, capped]: 932 residual sides (915 of shape S (S S) y, 10 with C(y)); no candidate pair in states 9, 14, 16, 17, 18; candidates only in states 8, 10, 20. No positive control in the Sxy population.
+- Review (0 B, 0 m, 4 n, 5 nits; all applied): n1 `e7.py` capped bucket (latent); n2 `ctl_er.py` is a consistency check; n3 conservation for the R56 reading of η₂ / Lemma S; n4 E3 is a pair condition + state refinement; nits 1–5. Reviewer verification: invariants preserved at every arity, `Cell1` / `Eta2` rebuilt byte-identical, axioms clean, extra `LSp.two` instance, census reproduced ≤ 11 and ≤ 13. Reviewer's own `.pyc` slip deleted.
+- Next: η-twin descent for the residual; Lemma RT in Lean; `capped` bucket in `e7.py`. Next free conjecture C101. No joinable pair; RTA #97 open. Notes §154.
