@@ -12352,3 +12352,10 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Review (0 B, 0 m, 5 n, 6 nits), all applied (report §8): n1 consumer list (3 missing), n2 axioms, n3 `spiralK`, n4 abs_chain wording, n5 "plausibly"; nits 1–6.
 - Kernel review (0 B, 0 m, 3 n, 3 nits), all applied: n1 `C91.c91_nh` binder order = `C91.c91`'s; n2 Lean-side guard `Universality/NoArgSpiralGuard.lean` (via `Main.lean`, whole-library environment: `_nh` exactness by `Expr.equal`, `ArgSpiral`-mentioning constants, `h14`-defeq binders) replaces the over-claimed textual grep; n3 R32 transcription caveat in STATUS / §159; nits: `h14` docstring, `_nh` pointers in the originals' docstrings, exactly 35 pins.
 - Next free conjecture C105; no joinable pair; RTA #97 open. Notes §159.
+
+## 2026-12-20 — Stage 567 (R94): HnfOracle and h14 removed from q10_iff and c91 — Q10 and C91 in the kernel modulo TopTerm alone
+
+- Report `docs/rta97-r94-oracle-2026-12-20.md`; prototype `probes/prototypes/stage567/OracleFree.lean` / `.out` (untracked); the reviewer's files in `probes/prototypes/stage567/review_r94/` (untracked, incl. `r94rev/NoH14.lean`); laptop under `memguard.sh`, no lefford use.
+- **New module `Universality/OracleFree.lean`** (reviewer's `h14`-free variant; imports only `C91`; no existing module edited): `R94.q10_iff_top`, `q10_terms_top`, `c91_top` (+ `c91_top_witness`), `q10_head_nn` (¬¬ form) — `TopTerm` only; finite refutation with constructive ¬¬EM (`em_hnf`), ≤ 7 rank rounds, loop block closed by strict operator shrinking (`loop_shrink`, `loop_chain_false`). 22 pins + 3 signature pins; pytest guard `probes/test_stage567_oraclefree.py`.
+- Review (0 B, 1 m, 3 n, 3 nits), all applied: m1 loop block needs no pigeonhole and no `h14` → the Q10 line does not need BEKW Theorem 14 (same likely for `Q10.st_eng_eq_34`, [sketch]); n1 ≤ n ¬¬EM per round; n2 Markov decidability [paper]; n3 C105 wording; nits 1–3.
+- C105 [conjecture, constructive only] registered. Next free conjecture C106; no joinable pair; RTA #97 open. Notes §160.
