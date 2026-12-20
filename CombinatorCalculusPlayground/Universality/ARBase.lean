@@ -248,6 +248,19 @@ theorem join_inst {x y : Term} (h : TwinAt 2 (toGT x) (toGT y)) (v w : Term) :
     rfl
   exact ⟨z.map (ren91 v w), e x ▸ GT.Steps.map _ h₁, e y ▸ GT.Steps.map _ h₂⟩
 
+/-- K-free `Term` steps are `GT` steps of the copies. -/
+theorem toGT_step {t u : Term} (hk : KFree t) (h : t ⟶ u) : GT.Step (toGT t : GT α) (toGT u) := by
+  induction h with
+  | K_red x y => cases hk with | app h _ => cases h with | app h' _ => cases h'
+  | S_red f g x => exact .S_red _ _ _
+  | appL _ ih => cases hk with | app hf _ => exact .appL (ih hf)
+  | appR _ ih => cases hk with | app _ hx => exact .appR (ih hx)
+
+theorem toGT_steps {t u : Term} (hk : KFree t) (h : t ⟶* u) : GT.Steps (toGT t : GT α) (toGT u) := by
+  induction h with
+  | refl => exact .refl _
+  | tail s _ ih => exact .tail (toGT_step hk s) (ih (hk.of_step s))
+
 theorem ev_join {t u : GT Term} (h : Join t u) : Joinable (TwinKappa.ev t) (TwinKappa.ev u) := by
   obtain ⟨w, h₁, h₂⟩ := h
   exact ⟨_, TwinKappa.ev_steps h₁, TwinKappa.ev_steps h₂⟩
