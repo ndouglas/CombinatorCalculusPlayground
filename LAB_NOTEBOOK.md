@@ -12342,3 +12342,12 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Census `settle.py` [measured, capped]: <= 9 leaves 0 candidates (reproduced exactly by the reviewer); 10 leaves 48 candidates (bounded, weaker bare test), not filled.
 - Review (0 B, 2 m, 5 n, 7 nits): m1, m2, n1–n5, nits 1–7 applied in the report (§5); not applied: reruns of `xprof.py` and the settle control on the correct C₀[a] (docs-only stage; the reviewer's `hr.py` check cited) and the `Block.lean` docstring (untracked). Reviewer verification: Theorem M both directions, Lemma E′, Theorem C modulo footing, `Block.lean` builds (propext only, K-free, κ instance non-vacuous), census <= 9 reproduced.
 - Next: R56-irreducibility (semi-)decidability or C47 / MH for every arity-1 twin pair; C102, C103. Next free conjecture C105. No joinable pair; RTA #97 open. Notes §158.
+
+## 2026-12-20 — Stage 566 (R93): h14 proved in the kernel; h14-free corollaries for all nine consumers; TopTerm and HnfOracle assessed
+
+- Report `docs/rta97-r93-external-2026-12-20.md`; prototype `lean/NoArgSpiral.lean`, `abs_chain.py` / `.out` in `probes/prototypes/stage566/` (untracked); the reviewer's files in `probes/prototypes/stage566/review_r93/` (untracked, incl. `r93rev/Check.lean`); laptop under `memguard.sh`, no lefford use.
+- **`h14` [kernel]**: `R93Spiral.h14 : ∀ t, KFree t → ¬ ArgSpiral t` (BEKW Thm 14, left-spine case), no hypotheses, by a labelled sub-LPO (`rho_step`, `gt_wf`, `gt_step`, `plus_apps`); new module `Universality/NoArgSpiral.lean`. Non-vacuity control `spiralK` (K-term spiral `W W ⟶* W W S`, `W = S (S I I) (K S)`).
+- `_nh` corollaries for all nine `h14` consumers (originals unchanged): `IsStream.items_unbounded_nh`, `recurrence_needs_divergent_item_nh`, `not_literally_periodic_nh`, `items_unbounded_of_noHnf_nh`, `Q10.st_eng_eq_34_nh`, `q10_terms_nh`, `q10_head_nh`, `q10_iff_nh`, `C91.c91_nh`. Q10 / C91 now rest on `HnfOracle` + `TopTerm` only. 35 pins; pytest guard `probes/test_stage566_h14.py` (the `_nh` list equals the grep of `h14` consumers).
+- TopTerm: faithful, hard [sketch]; the BEKW automaton alone does not suffice for (operator state, bottom state) arguments [checked in Python]. HnfOracle: classically inhabited; constructive version needs Markov; ¬¬ removal from `q10_iff` plausible [sketch].
+- Review (0 B, 0 m, 5 n, 6 nits), all applied (report §8): n1 consumer list (3 missing), n2 axioms, n3 `spiralK`, n4 abs_chain wording, n5 "plausibly"; nits 1–6.
+- Next free conjecture C105; no joinable pair; RTA #97 open. Notes §159.
