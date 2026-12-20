@@ -12177,3 +12177,22 @@ separation stands; `stage425_pairs16w40_4m.out`).
   INF link [paper]; n3 `probes/test_stage554_c91.py` (gfp sizes 1122, 528, 78, 2, 0; certificate with and without
   column folding). 169 pins in all.
 - Next: kernel port of R83's Theorem 1; C93 / C94. No joinable pair; RTA #97 open. Notes §147.
+
+## 2026-12-19 — Stage 555 (docs, R84): the escape tree is A∞ — Theorem 2 (escape ⇒ INF(Z R) = A∞), C95 ⇒ C93 ⟺ C88 modulo TopTerm; C94 open; βS♯, literal descent, β-chains of real escapes finite
+
+- Report `docs/rta97-r84-c94-2026-12-19.md`; code and outputs `probes/prototypes/stage555/` (untracked); laptop under
+  `memguard.sh`; lefford for the 9–14-leaf A∞ census.
+- **Theorem 2** [paper, R84, reviewed once; modulo TopTerm]: an escape Z has INF(Z R) = A∞ for every closed R (rounds of the
+  head reduction, TopTerm through the mirror a ↦ S, Lemmas Bk / R). **C95** (no non-empty A∞-class of closed terms)
+  [conjecture]; C95 ⇒ C93 ⟺ C88. Lemma A2's proof repaired coinductively (review n1); Theorem 2 does not use it.
+- **βS♯**, **Proposition 9** (literal descent), **Proposition 10** (β-chains of real escapes finite) [paper, R84, reviewed
+  once; checked in Python 7–14 leaves]; C94 stays open; a C94 counterexample is not by itself an escape.
+- Evidence [measured, capped]: A∞ depth over all st-34 terms of 8–14 leaves never reaches 5 (depth 4: 1, 14, 64 at
+  12–14); G_k family depth 4 for k = 1..4. "≤ 9 root steps" was a capped-bucket artefact (2 runs at 13 leaves have 10; n2).
+- Review (0 blocking, 0 major, 3 minor, 7 nits; all applied, report §7): n1 A2 proof, n2 root-step cap, n3 C91 label;
+  nits 1–7. Reviewer's scripts and outputs in `probes/prototypes/stage555/review_r84/` (untracked); the independent reducer
+  reproduced the searches.
+- Process: lefford cap 34 × 2,250,000 KiB = 76.5 M ≤ 78.125 M KiB (compliant), exact launch form; three disclosed memguard /
+  ulimit slips (n7); `~/ccp/s555` removed; machines clean.
+- Next: C95 (last-argument lemma for no-hnf classes, comb of the last root step); kernel ports of Theorems 1 and 2; the
+  engine-different core of C44′. No joinable pair; RTA #97 open. Notes §148.
