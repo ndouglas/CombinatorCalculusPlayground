@@ -203,6 +203,7 @@ import CombinatorCalculusPlayground.Universality.TopTermination
 import CombinatorCalculusPlayground.Universality.JoinRhSuf
 import CombinatorCalculusPlayground.Universality.RightPath
 import CombinatorCalculusPlayground.Universality.MixedTwin
+import CombinatorCalculusPlayground.Universality.MixedTwinSS
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -22422,3 +22423,79 @@ example : ¬ Joinable (TwinRouteH.fillH MixedTwin.τL MixedTwin.C3) (TwinRouteH.
   MixedTwin.w3lab
 example : Joinable (TwinRouteH.fillH MixedTwin.τL MixedTwin.Ca3) (TwinRouteH.fillH MixedTwin.τR MixedTwin.Ca3) :=
   MixedTwin.ctl3
+
+-- ## Stage 593: the per-label SS restriction of the mixed-pair C120 removed (Universality/MixedTwinSS.lean; promoted
+-- from the reviewed Stage 592 Task 2 prototype SSLink.lean (0 B / 2 m / 5 n / 3 nits, applied) and the reviewer's
+-- RevSS proofs). Headlines `MixedTwinSS.hacc_wrap` (the S S-wrap of a label preserves H), `c120mixedAll_iff :
+-- C120mixedAll ↔ MixedTwin.C120mixedK`, `c120mixedAll_iff_same : C120mixedAll ↔ C120same ∧ C129K`; `ss_split` as an
+-- iff; `C120mixedAll` (`Prop`, open) appears only as an iff side.
+/-- info: 'MixedTwinSS.ss_core' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinSS.ss_core
+/-- info: 'MixedTwinSS.ss_lift' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinSS.ss_lift
+/-- info: 'MixedTwinSS.ss_split' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinSS.ss_split
+/-- info: 'MixedTwinSS.not_ss_of_ne' does not depend on any axioms -/
+#guard_msgs in #print axioms MixedTwinSS.not_ss_of_ne
+/-- info: 'MixedTwinSS.peel' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinSS.peel
+/-- info: 'MixedTwinSS.jred_of_ss' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinSS.jred_of_ss
+/-- info: 'MixedTwinSS.jred_refl' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinSS.jred_refl
+/-- info: 'MixedTwinSS.lrel_rel' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinSS.lrel_rel
+/-- info: 'MixedTwinSS.jred_reducible' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinSS.jred_reducible
+/-- info: 'MixedTwinSS.d_SS1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinSS.d_SS1
+/-- info: 'MixedTwinSS.hacc_wrap' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinSS.hacc_wrap
+/-- info: 'MixedTwinSS.fillH_wrap' does not depend on any axioms -/
+#guard_msgs in #print axioms MixedTwinSS.fillH_wrap
+/-- info: 'MixedTwinSS.occursC_wrap' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinSS.occursC_wrap
+/-- info: 'MixedTwinSS.wt_wrap' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinSS.wt_wrap
+/-- info: 'MixedTwinSS.isSS_of_ssb' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinSS.isSS_of_ssb
+/-- info: 'MixedTwinSS.ssb_of_isSS' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinSS.ssb_of_isSS
+/-- info: 'MixedTwinSS.findSS_some' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinSS.findSS_some
+/-- info: 'MixedTwinSS.findSS_none' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinSS.findSS_none
+/-- info: 'MixedTwinSS.all_aux' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinSS.all_aux
+/-- info: 'MixedTwinSS.c120mixedAll_of' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinSS.c120mixedAll_of
+/-- info: 'MixedTwinSS.c120mixedAll_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinSS.c120mixedAll_iff
+/-- info: 'MixedTwinSS.c120mixedAll_iff_same' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinSS.c120mixedAll_iff_same
+/-- info: 'MixedTwinSS.w_ss1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinSS.w_ss1
+/-- info: 'MixedTwinSS.w_ss2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinSS.w_ss2
+/-- info: 'MixedTwinSS.w_jred1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinSS.w_jred1
+/-- info: 'MixedTwinSS.w_peel2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinSS.w_peel2
+/-- info: 'MixedTwinSS.occ_Cw' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinSS.occ_Cw
+/-- info: 'MixedTwinSS.CA_hyps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinSS.CA_hyps
+example : ∀ (j : Nat) (C : C45.GT Nat),
+    CertAut.Hacc (TwinEQ.toCtx (MixedTwin.lsub j (C45.GT.app (C45.GT.app C45.GT.S C45.GT.S) (C45.GT.c j)) C)) =
+      CertAut.Hacc (TwinEQ.toCtx C) := @MixedTwinSS.hacc_wrap
+example : ∀ {b b' : Term}, TwinEQ.FreeTwin (Term.app (Term.app Term.S Term.S) b) (Term.app (Term.app Term.S Term.S) b') ↔
+    TwinEQ.FreeTwin b b' := @MixedTwinSS.ss_split
+example : MixedTwin.C120mixedK → MixedTwinSS.C120mixedAll := @MixedTwinSS.c120mixedAll_of
+example : MixedTwinSS.C120mixedAll ↔ MixedTwin.C120mixedK := @MixedTwinSS.c120mixedAll_iff
+example : MixedTwinSS.C120mixedAll ↔ MixedTwin.C120same ∧ MixedTwin.C129K := @MixedTwinSS.c120mixedAll_iff_same
+example : ∀ {p p' : Term}, MixedTwinSS.JRed p p' → ∀ {x y : C45.GT Nat}, TwinKappa.emb p = some x →
+    TwinKappa.emb p' = some y → TwinKappa.Free.Reducible x y := @MixedTwinSS.jred_reducible
+example : MixedTwinSS.C120mixedAll = ∀ (C : C45.GT Nat) (τ τ' : Nat → Term), MixedTwinSS.LabsAll τ τ' C →
+    CertAut.Hacc (TwinEQ.toCtx C) = false → ¬ Joinable (TwinRouteH.fillH τ C) (TwinRouteH.fillH τ' C) := rfl
+example : MixedTwinSS.LabsAll = fun (τ τ' : Nat → Term) (C : C45.GT Nat) => ∀ i, TwinElim.occursC i C = true →
+    TwinEQ.FreeTwin (τ i) (τ' i) := rfl
