@@ -229,3 +229,4 @@ import CombinatorCalculusPlayground.Universality.ARCollapse
 import CombinatorCalculusPlayground.Universality.NoArgSpiral
 import CombinatorCalculusPlayground.Universality.OracleFree
 import CombinatorCalculusPlayground.Universality.TopTermination
+import CombinatorCalculusPlayground.Universality.JoinRhSuf
