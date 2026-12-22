@@ -12542,3 +12542,13 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - C126 [conjecture; checked ≤ 17]: open subterms of path terms rs ≤ |τ| − 2 (|τ| ≥ 3) ⟹ C122 and the C124 stack half; tight on S (S (… (S S))) S, where stack = n − 2 too. C127 [conjecture; checked ≤ 15], restated on an explicit computation sequence (operators with no S-headed hnf not reduced); false at n = 11 under the pure-head-reduction reading.
 - Review (0 B, 2 m, 5 n, 4 nits), all applied: m1 totality of b_final + path ends at x; m2 C127 sequence defined, n = 11 witness; n1 order facts cited, intermediate labels; n2 extremal family stack n − 2; n3–n5 reproductions; nits: XNC R ≠ rs at j = 0, C127 stated once, n − 1 attainers on reducts, n = 2 excluded.
 - Next free id C128; RTA #97 open (next: Lean labelled RPO / Theorem RPO; C127 as an invariant). Notes §181.
+
+## 2026-12-22 — Stage 589 (R116): C126 open; Theorem K126 (Reduction K for C126), Lemma N (C127 ⟺ TA), Lemma P, C128; reviewed once
+
+- Report `docs/rta97-r116-c126-2026-12-22.md`; author files untracked at `probes/prototypes/stage589/`, reviewer files at `probes/prototypes/stage589/review_r116/` (main checkout). Laptop jobs under memguard, one at a time; no lefford.
+- Theorem K126 [paper, R116, reviewed once]: for τ = S c d with d x inert, oP(τ) = max(1, A(c), oP(d)), oP(W(c)) = max(1, A(c), 2). Corollary: C126 ⟺ C126 on 𝒦 (|τ| ≥ 3); off 𝒦 the excess over n − 2 strictly drops, e(τ) ≤ max(e(W(c)), e(d) − |c|) − 1; oP ≤ n − 3 off 𝒦 only if C126 holds on smaller 𝒦-terms (review m1). Checked on all 7,616 inert-d τ ≤ 14 and samples to n = 20, 0 failures, reproduced independently.
+- Lemma N [paper, reviewed once]: C127 ⟺ TA (contracted redexes have rs(r) ≤ n − 3). Lemma P [paper, reviewed once]: on reducts of τ x, Φ_c does not rise at closed-operator steps (false without that hypothesis: S S S (S S) x, 5 → 6).
+- C128 [conjecture; checked ≤ 15]: closed-operator nodes |f| + rs(a) ≤ n − 2 except τ x; C126 ⟺ (CB) ∧ (OH), under C128 C126 ⟺ (OH).
+- Refuted: material bound rs(a) + max(3, m(f)) ≤ n (n = 13, n + 2); Φ_c, Φ_m ≤ n (n = 13); P_d and Φ not monotone.
+- Review (0 B, 3 m, 9 n, 5 nits), all applied: m1 Corollary conditional; m2 console-only numbers (7,616, n ≤ 11 maxima, computation-term node bound, which holds to n = 12) cited as reviewer-reproduced; m3 Lemma P hypothesis, a₃ / r open via XNC (C); n1 slack A(c) ≤ |c|; n2 Φ_m counts approximate; n3–n9 citations, "no derivation known", sequence wording, Prop S argument, Lean n ≥ 3, C129 field-name clash, A(c) ≥ 2; nits: sentinels, draws, comb witnesses, (CB), |τ| ≥ 3.
+- Next free id C129; RTA #97 open (next: C128 on closed-operator chains, open-operator redexes with p closed, Lean Proposition S). Notes §182.
