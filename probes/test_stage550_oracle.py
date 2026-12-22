@@ -37,7 +37,9 @@ def test_witness_outside_library():
     root = open(os.path.join(ROOT, 'CombinatorCalculusPlayground.lean')).read()
     audit = open(os.path.join(LIB, 'Audit.lean')).read()
     for text in (root, audit):
-        assert not [l for l in text.splitlines() if l.startswith('import') and 'Oracle' in l]
+        # Stage 567's oracle-FREE module (Universality.OracleFree) is allowed; any other Oracle import is not
+        assert not [l for l in text.splitlines() if l.startswith('import') and 'Oracle' in l
+                    and l.strip() != 'import CombinatorCalculusPlayground.Universality.OracleFree']
         assert 'OracleCheck' not in text   # no pin of the witness
     # no library pin of the oracle-relative theorems shows Classical.choice
     for name in ('exists_stream', 'items_unbounded_of_noHnf', 'item_periodic_of_noHnf', 'Q10.q10_iff',
