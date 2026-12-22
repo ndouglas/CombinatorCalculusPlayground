@@ -201,6 +201,7 @@ import CombinatorCalculusPlayground.Universality.NoArgSpiral
 import CombinatorCalculusPlayground.Universality.OracleFree
 import CombinatorCalculusPlayground.Universality.TopTermination
 import CombinatorCalculusPlayground.Universality.JoinRhSuf
+import CombinatorCalculusPlayground.Universality.RightPath
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -21993,3 +21994,180 @@ example : JoinRhSuf.C121 → ∀ {τ₁ τ₂ : Term}, TwinEQ.FreeTwin τ₁ τ�
 example : JoinRhSuf.C121 → ∀ {τ₁ τ₂ : Term}, TwinEQ.FreeTwin τ₁ τ₂ → ∀ {C : Ctx},
     (CertAut.Hacc C = true ∨ C43P.inPM C = true ∨ SpineHole.inPStarA (HnfAut.st τ₁) C = true) →
     (Joinable (fill C τ₁) (fill C τ₂) ↔ CertAut.Hacc C = true) := @JoinRhSuf.joinable_iff_Hacc_on_C121
+
+-- ## Stage 586: C121 ⟸ C122 via the rightmost INF path (Universality/RightPath.lean; R111 / R112, Stages 584–585,
+-- R112 reviewed 0B/1m, applied; review clashes renamed: Stuck→RStuck, RSp→RSpine, HStep/HSteps→GHStep/GHSteps,
+-- ParI→GParI, IsS2/isS2→IsGS2/isGS2, steps_S2→gsteps_S2). Headline `RightPath.c121_of_c122 : C122 → JoinRhSuf.C121`;
+-- `C122` / `C122R` (`Prop`s, open) appear only as explicit hypotheses.
+/-- info: 'RightPath.steps_c' does not depend on any axioms -/
+#guard_msgs in #print axioms RightPath.steps_c
+/-- info: 'RightPath.steps_S' does not depend on any axioms -/
+#guard_msgs in #print axioms RightPath.steps_S
+/-- info: 'RightPath.step_Sa' does not depend on any axioms -/
+#guard_msgs in #print axioms RightPath.step_Sa
+/-- info: 'RightPath.steps_Sa' does not depend on any axioms -/
+#guard_msgs in #print axioms RightPath.steps_Sa
+/-- info: 'RightPath.step_S2' does not depend on any axioms -/
+#guard_msgs in #print axioms RightPath.step_S2
+/-- info: 'RightPath.gsteps_S2' does not depend on any axioms -/
+#guard_msgs in #print axioms RightPath.gsteps_S2
+/-- info: 'RightPath.CHead.step' does not depend on any axioms -/
+#guard_msgs in #print axioms RightPath.CHead.step
+/-- info: 'RightPath.CHead.steps' does not depend on any axioms -/
+#guard_msgs in #print axioms RightPath.CHead.steps
+/-- info: 'RightPath.RStuck.steps' does not depend on any axioms -/
+#guard_msgs in #print axioms RightPath.RStuck.steps
+/-- info: 'RightPath.RStuck.of_steps' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightPath.RStuck.of_steps
+/-- info: 'RightPath.rstuck_S' does not depend on any axioms -/
+#guard_msgs in #print axioms RightPath.rstuck_S
+/-- info: 'RightPath.rstuck_Sa' does not depend on any axioms -/
+#guard_msgs in #print axioms RightPath.rstuck_Sa
+/-- info: 'RightPath.CHead.rstuck' does not depend on any axioms -/
+#guard_msgs in #print axioms RightPath.CHead.rstuck
+/-- info: 'RightPath.rstuck_app_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms RightPath.rstuck_app_steps
+/-- info: 'RightPath.RPath.of_join' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightPath.RPath.of_join
+/-- info: 'RightPath.Join.symm'' does not depend on any axioms -/
+#guard_msgs in #print axioms RightPath.Join.symm'
+/-- info: 'RightPath.rpath_iff_of_join' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightPath.rpath_iff_of_join
+/-- info: 'RightPath.RPath.of_steps' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightPath.RPath.of_steps
+/-- info: 'RightPath.RPath.unique' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightPath.RPath.unique
+/-- info: 'RightPath.RSpine.step1' does not depend on any axioms -/
+#guard_msgs in #print axioms RightPath.RSpine.step1
+/-- info: 'RightPath.RSpine.steps' does not depend on any axioms -/
+#guard_msgs in #print axioms RightPath.RSpine.steps
+/-- info: 'RightPath.RPath.spine' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RightPath.RPath.spine
+/-- info: 'RightPath.GChain.descend' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RightPath.GChain.descend
+/-- info: 'RightPath.theoremA' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RightPath.theoremA
+/-- info: 'RightPath.gchain_of_sabExt' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightPath.gchain_of_sabExt
+/-- info: 'RightPath.not_sabExt_of_rpath' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RightPath.not_sabExt_of_rpath
+/-- info: 'RightPath.c121_of_c122R' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RightPath.c121_of_c122R
+/-- info: 'RightPath.RStuckSpine.rpath' does not depend on any axioms -/
+#guard_msgs in #print axioms RightPath.RStuckSpine.rpath
+/-- info: 'RightPath.rpath_iff_reduct' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightPath.rpath_iff_reduct
+/-- info: 'RightPath.RLeafX.step' does not depend on any axioms -/
+#guard_msgs in #print axioms RightPath.RLeafX.step
+/-- info: 'RightPath.RLeafX.steps' does not depend on any axioms -/
+#guard_msgs in #print axioms RightPath.RLeafX.steps
+/-- info: 'RightPath.rpath_of_normal' does not depend on any axioms -/
+#guard_msgs in #print axioms RightPath.rpath_of_normal
+/-- info: 'RightPath.rpath_of_nf' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightPath.rpath_of_nf
+/-- info: 'RightPath.GHStep.step' does not depend on any axioms -/
+#guard_msgs in #print axioms RightPath.GHStep.step
+/-- info: 'RightPath.GHSteps.steps' does not depend on any axioms -/
+#guard_msgs in #print axioms RightPath.GHSteps.steps
+/-- info: 'RightPath.GHSteps.trans' does not depend on any axioms -/
+#guard_msgs in #print axioms RightPath.GHSteps.trans
+/-- info: 'RightPath.GHSteps.congArg' does not depend on any axioms -/
+#guard_msgs in #print axioms RightPath.GHSteps.congArg
+/-- info: 'RightPath.par_headSteps_parI' does not depend on any axioms -/
+#guard_msgs in #print axioms RightPath.par_headSteps_parI
+/-- info: 'RightPath.GParI.headStep' does not depend on any axioms -/
+#guard_msgs in #print axioms RightPath.GParI.headStep
+/-- info: 'RightPath.GParI.headSteps_S2' does not depend on any axioms -/
+#guard_msgs in #print axioms RightPath.GParI.headSteps_S2
+/-- info: 'RightPath.headSteps_of_S2' does not depend on any axioms -/
+#guard_msgs in #print axioms RightPath.headSteps_of_S2
+/-- info: 'RightPath.rstuck_of_noHead' does not depend on any axioms -/
+#guard_msgs in #print axioms RightPath.rstuck_of_noHead
+/-- info: 'RightPath.noHead_of_rstuck' does not depend on any axioms -/
+#guard_msgs in #print axioms RightPath.noHead_of_rstuck
+/-- info: 'RightPath.RootFin.sound' does not depend on any axioms -/
+#guard_msgs in #print axioms RightPath.RootFin.sound
+/-- info: 'RightPath.HPath.rpath' does not depend on any axioms -/
+#guard_msgs in #print axioms RightPath.HPath.rpath
+/-- info: 'RightPath.HPath.unique' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightPath.HPath.unique
+/-- info: 'RightPath.HPath.of_join' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightPath.HPath.of_join
+/-- info: 'RightPath.c122R_of_c122' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightPath.c122R_of_c122
+/-- info: 'RightPath.c121_of_c122' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RightPath.c121_of_c122
+/-- info: 'RightPath.rhSuf_of_C122' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RightPath.rhSuf_of_C122
+/-- info: 'RightPath.hd1_sound' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightPath.hd1_sound
+/-- info: 'RightPath.hnorm_sound' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightPath.hnorm_sound
+/-- info: 'RightPath.isGS2_sound' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightPath.isGS2_sound
+/-- info: 'RightPath.cheadB_sound' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightPath.cheadB_sound
+/-- info: 'RightPath.rstuckB_sound' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightPath.rstuckB_sound
+/-- info: 'RightPath.rootRun_sound' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightPath.rootRun_sound
+/-- info: 'RightPath.pathRun_sound' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightPath.pathRun_sound
+/-- info: 'RightPath.emb_SSS' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightPath.emb_SSS
+/-- info: 'RightPath.emb_P1a' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightPath.emb_P1a
+/-- info: 'RightPath.hpath_SSS' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightPath.hpath_SSS
+/-- info: 'RightPath.rpath_SSS' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightPath.rpath_SSS
+/-- info: 'RightPath.hpath_P1a' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightPath.hpath_P1a
+/-- info: 'RightPath.sabExt_P1a' does not depend on any axioms -/
+#guard_msgs in #print axioms RightPath.sabExt_P1a
+/-- info: 'RightPath.gchain_P1a' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightPath.gchain_P1a
+/-- info: 'RightPath.theoremA_P1a' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RightPath.theoremA_P1a
+/-- info: 'RightPath.rstuck_inhabited' does not depend on any axioms -/
+#guard_msgs in #print axioms RightPath.rstuck_inhabited
+/-- info: 'RightPath.c122_at' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightPath.c122_at
+/-- info: 'RightPath.emb_p1₁' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightPath.emb_p1₁
+/-- info: 'RightPath.emb_p1₂' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightPath.emb_p1₂
+/-- info: 'RightPath.emb_q1₁' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightPath.emb_q1₁
+/-- info: 'RightPath.emb_q1₂' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightPath.emb_q1₂
+/-- info: 'RightPath.hpath_p1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightPath.hpath_p1
+/-- info: 'RightPath.hpath_q1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightPath.hpath_q1
+/-- info: 'RightPath.c122_at_p1_q1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightPath.c122_at_p1_q1
+/-- info: 'RightPath.freeTwin_witnesses' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RightPath.freeTwin_witnesses
+example : RightPath.C122 → JoinRhSuf.C121 := @RightPath.c121_of_c122
+example : RightPath.C122R → JoinRhSuf.C121 := @RightPath.c121_of_c122R
+example : RightPath.C122 → RightPath.C122R := @RightPath.c122R_of_c122
+example : RightPath.C122 → ∀ {τ₁ τ₂ : Term}, TwinEQ.FreeTwin τ₁ τ₂ → TwinFinalHit.RhSuf τ₁ τ₂ :=
+  @RightPath.rhSuf_of_C122
+example : RightPath.C122 = ∀ τ : Term, NormalForm τ → ∀ X : C45.GT Nat, TwinKappa.emb τ = some X →
+    ∃ n, RightPath.HPath (C45.GT.app X (C45.GT.c 1)) n := rfl
+example : RightPath.C122R = ∀ τ : Term, NormalForm τ → ∀ X : C45.GT Nat, TwinKappa.emb τ = some X →
+    ∃ n, RightPath.RPath (C45.GT.app X (C45.GT.c 1)) n := rfl
+example : ∀ {σ τ : C45.GT Nat}, RightPath.GChain σ τ → ∀ {n : Nat}, RightPath.RPath (C45.GT.app σ (C45.GT.c 1)) n →
+    ¬ TwinKappa.Free.Join (C45.GT.app σ (C45.GT.c 1)) (C45.GT.app τ (C45.GT.c 1)) := @RightPath.theoremA
+example : ∀ {τ₁ τ₂ : Term}, TwinEQ.FreeTwin τ₁ τ₂ → ∀ {x₁ : C45.GT Nat}, TwinKappa.emb τ₁ = some x₁ → ∀ {n : Nat},
+    RightPath.RPath (C45.GT.app x₁ (C45.GT.c 1)) n → ¬ JoinRhSuf.SabExt τ₁ τ₂ := @RightPath.not_sabExt_of_rpath
+example : ∀ {t u : C45.GT Nat}, TwinKappa.Free.Join t u → ∀ n : Nat, (RightPath.RPath t n ↔ RightPath.RPath u n) :=
+  @RightPath.rpath_iff_of_join
+example : ∀ {t : C45.GT Nat} {n : Nat}, RightPath.RPath t n → ∀ {m : Nat}, RightPath.RPath t m → n = m :=
+  @RightPath.RPath.unique
+example : ∀ {t : C45.GT Nat} {n : Nat}, RightPath.HPath t n → RightPath.RPath t n := @RightPath.HPath.rpath
+example : ∀ {t : C45.GT Nat} {n : Nat},
+    RightPath.RPath t n ↔ ∃ w, C45.GT.Steps t w ∧ RightPath.RStuckSpine w n := @RightPath.rpath_iff_reduct
+example : ∀ {x n : C45.GT Nat}, TwinKappa.Free.Normal n → C45.GT.Steps (C45.GT.app x (C45.GT.c 1)) n →
+    ∃ m, RightPath.RPath (C45.GT.app x (C45.GT.c 1)) m := @RightPath.rpath_of_nf
