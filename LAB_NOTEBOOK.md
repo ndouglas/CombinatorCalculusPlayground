@@ -12515,3 +12515,11 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Proposition S [paper, R112, reviewed once] + [checked in Python, 7,616 τ ≤ 14]: L(S c d x) = L(c x y) + L(d x) when d x has no S-headed hnf. C123 [conjecture; checked k = 1, 2; k = 3 degenerate]: finite INF right path of c x₁ … x_k, c closed normal K-free.
 - Review (0 B, 1 m, 6 n, 3 nits), all applied except adding the extra `#print axioms` lines to the prototype file (docs-only stage; table corrected from the reviewer's `check.out`): m1 C122R vs C122 relabel; n1 axiom table; n2 checker incompleteness; n3 independent enumeration ≤ 11, 3,560 / 3,560 agree; n4 C123 K-free, k = 3 degenerate; n5 Proposition S checked; n6 process (reviewer's stray `__pycache__` moved aside); nits: bound X, promotion name clashes (`Stuck` vs `C92.Stuck`, `RSp`, `HStep`, `HSteps`, `ParI`, `IsS2`), `HPath.of_join` lands in `RPath`.
 - Next free id C124; RTA #97 open (next: kernel promotion of `R112Path.lean`; C122 / C123). Notes §178.
+
+## 2026-12-22 — Stage 586 (R113): R112's C121 ⟸ C122 promoted to the kernel (`Universality/RightPath.lean`)
+
+- Source: the reviewed R112 prototype (Stage 585, untracked in the main checkout). Laptop only, under `memguard.sh 12000`, one job at a time; no lefford use.
+- **New module `Universality/RightPath.lean`** (namespace `RightPath`; imports only `JoinRhSuf`; no existing module edited): `c121_of_c122 : C122 → JoinRhSuf.C121` (headline), `c121_of_c122R`, `c122R_of_c122`, `rhSuf_of_C122`, `theoremA`, `not_sabExt_of_rpath`, `RPath.of_join` / `rpath_iff_of_join`, `RPath.unique`, `RPath.spine`, `HPath.rpath`, `headSteps_of_S2`, `rpath_iff_reduct`, `rpath_of_nf`; `C122` / `C122R` (`Prop`s) only as explicit hypotheses, bound variable renamed `X`; decide-certified witnesses kept.
+- Port renames (review clashes + one more found by scan): `Stuck`→`RStuck` (and `rstuck_*`, `RStuckSpine`, `rstuckB`), `RSp`→`RSpine`, `HStep`/`HSteps`→`GHStep`/`GHSteps`, `ParI`→`GParI`, `IsS2`/`isS2`→`IsGS2`/`isGS2`, `steps_S2`→`gsteps_S2`.
+- `Audit.lean` § Stage 586: all 75 theorems pinned (34 none, 32 [propext], 9 [propext, Quot.sound]) + 13 signature `example`s; guard `probes/test_stage586_rightpath.py`. Builds rc 0 (module, Audit, full 610 jobs, no warnings); pytest stage586 + stage583: 19 passed.
+- Next free id C124; RTA #97 open (next: C122 / C123). Notes §179.
