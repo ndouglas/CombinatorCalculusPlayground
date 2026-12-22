@@ -200,6 +200,7 @@ import CombinatorCalculusPlayground.Universality.ARCollapse
 import CombinatorCalculusPlayground.Universality.NoArgSpiral
 import CombinatorCalculusPlayground.Universality.OracleFree
 import CombinatorCalculusPlayground.Universality.TopTermination
+import CombinatorCalculusPlayground.Universality.JoinRhSuf
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -21906,3 +21907,89 @@ example : HnfOracle → TopTerm := R95.topTerm_of_oracle
 example : R95.MarkovHead → TopTerm := R95.topTerm_of_markov
 example : HnfAut.st (Term.app (Term.app (Term.app Term.S Term.S) Term.S) Term.S) =
     HnfAut.st (Term.app (Term.app Term.S Term.S) (Term.app Term.S Term.S)) := R95.c91_witness
+
+-- ## Stage 583: C60 / rh-SUF for JOINABLE (free-atom, `TwinEQ.FreeTwin`) twin pairs up to one residual shape
+-- (Universality/JoinRhSuf.lean; R109, Stage 582, reviewed 0B/2m, applied; `side` renamed `rsub_side`). Headline
+-- `JoinRhSuf.rhSuf_or_sabExt`: rh-SUF, or an `S A B`-chain extension with neither application normalising. The
+-- C121-conditional corollaries take `C121` (a `Prop`, open) as an explicit hypothesis.
+/-- info: 'JoinRhSuf.chain_rsub' does not depend on any axioms -/
+#guard_msgs in #print axioms JoinRhSuf.chain_rsub
+/-- info: 'JoinRhSuf.chain_above_nonSab' depends on axioms: [propext] -/
+#guard_msgs in #print axioms JoinRhSuf.chain_above_nonSab
+/-- info: 'JoinRhSuf.chain_of_rsub_join' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinRhSuf.chain_of_rsub_join
+/-- info: 'JoinRhSuf.not_chain_of_nf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinRhSuf.not_chain_of_nf
+/-- info: 'JoinRhSuf.not_chain_of_nf'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinRhSuf.not_chain_of_nf'
+/-- info: 'JoinRhSuf.SabExt.rh_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinRhSuf.SabExt.rh_lt
+/-- info: 'JoinRhSuf.not_sabExt_of_rh_eq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinRhSuf.not_sabExt_of_rh_eq
+/-- info: 'JoinRhSuf.sabExt_of_chain' depends on axioms: [propext] -/
+#guard_msgs in #print axioms JoinRhSuf.sabExt_of_chain
+/-- info: 'JoinRhSuf.rsub_side' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinRhSuf.rsub_side
+/-- info: 'JoinRhSuf.rhSuf_or_sabExt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinRhSuf.rhSuf_or_sabExt
+/-- info: 'JoinRhSuf.rhSuf_of_freeTwin' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinRhSuf.rhSuf_of_freeTwin
+/-- info: 'JoinRhSuf.rhSuf_of_freeTwin_nf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinRhSuf.rhSuf_of_freeTwin_nf
+/-- info: 'JoinRhSuf.joinable_iff_Hacc_on_FH_freeTwin' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinRhSuf.joinable_iff_Hacc_on_FH_freeTwin
+/-- info: 'JoinRhSuf.FreeTwin.symm'' depends on axioms: [propext] -/
+#guard_msgs in #print axioms JoinRhSuf.FreeTwin.symm'
+/-- info: 'JoinRhSuf.rhSuf_of_C121' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinRhSuf.rhSuf_of_C121
+/-- info: 'JoinRhSuf.joinable_iff_Hacc_on_C121' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinRhSuf.joinable_iff_Hacc_on_C121
+/-- info: 'JoinRhSuf.r109X₀_kfree' depends on axioms: [propext] -/
+#guard_msgs in #print axioms JoinRhSuf.r109X₀_kfree
+/-- info: 'JoinRhSuf.r109X₀_nf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinRhSuf.r109X₀_nf
+/-- info: 'JoinRhSuf.r109S_kfree' depends on axioms: [propext] -/
+#guard_msgs in #print axioms JoinRhSuf.r109S_kfree
+/-- info: 'JoinRhSuf.q1_freeTwin' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinRhSuf.q1_freeTwin
+/-- info: 'JoinRhSuf.p1_freeTwin' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinRhSuf.p1_freeTwin
+/-- info: 'JoinRhSuf.q1_not_sabExt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinRhSuf.q1_not_sabExt
+/-- info: 'JoinRhSuf.p1_not_sabExt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinRhSuf.p1_not_sabExt
+/-- info: 'JoinRhSuf.q1_rhSuf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinRhSuf.q1_rhSuf
+/-- info: 'JoinRhSuf.p1_rhSuf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinRhSuf.p1_rhSuf
+/-- info: 'JoinRhSuf.q1_joinable_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinRhSuf.q1_joinable_iff
+/-- info: 'JoinRhSuf.sabExt_inhabited' does not depend on any axioms -/
+#guard_msgs in #print axioms JoinRhSuf.sabExt_inhabited
+/-- info: 'JoinRhSuf.kappa_freeTwin' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinRhSuf.kappa_freeTwin
+/-- info: 'JoinRhSuf.kappa_rhSuf_nf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinRhSuf.kappa_rhSuf_nf
+/-- info: 'JoinRhSuf.hC_witness' depends on axioms: [propext] -/
+#guard_msgs in #print axioms JoinRhSuf.hC_witness
+/-- info: 'JoinRhSuf.q1_joinable_hole_S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinRhSuf.q1_joinable_hole_S
+/-- info: 'JoinRhSuf.c121_at_q1_p1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinRhSuf.c121_at_q1_p1
+example : ∀ {τ₁ τ₂ : Term}, TwinEQ.FreeTwin τ₁ τ₂ →
+    TwinFinalHit.RhSuf τ₁ τ₂ ∨ ((JoinRhSuf.SabExt τ₁ τ₂ ∨ JoinRhSuf.SabExt τ₂ τ₁) ∧ JoinRhSuf.NoNf τ₁ ∧
+      JoinRhSuf.NoNf τ₂) := @JoinRhSuf.rhSuf_or_sabExt
+example : ∀ {τ₁ τ₂ : Term}, TwinEQ.FreeTwin τ₁ τ₂ → ¬ JoinRhSuf.SabExt τ₁ τ₂ → ¬ JoinRhSuf.SabExt τ₂ τ₁ →
+    TwinFinalHit.RhSuf τ₁ τ₂ := @JoinRhSuf.rhSuf_of_freeTwin
+example : ∀ {τ₁ τ₂ : Term}, TwinEQ.FreeTwin τ₁ τ₂ → ∀ {x n : C45.GT Nat}, TwinKappa.emb τ₁ = some x →
+    TwinKappa.Free.Normal n → C45.GT.Steps (C45.GT.app x (C45.GT.c 1)) n → TwinFinalHit.RhSuf τ₁ τ₂ :=
+  @JoinRhSuf.rhSuf_of_freeTwin_nf
+example : ∀ {τ₁ τ₂ : Term}, TwinEQ.FreeTwin τ₁ τ₂ → ¬ JoinRhSuf.SabExt τ₁ τ₂ → ¬ JoinRhSuf.SabExt τ₂ τ₁ →
+    ∀ {C : Ctx}, (CertAut.Hacc C = true ∨ C43P.inPM C = true ∨ SpineHole.inPStarA (HnfAut.st τ₁) C = true) →
+    (Joinable (fill C τ₁) (fill C τ₂) ↔ CertAut.Hacc C = true) := @JoinRhSuf.joinable_iff_Hacc_on_FH_freeTwin
+example : JoinRhSuf.C121 = ∀ τ₁ τ₂ : Term, TwinEQ.FreeTwin τ₁ τ₂ → ¬ JoinRhSuf.SabExt τ₁ τ₂ := rfl
+example : JoinRhSuf.C121 → ∀ {τ₁ τ₂ : Term}, TwinEQ.FreeTwin τ₁ τ₂ → TwinFinalHit.RhSuf τ₁ τ₂ :=
+  @JoinRhSuf.rhSuf_of_C121
+example : JoinRhSuf.C121 → ∀ {τ₁ τ₂ : Term}, TwinEQ.FreeTwin τ₁ τ₂ → ∀ {C : Ctx},
+    (CertAut.Hacc C = true ∨ C43P.inPM C = true ∨ SpineHole.inPStarA (HnfAut.st τ₁) C = true) →
+    (Joinable (fill C τ₁) (fill C τ₂) ↔ CertAut.Hacc C = true) := @JoinRhSuf.joinable_iff_Hacc_on_C121
