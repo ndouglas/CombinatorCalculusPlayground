@@ -12523,3 +12523,12 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Port renames (review clashes + one more found by scan): `Stuck`→`RStuck` (and `rstuck_*`, `RStuckSpine`, `rstuckB`), `RSp`→`RSpine`, `HStep`/`HSteps`→`GHStep`/`GHSteps`, `ParI`→`GParI`, `IsS2`/`isS2`→`IsGS2`/`isGS2`, `steps_S2`→`gsteps_S2`.
 - `Audit.lean` § Stage 586: all 75 theorems pinned (34 none, 32 [propext], 9 [propext, Quot.sound]) + 13 signature `example`s; guard `probes/test_stage586_rightpath.py`. Builds rc 0 (module, Audit, full 610 jobs, no warnings); pytest stage586 + stage583: 19 passed.
 - Next free id C124; RTA #97 open (next: C122 / C123). Notes §179.
+
+## 2026-12-22 — Stage 587 (R114): C122 census to 25 leaves, Theorem W (C122 ⟺ C123), Reduction K; reviewed once
+
+- Report `docs/rta97-r114-c122-2026-12-22.md`; author files untracked at `probes/prototypes/stage587/` (incl. `lefford/` from job s587), reviewer files at `probes/prototypes/stage587/review_r114/` (main checkout). Laptop jobs under memguard, one at a time; one lefford job (30 workers, KiB sum written before launch, rc 0, cleaned up).
+- C122 census [checked in Python, exhaustive ≤ 25, independently sampled; stops by kernel `noHnf_of_st` + R111 Fact 1]: all 4,945,087,837 closed normal τ ≤ 25 leaves have finite L(τ x); max L = n + 1 (even n) / n (odd n); max stack n − 2. Hunt to 120 leaves (8.6 M samples) all finite [measured, capped].
+- Theorem W [paper, R114, reviewed once] + [checked in Python]: L(c x₁ … x_k) = L(W^{k−1}(c) x) − 3 with W(c) = S c (S (S S S) S), so C122 ⟺ C123. Lemma Abs (inert substitution) [paper, R114, reviewed once]. Reduction K (submitted as C125, id retired) [paper, R114, reviewed once]: C122 reduces to the residual class 𝒦.
+- C124 [conjecture; checked ≤ 25]: L(τ x) ≤ |τ| + 1 and max right-spine length of path terms ≤ |τ| − 2 (|τ| ≥ 3); tight per parity.
+- Review (0 B, 2 m, 7 n, 3 nits), all applied: m1 Lemma XNC's "closed under any reduction" false (`S x (S S S) S`), fixed with invariant (I) for reducts of τ x; m2 C124 / "stack" defined; n1 `q10_iff` not needed; n2 "covers"; n3 C125 → Reduction K; n4 `HPath` target atom; n5–n7 process / not-reproduced notes; nits: 120 leaves, a-priori bound, R111 §3 Corollary.
+- Next free id C126; RTA #97 open (next: non-inert excursion arguments; Lean Lemma Abs / Theorem W). Notes §180.
