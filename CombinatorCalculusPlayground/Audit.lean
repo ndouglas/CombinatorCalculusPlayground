@@ -202,6 +202,7 @@ import CombinatorCalculusPlayground.Universality.OracleFree
 import CombinatorCalculusPlayground.Universality.TopTermination
 import CombinatorCalculusPlayground.Universality.JoinRhSuf
 import CombinatorCalculusPlayground.Universality.RightPath
+import CombinatorCalculusPlayground.Universality.MixedTwin
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -22171,3 +22172,253 @@ example : ∀ {t : C45.GT Nat} {n : Nat},
     RightPath.RPath t n ↔ ∃ w, C45.GT.Steps t w ∧ RightPath.RStuckSpine w n := @RightPath.rpath_iff_reduct
 example : ∀ {x n : C45.GT Nat}, TwinKappa.Free.Normal n → C45.GT.Steps (C45.GT.app x (C45.GT.c 1)) n →
     ∃ m, RightPath.RPath (C45.GT.app x (C45.GT.c 1)) m := @RightPath.rpath_of_nf
+
+-- ## Stage 592: the mixed-pair part of C120 — two labels and any number of labels (Universality/MixedTwin.lean;
+-- promoted from the reviewed prototypes R117 (Stage 590, 1B/2m applied), the R117 reviewer's `mT4_side`, and R118
+-- (Stage 591, 0B/2m applied) with the R118 reviewer's `CB_hyps`; dedup: one `mT4_side`, R117's `mv2` layer replaced by
+-- `dctx_eq` + `hacc_sub`; renames for library clashes: `sub`→`lsub`, `E1`/`E2`→`C3E1`/`C3E2`, `triv_fwd`→
+-- `c129K_of_c120mixedK`). Headlines `MixedTwin.mixed_iff_same`, `c120mixed_applied`, `mT4_side`,
+-- `c120mixedK_iff : C120mixedK ↔ C120same ∧ C129K`; `C120mixedK` / `C120same` / `C129K` (`Prop`s, open) appear only as
+-- explicit hypotheses or iff sides.
+/-- info: 'MixedTwin.mT4_side' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.mT4_side
+/-- info: 'MixedTwin.fillH_gOf' does not depend on any axioms -/
+#guard_msgs in #print axioms MixedTwin.fillH_gOf
+/-- info: 'MixedTwin.fillH_sub' does not depend on any axioms -/
+#guard_msgs in #print axioms MixedTwin.fillH_sub
+/-- info: 'MixedTwin.fillH_sub_gOf' does not depend on any axioms -/
+#guard_msgs in #print axioms MixedTwin.fillH_sub_gOf
+/-- info: 'MixedTwin.upd_same' depends on axioms: [Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.upd_same
+/-- info: 'MixedTwin.occursC_gOf' does not depend on any axioms -/
+#guard_msgs in #print axioms MixedTwin.occursC_gOf
+/-- info: 'MixedTwin.occursC_sub' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwin.occursC_sub
+/-- info: 'MixedTwin.nc_gOf' does not depend on any axioms -/
+#guard_msgs in #print axioms MixedTwin.nc_gOf
+/-- info: 'MixedTwin.nc_sub_le' does not depend on any axioms -/
+#guard_msgs in #print axioms MixedTwin.nc_sub_le
+/-- info: 'MixedTwin.nc_sub_lt' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwin.nc_sub_lt
+/-- info: 'MixedTwin.mval_toCtx' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwin.mval_toCtx
+/-- info: 'MixedTwin.mvf_gOf' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwin.mvf_gOf
+/-- info: 'MixedTwin.mvf_sub' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwin.mvf_sub
+/-- info: 'MixedTwin.mvf_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.mvf_lt
+/-- info: 'MixedTwin.mvf_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.mvf_step
+/-- info: 'MixedTwin.mvf_steps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.mvf_steps
+/-- info: 'MixedTwin.mvf_applied' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.mvf_applied
+/-- info: 'MixedTwin.hacc_sub' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.hacc_sub
+/-- info: 'MixedTwin.hacc_closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.hacc_closed
+/-- info: 'MixedTwin.fill_ctxOf' does not depend on any axioms -/
+#guard_msgs in #print axioms MixedTwin.fill_ctxOf
+/-- info: 'MixedTwin.fill_dctx' does not depend on any axioms -/
+#guard_msgs in #print axioms MixedTwin.fill_dctx
+/-- info: 'MixedTwin.toCtx_gOf' does not depend on any axioms -/
+#guard_msgs in #print axioms MixedTwin.toCtx_gOf
+/-- info: 'MixedTwin.dctx_eq' does not depend on any axioms -/
+#guard_msgs in #print axioms MixedTwin.dctx_eq
+/-- info: 'MixedTwin.hacc_dctx' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.hacc_dctx
+/-- info: 'MixedTwin.mixed_reduce' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwin.mixed_reduce
+/-- info: 'MixedTwin.mixed_iff_same' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwin.mixed_iff_same
+/-- info: 'MixedTwin.mixed_joinable_iff_Hacc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.mixed_joinable_iff_Hacc
+/-- info: 'MixedTwin.mixed_freeTwin_iff_Hacc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.mixed_freeTwin_iff_Hacc
+/-- info: 'MixedTwin.mixed_freeTwin_iff_Hacc_C122' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.mixed_freeTwin_iff_Hacc_C122
+/-- info: 'MixedTwin.c120mixed_applied' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.c120mixed_applied
+/-- info: 'MixedTwin.c120mixed_of_c43' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.c120mixed_of_c43
+/-- info: 'MixedTwin.mixed_E7_applied' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.mixed_E7_applied
+/-- info: 'MixedTwin.cls_freeTwin' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.cls_freeTwin
+/-- info: 'MixedTwin.mh_sep_freeTwin' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.mh_sep_freeTwin
+/-- info: 'MixedTwin.th_sep_freeTwin' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.th_sep_freeTwin
+/-- info: 'MixedTwin.Labs.sub' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwin.Labs.sub
+/-- info: 'MixedTwin.twinLaw_symm' does not depend on any axioms -/
+#guard_msgs in #print axioms MixedTwin.twinLaw_symm
+/-- info: 'MixedTwin.elim_right' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.elim_right
+/-- info: 'MixedTwin.elim_left' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.elim_left
+/-- info: 'MixedTwin.elim_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.elim_step
+/-- info: 'MixedTwin.fillH_one' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwin.fillH_one
+/-- info: 'MixedTwin.reduce_aux' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.reduce_aux
+/-- info: 'MixedTwin.c120mixedK_of' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.c120mixedK_of
+/-- info: 'MixedTwin.toCtx_ofCtx' does not depend on any axioms -/
+#guard_msgs in #print axioms MixedTwin.toCtx_ofCtx
+/-- info: 'MixedTwin.occursC_ofCtx' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwin.occursC_ofCtx
+/-- info: 'MixedTwin.c120mixedK_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.c120mixedK_iff
+/-- info: 'MixedTwin.c129K_of_c120mixedK' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwin.c129K_of_c120mixedK
+/-- info: 'MixedTwin.joinable_one_label' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.joinable_one_label
+/-- info: 'MixedTwin.q1_ft' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.q1_ft
+/-- info: 'MixedTwin.q1_ft'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.q1_ft'
+/-- info: 'MixedTwin.p1_ft' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.p1_ft
+/-- info: 'MixedTwin.q1_mT' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwin.q1_mT
+/-- info: 'MixedTwin.p1_mT' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwin.p1_mT
+/-- info: 'MixedTwin.st_q1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwin.st_q1
+/-- info: 'MixedTwin.Cw_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwin.Cw_rej
+/-- info: 'MixedTwin.Cw_app' does not depend on any axioms -/
+#guard_msgs in #print axioms MixedTwin.Cw_app
+/-- info: 'MixedTwin.Cw_P' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwin.Cw_P
+/-- info: 'MixedTwin.w1_q1_p1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.w1_q1_p1
+/-- info: 'MixedTwin.w1_p1_q1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.w1_p1_q1
+/-- info: 'MixedTwin.w1_q1_swap' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.w1_q1_swap
+/-- info: 'MixedTwin.w2_q1_p1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.w2_q1_p1
+/-- info: 'MixedTwin.C1_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwin.C1_rej
+/-- info: 'MixedTwin.eQ_ok' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.eQ_ok
+/-- info: 'MixedTwin.eQ_fields' does not depend on any axioms -/
+#guard_msgs in #print axioms MixedTwin.eQ_fields
+/-- info: 'MixedTwin.eQ_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwin.eQ_rej
+/-- info: 'MixedTwin.eQ_law₁' does not depend on any axioms -/
+#guard_msgs in #print axioms MixedTwin.eQ_law₁
+/-- info: 'MixedTwin.eQ_law₂' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwin.eQ_law₂
+/-- info: 'MixedTwin.w3_p1_q1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.w3_p1_q1
+/-- info: 'MixedTwin.w3_q1_swap' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.w3_q1_swap
+/-- info: 'MixedTwin.eQ_not_strata' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwin.eQ_not_strata
+/-- info: 'MixedTwin.Cacc_acc' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwin.Cacc_acc
+/-- info: 'MixedTwin.ctl_q1_p1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.ctl_q1_p1
+/-- info: 'MixedTwin.C3_rej' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwin.C3_rej
+/-- info: 'MixedTwin.C3_app1' does not depend on any axioms -/
+#guard_msgs in #print axioms MixedTwin.C3_app1
+/-- info: 'MixedTwin.C3_app2' does not depend on any axioms -/
+#guard_msgs in #print axioms MixedTwin.C3_app2
+/-- info: 'MixedTwin.C3_not_app0' does not depend on any axioms -/
+#guard_msgs in #print axioms MixedTwin.C3_not_app0
+/-- info: 'MixedTwin.notSS_Θ₁' does not depend on any axioms -/
+#guard_msgs in #print axioms MixedTwin.notSS_Θ₁
+/-- info: 'MixedTwin.occ_C3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.occ_C3
+/-- info: 'MixedTwin.lab0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.lab0
+/-- info: 'MixedTwin.lab1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.lab1
+/-- info: 'MixedTwin.lab2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.lab2
+/-- info: 'MixedTwin.C3_labs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.C3_labs
+/-- info: 'MixedTwin.mT_sides' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwin.mT_sides
+/-- info: 'MixedTwin.C3E1_app2' does not depend on any axioms -/
+#guard_msgs in #print axioms MixedTwin.C3E1_app2
+/-- info: 'MixedTwin.C3E2_rej' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.C3E2_rej
+/-- info: 'MixedTwin.C3E2_P' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwin.C3E2_P
+/-- info: 'MixedTwin.C3E2_one' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.C3E2_one
+/-- info: 'MixedTwin.w3lab' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.w3lab
+/-- info: 'MixedTwin.C3_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.C3_step
+/-- info: 'MixedTwin.Ca3_acc' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwin.Ca3_acc
+/-- info: 'MixedTwin.occ_Ca3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.occ_Ca3
+/-- info: 'MixedTwin.ctl3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.ctl3
+/-- info: 'MixedTwin.CB_noStep' does not depend on any axioms -/
+#guard_msgs in #print axioms MixedTwin.CB_noStep
+/-- info: 'MixedTwin.CB_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms MixedTwin.CB_steps
+/-- info: 'MixedTwin.occ_CB' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.occ_CB
+/-- info: 'MixedTwin.CB_hyps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwin.CB_hyps
+example : ∀ {q q' : Term}, TwinEQ.FreeTwin q q' → ¬ (TwinEQ.IsSS q ∧ TwinEQ.IsSS q') → TwinEQ.mT q = 4 ∨ TwinEQ.mT q' = 4 :=
+  @MixedTwin.mT4_side
+example : ∀ {C C' : C45.GT Nat}, C45.GT.Steps C C' → TwinElim.appliedGE 1 1 C' = true → ∀ {p p' q q' : Term},
+    TwinElim.TwinLaw 1 q q' → KFree q →
+    (Joinable (TwinRouteH.fillH (MixedTwin.fm p q) C) (TwinRouteH.fillH (MixedTwin.fm p' q') C) ↔
+      Joinable (fill (MixedTwin.dctx q C) p) (fill (MixedTwin.dctx q C) p')) := @MixedTwin.mixed_iff_same
+example : ∀ {q : Term}, TwinEQ.mT q = 4 → ∀ {C C' : C45.GT Nat}, C45.GT.Steps C C' →
+    TwinElim.appliedGE 1 1 C' = true → CertAut.Hacc (MixedTwin.dctx q C) = CertAut.Hacc (TwinEQ.toCtx C) :=
+  @MixedTwin.hacc_dctx
+example : ∀ {C C' : C45.GT Nat}, C45.GT.Steps C C' → TwinElim.appliedGE 1 1 C' = true → ∀ {p p' q q' : Term},
+    TwinEQ.FreeTwin p p' → ¬ JoinRhSuf.SabExt p p' → ¬ JoinRhSuf.SabExt p' p → TwinEQ.FreeTwin q q' →
+    TwinEQ.mT q = 4 →
+    (CertAut.Hacc (TwinEQ.toCtx C) = true ∨ C43P.inPM (MixedTwin.dctx q C) = true ∨
+      SpineHole.inPStarA (HnfAut.st p) (MixedTwin.dctx q C) = true) →
+    (Joinable (TwinRouteH.fillH (MixedTwin.fm p q) C) (TwinRouteH.fillH (MixedTwin.fm p' q') C) ↔
+      CertAut.Hacc (TwinEQ.toCtx C) = true) := @MixedTwin.mixed_freeTwin_iff_Hacc
+example : RightPath.C122 → ∀ {C C' : C45.GT Nat}, C45.GT.Steps C C' → TwinElim.appliedGE 1 1 C' = true →
+    ∀ {p p' q q' : Term}, TwinEQ.FreeTwin p p' → TwinEQ.FreeTwin q q' → TwinEQ.mT q = 4 →
+    (CertAut.Hacc (TwinEQ.toCtx C) = true ∨ C43P.inPM (MixedTwin.dctx q C) = true ∨
+      SpineHole.inPStarA (HnfAut.st p) (MixedTwin.dctx q C) = true) →
+    (Joinable (TwinRouteH.fillH (MixedTwin.fm p q) C) (TwinRouteH.fillH (MixedTwin.fm p' q') C) ↔
+      CertAut.Hacc (TwinEQ.toCtx C) = true) := @MixedTwin.mixed_freeTwin_iff_Hacc_C122
+example : ∀ {C C' : C45.GT Nat}, C45.GT.Steps C C' → TwinElim.appliedGE 1 1 C' = true → ∀ {p p' q q' : Term},
+    TwinEQ.FreeTwin p p' → ¬ JoinRhSuf.SabExt p p' → ¬ JoinRhSuf.SabExt p' p → TwinEQ.FreeTwin q q' →
+    TwinEQ.mT q = 4 → CertAut.Hacc (TwinEQ.toCtx C) = false →
+    (C43P.inPM (MixedTwin.dctx q C) = true ∨ SpineHole.inPStarA (HnfAut.st p) (MixedTwin.dctx q C) = true) →
+    ¬ Joinable (TwinRouteH.fillH (MixedTwin.fm p q) C) (TwinRouteH.fillH (MixedTwin.fm p' q') C) :=
+  @MixedTwin.c120mixed_applied
+example : ∀ {j : Nat} {q : Term}, TwinEQ.mT q = 4 → ∀ {C C' : C45.GT Nat}, C45.GT.Steps C C' →
+    TwinElim.appliedGE j 1 C' = true →
+    CertAut.Hacc (TwinEQ.toCtx (MixedTwin.lsub j (MixedTwin.gOf q) C)) = CertAut.Hacc (TwinEQ.toCtx C) :=
+  @MixedTwin.hacc_sub
+example : MixedTwin.C120same → MixedTwin.C129K → MixedTwin.C120mixedK := @MixedTwin.c120mixedK_of
+example : MixedTwin.C120mixedK ↔ MixedTwin.C120same ∧ MixedTwin.C129K := @MixedTwin.c120mixedK_iff
+example : MixedTwin.C120mixedK → MixedTwin.C129K := @MixedTwin.c129K_of_c120mixedK
+example : MixedTwin.C120mixedK = ∀ (C : C45.GT Nat) (τ τ' : Nat → Term), MixedTwin.Labs τ τ' C →
+    CertAut.Hacc (TwinEQ.toCtx C) = false → ¬ Joinable (TwinRouteH.fillH τ C) (TwinRouteH.fillH τ' C) := rfl
+example : MixedTwin.C120same = ∀ (D : Ctx) (p p' : Term), TwinEQ.FreeTwin p p' → ¬ (TwinEQ.IsSS p ∧ TwinEQ.IsSS p') →
+    CertAut.Hacc D = false → ¬ Joinable (fill D p) (fill D p') := rfl
+example : MixedTwin.C129K = ∀ (C : C45.GT Nat) (τ τ' : Nat → Term), MixedTwin.Labs τ τ' C →
+    CertAut.Hacc (TwinEQ.toCtx C) = false →
+    (∃ a b, a ≠ b ∧ TwinElim.occursC a C = true ∧ TwinElim.occursC b C = true) →
+    (∀ i, TwinElim.occursC i C = true → ∀ C', C45.GT.Steps C C' → TwinElim.appliedGE i 1 C' = false) →
+    ¬ Joinable (TwinRouteH.fillH τ C) (TwinRouteH.fillH τ' C) := rfl
+example : MixedTwin.Labs = fun (τ τ' : Nat → Term) (C : C45.GT Nat) => ∀ i, TwinElim.occursC i C = true →
+    TwinEQ.FreeTwin (τ i) (τ' i) ∧ ¬ (TwinEQ.IsSS (τ i) ∧ TwinEQ.IsSS (τ' i)) := rfl
+example : ¬ Joinable (TwinRouteH.fillH MixedTwin.τL MixedTwin.C3) (TwinRouteH.fillH MixedTwin.τR MixedTwin.C3) :=
+  MixedTwin.w3lab
+example : Joinable (TwinRouteH.fillH MixedTwin.τL MixedTwin.Ca3) (TwinRouteH.fillH MixedTwin.τR MixedTwin.Ca3) :=
+  MixedTwin.ctl3
