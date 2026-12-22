@@ -12532,3 +12532,13 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - C124 [conjecture; checked ≤ 25]: L(τ x) ≤ |τ| + 1 and max right-spine length of path terms ≤ |τ| − 2 (|τ| ≥ 3); tight per parity.
 - Review (0 B, 2 m, 7 n, 3 nits), all applied: m1 Lemma XNC's "closed under any reduction" false (`S x (S S S) S`), fixed with invariant (I) for reducts of τ x; m2 C124 / "stack" defined; n1 `q10_iff` not needed; n2 "covers"; n3 C125 → Reduction K; n4 `HPath` target atom; n5–n7 process / not-reproduced notes; nits: 120 leaves, a-priori bound, R111 §3 Corollary.
 - Next free id C126; RTA #97 open (next: non-inert excursion arguments; Lean Lemma Abs / Theorem W). Notes §180.
+
+## 2026-12-22 — Stage 588 (R115): Theorem RPO (C122 ⟺ bounded right-spine labels), C126, C127; reviewed once
+
+- Report `docs/rta97-r115-c122rpo-2026-12-22.md`; author files untracked at `probes/prototypes/stage588/`, reviewer files at `probes/prototypes/stage588/review_r115/` (main checkout). Laptop jobs under memguard, one at a time; no lefford.
+- Literature [literature]: C122 not found in BEKW, the Waldmann works it cites, or lean-ski PRs #187–#189 (negative search).
+- Theorem RPO [paper, R115, reviewed once]: with Waldmann's right-spine labelling and RPO (BEKW Thm 14), lab(t_j) >_rpo lab(t_{j+1}) along the path; an infinite path has R(t_j) → ∞; bounded R ⟹ HPath (τ x) L, using top termination (R111 §3, kernel `R95.topAcc`) and rightmost leaf x on every path term (review m1). No bound on intermediate labels needed (restriction of the infinite-precedence RPO to T(Σ_m) is well-founded, review n1). Corollary: C122 ⟺ sup_j R(t_j) < ∞ ⟺ sup_j oR(t_j) < ∞.
+- Measure test [checked in Python, exhaustive ≤ 13, reproduced independently]: RPO decreases at all 88,005 steps; rs, R, oR, leaves, DM all fail; reviewer extended RPO to n = 15, 0 failures.
+- C126 [conjecture; checked ≤ 17]: open subterms of path terms rs ≤ |τ| − 2 (|τ| ≥ 3) ⟹ C122 and the C124 stack half; tight on S (S (… (S S))) S, where stack = n − 2 too. C127 [conjecture; checked ≤ 15], restated on an explicit computation sequence (operators with no S-headed hnf not reduced); false at n = 11 under the pure-head-reduction reading.
+- Review (0 B, 2 m, 5 n, 4 nits), all applied: m1 totality of b_final + path ends at x; m2 C127 sequence defined, n = 11 witness; n1 order facts cited, intermediate labels; n2 extremal family stack n − 2; n3–n5 reproductions; nits: XNC R ≠ rs at j = 0, C127 stated once, n − 1 attainers on reducts, n = 2 excluded.
+- Next free id C128; RTA #97 open (next: Lean labelled RPO / Theorem RPO; C127 as an invariant). Notes §181.
