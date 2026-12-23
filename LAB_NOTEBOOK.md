@@ -12621,3 +12621,12 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - M2 rebuilt independently (closed values {0, 2, 4, 6, 7, 9, 10, 11}, 32 hole values, only m = 1); every lift `S a □` / `S □ a` has M-value 1 (n2); a FreeTwin pair D[σ¹] / D[σ²] with M-value of D ≠ 1 would refute C120 (n3, cheap test).
 - Stale labels: eight, incl. the `RightPath.C122` docstring ("≤ 19" vs exhaustive ≤ 25) (n5); dated entries (STATUS Stage 580, notes §173, R107 §1.5) superseded, not edited (n6).
 - Ranked: (1) C119; (2) kernel Proposition A + A1 with C131 as residue, plus the (S1) port, lift lemma, M-value test; (3) L2 for FreeTwin. Next free id C132; RTA #97 open. Notes §190.
+
+## 2026-12-22 — Stage 598 (R125): (S1) in the kernel — `Universality/ConflictPath.lean`: R33 conflict paths imply non-joinability; a sound Boolean checker
+
+- New module `ConflictPath` (imports `Certificates`, `HnfAut`, `HnfSep` only): inductive `CPath` with one constructor per schema lemma — `stNe` (`HnfAut.not_joinable_of_st_ne`), `arity` (`not_joinable_hnf_arity`), `hnfArg` = B (`HnfSep.not_joinable_hnf_args`), `outer` = A (`HnfSep.not_joinable_of_outer_st34`).
+- `not_joinable : CPath t u → ¬ Joinable t u` (R33 "every path is a witness", by induction), `not_conv`; checker `checkPath` over `PathCert` (recorded head-step counts) with `check_sound : checkPath c t u = true → CPath t u` and `check_not_joinable`.
+- Instances by `decide`: st (`cp_inst_st`), arity (`cp_inst_arity`), B 1 · st on two state-20 terms (`cp_inst_hnfArg`, `cp_inst_hnfArg_path`), A 0 · st on two state-34 terms (`cp_inst_outer`); found by a small scratch search over K-free terms ≤ 10 leaves.
+- Converse (every non-joinable pair has a path) not claimed; R33 §0 evidence against (C30 pair, equal signatures).
+- `Audit.lean` § Stage 598: 14 theorems pinned (1 none, 1 [propext], 12 [propext, Quot.sound]) + signature `example`s (`not_joinable`, `not_conv`, `check_sound`, `check_not_joinable`); guard `probes/test_stage598_conflictpath.py`. Builds rc 0 (module, Audit 272 jobs, full 620 jobs); pytest stage598 + stage596: 24 passed.
+- (S1) is now [kernel]; the remaining soundness paper edge is L0 (trivial assembly). Open core unchanged; next free id C132; RTA #97 open. Notes §191.
