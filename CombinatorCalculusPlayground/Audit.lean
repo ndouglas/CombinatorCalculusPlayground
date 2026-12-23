@@ -206,6 +206,7 @@ import CombinatorCalculusPlayground.Universality.MixedTwin
 import CombinatorCalculusPlayground.Universality.MixedTwinSS
 import CombinatorCalculusPlayground.Universality.MixedTwinBare
 import CombinatorCalculusPlayground.Universality.MixedTwinPeel
+import CombinatorCalculusPlayground.Universality.ConflictPath
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -22761,3 +22762,41 @@ example : MixedTwinPeel.C120mixed3 = ∀ (C : C45.GT Nat) (τ τ' : Nat → Term
     CertAut.Hacc (TwinEQ.toCtx C) = false → ¬ Joinable (TwinRouteH.fillH τ C) (TwinRouteH.fillH τ' C) := rfl
 example : MixedTwinPeel.sssb (Term.app (Term.app Term.S (Term.app Term.S Term.S)) Term.S) = true := by decide
 example : MixedTwinPeel.sssb (Term.app (Term.app Term.S Term.S) Term.S) = false := by decide
+-- ## Stage 598: R33 conflict paths in the kernel, (S1) of route T (Universality/ConflictPath.lean). Headlines
+-- `ConflictPath.not_joinable : CPath t u → ¬ Joinable t u` (R33 "every conflict path is a witness"), `not_conv`, and
+-- `check_sound : checkPath c t u = true → CPath t u`; one `CPath` constructor per schema lemma (`stNe`, `arity`,
+-- `hnfArg` = B, `outer` = A); instances by st / arity / B / A.
+/-- info: 'ConflictPath.not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ConflictPath.not_joinable
+/-- info: 'ConflictPath.not_conv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ConflictPath.not_conv
+/-- info: 'ConflictPath.hnfArgs_sound' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ConflictPath.hnfArgs_sound
+/-- info: 'ConflictPath.apps_append_single' does not depend on any axioms -/
+#guard_msgs in #print axioms ConflictPath.apps_append_single
+/-- info: 'ConflictPath.splitOuter_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ConflictPath.splitOuter_sound
+/-- info: 'ConflictPath.hnfPair_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ConflictPath.hnfPair_sound
+/-- info: 'ConflictPath.outerPair_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ConflictPath.outerPair_sound
+/-- info: 'ConflictPath.check_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ConflictPath.check_sound
+/-- info: 'ConflictPath.check_not_joinable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ConflictPath.check_not_joinable
+/-- info: 'ConflictPath.cp_inst_st' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ConflictPath.cp_inst_st
+/-- info: 'ConflictPath.cp_inst_arity' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ConflictPath.cp_inst_arity
+/-- info: 'ConflictPath.cp_inst_hnfArg' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ConflictPath.cp_inst_hnfArg
+/-- info: 'ConflictPath.cp_inst_outer' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ConflictPath.cp_inst_outer
+/-- info: 'ConflictPath.cp_inst_hnfArg_path' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ConflictPath.cp_inst_hnfArg_path
+example : ∀ {t u : Term}, ConflictPath.CPath t u → ¬ Joinable t u := @ConflictPath.not_joinable
+example : ∀ {t u : Term}, ConflictPath.CPath t u → ¬ RS.SK.Conv t u := @ConflictPath.not_conv
+example : ∀ {c : ConflictPath.PathCert} {t u : Term}, ConflictPath.checkPath c t u = true → ConflictPath.CPath t u :=
+  @ConflictPath.check_sound
+example : ∀ {c : ConflictPath.PathCert} {t u : Term}, ConflictPath.checkPath c t u = true → ¬ Joinable t u :=
+  @ConflictPath.check_not_joinable
