@@ -12630,3 +12630,12 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Converse (every non-joinable pair has a path) not claimed; R33 §0 evidence against (C30 pair, equal signatures).
 - `Audit.lean` § Stage 598: 14 theorems pinned (1 none, 1 [propext], 12 [propext, Quot.sound]) + signature `example`s (`not_joinable`, `not_conv`, `check_sound`, `check_not_joinable`); guard `probes/test_stage598_conflictpath.py`. Builds rc 0 (module, Audit 272 jobs, full 620 jobs); pytest stage598 + stage596: 24 passed.
 - (S1) is now [kernel]; the remaining soundness paper edge is L0 (trivial assembly). Open core unchanged; next free id C132; RTA #97 open. Notes §191.
+
+## 2026-12-23 — Stage 599 (R126): C119 under joinable holes — Lemma O, C₀ separation [Lean prototype], Proposition C as a sandwich, Q1-range falsification search: 0 survivors
+
+- Lemma O [paper, reviewed once]: R106's persistent-node obstruction survives FreeTwin holes — a filling forces (S) a literal FreeTwin decomposition of the persistent nodes or (L) a FreeTwin spine-extension. The ρ < h sub-cases are closed by kernel `JoinRhSuf.rhSuf_or_sabExt` (Term→GT via `ARBase.toGT_steps` / `TwinKappa.ev`); the ρ ≥ h (ω-EQ) sub-case is not closed — it is (L), of unknown status.
+- `R126C0.c0_sep` [Lean prototype, untracked `probes/prototypes/stage599/C0Sep.lean`; propext, Quot.sound]: distinct normal K-free fillers have non-joinable C₀-fillings.
+- Proposition C [paper, reviewed once] is a sandwich on C₀: {Ψ²eq ∧ ¬FTD ∧ ¬Zj ∧ ¬(L)} ⊆ C119-counterexamples ⊆ {Ψ²eq ∧ ¬FTD ∧ ¬conv₂} (right = R′ at C₀, modulo C109_{C₀} / C114; left new). Zj / (L) pairs: unknown status. Scope C₀ only. Corollary C₂₁ (necessity half + R108): none with fillers ≤ 21.
+- Search [checked in Python]: context level 334,367 INF-colliding pairs over 1,172 contexts × 162 fillers, 0 survivors; filler level Ψ² / Ψ³ collisions (k = 2 ≤ 18 complete, 19–21 partial at the lefford timeout; k = 3 ≤ 19 complete), 398 / 257 classes all resolved, 0 mixing pool and non-pool; 6 random + 2 control conflict paths replayed by the kernel checker.
+- Review: 2 B (exact-reduction overclaim → sandwich; ω-EQ sub-case not closed) / 9 m, all applied (report §7). Stage 598 review notes recorded in notes §192 (L0 witness set = ∃ checked certificate; R33 census replay not done; R96 lines 71 / 159 superseded).
+- C119 open (P ≈ 0.5); no new conjecture; next free id C132; RTA #97 open. Notes §192.
