@@ -205,6 +205,7 @@ import CombinatorCalculusPlayground.Universality.RightPath
 import CombinatorCalculusPlayground.Universality.MixedTwin
 import CombinatorCalculusPlayground.Universality.MixedTwinSS
 import CombinatorCalculusPlayground.Universality.MixedTwinBare
+import CombinatorCalculusPlayground.Universality.MixedTwinPeel
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -22650,3 +22651,113 @@ example : MixedTwinBare.PureL = fun (C : C45.GT Nat) => ∀ i, TwinElim.occursC 
 example : MixedTwinBare.allBare = MixedTwinBare.bareAux 0 := rfl
 example : MixedTwinBare.allBare (C45.GT.app (C45.GT.app C45.GT.S (C45.GT.c 0)) (C45.GT.c 1)) = true := by decide
 example : MixedTwinBare.allBare (C45.GT.app (C45.GT.c 0) C45.GT.S) = false := by decide
+
+-- ## Stage 596: the `S (S S) □` peel step (Universality/MixedTwinPeel.lean; promoted from the reviewed Stage 595
+-- prototype Peel3.lean (0 B / 2 m / 5 n / 3 nits) and the reviewer's additions). Headlines
+-- `MixedTwinPeel.sss_split : FreeTwin (S (S S) b) (S (S S) b′) ↔ FreeTwin b b′`,
+-- `c120mixedAll_iff3 : C120mixedAll ↔ C120mixed3`, `c120mixed3_iff_same`, `c120mixed3_iff_bare`; non-vacuity
+-- `labs3_hyps` / `sss_branch`; general lifts `lift_left` / `lift_right`; tower M-values `tower_wrapM`; the
+-- residual non-tower bad state 31 `st31_*`; `C120mixed3` (`Prop`, open) appears only as an explicit hypothesis or an
+-- iff side.
+/-- info: 'MixedTwinPeel.d_SSS1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinPeel.d_SSS1
+/-- info: 'MixedTwinPeel.hacc_wrap3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinPeel.hacc_wrap3
+/-- info: 'MixedTwinPeel.ssc_reduct' does not depend on any axioms -/
+#guard_msgs in #print axioms MixedTwinPeel.ssc_reduct
+/-- info: 'MixedTwinPeel.sss_reduct' does not depend on any axioms -/
+#guard_msgs in #print axioms MixedTwinPeel.sss_reduct
+/-- info: 'MixedTwinPeel.sss_core' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinPeel.sss_core
+/-- info: 'MixedTwinPeel.sss_split' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinPeel.sss_split
+/-- info: 'MixedTwinPeel.fillH_wrap3' does not depend on any axioms -/
+#guard_msgs in #print axioms MixedTwinPeel.fillH_wrap3
+/-- info: 'MixedTwinPeel.occursC_wrap3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinPeel.occursC_wrap3
+/-- info: 'MixedTwinPeel.wt_wrap3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinPeel.wt_wrap3
+/-- info: 'MixedTwinPeel.isSSS_of_sssb' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinPeel.isSSS_of_sssb
+/-- info: 'MixedTwinPeel.sssb_of_isSSS' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinPeel.sssb_of_isSSS
+/-- info: 'MixedTwinPeel.findSSS_some' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinPeel.findSSS_some
+/-- info: 'MixedTwinPeel.findSSS_none' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinPeel.findSSS_none
+/-- info: 'MixedTwinPeel.all3_aux' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinPeel.all3_aux
+/-- info: 'MixedTwinPeel.c120mixedAll_iff3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinPeel.c120mixedAll_iff3
+/-- info: 'MixedTwinPeel.c120mixed3_iff_same' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinPeel.c120mixed3_iff_same
+/-- info: 'MixedTwinPeel.c120mixed3_iff_bare' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinPeel.c120mixed3_iff_bare
+/-- info: 'MixedTwinPeel.labs3_hyps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinPeel.labs3_hyps
+/-- info: 'MixedTwinPeel.sss_branch' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinPeel.sss_branch
+/-- info: 'MixedTwinPeel.nested_findSS' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinPeel.nested_findSS
+/-- info: 'MixedTwinPeel.ss_sss_disj' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinPeel.ss_sss_disj
+/-- info: 'MixedTwinPeel.lift_left' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinPeel.lift_left
+/-- info: 'MixedTwinPeel.lift_right' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinPeel.lift_right
+/-- info: 'MixedTwinPeel.tower_fix7' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinPeel.tower_fix7
+/-- info: 'MixedTwinPeel.tower_wrap7' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinPeel.tower_wrap7
+/-- info: 'MixedTwinPeel.tower_iter7' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinPeel.tower_iter7
+/-- info: 'MixedTwinPeel.tower_m7' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinPeel.tower_m7
+/-- info: 'MixedTwinPeel.tower_wrapM' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinPeel.tower_wrapM
+/-- info: 'MixedTwinPeel.bad10_peel' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinPeel.bad10_peel
+/-- info: 'MixedTwinPeel.bad10_peel_st' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinPeel.bad10_peel_st
+/-- info: 'MixedTwinPeel.st31_ft' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinPeel.st31_ft
+/-- info: 'MixedTwinPeel.st31_st' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinPeel.st31_st
+/-- info: 'MixedTwinPeel.st31_labs3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinPeel.st31_labs3
+example : MixedTwinSS.C120mixedAll ↔ MixedTwinPeel.C120mixed3 := @MixedTwinPeel.c120mixedAll_iff3
+example : MixedTwinPeel.C120mixed3 ↔ MixedTwin.C120same ∧ MixedTwin.C129K := @MixedTwinPeel.c120mixed3_iff_same
+example : MixedTwinPeel.C120mixed3 ↔ MixedTwin.C120same ∧ MixedTwinBare.C129Kbare :=
+  @MixedTwinPeel.c120mixed3_iff_bare
+example : ∀ {b b' : Term}, TwinEQ.FreeTwin (Term.app (Term.app Term.S (Term.app Term.S Term.S)) b)
+    (Term.app (Term.app Term.S (Term.app Term.S Term.S)) b') ↔ TwinEQ.FreeTwin b b' := @MixedTwinPeel.sss_split
+example : ∀ (j : Nat) (C : C45.GT Nat), CertAut.Hacc (TwinEQ.toCtx (MixedTwin.lsub j
+    (C45.GT.app (C45.GT.app C45.GT.S (C45.GT.app C45.GT.S C45.GT.S)) (C45.GT.c j)) C)) =
+      CertAut.Hacc (TwinEQ.toCtx C) := @MixedTwinPeel.hacc_wrap3
+example : ∀ {a b b' : Term} {y : C45.GT Nat}, TwinKappa.emb a = some y → NormalForm a → TwinEQ.FreeTwin b b' →
+    TwinEQ.FreeTwin (Term.app (Term.app Term.S a) b) (Term.app (Term.app Term.S a) b') := @MixedTwinPeel.lift_left
+example : ∀ {a b b' : Term} {y : C45.GT Nat}, TwinKappa.emb a = some y → NormalForm a → TwinEQ.FreeTwin b b' →
+    TwinEQ.FreeTwin (Term.app (Term.app Term.S b) a) (Term.app (Term.app Term.S b') a) := @MixedTwinPeel.lift_right
+example : CertAut.M.d 0 7 = 7 := MixedTwinPeel.tower_fix7
+example : ∀ k, CertAut.M.d (CertAut.M.d 0 (Nat.iterate (CertAut.M.d 0) k (CertAut.M.d 0 0))) 1 = 1 :=
+  @MixedTwinPeel.tower_wrapM
+example : MixedTwinPeel.Labs3 (MixedTwin.fm MixedTwin.q1a twin₁) (MixedTwin.fm MixedTwin.q1b twin₂) MixedTwin.Cw ∧
+    CertAut.Hacc (TwinEQ.toCtx MixedTwin.Cw) = false := MixedTwinPeel.labs3_hyps
+example : HnfAut.st MixedTwinPeel.p31a = 31 ∧ HnfAut.st MixedTwinPeel.p31b = 31 ∧ 31 ∉ TwinElim.goodStates ∧
+    31 ≠ 34 := MixedTwinPeel.st31_st
+example : TwinEQ.FreeTwin MixedTwinPeel.p31a MixedTwinPeel.p31b := MixedTwinPeel.st31_ft
+example : MixedTwinPeel.Labs3 (fun _ => MixedTwinPeel.p31a) (fun _ => MixedTwinPeel.p31b) (C45.GT.c 0) :=
+  MixedTwinPeel.st31_labs3
+example : MixedTwinPeel.p31a =
+    Term.app (Term.app Term.S (Term.app (Term.app Term.S Term.S) MixedTwin.q1a)) Term.S := rfl
+example : MixedTwinPeel.p31b =
+    Term.app (Term.app Term.S (Term.app (Term.app Term.S Term.S) MixedTwin.q1b)) Term.S := rfl
+example : MixedTwinPeel.IsSSS = fun (τ : Term) => ∃ b, τ = Term.app (Term.app Term.S (Term.app Term.S Term.S)) b :=
+  rfl
+example : MixedTwinPeel.Labs3 = fun (τ τ' : Nat → Term) (C : C45.GT Nat) => ∀ i, TwinElim.occursC i C = true →
+    TwinEQ.FreeTwin (τ i) (τ' i) ∧ ¬ (TwinEQ.IsSS (τ i) ∧ TwinEQ.IsSS (τ' i)) ∧
+      ¬ (MixedTwinPeel.IsSSS (τ i) ∧ MixedTwinPeel.IsSSS (τ' i)) := rfl
+example : MixedTwinPeel.C120mixed3 = ∀ (C : C45.GT Nat) (τ τ' : Nat → Term), MixedTwinPeel.Labs3 τ τ' C →
+    CertAut.Hacc (TwinEQ.toCtx C) = false → ¬ Joinable (TwinRouteH.fillH τ C) (TwinRouteH.fillH τ' C) := rfl
+example : MixedTwinPeel.sssb (Term.app (Term.app Term.S (Term.app Term.S Term.S)) Term.S) = true := by decide
+example : MixedTwinPeel.sssb (Term.app (Term.app Term.S Term.S) Term.S) = false := by decide
