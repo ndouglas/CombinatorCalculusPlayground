@@ -12662,3 +12662,13 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Compute [checked in Python]: `zj_scan2 16` unchanged (445,000 / 0; projection 458,511 / 0; 0 skipped); fifth Stage 600 class = S (S □) W around P1.
 - Review: two independent reviews (1 B / 9 m; 2 B / 8 m), all applied (report §7): C117^nc₂ restored to R107's form (the "twin-generated ⟺ conv₂ by Theorem J" parenthetical was false); "CE = Ψ²eq ∧ ¬conv₂" dropped.
 - C119 open (P ≈ 0.6); no new conjecture; next free id C133; RTA #97 open. Notes §194.
+
+## 2026-12-23 — Stage 602 (R129): C117^nc₂ residual narrowed — mixed case (b) closed and S S c′ excluded as a partner [paper, on Lean prototype lemmas]; (a2) excluded for |S a b| ≤ 21 [checked in Python]; exhaustive Ψ² collisions ≤ 22 leaves, 0 candidates
+
+- Lean prototype `probes/prototypes/stage602/MixedHead.lean`: `R129.no_x1_two` (no reduct of S a x₁ x₂ is x₁ p q), `R129.no_x1x2` (a an application: no reduct of S a b x₁ x₂ is x₁ x₂ v); ¬conv₂ corollaries `mixed_sep`, `ssc_sep` (side facts).
+- Closures [paper, not reviewed, on those lemmas; INF in lib576's H′(4) convention]: Ψ²_R has root x₁ x₂ □ iff R = S S c, so R128's residual (b) is empty and S S c′ is never a partner of S a b (a ≠ S).
+- (a2) (S a b, S a′) [checked in Python, exact modulo lib576]: all 40,614,478 S a b (a ≠ S) ≤ 21 leaves non-τ-shaped at depth 12, so none is Ψ²-equal to any S a′ (τ-shape via `Good.step` + paper INF step or R128 §2.2; same-depth sibling argument; reviewer positive control S a′ ≤ 13 9,360 / 9,360 τ-shaped).
+- Task 2 (lefford) [checked in Python]: all 221,836,402 closed normal R ≤ 22 leaves; 1,959 non-nf-equal Ψ²-equal pairs, all same shape, all conv₂ (1,951 twin-hole + 8 conv_rec, all later twin-hole certified), 0 candidates; every C117^nc₂ counterexample has a side ≥ 23 leaves.
+- Residual [paper + checked in Python]: (a1) (S a b, S a′ b′), a, a′ ≠ S, or (a2) with |S a b| ≥ 22, max side ≥ 23 in both. Ψ²eq ∧ FTD ⟹ conv₂? 14,929 / 14,929 generator-selected FTD-only pairs conv₂; not registered.
+- Review: two independent reviews (0 B / 8 m; 0 B / 9 m), all applied (report §7): closure labels ([paper] on Lean lemmas, not [Lean prototype]); τ-lemma citation; residual sharpened (≥ 23); certificate description; fuel label mixed → HN; Task 2 scope. Known artifact defects (not edited): no saved verify6 output (reviewer 1 reran: 6 / 6), MixedHead docstring "atom-free c′".
+- C117^nc₂, C119 open (P ≈ 0.6); no new conjecture; next free id C133; RTA #97 open. Notes §195.
