@@ -12651,3 +12651,14 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Search [checked in Python, lefford]: 187,432 contexts × 216 fillers → 12,153,219 fillings, 1,069,240 NN (0 'U'), 6,248 Ψ² groups → 5 classes, all conv₂; 0 candidates; controls rediscover Q1.
 - Review: two independent reviews (3 B / 9 m; 1 B / 13 m), all applied (report §7): "(L) ⟺ Zj" → (L₀) ⟹ Zj; Lemma CS consequence refuted; title bound fixed to the proved implications.
 - C119 open (P ≈ 0.55); C132 new (P ≈ 0.85); next free id C133; RTA #97 open. Notes §193.
+
+## 2026-12-23 — Stage 601 (R128): C132 proved [Lean prototype]; Zj ⟺ conv₂ and B-tower rigidity [Lean prototype]; on C₀ every FreeTwin filling forces FTD, CE = Ψ²eq ∧ ¬FTD, C119|_{C₀,nf} ⟺ C117^nc₂ (R107's form); C117^nc₂ minimal-counterexample slice
+
+- C132 [theorem, Lean prototype `probes/prototypes/stage601/GenericHnf.lean`, reviewed twice; modulo the y₂ ↦ x₂ renaming, paper, trivial]: general form `R128.reflect` (axiom-free) — t[x₁ := S y₃ y₄] ~ t′[x₁ := S y₃ y₄] ⟹ t ~ t′ for all t, t′ without y₃, y₄ (covers NN). Method: an erasing projection that forgets the inert y₄ copy.
+- `R128.zj_iff` [Lean prototype]: Zj ⟺ conv₂ for closed R, R′ (supersedes R127 Lemma A; Lemma X no longer used). `R128.tower_iff`: B^a Z[R] x ~ B^b Z[R′] x ⟺ a = b ∧ conv₂ (B-peeling now Lean; Term→GT `emb` bridge paper, trivial).
+- Theorem L₀′ [paper, not reviewed]: on C₀ every FreeTwin filling of (C₀[R], C₀[R′]) forces FTD. CE = Ψ²eq ∧ ¬FTD [paper]; C119|_{C₀,nf} ⟺ C117^nc₂ in R107's form (conv₂ or joinable-twin-generated) via Theorem R′ and CE = ∅ ⟹ FTD ⟹ twin-generated (inputs: `c0_sep`, unary-wrapper fact, Lemma PS, Lemma O, R126 deep-equality inputs, C109_{C₀} / C114, Theorem J). Not claimed: CE = Ψ²eq ∧ ¬conv₂.
+- FTD ⇏ conv₂ [paper, review 2]: S (S S) (S P1₁) vs S (S S) (S P1₂).
+- C117^nc₂ slice [paper, not reviewed]: a minimal counterexample (R107's form) is NN at arity 2, not (S a, S a′), not (S S c, S S c′); residual: S a b with a ≠ S, or mixed.
+- Compute [checked in Python]: `zj_scan2 16` unchanged (445,000 / 0; projection 458,511 / 0; 0 skipped); fifth Stage 600 class = S (S □) W around P1.
+- Review: two independent reviews (1 B / 9 m; 2 B / 8 m), all applied (report §7): C117^nc₂ restored to R107's form (the "twin-generated ⟺ conv₂ by Theorem J" parenthetical was false); "CE = Ψ²eq ∧ ¬conv₂" dropped.
+- C119 open (P ≈ 0.6); no new conjecture; next free id C133; RTA #97 open. Notes §194.
