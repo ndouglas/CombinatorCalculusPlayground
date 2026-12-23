@@ -12639,3 +12639,15 @@ separation stands; `stage425_pairs16w40_4m.out`).
 - Search [checked in Python]: context level 334,367 INF-colliding pairs over 1,172 contexts × 162 fillers, 0 survivors; filler level Ψ² / Ψ³ collisions (k = 2 ≤ 18 complete, 19–21 partial at the lefford timeout; k = 3 ≤ 19 complete), 398 / 257 classes all resolved, 0 mixing pool and non-pool; 6 random + 2 control conflict paths replayed by the kernel checker.
 - Review: 2 B (exact-reduction overclaim → sandwich; ω-EQ sub-case not closed) / 9 m, all applied (report §7). Stage 598 review notes recorded in notes §192 (L0 witness set = ∃ checked certificate; R33 census replay not done; R96 lines 71 / 159 superseded).
 - C119 open (P ≈ 0.5); no new conjecture; next free id C132; RTA #97 open. Notes §192.
+
+## 2026-12-23 — Stage 600 (R127): escape (L) on C₀ — Lemma PS, Theorem L₀ ((L₀) ⟹ Zj), Lemma A (Zj ⟺ conv₂^S), Proposition C′, new conjecture C132; "Q1 one level up" hunt: 0 candidates
+
+- Lemma PS [paper, not reviewed; checked in Python]: the persistent normal right spine of C₀[R] is S, S S, B, B^k Z[R]. B-peeling [paper; kernel `ARBase.steps_S2'` / `TwinRouteH.steps_S2H`]: B u x ~ B u′ x ⟺ u x ~ u′ x. Lemma X [paper, sketch; (X0) x-occurrence count complete]: Z[R] x ≁ B^c Z[R′] x for c ≥ 1.
+- Theorem L₀ [paper, not reviewed]: on C₀, Lemma O's case (L) forces Zj, so every FreeTwin filling of (C₀[R], C₀[R′]) forces FTD ∨ Zj. Not "(L) ⟺ Zj": R126's (L) ⟹ Zj for arbitrary spine-extension pairs and Zj ⟹ (L₀) stay open (not needed).
+- Lemma A [paper, not reviewed; checked in Python ≤ 16 leaves]: Zj ⟺ conv₂^S (R (S y₃ y₄) y₂ ~ R′ (S y₃ y₄) y₂).
+- Proposition C′ [paper, not reviewed]: {Ψ²eq ∧ ¬FTD ∧ ¬conv₂^S} ⊆ CE ⊆ {Ψ²eq ∧ ¬FTD ∧ ¬conv₂} on C₀. Proved: C117^nc₂ ⟹ C119|_{C₀,nf} (mod C109_{C₀} / C114) and C119|_{C₀,nf} ∧ C132 ⟹ C117^nc₂ (mod R126's deep-equality inputs, Theorem J [Lean prototype; classical, R104 §1.2]).
+- C132 [conjecture, new]: for closed normal R, R′, conv₂^S ⟹ conv₂ (equivalently Zj ⟹ conv₂). Evidence: ≈ 117 non-trivial normalising pairs ≤ 16 leaves, 0 counterexamples; the NN instances the sandwich needs are untested.
+- Lemma CS [paper, not reviewed]: closed subterms of reducts of R x⃗ are subterms of R; its extension to FreeTwin holes of fillings is refuted (C = □ x₁ x₂, holes (P1₂, P1₁)). Lemma L extends to FreeTwin holes with normal targets (0-step template fix).
+- Search [checked in Python, lefford]: 187,432 contexts × 216 fillers → 12,153,219 fillings, 1,069,240 NN (0 'U'), 6,248 Ψ² groups → 5 classes, all conv₂; 0 candidates; controls rediscover Q1.
+- Review: two independent reviews (3 B / 9 m; 1 B / 13 m), all applied (report §7): "(L) ⟺ Zj" → (L₀) ⟹ Zj; Lemma CS consequence refuted; title bound fixed to the proved implications.
+- C119 open (P ≈ 0.55); C132 new (P ≈ 0.85); next free id C133; RTA #97 open. Notes §193.
