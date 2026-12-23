@@ -204,6 +204,7 @@ import CombinatorCalculusPlayground.Universality.JoinRhSuf
 import CombinatorCalculusPlayground.Universality.RightPath
 import CombinatorCalculusPlayground.Universality.MixedTwin
 import CombinatorCalculusPlayground.Universality.MixedTwinSS
+import CombinatorCalculusPlayground.Universality.MixedTwinBare
 
 /-- info: 'confluence' depends on axioms: [propext] -/
 #guard_msgs in #print axioms confluence
@@ -22499,3 +22500,153 @@ example : MixedTwinSS.C120mixedAll = ∀ (C : C45.GT Nat) (τ τ' : Nat → Term
     CertAut.Hacc (TwinEQ.toCtx C) = false → ¬ Joinable (TwinRouteH.fillH τ C) (TwinRouteH.fillH τ' C) := rfl
 example : MixedTwinSS.LabsAll = fun (τ τ' : Nat → Term) (C : C45.GT Nat) => ∀ i, TwinElim.occursC i C = true →
     TwinEQ.FreeTwin (τ i) (τ' i) := rfl
+
+-- ## Stage 595: C129K's bare reduction, S-exposure separation and the normal bare class (Universality/MixedTwinBare.lean;
+-- promoted from the reviewed Stage 594 prototype R121Bare.lean (1 B / 1 m / 5 n / 3 nits) and the reviewer's
+-- RevBadState). Headlines `MixedTwinBare.iff_bare : C120same ∧ C129K ↔ C120same ∧ C129Kbare`, `c120mixedK_iff_bare`,
+-- `c120mixedAll_iff_bare`, `not_joinable_of_sx` (σ-free S-exposure separates, unconditional), `c129Kbare_on_normal`;
+-- the state-10 pair `bad10_*`; `C129Kbare` (`Prop`, open) appears only as an explicit hypothesis or an iff side.
+/-- info: 'MixedTwinBare.occursC_of_step' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinBare.occursC_of_step
+/-- info: 'MixedTwinBare.occursC_of_steps' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinBare.occursC_of_steps
+/-- info: 'MixedTwinBare.occursC_spineC' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinBare.occursC_spineC
+/-- info: 'MixedTwinBare.fillH_tr' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinBare.fillH_tr
+/-- info: 'MixedTwinBare.tr_occ' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinBare.tr_occ
+/-- info: 'MixedTwinBare.cls_tr' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.cls_tr
+/-- info: 'MixedTwinBare.kfree_tr' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.kfree_tr
+/-- info: 'MixedTwinBare.sx_route' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinBare.sx_route
+/-- info: 'MixedTwinBare.not_joinable_of_sx' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.not_joinable_of_sx
+/-- info: 'MixedTwinBare.sxF_route' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.sxF_route
+/-- info: 'MixedTwinBare.not_joinable_of_sxF' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.not_joinable_of_sxF
+/-- info: 'MixedTwinBare.not_joinable_of_spineC' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.not_joinable_of_spineC
+/-- info: 'MixedTwinBare.not_joinable_of_sxF_C121' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.not_joinable_of_sxF_C121
+/-- info: 'MixedTwinBare.bareAux_app' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinBare.bareAux_app
+/-- info: 'MixedTwinBare.appAux_gOf' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinBare.appAux_gOf
+/-- info: 'MixedTwinBare.bareI_gOf' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinBare.bareI_gOf
+/-- info: 'MixedTwinBare.appAux_lsub' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.appAux_lsub
+/-- info: 'MixedTwinBare.bareI_lsub' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinBare.bareI_lsub
+/-- info: 'MixedTwinBare.pure_lsub' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.pure_lsub
+/-- info: 'MixedTwinBare.bareAux_of_bareI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.bareAux_of_bareI
+/-- info: 'MixedTwinBare.allBare_of_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.allBare_of_pure
+/-- info: 'MixedTwinBare.pure_aux' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.pure_aux
+/-- info: 'MixedTwinBare.lt_bnd' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinBare.lt_bnd
+/-- info: 'MixedTwinBare.fillH_split' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.fillH_split
+/-- info: 'MixedTwinBare.occursC_split' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.occursC_split
+/-- info: 'MixedTwinBare.toCtx_split' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinBare.toCtx_split
+/-- info: 'MixedTwinBare.split_applied' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.split_applied
+/-- info: 'MixedTwinBare.split_bare' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.split_bare
+/-- info: 'MixedTwinBare.pure_split' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.pure_split
+/-- info: 'MixedTwinBare.c120mixedK_of_bare' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.c120mixedK_of_bare
+/-- info: 'MixedTwinBare.c129Kbare_of_c129K' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinBare.c129Kbare_of_c129K
+/-- info: 'MixedTwinBare.iff_bare' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.iff_bare
+/-- info: 'MixedTwinBare.c120mixedK_iff_bare' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.c120mixedK_iff_bare
+/-- info: 'MixedTwinBare.c120mixedAll_iff_bare' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.c120mixedAll_iff_bare
+/-- info: 'MixedTwinBare.bareAux_succ' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.bareAux_succ
+/-- info: 'MixedTwinBare.nf_head' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.nf_head
+/-- info: 'MixedTwinBare.bare_normal_sx' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.bare_normal_sx
+/-- info: 'MixedTwinBare.c129Kbare_normal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.c129Kbare_normal
+/-- info: 'MixedTwinBare.c129Kbare_on_normal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.c129Kbare_on_normal
+/-- info: 'MixedTwinBare.occ01' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.occ01
+/-- info: 'MixedTwinBare.Cn_normal' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinBare.Cn_normal
+/-- info: 'MixedTwinBare.occ_Cn' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.occ_Cn
+/-- info: 'MixedTwinBare.Cn_hyps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.Cn_hyps
+/-- info: 'MixedTwinBare.Cn_fill_not_normal' does not depend on any axioms -/
+#guard_msgs in #print axioms MixedTwinBare.Cn_fill_not_normal
+/-- info: 'MixedTwinBare.Cn_sep' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.Cn_sep
+/-- info: 'MixedTwinBare.Cx_Dx' does not depend on any axioms -/
+#guard_msgs in #print axioms MixedTwinBare.Cx_Dx
+/-- info: 'MixedTwinBare.Dx_normal' does not depend on any axioms -/
+#guard_msgs in #print axioms MixedTwinBare.Dx_normal
+/-- info: 'MixedTwinBare.Cx_step' does not depend on any axioms -/
+#guard_msgs in #print axioms MixedTwinBare.Cx_step
+/-- info: 'MixedTwinBare.Cx_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms MixedTwinBare.Cx_steps
+/-- info: 'MixedTwinBare.occ_Cx' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.occ_Cx
+/-- info: 'MixedTwinBare.Cx_hyps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.Cx_hyps
+/-- info: 'MixedTwinBare.Cx_sep' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.Cx_sep
+/-- info: 'MixedTwinBare.Cs_split' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinBare.Cs_split
+/-- info: 'MixedTwinBare.sss_lift' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.sss_lift
+/-- info: 'MixedTwinBare.bad10_ft' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.bad10_ft
+/-- info: 'MixedTwinBare.bad10_notSS' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MixedTwinBare.bad10_notSS
+/-- info: 'MixedTwinBare.bad10_st' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.bad10_st
+/-- info: 'MixedTwinBare.bad10_labs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MixedTwinBare.bad10_labs
+example : MixedTwin.C120same ∧ MixedTwin.C129K ↔ MixedTwin.C120same ∧ MixedTwinBare.C129Kbare := @MixedTwinBare.iff_bare
+example : MixedTwin.C120mixedK ↔ MixedTwin.C120same ∧ MixedTwinBare.C129Kbare := @MixedTwinBare.c120mixedK_iff_bare
+example : MixedTwinSS.C120mixedAll ↔ MixedTwin.C120same ∧ MixedTwinBare.C129Kbare :=
+  @MixedTwinBare.c120mixedAll_iff_bare
+example : MixedTwin.C120same → MixedTwinBare.C129Kbare → MixedTwin.C120mixedK := @MixedTwinBare.c120mixedK_of_bare
+example : MixedTwin.C129K → MixedTwinBare.C129Kbare := @MixedTwinBare.c129Kbare_of_c129K
+example : ∀ {C D : C45.GT Nat}, C45.GT.Steps C D → MixedTwinBare.sxB D = true → ∀ {τ τ' : Nat → Term},
+    (∀ i, TwinElim.occursC i C = true → TwinEQ.FreeTwin (τ i) (τ' i)) →
+    ¬ Joinable (TwinRouteH.fillH τ C) (TwinRouteH.fillH τ' C) := @MixedTwinBare.not_joinable_of_sx
+example : ∀ (C : C45.GT Nat) (τ τ' : Nat → Term), MixedTwin.Labs τ τ' C → MixedTwinBare.allBare C = true →
+    TwinKappa.Free.Normal C → (∃ a b, a ≠ b ∧ TwinElim.occursC a C = true ∧ TwinElim.occursC b C = true) →
+    ¬ Joinable (TwinRouteH.fillH τ C) (TwinRouteH.fillH τ' C) := @MixedTwinBare.c129Kbare_on_normal
+example : ∀ {b b' : Term}, TwinEQ.FreeTwin b b' →
+    TwinEQ.FreeTwin (Term.app (Term.app Term.S (Term.app Term.S Term.S)) b)
+      (Term.app (Term.app Term.S (Term.app Term.S Term.S)) b') := @MixedTwinBare.sss_lift
+example : HnfAut.st (Term.app (Term.app Term.S (Term.app Term.S Term.S)) MixedTwin.q1a) = 10 ∧
+    HnfAut.st (Term.app (Term.app Term.S (Term.app Term.S Term.S)) MixedTwin.q1b) = 10 ∧
+    10 ∉ TwinElim.goodStates := MixedTwinBare.bad10_st
+example : MixedTwinBare.C129Kbare = ∀ (C : C45.GT Nat) (τ τ' : Nat → Term), MixedTwin.Labs τ τ' C →
+    CertAut.Hacc (TwinEQ.toCtx C) = false → MixedTwinBare.allBare C = true →
+    (∃ a b, a ≠ b ∧ TwinElim.occursC a C = true ∧ TwinElim.occursC b C = true) →
+    (∀ i, TwinElim.occursC i C = true → ∀ C', C45.GT.Steps C C' → TwinElim.appliedGE i 1 C' = false) →
+    ¬ Joinable (TwinRouteH.fillH τ C) (TwinRouteH.fillH τ' C) := rfl
+example : MixedTwinBare.PureL = fun (C : C45.GT Nat) => ∀ i, TwinElim.occursC i C = true →
+    TwinElim.appliedGE i 1 C = true ∨ MixedTwinBare.bareI i 0 C = true := rfl
+example : MixedTwinBare.allBare = MixedTwinBare.bareAux 0 := rfl
+example : MixedTwinBare.allBare (C45.GT.app (C45.GT.app C45.GT.S (C45.GT.c 0)) (C45.GT.c 1)) = true := by decide
+example : MixedTwinBare.allBare (C45.GT.app (C45.GT.c 0) C45.GT.S) = false := by decide
