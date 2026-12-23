@@ -233,3 +233,4 @@ import CombinatorCalculusPlayground.Universality.JoinRhSuf
 import CombinatorCalculusPlayground.Universality.RightPath
 import CombinatorCalculusPlayground.Universality.MixedTwin
 import CombinatorCalculusPlayground.Universality.MixedTwinSS
+import CombinatorCalculusPlayground.Universality.MixedTwinBare
