@@ -4,6 +4,8 @@ defaultTargets = ["ccp"]
 
 [[lean_lib]]
 name = "CombinatorCalculusPlayground"
+# SCDecidability.lean recurses deeper than the default 8 MB thread stack (CI died with "Stack overflow detected").
+moreLeanArgs = ["--tstack=1048576"]
 
 [[lean_exe]]
 name = "ccp"
